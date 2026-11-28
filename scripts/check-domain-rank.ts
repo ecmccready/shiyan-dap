@@ -1,8 +1,11 @@
 // Run: npx tsx scripts/check-domain-rank.ts
 // Checks the Domains dropdown join/rank and the ?reuse= hand-off against fixture records (no network, no writes).
+// The live menu is the silicon list. Rank behavior for items that left the menu is checked on a local sample.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { DOMAIN_GROUPS } from "../src/lib/domains/groups";
-import { rankDomainGroups, hrefFor, phiSuffix } from "../src/lib/domains/experience-rank";
+import { rankDomainGroups, hrefFor, phiSuffix, type DomainGroup } from "../src/lib/domains/experience-rank";
 import { chooseDurableSource } from "../src/lib/level4/reuse-handoff";
 import { REUSE_SEQUENCE, measureActions, coldBaseline } from "../src/lib/level4/measured";
 import type { ExperienceEntry } from "../src/lib/level4/experience-client";
@@ -27,25 +30,114 @@ const run = (id: string, extra: Partial<ExperienceEntry> = {}) => SEQ.map((_, i)
 const items = (g: ReturnType<typeof rankDomainGroups>) => g.flatMap((x) => x.items);
 const find = (g: ReturnType<typeof rankDomainGroups>, label: string) => items(g).find((i) => i.label === label)!;
 
-// 1. No data: static order, four groups, no annotations.
-const empty = rankDomainGroups(DOMAIN_GROUPS, []);
-assert.deepEqual(empty.map((g) => g.label), [
+const siliconMenu = [
+  { label: "Semiconductor / FPGA (Core)", href: "/" },
+  { label: "Workload assessment · Discover", href: "/assess" },
+  { label: "Characterize", href: "/journey/characterize" },
+  { label: "Optimize", href: "/journey/optimize" },
+  { label: "Prove", href: "/journey/prove" },
+  { label: "Deploy or hand off", href: "/journey/deploy" },
+  { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
+  { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
+];
+const removedLabels = [
   "Physical AI / Robotics",
   "Telemetry / Governance",
   "Medicare intelligence",
   "Global Misdiagnosis",
   "ACA reference",
   "AI / Computational workloads",
-  "Semiconductor / FPGA (Core)",
   "International healthcare",
-]);
+];
+const removedHrefs = [
+  "/workbench/robotics",
+  "/workbench/robotics/benchmark",
+  "/workbench/robotics/value",
+  "/workbench/robotics/experiment",
+  "/workbench/robotics/policies",
+  "/workbench/autonomous",
+  "/workbench/status",
+  "/workbench/offer",
+  "/workbench/pilot",
+  "/workbench/journey",
+  "/workbench/medicare",
+  "/workbench/diagnostic",
+  "/workbench/safety",
+  "/workbench/global",
+  "/workbench",
+  "/workbench/marketplace",
+  "/loop",
+  "/workbench/loop",
+  "/workbench/engine",
+  "/workbench/opportunity",
+  "/workbench/execute",
+  "/workbench/review",
+  "/workbench/convert",
+  "/workbench/flywheel",
+  "/workbench/home",
+  "/workbench/acquisition",
+  "/workbench/proof",
+  "/workbench/result",
+  "/workbench/history",
+  "/workbench/conditions",
+  "/workbench/contract",
+  "/workbench/evidence",
+];
+
+// 1. Live menu: silicon items in order, no annotation, removed domains absent, their pages still exist.
+const empty = rankDomainGroups(DOMAIN_GROUPS, []);
+assert.deepEqual(empty.map((g) => g.label), ["Semiconductor / FPGA (Core)"]);
+assert.deepEqual(empty.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href }))), siliconMenu);
 assert.deepEqual(empty.map((g) => g.items.map((i) => i.href)), DOMAIN_GROUPS.map((g) => g.items.map((i) => i.href)));
 assert.ok(items(empty).every((i) => i.phi === null));
-console.log("no records     -> static order, no annotation");
+const liveLabels = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(items(empty).map((i) => i.label)));
+const liveHrefs = new Set(items(empty).map((i) => i.href));
+for (const label of removedLabels) assert.equal(liveLabels.has(label), false, label);
+for (const href of removedHrefs) assert.equal(liveHrefs.has(href), false, href);
+for (const href of removedHrefs) {
+  assert.equal(existsSync(join(__dirname, `../src/app${href}/page.tsx`)), true, `${href} page deleted`);
+}
+for (const href of ["/api/v1/telemetry", "/api/v1/proof"]) {
+  assert.equal(existsSync(join(__dirname, `../src/app${href}/route.ts`)), true, href);
+}
+console.log("no records     -> silicon order, no annotation, removed routes still on disk");
+
+/** Items that left the menu. The ranker is unchanged; this sample keeps the old join assertions. */
+const rankSample: DomainGroup[] = [
+  {
+    label: "Telemetry / Governance",
+    items: [
+      { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
+      { label: "Level 4 run", href: "/workbench/autonomous", experience: { reuse: true } },
+    ],
+  },
+  {
+    label: "Global Misdiagnosis",
+    items: [
+      { label: "Diagnostics", href: "/workbench/diagnostic" },
+      { label: "Safety", href: "/workbench/safety" },
+      { label: "Global · misdiagnosis", href: "/workbench/global" },
+    ],
+  },
+  {
+    label: "AI / Computational workloads",
+    items: [
+      { label: "Workbench", href: "/workbench" },
+      { label: "Marketplace", href: "/workbench/marketplace", experience: { reuse: true } },
+      { label: "ROE · Reciprocal Optimization Engine", href: "/workbench/autonomous?roe_drive=1" },
+    ],
+  },
+  {
+    label: "Medicare intelligence",
+    items: [
+      { label: "Medicare · Public Data Intelligence", href: "/workbench/medicare" },
+    ],
+  },
+];
 
 // 2. Eligible run: annotated and ranked first inside its group; ROE (needs selector records) stays unannotated.
 const list = [...run("run_a")];
-const ranked = rankDomainGroups(DOMAIN_GROUPS, list);
+const ranked = rankDomainGroups(rankSample, list);
 assert.equal(find(ranked, "Level 4 run").phi, phi);
 const gov = ranked.find((g) => g.label === "Telemetry / Governance")!;
 assert.equal(gov.items[0].label, "Level 4 run");
@@ -73,13 +165,15 @@ console.log(`eligible run   -> Level 4 run first with Φ ${phi}; ROE unannotated
 
 // 3. Ineligible / non-positive / tensor-failing records never annotate.
 for (const bad of [{ eligible: false }, { state: "CONTINUE" }, { phi: 0 }, { phi: -0.1 }, { tensor_distance: 99 }]) {
-  const r = rankDomainGroups(DOMAIN_GROUPS, run("run_bad", bad as Partial<ExperienceEntry>));
+  const r = rankDomainGroups(rankSample, run("run_bad", bad as Partial<ExperienceEntry>));
   assert.ok(items(r).every((i) => i.phi === null), JSON.stringify(bad));
+  const live = rankDomainGroups(DOMAIN_GROUPS, run("run_bad", bad as Partial<ExperienceEntry>));
+  assert.ok(items(live).every((i) => i.phi === null), JSON.stringify(bad));
 }
 console.log("ineligible     -> never annotated (eligible=false, not COMPLETE, Φ<=0, tensor over ε)");
 
 // 4. ROE item uses only selector records; highest Φ wins with a tie going to the later run.
-const roe = rankDomainGroups(DOMAIN_GROUPS, [...run("run_a"), ...run("run_roe", { selector: "roe_step_aware" })]);
+const roe = rankDomainGroups(rankSample, [...run("run_a"), ...run("run_roe", { selector: "roe_step_aware" })]);
 assert.equal(find(roe, "ROE · Reciprocal Optimization Engine").phi, null, "ROE has no experience join");
 assert.equal(find(roe, "Level 4 run").sourceRunId, "run_roe");
 console.log("tie            -> later record wins; ROE stays unjoined");
@@ -87,7 +181,7 @@ console.log("tie            -> later record wins; ROE stays unjoined");
 // 5. Reuse hand-off href: only the Level 4 run item carries ?reuse=.
 assert.equal(hrefFor(find(ranked, "Level 4 run")), "/workbench/autonomous?reuse=run_a");
 assert.equal(hrefFor(find(ranked, "Diagnostics")), "/workbench/diagnostic");
-assert.equal(hrefFor(find(empty, "Level 4 run")), "/workbench/autonomous");
+assert.equal(hrefFor(find(rankDomainGroups(rankSample, []), "Level 4 run")), "/workbench/autonomous");
 console.log("reuse href     -> /workbench/autonomous?reuse=run_a (others unchanged)");
 
 // 6. Hand-off resolution.
@@ -114,41 +208,46 @@ const strict = chooseDurableSource(list, permitted, "run_new", 0.0001, "run_a");
 assert.equal(strict.reuse?.status, "fallback"); // fails the replay vet against a tighter goal
 console.log("hand-off       -> applied; missing / self / bad id / not permitted / vet failure all fall back with a reason");
 
-// 7. Marketplace in the Do group: annotated, ranked first in Do, hands off ?reuse= for highlighting.
-assert.equal(DOMAIN_GROUPS.find((g) => g.items.some((i) => i.href === "/workbench/marketplace"))?.label, "AI / Computational workloads");
-assert.equal(items(empty).filter((i) => i.href === "/workbench/marketplace").length, 1, "listed once");
-assert.equal(find(empty, "Marketplace").phi, null);
-assert.equal(hrefFor(find(empty, "Marketplace")), "/workbench/marketplace"); // no data: plain navigation
-const mk2 = rankDomainGroups(DOMAIN_GROUPS, list);
+// 7. Marketplace is not in the live menu. On the rank sample it is annotated and hands off ?reuse=.
+assert.equal(liveHrefs.has("/workbench/marketplace"), false);
+assert.equal(items(empty).filter((i) => i.href === "/workbench/marketplace").length, 0, "not in the live menu");
+const sampleEmpty = rankDomainGroups(rankSample, []);
+assert.equal(find(sampleEmpty, "Marketplace").phi, null);
+assert.equal(hrefFor(find(sampleEmpty, "Marketplace")), "/workbench/marketplace"); // no data: plain navigation
+const mk2 = rankDomainGroups(rankSample, list);
 assert.equal(find(mk2, "Marketplace").phi, phi);
 assert.equal(phiSuffix(find(mk2, "Marketplace")), ` · Φ ${phi.toFixed(3)}`);
 assert.equal(hrefFor(find(mk2, "Marketplace")), "/workbench/marketplace?reuse=run_a");
 assert.equal(hrefFor(find(mk2, "Level 4 run")), "/workbench/autonomous?reuse=run_a", "Level 4 run unchanged");
-const bad2 = rankDomainGroups(DOMAIN_GROUPS, run("run_bad", { eligible: false }));
+const bad2 = rankDomainGroups(rankSample, run("run_bad", { eligible: false }));
 assert.equal(find(bad2, "Marketplace").phi, null, "ineligible never annotates Marketplace");
 console.log("marketplace    -> AI group, href /workbench/marketplace?reuse=run_a when annotated; plain path with no data");
 // 8. Global · misdiagnosis: its own domain, plain navigation, no experience join, no ?reuse=.
-assert.equal(find(empty, "Global · misdiagnosis").phi, null);
-assert.equal(hrefFor(find(empty, "Global · misdiagnosis")), "/workbench/global");
+assert.equal(find(sampleEmpty, "Global · misdiagnosis").phi, null);
+assert.equal(hrefFor(find(sampleEmpty, "Global · misdiagnosis")), "/workbench/global");
 assert.equal(find(mk2, "Global · misdiagnosis").phi, null);
 assert.equal(hrefFor(find(mk2, "Global · misdiagnosis")), "/workbench/global", "no reuse hand-off");
-assert.equal(DOMAIN_GROUPS.find((g) => g.items.some((i) => i.href === "/workbench/global"))?.label, "Global Misdiagnosis");
+assert.equal(liveHrefs.has("/workbench/global"), false);
+assert.equal(rankSample.find((g) => g.items.some((i) => i.href === "/workbench/global"))?.label, "Global Misdiagnosis");
 assert.equal(find(bad2, "Global · misdiagnosis").phi, null, "ineligible never annotates Global");
 console.log("global         -> Global Misdiagnosis domain, href /workbench/global, no Φ, no ?reuse=");
-// 9. Medicare: its own domain, no experience join (no Φ), plain navigation.
-const medGroup = DOMAIN_GROUPS.find((g) => g.label === "Medicare intelligence")!;
+// 9. Medicare is not in the live menu. On the rank sample it has no experience join.
+assert.equal(liveHrefs.has("/workbench/medicare"), false);
+const medGroup = rankSample.find((g) => g.label === "Medicare intelligence")!;
 assert.equal(medGroup.items.length, 1);
 const med = medGroup.items.find((i) => i.href === "/workbench/medicare");
 assert.ok(med); assert.equal(med!.experience, undefined, "no experience field");
 assert.equal(find(mk2, "Medicare · Public Data Intelligence").phi, null, "never annotated");
 assert.equal(hrefFor(find(mk2, "Medicare · Public Data Intelligence")), "/workbench/medicare");
-assert.equal(items(empty).filter((i) => i.href === "/workbench/medicare").length, 1, "listed once");
-console.log("medicare       -> Medicare intelligence, href /workbench/medicare, no Φ");
-const hrefs = new Set(DOMAIN_GROUPS.flatMap((g) => g.items.map((i) => i.href)));
-for (const href of ["/workbench/global", "/workbench/medicare", "/workbench/compute-proof", "/workbench/offer", "/assess", "/workbench/reference-ledger"]) {
-  assert.equal(hrefs.has(href), true, href);
+assert.equal(items(empty).filter((i) => i.href === "/workbench/medicare").length, 0, "not in the live menu");
+console.log("medicare       -> not in the live menu; rank sample keeps href /workbench/medicare, no Φ");
+for (const href of ["/workbench/compute-proof", "/assess", "/workbench/reference-ledger", "/"]) {
+  assert.equal(liveHrefs.has(href), true, href);
 }
-assert.equal(DOMAIN_GROUPS.find((g) => g.label === "International healthcare")?.items[0]?.planned, true);
-assert.equal(DOMAIN_GROUPS.find((g) => g.label === "ACA reference")?.items[0]?.planned, true);
-assert.equal(DOMAIN_GROUPS.find((g) => g.label === "ACA reference")?.items[0]?.href, "");
+for (const href of ["/workbench/global", "/workbench/medicare", "/workbench/offer"]) {
+  assert.equal(liveHrefs.has(href), false, href);
+}
+assert.equal(DOMAIN_GROUPS.some((g) => g.label === "International healthcare"), false);
+assert.equal(DOMAIN_GROUPS.some((g) => g.label === "ACA reference"), false);
+assert.equal(DOMAIN_GROUPS.some((g) => g.items.some((i) => i.planned === true)), false);
 console.log("OK");

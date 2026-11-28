@@ -4,7 +4,7 @@ Aethel Node turns a declared goal into a bounded run, measures the result agains
 
 The claim is narrow: a verified, reusable workflow can reduce repeated work and next-action error. Retention, savings, and willingness to pay still have to be shown with external users and measured outcomes. “Conscious” is a product metaphor for persistent state, feedback, and continuity across runs, not a claim about machine consciousness.
 
-The front door at `/` is a Physical AI surface for Shiyan DAP / Aethel Node. It leads with **Compute / Silicon**, the semiconductor and FPGA core, above the fold. The moat is software → virtualware → hardware: the 4D-SCP hybrid v0.1.30 software model, then the virtual chip (bit-exact simulated and routed RTL, recorded in `fixtures/virtual-chip/ledger.json`), then the v0.1.31 FPGA bitstream awaiting a physical board. It is written to bridge the gap between silicon performance and real-world physical autonomy. Physical AI / Robotics and Telemetry / Governance are not headline peers on the page. They are reached from the domain selector. **Compute / Silicon** is semiconductor and FPGA hardware verification: the engineering journey (`/assess`, `/journey/characterize`, `/journey/optimize`, `/journey/prove`, `/journey/deploy`), 4D-SCP, the ECP5 bitstream, measured Fmax, and bit-exact proofs, plus `/workbench/compute-proof`. The v0.1.31 reference card stays on the door and reads `fixtures/scp/versa-bitstream/summary.json` (median Fmax rounded from that file to 53.62 MHz, TRELLIS_COMB utilization rounded to 5.6%, 5/5 seeds routed). It is labeled bit-exact, bitstream ready, awaiting physical board, Power: needs real board, and Not yet physically validated. **Physical AI / Robotics** is not a homepage headline. The loop and the domain selector link only to routes that exist (`/workbench/robotics`, `/workbench/robotics/benchmark`, `/workbench/robotics/value`, `/workbench/robotics/experiment`, `/workbench/robotics/policies`). Those pages are synthetic fixtures. The door shows no robotics field metrics. Real robot control remains outside the engine. **Telemetry / Governance** sits below the lead. It links the Reference Data Ledger (`/workbench/reference-ledger`), proof surfaces, the Level 4 plant (link only), commercial conversion after measured proof (`/workbench/offer`, `/workbench/pilot`), and Medicare public-data intelligence (`/workbench/medicare`). Global Misdiagnosis, the ACA reference market, and AI pipelines stay in the domain selector and are not the headline. Powered by Aethel Node · 4D-SCP · FPGA implementation and measurement. The owner writes 4D-SPC; the repository name is 4D-SCP. A result is not a verified reference until it includes a physical measurement on the ECP5 Versa (LFE5UM-45F). v0.1.31 is reference (routed + simulated), physical verification pending. There is no arbitrary-RTL-to-chip promise. Power needs real board.
+The front door at `/` is a Physical AI surface for Shiyan DAP / Aethel Node. It leads with **Compute / Silicon**, the semiconductor and FPGA core, above the fold. The moat is software → virtualware → hardware: the 4D-SCP hybrid v0.1.30 software model, then the virtual chip (bit-exact simulated and routed RTL, recorded in `fixtures/virtual-chip/ledger.json`), then the v0.1.31 FPGA bitstream awaiting a physical board. It is written to bridge the gap between silicon performance and real-world physical autonomy. Physical AI / Robotics and Telemetry / Governance are not headline peers on the page. They are not listed in the domain selector. **Compute / Silicon** is semiconductor and FPGA hardware verification: the engineering journey (`/assess`, `/journey/characterize`, `/journey/optimize`, `/journey/prove`, `/journey/deploy`), 4D-SCP, the ECP5 bitstream, measured Fmax, and bit-exact proofs, plus `/workbench/compute-proof`. The v0.1.31 reference card stays on the door and reads `fixtures/scp/versa-bitstream/summary.json` (median Fmax rounded from that file to 53.62 MHz, TRELLIS_COMB utilization rounded to 5.6%, 5/5 seeds routed). It is labeled bit-exact, bitstream ready, awaiting physical board, Power: needs real board, and Not yet physically validated. **Physical AI / Robotics** is not a homepage headline. Those routes remain as pages (`/workbench/robotics`, `/workbench/robotics/benchmark`, `/workbench/robotics/value`, `/workbench/robotics/experiment`, `/workbench/robotics/policies`). Those pages are synthetic fixtures. The door shows no robotics field metrics. Real robot control remains outside the engine. **Telemetry / Governance** is not a homepage headline. Silicon evidence from that area stays in the selector: the Reference Data Ledger (`/workbench/reference-ledger`) and Computational Improvement Proof (`/workbench/compute-proof`). The Level 4 plant, the offer, the pilot, and Medicare public-data intelligence stay at their own addresses (`/workbench/autonomous`, `/workbench/offer`, `/workbench/pilot`, `/workbench/medicare`) and are not in the selector. Global Misdiagnosis, the ACA reference market, and AI pipelines are not in the domain selector and are not the headline. One link on the front door, Other workspaces, opens `/workbench`. Powered by Aethel Node · 4D-SCP · FPGA implementation and measurement. The owner writes 4D-SPC; the repository name is 4D-SCP. A result is not a verified reference until it includes a physical measurement on the ECP5 Versa (LFE5UM-45F). v0.1.31 is reference (routed + simulated), physical verification pending. There is no arbitrary-RTL-to-chip promise. Power needs real board.
 
 ## Recursive loop
 
@@ -127,47 +127,22 @@ Phase 1 is complete. Phase 2 (MCP + boundary) is current. Phase 3 asset map and 
 
 ## Surfaces and the Domains dropdown
 
-Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The selector is not that headline. Dropdown group order, top to bottom: Physical AI / Robotics (`/workbench/robotics`, `/workbench/robotics/benchmark`, `/workbench/robotics/value`, `/workbench/robotics/experiment`, `/workbench/robotics/policies`); Telemetry / Governance (Reference Data Ledger `/workbench/reference-ledger`, Computational Improvement Proof `/workbench/compute-proof`, the Level 4 plant link only at `/workbench/autonomous` and `/workbench/status`, commercial conversion after measured proof at `/workbench/offer`, `/workbench/pilot`, and `/workbench/journey`); Medicare intelligence (`/workbench/medicare`); then Global Misdiagnosis, ACA reference (no route in this repository; the item is planned and does not navigate), AI / Computational workloads, Semiconductor / FPGA (Core) for the journey and remaining proof routes, and International healthcare (planned, no route). `/workbench/status` is listed once, under Telemetry / Governance. Existing routes remain in that selector. Selecting an item navigates to it. The current page is preselected. Each domain keeps its own inputs, rules, agents, measurements, and evidence format.
+Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The selector is that path, not a catalog of every workspace. It has one group, Semiconductor / FPGA (Core), in this order: Semiconductor / FPGA (Core) (`/`), Workload assessment · Discover (`/assess`), Characterize (`/journey/characterize`), Optimize (`/journey/optimize`), Prove (`/journey/prove`), Deploy or hand off (`/journey/deploy`), Computational Improvement Proof (`/workbench/compute-proof`), and Reference Data Ledger (`/workbench/reference-ledger`). Selecting an item navigates to it. The current page is preselected.
 
-| Group | Entry | Path |
-| --- | --- | --- |
-| Know | Diagnostics | /workbench/diagnostic |
-| Know | Safety | /workbench/safety |
-| Know | Global · misdiagnosis | /workbench/global |
-| Know | Medicare · Public Data Intelligence | /workbench/medicare |
-| Know | Level 4 status | /workbench/status |
-| Know | Long-horizon robotics policies | /workbench/robotics |
-| Know | Robotics benchmark | /workbench/robotics/benchmark |
-| Know | Robotics value | /workbench/robotics/value |
-| Know | Robotics experiment | /workbench/robotics/experiment |
-| Know | Robotics policies | /workbench/robotics/policies |
-| Know How | Loop · closed loop | /loop |
-| Know How | Level 4 run | /workbench/autonomous |
-| Know How | ROE · Reciprocal Optimization Engine | /workbench/autonomous?roe_drive=1 |
-| Know How | Recursive improvement | /workbench/loop |
-| Show | Proof | /workbench/proof |
-| Show | Metamorphic proof pack | /workbench/proof |
-| Show | Result | /workbench/result |
-| Show | History | /workbench/history |
-| Do | Proof-to-Payment Engine | /workbench/engine |
-| Do | End-to-end proof journey | /workbench/journey |
-| Do | Customer opportunity | /workbench/opportunity |
-| Do | Acquisition agent | /workbench/acquisition |
-| Do | Proof contract | /workbench/contract |
-| Do | Workbench execution | /workbench/execute |
-| Do | Authoritative evidence | /workbench/evidence |
-| Do | Human disposition | /workbench/review |
-| Do | Conversion | /workbench/convert |
-| Do | Engine status | /workbench/status |
-| Do | Founder Reference Flywheel | /workbench/flywheel |
-| Do | Start a durable run | /workbench#guided-run |
-| Do | Offer | /workbench/offer |
-| Do | Pilot | /workbench/pilot |
-| Do | Marketplace | /workbench/marketplace |
-| Do | Acquisition Intelligence | /workbench/acquisition |
-| Do | Five evidence conditions | /workbench/conditions |
+Physical AI / Robotics, Telemetry / Governance (except the ledger and the computational proof), Medicare, Global Misdiagnosis, ACA reference, International healthcare, AI / Computational workloads, the Level 4 plant, and offer and pilot are not in the selector. Their pages are not deleted. They stay reachable by direct URL. The front door has one other link, Other workspaces, to `/workbench`.
 
-The dropdown is also a read-only view of the verified-experience store. After load it fetches eligible records once and annotates the best Φ on relevant entries. Choosing Level 4 run opens the reuse hand-off when the record passes the same gates as the durable feed.
+| Entry | Path |
+| --- | --- |
+| Semiconductor / FPGA (Core) | / |
+| Workload assessment · Discover | /assess |
+| Characterize | /journey/characterize |
+| Optimize | /journey/optimize |
+| Prove | /journey/prove |
+| Deploy or hand off | /journey/deploy |
+| Computational Improvement Proof | /workbench/compute-proof |
+| Reference Data Ledger | /workbench/reference-ledger |
+
+None of those items declare an experience scope, so the menu does not add a Φ suffix and does not open a reuse hand-off.
 
 ## Core loop
 

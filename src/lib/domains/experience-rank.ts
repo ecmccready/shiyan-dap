@@ -13,15 +13,8 @@
 import type { ExperienceEntry } from "@/lib/level4/experience-client";
 import { isReusable } from "@/lib/level4/durable-self";
 
-export type DomainGroupName =
-  | "Physical AI / Robotics"
-  | "Telemetry / Governance"
-  | "Medicare intelligence"
-  | "Global Misdiagnosis"
-  | "ACA reference"
-  | "AI / Computational workloads"
-  | "Semiconductor / FPGA (Core)"
-  | "International healthcare";
+/** Group title shown in the selector. groups.ts owns the live names. */
+export type DomainGroupName = string;
 
 /** Which experience records back an item. `{}` = every reusable record. */
 export type DomainExperienceScope = {
