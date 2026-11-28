@@ -1,5 +1,5 @@
 /**
- * Customer-facing copy and fixture-derived figures for the three-layer loop.
+ * Customer-facing copy and fixture-derived figures for the silicon reference.
  * Displayed silicon numbers are computed from the Versa summary. Do not hardcode them.
  * 4D-SCP RTL is not imported here.
  */
@@ -17,9 +17,6 @@ export const ROE_SELECTOR_PATH = "src/core/roe-next-action.ts";
 
 export const RETENTION_SENTENCE =
   "Qualifying results are retained and become the baseline for the next run.";
-
-export const ADVANTAGE =
-  "The advantage is convergence to emergence: verified results compound into the next run instead of starting over.";
 
 export const ADVANTAGE_LIMIT =
   "That compounding is implemented for the Level 4 plant. Silicon results are retained in the Reference Data Ledger. A retained silicon row does not rewrite the next place-and-route by itself. The other feeds on this loop are a design rule, not an automatic rewrite.";
@@ -59,7 +56,7 @@ export type LoopLayer = {
 export const LOOP_LAYERS: readonly LoopLayer[] = [
   {
     id: "silicon",
-    heading: "Layer One — Compute / Silicon",
+    heading: "Compute / Silicon",
     title: "Compute / Silicon",
     feeds: "silicon-evidence-to-robotics",
     feedsNext: FEEDS_NEXT[0],
@@ -68,7 +65,7 @@ export const LOOP_LAYERS: readonly LoopLayer[] = [
   },
   {
     id: "robotics",
-    heading: "Layer Two — Physical AI / Robotics",
+    heading: "Physical AI / Robotics",
     title: "Physical AI / Robotics",
     feeds: "robotics-evaluation-to-governance",
     feedsNext: FEEDS_NEXT[1],
@@ -77,7 +74,7 @@ export const LOOP_LAYERS: readonly LoopLayer[] = [
   },
   {
     id: "governance",
-    heading: "Layer Three — Telemetry / Governance",
+    heading: "Telemetry / Governance",
     title: "Telemetry / Governance",
     feeds: "governance-retention-to-next-run",
     feedsNext: FEEDS_NEXT[2],

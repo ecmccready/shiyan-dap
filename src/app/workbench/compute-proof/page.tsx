@@ -44,7 +44,7 @@ export default function ComputeProofPage() {
         </p>
       </header>
 
-      <LoopStrip here="silicon" note="The measured proof table on this page is inside Layer One." />
+      <LoopStrip here="silicon" note="The measured proof table on this page is semiconductor and FPGA verification." />
 
       <section className="border border-zinc-700 rounded-lg p-5 space-y-4">
         <h2 className="text-xl font-semibold">Declared workload</h2>

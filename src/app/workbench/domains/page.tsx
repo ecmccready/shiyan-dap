@@ -35,7 +35,7 @@ export default function DomainsPage() {
           <Link className="underline" href="/workbench">Safety plant</Link>
           <Link className="underline" href="/workbench/diagnostic">Diagnostic reading</Link>
           <Link className="underline" href="/workbench/diagnostic/reference">Evidence-gate reference</Link>
-          <Link className="underline" href="/saas/engine">Engine layer</Link>
+          <Link className="underline" href="/saas/engine">Engine</Link>
         </nav>
       </main>
     </div>

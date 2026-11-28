@@ -524,7 +524,7 @@ export function medicareEscTarget(helpOpen: unknown, toastCount: unknown, packsO
   return typeof toastCount === "number" && toastCount > 0 ? "toasts" : null;
 }
 
-/** Esc priority, one layer per press: cheat sheet → Packs ▴ → Jumps ▴ → top toasts. */
+/** Esc priority, one step per press: cheat sheet → Packs ▴ → Jumps ▴ → top toasts. */
 export const MEDICARE_ESC_ORDER = ["help", "packs", "jumps", "toasts"] as const;
 /** Pure: toast text when Esc collapses Packs/Jumps. Never throws. */
 export function medicareEscToast(t: unknown): string | null { return t === "packs" ? "Packs \u25be hidden (Esc)" : t === "jumps" ? "Jumps \u25be hidden (Esc)" : null; }

@@ -25,7 +25,7 @@ export default function AssessPage() {
             The supported FPGA target is the ECP5 Versa (LFE5UM-45F) only.
           </p>
         </header>
-        <LoopStrip here="silicon" note="Stage 01 Discover is inside Layer One." />
+        <LoopStrip here="silicon" note="Stage 01 Discover is semiconductor and FPGA verification." />
         <section className="space-y-2 text-sm text-zinc-300">
           <h2 className="text-lg font-semibold text-white">Bring</h2>
           <ul className="list-disc space-y-1 pl-5">

@@ -13,7 +13,7 @@ export default function NetworkPage() {
         <p className="text-xs uppercase tracking-[0.18em] text-emerald-400">{NETWORK.id} · {NETWORK.version}</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Actor network</h1>
         <p className="mt-3 text-sm leading-6 text-zinc-400">
-          Human, technical, and evidence actors, plus documented relationships. This layer informs A. It does not override permissions, the safety gate, or the evidence required to claim improvement.
+          Human, technical, and evidence actors, plus documented relationships. This network informs A. It does not override permissions, the safety gate, or the evidence required to claim improvement.
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {NETWORK.actors.map((actor) => (
