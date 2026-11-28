@@ -10,13 +10,13 @@ export default function SaasPage() {
       <SiteHeader section="SaaS" />
       <main className="max-w-4xl mx-auto px-6 py-12">
         <p className="text-emerald-400 text-xs uppercase tracking-widest mb-3">
-          Second layer · MCP
+          MCP surface
         </p>
         <h1 className="text-3xl font-bold mb-3">
           Aethel Node SaaS does not own every Workbench.
         </h1>
         <p className="text-zinc-400 max-w-2xl mb-8">
-          Current MCP work is the second layer. A customer or partner can bring
+          Current MCP work is a separate surface. A customer or partner can bring
           Workbench B. Controller A stays the host. The plant stays the server.
           Safety remains the buyer-facing proof.
         </p>

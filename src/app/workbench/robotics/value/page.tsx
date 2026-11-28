@@ -42,7 +42,7 @@ export default function RoboticsValuePage() {
       <section>
         <h2 className="font-medium mb-2">Status</h2>
         <p className="text-sm">
-          Architectural direction is live. Demonstrated physical performance is not yet established. No paid pilot. No independent attestation. The claim is the reusable verification layer, not a working humanoid.
+          Architectural direction is live. Demonstrated physical performance is not yet established. No paid pilot. No independent attestation. The claim is reusable verification, not a working humanoid.
         </p>
       </section>
     </main>

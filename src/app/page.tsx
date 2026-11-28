@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import RecursiveLoop from "@/components/RecursiveLoop";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import SiteHeader from "@/components/SiteHeader";
 import { SCOPE } from "@/lib/domains/pipelines";
-import { ADVANTAGE, ADVANTAGE_LIMIT } from "@/lib/semiconductor/loop";
+import { ADVANTAGE_LIMIT, RETENTION_SENTENCE, versa } from "@/lib/semiconductor/loop";
 
 export const metadata: Metadata = {
   title: "Shiyan DAP — Compute / Silicon",
   description:
-    "Layer One leads Shiyan DAP / Aethel Node: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware.",
+    "Compute / Silicon leads Shiyan DAP / Aethel Node. Semiconductor and FPGA are the core: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware.",
 };
 
 export default function HomePage() {
@@ -18,19 +17,32 @@ export default function HomePage() {
       <main className="mx-auto max-w-5xl min-w-0 space-y-16 px-6 py-8">
         <SemiconductorDoor />
 
-        <div className="max-w-3xl space-y-3">
-          <p className="text-zinc-300">{ADVANTAGE}</p>
+        <section id="measured-improvement" className="max-w-3xl space-y-3">
+          <h2 className="text-xl font-semibold">Measured improvement</h2>
+          <p className="text-zinc-200">{RETENTION_SENTENCE}</p>
           <p className="text-sm text-zinc-500">{ADVANTAGE_LIMIT}</p>
-          <p className="text-zinc-400">
+          <p className="text-sm text-zinc-400">
             Aethel Node is built to bridge the gap between silicon performance and real-world physical autonomy.
-            Layers Two and Three carry that bridge in the loop below. They are not headline peers on this page.
+            Physical AI / Robotics and Telemetry / Governance are reached from the domain selector. They are not the headline of this page.
           </p>
-        </div>
-
-        <RecursiveLoop />
+          <p className="text-sm text-zinc-400">
+            Status: implemented, routed and simulated. Bit-exact. Status: bitstream ready, awaiting physical board. Power: {versa.power}. Not yet physically validated.
+            Becoming the next place-and-route baseline is a design rule, not an automatic rewrite.
+            Design rule. Nothing writes a bitstream measurement into a robotics policy.
+          </p>
+          <p data-robotics-note className="text-sm text-zinc-400">
+            Status: synthetic. No field metric. Real robot control remains outside the engine.
+            Next-run reuse of these fixtures is planned. Next-run reuse is planned.
+            Design rule. A synthetic policy result does not open a commercial charge.
+          </p>
+          <p className="text-sm text-zinc-400">
+            Status: implemented for the Level 4 plant. Link only. The plant is not modified.
+            Payment follows measured proof. Medicare intelligence is a public-data fixture. No PHI. Not a clinical claim.
+          </p>
+        </section>
 
         <p className="max-w-3xl text-sm text-zinc-400">
-          <span className="text-zinc-300">Domain selector.</span> Layer Two — Physical AI / Robotics and Layer Three — Telemetry / Governance are reached from the header selector, then Medicare intelligence. Global Misdiagnosis, the ACA reference market, and AI pipelines stay in that selector. They are not the headline of this page.
+          <span className="text-zinc-300">Domain selector.</span> Physical AI / Robotics and Telemetry / Governance are reached from the header selector, then Medicare intelligence. Global Misdiagnosis, the ACA reference market, and AI pipelines stay in that selector. They are not the headline of this page.
         </p>
 
         <p className="text-sm text-zinc-400">{SCOPE}</p>

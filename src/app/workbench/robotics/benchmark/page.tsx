@@ -45,7 +45,7 @@ export default function RoboticsBenchmarkPage() {
     <main className="p-6 max-w-4xl mx-auto">
       <h1 className="text-2xl font-semibold mb-2">Persistent Autonomy Benchmark v2</h1>
       <p className="text-sm text-neutral-500 mb-6">
-        Experimental engine underneath the protocol. Synthetic fixture today. Aethel Node is the verification and optimization layer above the policy.
+        Experimental engine underneath the protocol. Synthetic fixture today. Aethel Node is the verification and optimization above the policy.
       </p>
 
       <section className="mb-6">

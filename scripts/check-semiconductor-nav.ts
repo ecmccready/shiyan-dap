@@ -1,15 +1,14 @@
 /** TEST ONLY. Semiconductor journey pages stay free of other-domain copy, and front-door links resolve.
- * The front door (src/app/page.tsx) leads with Layer One and may name Medicare and the selector domains.
- * The Compute / Silicon layer (SemiconductorDoor) may not.
+ * The front door (src/app/page.tsx) leads with Compute / Silicon and may name Medicare and the selector domains.
+ * The Compute / Silicon lead (SemiconductorDoor) may not.
  * Run: npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-semiconductor-nav.ts
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import summary from "../fixtures/scp/versa-bitstream/summary.json";
 import { DOMAIN_GROUPS } from "../src/lib/domains/groups";
 import { JOURNEY } from "../src/lib/semiconductor/journey";
 import {
-  ADVANTAGE,
   ADVANTAGE_LIMIT,
   FEEDS_NEXT,
   LOOP_LAYERS,
@@ -83,7 +82,6 @@ for (const stage of JOURNEY) {
 
 const hrefs = new Set<string>();
 const loopSources = [
-  "src/components/RecursiveLoop.tsx",
   "src/components/LoopStrip.tsx",
   "src/lib/semiconductor/loop.ts",
 ];
@@ -107,21 +105,19 @@ const readme = read("README.md");
 check("bridge language on the front door", front.includes(bridge));
 check("bridge language in the README", readme.includes(bridge));
 check("front door h1 is Compute / Silicon", /<h1[^>]*>\s*Compute \/ Silicon\s*<\/h1>/.test(door));
-check("Layer One is the first content section",
+check("Compute / Silicon is the first content section",
   /<main[^>]*>\s*<SemiconductorDoor\s*\/>/.test(front)
-  && front.indexOf("<SemiconductorDoor") < front.indexOf("<RecursiveLoop"));
-check("Compute / Silicon layer is present", door.includes("Compute / Silicon") && door.includes('data-front-door-layer="compute-silicon"'));
+  && door.includes('data-silicon="compute-silicon"')
+  && door.includes("Semiconductor / FPGA"));
 check("moat sentence on the door", door.includes("software → virtualware → hardware"));
 check("moat sentence in the README", readme.includes("software → virtualware → hardware"));
 check("moat sits above the reference card",
   door.indexOf("software → virtualware → hardware") >= 0
   && door.indexOf("software → virtualware → hardware") < door.indexOf("data-reference-card"));
-check("layers two and three are not homepage headline sections",
-  !front.includes('data-front-door-layer="physical-ai-robotics"')
-  && !front.includes('data-front-door-layer="telemetry-governance"')
-  && !/<h[12][^>]*>\s*Physical AI \/ Robotics\s*<\/h[12]>/.test(front)
+check("robotics and governance are not homepage headlines",
+  !/<h[12][^>]*>\s*Physical AI \/ Robotics\s*<\/h[12]>/.test(front)
   && !/<h[12][^>]*>\s*Telemetry \/ Governance\s*<\/h[12]>/.test(front));
-check("README names the three layers",
+check("README names silicon, robotics, and governance",
   readme.includes("Compute / Silicon") && readme.includes("Physical AI / Robotics") && readme.includes("Telemetry / Governance"));
 check("other domains are not a heading",
   !/<h[12][^>]*>[^<]*Misdiagnosis/.test(front) && !/<h[12][^>]*>[^<]*\bACA\b/.test(front) && !/<h[12][^>]*>[^<]*Misdiagnosis/.test(door));
@@ -185,71 +181,50 @@ for (const href of roboticsRoutes) {
 const leaked = ["0.041", "0.027", "0.018", "0.159", "0.847", "0.1612", "delta_phi"];
 check("front door does not copy robotics fixture metrics", leaked.every((token) => !front.includes(token) && !door.includes(token)));
 
-const full = read("src/components/RecursiveLoop.tsx");
 const strip = read("src/components/LoopStrip.tsx");
 const loopLib = read("src/lib/semiconductor/loop.ts");
 const headings = [
-  "Layer One — Compute / Silicon",
-  "Layer Two — Physical AI / Robotics",
-  "Layer Three — Telemetry / Governance",
+  "Compute / Silicon",
+  "Physical AI / Robotics",
+  "Telemetry / Governance",
 ];
 
-check("three layer headings",
+check("step names have no numbering",
   /<h1[^>]*>\s*Compute \/ Silicon\s*<\/h1>/.test(door)
-  && LOOP_LAYERS.every((layer, i) => layer.heading === headings[i]));
-check("front door renders the recursive loop", front.includes("<RecursiveLoop"));
-check("loop section marker", full.includes("data-recursive-loop") && full.includes('id="convergence-loop"'));
-check("three feeds-next steps",
-  LOOP_LAYERS.length === 3
-  && FEEDS_NEXT.length === 3
-  && LOOP_LAYERS.every((layer, i) => layer.feedsNext === FEEDS_NEXT[i])
-  && FEEDS_NEXT.every((line) => readme.includes(line) && loopLib.includes(line))
-  && full.includes("data-feeds-next={silicon.feeds}")
-  && full.includes("data-feeds-next={robotics.feeds}")
-  && full.includes("data-feeds-next={governance.feeds}")
-  && strip.includes("data-feeds-next={layer.feeds}"));
+  && LOOP_LAYERS.every((step, i) => step.heading === headings[i]));
+check("homepage has no numbered loop component", !front.includes("<RecursiveLoop") && !front.includes('id="convergence-loop"'));
+check("feed sentences stay in the README",
+  FEEDS_NEXT.length === 3
+  && LOOP_LAYERS.every((step, i) => step.feedsNext === FEEDS_NEXT[i])
+  && FEEDS_NEXT.every((line) => readme.includes(line) && loopLib.includes(line)));
 check("feed ids",
-  LOOP_LAYERS.map((layer) => layer.feeds).join(",")
+  LOOP_LAYERS.map((step) => step.feeds).join(",")
   === "silicon-evidence-to-robotics,robotics-evaluation-to-governance,governance-retention-to-next-run");
 check("retention/baseline sentence",
   RETENTION_SENTENCE === "Qualifying results are retained and become the baseline for the next run."
   && readme.includes(RETENTION_SENTENCE)
   && loopLib.includes(RETENTION_SENTENCE)
-  && full.includes("{RETENTION_SENTENCE}")
+  && front.includes("{RETENTION_SENTENCE}")
   && strip.includes("{RETENTION_SENTENCE}"));
-check("convergence to emergence",
-  ADVANTAGE.includes("convergence to emergence")
-  && /convergence to emergence/i.test(readme)
-  && /convergence to emergence/i.test(full)
-  && front.includes("{ADVANTAGE}")
-  && full.includes("{ADVANTAGE}")
-  && strip.includes("{ADVANTAGE}"));
+const homeText = `${front}\n${door}`;
+check("homepage has no convergence to emergence", !/convergence to emergence/i.test(homeText) && !/convergence to emergence/i.test(readme));
+check("homepage has no arrow header",
+  !homeText.includes("→ next baseline")
+  && !/Compute \/ Silicon →/.test(homeText)
+  && !/Physical AI \/ Robotics →/.test(homeText));
 check("advantage limit is on the door and in the README",
-  front.includes("{ADVANTAGE_LIMIT}") && readme.includes(ADVANTAGE_LIMIT) && full.includes("{ADVANTAGE_LIMIT}"));
-check("loop headings render", full.includes("{silicon.heading}") && strip.includes("{layer.heading}"));
+  front.includes("{ADVANTAGE_LIMIT}") && readme.includes(ADVANTAGE_LIMIT) && strip.includes("{ADVANTAGE_LIMIT}"));
 
-const govAt = full.indexOf('data-loop-layer="governance"');
-const govEnd = full.indexOf("</ol>", govAt);
-const governanceStep = govAt >= 0 && govEnd > govAt ? full.slice(govAt, govEnd) : "";
-check("Medicare link in Layer Three", governanceStep.includes('href="/workbench/medicare"'));
-check("Medicare link in the loop governance step", governanceStep.includes('href="/workbench/medicare"'));
+check("Medicare stays in the governance menu", groupsText.includes('href: "/workbench/medicare"'));
 
-const robAt = full.indexOf('data-loop-layer="robotics"');
-const robEnd = full.indexOf('data-loop-layer="governance"');
-check("robotics layer is before governance", robAt >= 0 && robEnd > robAt);
-const loopRobotics = robAt >= 0 && robEnd > robAt ? full.slice(robAt, robEnd) : "";
-const loopRoboticsText = visibleText(loopRobotics);
+const robAt = front.indexOf("data-robotics-note");
+const robEnd = front.indexOf("</p>", robAt);
+const roboticsNote = robAt >= 0 && robEnd > robAt ? front.slice(robAt, robEnd) : "";
+const roboticsText = visibleText(roboticsNote);
 check("robotics copy has no digits unless fixture-derived and labeled synthetic",
-  roboticsDigitsOk(loopRobotics, loopRoboticsText),
-  loopRoboticsText.replace(/\s+/g, " ").trim());
-check("robotics layer is labeled synthetic", /synthetic/i.test(loopRoboticsText));
-const roboticsHrefs = [...loopRobotics.matchAll(/href="(\/[^"]+)"/g)].map((m) => m[1]!);
-check("robotics layer links the existing routes",
-  roboticsRoutes.every((href) => roboticsHrefs.includes(href))
-  && roboticsHrefs.every((href) => roboticsRoutes.includes(href)));
-check("loop robotics step has no digits unless fixture-derived and labeled synthetic",
-  roboticsDigitsOk(loopRobotics, loopRoboticsText),
-  loopRoboticsText.replace(/\s+/g, " ").trim());
+  roboticsDigitsOk(roboticsNote, roboticsText),
+  roboticsText.replace(/\s+/g, " ").trim());
+check("robotics note is labeled synthetic", /synthetic/i.test(roboticsText));
 
 const stripPages = [
   "src/app/assess/page.tsx",
@@ -264,7 +239,7 @@ for (const rel of stripPages) {
   check(`${rel} places this step in the loop`, text.includes("<LoopStrip") && text.includes('here="silicon"'));
 }
 check("loop strip has no other-domain terms", !forbidden.test(strip) && !forbidden.test(loopLib));
-check("strip names where this step sits", strip.includes("Where this step sits in the loop"));
+check("strip names where this step sits", strip.includes("Where this step sits"));
 
 check("loop figures match the fixture",
   versa.shownFmax === summary.fmax_mhz_median.toFixed(2)
@@ -275,10 +250,10 @@ check("loop figures match the fixture",
   && versa.seeds === summary.seeds.length
   && versa.power === summary.power);
 check("loop sources do not hardcode the reference numbers",
-  hardcoded.every((token) => !full.includes(token) && !strip.includes(token) && !loopLib.includes(token)),
-  hardcoded.filter((token) => full.includes(token) || strip.includes(token) || loopLib.includes(token)).join(", "));
-check("loop renders the derived figures",
-  full.includes("versa.shownFmax") && full.includes("versa.shownPct") && full.includes("versa.power") && strip.includes("versa.power"));
+  hardcoded.every((token) => !strip.includes(token) && !loopLib.includes(token) && !front.includes(token)),
+  hardcoded.filter((token) => strip.includes(token) || loopLib.includes(token) || front.includes(token)).join(", "));
+check("derived figures render from the fixture",
+  door.includes("{shownFmax}") && door.includes("{shownPct}") && front.includes("versa.power") && strip.includes("versa.power"));
 
 const qualified = [frontDoor, silicon, ...loopSources, "README.md", ...journeyPages];
 const unqualified: string[] = [];
@@ -302,13 +277,13 @@ const honesty = [
   "Becoming the next place-and-route baseline is a design rule, not an automatic rewrite.",
   "Next-run reuse is planned.",
 ];
-for (const line of honesty) check(`honesty label: ${line}`, full.includes(line));
+for (const line of honesty) check(`honesty label: ${line}`, front.includes(line));
 
 const dropdownLabels = DOMAIN_GROUPS.map((g) => g.label);
 check("dropdown group order",
   dropdownLabels.join(" | ") === [
-    "Layer Two — Physical AI / Robotics",
-    "Layer Three — Telemetry / Governance",
+    "Physical AI / Robotics",
+    "Telemetry / Governance",
     "Medicare intelligence",
     "Global Misdiagnosis",
     "ACA reference",
@@ -391,6 +366,35 @@ for (const item of DOMAIN_GROUPS.flatMap((g) => g.items)) {
   if (!existsSync(join(root, file))) missingRoutes.push(`${item.href} -> ${file}`);
 }
 check("dropdown routes exist", missingRoutes.length === 0, missingRoutes.join("\n"));
+const statusItems = DOMAIN_GROUPS.flatMap((g) => g.items).filter((i) => i.href === "/workbench/status");
+check("status route is listed once, under governance",
+  statusItems.length === 1
+  && DOMAIN_GROUPS.find((g) => g.items.some((i) => i.href === "/workbench/status"))?.label === "Telemetry / Governance");
+
+/** Whole-word "layer", any case. Internal hits that cannot be reworded go here with a reason. */
+const LAYER_ALLOWLIST: Record<string, string> = {
+  "src/lib/level4/roe-lookback.ts": "Two Esc-stack comments say layer. check-autonomous-recovery forbids any diff under src/lib/level4, so those comments stay.",
+};
+const layerWord = /\bLayer\b/i;
+function walk(rel: string): string[] {
+  const abs = join(root, rel);
+  if (!statSync(abs).isDirectory()) return [rel];
+  const out: string[] = [];
+  for (const name of readdirSync(abs)) {
+    const child = `${rel}/${name}`;
+    if (statSync(join(root, child)).isDirectory()) out.push(...walk(child));
+    else out.push(child);
+  }
+  return out;
+}
+const layerHits: string[] = [];
+for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/lib"), "README.md"]) {
+  if (LAYER_ALLOWLIST[rel]) continue;
+  read(rel).split("\n").forEach((line, i) => {
+    if (layerWord.test(line)) layerHits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 180)}`);
+  });
+}
+check("no whole-word Layer in user-facing surfaces", layerHits.length === 0, layerHits.join("\n"));
 
 if (failed) process.exit(1);
 console.log(`PASS check-semiconductor-nav (${n} checks)`);

@@ -20,7 +20,7 @@ function scoreDisagreement(a: ModelResponse, b: ModelResponse): number {
 }
 
 /**
- * Grok Bot routing layer
+ * Grok Bot routing
  * Fast path: Grok only (user is waiting)
  * Deep path: Grok + Hy4 in parallel (background refinement)
  */
