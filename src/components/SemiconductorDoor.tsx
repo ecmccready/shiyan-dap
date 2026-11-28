@@ -30,13 +30,13 @@ const shownFmax = exactFmax.toFixed(2);
 
 const stage = "min-w-0 break-words rounded-xl border border-zinc-800 p-4";
 
-/** Layer One of the front door. Numbers come from the Versa summary fixture. */
+/** Semiconductor / FPGA lead of the front door. Numbers come from the Versa summary fixture. */
 export default function SemiconductorDoor() {
   return (
     <section id="compute-silicon" data-front-door-layer="compute-silicon" className="scroll-mt-8 space-y-8">
       <div className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Layer One · Shiyan DAP · Aethel Node</p>
-        <h1 className="text-4xl font-bold tracking-tight">Compute / Silicon</h1>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Core · Shiyan DAP · Aethel Node</p>
+        <h1 className="text-4xl font-bold tracking-tight">Semiconductor / FPGA</h1>
         <p className="text-lg text-zinc-200">4D-SCP hybrid (v0.1.30 / v0.1.31 Versa).</p>
         <p className="max-w-3xl text-zinc-300" data-moat="software-virtualware-hardware">
           The moat is software → virtualware → hardware.
@@ -128,7 +128,7 @@ export default function SemiconductorDoor() {
       </p>
       <p className="text-sm text-zinc-500">
         <a className="text-emerald-400 underline" href="#convergence-loop">Where this step sits in the loop</a>
-        : Layer One. Measured silicon evidence feeds robotics policy evaluation. That feed is a design rule.
+        : Semiconductor / FPGA. Measured silicon evidence feeds robotics policy evaluation. That feed is a design rule.
       </p>
 
       <div className="grid gap-3 sm:grid-cols-5">

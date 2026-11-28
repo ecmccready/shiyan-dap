@@ -6,15 +6,15 @@ import { SCOPE } from "@/lib/domains/pipelines";
 import { ADVANTAGE, ADVANTAGE_LIMIT } from "@/lib/semiconductor/loop";
 
 export const metadata: Metadata = {
-  title: "Shiyan DAP — Compute / Silicon",
+  title: "Shiyan DAP — Semiconductor / FPGA",
   description:
-    "Layer One leads Shiyan DAP / Aethel Node: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware.",
+    "Semiconductor / FPGA leads Shiyan DAP / Aethel Node: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware.",
 };
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-black text-white">
-      <SiteHeader brand="Shiyan DAP" section="Compute / Silicon" />
+      <SiteHeader brand="Shiyan DAP" section="Semiconductor / FPGA" />
       <main className="mx-auto max-w-5xl min-w-0 space-y-16 px-6 py-8">
         <SemiconductorDoor />
 
@@ -23,14 +23,14 @@ export default function HomePage() {
           <p className="text-sm text-zinc-500">{ADVANTAGE_LIMIT}</p>
           <p className="text-zinc-400">
             Aethel Node is built to bridge the gap between silicon performance and real-world physical autonomy.
-            Layers Two and Three carry that bridge in the loop below. They are not headline peers on this page.
+            Physical AI / Robotics and Telemetry / Governance carry that bridge in the loop below. They are not the headline of this page.
           </p>
         </div>
 
         <RecursiveLoop />
 
         <p className="max-w-3xl text-sm text-zinc-400">
-          <span className="text-zinc-300">Domain selector.</span> Layer Two — Physical AI / Robotics and Layer Three — Telemetry / Governance are reached from the header selector, then Medicare intelligence. Global Misdiagnosis, the ACA reference market, and AI pipelines stay in that selector. They are not the headline of this page.
+          <span className="text-zinc-300">Domain selector.</span> Physical AI / Robotics and Telemetry / Governance are reached from the header selector, then Medicare intelligence. Global Misdiagnosis, the ACA reference market, and AI pipelines stay in that selector. They are not the headline of this page.
         </p>
 
         <p className="text-sm text-zinc-400">{SCOPE}</p>

@@ -14,8 +14,8 @@ import type { ExperienceEntry } from "@/lib/level4/experience-client";
 import { isReusable } from "@/lib/level4/durable-self";
 
 export type DomainGroupName =
-  | "Layer Two — Physical AI / Robotics"
-  | "Layer Three — Telemetry / Governance"
+  | "Physical AI / Robotics"
+  | "Telemetry / Governance"
   | "Medicare intelligence"
   | "Global Misdiagnosis"
   | "ACA reference"

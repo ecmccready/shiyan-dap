@@ -1,9 +1,9 @@
 /** TEST ONLY. Semiconductor journey pages stay free of other-domain copy, and front-door links resolve.
- * The front door (src/app/page.tsx) leads with Layer One and may name Medicare and the selector domains.
+ * The front door (src/app/page.tsx) leads with Semiconductor / FPGA and may name Medicare and the selector domains.
  * The Compute / Silicon layer (SemiconductorDoor) may not.
  * Run: npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-semiconductor-nav.ts
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import summary from "../fixtures/scp/versa-bitstream/summary.json";
 import { DOMAIN_GROUPS } from "../src/lib/domains/groups";
@@ -106,23 +106,24 @@ const readme = read("README.md");
 
 check("bridge language on the front door", front.includes(bridge));
 check("bridge language in the README", readme.includes(bridge));
-check("front door h1 is Compute / Silicon", /<h1[^>]*>\s*Compute \/ Silicon\s*<\/h1>/.test(door));
-check("Layer One is the first content section",
+check("front door h1 is Semiconductor / FPGA", /<h1[^>]*>\s*Semiconductor \/ FPGA\s*<\/h1>/.test(door));
+check("semiconductor is the first content section",
   /<main[^>]*>\s*<SemiconductorDoor\s*\/>/.test(front)
-  && front.indexOf("<SemiconductorDoor") < front.indexOf("<RecursiveLoop"));
-check("Compute / Silicon layer is present", door.includes("Compute / Silicon") && door.includes('data-front-door-layer="compute-silicon"'));
+  && front.indexOf("<SemiconductorDoor") < front.indexOf("<RecursiveLoop")
+  && door.includes('data-front-door-layer="compute-silicon"')
+  && door.includes("Semiconductor / FPGA"));
 check("moat sentence on the door", door.includes("software → virtualware → hardware"));
 check("moat sentence in the README", readme.includes("software → virtualware → hardware"));
 check("moat sits above the reference card",
   door.indexOf("software → virtualware → hardware") >= 0
   && door.indexOf("software → virtualware → hardware") < door.indexOf("data-reference-card"));
-check("layers two and three are not homepage headline sections",
+check("robotics and governance are not homepage headline sections",
   !front.includes('data-front-door-layer="physical-ai-robotics"')
   && !front.includes('data-front-door-layer="telemetry-governance"')
   && !/<h[12][^>]*>\s*Physical AI \/ Robotics\s*<\/h[12]>/.test(front)
   && !/<h[12][^>]*>\s*Telemetry \/ Governance\s*<\/h[12]>/.test(front));
-check("README names the three layers",
-  readme.includes("Compute / Silicon") && readme.includes("Physical AI / Robotics") && readme.includes("Telemetry / Governance"));
+check("README names semiconductor, robotics, and governance",
+  readme.includes("Semiconductor / FPGA") && readme.includes("Physical AI / Robotics") && readme.includes("Telemetry / Governance"));
 check("other domains are not a heading",
   !/<h[12][^>]*>[^<]*Misdiagnosis/.test(front) && !/<h[12][^>]*>[^<]*\bACA\b/.test(front) && !/<h[12][^>]*>[^<]*Misdiagnosis/.test(door));
 
@@ -189,13 +190,13 @@ const full = read("src/components/RecursiveLoop.tsx");
 const strip = read("src/components/LoopStrip.tsx");
 const loopLib = read("src/lib/semiconductor/loop.ts");
 const headings = [
-  "Layer One — Compute / Silicon",
-  "Layer Two — Physical AI / Robotics",
-  "Layer Three — Telemetry / Governance",
+  "Semiconductor / FPGA",
+  "Physical AI / Robotics",
+  "Telemetry / Governance",
 ];
 
-check("three layer headings",
-  /<h1[^>]*>\s*Compute \/ Silicon\s*<\/h1>/.test(door)
+check("loop step headings",
+  /<h1[^>]*>\s*Semiconductor \/ FPGA\s*<\/h1>/.test(door)
   && LOOP_LAYERS.every((layer, i) => layer.heading === headings[i]));
 check("front door renders the recursive loop", front.includes("<RecursiveLoop"));
 check("loop section marker", full.includes("data-recursive-loop") && full.includes('id="convergence-loop"'));
@@ -231,7 +232,7 @@ check("loop headings render", full.includes("{silicon.heading}") && strip.includ
 const govAt = full.indexOf('data-loop-layer="governance"');
 const govEnd = full.indexOf("</ol>", govAt);
 const governanceStep = govAt >= 0 && govEnd > govAt ? full.slice(govAt, govEnd) : "";
-check("Medicare link in Layer Three", governanceStep.includes('href="/workbench/medicare"'));
+check("Medicare link in governance", governanceStep.includes('href="/workbench/medicare"'));
 check("Medicare link in the loop governance step", governanceStep.includes('href="/workbench/medicare"'));
 
 const robAt = full.indexOf('data-loop-layer="robotics"');
@@ -307,8 +308,8 @@ for (const line of honesty) check(`honesty label: ${line}`, full.includes(line))
 const dropdownLabels = DOMAIN_GROUPS.map((g) => g.label);
 check("dropdown group order",
   dropdownLabels.join(" | ") === [
-    "Layer Two — Physical AI / Robotics",
-    "Layer Three — Telemetry / Governance",
+    "Physical AI / Robotics",
+    "Telemetry / Governance",
     "Medicare intelligence",
     "Global Misdiagnosis",
     "ACA reference",
@@ -391,6 +392,31 @@ for (const item of DOMAIN_GROUPS.flatMap((g) => g.items)) {
   if (!existsSync(join(root, file))) missingRoutes.push(`${item.href} -> ${file}`);
 }
 check("dropdown routes exist", missingRoutes.length === 0, missingRoutes.join("\n"));
+const statusItems = DOMAIN_GROUPS.flatMap((g) => g.items).filter((i) => i.href === "/workbench/status");
+check("status route is listed once, under governance",
+  statusItems.length === 1
+  && DOMAIN_GROUPS.find((g) => g.items.some((i) => i.href === "/workbench/status"))?.label === "Telemetry / Governance");
+
+const layerTerm = /\blayers?\s*(?:one|two|three|[123])\b|three[-\s]layers?\b/i;
+function walk(rel: string): string[] {
+  const abs = join(root, rel);
+  if (!statSync(abs).isDirectory()) return [rel];
+  const out: string[] = [];
+  for (const name of readdirSync(abs)) {
+    const child = `${rel}/${name}`;
+    if (statSync(join(root, child)).isDirectory()) out.push(...walk(child));
+    else out.push(child);
+  }
+  return out;
+}
+const layerHits: string[] = [];
+for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/lib"), "README.md"]) {
+  const lines = read(rel).split("\n");
+  lines.forEach((line, i) => {
+    if (layerTerm.test(line)) layerHits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 180)}`);
+  });
+}
+check("no Layer One/Two/Three or Layer 1/2/3 in user-facing surfaces", layerHits.length === 0, layerHits.join("\n"));
 
 if (failed) process.exit(1);
 console.log(`PASS check-semiconductor-nav (${n} checks)`);

@@ -30,8 +30,8 @@ const find = (g: ReturnType<typeof rankDomainGroups>, label: string) => items(g)
 // 1. No data: static order, four groups, no annotations.
 const empty = rankDomainGroups(DOMAIN_GROUPS, []);
 assert.deepEqual(empty.map((g) => g.label), [
-  "Layer Two — Physical AI / Robotics",
-  "Layer Three — Telemetry / Governance",
+  "Physical AI / Robotics",
+  "Telemetry / Governance",
   "Medicare intelligence",
   "Global Misdiagnosis",
   "ACA reference",
@@ -47,7 +47,7 @@ console.log("no records     -> static order, no annotation");
 const list = [...run("run_a")];
 const ranked = rankDomainGroups(DOMAIN_GROUPS, list);
 assert.equal(find(ranked, "Level 4 run").phi, phi);
-const gov = ranked.find((g) => g.label === "Layer Three — Telemetry / Governance")!;
+const gov = ranked.find((g) => g.label === "Telemetry / Governance")!;
 assert.equal(gov.items[0].label, "Level 4 run");
 assert.equal(gov.items[1].label, "Reference Data Ledger");
 const ai = ranked.find((g) => g.label === "AI / Computational workloads")!;

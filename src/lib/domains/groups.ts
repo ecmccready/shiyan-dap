@@ -1,14 +1,15 @@
 import type { DomainGroup } from "./experience-rank";
 
 /**
- * Domain selector. The front door leads with Layer One — Compute / Silicon.
- * This menu starts at Layer Two. Every previous route is still listed.
+ * Domain selector. The front door leads with Semiconductor / FPGA.
+ * This menu starts at Physical AI / Robotics. Every previous route is still listed.
+ * /workbench/status is listed once, under Telemetry / Governance.
  * ACA reference and International healthcare have no route and are marked planned.
  * Each domain keeps its own inputs, rules, agents, measurements, and evidence format.
  */
 export const DOMAIN_GROUPS: DomainGroup[] = [
   {
-    label: "Layer Two — Physical AI / Robotics",
+    label: "Physical AI / Robotics",
     items: [
       { label: "Long-horizon robotics policies", href: "/workbench/robotics" },
       { label: "Robotics benchmark", href: "/workbench/robotics/benchmark" },
@@ -18,7 +19,7 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
     ],
   },
   {
-    label: "Layer Three — Telemetry / Governance",
+    label: "Telemetry / Governance",
     items: [
       { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
       { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
@@ -62,7 +63,6 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
       { label: "Workbench execution", href: "/workbench/execute" },
       { label: "Human disposition", href: "/workbench/review" },
       { label: "Conversion", href: "/workbench/convert" },
-      { label: "Engine status", href: "/workbench/status" },
       { label: "Founder Reference Flywheel", href: "/workbench/flywheel" },
       { label: "Live telemetry", href: "/api/v1/telemetry" },
       { label: "Drift review", href: "/api/v1/telemetry" },

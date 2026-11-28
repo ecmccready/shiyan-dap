@@ -1,5 +1,5 @@
 /**
- * Customer-facing copy and fixture-derived figures for the three-layer loop.
+ * Customer-facing copy and fixture-derived figures for the measured-improvement loop.
  * Displayed silicon numbers are computed from the Versa summary. Do not hardcode them.
  * 4D-SCP RTL is not imported here.
  */
@@ -59,8 +59,8 @@ export type LoopLayer = {
 export const LOOP_LAYERS: readonly LoopLayer[] = [
   {
     id: "silicon",
-    heading: "Layer One — Compute / Silicon",
-    title: "Compute / Silicon",
+    heading: "Semiconductor / FPGA",
+    title: "Semiconductor / FPGA",
     feeds: "silicon-evidence-to-robotics",
     feedsNext: FEEDS_NEXT[0],
     href: "/workbench/compute-proof",
@@ -68,7 +68,7 @@ export const LOOP_LAYERS: readonly LoopLayer[] = [
   },
   {
     id: "robotics",
-    heading: "Layer Two — Physical AI / Robotics",
+    heading: "Physical AI / Robotics",
     title: "Physical AI / Robotics",
     feeds: "robotics-evaluation-to-governance",
     feedsNext: FEEDS_NEXT[1],
@@ -77,7 +77,7 @@ export const LOOP_LAYERS: readonly LoopLayer[] = [
   },
   {
     id: "governance",
-    heading: "Layer Three — Telemetry / Governance",
+    heading: "Telemetry / Governance",
     title: "Telemetry / Governance",
     feeds: "governance-retention-to-next-run",
     feedsNext: FEEDS_NEXT[2],

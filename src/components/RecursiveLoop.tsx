@@ -16,7 +16,7 @@ import {
 const card = "flex h-full min-w-0 flex-col break-words rounded-2xl border border-zinc-800 p-4";
 const linkClass = "text-emerald-400 underline";
 
-/** Inspectable three-layer loop for the Physical AI front door. */
+/** Inspectable measured-improvement loop for the front door. */
 export default function RecursiveLoop() {
   const silicon = LOOP_LAYERS[0]!;
   const robotics = LOOP_LAYERS[1]!;
@@ -31,10 +31,10 @@ export default function RecursiveLoop() {
       </div>
 
       <p className="text-sm text-emerald-400">
-        Compute / Silicon → Physical AI / Robotics → Telemetry / Governance → next baseline
+        Semiconductor / FPGA → Physical AI / Robotics → Telemetry / Governance → next baseline
       </p>
 
-      <ol aria-label="Each layer feeds the next" className="grid list-none gap-4 p-0 md:grid-cols-3">
+      <ol aria-label="Each step feeds the next" className="grid list-none gap-4 p-0 md:grid-cols-3">
         <li data-feeds-next={silicon.feeds} data-loop-layer="silicon" className={card}>
           <h3 className="text-lg font-semibold">{silicon.heading}</h3>
           <p className="mt-2 text-sm text-zinc-400">
