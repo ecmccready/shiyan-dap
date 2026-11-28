@@ -405,6 +405,14 @@ for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/l
   });
 }
 check("no whole-word Layer in user-facing surfaces", layerHits.length === 0, layerHits.join("\n"));
+const headlinePhrase = /not the headline/i;
+const headlineHits: string[] = [];
+for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/lib"), "README.md"]) {
+  read(rel).split("\n").forEach((line, i) => {
+    if (headlinePhrase.test(line)) headlineHits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 180)}`);
+  });
+}
+check("no 'not the headline' in user-facing surfaces", headlineHits.length === 0, headlineHits.join("\n"));
 
 if (failed) process.exit(1);
 console.log(`PASS check-semiconductor-nav (${n} checks)`);

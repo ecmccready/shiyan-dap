@@ -24,7 +24,6 @@ export default function HomePage() {
           <p className="text-sm text-zinc-500">{ADVANTAGE_LIMIT}</p>
           <p className="text-sm text-zinc-400">
             Aethel Node is built to bridge the gap between silicon performance and real-world physical autonomy.
-            Physical AI / Robotics and Telemetry / Governance are not the headline of this page.
           </p>
           <p className="text-sm text-zinc-400">
             Status: implemented, routed and simulated. Bit-exact. Status: bitstream ready, awaiting physical board. Power: {versa.power}. Not yet physically validated.
