@@ -159,20 +159,8 @@ check("fixture routes are 5/5", routed === 5 && summary.seeds.length === 5);
 check("fixture power is needs real board", summary.power === "needs real board");
 
 const groupsText = read("src/lib/domains/groups.ts");
-const requiredHrefs = [
-  ["/assess", door],
-  ["/workbench/compute-proof", door],
-  ["/workbench/reference-ledger", door],
-  ["/workbench/medicare", groupsText],
-  ["/workbench/offer", groupsText],
-  ["/workbench/pilot", groupsText],
-  ["/workbench/autonomous", groupsText],
-  ["/workbench/proof", groupsText],
-  ["/workbench/evidence", groupsText],
-] as const;
-for (const [href, source] of requiredHrefs) {
-  const needle = source === groupsText ? `href: "${href}"` : `href="${href}"`;
-  check(`links ${href}`, source.includes(needle));
+for (const href of ["/assess", "/workbench/compute-proof", "/workbench/reference-ledger"] as const) {
+  check(`links ${href}`, door.includes(`href="${href}"`));
 }
 for (const href of roboticsRoutes) {
   const file = `src/app${href}/page.tsx`;
@@ -215,7 +203,13 @@ check("homepage has no arrow header",
 check("advantage limit is on the door and in the README",
   front.includes("{ADVANTAGE_LIMIT}") && readme.includes(ADVANTAGE_LIMIT) && strip.includes("{ADVANTAGE_LIMIT}"));
 
-check("Medicare stays in the governance menu", groupsText.includes('href: "/workbench/medicare"'));
+check("Medicare is not in the dropdown", !groupsText.includes('href: "/workbench/medicare"'));
+check("medicare page still exists", existsSync(join(root, "src/app/workbench/medicare/page.tsx")));
+check("front door links other workspaces once",
+  front.includes('href="/workbench"') && front.includes("Other workspaces")
+  && !front.includes("reached from the header selector")
+  && !front.includes("stay in the domain selector")
+  && !front.includes("stay in that selector"));
 
 const robAt = front.indexOf("data-robotics-note");
 const robEnd = front.indexOf("</p>", robAt);
@@ -279,65 +273,64 @@ const honesty = [
 ];
 for (const line of honesty) check(`honesty label: ${line}`, front.includes(line));
 
-const dropdownLabels = DOMAIN_GROUPS.map((g) => g.label);
-check("dropdown group order",
-  dropdownLabels.join(" | ") === [
-    "Physical AI / Robotics",
-    "Telemetry / Governance",
-    "Medicare intelligence",
-    "Global Misdiagnosis",
-    "ACA reference",
-    "AI / Computational workloads",
-    "Semiconductor / FPGA (Core)",
-    "International healthcare",
-  ].join(" | "));
-check("dropdown robotics routes",
-  DOMAIN_GROUPS[0]?.items.map((i) => i.href).join(",") === roboticsRoutes.join(","));
-check("dropdown governance routes",
-  DOMAIN_GROUPS[1]?.items.map((i) => i.href).join(",") === [
-    "/workbench/reference-ledger",
-    "/workbench/compute-proof",
-    "/workbench/autonomous",
-    "/workbench/status",
-    "/workbench/offer",
-    "/workbench/pilot",
-    "/workbench/journey",
-  ].join(","));
-check("dropdown medicare route",
-  DOMAIN_GROUPS[2]?.label === "Medicare intelligence"
-  && DOMAIN_GROUPS[2]?.items.map((i) => i.href).join(",") === "/workbench/medicare");
-check("ACA reference has no route",
-  DOMAIN_GROUPS.find((g) => g.label === "ACA reference")?.items.every((i) => i.planned === true && i.href === "") === true);
+const siliconMenu = [
+  { label: "Semiconductor / FPGA (Core)", href: "/" },
+  { label: "Workload assessment · Discover", href: "/assess" },
+  { label: "Characterize", href: "/journey/characterize" },
+  { label: "Optimize", href: "/journey/optimize" },
+  { label: "Prove", href: "/journey/prove" },
+  { label: "Deploy or hand off", href: "/journey/deploy" },
+  { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
+  { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
+] as const;
+const dropdownItems = DOMAIN_GROUPS.flatMap((g) => g.items);
+check("dropdown is the silicon list in order",
+  DOMAIN_GROUPS.map((g) => g.label).join(" | ") === "Semiconductor / FPGA (Core)"
+  && dropdownItems.map((i) => `${i.label}|${i.href}`).join(" || ") === siliconMenu.map((i) => `${i.label}|${i.href}`).join(" || "));
 
-const previousHrefs = [
-  "/",
-  "/assess",
-  "/journey/characterize",
-  "/journey/optimize",
-  "/journey/prove",
-  "/journey/deploy",
-  "/workbench/reference-ledger",
-  "/workbench/compute-proof",
-  "/workbench/acquisition",
-  "/workbench/proof",
-  "/workbench/result",
-  "/workbench/history",
-  "/workbench/conditions",
-  "/workbench/contract",
-  "/workbench/evidence",
-  "/workbench/journey",
-  "/workbench",
+const removedLabels = [
+  "Physical AI / Robotics",
+  "Telemetry / Governance",
+  "Medicare intelligence",
+  "Global Misdiagnosis",
+  "ACA reference",
+  "AI / Computational workloads",
+  "International healthcare",
+  "Long-horizon robotics policies",
+  "Level 4 run",
+  "Level 4 status",
+  "Offer",
+  "Pilot",
+  "Medicare · Public Data Intelligence",
+  "Global · misdiagnosis",
+  "ACA reference market",
+  "Marketplace",
+  "ROE · Reciprocal Optimization Engine",
+  "Acquisition agent",
+  "Proof",
+  "Metamorphic proof pack",
+  "Result",
+  "History",
+  "Five evidence conditions",
+  "Proof contract",
+  "Authoritative evidence",
+];
+const removedHrefs = [
+  ...roboticsRoutes,
   "/workbench/autonomous",
+  "/workbench/status",
+  "/workbench/offer",
+  "/workbench/pilot",
+  "/workbench/journey",
+  "/workbench/medicare",
+  "/workbench/diagnostic",
+  "/workbench/safety",
+  "/workbench/global",
+  "/workbench",
   "/workbench/marketplace",
   "/loop",
   "/workbench/loop",
   "/workbench/autonomous?roe_drive=1",
-  "/workbench/status",
-  "/workbench/robotics",
-  "/workbench/robotics/benchmark",
-  "/workbench/robotics/value",
-  "/workbench/robotics/experiment",
-  "/workbench/robotics/policies",
   "/workbench/engine",
   "/workbench/opportunity",
   "/workbench/execute",
@@ -347,29 +340,46 @@ const previousHrefs = [
   "/api/v1/telemetry",
   "/api/v1/proof",
   "/workbench/home#guided-run",
-  "/workbench/offer",
-  "/workbench/pilot",
-  "/workbench/diagnostic",
-  "/workbench/safety",
-  "/workbench/global",
-  "/workbench/medicare",
+  "/workbench/acquisition",
+  "/workbench/proof",
+  "/workbench/result",
+  "/workbench/history",
+  "/workbench/conditions",
+  "/workbench/contract",
+  "/workbench/evidence",
 ];
-const dropdownHrefs = new Set(DOMAIN_GROUPS.flatMap((g) => g.items.map((i) => i.href)));
-const dropped = previousHrefs.filter((href) => !dropdownHrefs.has(href));
-check("dropdown keeps every previous route", dropped.length === 0, dropped.join(", "));
+const liveLabels = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(dropdownItems.map((i) => i.label)));
+const liveHrefs = new Set(dropdownItems.map((i) => i.href));
+const stillListed = [
+  ...removedLabels.filter((label) => liveLabels.has(label)),
+  ...removedHrefs.filter((href) => liveHrefs.has(href)),
+];
+check("removed domains are not in the dropdown", stillListed.length === 0, stillListed.join(", "));
+check("dropdown has no planned or empty href", dropdownItems.every((i) => i.planned !== true && i.href !== ""));
+
+/** Pages and route handlers that left the menu. Query and hash stay on the page that owns them. */
+const removedPages: { href: string; file: string }[] = [
+  ...removedHrefs
+    .filter((href) => !href.startsWith("/api/"))
+    .map((href) => {
+      const path = href.split("?")[0]!.split("#")[0]!;
+      return { href, file: `src/app${path}/page.tsx` };
+    }),
+  { href: "/api/v1/telemetry", file: "src/app/api/v1/telemetry/route.ts" },
+  { href: "/api/v1/proof", file: "src/app/api/v1/proof/route.ts" },
+];
+const missingRemoved = removedPages.filter((row) => !existsSync(join(root, row.file)));
+check("removed routes still exist", missingRemoved.length === 0, missingRemoved.map((row) => `${row.href} -> ${row.file}`).join("\n"));
 
 const missingRoutes: string[] = [];
-for (const item of DOMAIN_GROUPS.flatMap((g) => g.items)) {
-  if (item.planned || item.href === "" || item.href.startsWith("/api/")) continue;
+for (const item of dropdownItems) {
   const path = item.href.split("?")[0]!.split("#")[0]!;
   const file = path === "/" ? frontDoor : `src/app${path}/page.tsx`;
   if (!existsSync(join(root, file))) missingRoutes.push(`${item.href} -> ${file}`);
 }
 check("dropdown routes exist", missingRoutes.length === 0, missingRoutes.join("\n"));
-const statusItems = DOMAIN_GROUPS.flatMap((g) => g.items).filter((i) => i.href === "/workbench/status");
-check("status route is listed once, under governance",
-  statusItems.length === 1
-  && DOMAIN_GROUPS.find((g) => g.items.some((i) => i.href === "/workbench/status"))?.label === "Telemetry / Governance");
+check("status route is not in the dropdown", !liveHrefs.has("/workbench/status"));
+check("status page still exists", existsSync(join(root, "src/app/workbench/status/page.tsx")));
 
 /** Whole-word "layer", any case. Internal hits that cannot be reworded go here with a reason. */
 const LAYER_ALLOWLIST: Record<string, string> = {
@@ -395,6 +405,14 @@ for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/l
   });
 }
 check("no whole-word Layer in user-facing surfaces", layerHits.length === 0, layerHits.join("\n"));
+const headlinePhrase = /not the headline/i;
+const headlineHits: string[] = [];
+for (const rel of [...walk("src/app"), ...walk("src/components"), ...walk("src/lib"), "README.md"]) {
+  read(rel).split("\n").forEach((line, i) => {
+    if (headlinePhrase.test(line)) headlineHits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 180)}`);
+  });
+}
+check("no 'not the headline' in user-facing surfaces", headlineHits.length === 0, headlineHits.join("\n"));
 
 if (failed) process.exit(1);
 console.log(`PASS check-semiconductor-nav (${n} checks)`);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import SiteHeader from "@/components/SiteHeader";
 import { SCOPE } from "@/lib/domains/pipelines";
@@ -23,7 +24,6 @@ export default function HomePage() {
           <p className="text-sm text-zinc-500">{ADVANTAGE_LIMIT}</p>
           <p className="text-sm text-zinc-400">
             Aethel Node is built to bridge the gap between silicon performance and real-world physical autonomy.
-            Physical AI / Robotics and Telemetry / Governance are reached from the domain selector. They are not the headline of this page.
           </p>
           <p className="text-sm text-zinc-400">
             Status: implemented, routed and simulated. Bit-exact. Status: bitstream ready, awaiting physical board. Power: {versa.power}. Not yet physically validated.
@@ -42,7 +42,8 @@ export default function HomePage() {
         </section>
 
         <p className="max-w-3xl text-sm text-zinc-400">
-          <span className="text-zinc-300">Domain selector.</span> Physical AI / Robotics and Telemetry / Governance are reached from the header selector, then Medicare intelligence. Global Misdiagnosis, the ACA reference market, and AI pipelines stay in that selector. They are not the headline of this page.
+          <span className="text-zinc-300">Domain selector.</span> The header lists the semiconductor journey, Computational Improvement Proof, and the Reference Data Ledger.{" "}
+          <Link href="/workbench" className="text-zinc-300 underline">Other workspaces</Link>
         </p>
 
         <p className="text-sm text-zinc-400">{SCOPE}</p>
@@ -52,7 +53,7 @@ export default function HomePage() {
           <div className="grid gap-3 text-sm text-zinc-400 sm:grid-cols-2">
             <p><span className="text-zinc-200">Core boundary.</span> Semiconductor computation and verification is the measured core of this stack.</p>
             <p><span className="text-zinc-200">Computational boundary.</span> 4D-SCP owns representations and operations. Aethel Node orchestrates. Shiyan DAP records and evaluates. 4D-SCP stays unwired from production routes.</p>
-            <p><span className="text-zinc-200">Domain boundary.</span> Global Misdiagnosis, the ACA reference market, and AI pipelines stay in the domain selector. They do not redefine the semiconductor core.</p>
+            <p><span className="text-zinc-200">Domain boundary.</span> Global Misdiagnosis, the ACA reference market, and AI pipelines do not redefine the semiconductor core.</p>
             <p><span className="text-zinc-200">Evidence boundary.</span> A result is not promoted to a verified reference until it includes a physical measurement on the ECP5 Versa. No PHI. No clinical claims. The Level 4 plant is linked, not modified.</p>
           </div>
         </section>
