@@ -70,102 +70,99 @@ export default function PilotPage() {
         <li>No charge on ties or regressions.</li>
       </ul>
 
-      <div className="rounded border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-200">
-        <p className="font-medium text-white">Current status</p>
-        <p className="mt-1 text-zinc-400">
-          Evidence collection. Pricing and settlement activate after one
-          confirmed improved Run under safety constraints.
+      <section className="space-y-6 border-t border-zinc-800 pt-8" aria-labelledby="current-engine-evidence">
+        <h2 id="current-engine-evidence" className="text-lg font-semibold">Current engine evidence</h2>
+        <p className="text-sm text-zinc-300">
+          This is the existing Level 4 engine record, separate from the Compute / Silicon offer.
         </p>
-      </div>
 
-      <PilotReadiness />
+        <ExternalConfirmation tone="dark" />
 
-      <ExternalConfirmation tone="dark" />
+        <div className="rounded border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-200">
+          <p className="font-medium text-white">Current status</p>
+          <p className="mt-1 text-zinc-400">
+            Evidence collection. Pricing and settlement activate after one
+            confirmed improved Run under safety constraints.
+          </p>
+        </div>
 
-      <section className="rounded border p-4 text-sm">
-        <p className="font-medium text-white">Request a pilot</p>
-        <p className="mt-1 text-zinc-300">
-          Declare the computational workload, keep the baseline, and export the run through the client pipeline.
-          A paid pilot or a licensing offer follows accepted evidence. No PHI is collected on this page.
-          No charge on ties or regressions.
+        <PilotReadiness />
+
+        <div className="space-y-2">
+          <p className="text-xs text-zinc-500">
+            The five stages above are the Compute / Silicon customer path. The line below is the existing four-step record on the current engine.
+          </p>
+          <JourneyNote className="text-zinc-400" />
+          <p className="text-xs text-neutral-500">
+            Proof-to-pilot journey and the two agent roles (acquisition and evidence, both human-approved):{" "}
+            <a href="https://github.com/ecmccready/shiyan-dap/blob/main/docs/agent-roles.md" className="underline">docs/agent-roles.md</a>
+          </p>
+        </div>
+
+        <div className="rounded border p-4 space-y-4">
+          <PilotJourneyProgress />
+          <EconomicBenefitForm tone="dark" />
+        </div>
+
+        <p className="text-sm font-medium">
+          Success metric: the run reaches the goal threshold e &lt; 0.16 with a positive Φ vs cold Self().
         </p>
-        <Link
-          href="/workbench/client"
-          className="mt-3 inline-block rounded bg-neutral-900 px-3 py-1.5 text-white"
-        >
-          Request a pilot →
-        </Link>
-        <p className="mt-2 text-xs text-neutral-500">
-          The ranges above are a hypothesis, not established rates, and there is no self-serve checkout.
-          No charge on ties or regressions. Evidence first:{" "}
-          <Link href="/workbench/compute-proof" className="underline">/workbench/compute-proof</Link>
+
+        <p className="text-sm">
+          Evidence you can share, and the proof you can send: a public proof URL (/workbench/result?run_id=…), a downloadable
+          ledger, and read-only verify and anchor endpoints (/api/level4/verify, /api/level4/anchor). The anchor root is a
+          prepared Merkle root, not on-chain. Anyone can check the URL against /api/level4/verify, along with the copied
+          metrics string (run, e, Δe, Φ) or the latest eligible ledger line. Open it at{" "}
+          <Link href="/workbench/result" className="underline">/workbench/result</Link>.
+        </p>
+
+        <p className="text-xs text-neutral-500">
+          Tensor size is not a physical board measurement.{" "}
+          <Link href="/workbench/autonomous/proof" className="underline">proof page</Link>
+        </p>
+
+        <p className="text-xs text-neutral-500">
+          Enterprise surfaces (read-only, off-chain micro-ledger): an asset map and an audit summary with counts by domain,
+          signature status and settlement rail, plus the current Merkle root, which is not anchored on-chain. Audit results
+          come from a heuristic mock scan, not a third-party attestation. Not settled, not revenue.{" "}
+          <Link href="/workbench/workspace" className="underline">Workspace</Link>
           {" · "}
-          <Link href="/workbench/status" className="underline">/workbench/status</Link>.
+          <a href="/api/v1/ledger/assets" className="underline">Asset map (JSON)</a>
+          {" · "}
+          <a href="/api/v1/audit/summary" className="underline">Audit summary (JSON)</a>
+        </p>
+
+        <WhatYouGet tone="dark" />
+
+        <section className="rounded border p-4 text-sm">
+          <p className="font-medium text-white">Request a pilot</p>
+          <p className="mt-1 text-zinc-300">
+            Declare the computational workload, keep the baseline, and export the run through the client pipeline.
+            A paid pilot or a licensing offer follows accepted evidence. No PHI is collected on this page.
+          </p>
+          <Link
+            href="/workbench/client"
+            className="mt-3 inline-block rounded bg-neutral-900 px-3 py-1.5 text-white"
+          >
+            Request a pilot →
+          </Link>
+          <p className="mt-2 text-xs text-neutral-500">
+            The ranges above are a hypothesis, not established rates, and there is no self-serve checkout.
+            Evidence first:{" "}
+            <Link href="/workbench/compute-proof" className="underline">/workbench/compute-proof</Link>
+            {" · "}
+            <Link href="/workbench/status" className="underline">/workbench/status</Link>.
+          </p>
+        </section>
+
+        <p className="text-xs text-neutral-500">
+          Client handoff:{" "}
+          <Link href="/workbench/client" className="underline">
+            /workbench/client
+          </Link>
+          . Export the JSON from there before any commercial discussion.
         </p>
       </section>
-
-      <p className="text-sm font-medium">
-        Success metric: the run reaches the goal threshold e &lt; 0.16 with a positive Φ vs cold Self(); no charge
-        on ties or regressions.
-      </p>
-
-      <p className="text-sm">
-        Evidence you can share: a public proof URL (/workbench/result?run_id=…), a downloadable ledger, and read-only
-        verify and anchor endpoints (/api/level4/verify, /api/level4/anchor); the anchor root is a prepared Merkle root,
-        not on-chain.
-      </p>
-
-      <p className="text-sm">
-        Proof you can send: the run&apos;s public URL (/workbench/result?run_id=…), which anyone can check against
-        /api/level4/verify, plus the copied metrics string (run, e, Δe, Φ) or the latest eligible ledger line.
-      </p>
-
-      <p className="text-sm">
-        Get the proof: open the public proof URL (<Link href="/workbench/result" className="underline">/workbench/result</Link>),
-        check it against <a href="/api/level4/verify" className="underline">/api/level4/verify</a>, then{" "}
-        <Link href="/workbench/client" className="underline">Request a pilot →</Link>
-      </p>
-
-      <p className="text-xs text-neutral-500">
-        Tensor size is not a physical board measurement. Power needs real board. Not yet physically validated.{" "}
-        <Link href="/workbench/autonomous/proof" className="underline">proof page</Link>
-      </p>
-
-      <p className="text-xs text-neutral-500">
-        Enterprise surfaces (read-only, off-chain micro-ledger): an asset map and an audit summary with counts by domain,
-        signature status and settlement rail, plus the current Merkle root, which is not anchored on-chain. Audit results
-        come from a heuristic mock scan, not a third-party attestation. Not settled, not revenue.{" "}
-        <Link href="/workbench/workspace" className="underline">Workspace</Link>
-        {" · "}
-        <a href="/api/v1/ledger/assets" className="underline">Asset map (JSON)</a>
-        {" · "}
-        <a href="/api/v1/audit/summary" className="underline">Audit summary (JSON)</a>
-      </p>
-
-      <p className="text-xs text-zinc-500">
-        The five stages above are the Compute / Silicon customer path. The line below is the existing four-step record on the current engine.
-      </p>
-      <JourneyNote className="text-zinc-400" />
-
-      <p className="text-xs text-neutral-500">
-        Proof-to-pilot journey and the two agent roles (acquisition and evidence, both human-approved):{" "}
-        <a href="https://github.com/ecmccready/shiyan-dap/blob/main/docs/agent-roles.md" className="underline">docs/agent-roles.md</a>
-      </p>
-
-      <div className="rounded border p-4 space-y-4">
-        <PilotJourneyProgress />
-        <EconomicBenefitForm tone="dark" />
-      </div>
-
-      <WhatYouGet tone="dark" />
-
-      <p className="text-xs text-neutral-500">
-        Client handoff:{" "}
-        <Link href="/workbench/client" className="underline">
-          /workbench/client
-        </Link>
-        . Export the JSON from there before any commercial discussion.
-      </p>
     </main>
     </>
   );
