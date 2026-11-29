@@ -5,6 +5,7 @@ import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/component
 import SiteHeader from "@/components/SiteHeader";
 import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { versaReferenceCard } from "@/lib/commercial/proof-to-pilot";
+import selfImprovement from "../../../../fixtures/capability/self-improvement-v1.json";
 import summary from "../../../../fixtures/scp/versa-bitstream/summary.json";
 
 export const dynamic = "force-dynamic";
@@ -202,6 +203,103 @@ acceptance: retain only if measured improvement and correctness preserved`}
           /api/v1/hw/receipts. Migration 007 is unapplied. The bitstream has not been loaded.
           Power needs real board. No PHI.
         </p>
+      </section>
+
+      <section id="self-improvement-evaluator" className="border border-zinc-700 rounded-lg p-5 space-y-4" data-self-improvement-evaluator>
+        <h2 className="text-xl font-semibold">Self-improvement evaluator</h2>
+        <p className="text-sm text-amber-200">
+          simulation / place-and-route evidence only. Power: needs real board. Not yet physically validated.
+        </p>
+        <p className="text-sm text-zinc-300">
+          {selfImprovement.capability} on the silicon track. {selfImprovement.wall_definition}{" "}
+          {selfImprovement.acceptance.rule}
+        </p>
+        <dl className="grid gap-4 text-sm sm:grid-cols-2">
+          <div className="min-w-0">
+            <dt className="text-zinc-500">Baseline</dt>
+            {selfImprovement.baselines.map((item) => (
+              <dd key={item.strategy} className="mt-2 break-words text-zinc-200">
+                <span className="text-zinc-100">{item.strategy}</span>
+                {" "}
+                <span className="font-mono text-xs text-zinc-400">{item.design}</span>
+                <span className="mt-1 block font-mono text-xs text-zinc-400">
+                  cycles {item.cycles_source}
+                  <br />
+                  median Fmax {item.fmax_mhz_median} MHz from {item.fmax_source}
+                </span>
+              </dd>
+            ))}
+          </div>
+          <div className="min-w-0">
+            <dt className="text-zinc-500">Candidate</dt>
+            <dd className="mt-2 break-words text-zinc-200">
+              <span className="font-mono">{selfImprovement.candidate.strategy}</span>
+              {" "}
+              <span className="font-mono text-xs text-zinc-400">{selfImprovement.candidate.design}</span>
+              <span className="mt-1 block font-mono text-xs text-zinc-400">
+                {selfImprovement.candidate.source}
+                <br />
+                median Fmax {selfImprovement.candidate.fmax_mhz_median} MHz from {selfImprovement.candidate.fmax_source}
+              </span>
+            </dd>
+          </div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Run mode: <span className="font-mono text-zinc-100">{selfImprovement.run_mode}</span>
+        </p>
+        <p className="text-sm text-zinc-400">{selfImprovement.run_mode_reason}</p>
+        <p className="text-xs text-zinc-500">{selfImprovement.held_out.note}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="pr-3 py-2 font-medium">Workload</th>
+                <th className="pr-3 py-2 font-medium">ADDR_W</th>
+                <th className="pr-3 py-2 font-medium">Candidate cycles</th>
+                <th className="pr-3 py-2 font-medium">Candidate µs</th>
+                <th className="pr-3 py-2 font-medium">Pipelined K1 cycles</th>
+                <th className="pr-3 py-2 font-medium">Pipelined K1 µs</th>
+                <th className="pr-3 py-2 font-medium">N=4 cycles</th>
+                <th className="pr-3 py-2 font-medium">N=4 µs</th>
+                <th className="pr-3 py-2 font-medium">Bit-exact</th>
+                <th className="py-2 font-medium">Under both</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono tabular-nums text-zinc-200">
+              {selfImprovement.rows.map((row) => (
+                <tr key={`${row.workload}-${row.addr_w}`} className="border-t border-zinc-800">
+                  <td className="pr-3 py-2 font-sans text-zinc-300">{row.workload_label}</td>
+                  <td className="pr-3 py-2">{row.addr_w}</td>
+                  <td className="pr-3 py-2">{row.candidate_cycles}</td>
+                  <td className="pr-3 py-2" title={`${row.candidate_wall_us} µs`}>{row.candidate_wall_us_6}</td>
+                  <td className="pr-3 py-2">{row.pipelined_k1_cycles}</td>
+                  <td className="pr-3 py-2" title={`${row.pipelined_k1_wall_us} µs`}>{row.pipelined_k1_wall_us_6}</td>
+                  <td className="pr-3 py-2">{row.n4_full_scan_cycles}</td>
+                  <td className="pr-3 py-2" title={`${row.n4_full_scan_wall_us} µs`}>{row.n4_full_scan_wall_us_6}</td>
+                  <td className="pr-3 py-2">{row.bit_exact ? "yes" : "no"}</td>
+                  <td className="py-2">{row.strictly_under_both ? "yes" : "no"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300">
+          Correctness: {selfImprovement.correctness.pass ? "pass" : "fail"}. {selfImprovement.correctness.summary}
+        </p>
+        <p className="text-sm text-zinc-300">
+          Regression: {selfImprovement.regression.pass ? "pass" : "fail"}. {selfImprovement.regression.summary}
+        </p>
+        <p className={`text-lg font-semibold ${selfImprovement.verdict === "RETAINED" ? "text-emerald-300" : "text-red-300"}`}>
+          {selfImprovement.verdict}
+        </p>
+        <p className="text-sm text-zinc-200">{selfImprovement.reason}</p>
+        <p className="text-sm text-zinc-400">{selfImprovement.ledger.reason}</p>
+        <p className="text-sm text-zinc-300">
+          Replay <span className="font-mono">{selfImprovement.replay.command}</span>
+          {" · "}
+          check <span className="font-mono">{selfImprovement.replay.check}</span>
+        </p>
+        <p className="break-all font-mono text-xs text-zinc-400">{selfImprovement.replay.fixture}</p>
       </section>
 
       <section className="border border-zinc-700 rounded-lg p-5 space-y-3">

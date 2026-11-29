@@ -41,7 +41,7 @@ The capability framework sits above the existing optimization machinery and eval
 
 Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability. Reliability governs every other capability. The framework does not fold them into one number.
 
-CapabilityRegistry, CapabilityEvaluator, CapabilityEvidence, ImprovementGate, TransferGate, AutonomyPolicy, and ReliabilityGate are proposed and not yet implemented. They are not modules, and they are not wired into the Level 4 plant.
+CapabilityEvaluator and ImprovementGate are implemented (Self-improvement only). CapabilityRegistry, CapabilityEvidence, TransferGate, AutonomyPolicy, and ReliabilityGate stay proposed and are not yet implemented. They are not wired into the Level 4 plant.
 
 The page is [/workbench/capability-standard](/workbench/capability-standard).
 

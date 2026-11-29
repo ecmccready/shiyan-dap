@@ -56,7 +56,7 @@ export default function CapabilityStandardPage() {
           </p>
           <ol className="list-none space-y-4 p-0">
             {CAPABILITIES.map((item, index) => (
-              <li key={item.name} className="min-w-0 rounded-xl border border-zinc-800 p-4">
+              <li key={item.name} id={`capability-${item.name.toLowerCase()}`} className="min-w-0 rounded-xl border border-zinc-800 p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold">
                     <span className="mr-2 font-mono text-sm text-emerald-400">{index + 1}</span>
@@ -164,17 +164,20 @@ export default function CapabilityStandardPage() {
         </section>
 
         <section className="space-y-4" id="interfaces" aria-labelledby="interfaces-heading">
-          <h2 id="interfaces-heading" className="text-xl font-semibold">Proposed interfaces</h2>
+          <h2 id="interfaces-heading" className="text-xl font-semibold">Interfaces</h2>
           <p className="text-xs font-medium uppercase tracking-widest text-amber-300">{PROPOSED_BADGE}</p>
           <p className="text-sm text-zinc-400">
-            These names are not modules. A types-only file, src/lib/capability/proposed-interfaces.ts, records the same seven interfaces. It is proposed and unimplemented, it is not imported by any production route or by the Level 4 plant, and it does not run.
+            That badge covers CapabilityRegistry, CapabilityEvidence, TransferGate, AutonomyPolicy, and ReliabilityGate.
+            CapabilityEvaluator and ImprovementGate are implemented (Self-improvement only).
+            The types file src/lib/capability/proposed-interfaces.ts records all seven.
+            It is not imported by any production route or by the Level 4 plant.
           </p>
           <ol className="list-none space-y-3 p-0">
             {PROPOSED_INTERFACES.map((item) => (
-              <li key={item.name} className="min-w-0 rounded-xl border border-amber-900/50 p-4">
+              <li key={item.name} className={`min-w-0 rounded-xl border p-4 ${item.status === "proposed" ? "border-amber-900/50" : "border-emerald-900/60"}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="break-all font-mono text-sm text-zinc-100">{item.name}</h3>
-                  <p className="text-xs uppercase tracking-wide text-amber-300">{item.status}</p>
+                  <p className={`text-xs uppercase tracking-wide ${item.status === "proposed" ? "text-amber-300" : "text-emerald-300"}`}>{item.status}</p>
                 </div>
                 <p className="mt-2 text-sm text-zinc-300">{item.responsibility}</p>
               </li>
