@@ -1,7 +1,10 @@
 import Link from "next/link";
 import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
+import { BusinessArchitecture, CustomerJourney } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
+import { versaReferenceCard } from "@/lib/commercial/proof-to-pilot";
+import summary from "../../../../fixtures/scp/versa-bitstream/summary.json";
 
 export const dynamic = "force-dynamic";
 
@@ -19,11 +22,13 @@ const CAPABILITIES: readonly { capability: string; value: string }[] = [
   { capability: "Billing after agreed proof criteria", value: "Commercial conversion" },
 ];
 
+const card = versaReferenceCard(summary);
+
 export default function ComputeProofPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       <SiteHeader brand="Shiyan DAP" section="04 Prove" />
-    <main className="max-w-3xl mx-auto p-6 space-y-8">
+    <main className="max-w-5xl mx-auto p-6 space-y-8">
       <header>
         <h1 className="text-3xl font-bold">Computational Improvement Proof</h1>
         <p className="text-zinc-400 mt-2">
@@ -45,6 +50,44 @@ export default function ComputeProofPage() {
       </header>
 
       <LoopStrip here="silicon" note="The measured proof table on this page is semiconductor and FPGA verification." />
+
+      <BusinessArchitecture />
+      <CustomerJourney />
+
+      <section className="border border-zinc-700 rounded-lg p-5 space-y-4">
+        <h2 className="text-xl font-semibold">Reference card</h2>
+        <p className="text-sm text-zinc-300">
+          v0.1.31 Versa UART image on {card.device}. Same fixture as the front door,{" "}
+          <span className="font-mono">{card.source}</span>. Reduced configuration, ADDR_W 8, cfg_D 256.
+          Not the full 35,438-COMB loop. This is not a commercial chip claim.
+        </p>
+        <dl className="grid gap-3 text-sm sm:grid-cols-3">
+          <div className="min-w-0">
+            <dt className="text-zinc-500">Median Fmax</dt>
+            <dd className="break-words font-mono" title={`${card.exactFmax} MHz, the unrounded five-seed median`}>{card.shownFmax} MHz</dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-zinc-500">Routing</dt>
+            <dd className="break-words font-mono">{card.routes}/{card.seeds} seeds routed</dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-zinc-500">TRELLIS_COMB utilization</dt>
+            <dd className="break-words font-mono" title={card.avail > 0 ? `${card.used}/${card.avail}` : undefined}>
+              {card.avail > 0
+                ? `${card.shownPct}% (${card.usedLabel}/${card.availLabel} TRELLIS_COMB)`
+                : "—"}
+            </dd>
+          </div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Icarus checks on this image are bit-exact. Status: bitstream ready, awaiting physical board.
+        </p>
+        <p className="text-sm text-zinc-300">Not yet physically validated. Power: {card.power}.</p>
+        <p className="text-xs text-zinc-500">
+          Displayed median is {card.shownFmax} MHz, rounded to two decimal places from the measured {card.exactFmax} MHz in {card.source}.
+          Displayed utilization is {card.shownPct}%, rounded to one decimal place from {card.usedLabel}/{card.availLabel} TRELLIS_COMB.
+        </p>
+      </section>
 
       <section className="border border-zinc-700 rounded-lg p-5 space-y-4">
         <h2 className="text-xl font-semibold">Declared workload</h2>
@@ -163,6 +206,56 @@ npx tsx scripts/check-scp-all.ts   # hardware track (unwired)
 # plant proof path (existing)
 # POST /api/level4/verify  or  existing proof export`}
         </pre>
+      </section>
+
+      <section className="border border-zinc-700 rounded-lg p-5 space-y-3">
+        <h2 className="text-xl font-semibold">Customer-specific experiment</h2>
+        <p className="text-sm text-zinc-300">
+          Every engagement keeps its own record. A record is traceable to the workload, the code version,
+          the configuration, the hardware target, and the measurement conditions. The two records on this page
+          are the v0.1.31 reference card above and the v0.1.30 held-out table: seeds 9 and 13,{" "}
+          <span className="font-mono">scp4d_hybrid_ff</span>, fixture{" "}
+          <span className="font-mono">fixtures/scp/v0130-heldout.json</span>.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-300">
+          <li>Workload and the number the customer asked to improve.</li>
+          <li>Code version and configuration, including which seeds were held out.</li>
+          <li>Hardware target. The current image is {card.device}.</li>
+          <li>Measurement conditions: place-and-route, Icarus bit-exact checks, and wall time as cycles over median Fmax.</li>
+          <li>Power stays {card.power}. A board measurement is not in the record.</li>
+        </ul>
+      </section>
+
+      <section className="border border-zinc-700 rounded-lg p-5 space-y-3">
+        <h2 className="text-xl font-semibold">Evidence exports</h2>
+        <p className="text-sm text-zinc-300">
+          The customer can inspect the same artifacts this page cites. This page does not add a checkout or a new export format.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-zinc-300">
+          <li>
+            <Link href="/workbench/reference-ledger" className={linkClass}>Reference Data Ledger</Link>
+            {" "}and <span className="font-mono">fixtures/virtual-chip/ledger.json</span>
+          </li>
+          <li>
+            Versa summary <span className="font-mono">{card.source}</span>
+            {" · "}
+            held-out table <span className="font-mono">fixtures/scp/v0130-heldout.json</span>
+          </li>
+          <li>
+            Customer proof inspection at{" "}
+            <Link href="/workbench/customer-proof" className={linkClass}>/workbench/customer-proof</Link>
+            {" "}and the existing read-only export <span className="font-mono">GET /api/v1/customer-proof/{"{id}"}</span>
+          </li>
+          <li>
+            Replay of a recorded run at <a href="/api/level4/verify" className={linkClass}>/api/level4/verify</a>
+          </li>
+          <li>
+            Offer and intake:{" "}
+            <Link href="/workbench/offer" className={linkClass}>/workbench/offer</Link>
+            {" · "}
+            <Link href="/workbench/pilot" className={linkClass}>/workbench/pilot</Link>
+          </li>
+        </ul>
       </section>
 
       <section className="border border-emerald-800/50 bg-emerald-950/20 rounded-lg p-5 space-y-4">

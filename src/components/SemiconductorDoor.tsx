@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JOURNEY } from "@/lib/semiconductor/journey";
+import { BusinessArchitecture, CustomerJourney } from "@/components/ProofToPilot";
 import summary from "../../fixtures/scp/versa-bitstream/summary.json";
 
 const MAP = [
@@ -42,6 +42,8 @@ export default function SemiconductorDoor() {
           The moat is software → virtualware → hardware.
         </p>
       </div>
+
+      <BusinessArchitecture />
 
       <div data-reference-card className="space-y-3 rounded-2xl border border-zinc-700 p-5">
         <p className="text-xs uppercase tracking-widest text-emerald-400">Reference implementation</p>
@@ -121,7 +123,15 @@ export default function SemiconductorDoor() {
           Computational Improvement Proof
         </Link>
         <p className="text-sm text-zinc-500">Stage 01 Discover starts the engineering journey. The proof page holds the measured table.</p>
+        <Link href="/workbench/offer" className="text-sm text-emerald-400 underline">
+          Workload offer
+        </Link>
+        <Link href="/workbench/pilot" className="text-sm text-emerald-400 underline">
+          30-day Proof-to-Pilot
+        </Link>
       </div>
+
+      <CustomerJourney />
 
       <p className="text-sm text-zinc-500">
         4D-SCP owns representations and operations. Aethel Node orchestrates. Shiyan DAP records and evaluates. 4D-SCP stays unwired from production routes.
@@ -130,17 +140,6 @@ export default function SemiconductorDoor() {
         <a className="text-emerald-400 underline" href="#measured-improvement">Measured improvement</a>
         . Measured silicon evidence feeds robotics policy evaluation. That feed is a design rule.
       </p>
-
-      <div className="grid gap-3 sm:grid-cols-5">
-        {JOURNEY.map((s) => (
-          <Link key={s.href} href={s.href} className="min-w-0 break-words rounded-xl border border-zinc-800 p-4 hover:border-emerald-800">
-            <p className="font-mono text-xs text-emerald-400">{s.n}</p>
-            <h3 className="mt-1 font-semibold">{s.name}</h3>
-            <p className="mt-2 text-xs text-zinc-400">Bring: {s.bring}</p>
-            <p className="mt-1 text-xs text-zinc-300">Get: {s.get}</p>
-          </Link>
-        ))}
-      </div>
 
       <div>
         <h3 className="text-xl font-semibold">Engineering problem</h3>
@@ -165,7 +164,7 @@ export default function SemiconductorDoor() {
       </div>
 
       <div>
-        <h3 className="text-xl font-semibold">Journey</h3>
+        <h3 className="text-xl font-semibold">From workload to proof package</h3>
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-zinc-300">
           {STEPS.map((step) => <li key={step}>{step}</li>)}
         </ol>
