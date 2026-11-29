@@ -1,8 +1,9 @@
 import type { DomainGroup } from "./experience-rank";
 
 /**
- * Domain selector. Compute / Silicon is the first group and keeps the eight
- * semiconductor links. Later groups are routes that already exist as pages.
+ * Domain selector. Compute / Silicon is the first group and keeps the
+ * semiconductor links, with the capability standard at the end of that group.
+ * Later groups are routes that already exist as pages.
  * ACA reference and International healthcare have no page, so they are not listed.
  * Telemetry and proof API handlers are not pages, so they are not listed.
  * /workbench/status is listed once, under Telemetry / Governance.
@@ -19,6 +20,7 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
       { label: "Deploy or hand off", href: "/journey/deploy" },
       { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
       { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
+      { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
     ],
   },
   {

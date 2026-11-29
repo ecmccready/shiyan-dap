@@ -35,6 +35,16 @@ Commercial model on the offer and the pilot, labeled PROPOSED TEST PRICES / HYPO
 
 These figures are a test hypothesis. They are not established rates. No PHI. No clinical claims. Power needs real board. Not yet physically validated. The v0.1.31 reference card is unchanged: median Fmax rounded from `fixtures/scp/versa-bitstream/summary.json` to 53.62 MHz, TRELLIS_COMB utilization rounded to 5.6%, 5/5 seeds routed, bit-exact, bitstream ready, awaiting physical board.
 
+## Aethel Node Capability & Evidence Standard v1.0
+
+The capability framework sits above the existing optimization machinery and evaluates and governs it. It does not replace the Level 4 plant or the ROE.
+
+Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability. Reliability governs every other capability. The framework does not fold them into one number.
+
+CapabilityRegistry, CapabilityEvaluator, CapabilityEvidence, ImprovementGate, TransferGate, AutonomyPolicy, and ReliabilityGate are proposed and not yet implemented. They are not modules, and they are not wired into the Level 4 plant.
+
+The page is [/workbench/capability-standard](/workbench/capability-standard).
+
 ## Recursive loop
 
 The front door keeps a short measured-improvement note. Qualifying measured results are retained and become the baseline for the next run.
@@ -156,7 +166,7 @@ Phase 1 is complete. Phase 2 (MCP + boundary) is current. Phase 3 asset map and 
 
 ## Surfaces and the Domains dropdown
 
-Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The first group is Compute / Silicon, in this order: Semiconductor / FPGA (Core) (`/`), Workload assessment · Discover (`/assess`), Characterize (`/journey/characterize`), Optimize (`/journey/optimize`), Prove (`/journey/prove`), Deploy or hand off (`/journey/deploy`), Computational Improvement Proof (`/workbench/compute-proof`), and Reference Data Ledger (`/workbench/reference-ledger`). Selecting an item navigates to it. The current page is preselected.
+Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The first group is Compute / Silicon, in this order: Semiconductor / FPGA (Core) (`/`), Workload assessment · Discover (`/assess`), Characterize (`/journey/characterize`), Optimize (`/journey/optimize`), Prove (`/journey/prove`), Deploy or hand off (`/journey/deploy`), Computational Improvement Proof (`/workbench/compute-proof`), Reference Data Ledger (`/workbench/reference-ledger`), and Capability & Evidence Standard (`/workbench/capability-standard`). Selecting an item navigates to it. The current page is preselected.
 
 The groups after that are Physical AI / Robotics, Telemetry / Governance, Medicare intelligence, Global Misdiagnosis, and AI / Computational workloads. Each item is a page that already exists. ACA reference and International healthcare have no page and are not linked. Telemetry and proof API handlers are not pages and are not linked.
 
@@ -170,6 +180,7 @@ The groups after that are Physical AI / Robotics, Telemetry / Governance, Medica
 | Deploy or hand off | /journey/deploy |
 | Computational Improvement Proof | /workbench/compute-proof |
 | Reference Data Ledger | /workbench/reference-ledger |
+| Capability & Evidence Standard | /workbench/capability-standard |
 
 The Compute / Silicon items do not declare an experience scope. Level 4 run and Marketplace do, so an eligible record can add a Φ suffix and a reuse hand-off on those two.
 

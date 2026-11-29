@@ -40,6 +40,7 @@ const siliconMenu = [
   { label: "Deploy or hand off", href: "/journey/deploy" },
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
+  { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
 ];
 const restoredHrefs = [
   "/workbench/robotics",
