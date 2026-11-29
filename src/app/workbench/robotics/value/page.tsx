@@ -1,6 +1,9 @@
-"use client";
+import { measureJsonl } from "@/lib/trajectory/measure";
+import { AWAITING_REAL_LOGS, SYNTHETIC_FIXTURE_LABEL } from "@/lib/trajectory/labels";
+import { EXAMPLE_GENERIC_JSONL } from "@/lib/trajectory/synthetic-examples";
 
 export default function RoboticsValuePage() {
+  const measured = measureJsonl(EXAMPLE_GENERIC_JSONL, "generic", { synthetic: true });
   return (
     <main className="p-6 max-w-4xl mx-auto">
       <h1 className="text-2xl font-semibold mb-2">Aethel Node · long-horizon robotics value</h1>
@@ -44,6 +47,24 @@ export default function RoboticsValuePage() {
         <p className="text-sm">
           Architectural direction is live. Demonstrated physical performance is not yet established. No paid pilot. No independent attestation. The claim is reusable verification, not a working humanoid.
         </p>
+      </section>
+
+      <section className="mt-6 border border-neutral-700 rounded p-4 text-sm" data-trajectory-metrics>
+        <h2 className="font-medium mb-2">Trajectory measurement</h2>
+        <p className="mb-2 text-amber-200">{SYNTHETIC_FIXTURE_LABEL}</p>
+        <p className="mb-2">{AWAITING_REAL_LOGS}</p>
+        {measured.ok ? (
+          <div className="space-y-1">
+            <p>MTBI: {measured.mtbi.report}</p>
+            <p>ΔΦ look-back minus greedy: {measured.delta_phi.delta_phi === null ? "not reported" : measured.delta_phi.delta_phi}</p>
+            <p>Failure-state ΔΦ: {measured.delta_phi.failure_state_delta_phi === null ? "not reported" : measured.delta_phi.failure_state_delta_phi}</p>
+            <p>Existing look-back comparison: {measured.lookback.winner}, Δe gain {measured.lookback.delta_e_gain}</p>
+            <p>{measured.integration}</p>
+          </div>
+        ) : (
+          <p>{measured.error}</p>
+        )}
+        <p className="mt-2 text-neutral-400">Computed from the synthetic schema example. Not a measured robot result.</p>
       </section>
     </main>
   );
