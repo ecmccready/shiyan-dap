@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import SiteHeader from "@/components/SiteHeader";
+import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
 import { SCOPE } from "@/lib/domains/pipelines";
 import { ADVANTAGE_LIMIT, RETENTION_SENTENCE, versa } from "@/lib/semiconductor/loop";
@@ -16,6 +18,16 @@ export default function HomePage() {
       <SiteHeader brand="Shiyan DAP" section="Compute / Silicon" />
       <main className="mx-auto max-w-5xl min-w-0 space-y-16 px-6 py-8">
         <SemiconductorDoor />
+
+        <section id="capability-framework" className="max-w-3xl space-y-3" data-capability-framework>
+          <h2 className="text-xl font-semibold">Capability framework</h2>
+          <p className="text-sm text-zinc-300">{GOVERNS}</p>
+          <p className="text-sm text-zinc-400">
+            Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability.
+            Reliability governs every other capability.{" "}
+            <Link href="/workbench/capability-standard" className="text-emerald-400 underline">{STANDARD_TITLE}</Link>
+          </p>
+        </section>
 
         <section id="measured-improvement" className="max-w-3xl space-y-3">
           <h2 className="text-xl font-semibold">Measured improvement</h2>

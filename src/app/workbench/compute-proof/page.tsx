@@ -3,6 +3,7 @@ import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
 import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
+import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { versaReferenceCard } from "@/lib/commercial/proof-to-pilot";
 import summary from "../../../../fixtures/scp/versa-bitstream/summary.json";
 
@@ -48,6 +49,16 @@ export default function ComputeProofPage() {
           <Link href="/" className={linkClass}>Reference card</Link>
         </p>
       </header>
+
+      <section className="space-y-2" data-capability-framework>
+        <h2 className="text-xl font-semibold">Capability framework</h2>
+        <p className="text-sm text-zinc-300">{GOVERNS}</p>
+        <p className="text-sm text-zinc-400">
+          Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability.
+          Reliability governs every other capability.{" "}
+          <Link href="/workbench/capability-standard" className={linkClass}>{STANDARD_TITLE}</Link>
+        </p>
+      </section>
 
       <LoopStrip here="silicon" note="The measured proof table on this page is semiconductor and FPGA verification." />
 
