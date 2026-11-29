@@ -84,7 +84,7 @@ export default function PilotReadiness() {
         </p>
       )}
       <p className="text-xs text-neutral-500">
-        This is a checklist, not an approval. Nothing is charged or approved here; pricing is agreed per pilot with a person, and settlement follows the terms above (no charge on ties or regressions). Φ is read from the recorded run; re-check it with the verify link.
+        This is a checklist, not an approval. Nothing is charged or approved here; pricing is agreed per pilot with a person, and settlement follows the terms above. Φ is read from the recorded run; re-check it with the verify link.
       </p>
     </section>
   );

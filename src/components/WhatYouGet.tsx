@@ -25,7 +25,7 @@ export default function WhatYouGet({ tone = "dark" }: { tone?: "dark" | "light" 
           <span className="text-amber-500">Directional:</span> on-chain anchoring. The anchor endpoint returns a
           commitment root today; nothing is written on-chain.
         </li>
-        <li>Pricing: set per pilot against the measured Φ; no charge on ties or regressions.</li>
+        <li>Pricing: set per pilot against the measured Φ.</li>
       </ul>
     </section>
   );

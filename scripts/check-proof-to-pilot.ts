@@ -1,6 +1,8 @@
 /** TEST ONLY. Silicon Proof-to-Pilot copy stays on the shared commercial module.
  * The offer page has no robotics reliability language. The pilot page has no misdiagnosis language.
  * The five customer stages and the hypothesis price label stay on the commercial pages.
+ * On the pilot page, that Silicon intake is above the "Current engine evidence" heading.
+ * External confirmation and "Declare the problem", when kept, are below that heading.
  * No production route imports 4D-SCP. No network, no writes.
  * Run: npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-proof-to-pilot.ts
  */
@@ -8,6 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import summary from "../fixtures/scp/versa-bitstream/summary.json";
 import { DOMAIN_GROUPS } from "../src/lib/domains/groups";
+import { JOURNEY_STEPS } from "../src/lib/journey";
 import {
   ARCHITECTURE,
   COMMERCIAL_PRICES,
@@ -151,6 +154,35 @@ const dropdown = DOMAIN_GROUPS.flatMap((group) => group.items);
 check("dropdown stays the eight Compute / Silicon links",
   dropdown.length === 8
   && dropdown.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
+
+/** Source order of the pilot page, with the shared blocks expanded to the sentences they render. */
+function pilotReadingOrder(page: string): string {
+  return page
+    .replace(/<BusinessArchitecture\s*\/>/g, `Business architecture\n${ENGINE_LEAD}`)
+    .replace(/<CustomerJourney\s*\/>/g, CUSTOMER_STAGES.map((stage) => stage.name).join("\n"))
+    .replace(/<CommercialModel\s*\/>/g, PRICE_HYPOTHESIS_LABEL)
+    .replace(/<ExternalConfirmation\b[^>]*\/>/g, "External confirmation")
+    .replace(/<JourneyNote\b[^>]*\/>/g, JOURNEY_STEPS.map((step) => `${step.step}. ${step.name}`).join(" → "));
+}
+
+const pilotOrder = pilotReadingOrder(pilotText);
+const engineHeading = "Current engine evidence";
+const engineAt = pilotOrder.indexOf(engineHeading);
+check("Current engine evidence heading exists", engineAt >= 0);
+const beforeEngine = engineAt >= 0 ? pilotOrder.slice(0, engineAt) : "";
+const afterEngine = engineAt >= 0 ? pilotOrder.slice(engineAt + engineHeading.length) : "";
+check("Silicon title before Current engine evidence", beforeEngine.includes("30-day Silicon Proof-to-Pilot"));
+check("architecture before Current engine evidence", beforeEngine.includes("Business architecture") && beforeEngine.includes(ENGINE_LEAD));
+check("five stages before Current engine evidence", CUSTOMER_STAGES.every((stage) => beforeEngine.includes(stage.name)));
+check("hypothesis label before Current engine evidence", beforeEngine.includes(PRICE_HYPOTHESIS_LABEL));
+if (pilotOrder.includes("External confirmation")) {
+  check("External confirmation after Current engine evidence",
+    afterEngine.includes("External confirmation") && !beforeEngine.includes("External confirmation"));
+}
+if (pilotOrder.includes("Declare the problem")) {
+  check("Declare the problem after Current engine evidence",
+    afterEngine.includes("Declare the problem") && !beforeEngine.includes("Declare the problem"));
+}
 
 function walk(dir: string, out: string[]): void {
   for (const name of readdirSync(dir)) {
