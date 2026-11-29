@@ -7,6 +7,9 @@ import {
   OFFER_FLOW,
   PRICE_HYPOTHESIS_LABEL,
   THIRTY_DAY_PATH,
+  WIRING_STATUS_CLOSE,
+  WIRING_STATUS_CONDITIONS,
+  WIRING_STATUS_LEAD,
 } from "@/lib/commercial/proof-to-pilot";
 
 const card = "min-w-0 break-words rounded-xl border border-zinc-800 p-4";
@@ -77,6 +80,21 @@ export function OfferFlow() {
         <li key={step}>{step}</li>
       ))}
     </ol>
+  );
+}
+
+export function WiringStatus() {
+  return (
+    <section className="space-y-3 rounded-xl border border-zinc-800 p-5" data-wiring-status>
+      <h2 className="text-lg font-semibold">Wiring status</h2>
+      <p className="text-sm text-zinc-300">{WIRING_STATUS_LEAD}</p>
+      <ol className="list-decimal space-y-2 pl-5 text-sm text-zinc-300">
+        {WIRING_STATUS_CONDITIONS.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ol>
+      <p className="text-sm text-zinc-300">{WIRING_STATUS_CLOSE}</p>
+    </section>
   );
 }
 

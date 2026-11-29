@@ -203,10 +203,11 @@ check("homepage has no arrow header",
 check("advantage limit is on the door and in the README",
   front.includes("{ADVANTAGE_LIMIT}") && readme.includes(ADVANTAGE_LIMIT) && strip.includes("{ADVANTAGE_LIMIT}"));
 
-check("Medicare is not in the dropdown", !groupsText.includes('href: "/workbench/medicare"'));
+check("Medicare is in the dropdown", groupsText.includes('href: "/workbench/medicare"'));
 check("medicare page still exists", existsSync(join(root, "src/app/workbench/medicare/page.tsx")));
-check("front door links other workspaces once",
-  front.includes('href="/workbench"') && front.includes("Other workspaces")
+check("front door has no separate Other workspaces link",
+  !front.includes("Other workspaces")
+  && front.includes("Compute / Silicon is first")
   && !front.includes("reached from the header selector")
   && !front.includes("stay in the domain selector")
   && !front.includes("stay in that selector"));
@@ -284,38 +285,20 @@ const siliconMenu = [
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
 ] as const;
 const dropdownItems = DOMAIN_GROUPS.flatMap((g) => g.items);
-check("dropdown is the silicon list in order",
-  DOMAIN_GROUPS.map((g) => g.label).join(" | ") === "Semiconductor / FPGA (Core)"
-  && dropdownItems.map((i) => `${i.label}|${i.href}`).join(" || ") === siliconMenu.map((i) => `${i.label}|${i.href}`).join(" || "));
+const groupLabels = DOMAIN_GROUPS.map((g) => g.label);
+check("Compute / Silicon is the first group and keeps the eight links",
+  groupLabels[0] === "Compute / Silicon"
+  && DOMAIN_GROUPS[0]!.items.map((i) => `${i.label}|${i.href}`).join(" || ") === siliconMenu.map((i) => `${i.label}|${i.href}`).join(" || "));
+check("dropdown group order",
+  groupLabels[1] === "Physical AI / Robotics"
+  && groupLabels[2] === "Telemetry / Governance"
+  && groupLabels[3] === "Medicare intelligence"
+  && groupLabels.indexOf("Global Misdiagnosis") > 3
+  && groupLabels.indexOf("AI / Computational workloads") > groupLabels.indexOf("Global Misdiagnosis")
+  && !groupLabels.includes("ACA reference")
+  && !groupLabels.includes("International healthcare"));
 
-const removedLabels = [
-  "Physical AI / Robotics",
-  "Telemetry / Governance",
-  "Medicare intelligence",
-  "Global Misdiagnosis",
-  "ACA reference",
-  "AI / Computational workloads",
-  "International healthcare",
-  "Long-horizon robotics policies",
-  "Level 4 run",
-  "Level 4 status",
-  "Offer",
-  "Pilot",
-  "Medicare · Public Data Intelligence",
-  "Global · misdiagnosis",
-  "ACA reference market",
-  "Marketplace",
-  "ROE · Reciprocal Optimization Engine",
-  "Acquisition agent",
-  "Proof",
-  "Metamorphic proof pack",
-  "Result",
-  "History",
-  "Five evidence conditions",
-  "Proof contract",
-  "Authoritative evidence",
-];
-const removedHrefs = [
+const restoredHrefs = [
   ...roboticsRoutes,
   "/workbench/autonomous",
   "/workbench/status",
@@ -337,8 +320,6 @@ const removedHrefs = [
   "/workbench/review",
   "/workbench/convert",
   "/workbench/flywheel",
-  "/api/v1/telemetry",
-  "/api/v1/proof",
   "/workbench/home#guided-run",
   "/workbench/acquisition",
   "/workbench/proof",
@@ -348,28 +329,24 @@ const removedHrefs = [
   "/workbench/contract",
   "/workbench/evidence",
 ];
-const liveLabels = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(dropdownItems.map((i) => i.label)));
 const liveHrefs = new Set(dropdownItems.map((i) => i.href));
-const stillListed = [
-  ...removedLabels.filter((label) => liveLabels.has(label)),
-  ...removedHrefs.filter((href) => liveHrefs.has(href)),
-];
-check("removed domains are not in the dropdown", stillListed.length === 0, stillListed.join(", "));
+const missingFromMenu = restoredHrefs.filter((href) => !liveHrefs.has(href));
+check("restored page routes are in the dropdown", missingFromMenu.length === 0, missingFromMenu.join(", "));
 check("dropdown has no planned or empty href", dropdownItems.every((i) => i.planned !== true && i.href !== ""));
+check("telemetry and proof API handlers are not menu links",
+  !liveHrefs.has("/api/v1/telemetry") && !liveHrefs.has("/api/v1/proof"));
 
-/** Pages and route handlers that left the menu. Query and hash stay on the page that owns them. */
-const removedPages: { href: string; file: string }[] = [
-  ...removedHrefs
-    .filter((href) => !href.startsWith("/api/"))
-    .map((href) => {
-      const path = href.split("?")[0]!.split("#")[0]!;
-      return { href, file: `src/app${path}/page.tsx` };
-    }),
+/** Restored pages, plus the API handlers that stay on disk and out of the menu. */
+const restoredPages: { href: string; file: string }[] = [
+  ...restoredHrefs.map((href) => {
+    const path = href.split("?")[0]!.split("#")[0]!;
+    return { href, file: `src/app${path}/page.tsx` };
+  }),
   { href: "/api/v1/telemetry", file: "src/app/api/v1/telemetry/route.ts" },
   { href: "/api/v1/proof", file: "src/app/api/v1/proof/route.ts" },
 ];
-const missingRemoved = removedPages.filter((row) => !existsSync(join(root, row.file)));
-check("removed routes still exist", missingRemoved.length === 0, missingRemoved.map((row) => `${row.href} -> ${row.file}`).join("\n"));
+const missingRestored = restoredPages.filter((row) => !existsSync(join(root, row.file)));
+check("restored routes still exist", missingRestored.length === 0, missingRestored.map((row) => `${row.href} -> ${row.file}`).join("\n"));
 
 const missingRoutes: string[] = [];
 for (const item of dropdownItems) {
@@ -378,7 +355,7 @@ for (const item of dropdownItems) {
   if (!existsSync(join(root, file))) missingRoutes.push(`${item.href} -> ${file}`);
 }
 check("dropdown routes exist", missingRoutes.length === 0, missingRoutes.join("\n"));
-check("status route is not in the dropdown", !liveHrefs.has("/workbench/status"));
+check("status route is in the dropdown once", liveHrefs.has("/workbench/status") && dropdownItems.filter((i) => i.href === "/workbench/status").length === 1);
 check("status page still exists", existsSync(join(root, "src/app/workbench/status/page.tsx")));
 
 /** Whole-word "layer", any case. Internal hits that cannot be reworded go here with a reason. */

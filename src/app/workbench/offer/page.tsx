@@ -93,48 +93,6 @@ export default function OfferPage() {
             Aethel Node Extension Architecture v1.1. A third-party Workbench produces ExperienceRecord, VerificationResult, MetamorphicResult, and NextActionProposal without modifying the core engine.
           </div>
         </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Live telemetry</div>
-          <div className="text-sm text-zinc-400">
-            POST /api/v1/telemetry with predicted and observed values. The metamorphic engine evaluates Φ under drift. POST /api/v1/proof hashes and stores the result as an experience record.
-          </div>
-        </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Drift review</div>
-          <div className="text-sm text-zinc-400">
-            When Φ does not converge, the telemetry response includes review_flag DRIFT_EXCEEDED. Flag the runtime for human review.
-          </div>
-        </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Automated proof</div>
-          <div className="text-sm text-zinc-400">
-            POST /api/v1/proof hashes the telemetry result and stores it as an experience record. The proof is content-hashed and available for inspection.
-          </div>
-        </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Live middleware</div>
-          <div className="text-sm text-zinc-400">
-            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag DRIFT_EXCEEDED. /api/v1/proof hashes and stores the result as an experience record.
-          </div>
-        </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Auto proof</div>
-          <div className="text-sm text-zinc-400">
-            Include auto_proof: true in the telemetry POST. The route hashes and stores the result as an experience record and returns experience_id and hash.
-          </div>
-        </div>
-
-        <div className="mt-6 max-w-3xl rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="mb-2 text-xs uppercase tracking-widest text-emerald-400">Stream harness</div>
-          <div className="text-sm text-zinc-400">
-            scripts/stream-test-telemetry.ts posts two frames to /api/v1/telemetry. Start the dev server, then run npx tsx scripts/stream-test-telemetry.ts.
-          </div>
-        </div>
       </main>
     </div>
   );

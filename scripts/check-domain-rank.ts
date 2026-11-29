@@ -1,6 +1,7 @@
 // Run: npx tsx scripts/check-domain-rank.ts
 // Checks the Domains dropdown join/rank and the ?reuse= hand-off against fixture records (no network, no writes).
-// The live menu is the silicon list. Rank behavior for items that left the menu is checked on a local sample.
+// The live menu starts with Compute / Silicon, then Robotics, Governance, Medicare, then the rest.
+// Rank behavior that depends on a small fixed sample is still checked on that sample.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -40,16 +41,7 @@ const siliconMenu = [
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
 ];
-const removedLabels = [
-  "Physical AI / Robotics",
-  "Telemetry / Governance",
-  "Medicare intelligence",
-  "Global Misdiagnosis",
-  "ACA reference",
-  "AI / Computational workloads",
-  "International healthcare",
-];
-const removedHrefs = [
+const restoredHrefs = [
   "/workbench/robotics",
   "/workbench/robotics/benchmark",
   "/workbench/robotics/value",
@@ -74,7 +66,7 @@ const removedHrefs = [
   "/workbench/review",
   "/workbench/convert",
   "/workbench/flywheel",
-  "/workbench/home",
+  "/workbench/home#guided-run",
   "/workbench/acquisition",
   "/workbench/proof",
   "/workbench/result",
@@ -84,23 +76,38 @@ const removedHrefs = [
   "/workbench/evidence",
 ];
 
-// 1. Live menu: silicon items in order, no annotation, removed domains absent, their pages still exist.
+// 1. Live menu: Compute / Silicon first and unchanged, then Robotics, Governance, Medicare, then the rest.
 const empty = rankDomainGroups(DOMAIN_GROUPS, []);
-assert.deepEqual(empty.map((g) => g.label), ["Semiconductor / FPGA (Core)"]);
-assert.deepEqual(empty.flatMap((g) => g.items.map((i) => ({ label: i.label, href: i.href }))), siliconMenu);
+const liveLabels = empty.map((g) => g.label);
+assert.deepEqual(liveLabels.slice(0, 4), [
+  "Compute / Silicon",
+  "Physical AI / Robotics",
+  "Telemetry / Governance",
+  "Medicare intelligence",
+]);
+assert.ok(liveLabels.indexOf("Global Misdiagnosis") > 3);
+assert.ok(liveLabels.indexOf("AI / Computational workloads") > liveLabels.indexOf("Global Misdiagnosis"));
+assert.deepEqual(empty[0]!.items.map((i) => ({ label: i.label, href: i.href })), siliconMenu);
 assert.deepEqual(empty.map((g) => g.items.map((i) => i.href)), DOMAIN_GROUPS.map((g) => g.items.map((i) => i.href)));
 assert.ok(items(empty).every((i) => i.phi === null));
-const liveLabels = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(items(empty).map((i) => i.label)));
+const liveLabelSet = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(items(empty).map((i) => i.label)));
 const liveHrefs = new Set(items(empty).map((i) => i.href));
-for (const label of removedLabels) assert.equal(liveLabels.has(label), false, label);
-for (const href of removedHrefs) assert.equal(liveHrefs.has(href), false, href);
-for (const href of removedHrefs) {
-  assert.equal(existsSync(join(__dirname, `../src/app${href}/page.tsx`)), true, `${href} page deleted`);
+for (const label of ["Physical AI / Robotics", "Telemetry / Governance", "Medicare intelligence", "Global Misdiagnosis", "AI / Computational workloads"]) {
+  assert.equal(liveLabelSet.has(label), true, label);
+}
+for (const href of restoredHrefs) assert.equal(liveHrefs.has(href), true, href);
+for (const href of restoredHrefs) {
+  const path = href.split("?")[0]!.split("#")[0]!;
+  assert.equal(existsSync(join(__dirname, `../src/app${path}/page.tsx`)), true, `${href} page deleted`);
 }
 for (const href of ["/api/v1/telemetry", "/api/v1/proof"]) {
   assert.equal(existsSync(join(__dirname, `../src/app${href}/route.ts`)), true, href);
+  assert.equal(liveHrefs.has(href), false, `${href} is not a page`);
 }
-console.log("no records     -> silicon order, no annotation, removed routes still on disk");
+assert.equal(DOMAIN_GROUPS.some((g) => g.label === "International healthcare"), false);
+assert.equal(DOMAIN_GROUPS.some((g) => g.label === "ACA reference"), false);
+assert.equal(DOMAIN_GROUPS.some((g) => g.items.some((i) => i.planned === true)), false);
+console.log("no records     -> Compute / Silicon first, then Robotics, Governance, Medicare, then the rest; no annotation");
 
 /** Items that left the menu. The ranker is unchanged; this sample keeps the old join assertions. */
 const rankSample: DomainGroup[] = [
@@ -208,9 +215,9 @@ const strict = chooseDurableSource(list, permitted, "run_new", 0.0001, "run_a");
 assert.equal(strict.reuse?.status, "fallback"); // fails the replay vet against a tighter goal
 console.log("hand-off       -> applied; missing / self / bad id / not permitted / vet failure all fall back with a reason");
 
-// 7. Marketplace is not in the live menu. On the rank sample it is annotated and hands off ?reuse=.
-assert.equal(liveHrefs.has("/workbench/marketplace"), false);
-assert.equal(items(empty).filter((i) => i.href === "/workbench/marketplace").length, 0, "not in the live menu");
+// 7. Marketplace is in the live AI group. On the rank sample it is annotated and hands off ?reuse=.
+assert.equal(liveHrefs.has("/workbench/marketplace"), true);
+assert.equal(items(empty).filter((i) => i.href === "/workbench/marketplace").length, 1);
 const sampleEmpty = rankDomainGroups(rankSample, []);
 assert.equal(find(sampleEmpty, "Marketplace").phi, null);
 assert.equal(hrefFor(find(sampleEmpty, "Marketplace")), "/workbench/marketplace"); // no data: plain navigation
@@ -227,27 +234,21 @@ assert.equal(find(sampleEmpty, "Global · misdiagnosis").phi, null);
 assert.equal(hrefFor(find(sampleEmpty, "Global · misdiagnosis")), "/workbench/global");
 assert.equal(find(mk2, "Global · misdiagnosis").phi, null);
 assert.equal(hrefFor(find(mk2, "Global · misdiagnosis")), "/workbench/global", "no reuse hand-off");
-assert.equal(liveHrefs.has("/workbench/global"), false);
+assert.equal(liveHrefs.has("/workbench/global"), true);
 assert.equal(rankSample.find((g) => g.items.some((i) => i.href === "/workbench/global"))?.label, "Global Misdiagnosis");
 assert.equal(find(bad2, "Global · misdiagnosis").phi, null, "ineligible never annotates Global");
 console.log("global         -> Global Misdiagnosis domain, href /workbench/global, no Φ, no ?reuse=");
-// 9. Medicare is not in the live menu. On the rank sample it has no experience join.
-assert.equal(liveHrefs.has("/workbench/medicare"), false);
+// 9. Medicare is in the live menu. On the rank sample it has no experience join.
+assert.equal(liveHrefs.has("/workbench/medicare"), true);
 const medGroup = rankSample.find((g) => g.label === "Medicare intelligence")!;
 assert.equal(medGroup.items.length, 1);
 const med = medGroup.items.find((i) => i.href === "/workbench/medicare");
 assert.ok(med); assert.equal(med!.experience, undefined, "no experience field");
 assert.equal(find(mk2, "Medicare · Public Data Intelligence").phi, null, "never annotated");
 assert.equal(hrefFor(find(mk2, "Medicare · Public Data Intelligence")), "/workbench/medicare");
-assert.equal(items(empty).filter((i) => i.href === "/workbench/medicare").length, 0, "not in the live menu");
-console.log("medicare       -> not in the live menu; rank sample keeps href /workbench/medicare, no Φ");
-for (const href of ["/workbench/compute-proof", "/assess", "/workbench/reference-ledger", "/"]) {
+assert.equal(items(empty).filter((i) => i.href === "/workbench/medicare").length, 1);
+console.log("medicare       -> in the live menu; rank sample keeps href /workbench/medicare, no Φ");
+for (const href of ["/workbench/compute-proof", "/assess", "/workbench/reference-ledger", "/", "/workbench/global", "/workbench/medicare", "/workbench/offer"]) {
   assert.equal(liveHrefs.has(href), true, href);
 }
-for (const href of ["/workbench/global", "/workbench/medicare", "/workbench/offer"]) {
-  assert.equal(liveHrefs.has(href), false, href);
-}
-assert.equal(DOMAIN_GROUPS.some((g) => g.label === "International healthcare"), false);
-assert.equal(DOMAIN_GROUPS.some((g) => g.label === "ACA reference"), false);
-assert.equal(DOMAIN_GROUPS.some((g) => g.items.some((i) => i.planned === true)), false);
 console.log("OK");

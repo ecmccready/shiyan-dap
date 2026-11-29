@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
-import { BusinessArchitecture, CustomerJourney } from "@/components/ProofToPilot";
+import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
 import { versaReferenceCard } from "@/lib/commercial/proof-to-pilot";
 import summary from "../../../../fixtures/scp/versa-bitstream/summary.json";
@@ -83,6 +83,7 @@ export default function ComputeProofPage() {
           Icarus checks on this image are bit-exact. Status: bitstream ready, awaiting physical board.
         </p>
         <p className="text-sm text-zinc-300">Not yet physically validated. Power: {card.power}.</p>
+        <WiringStatus />
         <p className="text-xs text-zinc-500">
           Displayed median is {card.shownFmax} MHz, rounded to two decimal places from the measured {card.exactFmax} MHz in {card.source}.
           Displayed utilization is {card.shownPct}%, rounded to one decimal place from {card.usedLabel}/{card.availLabel} TRELLIS_COMB.
