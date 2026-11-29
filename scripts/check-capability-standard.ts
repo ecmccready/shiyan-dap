@@ -49,7 +49,15 @@ const interfaces = [
   "ReliabilityGate",
 ];
 
-check("five capabilities in order", CAPABILITIES.map((item) => item.name).join("|") === capabilityNames.join("|"));
+check("Self-improvement stays implemented and names the silicon evaluator",
+  CAPABILITIES.find((item) => item.name === "Self-improvement")?.status === "implemented"
+  && (CAPABILITIES.find((item) => item.name === "Self-improvement")?.statusNote.includes("operational for the silicon track") ?? false)
+  && CAPABILITIES.find((item) => item.name === "Self-improvement")?.links.some((link) => link.href === "/workbench/compute-proof#self-improvement-evaluator") === true);
+check("the other four capabilities keep their status",
+  CAPABILITIES.find((item) => item.name === "Generalization")?.status === "partial"
+  && CAPABILITIES.find((item) => item.name === "Transfer")?.status === "planned"
+  && CAPABILITIES.find((item) => item.name === "Autonomy")?.status === "partial"
+  && CAPABILITIES.find((item) => item.name === "Reliability")?.status === "partial");
 check("capability aims in order", CAPABILITIES.map((item) => item.aim).join("|") === capabilityAims.join("|"));
 check("culture principles in order",
   CULTURE.length === culture.length
@@ -60,7 +68,14 @@ check("each evidence level has a one-line definition",
 check("nothing has reached Independently validated",
   EVIDENCE_LEVELS.some((item) => item.name === "Independently validated" && item.current.includes("Nothing has reached Independently validated")));
 check("seven interfaces in order", PROPOSED_INTERFACES.map((item) => item.name).join("|") === interfaces.join("|"));
-check("every interface is labeled proposed", PROPOSED_INTERFACES.every((item) => item.status === "proposed"));
+check("CapabilityEvaluator and ImprovementGate are implemented for Self-improvement only",
+  PROPOSED_INTERFACES.filter((item) => item.name === "CapabilityEvaluator" || item.name === "ImprovementGate")
+    .every((item) => item.status === "implemented (Self-improvement only)")
+  && PROPOSED_INTERFACES.filter((item) => item.name === "CapabilityEvaluator" || item.name === "ImprovementGate").length === 2);
+check("the other five interfaces stay proposed",
+  PROPOSED_INTERFACES.filter((item) => item.name !== "CapabilityEvaluator" && item.name !== "ImprovementGate")
+    .every((item) => item.status === "proposed")
+  && PROPOSED_INTERFACES.filter((item) => item.status === "proposed").length === 5);
 check("every interface has one responsibility", PROPOSED_INTERFACES.every((item) => item.responsibility.length > 0 && !item.responsibility.includes("\n")));
 check("governing statement names the Level 4 plant",
   GOVERNS.includes("does not replace the Level 4 plant") && GOVERNS.includes("evaluates and governs"));
