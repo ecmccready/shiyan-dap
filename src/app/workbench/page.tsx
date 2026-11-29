@@ -1,11 +1,14 @@
+import Link from "next/link";
 import { githubConnectionStatus } from "@/core/github-reference";
 import { isTenantAuthConfigured } from "@/core/tenant-auth";
+import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
 
 export const dynamic = 'force-dynamic';
 
 export default function WorkbenchDashboardPage() {
   const github = githubConnectionStatus();
   const tenants = isTenantAuthConfigured();
+  const gate = evaluateAcquisitionGate();
   return (
     <main className="max-w-3xl mx-auto p-8 text-zinc-300">
       <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
@@ -105,6 +108,33 @@ export default function WorkbenchDashboardPage() {
           Acquisition remains locked until the five evidence conditions are met. The agent prepares an opportunity and requests approval before contacting anyone.
         </div>
       </div>
+      <section className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950" data-acquisition-gate={gate.status_line}>
+        <div className="text-xs uppercase tracking-widest text-amber-300 mb-2">Acquisition gate evidence</div>
+        <p className="text-2xl font-semibold text-white mb-2">{gate.locked ? "LOCKED" : "OPEN"}</p>
+        <p className="text-sm text-zinc-300 mb-4">
+          {gate.met_count} of {gate.condition_count} conditions met from committed evidence. The gate stays locked until every condition is met by committed non-synthetic evidence. Synthetic examples do not meet Non-synthetic source observations.
+        </p>
+        <ol className="space-y-4">
+          {gate.conditions.map((condition) => (
+            <li key={condition.key} className="min-w-0 border border-zinc-800 rounded-lg p-4">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="font-medium text-white">{condition.id}. {condition.label}</p>
+                <p className={condition.met ? "text-emerald-300" : "text-zinc-400"}>{condition.met ? "Met" : "Not met"}</p>
+              </div>
+              <p className="mt-2 text-sm text-zinc-300">
+                {condition.satisfiableWithRealTelemetry ? "Can be satisfied with real telemetry." : "Not supplied by robot telemetry."}
+              </p>
+              <p className="mt-1 text-sm text-zinc-500">{condition.telemetryNote}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm text-zinc-400">{gate.discrepancy}</p>
+        <p className="mt-4 text-sm">
+          <Link href="/workbench/conditions" className="text-emerald-400 underline underline-offset-2">Five evidence conditions</Link>
+          {" · "}
+          <Link href="/workbench/journey" className="text-emerald-400 underline underline-offset-2">Evidence pack</Link>
+        </p>
+      </section>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Proof journey</div>
         <div className="text-sm text-zinc-400">

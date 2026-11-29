@@ -1,9 +1,12 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
+import { EvidencePack } from "./EvidencePack";
+import { measureJsonl } from "@/lib/trajectory/measure";
+import { EXAMPLE_GENERIC_JSONL, EXAMPLE_LEROBOT_JSONL } from "@/lib/trajectory/synthetic-examples";
 
 export default function JourneyPage() {
+  const generic = measureJsonl(EXAMPLE_GENERIC_JSONL, "generic", { synthetic: true });
+  const lerobot = measureJsonl(EXAMPLE_LEROBOT_JSONL, "lerobot", { synthetic: true });
   return (
     <div className="min-h-screen bg-black text-white">
       <main className="max-w-3xl mx-auto px-6 py-16">
@@ -22,7 +25,10 @@ export default function JourneyPage() {
           Acquisition remains gated until the five evidence conditions are met.
         </p>
 
-        <div className="mb-10 flex gap-4">
+        {generic.ok ? <EvidencePack card={generic.card} /> : <p className="mb-6 text-sm text-red-300">{generic.error}</p>}
+        {lerobot.ok ? <EvidencePack card={lerobot.card} /> : <p className="mb-6 text-sm text-red-300">{lerobot.error}</p>}
+
+        <div className="mb-10 flex flex-wrap gap-4">
           <Link
             href="/workbench/proof"
             className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded"

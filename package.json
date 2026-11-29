@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:proof-to-pilot": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-proof-to-pilot.ts",
-    "check:capability-standard": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-standard.ts"
+    "check:capability-standard": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-standard.ts",
+    "check:trajectory-adapter": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trajectory-adapter.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1127.0",

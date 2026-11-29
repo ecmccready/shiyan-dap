@@ -2,17 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-
-const CONDITIONS = [
-  { id: 1, label: "Non-synthetic source observations", status: "Required", met: false },
-  { id: 2, label: "Reproducible improvement against a declared baseline", status: "Required", met: false },
-  { id: 3, label: "Independent review", status: "Required", met: false },
-  { id: 4, label: "Measured customer outcome", status: "Required", met: false },
-  { id: 5, label: "Owner authorization", status: "Required", met: false },
-];
+import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
 
 export default function ConditionsPage() {
-  const metCount = CONDITIONS.filter((c) => c.met).length;
+  const gate = evaluateAcquisitionGate();
+  const CONDITIONS = gate.conditions;
+  const metCount = gate.met_count;
   const progress = (metCount / CONDITIONS.length) * 100;
 
   return (
@@ -47,7 +42,7 @@ export default function ConditionsPage() {
                 <div className="font-semibold">{c.id}. {c.label}</div>
               </div>
               <div className={`text-sm ${c.met ? "text-emerald-400" : "text-zinc-400"}`}>
-                {c.met ? "Met" : c.status}
+                {c.met ? "Met" : "Not met"}
               </div>
             </div>
           ))}
