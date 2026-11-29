@@ -12,6 +12,7 @@ import {
   CommercialModel,
   CustomerJourney,
   ThirtyDayPath,
+  WiringStatus,
 } from "@/components/ProofToPilot";
 
 export default function PilotPage() {
@@ -62,7 +63,7 @@ export default function PilotPage() {
       </p>
 
       <ul className="list-disc space-y-1 pl-5 text-sm">
-        <li>Price the measured Φ (error reduction) against a predeclared baseline.</li>
+        <li>Price the measured silicon result (cycles, latency, Fmax, area / utilization, or correctness against golden outputs) against a predeclared baseline.</li>
         <li>
           Settlement is verified only after the client exports and accepts the
           proof record.
@@ -70,11 +71,28 @@ export default function PilotPage() {
         <li>No charge on ties or regressions.</li>
       </ul>
 
+      <WiringStatus />
+
       <section className="space-y-6 border-t border-zinc-800 pt-8" aria-labelledby="current-engine-evidence">
         <h2 id="current-engine-evidence" className="text-lg font-semibold">Current engine evidence</h2>
         <p className="text-sm text-zinc-300">
           This is the existing Level 4 engine record, separate from the Compute / Silicon offer.
         </p>
+
+        <div className="grid gap-3 sm:grid-cols-2 text-sm">
+          <div className="rounded border border-zinc-700 p-3">
+            <p className="font-medium text-white">Customer silicon metric</p>
+            <p className="mt-1 text-zinc-400">
+              Cycles, latency, Fmax, area / utilization, and correctness against golden outputs.
+            </p>
+          </div>
+          <div className="rounded border border-amber-900/60 p-3">
+            <p className="font-medium text-amber-200">Internal engine metric, not a customer silicon metric</p>
+            <p className="mt-1 text-zinc-400">
+              Φ, Self(), e &lt; 0.16, Δe, and cold versus reuse. The record below uses these. They are not the customer&apos;s silicon measurements.
+            </p>
+          </div>
+        </div>
 
         <ExternalConfirmation tone="dark" />
 
@@ -105,7 +123,7 @@ export default function PilotPage() {
         </div>
 
         <p className="text-sm font-medium">
-          Success metric: the run reaches the goal threshold e &lt; 0.16 with a positive Φ vs cold Self().
+          Internal engine metric, not a customer silicon metric. Success metric: the run reaches the goal threshold e &lt; 0.16 with a positive Φ vs cold Self().
         </p>
 
         <p className="text-sm">

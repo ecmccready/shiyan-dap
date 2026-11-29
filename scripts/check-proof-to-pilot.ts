@@ -19,6 +19,10 @@ import {
   OFFER_FLOW,
   PRICE_HYPOTHESIS_LABEL,
   THIRTY_DAY_PATH,
+  WIRING_STATUS,
+  WIRING_STATUS_CLOSE,
+  WIRING_STATUS_CONDITIONS,
+  WIRING_STATUS_LEAD,
   versaReferenceCard,
 } from "../src/lib/commercial/proof-to-pilot";
 
@@ -150,10 +154,18 @@ check("compute-proof reuses the derived reference card",
   && computeText.includes("bitstream ready, awaiting physical board")
   && /Power:\s*\{card\.power\}\./.test(computeText));
 
-const dropdown = DOMAIN_GROUPS.flatMap((group) => group.items);
-check("dropdown stays the eight Compute / Silicon links",
-  dropdown.length === 8
-  && dropdown.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
+const siliconGroup = DOMAIN_GROUPS[0];
+check("Compute / Silicon stays the first dropdown group and keeps the eight links",
+  siliconGroup?.label === "Compute / Silicon"
+  && siliconGroup.items.length === 8
+  && siliconGroup.items.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
+
+const legacyOfferHeadings = ["Live telemetry", "Drift review", "Automated proof", "Live middleware", "Auto proof", "Stream harness"];
+for (const heading of legacyOfferHeadings) {
+  check(`offer page does not render ${heading}`, !offerText.includes(heading));
+}
+check("offer page still shows the evidence package and platform contract",
+  offerText.includes("Evidence package") && offerText.includes("Platform contract"));
 
 /** Source order of the pilot page, with the shared blocks expanded to the sentences they render. */
 function pilotReadingOrder(page: string): string {
@@ -162,8 +174,15 @@ function pilotReadingOrder(page: string): string {
     .replace(/<CustomerJourney\s*\/>/g, CUSTOMER_STAGES.map((stage) => stage.name).join("\n"))
     .replace(/<CommercialModel\s*\/>/g, PRICE_HYPOTHESIS_LABEL)
     .replace(/<ExternalConfirmation\b[^>]*\/>/g, "External confirmation")
-    .replace(/<JourneyNote\b[^>]*\/>/g, JOURNEY_STEPS.map((step) => `${step.step}. ${step.name}`).join(" → "));
+    .replace(/<JourneyNote\b[^>]*\/>/g, JOURNEY_STEPS.map((step) => `${step.step}. ${step.name}`).join(" → "))
+    .replace(/<WiringStatus\s*\/>/g, `Wiring status\n${WIRING_STATUS}`);
 }
+
+const publishedWiringStatus = "4D-SCP is the computational and state-compression technology. It remains unwired from production routes. All 4D-SCP results are synthetic and fixture data only. The production core is the Level 4 plant plus the M1–M5 4D state-compression engine. 4D-SCP will stay unwired until at least one of the following is true: (1) a physical ECP5 Versa board run has produced a signed, bit-exact receipt that matches the software golden model, (2) a paying pilot customer explicitly requests the 4D-SCP path under the current evidence boundary, or (3) it is offered as an optional, default-off codec behind a clear feature flag. Power remains “needs real board.” No PHI. No clinical claims. Level 4 plant untouched.";
+check("wiring status constant is the published paragraph", WIRING_STATUS === publishedWiringStatus);
+check("wiring status list keeps the three conditions",
+  `${WIRING_STATUS_LEAD} (1) ${WIRING_STATUS_CONDITIONS[0]}, (2) ${WIRING_STATUS_CONDITIONS[1]}, or (3) ${WIRING_STATUS_CONDITIONS[2]}. ${WIRING_STATUS_CLOSE}` === WIRING_STATUS);
+check("README contains Wiring status", readme.includes("Wiring status"));
 
 const pilotOrder = pilotReadingOrder(pilotText);
 const engineHeading = "Current engine evidence";
@@ -171,6 +190,15 @@ const engineAt = pilotOrder.indexOf(engineHeading);
 check("Current engine evidence heading exists", engineAt >= 0);
 const beforeEngine = engineAt >= 0 ? pilotOrder.slice(0, engineAt) : "";
 const afterEngine = engineAt >= 0 ? pilotOrder.slice(engineAt + engineHeading.length) : "";
+check("Wiring status on the pilot page above Current engine evidence",
+  beforeEngine.includes("Wiring status") && beforeEngine.includes(WIRING_STATUS));
+check("Wiring status on compute-proof near the reference card",
+  (() => {
+    const shown = computeText.replace(/<WiringStatus\s*\/>/g, `Wiring status\n${WIRING_STATUS}`);
+    const cardAt = shown.indexOf("Reference card");
+    const wiringAt = shown.indexOf(WIRING_STATUS);
+    return cardAt >= 0 && wiringAt > cardAt;
+  })());
 check("Silicon title before Current engine evidence", beforeEngine.includes("30-day Silicon Proof-to-Pilot"));
 check("architecture before Current engine evidence", beforeEngine.includes("Business architecture") && beforeEngine.includes(ENGINE_LEAD));
 check("five stages before Current engine evidence", CUSTOMER_STAGES.every((stage) => beforeEngine.includes(stage.name)));
@@ -183,6 +211,14 @@ if (pilotOrder.includes("Declare the problem")) {
   check("Declare the problem after Current engine evidence",
     afterEngine.includes("Declare the problem") && !beforeEngine.includes("Declare the problem"));
 }
+check("no Φ, Self(), or e < 0.16 before Current engine evidence",
+  engineAt >= 0
+  && !beforeEngine.includes("Φ")
+  && !beforeEngine.includes("Self(")
+  && !/e\s*(?:<|&lt;)\s*0\.16/.test(beforeEngine));
+check("internal engine metric is labeled under Current engine evidence",
+  afterEngine.includes("Internal engine metric, not a customer silicon metric")
+  && afterEngine.includes("Customer silicon metric"));
 
 function walk(dir: string, out: string[]): void {
   for (const name of readdirSync(dir)) {

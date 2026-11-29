@@ -106,6 +106,17 @@ export const THIRTY_DAY_PATH = [
   },
 ] as const;
 
+/** Published wiring position. Both commercial pages render this string. Do not wire 4D-SCP from here. */
+export const WIRING_STATUS =
+  "4D-SCP is the computational and state-compression technology. It remains unwired from production routes. All 4D-SCP results are synthetic and fixture data only. The production core is the Level 4 plant plus the M1–M5 4D state-compression engine. 4D-SCP will stay unwired until at least one of the following is true: (1) a physical ECP5 Versa board run has produced a signed, bit-exact receipt that matches the software golden model, (2) a paying pilot customer explicitly requests the 4D-SCP path under the current evidence boundary, or (3) it is offered as an optional, default-off codec behind a clear feature flag. Power remains “needs real board.” No PHI. No clinical claims. Level 4 plant untouched.";
+
+const wiringMatch = WIRING_STATUS.match(/^(.*true:) \(1\) (.*), \(2\) (.*), or \(3\) (.*)\. (Power remains.*)$/);
+if (!wiringMatch) throw new Error("WIRING_STATUS no longer matches the three-condition shape");
+
+export const WIRING_STATUS_LEAD = wiringMatch[1]!;
+export const WIRING_STATUS_CONDITIONS = [wiringMatch[2]!, wiringMatch[3]!, wiringMatch[4]!] as const;
+export const WIRING_STATUS_CLOSE = wiringMatch[5]!;
+
 export const VERSA_SUMMARY_PATH = "fixtures/scp/versa-bitstream/summary.json";
 
 export type VersaSummaryLike = {

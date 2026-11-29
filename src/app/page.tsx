@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import SiteHeader from "@/components/SiteHeader";
 import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
@@ -42,8 +41,7 @@ export default function HomePage() {
         </section>
 
         <p className="max-w-3xl text-sm text-zinc-400">
-          <span className="text-zinc-300">Domain selector.</span> The header lists the semiconductor journey, Computational Improvement Proof, and the Reference Data Ledger.{" "}
-          <Link href="/workbench" className="text-zinc-300 underline">Other workspaces</Link>
+          <span className="text-zinc-300">Domain selector.</span> Compute / Silicon is first: the semiconductor journey, Computational Improvement Proof, and the Reference Data Ledger. Physical AI / Robotics, Telemetry / Governance, Medicare intelligence, and the other existing workspaces follow in the same menu.
         </p>
 
         <p className="text-sm text-zinc-400">{SCOPE}</p>
