@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
+import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 
 export default function ConditionsPage() {
   const gate = evaluateAcquisitionGate();
@@ -37,13 +38,14 @@ export default function ConditionsPage() {
 
         <div className="space-y-4">
           {CONDITIONS.map((c) => (
-            <div key={c.id} className="border border-zinc-800 rounded-xl p-5 bg-zinc-950 flex justify-between items-center">
-              <div>
+            <div key={c.id} className="border border-zinc-800 rounded-xl p-5 bg-zinc-950">
+              <div className="flex justify-between items-center gap-4">
                 <div className="font-semibold">{c.id}. {c.label}</div>
+                <div className={`text-sm ${c.met ? "text-emerald-400" : "text-zinc-400"}`}>
+                  {c.met ? "Met" : "Not met"}
+                </div>
               </div>
-              <div className={`text-sm ${c.met ? "text-emerald-400" : "text-zinc-400"}`}>
-                {c.met ? "Met" : "Not met"}
-              </div>
+              <p className="mt-2 text-sm text-zinc-400">{c.telemetryNote}</p>
             </div>
           ))}
         </div>
@@ -81,8 +83,9 @@ export default function ConditionsPage() {
           </Link>
         </div>
 
-        <p className="text-xs text-zinc-500 mt-10">
-          Prove the outcome. Then decide. Acquisition stays gated until the evidence is authoritative.
+        <p className="text-sm text-amber-200 mt-8">{ISAACLAB_FIXTURE_LABEL}</p>
+        <p className="text-xs text-zinc-500 mt-4">
+          Prove the outcome. Then decide. Acquisition stays gated until the evidence is authoritative. The gate stays locked.
         </p>
 
         <div className="mt-10 border-t border-zinc-800 pt-6">

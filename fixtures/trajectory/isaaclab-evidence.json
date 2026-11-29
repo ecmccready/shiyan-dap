@@ -1,0 +1,120 @@
+{
+  "commercial_bits_unset": true,
+  "disturbance_profile": "seed-21.lateral-impulse-then-chirp",
+  "existing_lookback_comparison": {
+    "delta_e_gain": 0,
+    "paths_considered": 2,
+    "winner": "agree"
+  },
+  "gate": {
+    "condition_count": 5,
+    "conditions": [
+      {
+        "id": 1,
+        "key": "non_synthetic_source_observations",
+        "label": "Non-synthetic source observations",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "Real simulation telemetry ingested through the trajectory adapter can satisfy this once it is committed and non-synthetic. Synthetic examples never meet it. The Isaac Lab high-fidelity fixture is synthetic and does not meet it. The repository does not use the name Non-Synthetic Telemetry for this condition."
+      },
+      {
+        "id": 2,
+        "key": "reproducible_improvement",
+        "label": "Reproducible improvement against a declared baseline",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "A paired look-back versus greedy rollout can feed this condition once the log is real and committed. The repository does not name this condition Verified Paired Experiment. The synthetic example does not meet it. The Isaac Lab fixture is a paired reproducible run and is fixture-only. This condition requires a real committed log, so the fixture does not meet it."
+      },
+      {
+        "id": 3,
+        "key": "independent_review",
+        "label": "Independent review",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry does not supply an independent review."
+      },
+      {
+        "id": 4,
+        "key": "measured_customer_outcome",
+        "label": "Measured customer outcome",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry is not a measured customer outcome."
+      },
+      {
+        "id": 5,
+        "key": "owner_authorization",
+        "label": "Owner authorization",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Owner authorization is a human decision. Telemetry does not grant it."
+      }
+    ],
+    "discrepancy": "This repository defines five acquisition-gate conditions, on /workbench/conditions. It does not define conditions named Verified Paired Experiment, Non-Synthetic Telemetry, or Cross-Run Recursive Improvement. Non-synthetic source observations is the condition a real telemetry log can satisfy, and synthetic examples never meet it. Reproducible improvement against a declared baseline is the condition a paired look-back versus greedy rollout can feed once the log is real and committed. Cross-run recursive improvement is described as Run 1 influencing Run 2 and is not one of the five conditions. This adapter does not write into the Level 4 plant, so it does not create that influence.",
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "greedy": {
+    "active_seconds": 3.98,
+    "correct": false,
+    "cumulative_reward": 134.806283,
+    "final_distance_m": 0.108954,
+    "intervention_count": 0,
+    "mtbi_report": ">= observed duration, no interventions",
+    "mtbi_seconds": null,
+    "mtbi_steps": null,
+    "phi": 0.4843,
+    "policy": "greedy",
+    "step_count": 200
+  },
+  "hashes": {
+    "intervention_events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "isaac_style_jsonl_sha256": "a18b1bdd895a6687acd2013d750fa041c27c44538f272330419816fc34d67ef7",
+    "lerobot_jsonl_sha256": "4592336addea3ac3752666bf5bb9c724f346cc71857f1ccf6222ff0e001a0fb6",
+    "observation_sequence_sha256": "188120217db5ba89e12c177b4e0709fa1da804e16b01fb55f9f6ef2005ac514a",
+    "policy_actions_sha256": "2c9fe2a9daa86a52274a78fbfc1e8b8d84bca30f82c73d88a5bc9c6caabda99f",
+    "prereg_sha256": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26",
+    "root_sha256": "8a3167bf13c511ad4acaad1f514caa85e0afe21712ab07380da5e99ad961cb02"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "look_back": {
+    "active_seconds": 3.98,
+    "correct": false,
+    "cumulative_reward": 143.639938,
+    "final_distance_m": 0.121667,
+    "intervention_count": 0,
+    "mtbi_report": ">= observed duration, no interventions",
+    "mtbi_seconds": null,
+    "mtbi_steps": null,
+    "phi": 0.4457,
+    "policy": "look-back",
+    "step_count": 200
+  },
+  "outcome_count": 400,
+  "paired": {
+    "delta_phi": -0.0386,
+    "failure_state_delta_phi": -0.0386,
+    "greedy_phi": 0.4843,
+    "lookback_phi": 0.4457,
+    "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+  },
+  "schema": "aethel.trajectory.isaaclab-evidence.v1",
+  "seed": 21,
+  "synthetic": true,
+  "transfer": {
+    "correctness_held": false,
+    "correctness_rule": "hybrid_success.bit_exact_PASS",
+    "end_to_end_beats_baseline": false,
+    "end_to_end_metric": "mtbi_seconds_with_zero_intervention_rank",
+    "label": "computational domain → physical domain",
+    "proxy_analogue": "decisions per second per LUT, retention_check false",
+    "proxy_metric": "cumulative_reward_or_subgoal_progress",
+    "proxy_retention_check": false,
+    "proxy_worse": false,
+    "source_file": "fixtures/scp/v0130-prereg.json",
+    "source_rule": "hybrid_success.wall_PASS",
+    "verdict": "REJECTED"
+  }
+}

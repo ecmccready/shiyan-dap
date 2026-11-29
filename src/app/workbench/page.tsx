@@ -2,6 +2,8 @@ import Link from "next/link";
 import { githubConnectionStatus } from "@/core/github-reference";
 import { isTenantAuthConfigured } from "@/core/tenant-auth";
 import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
+import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
+import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 
 export const dynamic = 'force-dynamic';
 
@@ -9,6 +11,7 @@ export default function WorkbenchDashboardPage() {
   const github = githubConnectionStatus();
   const tenants = isTenantAuthConfigured();
   const gate = evaluateAcquisitionGate();
+  const isaac = loadIsaacView();
   return (
     <main className="max-w-3xl mx-auto p-8 text-zinc-300">
       <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
@@ -128,6 +131,10 @@ export default function WorkbenchDashboardPage() {
             </li>
           ))}
         </ol>
+        <p className="mt-4 text-sm text-amber-200">{ISAACLAB_FIXTURE_LABEL}</p>
+        <p className="mt-2 text-sm text-zinc-300">
+          The fixture verdict is {isaac.verdict}. Seed {isaac.seed}, disturbance profile {isaac.disturbance_profile}. It does not meet any of the five conditions. Non-synthetic source observations rejects synthetic data. Reproducible improvement against a declared baseline requires a real committed log, so the paired fixture run stays unmet and is fixture-only. Independent review, measured customer outcome, and owner authorization are not supplied by this rollout. The gate stays locked.
+        </p>
         <p className="mt-4 text-sm text-zinc-400">{gate.discrepancy}</p>
         <p className="mt-4 text-sm">
           <Link href="/workbench/conditions" className="text-emerald-400 underline underline-offset-2">Five evidence conditions</Link>

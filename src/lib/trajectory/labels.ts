@@ -1,6 +1,9 @@
 /** Exact label required on the synthetic schema examples. */
 export const SYNTHETIC_FIXTURE_LABEL = "SYNTHETIC SCHEMA EXAMPLES, NOT REAL SIMULATOR LOGS";
 
+/** High-fidelity Isaac-style fixture. Not a live Isaac Lab run. */
+export const ISAACLAB_FIXTURE_LABEL = "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.";
+
 /** Shown wherever a figure is computed without a committed real simulator log. */
 export const AWAITING_REAL_LOGS = "schema ready, awaiting real simulator logs";
 

@@ -34,7 +34,7 @@ const DEFINITIONS = [
     label: "Non-synthetic source observations",
     satisfiableWithRealTelemetry: true,
     telemetryNote:
-      "Real simulation telemetry ingested through the trajectory adapter can satisfy this once it is committed and non-synthetic. Synthetic examples never meet it. The repository does not use the name Non-Synthetic Telemetry for this condition.",
+      "Real simulation telemetry ingested through the trajectory adapter can satisfy this once it is committed and non-synthetic. Synthetic examples never meet it. The Isaac Lab high-fidelity fixture is synthetic and does not meet it. The repository does not use the name Non-Synthetic Telemetry for this condition.",
   },
   {
     id: 2,
@@ -42,7 +42,7 @@ const DEFINITIONS = [
     label: "Reproducible improvement against a declared baseline",
     satisfiableWithRealTelemetry: true,
     telemetryNote:
-      "A paired look-back versus greedy rollout can feed this condition once the log is real and committed. The repository does not name this condition Verified Paired Experiment. The synthetic example does not meet it.",
+      "A paired look-back versus greedy rollout can feed this condition once the log is real and committed. The repository does not name this condition Verified Paired Experiment. The synthetic example does not meet it. The Isaac Lab fixture is a paired reproducible run and is fixture-only. This condition requires a real committed log, so the fixture does not meet it.",
   },
   {
     id: 3,

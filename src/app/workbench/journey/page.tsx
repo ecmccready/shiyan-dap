@@ -1,10 +1,14 @@
 import React from "react";
 import Link from "next/link";
+import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
+import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
+import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { EvidencePack } from "./EvidencePack";
 import { measureJsonl } from "@/lib/trajectory/measure";
 import { EXAMPLE_GENERIC_JSONL, EXAMPLE_LEROBOT_JSONL } from "@/lib/trajectory/synthetic-examples";
 
 export default function JourneyPage() {
+  const isaac = loadIsaacView();
   const generic = measureJsonl(EXAMPLE_GENERIC_JSONL, "generic", { synthetic: true });
   const lerobot = measureJsonl(EXAMPLE_LEROBOT_JSONL, "lerobot", { synthetic: true });
   return (
@@ -25,6 +29,9 @@ export default function JourneyPage() {
           Acquisition remains gated until the five evidence conditions are met.
         </p>
 
+        <p className="mb-4 text-sm text-amber-200">{ISAACLAB_FIXTURE_LABEL}</p>
+        <IsaacFixtureCard view={isaac} tone="dark" />
+        <p className="mb-6 text-sm text-zinc-400">The two cards below remain schema examples. They are not the Isaac Lab fixture.</p>
         {generic.ok ? <EvidencePack card={generic.card} /> : <p className="mb-6 text-sm text-red-300">{generic.error}</p>}
         {lerobot.ok ? <EvidencePack card={lerobot.card} /> : <p className="mb-6 text-sm text-red-300">{lerobot.error}</p>}
 
