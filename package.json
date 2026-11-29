@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint",
     "check:proof-to-pilot": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-proof-to-pilot.ts",
-    "check:capability-standard": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-standard.ts"
+    "check:capability-standard": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-standard.ts",
+    "capability:self-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/capability-self-improvement.ts",
+    "check:capability-self-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-self-improvement.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1127.0",

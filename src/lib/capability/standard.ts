@@ -23,6 +23,8 @@ export const PROPOSED_BADGE = "PROPOSED, NOT YET IMPLEMENTED";
 
 export type CapabilityStatus = "implemented" | "partial" | "design rule" | "planned";
 
+export type InterfaceStatus = "proposed" | "implemented (Self-improvement only)";
+
 export type CitedLink = { href: string; label: string };
 
 export type Capability = {
@@ -60,17 +62,20 @@ export const CAPABILITIES: readonly Capability[] = [
     evidence: "Repeatable improvement on held-out tests without degrading other capabilities.",
     status: "implemented",
     statusNote:
-      "Implemented for the Level 4 plant. This is where ROE, recursive feedback, and Self() already live. Self() names the next action from outcomes. A qualifying experience is reused only when it is eligible, COMPLETE, and its phi is greater than zero, ahead of the cold Self() baseline, plus the tensor and eligibility gates in the durable feed. The ROE slice reads recorded gates and does not drive that loop. On silicon, recursive feedback retains a ledger row and does not rewrite the next place-and-route by itself. A gate that also checks the other four capabilities is proposed, not implemented.",
+      "Implemented for the Level 4 plant, and the evaluator is now operational for the silicon track. This is where ROE, recursive feedback, and Self() already live. Self() names the next action from outcomes. A qualifying experience is reused only when it is eligible, COMPLETE, and its phi is greater than zero, ahead of the cold Self() baseline, plus the tensor and eligibility gates in the durable feed. The ROE slice reads recorded gates and does not drive that loop. On silicon, the Self-improvement evaluator reads the committed v0.1.30 held-out results and retains scp4d_hybrid_ff only when the pre-registered wall-time rule and the correctness checks pass. A retained silicon row does not rewrite the next place-and-route by itself. A gate that also checks the other four capabilities is proposed, not implemented.",
     sources: [
       "src/lib/outcomes.ts",
       "src/lib/level4/durable-self.ts",
       "src/lib/level4/roe.ts",
       "src/lib/semiconductor/loop.ts",
+      "src/lib/capability/self-improvement-evaluator.ts",
+      "fixtures/capability/self-improvement-v1.json",
     ],
     links: [
       { href: "/workbench/autonomous", label: "Level 4 run" },
       { href: "/workbench/proof", label: "Proof" },
       { href: "/workbench/loop", label: "Recursive improvement" },
+      { href: "/workbench/compute-proof#self-improvement-evaluator", label: "Self-improvement evaluator" },
     ],
   },
   {
@@ -208,7 +213,7 @@ export const EVIDENCE_PLACEMENTS: readonly { level: string; title: string; note:
   },
 ];
 
-export const PROPOSED_INTERFACES: readonly { name: string; responsibility: string; status: "proposed" }[] = [
+export const PROPOSED_INTERFACES: readonly { name: string; responsibility: string; status: InterfaceStatus }[] = [
   {
     name: "CapabilityRegistry",
     responsibility: "Record each capability as its own entry.",
@@ -217,7 +222,7 @@ export const PROPOSED_INTERFACES: readonly { name: string; responsibility: strin
   {
     name: "CapabilityEvaluator",
     responsibility: "Judge one capability against its own evidence requirement.",
-    status: "proposed",
+    status: "implemented (Self-improvement only)",
   },
   {
     name: "CapabilityEvidence",
@@ -227,7 +232,7 @@ export const PROPOSED_INTERFACES: readonly { name: string; responsibility: strin
   {
     name: "ImprovementGate",
     responsibility: "Retain a candidate only when a measured comparison shows improvement and the other capabilities do not degrade.",
-    status: "proposed",
+    status: "implemented (Self-improvement only)",
   },
   {
     name: "TransferGate",
@@ -247,7 +252,7 @@ export const PROPOSED_INTERFACES: readonly { name: string; responsibility: strin
 ];
 
 export const WORKLOAD_INTRO =
-  "One customer silicon workload, read across the five capabilities and the five stages of the Silicon Proof-to-Pilot journey. The stages already have pages. The gates named here are proposed and are not modules.";
+  "One customer silicon workload, read across the five capabilities and the five stages of the Silicon Proof-to-Pilot journey. The stages already have pages. CapabilityEvaluator and ImprovementGate are implemented for Self-improvement only. The other gates named here stay proposed.";
 
 export const WORKLOAD_STAGES: readonly { name: string; href: string; note: string }[] = [
   { name: "Discover", href: "/assess", note: "The existing page is Workload assessment." },
@@ -268,7 +273,7 @@ export const WORKLOAD_MAP: readonly { capability: string; stage: string; href: s
     capability: "Self-improvement",
     stage: "Optimize",
     href: "/journey/optimize",
-    text: "Candidate strategies are retained only on a measured improvement. On the Level 4 plant that comparison is Self() against the cold baseline. ImprovementGate is proposed, not implemented.",
+    text: "Candidate strategies are retained only on a measured improvement. On the Level 4 plant that comparison is Self() against the cold baseline. On the silicon track the Self-improvement evaluator is operational and retains the v0.1.30 hybrid when the held-out comparison passes. A gate that also checks the other four capabilities is still proposed.",
   },
   {
     capability: "Transfer",

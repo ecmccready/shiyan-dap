@@ -1,0 +1,500 @@
+{
+  "format": "capability-self-improvement-v1-negative",
+  "evaluator_version": "self-improvement-v1",
+  "timestamp": "2026-11-29T17:20:00.000Z",
+  "note": "Synthetic candidates. Not measurements. The gate must reject every case.",
+  "cases": [
+    {
+      "id": "worse-wall-time",
+      "note": "Synthetic. Not a measurement. Adds 10000 cycles to the committed original ADDR_W 8 row so wall time is no longer strictly under both baselines.",
+      "report": {
+        "format": "capability-self-improvement-v1",
+        "evaluator_version": "self-improvement-v1",
+        "capability": "Self-improvement",
+        "interfaces": [
+          "CapabilityEvaluator",
+          "ImprovementGate"
+        ],
+        "timestamp": "2026-11-29T17:20:00.000Z",
+        "timestamp_basis": "Fixed evidence epoch for evaluator version self-improvement-v1. Replay writes this same value. It is not a wall clock.",
+        "synthetic": true,
+        "synthetic_note": "Synthetic. Not a measurement. Adds 10000 cycles to the committed original ADDR_W 8 row so wall time is no longer strictly under both baselines.",
+        "run_mode": "evaluated from committed fixture",
+        "run_mode_reason": "Closed-loop host cycles of scp4d_hybrid_ff are measured by Icarus Verilog in scripts/scp-v0130-heldout.ts. There is no Node cycle model of that closed loop, so this replay does not re-execute the candidate. It reads the committed measurements. Seeds 9 and 13 are evaluation-only and are not used to tune. Synthetic. Not a measurement. Adds 10000 cycles to the committed original ADDR_W 8 row so wall time is no longer strictly under both baselines.",
+        "evidence_label": "simulation / place-and-route evidence only",
+        "power": "needs real board",
+        "physical_validation": "not yet physically validated",
+        "held_out": {
+          "seeds": [
+            9,
+            13
+          ],
+          "used_to_fit": false,
+          "note": "Seeds 9 and 13 are evaluation-only. This evaluator reads their committed results and does not tune on them."
+        },
+        "baselines": [
+          {
+            "strategy": "Pipelined K1",
+            "design": "loop-k1fast-w4l8",
+            "cycles_source": "fixtures/virtual-chip/ledger.json",
+            "fmax_source": "fixtures/scp/v0130-prereg.json",
+            "fmax_mhz_median": 38.318580627441406,
+            "fmax_confirmed_by": "fixtures/scp/v0119-industry-benchmark.json"
+          },
+          {
+            "strategy": "N=4 full scan",
+            "design": "loop-fsd4-w4l8",
+            "cycles_source": "fixtures/virtual-chip/ledger.json",
+            "fmax_source": "fixtures/scp/v0130-prereg.json",
+            "fmax_mhz_median": 34.75722122192383,
+            "fmax_confirmed_by": "fixtures/scp/v0119-industry-benchmark.json"
+          }
+        ],
+        "candidate": {
+          "strategy": "synthetic worse-wall-time",
+          "design": "loop-hff-w4l8",
+          "source": "synthetic alteration of fixtures/scp/v0130-heldout.json",
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "fmax_mhz_median": 39.474205017089844,
+          "percent": 8,
+          "hold": 1
+        },
+        "acceptance": {
+          "freeze": "fixtures/scp/v0130-freeze.json",
+          "prereg": "fixtures/scp/v0130-prereg.json",
+          "procedure_sha256": "202d95ef8fbff7206a4721968f9dfc5d3b755e1674e6ea8422bc48e469674581",
+          "freeze_locks": "percent 8, hold 1, and the procedure hash",
+          "rule": "Hybrid wall time strictly under pipelined K1 and strictly under pure N=4 at every one of the six cells.",
+          "bit_exact_rule": "The decision-change set matches the golden for the engine that frame used. Zero dropped records and zero extra records.",
+          "both_engines_rule": "Where the frozen rule assigns both engines on that workload, the run uses each engine for at least one frame. Report frame counts and switches either way.",
+          "fail_rule": "If the synthetic regressions are not bit-exact, stop before training. If no candidate is legal, stop. After the freeze, place once and run each held-out workload once. Do not change percent or hold. Do not regenerate seed 9 or seed 13. If a held-out decision set differs, or any of the six wall times is not strictly under both baselines, report the numbers and stop."
+        },
+        "wall_definition": "Wall time in microseconds is closed-loop host cycles divided by that strategy's own five-seed 45F median Fmax in MHz.",
+        "not_used_for_wall_time": {
+          "source": "fixtures/scp/versa-bitstream/summary.json",
+          "reason": "The v0.1.31 Versa image is a reduced configuration. Its median Fmax is not the denominator. The pre-registered wall rule uses the full loop's own five-seed 45F median.",
+          "fmax_mhz_median": 53.61930465698242
+        },
+        "rows": [
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 8,
+            "candidate_cycles": 21913,
+            "candidate_wall_us": 555.1220091832895,
+            "candidate_wall_us_6": 555.122009,
+            "pipelined_k1_cycles": 16416,
+            "pipelined_k1_wall_us": 428.40835258506087,
+            "pipelined_k1_wall_us_6": 428.408353,
+            "n4_full_scan_cycles": 12512,
+            "n4_full_scan_wall_us": 359.9827477608538,
+            "n4_full_scan_wall_us_6": 359.982748,
+            "strictly_under_both": false,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 10,
+            "candidate_cycles": 47140,
+            "candidate_wall_us": 1194.1975773696101,
+            "candidate_wall_us_6": 1194.197577,
+            "pipelined_k1_cycles": 65255,
+            "pipelined_k1_wall_us": 1702.9597373256668,
+            "pipelined_k1_wall_us_6": 1702.959737,
+            "n4_full_scan_cycles": 49609,
+            "n4_full_scan_wall_us": 1427.3005221921512,
+            "n4_full_scan_wall_us_6": 1427.300522,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 12,
+            "candidate_cycles": 94676,
+            "candidate_wall_us": 2398.427022381103,
+            "candidate_wall_us_6": 2398.427022,
+            "pipelined_k1_cycles": 131378,
+            "pipelined_k1_wall_us": 3428.5716706822686,
+            "pipelined_k1_wall_us_6": 3428.571671,
+            "n4_full_scan_cycles": 99731,
+            "n4_full_scan_wall_us": 2869.3605672104945,
+            "n4_full_scan_wall_us_6": 2869.360567,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 8,
+            "candidate_cycles": 24017,
+            "candidate_wall_us": 608.422639280567,
+            "candidate_wall_us_6": 608.422639,
+            "pipelined_k1_cycles": 40497,
+            "pipelined_k1_wall_us": 1056.8502104432998,
+            "pipelined_k1_wall_us_6": 1056.85021,
+            "n4_full_scan_cycles": 21374,
+            "n4_full_scan_wall_us": 614.9513467583511,
+            "n4_full_scan_wall_us_6": 614.951347,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 10,
+            "candidate_cycles": 95135,
+            "candidate_wall_us": 2410.054868966013,
+            "candidate_wall_us_6": 2410.054869,
+            "pipelined_k1_cycles": 161409,
+            "pipelined_k1_wall_us": 4212.2906787525635,
+            "pipelined_k1_wall_us_6": 4212.290679,
+            "n4_full_scan_cycles": 84736,
+            "n4_full_scan_wall_us": 2437.939427290897,
+            "n4_full_scan_wall_us_6": 2437.939427,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 12,
+            "candidate_cycles": 190171,
+            "candidate_wall_us": 4817.601771021556,
+            "candidate_wall_us_6": 4817.601771,
+            "pipelined_k1_cycles": 322876,
+            "pipelined_k1_wall_us": 8426.094983507195,
+            "pipelined_k1_wall_us_6": 8426.094984,
+            "n4_full_scan_cycles": 169499,
+            "n4_full_scan_wall_us": 4876.6556715726465,
+            "n4_full_scan_wall_us_6": 4876.655672,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          }
+        ],
+        "correctness": {
+          "pass": true,
+          "summary": "Bit-exact is the committed flag. All six rows match the golden for the engine that frame used, and each row uses both engines. Original (seed 9): 31 full-scan frames, 33 K1 frames, 1 switch, at each ADDR_W. High-churn (seed 13): 44 full-scan frames, 4 K1 frames, 7 switches, at each ADDR_W."
+        },
+        "regression": {
+          "pass": false,
+          "summary": "Regression. Original (seed 9) ADDR_W 8 is not strictly under both baselines"
+        },
+        "other_checks": [
+          {
+            "name": "five 45F seeds routed",
+            "pass": true,
+            "retention_check": true,
+            "summary": "loop-hff-w4l8 routed five of five 45F seeds in fixtures/scp/v0119-industry-benchmark.json."
+          },
+          {
+            "name": "decisions per second per LUT",
+            "pass": true,
+            "retention_check": false,
+            "summary": "Recorded 772.2059796638306 on loop-hff-w4l8. The pre-registration expects this to stay under standalone full scan 71397.91807427029. It is not a retention check."
+          }
+        ],
+        "verdict": "REJECTED",
+        "reason": "REJECTED. Original (seed 9) ADDR_W 8 candidate wall 555.122009 µs is not strictly under both baselines (Pipelined K1 428.408353 µs, N=4 full scan 359.982748 µs).",
+        "ledger": {
+          "appended": false,
+          "existing_record_id": "v0.1.30",
+          "reference_status": "pass (simulated + routed), physical verification pending",
+          "promotion_rule": "A result is not a verified reference until evidence.labels includes physically_measured from a run on the supported board (ECP5 Versa, LFE5UM-45F). Simulated and routed results stay pending.",
+          "reason": "Not appended. A rejected candidate is not a ledger record. The ledger format is unchanged."
+        },
+        "replay": {
+          "command": "npm run capability:self-improvement",
+          "check": "npm run check:capability-self-improvement",
+          "fixture": "fixtures/capability/self-improvement-v1-negative.json"
+        },
+        "source_hashes": {
+          "fixtures/scp/v0130-heldout.json": "03cf2b07b7bdeaadfd31be8ca77309098475e0ba34c87a37bb077fd6113e7ebf",
+          "fixtures/scp/v0130-freeze.json": "ca4d2004fc60e6a5dfaa6f99c61cb3b6336f0f4651828b20dd84fce0f8c485a6",
+          "fixtures/scp/v0130-prereg.json": "331b9f6a819e8038e46b87d194f394cfd975a28394f28f54a9f076505a0a4c62",
+          "fixtures/virtual-chip/ledger.json": "a4340ea8d13fd874c915b4230da194fb3a9e2004e89c3d77da502f77d148f35a",
+          "fixtures/scp/v0119-industry-benchmark.json": "298836da1bc7cdd8cad0e4de924d94fa35b125bf9e44f6f96431dc755beddf35",
+          "fixtures/reference-ledger/records.json": "b632d0c07973c2113a1f85ad3c65eff4f495c4009cfdbd7c7c074c10054cabe4",
+          "fixtures/scp/versa-bitstream/summary.json": "711082c31f85c8dff034d7c7f9f97d6e70f57a7cb1253a3042fd115b118f1b3b"
+        }
+      }
+    },
+    {
+      "id": "not-bit-exact",
+      "note": "Synthetic. Not a measurement. Sets bit_exact false on the committed high ADDR_W 12 row.",
+      "report": {
+        "format": "capability-self-improvement-v1",
+        "evaluator_version": "self-improvement-v1",
+        "capability": "Self-improvement",
+        "interfaces": [
+          "CapabilityEvaluator",
+          "ImprovementGate"
+        ],
+        "timestamp": "2026-11-29T17:20:00.000Z",
+        "timestamp_basis": "Fixed evidence epoch for evaluator version self-improvement-v1. Replay writes this same value. It is not a wall clock.",
+        "synthetic": true,
+        "synthetic_note": "Synthetic. Not a measurement. Sets bit_exact false on the committed high ADDR_W 12 row.",
+        "run_mode": "evaluated from committed fixture",
+        "run_mode_reason": "Closed-loop host cycles of scp4d_hybrid_ff are measured by Icarus Verilog in scripts/scp-v0130-heldout.ts. There is no Node cycle model of that closed loop, so this replay does not re-execute the candidate. It reads the committed measurements. Seeds 9 and 13 are evaluation-only and are not used to tune. Synthetic. Not a measurement. Sets bit_exact false on the committed high ADDR_W 12 row.",
+        "evidence_label": "simulation / place-and-route evidence only",
+        "power": "needs real board",
+        "physical_validation": "not yet physically validated",
+        "held_out": {
+          "seeds": [
+            9,
+            13
+          ],
+          "used_to_fit": false,
+          "note": "Seeds 9 and 13 are evaluation-only. This evaluator reads their committed results and does not tune on them."
+        },
+        "baselines": [
+          {
+            "strategy": "Pipelined K1",
+            "design": "loop-k1fast-w4l8",
+            "cycles_source": "fixtures/virtual-chip/ledger.json",
+            "fmax_source": "fixtures/scp/v0130-prereg.json",
+            "fmax_mhz_median": 38.318580627441406,
+            "fmax_confirmed_by": "fixtures/scp/v0119-industry-benchmark.json"
+          },
+          {
+            "strategy": "N=4 full scan",
+            "design": "loop-fsd4-w4l8",
+            "cycles_source": "fixtures/virtual-chip/ledger.json",
+            "fmax_source": "fixtures/scp/v0130-prereg.json",
+            "fmax_mhz_median": 34.75722122192383,
+            "fmax_confirmed_by": "fixtures/scp/v0119-industry-benchmark.json"
+          }
+        ],
+        "candidate": {
+          "strategy": "synthetic not-bit-exact",
+          "design": "loop-hff-w4l8",
+          "source": "synthetic alteration of fixtures/scp/v0130-heldout.json",
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "fmax_mhz_median": 39.474205017089844,
+          "percent": 8,
+          "hold": 1
+        },
+        "acceptance": {
+          "freeze": "fixtures/scp/v0130-freeze.json",
+          "prereg": "fixtures/scp/v0130-prereg.json",
+          "procedure_sha256": "202d95ef8fbff7206a4721968f9dfc5d3b755e1674e6ea8422bc48e469674581",
+          "freeze_locks": "percent 8, hold 1, and the procedure hash",
+          "rule": "Hybrid wall time strictly under pipelined K1 and strictly under pure N=4 at every one of the six cells.",
+          "bit_exact_rule": "The decision-change set matches the golden for the engine that frame used. Zero dropped records and zero extra records.",
+          "both_engines_rule": "Where the frozen rule assigns both engines on that workload, the run uses each engine for at least one frame. Report frame counts and switches either way.",
+          "fail_rule": "If the synthetic regressions are not bit-exact, stop before training. If no candidate is legal, stop. After the freeze, place once and run each held-out workload once. Do not change percent or hold. Do not regenerate seed 9 or seed 13. If a held-out decision set differs, or any of the six wall times is not strictly under both baselines, report the numbers and stop."
+        },
+        "wall_definition": "Wall time in microseconds is closed-loop host cycles divided by that strategy's own five-seed 45F median Fmax in MHz.",
+        "not_used_for_wall_time": {
+          "source": "fixtures/scp/versa-bitstream/summary.json",
+          "reason": "The v0.1.31 Versa image is a reduced configuration. Its median Fmax is not the denominator. The pre-registered wall rule uses the full loop's own five-seed 45F median.",
+          "fmax_mhz_median": 53.61930465698242
+        },
+        "rows": [
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 8,
+            "candidate_cycles": 11913,
+            "candidate_wall_us": 301.79201822664754,
+            "candidate_wall_us_6": 301.792018,
+            "pipelined_k1_cycles": 16416,
+            "pipelined_k1_wall_us": 428.40835258506087,
+            "pipelined_k1_wall_us_6": 428.408353,
+            "n4_full_scan_cycles": 12512,
+            "n4_full_scan_wall_us": 359.9827477608538,
+            "n4_full_scan_wall_us_6": 359.982748,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 10,
+            "candidate_cycles": 47140,
+            "candidate_wall_us": 1194.1975773696101,
+            "candidate_wall_us_6": 1194.197577,
+            "pipelined_k1_cycles": 65255,
+            "pipelined_k1_wall_us": 1702.9597373256668,
+            "pipelined_k1_wall_us_6": 1702.959737,
+            "n4_full_scan_cycles": 49609,
+            "n4_full_scan_wall_us": 1427.3005221921512,
+            "n4_full_scan_wall_us_6": 1427.300522,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "original",
+            "workload_label": "Original (seed 9)",
+            "seed": 9,
+            "addr_w": 12,
+            "candidate_cycles": 94676,
+            "candidate_wall_us": 2398.427022381103,
+            "candidate_wall_us_6": 2398.427022,
+            "pipelined_k1_cycles": 131378,
+            "pipelined_k1_wall_us": 3428.5716706822686,
+            "pipelined_k1_wall_us_6": 3428.571671,
+            "n4_full_scan_cycles": 99731,
+            "n4_full_scan_wall_us": 2869.3605672104945,
+            "n4_full_scan_wall_us_6": 2869.360567,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 31,
+            "k1_frames": 33,
+            "switches": 1,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 8,
+            "candidate_cycles": 24017,
+            "candidate_wall_us": 608.422639280567,
+            "candidate_wall_us_6": 608.422639,
+            "pipelined_k1_cycles": 40497,
+            "pipelined_k1_wall_us": 1056.8502104432998,
+            "pipelined_k1_wall_us_6": 1056.85021,
+            "n4_full_scan_cycles": 21374,
+            "n4_full_scan_wall_us": 614.9513467583511,
+            "n4_full_scan_wall_us_6": 614.951347,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 10,
+            "candidate_cycles": 95135,
+            "candidate_wall_us": 2410.054868966013,
+            "candidate_wall_us_6": 2410.054869,
+            "pipelined_k1_cycles": 161409,
+            "pipelined_k1_wall_us": 4212.2906787525635,
+            "pipelined_k1_wall_us_6": 4212.290679,
+            "n4_full_scan_cycles": 84736,
+            "n4_full_scan_wall_us": 2437.939427290897,
+            "n4_full_scan_wall_us_6": 2437.939427,
+            "strictly_under_both": true,
+            "bit_exact": true,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          },
+          {
+            "workload": "high",
+            "workload_label": "High-churn (seed 13)",
+            "seed": 13,
+            "addr_w": 12,
+            "candidate_cycles": 190171,
+            "candidate_wall_us": 4817.601771021556,
+            "candidate_wall_us_6": 4817.601771,
+            "pipelined_k1_cycles": 322876,
+            "pipelined_k1_wall_us": 8426.094983507195,
+            "pipelined_k1_wall_us_6": 8426.094984,
+            "n4_full_scan_cycles": 169499,
+            "n4_full_scan_wall_us": 4876.6556715726465,
+            "n4_full_scan_wall_us_6": 4876.655672,
+            "strictly_under_both": true,
+            "bit_exact": false,
+            "fsd_frames": 44,
+            "k1_frames": 4,
+            "switches": 7,
+            "both_engines": true
+          }
+        ],
+        "correctness": {
+          "pass": false,
+          "summary": "Correctness failed. High-churn (seed 13) ADDR_W 12 is not bit-exact Original (seed 9): 31 full-scan frames, 33 K1 frames, 1 switch, at each ADDR_W. High-churn (seed 13): 44 full-scan frames, 4 K1 frames, 7 switches, at each ADDR_W."
+        },
+        "regression": {
+          "pass": true,
+          "summary": "No held-out row regressed. Wall time is strictly under Pipelined K1 and strictly under N=4 full scan at all six cells."
+        },
+        "other_checks": [
+          {
+            "name": "five 45F seeds routed",
+            "pass": true,
+            "retention_check": true,
+            "summary": "loop-hff-w4l8 routed five of five 45F seeds in fixtures/scp/v0119-industry-benchmark.json."
+          },
+          {
+            "name": "decisions per second per LUT",
+            "pass": true,
+            "retention_check": false,
+            "summary": "Recorded 772.2059796638306 on loop-hff-w4l8. The pre-registration expects this to stay under standalone full scan 71397.91807427029. It is not a retention check."
+          }
+        ],
+        "verdict": "REJECTED",
+        "reason": "REJECTED. High-churn (seed 13) ADDR_W 12 is not bit-exact.",
+        "ledger": {
+          "appended": false,
+          "existing_record_id": "v0.1.30",
+          "reference_status": "pass (simulated + routed), physical verification pending",
+          "promotion_rule": "A result is not a verified reference until evidence.labels includes physically_measured from a run on the supported board (ECP5 Versa, LFE5UM-45F). Simulated and routed results stay pending.",
+          "reason": "Not appended. A rejected candidate is not a ledger record. The ledger format is unchanged."
+        },
+        "replay": {
+          "command": "npm run capability:self-improvement",
+          "check": "npm run check:capability-self-improvement",
+          "fixture": "fixtures/capability/self-improvement-v1-negative.json"
+        },
+        "source_hashes": {
+          "fixtures/scp/v0130-heldout.json": "03cf2b07b7bdeaadfd31be8ca77309098475e0ba34c87a37bb077fd6113e7ebf",
+          "fixtures/scp/v0130-freeze.json": "ca4d2004fc60e6a5dfaa6f99c61cb3b6336f0f4651828b20dd84fce0f8c485a6",
+          "fixtures/scp/v0130-prereg.json": "331b9f6a819e8038e46b87d194f394cfd975a28394f28f54a9f076505a0a4c62",
+          "fixtures/virtual-chip/ledger.json": "a4340ea8d13fd874c915b4230da194fb3a9e2004e89c3d77da502f77d148f35a",
+          "fixtures/scp/v0119-industry-benchmark.json": "298836da1bc7cdd8cad0e4de924d94fa35b125bf9e44f6f96431dc755beddf35",
+          "fixtures/reference-ledger/records.json": "b632d0c07973c2113a1f85ad3c65eff4f495c4009cfdbd7c7c074c10054cabe4",
+          "fixtures/scp/versa-bitstream/summary.json": "711082c31f85c8dff034d7c7f9f97d6e70f57a7cb1253a3042fd115b118f1b3b"
+        }
+      }
+    }
+  ]
+}
