@@ -6,6 +6,35 @@ The claim is narrow: a verified, reusable workflow can reduce repeated work and 
 
 The front door at `/` is a Physical AI surface for Shiyan DAP / Aethel Node. It leads with **Compute / Silicon**, the semiconductor and FPGA core, above the fold. The moat is software → virtualware → hardware: the 4D-SCP hybrid v0.1.30 software model, then the virtual chip (bit-exact simulated and routed RTL, recorded in `fixtures/virtual-chip/ledger.json`), then the v0.1.31 FPGA bitstream awaiting a physical board. It is written to bridge the gap between silicon performance and real-world physical autonomy. Physical AI / Robotics and Telemetry / Governance are not listed in the domain selector. **Compute / Silicon** is semiconductor and FPGA hardware verification: the engineering journey (`/assess`, `/journey/characterize`, `/journey/optimize`, `/journey/prove`, `/journey/deploy`), 4D-SCP, the ECP5 bitstream, measured Fmax, and bit-exact proofs, plus `/workbench/compute-proof`. The v0.1.31 reference card stays on the door and reads `fixtures/scp/versa-bitstream/summary.json` (median Fmax rounded from that file to 53.62 MHz, TRELLIS_COMB utilization rounded to 5.6%, 5/5 seeds routed). It is labeled bit-exact, bitstream ready, awaiting physical board, Power: needs real board, and Not yet physically validated. **Physical AI / Robotics** routes remain as pages (`/workbench/robotics`, `/workbench/robotics/benchmark`, `/workbench/robotics/value`, `/workbench/robotics/experiment`, `/workbench/robotics/policies`). Those pages are synthetic fixtures. The door shows no robotics field metrics. Real robot control remains outside the engine. **Telemetry / Governance** silicon evidence stays in the selector: the Reference Data Ledger (`/workbench/reference-ledger`) and Computational Improvement Proof (`/workbench/compute-proof`). The Level 4 plant, the offer, the pilot, and Medicare public-data intelligence stay at their own addresses (`/workbench/autonomous`, `/workbench/offer`, `/workbench/pilot`, `/workbench/medicare`) and are not in the selector. Global Misdiagnosis, the ACA reference market, and AI pipelines are not in the domain selector. One link on the front door, Other workspaces, opens `/workbench`. Powered by Aethel Node · 4D-SCP · FPGA implementation and measurement. The owner writes 4D-SPC; the repository name is 4D-SCP. A result is not a verified reference until it includes a physical measurement on the ECP5 Versa (LFE5UM-45F). v0.1.31 is reference (routed + simulated), physical verification pending. There is no arbitrary-RTL-to-chip promise. Power needs real board.
 
+## Business architecture
+
+Aethel Node is the underlying proprietary engine. Compute / Silicon is the first commercial product through which its value is proved.
+
+- **Aethel Node.** Proprietary optimization engine, execution engine, and evidence-retention system (core IP).
+- **4D-SCP.** Computational and state-compression technology. Unwired from production routes. Synthetic and fixture data only.
+- **Shiyan DAP.** Product and demonstration environment.
+- **Compute / Silicon.** First market-facing commercial application.
+- **Proof-to-Pilot.** Mechanism for acquiring paying customers.
+
+The customer declares a computational workload. Aethel Node establishes a baseline. The system measures improvement. The customer receives an evidence package. The 30-day path is assessment, then a baseline, then measured proof, then a paid pilot or a licensing offer (`/workbench/offer`, `/workbench/pilot`).
+
+Five stages, linked from the homepage, the offer, the pilot, and Computational Improvement Proof:
+
+1. Discover. Customer submits a workload and desired improvement. (`/assess`)
+2. Characterize. Capture baseline, constraints, and correctness requirements. (`/journey/characterize`)
+3. Optimize. Test candidate computational strategies. (`/journey/optimize`)
+4. Prove. Produce reproducible performance and correctness evidence. (`/journey/prove`)
+5. Deploy / License. Convert accepted evidence into a paid pilot or enterprise agreement. (`/journey/deploy`)
+
+Commercial model on the offer and the pilot, labeled PROPOSED TEST PRICES / HYPOTHESIS, NOT ESTABLISHED RATES:
+
+- Workload assessment: free qualification
+- Focused optimization proof: $500-$1,500
+- Paid engineering pilot: $2,500-$5,000
+- Enterprise licensing: negotiated
+
+These figures are a test hypothesis. They are not established rates. No PHI. No clinical claims. Power needs real board. Not yet physically validated. The v0.1.31 reference card is unchanged: median Fmax rounded from `fixtures/scp/versa-bitstream/summary.json` to 53.62 MHz, TRELLIS_COMB utilization rounded to 5.6%, 5/5 seeds routed, bit-exact, bitstream ready, awaiting physical board.
+
 ## Recursive loop
 
 The front door keeps a short measured-improvement note. Qualifying measured results are retained and become the baseline for the next run.

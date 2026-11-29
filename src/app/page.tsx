@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import SiteHeader from "@/components/SiteHeader";
+import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
 import { SCOPE } from "@/lib/domains/pipelines";
 import { ADVANTAGE_LIMIT, RETENTION_SENTENCE, versa } from "@/lib/semiconductor/loop";
 
 export const metadata: Metadata = {
   title: "Shiyan DAP — Compute / Silicon",
-  description:
-    "Compute / Silicon leads Shiyan DAP / Aethel Node. Semiconductor and FPGA are the core: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware.",
+  description: `Compute / Silicon leads Shiyan DAP / Aethel Node. Semiconductor and FPGA are the core: the 4D-SCP hybrid, from software model to virtual chip to an FPGA bitstream awaiting a physical board. The moat is software, virtualware, and hardware. ${ENGINE_LEAD}`,
 };
 
 export default function HomePage() {

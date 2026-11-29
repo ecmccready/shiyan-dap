@@ -7,17 +7,27 @@ import ExternalConfirmation from "@/components/ExternalConfirmation";
 import JourneyNote from "@/components/JourneyNote";
 import SiteHeader from "@/components/SiteHeader";
 import LicensingNotice from "@/components/LicensingNotice";
+import {
+  BusinessArchitecture,
+  CommercialModel,
+  CustomerJourney,
+  ThirtyDayPath,
+} from "@/components/ProofToPilot";
 
 export default function PilotPage() {
   return (
     <>
     <div className="bg-black text-white">
-      <SiteHeader section="Pilot" />
+      <SiteHeader brand="Shiyan DAP" section="Pilot" />
     </div>
-    <main className="mx-auto max-w-2xl space-y-6 p-6">
-      <h1 className="text-xl font-semibold">30-day Proof-to-Pilot</h1>
+    <main className="mx-auto max-w-5xl space-y-6 p-6">
+      <h1 className="text-xl font-semibold">30-day Silicon Proof-to-Pilot</h1>
+      <BusinessArchitecture />
+      <ThirtyDayPath />
+      <CustomerJourney />
+      <CommercialModel />
       <section className="space-y-2 text-sm">
-        <p>Assessment, then a baseline, then measured proof. Payment follows verified improvement.</p>
+        <p>Assessment, then a baseline, then measured proof, then a paid pilot or a licensing offer. Payment follows verified improvement.</p>
         <p>What to bring is the list already on <Link className="underline" href="/assess">/assess</Link>:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>The workload: what is computed, and the input size.</li>
@@ -41,11 +51,14 @@ export default function PilotPage() {
         </p>
       </section>
       <LicensingNotice />
-      <h2 className="text-lg font-semibold">Paid pilot</h2>
-      <p className="text-sm text-neutral-700">Aethel Node proves that the next action is no longer a misdiagnosis.</p>
-      <p className="text-sm text-neutral-700">
-        Available only after the workflow is reliable and a measurable business
-        outcome has been demonstrated on matched cases.
+      <h2 className="text-lg font-semibold">Paid pilot or licensing offer</h2>
+      <p className="text-sm text-zinc-300">
+        A paid pilot or an enterprise license follows measured proof on the declared computational workload.
+        The evidence package is the reference card, the held-out measurement table, and the ledger record.
+        Power needs real board. Not yet physically validated.
+      </p>
+      <p className="text-sm text-zinc-300">
+        Available after the workload has a baseline, the improvement is measured, and the correctness requirements still hold.
       </p>
 
       <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -72,9 +85,9 @@ export default function PilotPage() {
       <section className="rounded border p-4 text-sm">
         <p className="font-medium text-white">Request a pilot</p>
         <p className="mt-1 text-zinc-300">
-          Aethel Node proves that the next action is no longer a misdiagnosis. Start a pilot request
-          by running your repeated workflow and reference through the client pipeline and exporting
-          the Run. Pricing is set per pilot against the measured Φ; no charge on ties or regressions.
+          Declare the computational workload, keep the baseline, and export the run through the client pipeline.
+          A paid pilot or a licensing offer follows accepted evidence. No PHI is collected on this page.
+          No charge on ties or regressions.
         </p>
         <Link
           href="/workbench/client"
@@ -83,8 +96,10 @@ export default function PilotPage() {
           Request a pilot →
         </Link>
         <p className="mt-2 text-xs text-neutral-500">
-          One line on price: set per pilot against the measured Φ, no charge on ties or regressions. There is no fixed
-          price and no self-serve checkout. Evidence first:{" "}
+          The ranges above are a hypothesis, not established rates, and there is no self-serve checkout.
+          No charge on ties or regressions. Evidence first:{" "}
+          <Link href="/workbench/compute-proof" className="underline">/workbench/compute-proof</Link>
+          {" · "}
           <Link href="/workbench/status" className="underline">/workbench/status</Link>.
         </p>
       </section>
@@ -112,7 +127,7 @@ export default function PilotPage() {
       </p>
 
       <p className="text-xs text-neutral-500">
-        {"Boundary density: the dynamic limit keeps per-element tolerance constant (ε = 0.16·√(N/4)), so tensor size alone does not trigger a misdiagnosis."}{" "}
+        Tensor size is not a physical board measurement. Power needs real board. Not yet physically validated.{" "}
         <Link href="/workbench/autonomous/proof" className="underline">proof page</Link>
       </p>
 
@@ -127,6 +142,9 @@ export default function PilotPage() {
         <a href="/api/v1/audit/summary" className="underline">Audit summary (JSON)</a>
       </p>
 
+      <p className="text-xs text-zinc-500">
+        The five stages above are the Compute / Silicon customer path. The line below is the existing four-step record on the current engine.
+      </p>
       <JourneyNote className="text-zinc-400" />
 
       <p className="text-xs text-neutral-500">

@@ -1,0 +1,207 @@
+/** TEST ONLY. Silicon Proof-to-Pilot copy stays on the shared commercial module.
+ * The offer page has no robotics reliability language. The pilot page has no misdiagnosis language.
+ * The five customer stages and the hypothesis price label stay on the commercial pages.
+ * No production route imports 4D-SCP. No network, no writes.
+ * Run: npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-proof-to-pilot.ts
+ */
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
+import summary from "../fixtures/scp/versa-bitstream/summary.json";
+import { DOMAIN_GROUPS } from "../src/lib/domains/groups";
+import {
+  ARCHITECTURE,
+  COMMERCIAL_PRICES,
+  CUSTOMER_STAGES,
+  ENGINE_LEAD,
+  OFFER_FLOW,
+  PRICE_HYPOTHESIS_LABEL,
+  THIRTY_DAY_PATH,
+  versaReferenceCard,
+} from "../src/lib/commercial/proof-to-pilot";
+
+const root = resolve(join(import.meta.dirname, ".."));
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+
+const offer = "src/app/workbench/offer/page.tsx";
+const pilot = "src/app/workbench/pilot/page.tsx";
+const compute = "src/app/workbench/compute-proof/page.tsx";
+const door = "src/components/SemiconductorDoor.tsx";
+const home = "src/app/page.tsx";
+const shared = "src/components/ProofToPilot.tsx";
+const modulePath = "src/lib/commercial/proof-to-pilot.ts";
+
+let n = 0;
+let failed = false;
+function check(name: string, cond: boolean, detail = ""): void {
+  n += 1;
+  console.log(`${cond ? "ok  " : "FAIL"} ${name}${!cond && detail ? `\n     ${detail}` : ""}`);
+  if (!cond) failed = true;
+}
+
+const offerText = read(offer);
+const pilotText = read(pilot);
+const computeText = read(compute);
+const doorText = read(door);
+const homeText = read(home);
+const sharedText = read(shared);
+const readme = read("README.md");
+
+const roboticsReliability = /\b(robot(?:ic|ics)?|long-horizon|task reliability)\b/i;
+check("offer page has no robotics reliability language", !roboticsReliability.test(offerText));
+check("shared commercial copy has no robotics reliability language",
+  !roboticsReliability.test(sharedText) && !roboticsReliability.test(read(modulePath)));
+
+check("pilot page has no misdiagnosis language", !/misdiagnos/i.test(pilotText));
+check("shared commercial copy has no misdiagnosis language",
+  !/misdiagnos/i.test(sharedText) && !/misdiagnos/i.test(read(modulePath)));
+
+const expectedStages = [
+  ["Discover", "Customer submits a workload and desired improvement.", "/assess"],
+  ["Characterize", "Capture baseline, constraints, and correctness requirements.", "/journey/characterize"],
+  ["Optimize", "Test candidate computational strategies.", "/journey/optimize"],
+  ["Prove", "Produce reproducible performance and correctness evidence.", "/journey/prove"],
+  ["Deploy / License", "Convert accepted evidence into a paid pilot or enterprise agreement.", "/journey/deploy"],
+] as const;
+check("five customer stages",
+  CUSTOMER_STAGES.length === expectedStages.length
+  && CUSTOMER_STAGES.every((stage, i) =>
+    stage.name === expectedStages[i]![0]
+    && stage.summary === expectedStages[i]![1]
+    && stage.href === expectedStages[i]![2]));
+for (const stage of CUSTOMER_STAGES) {
+  const file = stage.href === "/assess" ? "src/app/assess/page.tsx" : `src/app${stage.href}/page.tsx`;
+  check(`stage route exists ${stage.href}`, existsSync(join(root, file)));
+  check(`README states stage ${stage.name}`, readme.includes(stage.name) && readme.includes(stage.summary));
+}
+check("customer journey renders the shared stages", sharedText.includes("CUSTOMER_STAGES.map"));
+for (const rel of [offer, pilot, compute, door]) {
+  check(`${rel} shows the five stages`, read(rel).includes("<CustomerJourney"));
+}
+check("homepage renders the Compute / Silicon door", homeText.includes("<SemiconductorDoor"));
+
+check("hypothesis price label",
+  PRICE_HYPOTHESIS_LABEL === "PROPOSED TEST PRICES / HYPOTHESIS, NOT ESTABLISHED RATES");
+const expectedPrices = [
+  ["Workload assessment", "free qualification"],
+  ["Focused optimization proof", "$500-$1,500"],
+  ["Paid engineering pilot", "$2,500-$5,000"],
+  ["Enterprise licensing", "negotiated"],
+] as const;
+check("hypothesis prices",
+  COMMERCIAL_PRICES.length === expectedPrices.length
+  && COMMERCIAL_PRICES.every((row, i) => row.name === expectedPrices[i]![0] && row.terms === expectedPrices[i]![1]));
+check("price component prints the hypothesis label", sharedText.includes("{PRICE_HYPOTHESIS_LABEL}"));
+check("offer page shows the hypothesis prices", offerText.includes("<CommercialModel"));
+check("pilot page shows the hypothesis prices", pilotText.includes("<CommercialModel"));
+check("README states the hypothesis price label", readme.includes(PRICE_HYPOTHESIS_LABEL));
+for (const row of COMMERCIAL_PRICES) {
+  check(`README states price ${row.name}`, readme.includes(row.name) && readme.includes(row.terms));
+}
+
+const expectedFlow = [
+  "The customer declares a computational workload.",
+  "Aethel Node establishes a baseline.",
+  "The system measures improvement.",
+  "The customer receives an evidence package.",
+] as const;
+check("workload offer flow", OFFER_FLOW.join("\n") === expectedFlow.join("\n"));
+check("offer page shows the workload flow", offerText.includes("<OfferFlow"));
+check("pilot page shows the 30-day path",
+  pilotText.includes("<ThirtyDayPath")
+  && THIRTY_DAY_PATH.map((step) => step.name).join(" > ") === "Assessment > Baseline > Measured proof > Paid pilot or licensing offer");
+
+const expectedArchitecture = [
+  ["Aethel Node", "Proprietary optimization engine, execution engine, and evidence-retention system (core IP)."],
+  ["4D-SCP", "Computational and state-compression technology. Unwired from production routes. Synthetic and fixture data only."],
+  ["Shiyan DAP", "Product and demonstration environment."],
+  ["Compute / Silicon", "First market-facing commercial application."],
+  ["Proof-to-Pilot", "Mechanism for acquiring paying customers."],
+] as const;
+check("business architecture",
+  ARCHITECTURE.length === expectedArchitecture.length
+  && ARCHITECTURE.every((row, i) => row.name === expectedArchitecture[i]![0] && row.statement === expectedArchitecture[i]![1]));
+check("engine lead",
+  ENGINE_LEAD === "Aethel Node is the underlying proprietary engine. Compute / Silicon is the first commercial product through which its value is proved.");
+check("architecture component prints the lead and the five parts",
+  sharedText.includes("{ENGINE_LEAD}") && sharedText.includes("ARCHITECTURE.map"));
+check("door states the business architecture", doorText.includes("<BusinessArchitecture"));
+check("offer states the business architecture", offerText.includes("<BusinessArchitecture"));
+check("pilot states the business architecture", pilotText.includes("<BusinessArchitecture"));
+check("compute-proof states the business architecture", computeText.includes("<BusinessArchitecture"));
+check("homepage metadata states the engine lead", homeText.includes("ENGINE_LEAD"));
+check("README states the engine lead", readme.includes(ENGINE_LEAD));
+for (const row of ARCHITECTURE) {
+  check(`README states ${row.name}`, readme.includes(row.statement));
+}
+
+const card = versaReferenceCard(summary);
+check("reference card median displays 53.62", card.shownFmax === "53.62");
+check("reference card utilization displays 5.6", card.shownPct === "5.6");
+check("reference card routes are 5/5", card.routes === 5 && card.seeds === 5);
+check("reference card power is needs real board", card.power === "needs real board");
+check("compute-proof reuses the derived reference card",
+  computeText.includes("versaReferenceCard")
+  && computeText.includes("{card.shownFmax}")
+  && computeText.includes("{card.routes}/{card.seeds} seeds routed")
+  && computeText.includes("bit-exact")
+  && computeText.includes("bitstream ready, awaiting physical board")
+  && /Power:\s*\{card\.power\}\./.test(computeText));
+
+const dropdown = DOMAIN_GROUPS.flatMap((group) => group.items);
+check("dropdown stays the eight Compute / Silicon links",
+  dropdown.length === 8
+  && dropdown.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
+
+function walk(dir: string, out: string[]): void {
+  for (const name of readdirSync(dir)) {
+    const abs = join(dir, name);
+    if (statSync(abs).isDirectory()) walk(abs, out);
+    else if (/\.(ts|tsx)$/.test(name)) out.push(abs);
+  }
+}
+
+function specifiers(text: string): string[] {
+  const specs: string[] = [];
+  const patterns = [
+    /\b(?:import|export)\s[\s\S]*?\bfrom\s+["']([^"']+)["']/g,
+    /\bimport\s+["']([^"']+)["']/g,
+    /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g,
+    /\brequire\s*\(\s*["']([^"']+)["']\s*\)/g,
+  ];
+  for (const re of patterns) {
+    for (const m of text.matchAll(re)) {
+      if (m[1]) specs.push(m[1]);
+    }
+  }
+  return specs;
+}
+
+function forbidden(fileAbs: string, spec: string): boolean {
+  const norm = spec.replaceAll("\\", "/");
+  if (norm.includes("hw/scp4d")) return true;
+  if (/(^|\/)src\/scp(\/|$)/.test(norm)) return true;
+  if (norm === "@/scp" || norm.startsWith("@/scp/")) return true;
+  if (/(^|\/)scp4d(\/|$)/.test(norm)) return true;
+  let abs: string | null = null;
+  if (norm.startsWith("@/")) abs = resolve(root, "src", norm.slice(2));
+  else if (norm.startsWith(".")) abs = resolve(dirname(fileAbs), norm);
+  if (!abs) return false;
+  const rel = relative(root, abs).split(sep).join("/");
+  return rel === "src/scp" || rel.startsWith("src/scp/")
+    || rel === "hw/scp4d" || rel.startsWith("hw/scp4d/")
+    || /(^|\/)scp4d(\/|$)/.test(rel);
+}
+
+const routeFiles: string[] = [];
+walk(join(root, "src/app"), routeFiles);
+const hits: string[] = [];
+for (const abs of routeFiles) {
+  const text = readFileSync(abs, "utf8");
+  for (const spec of specifiers(text)) {
+    if (forbidden(abs, spec)) hits.push(`${relative(root, abs).split(sep).join("/")} imports ${spec}`);
+  }
+}
+check("4D-SCP is not imported by any production route", hits.length === 0, hits.join("; "));
+
+if (failed) process.exit(1);
+console.log(`PASS check-proof-to-pilot (${n} checks)`);
