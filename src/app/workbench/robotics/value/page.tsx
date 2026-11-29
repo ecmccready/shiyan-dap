@@ -1,8 +1,11 @@
+import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
 import { measureJsonl } from "@/lib/trajectory/measure";
-import { AWAITING_REAL_LOGS, SYNTHETIC_FIXTURE_LABEL } from "@/lib/trajectory/labels";
+import { AWAITING_REAL_LOGS, ISAACLAB_FIXTURE_LABEL, SYNTHETIC_FIXTURE_LABEL } from "@/lib/trajectory/labels";
+import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { EXAMPLE_GENERIC_JSONL } from "@/lib/trajectory/synthetic-examples";
 
 export default function RoboticsValuePage() {
+  const isaac = loadIsaacView();
   const measured = measureJsonl(EXAMPLE_GENERIC_JSONL, "generic", { synthetic: true });
   return (
     <main className="p-6 max-w-4xl mx-auto">
@@ -47,6 +50,12 @@ export default function RoboticsValuePage() {
         <p className="text-sm">
           Architectural direction is live. Demonstrated physical performance is not yet established. No paid pilot. No independent attestation. The claim is reusable verification, not a working humanoid.
         </p>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="font-medium mb-2">Isaac Lab fixture</h2>
+        <p className="text-sm mb-3">{ISAACLAB_FIXTURE_LABEL}</p>
+        <IsaacFixtureCard view={isaac} tone="light" />
       </section>
 
       <section className="mt-6 border border-neutral-700 rounded p-4 text-sm" data-trajectory-metrics>

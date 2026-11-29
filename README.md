@@ -98,6 +98,10 @@ Chip / board path: 4D-SCP (including the v0.1.30 hybrid and the v0.1.31 Versa bi
 
 Boundaries unchanged: no PHI, no clinical claims, Level 4 plant untouched, 4D-SCP not imported by any production route.
 
+### Isaac Lab fixture
+
+`npm run check:isaaclab-robotics` checks the Isaac Lab schema path. LeRobot JSONL stays the interchange format. The committed rollout is a high-fidelity fixture: Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Regenerate the pack with `npm run isaaclab:evidence`. See `docs/isaaclab-adapter.md`.
+
 ### Note: Early sole-founder and proprietary intent
 
 I stated sole-founder and proprietary intent for this stack publicly from its early days:
