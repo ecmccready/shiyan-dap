@@ -19,6 +19,23 @@ export default function HomePage() {
       <main className="mx-auto max-w-5xl min-w-0 space-y-16 px-6 py-8">
         <SemiconductorDoor />
 
+        <section id="universal-improvement" className="max-w-3xl space-y-3" data-universal-improvement>
+          <h2 className="text-xl font-semibold">Universal Improvement Engine</h2>
+          <p className="text-sm text-zinc-300">
+            Aethel Node is an Adaptive Intelligence and Optimization Engine.
+            The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself.
+            Five stages, Know, Know How, Show, Do, and Learn, are the proposed cycle.
+            Five modules are proposed and not yet implemented.
+            Cross-domain transfer has not been demonstrated.
+            This standard does not write into Level 4.
+          </p>
+          <p className="text-sm">
+            <Link href="/workbench/universal-improvement" className="text-emerald-400 underline">
+              Universal Improvement Engine
+            </Link>
+          </p>
+        </section>
+
         <section id="capability-framework" className="max-w-3xl space-y-3" data-capability-framework>
           <h2 className="text-xl font-semibold">Capability framework</h2>
           <p className="text-sm text-zinc-300">{GOVERNS}</p>

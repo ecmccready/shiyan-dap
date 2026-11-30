@@ -45,6 +45,14 @@ CapabilityEvaluator and ImprovementGate are implemented (Self-improvement only).
 
 The page is [/workbench/capability-standard](/workbench/capability-standard).
 
+## Aethel Node — Universal Improvement Engine
+
+Aethel Node is an Adaptive Intelligence and Optimization Engine. The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself. One common engine covers the test environments. The page is [/workbench/universal-improvement](/workbench/universal-improvement).
+
+Five stages: Know, Know How, Show, Do, and Learn. SystemModel, CounterfactualEngine, ExperimentPlanner, ExperienceGraph, and TransferEvaluator are proposed and not yet implemented. The standard does not write into Level 4. Cross-domain transfer has not been demonstrated.
+
+Check: `npm run check:universal-improvement`.
+
 ## Recursive loop
 
 The front door keeps a short measured-improvement note. Qualifying measured results are retained and become the baseline for the next run.
@@ -200,7 +208,7 @@ The seven acceptance criteria, with the status this evidence actually supports:
 
 ## Surfaces and the Domains dropdown
 
-Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The first group is Compute / Silicon, in this order: Semiconductor / FPGA (Core) (`/`), Workload assessment · Discover (`/assess`), Characterize (`/journey/characterize`), Optimize (`/journey/optimize`), Prove (`/journey/prove`), Deploy or hand off (`/journey/deploy`), Computational Improvement Proof (`/workbench/compute-proof`), Reference Data Ledger (`/workbench/reference-ledger`), and Capability & Evidence Standard (`/workbench/capability-standard`). Selecting an item navigates to it. The current page is preselected.
+Pages that use the shared header show a domain selector. The front door at `/` leads with Compute / Silicon. The first group is Compute / Silicon, in this order: Semiconductor / FPGA (Core) (`/`), Workload assessment · Discover (`/assess`), Characterize (`/journey/characterize`), Optimize (`/journey/optimize`), Prove (`/journey/prove`), Deploy or hand off (`/journey/deploy`), Computational Improvement Proof (`/workbench/compute-proof`), Reference Data Ledger (`/workbench/reference-ledger`), Capability & Evidence Standard (`/workbench/capability-standard`), and Universal Improvement Engine (`/workbench/universal-improvement`). Selecting an item navigates to it. The current page is preselected.
 
 The groups after that are Physical AI / Robotics, Telemetry / Governance, Medicare intelligence, Global Misdiagnosis, and AI / Computational workloads. Each item is a page that already exists. ACA reference and International healthcare have no page and are not linked. Telemetry and proof API handlers are not pages and are not linked.
 
@@ -215,6 +223,7 @@ The groups after that are Physical AI / Robotics, Telemetry / Governance, Medica
 | Computational Improvement Proof | /workbench/compute-proof |
 | Reference Data Ledger | /workbench/reference-ledger |
 | Capability & Evidence Standard | /workbench/capability-standard |
+| Universal Improvement Engine | /workbench/universal-improvement |
 
 The Compute / Silicon items do not declare an experience scope. Level 4 run and Marketplace do, so an eligible record can add a Φ suffix and a reuse hand-off on those two.
 

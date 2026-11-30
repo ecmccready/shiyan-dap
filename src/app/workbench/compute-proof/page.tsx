@@ -63,6 +63,20 @@ export default function ComputeProofPage() {
         </p>
       </section>
 
+      <section className="space-y-2" data-universal-improvement>
+        <h2 className="text-xl font-semibold">Universal Improvement Engine</h2>
+        <p className="text-sm text-zinc-300">
+          Silicon is one test environment of one engine.
+          The five stages are Know, Know How, Show, Do, and Learn.
+          Five modules are proposed and not yet implemented.
+          Cross-domain transfer has not been demonstrated.
+          This section does not write into Level 4.
+        </p>
+        <p className="text-sm">
+          <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
+        </p>
+      </section>
+
       <LoopStrip here="silicon" note="The measured proof table on this page is semiconductor and FPGA verification." />
 
       <BusinessArchitecture />

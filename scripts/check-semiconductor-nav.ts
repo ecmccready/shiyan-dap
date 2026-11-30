@@ -284,10 +284,11 @@ const siliconMenu = [
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
   { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
+  { label: "Universal Improvement Engine", href: "/workbench/universal-improvement" },
 ] as const;
 const dropdownItems = DOMAIN_GROUPS.flatMap((g) => g.items);
 const groupLabels = DOMAIN_GROUPS.map((g) => g.label);
-check("Compute / Silicon is the first group and ends with the capability standard",
+check("Compute / Silicon is the first group, keeps the capability standard, and ends with the Universal Improvement Engine",
   groupLabels[0] === "Compute / Silicon"
   && DOMAIN_GROUPS[0]!.items.map((i) => `${i.label}|${i.href}`).join(" || ") === siliconMenu.map((i) => `${i.label}|${i.href}`).join(" || "));
 check("dropdown group order",
