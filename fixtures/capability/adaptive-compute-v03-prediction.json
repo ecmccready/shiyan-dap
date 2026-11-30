@@ -1,0 +1,131 @@
+{
+  "format": "adaptive-compute-v03-prediction",
+  "evaluator_version": "adaptive-compute-v03",
+  "rule": "For each declared workload class, choose the strategy with the lowest sum of training wall time across that class. Wall time is closed-loop host cycles divided by that design's own five-seed 45F median Fmax. A training cell is a cost input only when event-driven, N=4 full-scan, and hybrid are all bit-exact. An exact tie keeps the earlier of event-driven, N=4 full-scan, hybrid. Hybrid percent and hold stay 8 and 1. Seeds 9, 13, 31, 35, 53 and 59 are not cost inputs.",
+  "tie_break": "The lowest wall wins. An exact tie keeps the earlier of event-driven, N=4 full-scan, hybrid.",
+  "percent": 8,
+  "hold": 1,
+  "percent_hold_note": "The hybrid instance is compiled with PERCENT=8 and HOLD=1. Those are the frozen v0.1.30 pair. This selector does not sweep them, and it does not rewrite fixtures/scp/v0130-prereg.json.",
+  "plan_note": "Each workload is a constant activity. k = max(1, round(fraction * D)) cells are replaced on every frame. ADDR_W 12 is omitted from fraction 1 because a full-replacement frame has 2048 tokens and the hybrid closed loop was not bit-exact on that cell in training. Sparse and modest include ADDR_W 12, where all three strategies were bit-exact.",
+  "tuned_on_seeds": [
+    17,
+    23
+  ],
+  "not_used_for_tuning": [
+    9,
+    13,
+    31,
+    35,
+    53,
+    59
+  ],
+  "held_out_seeds": [
+    53,
+    59
+  ],
+  "held_out_measured_in_this_document": false,
+  "fmax_mhz": {
+    "event-driven": 38.318580627441406,
+    "n4-full-scan": 34.75722122192383,
+    "hybrid": 39.474205017089844
+  },
+  "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+  "classes": {
+    "sparse": {
+      "strategy": "hybrid",
+      "label": "Sparse (fraction 0.004, 8 frames)",
+      "fraction": 0.004,
+      "frames": 8,
+      "addr": [
+        8,
+        10,
+        12
+      ],
+      "basis": "lowest training wall sum on seeds 17 and 23",
+      "prior_wall_us": {
+        "event-driven": 358.18132548915446,
+        "n4-full-scan": 502.571822081729,
+        "hybrid": 347.11275360879074
+      },
+      "prior_wall_us_6": {
+        "event-driven": 358.181325,
+        "n4-full-scan": 502.571822,
+        "hybrid": 347.112754
+      },
+      "cells": 6
+    },
+    "modest": {
+      "strategy": "hybrid",
+      "label": "Modest (fraction 0.05, 8 frames)",
+      "fraction": 0.05,
+      "frames": 8,
+      "addr": [
+        8,
+        10,
+        12
+      ],
+      "basis": "lowest training wall sum on seeds 17 and 23",
+      "prior_wall_us": {
+        "event-driven": 594.8550188123706,
+        "n4-full-scan": 710.4135236341914,
+        "hybrid": 488.2175585716403
+      },
+      "prior_wall_us_6": {
+        "event-driven": 594.855019,
+        "n4-full-scan": 710.413524,
+        "hybrid": 488.217559
+      },
+      "cells": 6
+    },
+    "burst": {
+      "strategy": "n4-full-scan",
+      "label": "Full replacement (fraction 1, 2 frames)",
+      "fraction": 1,
+      "frames": 2,
+      "addr": [
+        8,
+        10
+      ],
+      "basis": "lowest training wall sum on seeds 17 and 23",
+      "prior_wall_us": {
+        "event-driven": 700.5478689567113,
+        "n4-full-scan": 331.3843740976274,
+        "hybrid": 357.04328925429115
+      },
+      "prior_wall_us_6": {
+        "event-driven": 700.547869,
+        "n4-full-scan": 331.384374,
+        "hybrid": 357.043289
+      },
+      "cells": 4
+    },
+    "sustained": {
+      "strategy": "hybrid",
+      "label": "Full replacement (fraction 1, 8 frames)",
+      "fraction": 1,
+      "frames": 8,
+      "addr": [
+        8,
+        10
+      ],
+      "basis": "lowest training wall sum on seeds 17 and 23",
+      "prior_wall_us": {
+        "event-driven": 2404.7080682840174,
+        "n4-full-scan": 1215.2582546891547,
+        "hybrid": 1135.9063464504868
+      },
+      "prior_wall_us_6": {
+        "event-driven": 2404.708068,
+        "n4-full-scan": 1215.258255,
+        "hybrid": 1135.906346
+      },
+      "cells": 4
+    }
+  },
+  "workload_order": [
+    "sparse",
+    "modest",
+    "burst",
+    "sustained"
+  ]
+}

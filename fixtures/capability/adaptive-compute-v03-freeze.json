@@ -1,0 +1,7 @@
+{
+  "format": "adaptive-compute-v03-freeze",
+  "prediction_file": "fixtures/capability/adaptive-compute-v03-prediction.json",
+  "prediction_sha256": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+  "hash_basis": "SHA-256 of the canonical prediction JSON, including the trailing newline. The held-out measurement file is not an input.",
+  "held_out_file_not_an_input": "fixtures/capability/adaptive-compute-v03-heldout.json"
+}
