@@ -495,9 +495,40 @@ export type IsaacStepTrace = {
   dist_hat: number[];
   unexplained: number[];
   contact_force: number[];
+  /** Joint velocity at the start of the step, before the torque is applied. */
+  qd: number[];
   limit_hit: boolean;
   intervention_flag: InterventionFlag;
 };
+
+/**
+ * legacy-pd is the declared kp/kd law. It is the default, so the depth-8 and
+ * depth-4 fixtures regenerate byte-identically.
+ * torque-aware-damping clamps the declared derivative torque and uses the
+ * pre-registered applied proportional gain. The ±tau_max clamp still runs later.
+ */
+export type ControllerLaw =
+  | { mode: "legacy-pd" }
+  | { mode: "torque-aware-damping"; kp_applied: number; kd_applied: number };
+
+function pdTorque(
+  prereg: IsaacPrereg,
+  q: number[],
+  qd: number[],
+  qDes: number[],
+  law: ControllerLaw,
+): number[] {
+  if (law.mode === "legacy-pd") {
+    return q.map((value, j) => prereg.kp * (qDes[j]! - value) - prereg.kd * qd[j]!);
+  }
+  if (!(law.kp_applied > 0) || !(law.kd_applied > 0)) throw new Error("applied gains must be positive");
+  return q.map((value, j) => {
+    const tauProp = law.kp_applied * (qDes[j]! - value);
+    const tauDampRaw = -prereg.kd * qd[j]!;
+    const limit = law.kd_applied * Math.abs(qd[j]!);
+    return tauProp + clamp(tauDampRaw, -limit, limit);
+  });
+}
 
 /**
  * mean: subtract the window mean. This is the committed look-back policy.
@@ -515,6 +546,7 @@ function rollout(
   d0: number,
   traces?: IsaacStepTrace[],
   compensation: LookbackCompensation = { mode: "mean" },
+  law: ControllerLaw = { mode: "legacy-pd" },
 ): Sample[] {
   let q = prereg.q0_rad.slice();
   let qd = [0, 0, 0, 0, 0, 0, 0];
@@ -522,6 +554,7 @@ function rollout(
   const history: number[][] = [];
   const samples: Sample[] = [];
   for (let frame = 0; frame < prereg.steps; frame++) {
+    const qdStart = qd.slice();
     const depthUsed = history.length;
     const distHat = [0, 0, 0, 0, 0, 0, 0];
     if (policy === "look-back" && history.length) {
@@ -543,7 +576,7 @@ function rollout(
     }
     const dq = dls(prereg, q, target);
     const qDes = q.map((value, j) => clamp(value + dq[j]!, prereg.q_min_rad[j]!, prereg.q_max_rad[j]!));
-    const tauPd = q.map((value, j) => prereg.kp * (qDes[j]! - value) - prereg.kd * qd[j]!);
+    const tauPd = pdTorque(prereg, q, qd, qDes, law);
     const tauCmd = tauPd.map((value, j) => clamp(value - (policy === "look-back" ? distHat[j]! : 0), -prereg.tau_max_nm, prereg.tau_max_nm));
     const ee = fk(prereg, q);
     const J = jacobian(prereg, q);
@@ -599,6 +632,7 @@ function rollout(
         dist_hat: distHat.slice(),
         unexplained: unexplained.slice(),
         contact_force: loggedForce.slice(),
+        qd: qdStart,
         limit_hit: limitHit,
         intervention_flag: intervention,
       });
@@ -732,15 +766,15 @@ export type IsaacArtifacts = {
   prereg: IsaacPrereg;
 };
 
-export function simulateIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }): IsaacArtifacts {
+export function simulateIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }, law: ControllerLaw = { mode: "legacy-pd" }): IsaacArtifacts {
   const disturbance = disturbanceTable(prereg);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
   const d0 = Math.hypot(start[0]! - target[0]!, start[1]! - target[1]!, start[2]! - target[2]!);
   if (!(d0 > 1e-6)) throw new Error("start and goal are the same point");
   const plane = start[2]! - prereg.contact_plane_below_start_m;
-  const greedy = rollout(prereg, "greedy", disturbance, target, plane, d0, undefined, compensation);
-  const lookback = rollout(prereg, "look-back", disturbance, target, plane, d0, undefined, compensation);
+  const greedy = rollout(prereg, "greedy", disturbance, target, plane, d0, undefined, compensation, law);
+  const lookback = rollout(prereg, "look-back", disturbance, target, plane, d0, undefined, compensation, law);
   const samples = [...greedy, ...lookback];
   const head = jsonLine(banner(prereg));
   const isaacStyle = `${[head, ...samples.map((sample) => jsonLine(isaacRecord(sample)))].join("\n")}\n`;
@@ -749,7 +783,7 @@ export function simulateIsaacFixture(prereg: IsaacPrereg, compensation: Lookback
 }
 
 /** Same plant and disturbance table as simulateIsaacFixture, plus the torques the controller used. */
-export function traceIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }): { d0: number; target: number[]; traces: IsaacStepTrace[] } {
+export function traceIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }, law: ControllerLaw = { mode: "legacy-pd" }): { d0: number; target: number[]; traces: IsaacStepTrace[] } {
   const disturbance = disturbanceTable(prereg);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
@@ -757,8 +791,8 @@ export function traceIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCom
   if (!(d0 > 1e-6)) throw new Error("start and goal are the same point");
   const plane = start[2]! - prereg.contact_plane_below_start_m;
   const traces: IsaacStepTrace[] = [];
-  rollout(prereg, "greedy", disturbance, target, plane, d0, traces, compensation);
-  rollout(prereg, "look-back", disturbance, target, plane, d0, traces, compensation);
+  rollout(prereg, "greedy", disturbance, target, plane, d0, traces, compensation, law);
+  rollout(prereg, "look-back", disturbance, target, plane, d0, traces, compensation, law);
   return { d0, target, traces };
 }
 

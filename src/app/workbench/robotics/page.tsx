@@ -1,3 +1,4 @@
+import { IsaacControllerSection } from "@/components/IsaacControllerSection";
 import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
 import { IsaacFollowupSection } from "@/components/IsaacFollowupSection";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
@@ -17,6 +18,7 @@ export default function RoboticsPage() {
       </p>
       <IsaacFixtureCard view={view} tone="light" interactive />
       <IsaacFollowupSection tone="light" />
+      <IsaacControllerSection tone="light" />
     </main>
   );
 }

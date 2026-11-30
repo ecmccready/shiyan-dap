@@ -1,0 +1,326 @@
+{
+  "candidate_name": "torque-aware-damping-critical",
+  "commercial_bits_unset": true,
+  "controller": {
+    "kd_applied": 1.5,
+    "kd_declared": 5,
+    "kp_applied": 20,
+    "kp_declared": 50,
+    "law_changed_the_rollout": true,
+    "legacy_mode": "legacy-pd",
+    "lookback_window": 8,
+    "mode": "torque-aware-damping",
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged",
+    "velocity_remainder": 0.2
+  },
+  "gate": {
+    "condition_count": 5,
+    "conditions": [
+      {
+        "id": 1,
+        "key": "non_synthetic_source_observations",
+        "label": "Non-synthetic source observations",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "Real simulation telemetry ingested through the trajectory adapter can satisfy this once it is committed and non-synthetic. Synthetic examples never meet it. The Isaac Lab high-fidelity fixture is synthetic and does not meet it. The repository does not use the name Non-Synthetic Telemetry for this condition."
+      },
+      {
+        "id": 2,
+        "key": "reproducible_improvement",
+        "label": "Reproducible improvement against a declared baseline",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "A paired look-back versus greedy rollout can feed this condition once the log is real and committed. The repository does not name this condition Verified Paired Experiment. The synthetic example does not meet it. The Isaac Lab fixture is a paired reproducible run and is fixture-only. This condition requires a real committed log, so the fixture does not meet it."
+      },
+      {
+        "id": 3,
+        "key": "independent_review",
+        "label": "Independent review",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry does not supply an independent review."
+      },
+      {
+        "id": 4,
+        "key": "measured_customer_outcome",
+        "label": "Measured customer outcome",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry is not a measured customer outcome."
+      },
+      {
+        "id": 5,
+        "key": "owner_authorization",
+        "label": "Owner authorization",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Owner authorization is a human decision. Telemetry does not grant it."
+      }
+    ],
+    "discrepancy": "This repository defines five acquisition-gate conditions, on /workbench/conditions. It does not define conditions named Verified Paired Experiment, Non-Synthetic Telemetry, or Cross-Run Recursive Improvement. Non-synthetic source observations is the condition a real telemetry log can satisfy, and synthetic examples never meet it. Reproducible improvement against a declared baseline is the condition a paired look-back versus greedy rollout can feed once the log is real and committed. Cross-run recursive improvement is described as Run 1 influencing Run 2 and is not one of the five conditions. This adapter does not write into the Level 4 plant, so it does not create that influence.",
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "hashes": {
+    "prereg_sha256": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "mtbi_note": "Look-back interventions are 0, so look-back MTBI is null. Greedy has a positive count, so greedy MTBI is active time divided by that count. This is not a 0/0 tie.",
+  "prior_followup": "fixtures/trajectory/isaaclab-followup-prereg.json",
+  "prior_prereg": "fixtures/trajectory/isaaclab-prereg.json",
+  "reasons": [
+    "seed 21: ΔΦ is not positive",
+    "seed 55: ΔΦ is not positive"
+  ],
+  "retention_requires_every_seed": true,
+  "schema": "aethel.trajectory.isaaclab-controller-evidence.v1",
+  "seeds": [
+    {
+      "decision": {
+        "correctness_held": true,
+        "end_to_end_beats_baseline": true,
+        "interventions_not_worse": true,
+        "mtbi_ok": true,
+        "passes": false,
+        "positive_terminal_progress": false,
+        "reasons": [
+          "ΔΦ is not positive"
+        ]
+      },
+      "disturbance_profile": "seed-21.lateral-impulse-then-chirp",
+      "existing_lookback_comparison": {
+        "delta_e_gain": 0.0009,
+        "paths_considered": 2,
+        "winner": "lookback"
+      },
+      "greedy": {
+        "active_seconds": 3.98,
+        "correct": true,
+        "cumulative_reward": 163.509645,
+        "final_distance_m": 0.000238,
+        "intervention_count": 1,
+        "mtbi_report": "200 steps between interventions (3.98 seconds between interventions)",
+        "mtbi_seconds": 3.98,
+        "mtbi_steps": 200,
+        "phi": 0.9249,
+        "policy": "greedy",
+        "step_count": 200
+      },
+      "greedy_events": [
+        {
+          "contact_force_n": 21.085964,
+          "flag": "safety_stop",
+          "frame": 50
+        }
+      ],
+      "greedy_tail": {
+        "saturated_joint1_steps": 0,
+        "step_198_distance_m": 0.000335,
+        "step_198_qd_1": -0.019328,
+        "step_198_tau_cmd_1": 0.016727,
+        "step_199_distance_m": 0.000238,
+        "step_199_qd_1": -0.003853,
+        "step_199_tau_cmd_1": -0.004748,
+        "tail_signs": "-++-----+-"
+      },
+      "intervention_events_sha256": "b41a2d087dc4ce497bd0a7278433887bab9b3b52e328b5c718a0baa1d6a52845",
+      "isaac_style_sha256": "6fec07e517806a14b45890bcf9e97ab2dfe4a3d82ca7460133a4286938ed5c0a",
+      "lerobot_sha256": "56d200f4d0a315d8d303bfb6359734c6b156a551af214c5c03d38728139bdf73",
+      "look_back": {
+        "active_seconds": 3.98,
+        "correct": true,
+        "cumulative_reward": 180.893157,
+        "final_distance_m": 0.000513,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.9241,
+        "policy": "look-back",
+        "step_count": 200
+      },
+      "look_back_events": [],
+      "look_back_tail": {
+        "saturated_joint1_steps": 0,
+        "step_198_distance_m": 0.000522,
+        "step_198_qd_1": -0.007978,
+        "step_198_tau_cmd_1": 0.024496,
+        "step_199_distance_m": 0.000513,
+        "step_199_qd_1": 0.008334,
+        "step_199_tau_cmd_1": -0.006884,
+        "tail_signs": "-++-----+-"
+      },
+      "lookback_window": 8,
+      "mtbi_note": "One arm has zero interventions, so that arm's MTBI is null. The zero count ranks strictly above a positive count, and MTBI seconds are not compared across that split.",
+      "observation_sequence_sha256": "04f7719bd1b7ce3d0b3dca5bdc9d1a1b3fbf6be46d2cef3791f39e04f0312656",
+      "paired": {
+        "delta_phi": -0.0008,
+        "failure_state_delta_phi": -0.0007,
+        "greedy_phi": 0.9249,
+        "lookback_phi": 0.9241,
+        "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+      },
+      "policy_actions_sha256": "95d7882cf4252c103bb3b75b6da019f5ee5b2fbb59deb064b9d17f27220400b3",
+      "role": "replication",
+      "root_sha256": "e4ba9ce0460625af84738e7f905e761cb5266baa545c9a261430aefde5ed244a",
+      "seed": 21
+    },
+    {
+      "decision": {
+        "correctness_held": true,
+        "end_to_end_beats_baseline": true,
+        "interventions_not_worse": true,
+        "mtbi_ok": true,
+        "passes": false,
+        "positive_terminal_progress": false,
+        "reasons": [
+          "ΔΦ is not positive"
+        ]
+      },
+      "disturbance_profile": "seed-55.lateral-impulse-then-chirp",
+      "existing_lookback_comparison": {
+        "delta_e_gain": 0,
+        "paths_considered": 2,
+        "winner": "agree"
+      },
+      "greedy": {
+        "active_seconds": 3.98,
+        "correct": true,
+        "cumulative_reward": 163.499973,
+        "final_distance_m": 0.000262,
+        "intervention_count": 1,
+        "mtbi_report": "200 steps between interventions (3.98 seconds between interventions)",
+        "mtbi_seconds": 3.98,
+        "mtbi_steps": 200,
+        "phi": 0.9247,
+        "policy": "greedy",
+        "step_count": 200
+      },
+      "greedy_events": [
+        {
+          "contact_force_n": 21.183757,
+          "flag": "safety_stop",
+          "frame": 50
+        }
+      ],
+      "greedy_tail": {
+        "saturated_joint1_steps": 0,
+        "step_198_distance_m": 0.000152,
+        "step_198_qd_1": -0.018233,
+        "step_198_tau_cmd_1": 0.021719,
+        "step_199_distance_m": 0.000262,
+        "step_199_qd_1": -0.018217,
+        "step_199_tau_cmd_1": 0.029142,
+        "tail_signs": "+-++---+++"
+      },
+      "intervention_events_sha256": "b41a2d087dc4ce497bd0a7278433887bab9b3b52e328b5c718a0baa1d6a52845",
+      "isaac_style_sha256": "d01717cf283019210679a9875e5e2773d45cdd93e9c785d0421a55397ad5ecf1",
+      "lerobot_sha256": "0a59441f923cee935d3bb64e99276a1675ce404b2c8573e990b5d2a0a4e0c251",
+      "look_back": {
+        "active_seconds": 3.98,
+        "correct": true,
+        "cumulative_reward": 180.921845,
+        "final_distance_m": 0.000514,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.9239,
+        "policy": "look-back",
+        "step_count": 200
+      },
+      "look_back_events": [],
+      "look_back_tail": {
+        "saturated_joint1_steps": 0,
+        "step_198_distance_m": 0.00069,
+        "step_198_qd_1": 0.000746,
+        "step_198_tau_cmd_1": 0.025143,
+        "step_199_distance_m": 0.000514,
+        "step_199_qd_1": -0.001664,
+        "step_199_tau_cmd_1": 0.038934,
+        "tail_signs": "+-+++-++++"
+      },
+      "lookback_window": 8,
+      "mtbi_note": "One arm has zero interventions, so that arm's MTBI is null. The zero count ranks strictly above a positive count, and MTBI seconds are not compared across that split.",
+      "observation_sequence_sha256": "d3f7efcafa6d1ea65cefb04c89413bff3391ae5fcb7055ba59b73150144ea206",
+      "paired": {
+        "delta_phi": -0.0008,
+        "failure_state_delta_phi": -0.0008,
+        "greedy_phi": 0.9247,
+        "lookback_phi": 0.9239,
+        "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+      },
+      "policy_actions_sha256": "a624c15250da971c191df7c26c4eb29850f8463ca39c123340e2a82b82982168",
+      "role": "confirmation",
+      "root_sha256": "a3426fb5a4f04616d9ea771461c8c0b3bab4b0ebb68bd099d662cdb48186d315",
+      "seed": 55
+    }
+  ],
+  "synthetic": true,
+  "undisturbed": {
+    "disturbance_profile": "seed-21.undisturbed",
+    "greedy": {
+      "active_seconds": 3.98,
+      "correct": true,
+      "cumulative_reward": 193.412373,
+      "final_distance_m": 0.000001,
+      "intervention_count": 0,
+      "mtbi_report": ">= observed duration, no interventions",
+      "mtbi_seconds": null,
+      "mtbi_steps": null,
+      "phi": 0.9255,
+      "policy": "greedy",
+      "step_count": 200
+    },
+    "greedy_events": [],
+    "greedy_tail": {
+      "saturated_joint1_steps": 0,
+      "step_198_distance_m": 0,
+      "step_198_qd_1": 0,
+      "step_198_tau_cmd_1": 0,
+      "step_199_distance_m": 0,
+      "step_199_qd_1": 0,
+      "step_199_tau_cmd_1": 0,
+      "tail_signs": "-+++++++++"
+    },
+    "isaac_style_sha256": "bb079c0785621a77f8728f478eaab89fdfe18936f0034c3c271e23e7d61402f0",
+    "lerobot_sha256": "6cd9408a4eabcf9dba19995798a5262443a9f4cdba15912dfd59e3350140bce3",
+    "look_back": {
+      "active_seconds": 3.98,
+      "correct": true,
+      "cumulative_reward": 193.412373,
+      "final_distance_m": 0.000001,
+      "intervention_count": 0,
+      "mtbi_report": ">= observed duration, no interventions",
+      "mtbi_seconds": null,
+      "mtbi_steps": null,
+      "phi": 0.9255,
+      "policy": "look-back",
+      "step_count": 200
+    },
+    "look_back_events": [],
+    "look_back_tail": {
+      "saturated_joint1_steps": 0,
+      "step_198_distance_m": 0,
+      "step_198_qd_1": 0,
+      "step_198_tau_cmd_1": 0,
+      "step_199_distance_m": 0,
+      "step_199_qd_1": 0,
+      "step_199_tau_cmd_1": 0,
+      "tail_signs": "-+++++++++"
+    },
+    "paired": {
+      "delta_phi": 0,
+      "failure_state_delta_phi": null,
+      "greedy_phi": 0.9255,
+      "lookback_phi": 0.9255,
+      "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+    },
+    "reached": true,
+    "seed": 21
+  },
+  "verdict": "REJECTED"
+}
