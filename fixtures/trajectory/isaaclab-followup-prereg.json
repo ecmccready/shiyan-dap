@@ -1,0 +1,97 @@
+{
+  "schema": "aethel.trajectory.isaaclab-followup-prereg.v1",
+  "locked_before_results": true,
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "results_forbidden_in_this_file": true,
+  "prior_prereg": "fixtures/trajectory/isaaclab-prereg.json",
+  "plant_note": "Same fixture plant as the depth-8 prereg: Franka-like modified DH, explicit joint-space integrator, and an explicit contact penalty. Not PhysX. Not a live Isaac Lab run. Seeds 9 and 13 are not used. The impulse and chirp amplitudes, times, and joints are unchanged.",
+  "candidate": {
+    "name": "mean-lookback-depth-4",
+    "lookback_window": 4,
+    "compensation": "mean",
+    "outside_level4": true,
+    "change": "Look-back depth 4 instead of 8. The estimate is still the mean unexplained joint torque over that window, subtracted from the same IK-plus-PD command. Nothing in src/lib/level4 is modified.",
+    "why": "Depth 8 holds the +7 Nm impulse in the mean for 8 steps after the impulse ends, and its center lags the chirp by 4.5 steps. Depth 4 halves that recovery lag. This is not a change to the disturbance profile."
+  },
+  "seeds": {
+    "replication": 21,
+    "confirmation": [34],
+    "held_out_not_used": [9, 13],
+    "diagnosis_seed": 21,
+    "confirmation_status": "Seed 34 is named here before any rollout of this candidate on that seed. Diagnosis and tuning used seed 21 only."
+  },
+  "disturbance_profile_family": "lateral-impulse-then-chirp",
+  "profiles": {
+    "21": "seed-21.lateral-impulse-then-chirp",
+    "34": "seed-34.lateral-impulse-then-chirp"
+  },
+  "rng": "mulberry32",
+  "dt_s": 0.02,
+  "steps": 200,
+  "inertia_kg_m2": 0.05,
+  "viscous_damping": 0.5,
+  "kp": 50,
+  "kd": 5,
+  "tau_max_nm": 25,
+  "ik_lambda": 0.08,
+  "ik_task_gain": 0.9,
+  "ik_dq_max_rad": 0.15,
+  "lookback_window": 4,
+  "noise_scale_quiet_nm": 0.04,
+  "noise_scale_chirp_nm": 0.12,
+  "impulse": {
+    "start_step": 40,
+    "end_step": 70,
+    "joint": 1,
+    "amplitude_nm": 7
+  },
+  "chirp": {
+    "start_step": 90,
+    "end_step": 180,
+    "joint": 1,
+    "amplitude_nm": 2.5,
+    "f0_hz": 0.4,
+    "f_slope_hz_per_step": 0.015
+  },
+  "contact_plane_below_start_m": 0.05,
+  "contact_stiffness_n_per_m": 600,
+  "contact_damping_n_s_per_m": 15,
+  "contact_force_limit_n": 20,
+  "takeover_margin_m": 0.02,
+  "correctness_max_distance_m": 0.05,
+  "q0_rad": [0, -0.7853981633974483, 0, -2.356194490192345, 0, 1.5707963267948966, 0.7853981633974483],
+  "q_goal_rad": [0.4, -0.6, 0.3, -1.9, 0.2, 1.6, 0.5],
+  "q_min_rad": [-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973],
+  "q_max_rad": [2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973],
+  "dh": [
+    {"a": 0, "alpha": "0", "d": 0.333, "theta_offset": 0},
+    {"a": 0, "alpha": "-pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0, "alpha": "pi/2", "d": 0.316, "theta_offset": 0},
+    {"a": 0.0825, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": -0.0825, "alpha": "-pi/2", "d": 0.384, "theta_offset": 0},
+    {"a": 0, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0.088, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0, "alpha": "0", "d": 0.107, "theta_offset": 0, "fixed": true}
+  ],
+  "intervention_priority": ["episode_reset", "safety_stop", "human_takeover"],
+  "policies": {
+    "baseline": "greedy",
+    "candidate": "look-back"
+  },
+  "proxy_retention_check": false,
+  "transfer": {
+    "label": "computational domain → physical domain",
+    "source_file": "fixtures/scp/v0130-prereg.json",
+    "source_rule": "hybrid_success.wall_PASS",
+    "correctness_rule": "hybrid_success.bit_exact_PASS",
+    "proxy_analogue": "decisions per second per LUT, retention_check false"
+  },
+  "success": {
+    "positive_terminal_progress": "ΔΦ, look-back Φ minus greedy Φ, is strictly positive. Φ is final progress minus starting progress on that arm.",
+    "correctness": "Look-back is correct when every logged sample is finite, the LeRobot JSONL passes ingest, and the final logged end-effector position is within correctness_max_distance_m (0.05 m) of FK(q_goal). This is the depth-8 correctness rule.",
+    "intervention_and_mtbi": "Look-back intervention count is less than or equal to greedy. If both counts are positive, look-back mtbi_seconds is strictly greater. If both counts are zero, MTBI is null on both arms. That tie is not an end-to-end win by itself and is not an end-to-end loss. The depth-8 rule scored a zero-zero tie as a loss, which could not pass on this profile because the run never reaches a joint limit, the 20 N contact stop, or the takeover distance.",
+    "end_to_end": "The candidate beats the baseline when its intervention count is a strict win under the ranking above, or when both counts are zero and ΔΦ is positive.",
+    "retention": "RETAINED only when correctness holds and the end-to-end test beats the baseline on seed 21 and on every confirmation seed. Any miss is REJECTED. The proxy cannot retain or reject the candidate.",
+    "proxy_retention_check": false
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "candidate_name": "mean-lookback-depth-4",
+  "commercial_bits_unset": true,
+  "compensation": "mean",
+  "gate": {
+    "condition_count": 5,
+    "conditions": [
+      {
+        "id": 1,
+        "key": "non_synthetic_source_observations",
+        "label": "Non-synthetic source observations",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "Real simulation telemetry ingested through the trajectory adapter can satisfy this once it is committed and non-synthetic. Synthetic examples never meet it. The Isaac Lab high-fidelity fixture is synthetic and does not meet it. The repository does not use the name Non-Synthetic Telemetry for this condition."
+      },
+      {
+        "id": 2,
+        "key": "reproducible_improvement",
+        "label": "Reproducible improvement against a declared baseline",
+        "met": false,
+        "satisfiableWithRealTelemetry": true,
+        "telemetryNote": "A paired look-back versus greedy rollout can feed this condition once the log is real and committed. The repository does not name this condition Verified Paired Experiment. The synthetic example does not meet it. The Isaac Lab fixture is a paired reproducible run and is fixture-only. This condition requires a real committed log, so the fixture does not meet it."
+      },
+      {
+        "id": 3,
+        "key": "independent_review",
+        "label": "Independent review",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry does not supply an independent review."
+      },
+      {
+        "id": 4,
+        "key": "measured_customer_outcome",
+        "label": "Measured customer outcome",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Robot telemetry is not a measured customer outcome."
+      },
+      {
+        "id": 5,
+        "key": "owner_authorization",
+        "label": "Owner authorization",
+        "met": false,
+        "satisfiableWithRealTelemetry": false,
+        "telemetryNote": "Owner authorization is a human decision. Telemetry does not grant it."
+      }
+    ],
+    "discrepancy": "This repository defines five acquisition-gate conditions, on /workbench/conditions. It does not define conditions named Verified Paired Experiment, Non-Synthetic Telemetry, or Cross-Run Recursive Improvement. Non-synthetic source observations is the condition a real telemetry log can satisfy, and synthetic examples never meet it. Reproducible improvement against a declared baseline is the condition a paired look-back versus greedy rollout can feed once the log is real and committed. Cross-run recursive improvement is described as Run 1 influencing Run 2 and is not one of the five conditions. This adapter does not write into the Level 4 plant, so it does not create that influence.",
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "hashes": {
+    "prereg_sha256": "1e2c737c751fd88ebcb4e9ae87201a826fa8dad16844a6e841f22a6b8eae0731"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "lookback_window": 4,
+  "prior_prereg": "fixtures/trajectory/isaaclab-prereg.json",
+  "retention_requires_every_seed": true,
+  "schema": "aethel.trajectory.isaaclab-followup-evidence.v1",
+  "seeds": [
+    {
+      "decision": {
+        "correctness_held": false,
+        "end_to_end_beats_baseline": true,
+        "interventions_not_worse": true,
+        "mtbi_ok": true,
+        "passes": false,
+        "positive_terminal_progress": true,
+        "reasons": [
+          "look-back correctness is not held"
+        ]
+      },
+      "disturbance_profile": "seed-21.lateral-impulse-then-chirp",
+      "existing_lookback_comparison": {
+        "delta_e_gain": 0.0343,
+        "paths_considered": 2,
+        "winner": "lookback"
+      },
+      "greedy": {
+        "active_seconds": 3.98,
+        "correct": false,
+        "cumulative_reward": 134.806283,
+        "final_distance_m": 0.108954,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.4843,
+        "policy": "greedy",
+        "step_count": 200
+      },
+      "intervention_events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "isaac_style_sha256": "118a8c5d310834a8b980218e464b2cb1b880f37a3d9ff50decb7517da4024797",
+      "lerobot_sha256": "b8ac7c0659cf952ded56fe5223071db0b657b0a1c6acb80461d49aaab53ce8d1",
+      "look_back": {
+        "active_seconds": 3.98,
+        "correct": false,
+        "cumulative_reward": 145.380615,
+        "final_distance_m": 0.097647,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.5185,
+        "policy": "look-back",
+        "step_count": 200
+      },
+      "lookback_window": 4,
+      "observation_sequence_sha256": "6fac0fc6ee6ea7af86dd668a067e18d5ccf6c920860a9cc7cc8dfc2c4b008808",
+      "paired": {
+        "delta_phi": 0.0342,
+        "failure_state_delta_phi": 0.0342,
+        "greedy_phi": 0.4843,
+        "lookback_phi": 0.5185,
+        "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+      },
+      "policy_actions_sha256": "57f1e7cb3f8a5f50a3abae5c69f7153598877dd935fc7ed17b0ec776df5e6a62",
+      "role": "replication",
+      "root_sha256": "7c27df12f3607ff931e5bbfdde5ca2c1aba7b2754b72c4be2c04da78e2ce2906",
+      "seed": 21
+    },
+    {
+      "decision": {
+        "correctness_held": false,
+        "end_to_end_beats_baseline": true,
+        "interventions_not_worse": true,
+        "mtbi_ok": true,
+        "passes": false,
+        "positive_terminal_progress": true,
+        "reasons": [
+          "look-back correctness is not held"
+        ]
+      },
+      "disturbance_profile": "seed-34.lateral-impulse-then-chirp",
+      "existing_lookback_comparison": {
+        "delta_e_gain": 0,
+        "paths_considered": 2,
+        "winner": "agree"
+      },
+      "greedy": {
+        "active_seconds": 3.98,
+        "correct": false,
+        "cumulative_reward": 125.692503,
+        "final_distance_m": 0.154697,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.3459,
+        "policy": "greedy",
+        "step_count": 200
+      },
+      "intervention_events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "isaac_style_sha256": "45a5776c778cf741b9f0dd8b79f1e8c6696d2e67a76fe216f05aec7e026aa12e",
+      "lerobot_sha256": "e43b218ff927b5353aa2c6c9fe2c6b0d2c838ef0bf2713e443d9282be69b70fc",
+      "look_back": {
+        "active_seconds": 3.98,
+        "correct": false,
+        "cumulative_reward": 134.901222,
+        "final_distance_m": 0.139049,
+        "intervention_count": 0,
+        "mtbi_report": ">= observed duration, no interventions",
+        "mtbi_seconds": null,
+        "mtbi_steps": null,
+        "phi": 0.3933,
+        "policy": "look-back",
+        "step_count": 200
+      },
+      "lookback_window": 4,
+      "observation_sequence_sha256": "10bf5a6a0503f3ffd74088788716fcf147985e3aa372baf8c54e86c33405f849",
+      "paired": {
+        "delta_phi": 0.0474,
+        "failure_state_delta_phi": 0.0474,
+        "greedy_phi": 0.3459,
+        "lookback_phi": 0.3933,
+        "note": "Φ is final progress minus starting progress on each path. ΔΦ is look-back minus greedy. Failure-state ΔΦ uses progress recovered after the first failure on each path. Error for the Level 4 look-back adapter is the negation of progress, so a drop in error is an increase in progress."
+      },
+      "policy_actions_sha256": "cff118d1db8283adcbf7ec03fac6051b3713f685236fa353cdf9361f37eb5679",
+      "role": "confirmation",
+      "root_sha256": "b446e47b872dae0e38b1e8ae302dcba32f8691c5ad7ee5a0a3c06ef020929efc",
+      "seed": 34
+    }
+  ],
+  "synthetic": true,
+  "verdict": "REJECTED"
+}

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
+import { IsaacFollowupSection } from "@/components/IsaacFollowupSection";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { EvidencePack } from "./EvidencePack";
@@ -30,7 +31,10 @@ export default function JourneyPage() {
         </p>
 
         <p className="mb-4 text-sm text-amber-200">{ISAACLAB_FIXTURE_LABEL}</p>
+        <h2 className="mb-2 text-xl font-medium">Depth-8 history</h2>
+        <p className="mb-4 text-sm text-zinc-400">Seed 21, look-back depth 8. This rejection stays on the page. The acquisition gate stays locked.</p>
         <IsaacFixtureCard view={isaac} tone="dark" />
+        <IsaacFollowupSection tone="dark" />
         <p className="mb-6 text-sm text-zinc-400">The two cards below remain schema examples. They are not the Isaac Lab fixture.</p>
         {generic.ok ? <EvidencePack card={generic.card} /> : <p className="mb-6 text-sm text-red-300">{generic.error}</p>}
         {lerobot.ok ? <EvidencePack card={lerobot.card} /> : <p className="mb-6 text-sm text-red-300">{lerobot.error}</p>}

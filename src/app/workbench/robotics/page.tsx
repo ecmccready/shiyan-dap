@@ -1,4 +1,5 @@
 import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
+import { IsaacFollowupSection } from "@/components/IsaacFollowupSection";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 
@@ -10,7 +11,12 @@ export default function RoboticsPage() {
       <p className="mb-4 text-sm text-neutral-400">
         {ISAACLAB_FIXTURE_LABEL} Know, know-how, show, and do stay on the same engine. j/k move, Enter expands, g copies the summary.
       </p>
+      <h2 className="mb-2 text-lg font-medium text-white">Depth-8 history</h2>
+      <p className="mb-4 text-sm text-neutral-400">
+        Seed 21, look-back depth 8, profile seed-21.lateral-impulse-then-chirp. This rejection stays on the page. The acquisition gate stays locked.
+      </p>
       <IsaacFixtureCard view={view} tone="light" interactive />
+      <IsaacFollowupSection tone="light" />
     </main>
   );
 }
