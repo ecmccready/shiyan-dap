@@ -19,6 +19,8 @@
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "transfer:silicon-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/transfer-silicon-robotics.ts",
     "check:transfer-silicon-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-silicon-robotics.ts",
+    "transfer:silicon-robotics-v2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/transfer-silicon-robotics-v2.ts",
+    "check:transfer-silicon-robotics-v2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-silicon-robotics-v2.ts",
     "check:trajectory-adapter": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trajectory-adapter.ts",
     "check:isaaclab-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-isaaclab-robotics.ts",
     "isaaclab:evidence": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/isaaclab-evidence.ts",

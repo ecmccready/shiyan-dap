@@ -444,7 +444,14 @@ function dls(prereg: IsaacPrereg, q: number[], target: number[]): number[] {
   });
 }
 
-function disturbanceTable(prereg: IsaacPrereg): number[][] {
+export type ConstantHold = {
+  start_step: number;
+  end_step: number;
+  joint: number;
+  amplitude_nm: number;
+};
+
+function disturbanceTable(prereg: IsaacPrereg, holds: readonly ConstantHold[] = []): number[][] {
   const rng = mulberry32(prereg.seed);
   const table: number[][] = [];
   for (let t = 0; t < prereg.steps; t++) {
@@ -460,11 +467,19 @@ function disturbanceTable(prereg: IsaacPrereg): number[][] {
         const f = prereg.chirp.f0_hz + prereg.chirp.f_slope_hz_per_step * (t - prereg.chirp.start_step);
         v += prereg.chirp.amplitude_nm * Math.sin(2 * Math.PI * f * t * prereg.dt_s);
       }
+      for (const hold of holds) {
+        if (j === hold.joint && t >= hold.start_step && t < hold.end_step) v += hold.amplitude_nm;
+      }
       row.push(v);
     }
     table.push(row);
   }
   return table;
+}
+
+/** Same disturbance table the rollout uses. An empty hold list is the committed impulse-and-chirp table. */
+export function buildDisturbanceTable(prereg: IsaacPrereg, holds: readonly ConstantHold[] = []): number[][] {
+  return disturbanceTable(prereg, holds);
 }
 
 function contactForce(prereg: IsaacPrereg, z: number, prevZ: number, plane: number): number[] {
@@ -824,8 +839,9 @@ export function measureChosenPolicy(
   prereg: IsaacPrereg,
   policy: "greedy" | "look-back" | ((frame: number) => "greedy" | "look-back"),
   law: ControllerLaw = { mode: "legacy-pd" },
+  holds: readonly ConstantHold[] = [],
 ): ChosenPolicyReport {
-  const disturbance = disturbanceTable(prereg);
+  const disturbance = disturbanceTable(prereg, holds);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
   const d0 = Math.hypot(start[0]! - target[0]!, start[1]! - target[1]!, start[2]! - target[2]!);
