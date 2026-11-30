@@ -12,6 +12,8 @@
     "check:capability-standard": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-standard.ts",
     "capability:self-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/capability-self-improvement.ts",
     "check:capability-self-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-self-improvement.ts",
+    "capability:adaptive-compute": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/capability-adaptive-compute.ts",
+    "check:capability-adaptive-compute": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-adaptive-compute.ts",
     "check:trajectory-adapter": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trajectory-adapter.ts",
     "check:isaaclab-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-isaaclab-robotics.ts",
     "isaaclab:evidence": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/isaaclab-evidence.ts"

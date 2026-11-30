@@ -136,6 +136,22 @@ Phase 1 is complete. Phase 2 (MCP + boundary) is current. Phase 3 asset map and 
 
 - **4D-SCP v0.1.20 (live proof path, unwired):** five-seed E1–E5 on the existing subsystem. Measured verdicts in `fixtures/scp/v0120-proof-report.json`: H1 PASS, H2 PASS, H3 PASS (low median ratio 2.042077644429328 and medium 1.8332024775364215, 5/5 seeds), H4 MIXED (stream bytes win, state bytes lose), H5 PASS (flips at high). K1 `hw/scp4d/rtl/scp4d_ede.v` is bit-exact in Icarus in temporal-only mode and with the relations mode bit; the full-scan baseline is `scp4d_fsd.v`. Place-and-route waits on the v0.1.19 harness. Power needs a real board (Lattice ECP5 Versa or equivalent). Reproduce: `scripts/check-scp-v0120.ts`, `scripts/check-scp-v0120-rtl.ts`. Spec §27.
 - **4D-SCP v0.1.30 (PASS, unwired):** first-frame-from-own-churn hybrid (`scp4d_hybrid_ff`) is bit-exact and strictly faster in wall time than pure pipelined K1 and pure N=4 full-scan on both held-out workloads at ADDR_W 8/10/12. Five-seed 45F median Fmax 39.474205017089844 MHz. Power needs a real board. Level 4 plant untouched; 4D-SCP is not wired into production. Evidence: `fixtures/scp/v0130-heldout.json`, ledger `fixtures/virtual-chip/ledger.json`. Live surface: `/workbench/compute-proof`.
+
+### 4D-SCP v0.2 — Adaptive Compute Intelligence
+
+Aethel Adaptive Compute Fabric is evidence-driven adaptive computing. It learns which computation is worth performing, how to perform it, and whether the improvement is real. The virtual chip uses the representation to make better computational decisions, not merely to execute a compressed representation. Four tiers interact: State, Compute, Intelligence, and Proof. The loop is Observe, Compress, Select, Compute, Verify, Adapt. Tiers and loop steps that this replay does not execute are marked conceptual in the evidence. The v0.1.30 selector is not rewritten.
+
+Evidence: `fixtures/capability/adaptive-compute-v02.json`. Replay: `npm run capability:adaptive-compute`. Check: `npm run check:capability-adaptive-compute`. Inspection: `/workbench/compute-proof#adaptive-compute` and `/workbench/capability-standard#adaptive-compute`. simulation / place-and-route evidence only. Power: needs real board. not yet physically validated. 4D-SCP stays unwired from production routes. Level 4 plant untouched.
+
+The seven acceptance criteria, with the status this evidence actually supports:
+
+1. Met. Same workload, multiple available strategies. Event-driven/K1, N=4 full-scan, and hybrid are measured on every evaluation workload.
+2. Met. The controller predicts the best strategy from prior measured evidence on training seeds 31 and 35. Seeds 9 and 13 are not used to tune.
+3. Met. The prediction is frozen. Its SHA-256 is computed before the held-out cycle files are read.
+4. Met. Correctness of the predicted strategy stays on the existing bit-exact rule. The committed flag is true on every selected cell.
+5. Not met. Wall-clock performance does not improve on the best fixed baseline. The prediction ties or loses to the fastest single strategy. The verdict is REJECTED.
+6. Met. Results are retained only when they are independently reproducible and the suite is strictly faster than the best fixed baseline. This replay matches the fixture, and the gate does not retain a run that fails that test.
+7. Not met. Physical FPGA results are not in this record. Needs real board. Not yet physically validated.
 - Level 4 plant, durable experience store, replay verification, and the Workbench MCP contract are live and are not modified by the commercial surfaces.
 - Phase 3 surfaces (asset map, audit summary) are read-only and off-chain.
 - Eight original test events remain in the ledger. Only the project owner can purge them.
