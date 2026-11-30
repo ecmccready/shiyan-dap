@@ -1,0 +1,855 @@
+{
+  "format": "adaptive-compute-v03-heldout",
+  "provenance": "icarus-verilog",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "simulator": "Icarus Verilog vvp, closed-loop host cycles of scp4d_loop_v03_activity_tb",
+  "testbench": "hw/scp4d/tb/scp4d_loop_v03_activity_tb.v",
+  "measure_script": "scripts/scp-v03-activity-measure.ts",
+  "generator": "buildActivity in scripts/scp-v03-activity-measure.ts. The seed is mulberry32((Math.imul(seed, 10007) + Math.imul(addrW, 97) + Math.round(fraction * 10000)) >>> 0). Each frame draws k = max(1, round(fraction * D)) cells without replacement and writes a new nonzero code with the same signed magnitudes as scripts/scp-v0130-train.ts. D is 256, 1024, or 2048 for ADDR_W 8, 10, or 12. The RTL address width stays 11, matching the placed loops. Host cycles are the closed-loop TOTAL counter. Bit-exact means the change set matches scripts/scp-v0120-ede-model.ts.",
+  "hybrid_percent": 8,
+  "hybrid_hold": 1,
+  "addr_w_rtl": 11,
+  "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+  "cells": [
+    {
+      "workload": "sparse",
+      "seed": 53,
+      "addr_w": 8,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 1,
+      "events": 8,
+      "strategies": {
+        "event-driven": {
+          "cycles": 556,
+          "eng_cycles": 320,
+          "evals": 8,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 699,
+          "eng_cycles": 608,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 557,
+          "eng_cycles": 222,
+          "evals": 8,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sparse",
+      "seed": 53,
+      "addr_w": 10,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 4,
+      "events": 32,
+      "strategies": {
+        "event-driven": {
+          "cycles": 2105,
+          "eng_cycles": 1203,
+          "evals": 31,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 2651,
+          "eng_cycles": 2359,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 2105,
+          "eng_cycles": 478,
+          "evals": 31,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sparse",
+      "seed": 53,
+      "addr_w": 12,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 2048,
+      "picked_per_frame": 8,
+      "events": 63,
+      "strategies": {
+        "event-driven": {
+          "cycles": 4218,
+          "eng_cycles": 2387,
+          "evals": 63,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 5340,
+          "eng_cycles": 4695,
+          "evals": 16384,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 4198,
+          "eng_cycles": 1394,
+          "evals": 63,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sparse",
+      "seed": 59,
+      "addr_w": 8,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 1,
+      "events": 8,
+      "strategies": {
+        "event-driven": {
+          "cycles": 555,
+          "eng_cycles": 320,
+          "evals": 8,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 695,
+          "eng_cycles": 608,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 556,
+          "eng_cycles": 164,
+          "evals": 8,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sparse",
+      "seed": 59,
+      "addr_w": 10,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 4,
+      "events": 32,
+      "strategies": {
+        "event-driven": {
+          "cycles": 2115,
+          "eng_cycles": 1208,
+          "evals": 32,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 2679,
+          "eng_cycles": 2360,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 2116,
+          "eng_cycles": 483,
+          "evals": 32,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sparse",
+      "seed": 59,
+      "addr_w": 12,
+      "fraction": 0.004,
+      "frames": 8,
+      "D": 2048,
+      "picked_per_frame": 8,
+      "events": 64,
+      "strategies": {
+        "event-driven": {
+          "cycles": 4204,
+          "eng_cycles": 2392,
+          "evals": 64,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 5349,
+          "eng_cycles": 4696,
+          "evals": 16384,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 4197,
+          "eng_cycles": 1399,
+          "evals": 64,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 53,
+      "addr_w": 8,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 13,
+      "events": 103,
+      "strategies": {
+        "event-driven": {
+          "cycles": 913,
+          "eng_cycles": 795,
+          "evals": 103,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 993,
+          "eng_cycles": 703,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 811,
+          "eng_cycles": 696,
+          "evals": 103,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 53,
+      "addr_w": 10,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 51,
+      "events": 405,
+      "strategies": {
+        "event-driven": {
+          "cycles": 3508,
+          "eng_cycles": 3038,
+          "evals": 398,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 3778,
+          "eng_cycles": 2726,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 2976,
+          "eng_cycles": 2559,
+          "evals": 398,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 53,
+      "addr_w": 12,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 2048,
+      "picked_per_frame": 102,
+      "events": 809,
+      "strategies": {
+        "event-driven": {
+          "cycles": 7020,
+          "eng_cycles": 6062,
+          "evals": 798,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 7554,
+          "eng_cycles": 5430,
+          "evals": 16384,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 5917,
+          "eng_cycles": 5066,
+          "evals": 798,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 59,
+      "addr_w": 8,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 13,
+      "events": 104,
+      "strategies": {
+        "event-driven": {
+          "cycles": 879,
+          "eng_cycles": 775,
+          "evals": 99,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 953,
+          "eng_cycles": 699,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 771,
+          "eng_cycles": 676,
+          "evals": 99,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 59,
+      "addr_w": 10,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 51,
+      "events": 404,
+      "strategies": {
+        "event-driven": {
+          "cycles": 3478,
+          "eng_cycles": 3008,
+          "evals": 392,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 3768,
+          "eng_cycles": 2720,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 2938,
+          "eng_cycles": 2525,
+          "evals": 392,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "modest",
+      "seed": 59,
+      "addr_w": 12,
+      "fraction": 0.05,
+      "frames": 8,
+      "D": 2048,
+      "picked_per_frame": 102,
+      "events": 813,
+      "strategies": {
+        "event-driven": {
+          "cycles": 6986,
+          "eng_cycles": 6012,
+          "evals": 788,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 7568,
+          "eng_cycles": 5420,
+          "evals": 16384,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 5877,
+          "eng_cycles": 5016,
+          "evals": 788,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "burst",
+      "seed": 53,
+      "addr_w": 8,
+      "fraction": 1,
+      "frames": 2,
+      "D": 256,
+      "picked_per_frame": 256,
+      "events": 512,
+      "strategies": {
+        "event-driven": {
+          "cycles": 2726,
+          "eng_cycles": 2472,
+          "evals": 442,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 2,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 1181,
+          "eng_cycles": 640,
+          "evals": 512,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 1441,
+          "eng_cycles": 1188,
+          "evals": 512,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "burst",
+      "seed": 53,
+      "addr_w": 10,
+      "fraction": 1,
+      "frames": 2,
+      "D": 1024,
+      "picked_per_frame": 1024,
+      "events": 2048,
+      "strategies": {
+        "event-driven": {
+          "cycles": 10842,
+          "eng_cycles": 9820,
+          "evals": 1758,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 2,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 4609,
+          "eng_cycles": 2532,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 5637,
+          "eng_cycles": 4616,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "burst",
+      "seed": 59,
+      "addr_w": 8,
+      "fraction": 1,
+      "frames": 2,
+      "D": 256,
+      "picked_per_frame": 256,
+      "events": 512,
+      "strategies": {
+        "event-driven": {
+          "cycles": 2696,
+          "eng_cycles": 2442,
+          "evals": 436,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 2,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 1175,
+          "eng_cycles": 634,
+          "evals": 512,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 1435,
+          "eng_cycles": 1182,
+          "evals": 512,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "burst",
+      "seed": 59,
+      "addr_w": 10,
+      "fraction": 1,
+      "frames": 2,
+      "D": 1024,
+      "picked_per_frame": 1024,
+      "events": 2048,
+      "strategies": {
+        "event-driven": {
+          "cycles": 10733,
+          "eng_cycles": 9715,
+          "evals": 1737,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 2,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 4580,
+          "eng_cycles": 2511,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 5608,
+          "eng_cycles": 4595,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 2,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sustained",
+      "seed": 53,
+      "addr_w": 8,
+      "fraction": 1,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 256,
+      "events": 2048,
+      "strategies": {
+        "event-driven": {
+          "cycles": 9231,
+          "eng_cycles": 8215,
+          "evals": 1587,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 4252,
+          "eng_cycles": 2187,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 4518,
+          "eng_cycles": 2735,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sustained",
+      "seed": 53,
+      "addr_w": 10,
+      "fraction": 1,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 1024,
+      "events": 8192,
+      "strategies": {
+        "event-driven": {
+          "cycles": 36967,
+          "eng_cycles": 32883,
+          "evals": 6367,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 16896,
+          "eng_cycles": 8695,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 17930,
+          "eng_cycles": 10779,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sustained",
+      "seed": 59,
+      "addr_w": 8,
+      "fraction": 1,
+      "frames": 8,
+      "D": 256,
+      "picked_per_frame": 256,
+      "events": 2048,
+      "strategies": {
+        "event-driven": {
+          "cycles": 9244,
+          "eng_cycles": 8230,
+          "evals": 1590,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 4251,
+          "eng_cycles": 2190,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 4517,
+          "eng_cycles": 2738,
+          "evals": 2048,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    },
+    {
+      "workload": "sustained",
+      "seed": 59,
+      "addr_w": 10,
+      "fraction": 1,
+      "frames": 8,
+      "D": 1024,
+      "picked_per_frame": 1024,
+      "events": 8192,
+      "strategies": {
+        "event-driven": {
+          "cycles": 36902,
+          "eng_cycles": 32818,
+          "evals": 6354,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 8,
+          "design": "loop-k1fast-w4l8",
+          "module": "scp4d_ede_pipe"
+        },
+        "n4-full-scan": {
+          "cycles": 16883,
+          "eng_cycles": 8682,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-fsd4-w4l8",
+          "module": "scp4d_fsd_n"
+        },
+        "hybrid": {
+          "cycles": 17917,
+          "eng_cycles": 10766,
+          "evals": 8192,
+          "bit_exact": true,
+          "fsd_frames": 8,
+          "k1_frames": 0,
+          "design": "loop-hff-w4l8",
+          "module": "scp4d_hybrid_ff"
+        }
+      }
+    }
+  ]
+}
