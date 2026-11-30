@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
+import { AdaptiveModelDiscovery } from "@/components/AdaptiveModelDiscovery";
 import { FeatureSelectedTransfer } from "@/components/FeatureSelectedTransfer";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import { SiliconRoboticsTransferV2 } from "@/components/SiliconRoboticsTransferV2";
@@ -75,6 +76,7 @@ export default function ComputeProofPage() {
           Silicon evidence on this page is Icarus simulation, not a physical board.
           This section does not write into Level 4.
         </p>
+        <AdaptiveModelDiscovery tone="dark" variant="note" />
         <SiliconRoboticsTransfer tone="dark" variant="note" />
         <SiliconRoboticsTransferV2 tone="dark" variant="note" />
         <FeatureSelectedTransfer tone="dark" variant="note" />

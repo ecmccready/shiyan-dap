@@ -15,6 +15,7 @@ import {
   asFiniteOrNull,
   asRecord,
   asString,
+  isRecord,
   asStringOrNull,
   oneOf,
 } from "./schema";
@@ -287,6 +288,48 @@ export type OptionalFeature = {
   readonly seeds: readonly FeatureSeed[];
 };
 
+export type DiscoveryCell = {
+  readonly index: number;
+  readonly seed: number;
+  readonly family: string;
+  readonly delta_phi_vs_look_back: number;
+  readonly delta_phi_vs_greedy: number;
+};
+
+export type OptionalDiscovery = {
+  readonly path: string;
+  readonly present: boolean;
+  readonly sha256: string | null;
+  readonly verdict: "RETAINED" | "REJECTED" | "INSUFFICIENT_EVIDENCE" | null;
+  readonly settles: string | null;
+  readonly does_not_settle: string | null;
+  readonly remaining_uncertainty: string | null;
+  readonly page_statement: string | null;
+  readonly label: string | null;
+  readonly live: boolean | null;
+  readonly synthetic: boolean | null;
+  readonly plan_sha256: string | null;
+  readonly plan_commit: string | null;
+  readonly model_sha256: string | null;
+  readonly degenerate: boolean | null;
+  readonly conditions: TransferV1["conditions"] | null;
+  readonly gate_locked: boolean | null;
+  readonly gate_met: number | null;
+  readonly gate_of: number | null;
+  readonly cells: readonly DiscoveryCell[];
+};
+
+export type OptionalRegistry = {
+  readonly path: string;
+  readonly present: boolean;
+  readonly sha256: string | null;
+  readonly silicon_verdict: string | null;
+  readonly robotics_verdict: string | null;
+  readonly silicon_model_hash: string | null;
+  readonly robotics_model_hash: string | null;
+  readonly seal_sha256: string | null;
+};
+
 export type Evidence = {
   readonly files: Record<string, string>;
   readonly v03: V03;
@@ -296,6 +339,8 @@ export type Evidence = {
   readonly trajectories: TrajectoryLog[];
   readonly v2: OptionalV2;
   readonly featureSelected: OptionalFeature;
+  readonly discovery: OptionalDiscovery;
+  readonly registry: OptionalRegistry;
   readonly tau_max_nm: { readonly depth8: number; readonly followup: number; readonly controller: number };
 };
 
@@ -307,6 +352,8 @@ const DEPTH8_PATH = "fixtures/trajectory/isaaclab-evidence.json";
 const FOLLOWUP_PATH = "fixtures/trajectory/isaaclab-followup-evidence.json";
 const CONTROLLER_PATH = "fixtures/trajectory/isaaclab-controller-evidence.json";
 const FEATURE_FIXTURE_PATH = "fixtures/capability/transfer-feature-selected-v1.json";
+const DISCOVERY_FIXTURE_PATH = "fixtures/capability/adaptive-model-discovery-v1.json";
+const REGISTRY_PATH = "fixtures/capability/candidate-model-registry.json";
 
 const LOGS: readonly { path: string; experiment: string }[] = [
   { path: "fixtures/trajectory/isaaclab-isaac-style.jsonl", experiment: "pr48-depth8" },
@@ -837,6 +884,112 @@ function loadFeature(root: string, files: Record<string, string>): OptionalFeatu
   };
 }
 
+const ABSENT_DISCOVERY: OptionalDiscovery = {
+  path: DISCOVERY_FIXTURE_PATH,
+  present: false,
+  sha256: null,
+  verdict: null,
+  settles: null,
+  does_not_settle: null,
+  remaining_uncertainty: null,
+  page_statement: null,
+  label: null,
+  live: null,
+  synthetic: null,
+  plan_sha256: null,
+  plan_commit: null,
+  model_sha256: null,
+  degenerate: null,
+  conditions: null,
+  gate_locked: null,
+  gate_met: null,
+  gate_of: null,
+  cells: [],
+};
+
+function loadDiscovery(root: string, files: Record<string, string>): OptionalDiscovery {
+  const abs = join(root, DISCOVERY_FIXTURE_PATH);
+  if (!existsSync(abs)) return ABSENT_DISCOVERY;
+  const loaded = readJson(root, DISCOVERY_FIXTURE_PATH);
+  files[DISCOVERY_FIXTURE_PATH] = loaded.sha256;
+  const value = asRecord(loaded.json, DISCOVERY_FIXTURE_PATH);
+  if (value.format !== "adaptive-model-discovery-v1") throw new Error("adaptive model discovery format drifted");
+  const conditionsIn = asRecord(value.conditions, "discovery.conditions");
+  const conditions = {} as NonNullable<OptionalDiscovery["conditions"]>;
+  for (const key of ["C", "P", "R", "G"] as const) {
+    const row = asRecord(conditionsIn[key], `discovery.conditions.${key}`);
+    conditions[key] = { pass: asBoolean(row.pass, `discovery.conditions.${key}.pass`), reason: asString(row.reason, `discovery.conditions.${key}.reason`) };
+  }
+  const gate = asRecord(value.gate, "discovery.gate");
+  const status = asString(gate.status_line, "discovery.gate.status_line");
+  if (status !== "LOCKED") throw new Error("adaptive model discovery gate is not LOCKED");
+  const cells = asArray(value.cells, "discovery.cells").map((cell, index) => {
+    const row = asRecord(cell, `discovery.cells.${index}`);
+    const selector = asRecord(row.learned_selector, `discovery.cells.${index}.learned_selector`);
+    return {
+      index,
+      seed: asFinite(row.seed, `discovery.cells.${index}.seed`),
+      family: asString(row.family, `discovery.cells.${index}.family`),
+      delta_phi_vs_look_back: asFinite(selector.delta_phi_vs_look_back, `discovery.cells.${index}.learned_selector.delta_phi_vs_look_back`),
+      delta_phi_vs_greedy: asFinite(selector.delta_phi_vs_greedy, `discovery.cells.${index}.learned_selector.delta_phi_vs_greedy`),
+    };
+  });
+  return {
+    path: DISCOVERY_FIXTURE_PATH,
+    present: true,
+    sha256: loaded.sha256,
+    verdict: oneOf(value.verdict, "discovery.verdict", ["RETAINED", "REJECTED", "INSUFFICIENT_EVIDENCE"] as const),
+    settles: asString(value.settles, "discovery.settles"),
+    does_not_settle: asString(value.does_not_settle, "discovery.does_not_settle"),
+    remaining_uncertainty: asString(value.remaining_uncertainty, "discovery.remaining_uncertainty"),
+    page_statement: asString(value.page_statement, "discovery.page_statement"),
+    label: asString(value.label, "discovery.label"),
+    live: asBoolean(value.live_isaac_lab_run, "discovery.live"),
+    synthetic: asBoolean(value.synthetic, "discovery.synthetic"),
+    plan_sha256: asString(value.plan_sha256, "discovery.plan_sha256"),
+    plan_commit: asString(value.plan_commit, "discovery.plan_commit"),
+    model_sha256: asString(value.model_sha256, "discovery.model_sha256"),
+    degenerate: asBoolean(value.degenerate, "discovery.degenerate"),
+    conditions,
+    gate_locked: true,
+    gate_met: asFinite(gate.met_count, "discovery.gate.met_count"),
+    gate_of: asFinite(gate.condition_count, "discovery.gate.condition_count"),
+    cells,
+  };
+}
+
+const ABSENT_REGISTRY: OptionalRegistry = {
+  path: REGISTRY_PATH,
+  present: false,
+  sha256: null,
+  silicon_verdict: null,
+  robotics_verdict: null,
+  silicon_model_hash: null,
+  robotics_model_hash: null,
+  seal_sha256: null,
+};
+
+function loadRegistry(root: string, files: Record<string, string>): OptionalRegistry {
+  const abs = join(root, REGISTRY_PATH);
+  if (!existsSync(abs)) return ABSENT_REGISTRY;
+  const loaded = readJson(root, REGISTRY_PATH);
+  files[REGISTRY_PATH] = loaded.sha256;
+  const value = asRecord(loaded.json, REGISTRY_PATH);
+  const models = asArray(value.models, "registry.models");
+  const silicon = asRecord(models.find((item) => isRecord(item) && item.domain === "silicon") ?? {}, "registry.silicon");
+  const robotics = asRecord(models.find((item) => isRecord(item) && item.domain === "robotics") ?? {}, "registry.robotics");
+  return {
+    path: REGISTRY_PATH,
+    present: true,
+    sha256: loaded.sha256,
+    silicon_verdict: asString(silicon.verdict, "registry.silicon.verdict"),
+    robotics_verdict: asString(robotics.verdict, "registry.robotics.verdict"),
+    silicon_model_hash: asString(silicon.model_hash, "registry.silicon.model_hash"),
+    robotics_model_hash: asString(robotics.model_hash, "registry.robotics.model_hash"),
+    seal_sha256: asString(value.registry_sha256, "registry.registry_sha256"),
+  };
+}
+
 export function loadEvidence(root: string): Evidence {
   const files: Record<string, string> = {};
   const v03 = loadV03(root, files);
@@ -855,5 +1008,7 @@ export function loadEvidence(root: string): Evidence {
   };
   const v2 = loadV2(root, files);
   const featureSelected = loadFeature(root, files);
-  return { files, v03, v02, transferV1, packs, trajectories, v2, featureSelected, tau_max_nm };
+  const discovery = loadDiscovery(root, files);
+  const registry = loadRegistry(root, files);
+  return { files, v03, v02, transferV1, packs, trajectories, v2, featureSelected, discovery, registry, tau_max_nm };
 }

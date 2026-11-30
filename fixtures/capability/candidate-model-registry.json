@@ -1,0 +1,268 @@
+{
+  "boundaries": {
+    "acquisition_condition_count": 5,
+    "acquisition_gate": "LOCKED",
+    "acquisition_met_count": 0,
+    "clinical_claims": false,
+    "clinical_note": "Clinical validation and privacy safeguards are essential.",
+    "level4_writes": false,
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "production_wiring": false,
+    "single_score": false
+  },
+  "domains_are_not_interchangeable": true,
+  "format": "candidate-model-registry-v1",
+  "models": [
+    {
+      "applicable_conditions": "Committed v0.3 activity classes on the Icarus host-cycle grid. Seeds 17 and 23 are the training costs. Seeds 53 and 59 are held out. Not a physical board.",
+      "c_p_r_g": [
+        {
+          "id": "C",
+          "pass": true,
+          "reason": "Every held-out cell's selected strategy is bit-exact in the v0.3 fixture, and correctness.pass is true."
+        },
+        {
+          "id": "P",
+          "pass": true,
+          "reason": "Suite improvement_us is 25.566089141394514. beats_best_fixed is true. The baseline is hybrid."
+        },
+        {
+          "id": "R",
+          "pass": true,
+          "reason": "Seeds 53 and 59 both have a positive recomputed ΔV against always-hybrid."
+        },
+        {
+          "id": "G",
+          "pass": true,
+          "reason": "processor_rewritten is false. This reading does not write into Level 4. Power still needs a real board, and that limit stays a separate unmet physical check."
+        }
+      ],
+      "candidate_action_or_policy": "sparse=hybrid, modest=hybrid, burst=n4-full-scan, sustained=hybrid",
+      "comparison": {
+        "baseline": "always-hybrid",
+        "channel": "measured",
+        "metric": "microseconds",
+        "note": "Measured suite delta from the committed v0.3 fixture. The predicted channel has no numeric held-out delta.",
+        "pointer": "suite.improvement_us_6",
+        "source_path": "fixtures/capability/adaptive-compute-v03.json",
+        "value": 25.566089
+      },
+      "domain": "silicon",
+      "held_out_ids": [
+        "silicon-held-out-seed-53",
+        "silicon-held-out-seed-59"
+      ],
+      "id": "silicon-v03-class-selector",
+      "input_features": [
+        "fraction",
+        "frames",
+        "addr_w",
+        "training wall_us for event-driven, n4-full-scan, and hybrid"
+      ],
+      "label": "Icarus simulation, not a physical board.",
+      "model_hash": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+      "model_hash_note": "SHA-256 of the frozen v0.3 prediction file. That file was sealed before the held-out measurement.",
+      "predicted_outcome": {
+        "action": "sparse=hybrid, modest=hybrid, burst=n4-full-scan, sustained=hybrid",
+        "channel": "predicted",
+        "numeric": null
+      },
+      "provenance": [
+        {
+          "path": "fixtures/capability/adaptive-compute-v03.json",
+          "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        },
+        {
+          "path": "fixtures/capability/adaptive-compute-v03-prediction.json",
+          "sha256": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1"
+        }
+      ],
+      "relationships": [
+        "sparse (fraction 0.004, 8 frames) training walls event-driven 358.18132548915446 µs, n4-full-scan 502.571822081729 µs, hybrid 347.11275360879074 µs. Lowest training wall is hybrid.",
+        "modest (fraction 0.05, 8 frames) training walls event-driven 594.8550188123706 µs, n4-full-scan 710.4135236341914 µs, hybrid 488.2175585716403 µs. Lowest training wall is hybrid.",
+        "burst (fraction 1, 2 frames) training walls event-driven 700.5478689567113 µs, n4-full-scan 331.3843740976274 µs, hybrid 357.04328925429115 µs. Lowest training wall is n4-full-scan.",
+        "sustained (fraction 1, 8 frames) training walls event-driven 2404.7080682840174 µs, n4-full-scan 1215.2582546891547 µs, hybrid 1135.9063464504868 µs. Lowest training wall is hybrid.",
+        "Held-out seeds 53 and 59 are not training inputs. The committed suite improvement versus always-hybrid is 25.566089 µs. The frozen prediction states no numeric held-out delta."
+      ],
+      "strongest_baseline": "always-hybrid",
+      "training_ids": [
+        "silicon-train-seed-17",
+        "silicon-train-seed-23"
+      ],
+      "uncertainty": "The frozen prediction names a strategy per class. It does not state a held-out wall-time number. That numeric gap stays empty.",
+      "verdict": "PROMOTED",
+      "version": "v0.3"
+    },
+    {
+      "abstain_fallback": "look-back",
+      "applicable_conditions": "Torque-aware plant, look-back depth 8, torque limit 25 Nm. Training seeds are the committed transfer and feature-selected arms. Held-out seeds are the fresh rollout.",
+      "c_p_r_g": [
+        {
+          "id": "C",
+          "pass": true,
+          "reason": "On every fresh seed and profile the learned selector is finite and the final distance is within 0.05 m."
+        },
+        {
+          "id": "P",
+          "pass": false,
+          "reason": "P is not met. The selector matches always-look-back, so there is no Φ gain and no compute advantage."
+        },
+        {
+          "id": "R",
+          "pass": true,
+          "reason": "Two measurement builds share one measurement hash, and every declared seed ran on both profiles."
+        },
+        {
+          "id": "G",
+          "pass": true,
+          "reason": "Safety stops and interventions are not higher than always-look-back on any seed or profile. The torque limit stays 25 Nm. Level 4 is unchanged. No production route imports this module."
+        }
+      ],
+      "candidate_action_or_policy": "Residual median split. High residual uses look-back when the intervention-rate gap is at least 0.05. Low residual abstains to look-back.",
+      "comparison": [
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": 0.7045,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-131-lateral-dual-step",
+          "pointer_vs_greedy": "cells.0.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.0.learned_selector.delta_phi_vs_look_back"
+        },
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": 0.7057,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-132-lateral-dual-step",
+          "pointer_vs_greedy": "cells.1.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.1.learned_selector.delta_phi_vs_look_back"
+        },
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": 0.7052,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-133-lateral-dual-step",
+          "pointer_vs_greedy": "cells.2.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.2.learned_selector.delta_phi_vs_look_back"
+        },
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": -0.0011,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-131-lateral-impulse-then-chirp",
+          "pointer_vs_greedy": "cells.3.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.3.learned_selector.delta_phi_vs_look_back"
+        },
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": 0.0006,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-132-lateral-impulse-then-chirp",
+          "pointer_vs_greedy": "cells.4.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.4.learned_selector.delta_phi_vs_look_back"
+        },
+        {
+          "baseline": "always-look-back",
+          "channel": "measured",
+          "delta_phi_vs_greedy": -0.0005,
+          "delta_phi_vs_look_back": 0,
+          "id": "seed-133-lateral-impulse-then-chirp",
+          "pointer_vs_greedy": "cells.5.learned_selector.delta_phi_vs_greedy",
+          "pointer_vs_look_back": "cells.5.learned_selector.delta_phi_vs_look_back"
+        }
+      ],
+      "domain": "robotics",
+      "held_out_ids": [
+        "robotics-held-out-seed-131-lateral-dual-step",
+        "robotics-held-out-seed-132-lateral-dual-step",
+        "robotics-held-out-seed-133-lateral-dual-step",
+        "robotics-held-out-seed-131-lateral-impulse-then-chirp",
+        "robotics-held-out-seed-132-lateral-impulse-then-chirp",
+        "robotics-held-out-seed-133-lateral-impulse-then-chirp"
+      ],
+      "id": "robotics-residual-bin-v1",
+      "input_features": [
+        "residual_peak_nm",
+        "contact_force_n",
+        "tracking_error_m",
+        "action_abs_mean_nm",
+        "reward",
+        "intervention_flag"
+      ],
+      "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+      "model_hash": "5623122cbdd1551e4a111e2da200b2581b55cce5a9c9b91cad1522e76bc73634",
+      "model_hash_note": "SHA-256 of the residual-bin parameters. The plan commit sealed this hash before the fresh-seed rollout.",
+      "plan_commit": "e600b245495920be52f3827a16cad274ed01de21",
+      "plan_file_sha256": "7e4f9c2c7a5214745bd8ffd12b9c0225a0d1a2477df1371e2d1c22825874ce27",
+      "plan_sha256": "5870615889e602d77e5a690b2c1a1a07fb4c72b7274d7c81ced2634a8fca9859",
+      "predicted_outcome": {
+        "action": "low=abstain, high=look-back",
+        "channel": "predicted",
+        "numeric": null
+      },
+      "provenance": [
+        {
+          "path": "fixtures/trajectory/isaaclab-prereg.json",
+          "sha256": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26"
+        },
+        {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2-prereg.json",
+          "sha256": "83c692ceb4ed87922189db49329496110b129c80bd34750516e7db22d22957ee"
+        },
+        {
+          "path": "fixtures/trajectory/isaaclab-controller-prereg.json",
+          "sha256": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c"
+        },
+        {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+          "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        }
+      ],
+      "relationships": [
+        "lateral-dual-step: 6 committed seeds, mean Φ look-back 0.9246, mean Φ greedy 0.2198, mean interventions look-back 0, mean interventions greedy 19.3333.",
+        "lateral-impulse-then-chirp: 2 committed seeds, mean Φ look-back 0.9234, mean Φ greedy 0.9238, mean interventions look-back 0, mean interventions greedy 1.",
+        "Residual median used as the bin cut: 0.373032 Nm. The cut is the lower median of previous-step residual peaks on the training replays.",
+        "low residual (previous residual_peak_nm < 0.373032): n greedy 793, n look-back 799, step share 0.5. Mean reward delta greedy 0.013219, look-back 0.0089. 10th–90th greedy [-0.0002, 0.051956], look-back [-0.000393, 0.043279]. Reward-delta intervals overlap: true. Intervention rate greedy 0, look-back 0, gap 0. Previous-step mean contact 0 N, tracking error 0.033507 m, |action| 0.119052 Nm. Decision abstain on abstain, confidence 0.496744.",
+        "high residual (previous residual_peak_nm >= 0.373032): n greedy 799, n look-back 793, step share 0.5. Mean reward delta greedy -0.009157, look-back 0.000357. 10th–90th greedy [-0.058874, 0.019452], look-back [-0.032028, 0.027052]. Reward-delta intervals overlap: true. Intervention rate greedy 0.147685, look-back 0, gap 0.147685. Previous-step mean contact 1.6064 N, tracking error 0.086943 m, |action| 0.738029 Nm. Decision look-back on intervention-rate, confidence 1."
+      ],
+      "strongest_baseline": "always-look-back",
+      "training_ids": [
+        "robotics-train-seed-71",
+        "robotics-train-seed-89",
+        "robotics-train-seed-101",
+        "robotics-train-seed-103",
+        "robotics-train-seed-107",
+        "robotics-train-seed-109",
+        "robotics-train-seed-113",
+        "robotics-train-seed-127"
+      ],
+      "uncertainty": "The low residual bin abstains. Abstain uses look-back. This prediction is not a numeric Φ forecast, and it is not a measured fresh-seed result.",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "version": "v1"
+    }
+  ],
+  "registry_sha256": "7a9426f3474c46ac2d7adc58976c74b0b15656e1a558405efe09e34c74ae0079",
+  "state_contract": "S_t = (x_t, u_t, y_t, c_t, e_t)",
+  "state_note": "S_t = (x_t, u_t, y_t, c_t, e_t) in each domain. The lists are separate. A chip record is not a robot record.",
+  "steps": [
+    "observe",
+    "discover",
+    "predict",
+    "experiment",
+    "retain-or-reject"
+  ]
+}

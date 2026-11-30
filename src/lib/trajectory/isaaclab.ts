@@ -864,7 +864,7 @@ export function simulateChosenPolicy(
   policy: StepPolicy,
   law: ControllerLaw = { mode: "legacy-pd" },
   holds: readonly ConstantHold[] = [],
-): { report: ChosenPolicyReport; samples: Sample[] } {
+): { report: ChosenPolicyReport; samples: Sample[]; traces: IsaacStepTrace[] } {
   const disturbance = disturbanceTable(prereg, holds);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
@@ -895,7 +895,7 @@ export function simulateChosenPolicy(
     lookback_steps: traces.filter((step) => step.policy === "look-back").length,
     greedy_steps: traces.filter((step) => step.policy === "greedy").length,
   };
-  return { report, samples };
+  return { report, samples, traces };
 }
 
 export function measureChosenPolicy(
@@ -910,14 +910,14 @@ export function measureChosenPolicy(
 export function isaacStyleLog(
   prereg: IsaacPrereg,
   samples: Sample[],
-  arm: "greedy" | "look-back" | "feature-selected",
+  arm: "greedy" | "look-back" | "feature-selected" | "learned-selector",
 ): string {
   const head = jsonLine(banner(prereg));
   const lines = samples.map((sample) => {
     const row = isaacRecord(sample);
-    if (arm === "feature-selected") {
+    if (arm === "feature-selected" || arm === "learned-selector") {
       row.recovery = sample.policy;
-      row.policy = "feature-selected";
+      row.policy = arm;
     } else if (sample.policy !== arm) {
       throw new Error(`log arm ${arm} received a ${sample.policy} step`);
     }

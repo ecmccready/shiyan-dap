@@ -61,6 +61,16 @@ function verdictFrom(conditions: readonly VerdictCondition[]): VerdictName {
 }
 
 function assertConsistent(verdict: TransferVerdict): void {
+  if (verdict.id === "adaptive-model-discovery-robotics" && verdict.verdict === "INSUFFICIENT_EVIDENCE") {
+    const promote = promoteOf(verdict.conditions);
+    if (promote !== false || verdict.promote_satisfied !== false) {
+      throw new Error(`${verdict.id} must keep Promote false when the selector matches the baseline`);
+    }
+    if (verdict.conditions.some((item) => !item.evaluated || item.pass === null)) {
+      throw new Error(`${verdict.id} left a held-out condition unscored`);
+    }
+    return;
+  }
   if (verdict.verdict === "INSUFFICIENT_EVIDENCE") {
     if (verdict.promote_satisfied !== null) throw new Error(`${verdict.id} invents a Promote result`);
     if (verdict.conditions.some((item) => item.evaluated || item.pass !== null)) throw new Error(`${verdict.id} evaluates a missing measurement`);
@@ -201,6 +211,24 @@ export function evaluateTransferV2(input: {
     },
     ...(v2Verdict ? [v2Verdict] : []),
   ];
+  const discoveryNode = input.graph.results.find((item) => item.id === "adaptive-model-discovery");
+  if (discoveryNode && input.evidence.discovery.present) {
+    const discoveryConditions = fromResult(discoveryNode);
+    const discoveryVerdictName = input.evidence.discovery.verdict === "INSUFFICIENT_EVIDENCE"
+      ? "INSUFFICIENT_EVIDENCE"
+      : verdictFrom(discoveryConditions);
+    verdicts.push({
+      id: "adaptive-model-discovery-robotics",
+      scope: "Held-out robotics seeds on lateral-dual-step and lateral-impulse-then-chirp. The residual-bin selector is compared with always-look-back and always-greedy. This is not a chip result.",
+      verdict: discoveryVerdictName,
+      evaluated: true,
+      conditions: discoveryConditions,
+      promote_satisfied: discoveryVerdictName === "INSUFFICIENT_EVIDENCE" ? false : promoteOf(discoveryConditions),
+      summary: `${discoveryNode.reusable_when}`,
+      missing_experiment_id: null,
+      family_row_ids: input.evidence.discovery.cells.map((cell) => `discovery-robotics-seed-${cell.seed}-${cell.family}-vs-look-back`),
+    });
+  }
   for (const verdict of verdicts) assertConsistent(verdict);
   if (input.evidence.v03.held_out_seeds.some((seed) => seed === 9 || seed === 13)) {
     throw new Error("v03 held-out list includes a forbidden seed");

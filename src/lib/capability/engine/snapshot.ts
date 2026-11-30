@@ -130,7 +130,9 @@ export function buildSnapshot(root: string): { body: Record<string, unknown>; te
       single_score: false,
       scp_unwired: true,
       m1_m5_unchanged: true,
-      general_transfer: "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. That does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
+      general_transfer: evidence.discovery.present
+        ? "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. Adaptive model discovery is a separate robotics comparison fit on measured robotics fixtures. Neither settles general cross-domain transfer, a live Isaac Lab run, or physical hardware."
+        : "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. That does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
     },
     counts: {
       silicon_measured: countTrace(evidence, model.counts.silicon_measured, "Count of measured silicon state records."),
@@ -202,6 +204,23 @@ export function buildSnapshot(root: string): { body: Record<string, unknown>; te
       experiment: feature.experiment,
       traces: feature.traces,
     })),
+    candidate_registry: evidence.registry.present
+      ? {
+          path: evidence.registry.path,
+          sha256: evidence.registry.sha256,
+          silicon_verdict: evidence.registry.silicon_verdict,
+          robotics_verdict: evidence.registry.robotics_verdict,
+          silicon_model_hash: evidence.registry.silicon_model_hash,
+          robotics_model_hash: evidence.registry.robotics_model_hash,
+          seal_sha256: evidence.registry.seal_sha256,
+          note: "Candidate models stay separate by domain. Chip state is not robot state. Hashes are the values frozen before held-out evaluation.",
+        }
+      : {
+          path: evidence.registry.path,
+          sha256: null,
+          present: false,
+          note: "The candidate registry file is not in this tree.",
+        },
     provenance_files: Object.keys(evidence.files).sort().map((path) => ({ path, sha256: evidence.files[path] })),
   };
   const traces: NumberTrace[] = [];

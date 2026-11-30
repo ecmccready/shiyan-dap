@@ -115,7 +115,10 @@ check("state counts match the snapshot",
 check("no state record is both measured and predicted", model.records.every((record) => record.evidence_kind === "measured" || record.evidence_kind === "predicted"));
 check("new work does not score seeds 9 or 13", model.records.filter((record) => record.domain === "silicon" && record.x_t.domain === "silicon" && record.x_t.historical_seed_excluded_from_new_work).every((record) => record.id.includes("/v02/")));
 
-function consistentVerdict(verdict: string, conditions: { evaluated: boolean; pass: boolean | null }[], promote: boolean | null): boolean {
+function consistentVerdict(id: string, verdict: string, conditions: { evaluated: boolean; pass: boolean | null }[], promote: boolean | null): boolean {
+  if (id === "adaptive-model-discovery-robotics" && verdict === "INSUFFICIENT_EVIDENCE") {
+    return promote === false && conditions.every((item) => item.evaluated && item.pass !== null) && conditions.some((item) => item.pass === false);
+  }
   if (verdict === "INSUFFICIENT_EVIDENCE") return promote === null && conditions.every((item) => !item.evaluated && item.pass === null);
   if (conditions.some((item) => item.pass === null)) return false;
   const all = conditions.every((item) => item.pass === true);
@@ -123,7 +126,7 @@ function consistentVerdict(verdict: string, conditions: { evaluated: boolean; pa
   if (verdict === "REJECTED") return !all && promote === false;
   return false;
 }
-check("Promote verdicts match C, P, R, and G", (parsed.verdicts ?? []).every((verdict) => consistentVerdict(verdict.verdict, verdict.conditions, verdict.promote_satisfied)));
+check("Promote verdicts match C, P, R, and G", (parsed.verdicts ?? []).every((verdict) => consistentVerdict(verdict.id, verdict.verdict, verdict.conditions, verdict.promote_satisfied)));
 check("graph dispositions match Promote", (parsed.experience?.results ?? []).every((result) => (result.disposition === "RETAINED") === result.promote_satisfied));
 const cross = parsed.verdicts?.find((verdict) => verdict.id === "silicon-rule-to-robotics-features") as { verdict?: string; promote_satisfied?: boolean | null; missing_experiment_id?: string | null; summary?: string } | undefined;
 const featureFixture = JSON.parse(read("fixtures/capability/transfer-feature-selected-v1.json")) as { verdict: string; settles: string };
@@ -187,6 +190,16 @@ const surfaces = [
   "src/app/workbench/robotics/page.tsx",
   "src/app/workbench/compute-proof/page.tsx",
   "src/components/FeatureSelectedTransfer.tsx",
+  "src/components/AdaptiveModelDiscovery.tsx",
+  "src/lib/capability/engine/adaptive-model-discovery.ts",
+  "src/lib/capability/engine/candidate-model-registry.ts",
+  "src/lib/capability/engine/adapters/silicon-adapter.ts",
+  "src/lib/capability/engine/adapters/robotics-adapter.ts",
+  "fixtures/capability/candidate-model-registry.json",
+  "scripts/discovery-robotics.ts",
+  "scripts/check-adaptive-model-discovery.ts",
+  "fixtures/capability/adaptive-model-discovery-v1-plan.json",
+  "fixtures/capability/adaptive-model-discovery-v1.json",
   "src/lib/capability/engine/feature-selector.ts",
   "src/lib/capability/transfer-feature-selected.ts",
   "scripts/transfer-feature-selected.ts",
