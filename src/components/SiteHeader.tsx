@@ -7,6 +7,7 @@ import DomainsDropdown from "./DomainsDropdown";
 const NAV = [
   { href: "/workbench", label: "Workbench" },
   { href: "/workbench/home#guided-run", label: "New run" },
+  { href: "/workbench/universal-improvement", label: "Improvement" },
   { href: "/workbench/diagnostic", label: "Diagnostics" },
   { href: "/workbench/marketplace", label: "Marketplace" },
 ];
@@ -19,6 +20,7 @@ const SEMI_NAV = [
   { href: "/journey/prove", label: "Prove" },
   { href: "/journey/deploy", label: "Deploy" },
   { href: "/workbench/reference-ledger", label: "Ledger" },
+  { href: "/workbench/universal-improvement", label: "Improvement" },
 ];
 
 function isSemiconductorPath(pathname: string): boolean {
@@ -28,6 +30,7 @@ function isSemiconductorPath(pathname: string): boolean {
     || pathname === "/workbench/reference-ledger"
     || pathname === "/workbench/compute-proof"
     || pathname === "/workbench/capability-standard"
+    || pathname === "/workbench/universal-improvement"
     || pathname === "/workbench/offer"
     || pathname === "/workbench/pilot"
     || pathname === "/workbench/acquisition";

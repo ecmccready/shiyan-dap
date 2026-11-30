@@ -41,6 +41,7 @@ const siliconMenu = [
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
   { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
+  { label: "Universal Improvement Engine", href: "/workbench/universal-improvement" },
 ];
 const restoredHrefs = [
   "/workbench/robotics",

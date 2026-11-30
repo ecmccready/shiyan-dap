@@ -155,10 +155,12 @@ check("compute-proof reuses the derived reference card",
   && /Power:\s*\{card\.power\}\./.test(computeText));
 
 const siliconGroup = DOMAIN_GROUPS[0];
-check("Compute / Silicon stays the first dropdown group and ends with the capability standard",
+check("Compute / Silicon stays the first dropdown group, keeps the capability standard, and ends with the Universal Improvement Engine",
   siliconGroup?.label === "Compute / Silicon"
-  && siliconGroup.items.length === 9
+  && siliconGroup.items.length === 10
   && siliconGroup.items[8]?.href === "/workbench/capability-standard"
+  && siliconGroup.items[9]?.href === "/workbench/universal-improvement"
+  && siliconGroup.items[9]?.label === "Universal Improvement Engine"
   && siliconGroup.items.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
 
 const legacyOfferHeadings = ["Live telemetry", "Drift review", "Automated proof", "Live middleware", "Auto proof", "Stream harness"];
