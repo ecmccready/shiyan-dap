@@ -1,0 +1,127 @@
+{
+  "schema": "aethel.trajectory.isaaclab-controller-prereg.v1",
+  "locked_before_results": true,
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "results_forbidden_in_this_file": true,
+  "prior_prereg": "fixtures/trajectory/isaaclab-prereg.json",
+  "prior_followup": "fixtures/trajectory/isaaclab-followup-prereg.json",
+  "plant_note": "Same fixture plant as the depth-8 prereg: Franka-like modified DH, explicit joint-space integrator, and an explicit contact penalty. Not PhysX. Not a live Isaac Lab run. Seeds 9 and 13 are not used. The impulse and chirp amplitudes, times, and joints are unchanged. The declared kp, kd, and 25 Nm torque limit stay in this file so the legacy PD remains selectable and the depth-8 and depth-4 logs still regenerate. The candidate applies a different torque law on top of that plant. It does not raise the torque limit.",
+  "candidate": {
+    "name": "torque-aware-damping-critical",
+    "controller": "torque-aware-damping",
+    "legacy_controller": "legacy-pd",
+    "lookback_window": 8,
+    "compensation": "mean",
+    "outside_level4": true,
+    "velocity_remainder": 0.2,
+    "kp_declared": 50,
+    "kd_declared": 5,
+    "kp_applied": 20,
+    "kd_applied": 1.5,
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged",
+    "ik_dq_max_rad": 0.15,
+    "ik_step_status": "unchanged",
+    "change": "Derivative anti-windup and a critical-damping proportional gain. The PD has no integral state. The declared derivative torque -kd*qd with kd 5 is clamped to ±kd_applied*|qd|, and the proportional term uses kp_applied. Look-back depth stays 8. The ±25 Nm clamp still runs after disturbance compensation. Nothing in src/lib/level4 is modified.",
+    "derivation": "The semi-implicit step is v_next = v * (1 - dt*(kd+b)/I) + dt/I*kp*e. Declared kd 5 makes that coefficient negative, so joint velocity reverses every step until the torque rails hold a period-2 orbit. The one-step non-reversal bound is kd <= I/dt - b. velocity_remainder 1/5 keeps the coefficient at 1/5, so kd_applied = (1 - 1/5)*(I/dt) - b = 3/2. kp_applied = (kd_applied + b)^2 / (4*I) = 20, which is critical damping at that cap. These are the exact decimals of that derivation. They were not fit to a rollout.",
+    "why": "The shared IK-plus-PD loop, not the look-back depth, is what leaves step 199 outside 0.05 m. On the legacy law, joint 1 command alternates on the ±25 Nm rails through steps 190-199, including the scored step 199 and the near half at step 198. The undisturbed plant does the same. Capping the derivative torque stops that reversal. The 25 Nm limit stays the fixture actuator limit and is not raised. The IK step limit stays 0.15 rad because a full applied proportional step is 3 Nm, inside the existing rail, so a tighter IK clamp is not this candidate.",
+    "torque_limit_label": "Fixture actuator limit, unchanged at 25 Nm. This is the limit declared for the fixture plant. It is not raised, and it is not relabeled as a Franka nameplate rating."
+  },
+  "tuning": {
+    "method": "none",
+    "rollouts_used_to_choose_gains": 0,
+    "seeds_not_used_for_tuning": [9, 13, 21, 34, 55],
+    "note": "No seed was used to choose velocity_remainder, kp_applied, or kd_applied. Seed 21 is the replication seed. Seed 55 is the confirmation seed and is named here before any rollout of this candidate. Seeds 9, 13, 21, and 34 are not tuning seeds. Seed 34 stays the depth-4 confirmation seed and is not reused."
+  },
+  "seeds": {
+    "replication": 21,
+    "confirmation": [55],
+    "held_out_not_used": [9, 13],
+    "prior_confirmation_not_reused": [34],
+    "confirmation_status": "Seed 55 is named here before any rollout of this candidate on that seed. The gains were not selected on seed 21, seed 34, seed 55, seed 9, or seed 13."
+  },
+  "disturbance_profile_family": "lateral-impulse-then-chirp",
+  "profiles": {
+    "21": "seed-21.lateral-impulse-then-chirp",
+    "55": "seed-55.lateral-impulse-then-chirp"
+  },
+  "undisturbed_criterion": {
+    "uses_scored_profile": false,
+    "seed": 21,
+    "impulse_amplitude_nm": 0,
+    "chirp_amplitude_nm": 0,
+    "noise_scale_quiet_nm": 0,
+    "noise_scale_chirp_nm": 0,
+    "note": "A separate rollout of the same controller with the impulse, the chirp, and the noise removed. It does not replace lateral-impulse-then-chirp. Both arms must finish at or inside 0.05 m."
+  },
+  "rng": "mulberry32",
+  "dt_s": 0.02,
+  "steps": 200,
+  "inertia_kg_m2": 0.05,
+  "viscous_damping": 0.5,
+  "kp": 50,
+  "kd": 5,
+  "tau_max_nm": 25,
+  "ik_lambda": 0.08,
+  "ik_task_gain": 0.9,
+  "ik_dq_max_rad": 0.15,
+  "lookback_window": 8,
+  "noise_scale_quiet_nm": 0.04,
+  "noise_scale_chirp_nm": 0.12,
+  "impulse": {
+    "start_step": 40,
+    "end_step": 70,
+    "joint": 1,
+    "amplitude_nm": 7
+  },
+  "chirp": {
+    "start_step": 90,
+    "end_step": 180,
+    "joint": 1,
+    "amplitude_nm": 2.5,
+    "f0_hz": 0.4,
+    "f_slope_hz_per_step": 0.015
+  },
+  "contact_plane_below_start_m": 0.05,
+  "contact_stiffness_n_per_m": 600,
+  "contact_damping_n_s_per_m": 15,
+  "contact_force_limit_n": 20,
+  "takeover_margin_m": 0.02,
+  "correctness_max_distance_m": 0.05,
+  "q0_rad": [0, -0.7853981633974483, 0, -2.356194490192345, 0, 1.5707963267948966, 0.7853981633974483],
+  "q_goal_rad": [0.4, -0.6, 0.3, -1.9, 0.2, 1.6, 0.5],
+  "q_min_rad": [-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973],
+  "q_max_rad": [2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973],
+  "dh": [
+    {"a": 0, "alpha": "0", "d": 0.333, "theta_offset": 0},
+    {"a": 0, "alpha": "-pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0, "alpha": "pi/2", "d": 0.316, "theta_offset": 0},
+    {"a": 0.0825, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": -0.0825, "alpha": "-pi/2", "d": 0.384, "theta_offset": 0},
+    {"a": 0, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0.088, "alpha": "pi/2", "d": 0, "theta_offset": 0},
+    {"a": 0, "alpha": "0", "d": 0.107, "theta_offset": 0, "fixed": true}
+  ],
+  "intervention_priority": ["episode_reset", "safety_stop", "human_takeover"],
+  "policies": {
+    "baseline": "greedy",
+    "candidate": "look-back"
+  },
+  "proxy_retention_check": false,
+  "transfer": {
+    "label": "computational domain → physical domain",
+    "source_file": "fixtures/scp/v0130-prereg.json",
+    "source_rule": "hybrid_success.wall_PASS",
+    "correctness_rule": "hybrid_success.bit_exact_PASS",
+    "proxy_analogue": "decisions per second per LUT, retention_check false"
+  },
+  "success": {
+    "positive_terminal_progress": "ΔΦ, look-back Φ minus greedy Φ, is strictly positive on seed 21 and on seed 55. Φ is final progress minus starting progress on that arm.",
+    "correctness": "Look-back is correct when every logged sample is finite, the LeRobot JSONL passes ingest, and the final logged end-effector position is within correctness_max_distance_m (0.05 m) of FK(q_goal). This is the existing correctness rule. It is required on seed 21 and on seed 55.",
+    "intervention_and_mtbi": "Look-back intervention count is less than or equal to greedy. If both counts are positive, look-back mtbi_seconds is strictly greater. If both counts are zero, MTBI is null on both arms. That tie does not inform MTBI. It is not an end-to-end win by itself and is not an end-to-end loss.",
+    "end_to_end": "The candidate beats the baseline when its intervention count is a strict win under the ranking above, or when both counts are zero and ΔΦ is positive. This is the hybrid_success.wall_PASS-style retention test: correctness held and the end-to-end metric beats the baseline.",
+    "undisturbed_plant": "With the impulse, the chirp, and the noise removed, both arms finish at or inside 0.05 m under this controller.",
+    "retention": "RETAINED only when correctness holds and the end-to-end test beats the baseline on seed 21 and on every confirmation seed, and the undisturbed plant reaches the target. Any miss is REJECTED. The proxy cannot retain or reject the candidate. The disturbance profile is not changed to manufacture a pass.",
+    "proxy_retention_check": false
+  }
+}
