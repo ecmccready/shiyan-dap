@@ -1,8 +1,11 @@
 /**
  * Universal Improvement Engine.
- * Proposed and unimplemented.
+ * Minimal read-only research implementations of these five modules live in
+ * src/lib/capability/engine/. They read committed fixtures.
  * No runtime wiring into production routes or Level 4.
- * Types and interfaces only. No functions. No classes.
+ * This file stays types and interfaces only. No functions. No classes.
+ * The status literal on each interface stays "proposed" so existing assignments
+ * remain valid. That literal is not a claim that the research modules are absent.
  * This file does not write into Level 4.
  * It does not change M1–M5 and it does not integrate 4D-SCP into a production route.
  */
@@ -20,31 +23,31 @@ export type StateTuple = {
   readonly e_t: unknown;
 };
 
-/** Proposed and unimplemented. Converts domain-specific observations into StateTuple. */
+/** Minimal read-only research implementation in src/lib/capability/engine/system-model.ts. Converts domain-specific observations into StateTuple. */
 export interface SystemModel {
   readonly kind: "SystemModel";
   readonly status: "proposed";
 }
 
-/** Proposed and unimplemented. Compares interventions by ΔV_i = V(intervention_i) − V(baseline). */
+/** Minimal read-only research implementation in src/lib/capability/engine/counterfactual-engine.ts. Compares interventions by ΔV_i = V(intervention_i) − V(baseline). */
 export interface CounterfactualEngine {
   readonly kind: "CounterfactualEngine";
   readonly status: "proposed";
 }
 
-/** Proposed and unimplemented. Selects a next experiment from expected information gain, cost, and risk. */
+/** Minimal read-only research implementation in src/lib/capability/engine/experiment-planner.ts. Selects a next experiment from expected information gain, cost, and risk. */
 export interface ExperimentPlanner {
   readonly kind: "ExperimentPlanner";
   readonly status: "proposed";
 }
 
-/** Proposed and unimplemented. Connects verified outcomes, failed hypotheses, and transferable principles. */
+/** Minimal read-only research implementation in src/lib/capability/engine/experience-graph.ts. Connects verified outcomes, failed hypotheses, and transferable principles. */
 export interface ExperienceGraph {
   readonly kind: "ExperienceGraph";
   readonly status: "proposed";
 }
 
-/** Proposed and unimplemented. Tests whether an improvement from one domain works in another. */
+/** Minimal read-only research implementation. v1 is src/lib/capability/transfer-evaluator.ts. v2 is src/lib/capability/engine/transfer-evaluator-v2.ts. Tests whether an improvement from one domain works in another. */
 export interface TransferEvaluator {
   readonly kind: "TransferEvaluator";
   readonly status: "proposed";

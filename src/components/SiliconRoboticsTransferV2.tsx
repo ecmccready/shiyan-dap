@@ -99,7 +99,7 @@ export function SiliconRoboticsTransferV2({ tone, variant }: { tone: "dark" | "l
         </div>
       </dl>
       <p className={`text-sm ${muted}`}>
-        TransferEvaluator is a minimal read-only research implementation. SystemModel, CounterfactualEngine, ExperimentPlanner, and ExperienceGraph stay proposed and are not yet implemented. Power: needs real board. Not yet physically validated. No PHI. No clinical claims. Clinical validation and privacy safeguards are essential. This section does not write into Level 4. 4D-SCP stays unwired. No automatic charging. The results above stay separate and are not combined into a single score.
+        SystemModel, CounterfactualEngine, ExperimentPlanner, ExperienceGraph, and TransferEvaluator have minimal read-only research implementations. They read committed fixtures. Power: needs real board. Not yet physically validated. No PHI. No clinical claims. Clinical validation and privacy safeguards are essential. This section does not write into Level 4. 4D-SCP stays unwired. No automatic charging. The results above stay separate and are not combined into a single score.
       </p>
     </section>
   );

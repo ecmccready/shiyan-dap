@@ -18,6 +18,11 @@ export default function RoboticsPage() {
         <a href="#silicon-robotics-transfer" className="text-emerald-300 underline">Silicon to robotics transfer, v1</a>
         {" · "}
         <a href="#silicon-robotics-transfer-v2" className="text-emerald-300 underline">v2</a>
+        {" · "}
+        <a href="/workbench/universal-improvement#improvement-mechanism" className="text-emerald-300 underline">Improvement mechanism</a>
+      </p>
+      <p className="mb-4 text-sm text-neutral-400">
+        The mechanism reads these committed fixtures, including the rejected v2 result. It does not run a new seed. {ISAACLAB_FIXTURE_LABEL}
       </p>
       <h2 className="mb-2 text-lg font-medium text-white">Depth-8 history</h2>
       <p className="mb-4 text-sm text-neutral-400">

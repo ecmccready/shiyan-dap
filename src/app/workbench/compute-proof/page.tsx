@@ -70,13 +70,15 @@ export default function ComputeProofPage() {
         <p className="text-sm text-zinc-300">
           Silicon is one test environment of one engine.
           The five stages are Know, Know How, Show, Do, and Learn.
-          Four modules stay proposed and are not yet implemented.
-          TransferEvaluator is a minimal read-only research implementation.
+          The five modules have minimal read-only research implementations.
+          Silicon evidence on this page is Icarus simulation, not a physical board.
           This section does not write into Level 4.
         </p>
         <SiliconRoboticsTransfer tone="dark" variant="note" />
         <SiliconRoboticsTransferV2 tone="dark" variant="note" />
         <p className="text-sm">
+          <Link href="/workbench/universal-improvement#improvement-mechanism" className={linkClass}>Improvement mechanism</Link>
+          {" · "}
           <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
         </p>
       </section>

@@ -1,0 +1,87 @@
+{
+  "boundaries": {
+    "acquisition_condition_count": 5,
+    "acquisition_gate": "LOCKED",
+    "acquisition_met_count": 0,
+    "clinical_claims": false,
+    "clinical_note": "Clinical validation and privacy safeguards are essential.",
+    "level4_writes": false,
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "single_score": false
+  },
+  "candidates": [
+    {
+      "execution_cost": 0.4,
+      "id": "commit-feature-selected-robotics-log",
+      "information_gain": 0.9,
+      "input_kind": "heuristic-estimate",
+      "rank": 1,
+      "risk": 0.2,
+      "score": 0.48,
+      "summary": "Commit a per-step robotics log with greedy, look-back, and a feature-selected arm on one new seed. This is the measurement TransferEvaluator v2 does not have. Do not execute it here.",
+      "uncertainty": 0.7
+    },
+    {
+      "execution_cost": 0.65,
+      "id": "silicon-suite-sign-on-a-new-seed-pair",
+      "information_gain": 0.55,
+      "input_kind": "heuristic-estimate",
+      "rank": 2,
+      "risk": 0.25,
+      "score": 0.115,
+      "summary": "Ask whether the v0.3 suite sign repeats on a seed pair that is not 9, 13, 17, 23, 31, 35, 53, or 59. Do not retune percent or hold. Do not execute it here.",
+      "uncertainty": 0.4
+    },
+    {
+      "execution_cost": 0.7,
+      "id": "leave-addr12-full-replacement-outside-the-grid",
+      "information_gain": 0.35,
+      "input_kind": "heuristic-estimate",
+      "rank": 3,
+      "risk": 0.55,
+      "score": -0.2675,
+      "summary": "The v0.3 training record already excludes ADDR_W 12 full replacement because hybrid was not bit-exact. A future log could keep that cell outside the selector grid. Do not execute it here.",
+      "uncertainty": 0.6
+    }
+  ],
+  "chosen_id": "commit-feature-selected-robotics-log",
+  "executed": false,
+  "format": "improvement-engine-frozen-plan-v1",
+  "hypothesis": "A per-step robotics log on one seed outside the already measured set, and outside seeds 9 and 13, can record greedy, look-back, and the recovery arm chosen by applying the retained silicon class rule to disturbance features extracted from that same log. Until that log exists, a feature-based cross-domain Promote score has insufficient evidence. This plan does not collect the log.",
+  "locked_before_results": true,
+  "plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
+  "results_forbidden_in_this_file": true,
+  "results_path": null,
+  "scoring_formula": "score = information_gain - 0.35 * execution_cost - 0.35 * risk - 0.30 * uncertainty",
+  "scoring_inputs": "heuristic estimates, not measurements",
+  "scoring_note": "information_gain, execution_cost, risk, and uncertainty are heuristic estimates in the unit interval. The weights 1, 0.35, 0.35, and 0.30 are declared here. None of these inputs is a measurement.",
+  "test_plan": {
+    "already_used_seeds_not_repeated": [
+      21,
+      34,
+      55,
+      71,
+      89,
+      101,
+      103,
+      107
+    ],
+    "domain": "robotics",
+    "feature_rule": "Extract disturbance features from logged actions, contact forces, rewards, and intervention flags. Do not copy a hand-written window schedule into the policy.",
+    "forbidden_seeds": [
+      9,
+      13
+    ],
+    "id": "commit-feature-selected-robotics-log",
+    "required_arms": [
+      "greedy",
+      "look-back",
+      "feature-selected"
+    ],
+    "seed_selected": null,
+    "success_signal": "A committed log with the three arms would let a later run score Promote(r) = C ∧ P ∧ R ∧ G or reject it. This file contains no arm and no measured delta.",
+    "will_not_simulate": true
+  }
+}
