@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
+import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import SiteHeader from "@/components/SiteHeader";
 import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
@@ -25,10 +26,11 @@ export default function HomePage() {
             Aethel Node is an Adaptive Intelligence and Optimization Engine.
             The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself.
             Five stages, Know, Know How, Show, Do, and Learn, are the proposed cycle.
-            Five modules are proposed and not yet implemented.
-            Cross-domain transfer has not been demonstrated.
+            Four modules stay proposed and are not yet implemented.
+            TransferEvaluator is a minimal read-only research implementation.
             This standard does not write into Level 4.
           </p>
+          <SiliconRoboticsTransfer tone="dark" variant="note" />
           <p className="text-sm">
             <Link href="/workbench/universal-improvement" className="text-emerald-400 underline">
               Universal Improvement Engine

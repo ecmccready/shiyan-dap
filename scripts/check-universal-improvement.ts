@@ -40,12 +40,17 @@ check("five stages in order", pageText.includes("Know · Know How · Show · Do 
 for (const stage of stages) {
   check(`page names stage ${stage}`, new RegExp(`<h3[^>]*>[\\s\\S]*?${stage}[\\s\\S]*?</h3>`).test(pageText));
 }
-check("five proposed badges", pageText.split(badge).length - 1 === 5);
-for (const name of modules) {
+check("four proposed badges remain", pageText.split(badge).length - 1 === 4);
+for (const name of modules.filter((item) => item !== "TransferEvaluator")) {
   const at = pageText.indexOf(`>${name}<`);
   const badgeAt = at >= 0 ? pageText.indexOf(badge, at) : -1;
   check(`module ${name} is badged proposed`, at >= 0 && badgeAt > at && badgeAt - at < 400);
 }
+const transferAt = pageText.indexOf(">TransferEvaluator<");
+const transferLabel = "minimal read-only research implementation";
+const transferLabelAt = transferAt >= 0 ? pageText.indexOf(transferLabel, transferAt) : -1;
+check("TransferEvaluator is the minimal read-only research implementation", transferAt >= 0 && transferLabelAt > transferAt && transferLabelAt - transferAt < 400);
+check("TransferEvaluator card is not badged proposed", transferAt >= 0 && (pageText.indexOf(badge, transferAt) === -1 || pageText.indexOf(badge, transferAt) - transferAt > 800));
 check("promotion rule", pageText.includes("Promote(r) = C ∧ P ∧ R ∧ G"));
 check("promotion conditions",
   pageText.includes("C = correctness holds")
@@ -57,9 +62,17 @@ check("does not write into Level 4", pageText.includes("does not write into Leve
 check("learning flywheel",
   pageText.includes("Know → Know How → Show → Do → Learn → back")
   && pageText.includes("Only promoted results become trusted experience."));
-check("transfer has not been demonstrated", pageText.includes("Cross-domain transfer has not been demonstrated."));
-check("page does not claim transfer was demonstrated",
-  !/transfer has been demonstrated/i.test(pageText.replaceAll("Cross-domain transfer has not been demonstrated.", "")));
+const transferFixture = JSON.parse(read("fixtures/capability/transfer-silicon-to-robotics-v1.json")) as { verdict: string; page_statement: string; proof_note: string };
+const transferPrereg = JSON.parse(read("fixtures/capability/transfer-silicon-to-robotics-v1-prereg.json")) as { statements: Record<string, string>; proof_notes: Record<string, string> };
+check("page renders the transfer result", pageText.includes("SiliconRoboticsTransfer"));
+check("statement matches the frozen sentence for the verdict", transferFixture.page_statement === transferPrereg.statements[transferFixture.verdict]);
+check("proof note matches the frozen sentence for the verdict", transferFixture.proof_note === transferPrereg.proof_notes[transferFixture.verdict]);
+check("page does not say transfer has been demonstrated", !/transfer has been demonstrated/i.test(pageText));
+check("a retained result is first evidence and not general proof",
+  transferFixture.verdict !== "RETAINED"
+  || (transferFixture.page_statement.includes("first evidence") && transferFixture.page_statement.includes("not proof of general cross-domain transfer")));
+check("a rejected result says transfer was not demonstrated",
+  transferFixture.verdict !== "REJECTED" || transferFixture.page_statement.includes("was not demonstrated"));
 check("page does not claim the modules are implemented", !/modules are implemented/i.test(pageText) && /not yet implemented/i.test(pageText));
 check("state model is on the page", pageText.includes("S_t = (x_t, u_t, y_t, c_t, e_t)"));
 const importTypes = /from\s+["'][^"']*universal-interfaces["']|import\s*\(\s*["'][^"']*universal-interfaces["']|require\s*\(\s*["'][^"']*universal-interfaces["']/;

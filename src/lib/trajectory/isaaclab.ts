@@ -539,7 +539,7 @@ export type LookbackCompensation = { mode: "mean" } | { mode: "hybrid-constant";
 
 function rollout(
   prereg: IsaacPrereg,
-  policy: "greedy" | "look-back",
+  policy: "greedy" | "look-back" | ((frame: number) => "greedy" | "look-back"),
   disturbance: number[][],
   target: number[],
   plane: number,
@@ -554,10 +554,11 @@ function rollout(
   const history: number[][] = [];
   const samples: Sample[] = [];
   for (let frame = 0; frame < prereg.steps; frame++) {
+    const chosen: "greedy" | "look-back" = typeof policy === "function" ? policy(frame) : policy;
     const qdStart = qd.slice();
     const depthUsed = history.length;
     const distHat = [0, 0, 0, 0, 0, 0, 0];
-    if (policy === "look-back" && history.length) {
+    if (chosen === "look-back" && history.length) {
       for (const row of history) {
         for (let j = 0; j < 7; j++) distHat[j] = distHat[j]! + row[j]!;
       }
@@ -577,7 +578,7 @@ function rollout(
     const dq = dls(prereg, q, target);
     const qDes = q.map((value, j) => clamp(value + dq[j]!, prereg.q_min_rad[j]!, prereg.q_max_rad[j]!));
     const tauPd = pdTorque(prereg, q, qd, qDes, law);
-    const tauCmd = tauPd.map((value, j) => clamp(value - (policy === "look-back" ? distHat[j]! : 0), -prereg.tau_max_nm, prereg.tau_max_nm));
+    const tauCmd = tauPd.map((value, j) => clamp(value - (chosen === "look-back" ? distHat[j]! : 0), -prereg.tau_max_nm, prereg.tau_max_nm));
     const ee = fk(prereg, q);
     const J = jacobian(prereg, q);
     const force = contactForce(prereg, ee.pos[2]!, prevEe[2]!, plane);
@@ -620,9 +621,9 @@ function rollout(
     const reward = 1 - dist / d0;
     if (traces) {
       traces.push({
-        frame,
-        policy,
-        distance_m: dist,
+      frame,
+      policy: chosen,
+      distance_m: dist,
         reward,
         window_depth: depthUsed,
         tau_pd: tauPd.slice(),
@@ -649,7 +650,7 @@ function rollout(
       intervention_flag: intervention,
       episode_index: 0,
       frame_index: frame,
-      policy,
+      policy: chosen,
       synthetic: true,
       fixture_label: ISAACLAB_FIXTURE_LABEL,
     });
@@ -794,6 +795,66 @@ export function traceIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCom
   rollout(prereg, "greedy", disturbance, target, plane, d0, traces, compensation, law);
   rollout(prereg, "look-back", disturbance, target, plane, d0, traces, compensation, law);
   return { d0, target, traces };
+}
+
+const r4metric = (n: number) => Number(n.toFixed(4));
+
+export type ChosenPolicyReport = {
+  final_distance_m: number;
+  phi: number;
+  cumulative_reward: number;
+  intervention_count: number;
+  safety_stop_count: number;
+  active_seconds: number;
+  mtbi_seconds: number | null;
+  finite: boolean;
+  distance_correct: boolean;
+  action_sha256: string;
+  lookback_steps: number;
+  greedy_steps: number;
+};
+
+/**
+ * One arm on the existing fixture plant.
+ * A string policy is the committed greedy or look-back rollout.
+ * A function chooses the strategy at each step and still uses that same integrator.
+ * String-policy callers of rollout are unchanged: the chosen strategy is the string.
+ */
+export function measureChosenPolicy(
+  prereg: IsaacPrereg,
+  policy: "greedy" | "look-back" | ((frame: number) => "greedy" | "look-back"),
+  law: ControllerLaw = { mode: "legacy-pd" },
+): ChosenPolicyReport {
+  const disturbance = disturbanceTable(prereg);
+  const target = fk(prereg, prereg.q_goal_rad).pos;
+  const start = fk(prereg, prereg.q0_rad).pos;
+  const d0 = Math.hypot(start[0]! - target[0]!, start[1]! - target[1]!, start[2]! - target[2]!);
+  if (!(d0 > 1e-6)) throw new Error("start and goal are the same point");
+  const plane = start[2]! - prereg.contact_plane_below_start_m;
+  const traces: IsaacStepTrace[] = [];
+  const samples = rollout(prereg, policy, disturbance, target, plane, d0, traces, { mode: "mean" }, law);
+  if (samples.length !== prereg.steps || traces.length !== prereg.steps) throw new Error("rollout length drifted");
+  const first = samples[0];
+  const last = samples[samples.length - 1];
+  if (!first || !last) throw new Error("rollout produced no samples");
+  const final_distance_m = r6(Math.hypot(last.ee_pos[0]! - target[0]!, last.ee_pos[1]! - target[1]!, last.ee_pos[2]! - target[2]!));
+  const finite = samples.every((sample) => [sample.reward, ...sample.joint_pos, ...sample.ee_pos, ...sample.ee_quat_wxyz, ...sample.contact_forces, ...sample.action].every((value) => Number.isFinite(value)));
+  const intervention_count = samples.filter((sample) => sample.intervention_flag !== "none").length;
+  const active_seconds = r4metric(last.sim_time - first.sim_time);
+  return {
+    final_distance_m,
+    phi: r4metric(last.reward - first.reward),
+    cumulative_reward: r6(samples.reduce((sum, sample) => sum + sample.reward, 0)),
+    intervention_count,
+    safety_stop_count: traces.filter((step) => hypot3(step.contact_force) > prereg.contact_force_limit_n).length,
+    active_seconds,
+    mtbi_seconds: intervention_count === 0 ? null : r4metric(active_seconds / intervention_count),
+    finite,
+    distance_correct: finite && final_distance_m <= prereg.correctness_max_distance_m,
+    action_sha256: sha256Text(stableJson(samples.map((sample) => sample.action))),
+    lookback_steps: traces.filter((step) => step.policy === "look-back").length,
+    greedy_steps: traces.filter((step) => step.policy === "greedy").length,
+  };
 }
 
 export type ArmReport = {
