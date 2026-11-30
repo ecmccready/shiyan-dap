@@ -15,8 +15,8 @@ const conditions = [
 export function SiliconRoboticsTransfer({ tone, variant }: { tone: "dark" | "light"; variant: "full" | "note" }) {
   const muted = tone === "dark" ? "text-zinc-400" : "text-neutral-600";
   const shell = tone === "dark"
-    ? "space-y-4 rounded-xl border border-zinc-800 p-5"
-    : "mb-6 space-y-4 rounded border border-neutral-300 bg-white p-4 text-neutral-900";
+    ? "scroll-mt-8 space-y-4 rounded-xl border border-zinc-800 p-5"
+    : "mb-6 scroll-mt-8 space-y-4 rounded border border-neutral-300 bg-white p-4 text-neutral-900";
   if (variant === "note") {
     return (
       <p className="text-sm text-zinc-300" data-silicon-robotics-transfer={report.verdict}>
@@ -36,7 +36,7 @@ export function SiliconRoboticsTransfer({ tone, variant }: { tone: "dark" | "lig
       </p>
       <p className={`text-sm ${muted}`}>{report.mapping_summary.note}</p>
       <p className={`text-sm ${muted}`}>
-        The frozen ranking names the better fixed policy by intervention count before Φ. Selector ΔΦ versus always-greedy and versus always-look-back are both in the table. Promotion uses only the better fixed policy.
+        The frozen ranking names the better fixed policy by intervention count before Φ. Selector ΔΦ versus always-greedy and versus always-look-back are both listed on each seed. Promotion uses only the better fixed policy.
       </p>
       {report.seeds.map((seed) => (
         <div key={seed.seed} className="space-y-2">
@@ -46,50 +46,20 @@ export function SiliconRoboticsTransfer({ tone, variant }: { tone: "dark" | "lig
           <p className={`text-sm ${muted}`}>
             Better fixed policy: {seed.better_baseline}. Selector steps: look-back {seed.selector.lookback_steps}, greedy {seed.selector.greedy_steps}. Same policy everywhere: {String(seed.mapping.same_policy_everywhere)}. Action hash ties always-greedy: {String(seed.mapping.ties_always_greedy)}. Action hash ties always-look-back: {String(seed.mapping.ties_always_look_back)}.
           </p>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
-              <thead>
-                <tr className={muted}>
-                  <th className="py-1 pr-3 font-medium">Arm</th>
-                  <th className="py-1 pr-3 font-medium">Final m</th>
-                  <th className="py-1 pr-3 font-medium">Φ</th>
-                  <th className="py-1 pr-3 font-medium">ΔΦ selector − arm</th>
-                  <th className="py-1 pr-3 font-medium">Interventions</th>
-                  <th className="py-1 pr-3 font-medium">safety_stops</th>
-                  <th className="py-1 pr-3 font-medium">MTBI s</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono text-xs">
-                <tr>
-                  <td className="py-1 pr-3">selector</td>
-                  <td className="py-1 pr-3">{show(seed.selector.final_distance_m)}</td>
-                  <td className="py-1 pr-3">{show(seed.selector.phi)}</td>
-                  <td className="py-1 pr-3">{show(seed.selector.delta_phi_vs_baseline)} vs {seed.better_baseline}</td>
-                  <td className="py-1 pr-3">{seed.selector.intervention_count}</td>
-                  <td className="py-1 pr-3">{seed.selector.safety_stop_count}</td>
-                  <td className="py-1 pr-3">{show(seed.selector.mtbi_seconds)}</td>
-                </tr>
-                <tr>
-                  <td className="py-1 pr-3">always-greedy</td>
-                  <td className="py-1 pr-3">{show(seed.greedy.final_distance_m)}</td>
-                  <td className="py-1 pr-3">{show(seed.greedy.phi)}</td>
-                  <td className="py-1 pr-3">{show(seed.selector.delta_phi_vs_greedy)}</td>
-                  <td className="py-1 pr-3">{seed.greedy.intervention_count}</td>
-                  <td className="py-1 pr-3">{seed.greedy.safety_stop_count}</td>
-                  <td className="py-1 pr-3">{show(seed.greedy.mtbi_seconds)}</td>
-                </tr>
-                <tr>
-                  <td className="py-1 pr-3">always-look-back</td>
-                  <td className="py-1 pr-3">{show(seed.look_back.final_distance_m)}</td>
-                  <td className="py-1 pr-3">{show(seed.look_back.phi)}</td>
-                  <td className="py-1 pr-3">{show(seed.selector.delta_phi_vs_look_back)}</td>
-                  <td className="py-1 pr-3">{seed.look_back.intervention_count}</td>
-                  <td className="py-1 pr-3">{seed.look_back.safety_stop_count}</td>
-                  <td className="py-1 pr-3">{show(seed.look_back.mtbi_seconds)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ul className="space-y-2 text-sm">
+            <li className="min-w-0 rounded border border-current/10 p-2">
+              <p className="font-medium">selector</p>
+              <p className="break-words font-mono text-xs">final {show(seed.selector.final_distance_m)} m · Φ {show(seed.selector.phi)} · ΔΦ vs {seed.better_baseline} {show(seed.selector.delta_phi_vs_baseline)} · interventions {seed.selector.intervention_count} · safety_stops {seed.selector.safety_stop_count} · MTBI {show(seed.selector.mtbi_seconds)} s</p>
+            </li>
+            <li className="min-w-0 rounded border border-current/10 p-2">
+              <p className="font-medium">always-greedy</p>
+              <p className="break-words font-mono text-xs">final {show(seed.greedy.final_distance_m)} m · Φ {show(seed.greedy.phi)} · ΔΦ selector−arm {show(seed.selector.delta_phi_vs_greedy)} · interventions {seed.greedy.intervention_count} · safety_stops {seed.greedy.safety_stop_count} · MTBI {show(seed.greedy.mtbi_seconds)} s</p>
+            </li>
+            <li className="min-w-0 rounded border border-current/10 p-2">
+              <p className="font-medium">always-look-back</p>
+              <p className="break-words font-mono text-xs">final {show(seed.look_back.final_distance_m)} m · Φ {show(seed.look_back.phi)} · ΔΦ selector−arm {show(seed.selector.delta_phi_vs_look_back)} · interventions {seed.look_back.intervention_count} · safety_stops {seed.look_back.safety_stop_count} · MTBI {show(seed.look_back.mtbi_seconds)} s</p>
+            </li>
+          </ul>
         </div>
       ))}
       <dl className="space-y-2 text-sm">

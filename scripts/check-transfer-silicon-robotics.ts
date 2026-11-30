@@ -137,7 +137,7 @@ check("component renders the frozen statement, the note, and the comparison",
   && component.includes("{report.proof_note}")
   && component.includes("delta_phi_vs_greedy")
   && component.includes("delta_phi_vs_look_back")
-  && component.includes("safety_stop_count")
+  && component.includes("safety_stops")
   && component.includes("data-silicon-robotics-transfer"));
 check("component is a server component", !component.includes("use client"));
 

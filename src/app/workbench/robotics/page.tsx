@@ -13,6 +13,9 @@ export default function RoboticsPage() {
       <p className="mb-4 text-sm text-neutral-400">
         {ISAACLAB_FIXTURE_LABEL} Know, know-how, show, and do stay on the same engine. j/k move, Enter expands, g copies the summary.
       </p>
+      <p className="mb-4 text-sm">
+        <a href="#silicon-robotics-transfer" className="text-emerald-300 underline">Silicon to robotics transfer</a>
+      </p>
       <h2 className="mb-2 text-lg font-medium text-white">Depth-8 history</h2>
       <p className="mb-4 text-sm text-neutral-400">
         Seed 21, look-back depth 8, profile seed-21.lateral-impulse-then-chirp. This rejection stays on the page. The acquisition gate stays locked.
