@@ -176,7 +176,7 @@ export type TransferV1 = {
 
 export type TrajectoryStep = {
   readonly frame_index: number;
-  readonly policy: "greedy" | "look-back";
+  readonly policy: "greedy" | "look-back" | "feature-selected";
   readonly action: number[];
   readonly contact_forces: number[];
   readonly reward: number;
@@ -238,6 +238,55 @@ export type OptionalV2 = {
   readonly seeds: readonly V2Seed[];
 };
 
+export type FeatureArm = {
+  readonly phi: number;
+  readonly final_error_m: number;
+  readonly interventions: number;
+  readonly safety_stops: number;
+  readonly mtbi_seconds: number | null;
+};
+
+export type FeatureSeed = {
+  readonly index: number;
+  readonly seed: number;
+  readonly disturbance_profile: string;
+  readonly better_baseline: "greedy" | "look-back";
+  readonly delta_phi_vs_baseline: number;
+  readonly delta_phi_vs_greedy: number;
+  readonly delta_phi_vs_look_back: number;
+  readonly greedy_steps: number;
+  readonly lookback_steps: number;
+  readonly degenerate: boolean;
+  readonly selector: FeatureArm;
+  readonly greedy: FeatureArm;
+  readonly look_back: FeatureArm;
+};
+
+export type OptionalFeature = {
+  readonly path: string;
+  readonly present: boolean;
+  readonly sha256: string | null;
+  readonly verdict: "RETAINED" | "REJECTED" | null;
+  readonly settles: string | null;
+  readonly does_not_settle: string | null;
+  readonly page_statement: string | null;
+  readonly label: string | null;
+  readonly live: boolean | null;
+  readonly synthetic: boolean | null;
+  readonly plan_sha256: string | null;
+  readonly plan_commit: string | null;
+  readonly supplement_path: string | null;
+  readonly supplement_sha256: string | null;
+  readonly supplement_commit: string | null;
+  readonly conditions: TransferV1["conditions"] | null;
+  readonly gate_locked: boolean | null;
+  readonly gate_met: number | null;
+  readonly gate_of: number | null;
+  readonly tau_max_nm: number | null;
+  readonly degenerate: boolean | null;
+  readonly seeds: readonly FeatureSeed[];
+};
+
 export type Evidence = {
   readonly files: Record<string, string>;
   readonly v03: V03;
@@ -246,6 +295,7 @@ export type Evidence = {
   readonly packs: Pack[];
   readonly trajectories: TrajectoryLog[];
   readonly v2: OptionalV2;
+  readonly featureSelected: OptionalFeature;
   readonly tau_max_nm: { readonly depth8: number; readonly followup: number; readonly controller: number };
 };
 
@@ -256,6 +306,7 @@ const TRANSFER_PATH = "fixtures/capability/transfer-silicon-to-robotics-v1.json"
 const DEPTH8_PATH = "fixtures/trajectory/isaaclab-evidence.json";
 const FOLLOWUP_PATH = "fixtures/trajectory/isaaclab-followup-evidence.json";
 const CONTROLLER_PATH = "fixtures/trajectory/isaaclab-controller-evidence.json";
+const FEATURE_FIXTURE_PATH = "fixtures/capability/transfer-feature-selected-v1.json";
 
 const LOGS: readonly { path: string; experiment: string }[] = [
   { path: "fixtures/trajectory/isaaclab-isaac-style.jsonl", experiment: "pr48-depth8" },
@@ -264,6 +315,9 @@ const LOGS: readonly { path: string; experiment: string }[] = [
   { path: "fixtures/trajectory/isaaclab-controller-seed21.isaac.jsonl", experiment: "pr51-controller" },
   { path: "fixtures/trajectory/isaaclab-controller-seed55.isaac.jsonl", experiment: "pr51-controller" },
   { path: "fixtures/trajectory/isaaclab-controller-undisturbed.isaac.jsonl", experiment: "pr51-controller-undisturbed" },
+  { path: "fixtures/trajectory/feature-selected-seed109.isaac.jsonl", experiment: "feature-selected-v1" },
+  { path: "fixtures/trajectory/feature-selected-seed113.isaac.jsonl", experiment: "feature-selected-v1" },
+  { path: "fixtures/trajectory/feature-selected-seed127.isaac.jsonl", experiment: "feature-selected-v1" },
 ];
 
 function readText(root: string, rel: string): { text: string; sha256: string; json?: unknown } {
@@ -570,7 +624,7 @@ function loadLog(root: string, files: Record<string, string>, rel: string, exper
     const contact = asArray(row.contact_forces, `${rel}:${i}.contact_forces`).map((item, j) => asFinite(item, `${rel}:${i}.contact.${j}`));
     steps.push({
       frame_index: asFinite(row.frame_index, `${rel}:${i}.frame_index`),
-      policy: oneOf(row.policy, `${rel}:${i}.policy`, ["greedy", "look-back"] as const),
+      policy: oneOf(row.policy, `${rel}:${i}.policy`, ["greedy", "look-back", "feature-selected"] as const),
       action,
       contact_forces: contact,
       reward: asFinite(row.reward, `${rel}:${i}.reward`),
@@ -667,7 +721,7 @@ function loadV2(root: string, files: Record<string, string>): OptionalV2 {
     present: true,
     sha256: loaded.sha256,
     format: "transfer-silicon-to-robotics-v2",
-    verdict: oneOf(value.verdict, "v2.verdict", ["RETAINED", "REJECTED"]),
+    verdict: oneOf(value.verdict, "v2.verdict", ["RETAINED", "REJECTED"] as const),
     schema_ok: true,
     v1_evidence_relation: asString(value.v1_evidence_relation, "v2.v1_evidence_relation"),
     v1_evidence_relation_reason: asString(value.v1_evidence_relation_reason, "v2.v1_evidence_relation_reason"),
@@ -681,6 +735,104 @@ function loadV2(root: string, files: Record<string, string>): OptionalV2 {
     gate_met: gate.met,
     gate_of: gate.of,
     tau_max_nm: asFinite(law.tau_max_nm, "v2.law.tau_max_nm"),
+    seeds,
+  };
+}
+
+const ABSENT_FEATURE: OptionalFeature = {
+  path: FEATURE_FIXTURE_PATH,
+  present: false,
+  sha256: null,
+  verdict: null,
+  settles: null,
+  does_not_settle: null,
+  page_statement: null,
+  label: null,
+  live: null,
+  synthetic: null,
+  plan_sha256: null,
+  plan_commit: null,
+  supplement_path: null,
+  supplement_sha256: null,
+  supplement_commit: null,
+  conditions: null,
+  gate_locked: null,
+  gate_met: null,
+  gate_of: null,
+  tau_max_nm: null,
+  degenerate: null,
+  seeds: [],
+};
+
+function featureArm(value: unknown, path: string): FeatureArm {
+  const row = asRecord(value, path);
+  return {
+    phi: asFinite(row.phi, `${path}.phi`),
+    final_error_m: asFinite(row.final_error_m, `${path}.final_error_m`),
+    interventions: asFinite(row.interventions, `${path}.interventions`),
+    safety_stops: asFinite(row.safety_stops, `${path}.safety_stops`),
+    mtbi_seconds: asFiniteOrNull(row.mtbi_seconds, `${path}.mtbi_seconds`),
+  };
+}
+
+function loadFeature(root: string, files: Record<string, string>): OptionalFeature {
+  const abs = join(root, FEATURE_FIXTURE_PATH);
+  if (!existsSync(abs)) return ABSENT_FEATURE;
+  const loaded = readJson(root, FEATURE_FIXTURE_PATH);
+  files[FEATURE_FIXTURE_PATH] = loaded.sha256;
+  const value = asRecord(loaded.json, FEATURE_FIXTURE_PATH);
+  if (value.format !== "transfer-feature-selected-v1") throw new Error("feature-selected format drifted");
+  const conditionsIn = asRecord(value.conditions, "feature.conditions");
+  const conditions = {} as NonNullable<OptionalFeature["conditions"]>;
+  for (const key of ["C", "P", "R", "G"] as const) {
+    const row = asRecord(conditionsIn[key], `feature.conditions.${key}`);
+    conditions[key] = { pass: asBoolean(row.pass, `feature.conditions.${key}.pass`), reason: asString(row.reason, `feature.conditions.${key}.reason`) };
+  }
+  const gate = gateAt(value.gate, "feature.gate");
+  const law = asRecord(value.law, "feature.law");
+  const seeds = asArray(value.seeds, "feature.seeds").map((seed, index) => {
+    const row = asRecord(seed, `feature.seeds.${index}`);
+    const selector = asRecord(row.selector, `feature.seeds.${index}.selector`);
+    const mapping = asRecord(row.mapping, `feature.seeds.${index}.mapping`);
+    return {
+      index,
+      seed: asFinite(row.seed, `feature.seeds.${index}.seed`),
+      disturbance_profile: asString(row.disturbance_profile, `feature.seeds.${index}.profile`),
+      better_baseline: oneOf(row.better_baseline, `feature.seeds.${index}.better_baseline`, ["greedy", "look-back"] as const),
+      delta_phi_vs_baseline: asFinite(selector.delta_phi_vs_baseline, `feature.seeds.${index}.selector.delta_phi_vs_baseline`),
+      delta_phi_vs_greedy: asFinite(selector.delta_phi_vs_greedy, `feature.seeds.${index}.selector.delta_phi_vs_greedy`),
+      delta_phi_vs_look_back: asFinite(selector.delta_phi_vs_look_back, `feature.seeds.${index}.selector.delta_phi_vs_look_back`),
+      greedy_steps: asFinite(mapping.greedy_steps, `feature.seeds.${index}.mapping.greedy_steps`),
+      lookback_steps: asFinite(mapping.lookback_steps, `feature.seeds.${index}.mapping.lookback_steps`),
+      degenerate: asBoolean(mapping.degenerate, `feature.seeds.${index}.mapping.degenerate`),
+      selector: featureArm(row.selector, `feature.seeds.${index}.selector`),
+      greedy: featureArm(row.always_greedy, `feature.seeds.${index}.always_greedy`),
+      look_back: featureArm(row.always_look_back, `feature.seeds.${index}.always_look_back`),
+    };
+  });
+  if (seeds.length < 3) throw new Error("feature-selected fixture needs at least three seeds");
+  return {
+    path: FEATURE_FIXTURE_PATH,
+    present: true,
+    sha256: loaded.sha256,
+    verdict: oneOf(value.verdict, "feature.verdict", ["RETAINED", "REJECTED"] as const),
+    settles: asString(value.settles, "feature.settles"),
+    does_not_settle: asString(value.does_not_settle, "feature.does_not_settle"),
+    page_statement: asString(value.page_statement, "feature.page_statement"),
+    label: asString(value.label, "feature.label"),
+    live: asBoolean(value.live_isaac_lab_run, "feature.live"),
+    synthetic: asBoolean(value.synthetic, "feature.synthetic"),
+    plan_sha256: asString(value.plan_sha256, "feature.plan_sha256"),
+    plan_commit: asString(value.plan_commit, "feature.plan_commit"),
+    supplement_path: asString(value.supplement_path, "feature.supplement_path"),
+    supplement_sha256: asString(value.supplement_sha256, "feature.supplement_sha256"),
+    supplement_commit: asString(value.supplement_commit, "feature.supplement_commit"),
+    conditions,
+    gate_locked: gate.locked,
+    gate_met: gate.met,
+    gate_of: gate.of,
+    tau_max_nm: asFinite(law.tau_max_nm, "feature.law.tau_max_nm"),
+    degenerate: asBoolean(value.degenerate, "feature.degenerate"),
     seeds,
   };
 }
@@ -702,5 +854,6 @@ export function loadEvidence(root: string): Evidence {
     controller: loadTau(root, files, "fixtures/trajectory/isaaclab-controller-prereg.json"),
   };
   const v2 = loadV2(root, files);
-  return { files, v03, v02, transferV1, packs, trajectories, v2, tau_max_nm };
+  const featureSelected = loadFeature(root, files);
+  return { files, v03, v02, transferV1, packs, trajectories, v2, featureSelected, tau_max_nm };
 }

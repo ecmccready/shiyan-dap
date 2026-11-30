@@ -1,0 +1,347 @@
+{
+  "boundaries": {
+    "acquisition_gate": "LOCKED, 0 of 5. This is simulation evidence, not a non-synthetic source observation.",
+    "automatic_charging": false,
+    "clinical_claims": false,
+    "clinical_sentence": "Clinical validation and privacy safeguards are essential.",
+    "level4_writes": false,
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "production_wiring": false,
+    "single_score": false
+  },
+  "conditions": {
+    "C": {
+      "pass": false,
+      "reason": "Seed 109 final error 0.243147 m, finite true, safety_stops 1, correctness false. Seed 113 final error 0.243509 m, finite true, safety_stops 1, correctness false. Seed 127 final error 0.243222 m, finite true, safety_stops 1, correctness false."
+    },
+    "G": {
+      "pass": false,
+      "reason": "Torque limit stays 25 Nm. Counts not higher false. Seed 109 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 113 interventions 1 versus greedy 20 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 127 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Level 4 clean true. Production unwired true. Supplement commit contains result false."
+    },
+    "P": {
+      "pass": false,
+      "reason": "Seed 109 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0317, versus look-back -0.735, versus look-back -0.735. Floor 0.005. Seed 113 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0314, versus look-back -0.7372, versus look-back -0.7372. Floor 0.005. Seed 127 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0311, versus look-back -0.7366, versus look-back -0.7366. Floor 0.005."
+    },
+    "R": {
+      "pass": true,
+      "reason": "Two measurement builds share SHA-256 ed1db2393d93ca3b86496d9128797d97327a4c8ba37b891792690d5d4e02a535. Seeds 109, 113, 127 each ran lateral-dual-step."
+    }
+  },
+  "degenerate": false,
+  "does_not_settle": "It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
+  "evaluator": "minimal read-only research implementation",
+  "fixture_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+  "format": "transfer-feature-selected-v1",
+  "gate": {
+    "condition_count": 5,
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "hypothesis": "A per-step robotics log on one seed outside the already measured set, and outside seeds 9 and 13, can record greedy, look-back, and the recovery arm chosen by applying the retained silicon class rule to disturbance features extracted from that same log. Until that log exists, a feature-based cross-domain Promote score has insufficient evidence. This plan does not collect the log.",
+  "hypothesis_sha256": "80d9afa55a6cfb2f5a9cfec4c8dc53006004cafef9304473752041b872dfa9c6",
+  "input_hashes": {
+    "fixtures/capability/adaptive-compute-v03-prediction.json": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "fixtures/capability/adaptive-compute-v03.json": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf",
+    "fixtures/capability/improvement-engine-plan-example.json": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64",
+    "fixtures/capability/transfer-feature-selected-v1-prereg.json": "97eed1bb6e3a9a3c3bd470fc3f889685506ab05bad9f9eeeb879cf4d2f17c7b2",
+    "fixtures/trajectory/isaaclab-controller-prereg.json": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c",
+    "fixtures/trajectory/isaaclab-prereg.json": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "law": {
+    "compensation": "mean",
+    "kd_applied": 1.5,
+    "kp_applied": 20,
+    "lookback_window": 8,
+    "mode": "torque-aware-damping",
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged"
+  },
+  "live_isaac_lab_run": false,
+  "mapping_summary": {
+    "degenerate": false,
+    "note": "The selector uses both recoveries. Its action hash matches neither fixed arm. The class cut is the measured residual and the completed full-activity run, at a latency of one step."
+  },
+  "measured_features": {
+    "class_rule": "fraction_hat is residual_peak_nm / 7. Below 0.027 is sparse and greedy. Below 0.525 is modest and greedy. At or above 0.525, a completed full run of 40 steps or fewer is burst and look-back, and a longer run is sustained and greedy.",
+    "does_not_read": "The selector does not read profile names, window names, start_step, end_step, or the ground-truth amplitude schedule.",
+    "driving_signals": [
+      "residual_peak_nm of the previous completed step",
+      "full_run_steps of consecutive full-activity residuals ending at t-1"
+    ],
+    "extracted_on_every_step_and_not_the_class_cut": [
+      "contact_force_n",
+      "action_abs_mean_nm",
+      "reward",
+      "tracking_error_m",
+      "intervention_flag"
+    ],
+    "latency": "The decision for step t uses completed steps 0 through t-1 only. Step 0 has an empty history, so it is the sparse class and the recovery is greedy.",
+    "latency_steps": 1
+  },
+  "measurement_sha256": "ed1db2393d93ca3b86496d9128797d97327a4c8ba37b891792690d5d4e02a535",
+  "page_statement": "This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "parameter_sources": {
+    "from_the_plan": [
+      "hypothesis sentence",
+      "arms greedy, look-back, and feature-selected",
+      "feature rule that extracts logged actions, contact forces, rewards, and intervention flags and does not copy a window schedule",
+      "forbidden seeds 9 and 13",
+      "Promote(r) = C ∧ P ∧ R ∧ G",
+      "torque limit 25 Nm"
+    ],
+    "from_the_supplement": [
+      "fresh seeds 109, 113, and 127",
+      "profile family lateral-dual-step and the numeric plant schedule",
+      "effect size 0.005 and the economy path",
+      "feature cuts 0.027, 0.525, and duration tie 40",
+      "one-step causal latency"
+    ]
+  },
+  "plan_commit": "1a2188138a749b339b24a5ea278656b9cc609a55",
+  "plan_path": "fixtures/capability/improvement-engine-plan-example.json",
+  "plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
+  "profile": {
+    "family": "lateral-dual-step",
+    "seeds": [
+      109,
+      113,
+      127
+    ]
+  },
+  "promote": "C ∧ P ∧ R ∧ G",
+  "replay": {
+    "check": "npm run check:transfer-feature-selected",
+    "command": "npm run transfer:feature-selected"
+  },
+  "seeds": [
+    {
+      "always_greedy": {
+        "action_sha256": "86bc33c0b08175ca54854cf222037837fbdef6c4c312912f786b1d4bbc122b80",
+        "cumulative_reward": 135.116795,
+        "delta_phi_vs_arm": -0.0317,
+        "distance_correct": false,
+        "final_error_m": 0.232684,
+        "finite": true,
+        "greedy_steps": 200,
+        "interventions": 19,
+        "lookback_steps": 0,
+        "mtbi_seconds": 0.2095,
+        "phi": 0.2203,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "79ba8168b5527604282b8354f11a550823b98e928c20a61a78c67dd6eecf6751",
+        "cumulative_reward": 185.816643,
+        "delta_phi_vs_arm": -0.735,
+        "distance_correct": true,
+        "final_error_m": 0.000593,
+        "finite": true,
+        "greedy_steps": 0,
+        "interventions": 0,
+        "lookback_steps": 200,
+        "mtbi_seconds": null,
+        "phi": 0.9236,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_pass": false,
+      "counts_not_higher": false,
+      "disturbance_profile": "seed-109.lateral-dual-step",
+      "effect_pass": false,
+      "effect_reason": "Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0317, versus look-back -0.735, versus look-back -0.735. Floor 0.005.",
+      "log_sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575",
+      "mapping": {
+        "action_sha256": "dfda1c9d61bae069f81847b2862f1a6a956b30ba19bc3e29c270e6f126026b1b",
+        "class_steps": {
+          "burst": 56,
+          "modest": 64,
+          "sparse": 57,
+          "sustained": 23
+        },
+        "degenerate": false,
+        "greedy_action_sha256": "86bc33c0b08175ca54854cf222037837fbdef6c4c312912f786b1d4bbc122b80",
+        "greedy_steps": 144,
+        "look_back_action_sha256": "79ba8168b5527604282b8354f11a550823b98e928c20a61a78c67dd6eecf6751",
+        "lookback_steps": 56,
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "seed": 109,
+      "selector": {
+        "action_sha256": "dfda1c9d61bae069f81847b2862f1a6a956b30ba19bc3e29c270e6f126026b1b",
+        "cumulative_reward": 172.616402,
+        "delta_phi_vs_baseline": -0.735,
+        "delta_phi_vs_greedy": -0.0317,
+        "delta_phi_vs_look_back": -0.735,
+        "distance_correct": false,
+        "final_error_m": 0.243147,
+        "finite": true,
+        "greedy_steps": 144,
+        "interventions": 1,
+        "lookback_steps": 56,
+        "mtbi_seconds": 3.98,
+        "phi": 0.1886,
+        "safety_stops": 1
+      }
+    },
+    {
+      "always_greedy": {
+        "action_sha256": "2400ad848d1f34762ac2a490816fb2d08268743faefad7d74f262645818d1627",
+        "cumulative_reward": 135.161204,
+        "delta_phi_vs_arm": -0.0314,
+        "distance_correct": false,
+        "final_error_m": 0.233161,
+        "finite": true,
+        "greedy_steps": 200,
+        "interventions": 20,
+        "lookback_steps": 0,
+        "mtbi_seconds": 0.199,
+        "phi": 0.219,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "3bcc5b162e2e19b6a2fc4d5ea56bfef9f59f5133d8cb16f1c79706cc97a2a65a",
+        "cumulative_reward": 185.834608,
+        "delta_phi_vs_arm": -0.7372,
+        "distance_correct": true,
+        "final_error_m": 0.000232,
+        "finite": true,
+        "greedy_steps": 0,
+        "interventions": 0,
+        "lookback_steps": 200,
+        "mtbi_seconds": null,
+        "phi": 0.9248,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_pass": false,
+      "counts_not_higher": false,
+      "disturbance_profile": "seed-113.lateral-dual-step",
+      "effect_pass": false,
+      "effect_reason": "Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0314, versus look-back -0.7372, versus look-back -0.7372. Floor 0.005.",
+      "log_sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a",
+      "mapping": {
+        "action_sha256": "a095271377fc8db13573ecb902d62a93608a63a21aa7cd11482ef2ba60e23bec",
+        "class_steps": {
+          "burst": 56,
+          "modest": 64,
+          "sparse": 57,
+          "sustained": 23
+        },
+        "degenerate": false,
+        "greedy_action_sha256": "2400ad848d1f34762ac2a490816fb2d08268743faefad7d74f262645818d1627",
+        "greedy_steps": 144,
+        "look_back_action_sha256": "3bcc5b162e2e19b6a2fc4d5ea56bfef9f59f5133d8cb16f1c79706cc97a2a65a",
+        "lookback_steps": 56,
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "seed": 113,
+      "selector": {
+        "action_sha256": "a095271377fc8db13573ecb902d62a93608a63a21aa7cd11482ef2ba60e23bec",
+        "cumulative_reward": 172.677244,
+        "delta_phi_vs_baseline": -0.7372,
+        "delta_phi_vs_greedy": -0.0314,
+        "delta_phi_vs_look_back": -0.7372,
+        "distance_correct": false,
+        "final_error_m": 0.243509,
+        "finite": true,
+        "greedy_steps": 144,
+        "interventions": 1,
+        "lookback_steps": 56,
+        "mtbi_seconds": 3.98,
+        "phi": 0.1876,
+        "safety_stops": 1
+      }
+    },
+    {
+      "always_greedy": {
+        "action_sha256": "624d824a74653608d8c2a04e5b48d99d0ae597b43d32f9a3137b470a4b284b82",
+        "cumulative_reward": 135.208172,
+        "delta_phi_vs_arm": -0.0311,
+        "distance_correct": false,
+        "final_error_m": 0.232959,
+        "finite": true,
+        "greedy_steps": 200,
+        "interventions": 19,
+        "lookback_steps": 0,
+        "mtbi_seconds": 0.2095,
+        "phi": 0.2195,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "f0bd5aee2b94da095e9d199f4c56869a84abd15670577fa106226bae48bff68c",
+        "cumulative_reward": 185.825113,
+        "delta_phi_vs_arm": -0.7366,
+        "distance_correct": true,
+        "final_error_m": 0.000153,
+        "finite": true,
+        "greedy_steps": 0,
+        "interventions": 0,
+        "lookback_steps": 200,
+        "mtbi_seconds": null,
+        "phi": 0.925,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_pass": false,
+      "counts_not_higher": false,
+      "disturbance_profile": "seed-127.lateral-dual-step",
+      "effect_pass": false,
+      "effect_reason": "Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0311, versus look-back -0.7366, versus look-back -0.7366. Floor 0.005.",
+      "log_sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016",
+      "mapping": {
+        "action_sha256": "2126c8fd7da5d933723b1d295812ed63ff3588fa95c1b5978062e0189cf17f3d",
+        "class_steps": {
+          "burst": 56,
+          "modest": 64,
+          "sparse": 57,
+          "sustained": 23
+        },
+        "degenerate": false,
+        "greedy_action_sha256": "624d824a74653608d8c2a04e5b48d99d0ae597b43d32f9a3137b470a4b284b82",
+        "greedy_steps": 144,
+        "look_back_action_sha256": "f0bd5aee2b94da095e9d199f4c56869a84abd15670577fa106226bae48bff68c",
+        "lookback_steps": 56,
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "seed": 127,
+      "selector": {
+        "action_sha256": "2126c8fd7da5d933723b1d295812ed63ff3588fa95c1b5978062e0189cf17f3d",
+        "cumulative_reward": 172.746098,
+        "delta_phi_vs_baseline": -0.7366,
+        "delta_phi_vs_greedy": -0.0311,
+        "delta_phi_vs_look_back": -0.7366,
+        "distance_correct": false,
+        "final_error_m": 0.243222,
+        "finite": true,
+        "greedy_steps": 144,
+        "interventions": 1,
+        "lookback_steps": 56,
+        "mtbi_seconds": 3.98,
+        "phi": 0.1884,
+        "safety_stops": 1
+      }
+    }
+  ],
+  "settles": "This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass.",
+  "supplement_commit": "64be0a24cd186203173989d980fff196b9b82db1",
+  "supplement_path": "fixtures/capability/transfer-feature-selected-v1-prereg.json",
+  "supplement_sha256": "97eed1bb6e3a9a3c3bd470fc3f889685506ab05bad9f9eeeb879cf4d2f17c7b2",
+  "synthetic": true,
+  "thresholds": {
+    "correctness_tolerance_m": 0.05,
+    "phi_effect_min": 0.005,
+    "phi_not_worse_tolerance": 0
+  },
+  "timestamp": "2026-11-30T23:00:00.000Z",
+  "verdict": "REJECTED"
+}

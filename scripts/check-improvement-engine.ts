@@ -125,8 +125,13 @@ function consistentVerdict(verdict: string, conditions: { evaluated: boolean; pa
 }
 check("Promote verdicts match C, P, R, and G", (parsed.verdicts ?? []).every((verdict) => consistentVerdict(verdict.verdict, verdict.conditions, verdict.promote_satisfied)));
 check("graph dispositions match Promote", (parsed.experience?.results ?? []).every((result) => (result.disposition === "RETAINED") === result.promote_satisfied));
-const cross = parsed.verdicts?.find((verdict) => verdict.id === "silicon-rule-to-robotics-features");
-check("cross-domain feature transfer is insufficient evidence", cross?.verdict === "INSUFFICIENT_EVIDENCE");
+const cross = parsed.verdicts?.find((verdict) => verdict.id === "silicon-rule-to-robotics-features") as { verdict?: string; promote_satisfied?: boolean | null; missing_experiment_id?: string | null; summary?: string } | undefined;
+const featureFixture = JSON.parse(read("fixtures/capability/transfer-feature-selected-v1.json")) as { verdict: string; settles: string };
+check("cross-domain feature transfer matches the measured fixture",
+  cross?.verdict === featureFixture.verdict
+  && cross?.promote_satisfied === (featureFixture.verdict === "RETAINED")
+  && cross?.missing_experiment_id === null
+  && (cross?.summary ?? "").includes(featureFixture.settles));
 const suite = parsed.verdicts?.find((verdict) => verdict.id === "silicon-suite-across-seeds");
 const strict = parsed.verdicts?.find((verdict) => verdict.id === "silicon-every-family-strict");
 check("silicon suite Promote passes and the every-family claim does not", suite?.verdict === "RETAINED" && strict?.verdict === "REJECTED");
@@ -155,7 +160,15 @@ const v2Order = verifyFreezeBeforeResults(root, {
 });
 check("v2 prereg commit is an ancestor of the v2 result", v2Order.status === "ordered", v2Order.status === "violation" ? v2Order.reason : "");
 const usedSeeds = (parsed.plan as { test_plan?: { already_used_seeds_not_repeated?: number[] } } | undefined)?.test_plan?.already_used_seeds_not_repeated ?? [];
-check("example plan is not executed and does not pick a seed", parsed.plan?.executed === false && parsed.plan?.test_plan.seed_selected === null && parsed.plan?.test_plan.forbidden_seeds.join(",") === "9,13");
+check("example plan file is not executed and does not pick a seed", parsed.plan?.executed === false && parsed.plan?.test_plan.seed_selected === null && parsed.plan?.test_plan.forbidden_seeds.join(",") === "9,13");
+const execution = (parsed as { planner?: { execution?: { marked_executed?: boolean; frozen_file_executed?: boolean; plan_id?: string; note?: string } } }).planner?.execution;
+check("planner marks the frozen test executed by the later fixture",
+  execution?.marked_executed === true
+  && execution.frozen_file_executed === false
+  && execution.plan_id === "commit-feature-selected-robotics-log"
+  && (execution.note ?? "").includes(featureFixture.verdict));
+const featureLogs = (parsed as { features?: { policy?: string }[] }).features?.filter((feature) => feature.policy === "feature-selected") ?? [];
+check("system model featurizes the feature-selected logs", featureLogs.length === 3);
 check("seeds 101, 103, and 107 stay in the already used set", [101, 103, 107].every((seed) => usedSeeds.includes(seed)));
 check("planner inputs are labeled heuristic estimates", (parsed.planner?.ranked ?? []).every((item) => item.input_kind === "heuristic-estimate"));
 check("frozen plan hash is present", (parsed.planner?.frozen_plan_sha256 ?? "").length === 64);
@@ -173,6 +186,11 @@ const surfaces = [
   "src/app/workbench/universal-improvement/page.tsx",
   "src/app/workbench/robotics/page.tsx",
   "src/app/workbench/compute-proof/page.tsx",
+  "src/components/FeatureSelectedTransfer.tsx",
+  "src/lib/capability/engine/feature-selector.ts",
+  "src/lib/capability/transfer-feature-selected.ts",
+  "scripts/transfer-feature-selected.ts",
+  "scripts/check-transfer-feature-selected.ts",
 ];
 const tierHits: string[] = [];
 for (const rel of surfaces) {

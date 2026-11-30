@@ -186,6 +186,25 @@ function transferNode(evidence: Evidence): ResultNode {
   };
 }
 
+function featureNode(evidence: Evidence): ResultNode | null {
+  const fixture = evidence.featureSelected;
+  if (!fixture.present || !fixture.sha256 || !fixture.verdict || !fixture.conditions || !fixture.page_statement || !fixture.settles || !fixture.does_not_settle) return null;
+  const conditions = (["C", "P", "R", "G"] as const).map((id) => reading(id, fixture.conditions![id].pass, fixture.conditions![id].reason));
+  return {
+    id: "transfer-feature-selected",
+    kind: "result",
+    title: "Feature-selected silicon-to-robotics log",
+    domain: "silicon-to-robotics",
+    disposition: fixture.verdict,
+    fixture_path: fixture.path,
+    fixture_sha256: fixture.sha256,
+    dependencies: ["transfer-v1", "transfer-v2", "silicon-v03"],
+    reusable_when: `${fixture.settles} ${fixture.does_not_settle} ${fixture.page_statement}`,
+    conditions,
+    promote_satisfied: satisfied(conditions),
+  };
+}
+
 function transferV2Node(evidence: Evidence): ResultNode | null {
   const fixture = evidence.v2;
   if (!fixture.present || !fixture.sha256 || !fixture.verdict || !fixture.conditions || !fixture.page_statement || !fixture.v1_evidence_relation_reason) return null;
@@ -217,6 +236,7 @@ function principleStatus(backing: readonly ResultNode[], weakened: boolean): Pri
 export function buildExperienceGraph(evidence: Evidence, rows: readonly CounterfactualRow[]): ExperienceGraphResult {
   if (evidence.v03.v02_verdict !== evidence.v02.verdict) throw new Error("v03 history does not match the v02 fixture verdict");
   const v2Node = transferV2Node(evidence);
+  const selectedNode = featureNode(evidence);
   const results = [
     siliconV02(evidence),
     siliconV03(evidence, rows),
@@ -225,6 +245,7 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
     packNode(evidence, "robotics-pr51-controller", ["robotics-pr48-depth8", "robotics-pr49-depth4"]),
     transferNode(evidence),
     ...(v2Node ? [v2Node] : []),
+    ...(selectedNode ? [selectedNode] : []),
   ];
   for (const result of results) {
     if (result.disposition === "RETAINED" && !result.promote_satisfied) throw new Error(`${result.id} is RETAINED without Promote`);
@@ -248,8 +269,16 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       dependencies: backingIds,
     };
   };
-  const transferBacking = v2Node ? ["transfer-v1", "transfer-v2"] : ["transfer-v1"];
+  const transferBacking = [
+    "transfer-v1",
+    ...(v2Node ? ["transfer-v2"] : []),
+    ...(selectedNode ? ["transfer-feature-selected"] : []),
+  ];
   const v2Seeds = evidence.v2.seeds.map((seed) => seed.seed).join(", ");
+  const selectedSeeds = evidence.featureSelected.seeds.map((seed) => seed.seed).join(", ");
+  const selectedNote = evidence.featureSelected.present
+    ? ` The feature-selected log on seeds ${selectedSeeds} is ${evidence.featureSelected.verdict}. ${evidence.featureSelected.settles ?? ""} ${evidence.featureSelected.does_not_settle ?? ""}`
+    : "";
   const principles = [
     principle(
       "principle-v03-suite",
@@ -262,8 +291,8 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       "principle-silicon-selector-transfer",
       "The retained silicon class rule transfers to robotics recovery.",
       weakened
-        ? `v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds ${v2Seeds} is ${evidence.v2.verdict} and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported.`
-        : "v1 is one retained fixture. A second retained Promote result in another domain is not attached, so this is not supported.",
+        ? `v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds ${v2Seeds} is ${evidence.v2.verdict} and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported.${selectedNote}`
+        : `v1 is one retained fixture. A second retained Promote result in another domain is not attached, so this is not supported.${selectedNote}`,
       transferBacking,
       weakened,
     ),
@@ -271,8 +300,8 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       "principle-general-cross-domain",
       "The retained silicon class rule transfers across domains as a general rule.",
       weakened
-        ? "v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported."
-        : "Would require at least two retained Promote results in different domains that are attached to this same claim.",
+        ? `v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported.${selectedNote}`
+        : `Would require at least two retained Promote results in different domains that are attached to this same claim.${selectedNote}`,
       weakened ? transferBacking : [],
       weakened,
     ),

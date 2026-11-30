@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
+import { FeatureSelectedTransfer } from "@/components/FeatureSelectedTransfer";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import { SiliconRoboticsTransferV2 } from "@/components/SiliconRoboticsTransferV2";
 import LicensingNotice from "@/components/LicensingNotice";
@@ -76,6 +77,7 @@ export default function ComputeProofPage() {
         </p>
         <SiliconRoboticsTransfer tone="dark" variant="note" />
         <SiliconRoboticsTransferV2 tone="dark" variant="note" />
+        <FeatureSelectedTransfer tone="dark" variant="note" />
         <p className="text-sm">
           <Link href="/workbench/universal-improvement#improvement-mechanism" className={linkClass}>Improvement mechanism</Link>
           {" · "}

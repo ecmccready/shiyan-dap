@@ -4,7 +4,7 @@
  */
 import type { Evidence } from "./evidence";
 import { loadEvidence } from "./evidence";
-import { PLAN_PATH, RESEARCH_BADGE, RESEARCH_STATUS, ROBOTICS_LABEL, SILICON_LABEL, SNAPSHOT_PATH } from "./constants";
+import { MISSING_LOG_ID, PLAN_PATH, RESEARCH_BADGE, RESEARCH_STATUS, ROBOTICS_LABEL, SILICON_LABEL, SNAPSHOT_PATH } from "./constants";
 import { buildCounterfactuals } from "./counterfactual-engine";
 import { buildExperienceGraph } from "./experience-graph";
 import { readFrozenPlan } from "./experiment-planner";
@@ -130,7 +130,7 @@ export function buildSnapshot(root: string): { body: Record<string, unknown>; te
       single_score: false,
       scp_unwired: true,
       m1_m5_unchanged: true,
-      general_transfer: "Not claimed. One v1 fixture was retained on its own seeds. That is not proof of general cross-domain transfer.",
+      general_transfer: "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. That does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
     },
     counts: {
       silicon_measured: countTrace(evidence, model.counts.silicon_measured, "Count of measured silicon state records."),
@@ -146,6 +146,18 @@ export function buildSnapshot(root: string): { body: Record<string, unknown>; te
       frozen_plan_sha256: frozen.plan_sha256,
       chosen_id: frozen.body.chosen_id,
       hypothesis: frozen.body.hypothesis,
+      execution: {
+        marked_executed: evidence.featureSelected.present,
+        frozen_file_executed: false,
+        plan_id: MISSING_LOG_ID,
+        results_path: evidence.featureSelected.path,
+        supplement_path: evidence.featureSelected.supplement_path ?? "fixtures/capability/transfer-feature-selected-v1-prereg.json",
+        plan_commit: evidence.featureSelected.plan_commit ?? "",
+        supplement_commit: evidence.featureSelected.supplement_commit ?? "",
+        note: evidence.featureSelected.present
+          ? `The frozen plan file is unchanged and its executed field stays false. The later fixture ran ${MISSING_LOG_ID}. Verdict ${evidence.featureSelected.verdict}. ${evidence.featureSelected.settles} ${evidence.featureSelected.does_not_settle}`
+          : "The chosen test has no committed feature-selected fixture yet.",
+      },
       ranked,
     },
     plan: frozen.body,

@@ -65,6 +65,16 @@ const view = snapshot as {
     frozen_plan_sha256: string;
     chosen_id: string;
     hypothesis: string;
+    execution: {
+      marked_executed: boolean;
+      frozen_file_executed: boolean;
+      plan_id: string;
+      results_path: string;
+      supplement_path: string;
+      plan_commit: string;
+      supplement_commit: string;
+      note: string;
+    };
     ranked: {
       id: string;
       rank_label: string;
@@ -134,7 +144,7 @@ export function ImprovementMechanism() {
           ))}
         </dl>
         <p className="text-sm text-zinc-400">
-          {view.features.length} robotics policy logs were reduced to contact-force, action-quartile, reward, and intervention features. Those logs are greedy or look-back. None is a feature-selected arm.
+          {view.features.length} robotics policy logs were reduced to contact-force, action-quartile, reward, and intervention features. {view.features.filter((feature) => feature.policy === "feature-selected").length} of those logs are the feature-selected arm, chosen from measured residuals at a latency of one step.
         </p>
       </section>
 
@@ -181,8 +191,9 @@ export function ImprovementMechanism() {
           {view.planner.formula}. {view.planner.input_note}
         </p>
         <p className="text-sm text-zinc-400">
-          Frozen plan <span className="font-mono">{view.planner.frozen_plan_path}</span> SHA-256 <span className="break-all font-mono">{view.planner.frozen_plan_sha256}</span>. The plan is not executed. Seeds 9 and 13 stay forbidden.
+          Frozen plan <span className="font-mono">{view.planner.frozen_plan_path}</span> SHA-256 <span className="break-all font-mono">{view.planner.frozen_plan_sha256}</span>. The frozen file stays unexecuted ({String(view.planner.execution.frozen_file_executed)}). The planner marks {view.planner.execution.plan_id} executed: {String(view.planner.execution.marked_executed)}. Seeds 9 and 13 stay forbidden.
         </p>
+        <p className="text-sm text-zinc-300">{view.planner.execution.note}</p>
         <p className="text-sm text-zinc-300">{view.planner.hypothesis}</p>
         <ol className="list-none space-y-3 p-0">
           {view.planner.ranked.map((item) => (
@@ -226,7 +237,7 @@ export function ImprovementMechanism() {
       <section className="space-y-3" id="transfer-evaluator-v2">
         <h3 className="text-lg font-semibold">TransferEvaluator v2</h3>
         <p className="text-sm text-zinc-300">
-          Promote(r) = C ∧ P ∧ R ∧ G. The silicon suite verdict uses measured held-out cells. The cross-domain verdict does not borrow the v1 schedule result and does not invent a rollout.
+          Promote(r) = C ∧ P ∧ R ∧ G. The silicon suite verdict uses measured held-out cells. The feature-selected verdict uses the measured residual log. It does not borrow the v1 schedule result. v1 and v2 stay in the graph as history.
         </p>
         {view.verdicts.map((verdict) => (
           <article key={verdict.id} className="rounded-lg border border-zinc-800 p-3" data-transfer-verdict={verdict.verdict}>

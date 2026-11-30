@@ -1,0 +1,150 @@
+{
+  "schema": "aethel.capability.transfer-feature-selected-prereg.v1",
+  "locked_before_results": true,
+  "results_forbidden_in_this_file": true,
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "synthetic": true,
+  "experiment": "Supplement for the frozen ExperimentPlanner test commit-feature-selected-robotics-log. This file fills parameters the frozen plan left null. It does not edit the plan, it does not replace the plan hypothesis, and it contains no rollout.",
+  "plan": {
+    "path": "fixtures/capability/improvement-engine-plan-example.json",
+    "id": "commit-feature-selected-robotics-log",
+    "plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
+    "plan_hash_basis": "SHA-256 of the plan body with plan_sha256 removed, keys sorted, pretty-printed with two spaces and a trailing newline. This is the seal used by src/lib/capability/engine/hash.ts.",
+    "plan_commit": "1a2188138a749b339b24a5ea278656b9cc609a55",
+    "plan_commit_note": "This commit wrote the locked plan hash. The file was first added in 80755014cb90678a41c6d126744311cdd1dbedd7 with a different hash, before seeds 101, 103, and 107 were listed as already used.",
+    "file_must_stay_unmodified": true
+  },
+  "plan_hypothesis": "A per-step robotics log on one seed outside the already measured set, and outside seeds 9 and 13, can record greedy, look-back, and the recovery arm chosen by applying the retained silicon class rule to disturbance features extracted from that same log. Until that log exists, a feature-based cross-domain Promote score has insufficient evidence. This plan does not collect the log.",
+  "plan_hypothesis_sha256": "80d9afa55a6cfb2f5a9cfec4c8dc53006004cafef9304473752041b872dfa9c6",
+  "plan_hypothesis_hash_basis": "SHA-256 of plan_hypothesis encoded as UTF-8, with no added newline. The sentence is copied from the frozen plan and is not rewritten here.",
+  "gaps_filled": {
+    "seeds": "The frozen plan leaves test_plan.seed_selected null. Its prose says one new seed. This supplement names three fresh seeds because the execution requires the score to hold on every declared seed and requires at least three seeds that have never been used. Three seeds includes a new seed. It does not change the feature rule, the three required arms, or Promote.",
+    "disturbance_profile": "The frozen plan names the robotics domain and does not name a profile. This supplement names one profile family and the numeric torque schedule the existing fixture plant applies. Those numbers are plant inputs. They are not inputs to the selector.",
+    "effect_size": "The frozen plan says a later run may score Promote(r) = C ∧ P ∧ R ∧ G. It does not state a numeric effect size. It is not a stricter rule than the v2 bar, so this supplement uses that bar.",
+    "feature_thresholds": "The frozen plan says to extract disturbance features from the log and apply the retained silicon class rule. It does not state the numeric cuts. This supplement states those cuts from the committed silicon class definitions, the committed look-back depth, and the committed full-activity torque. No fresh seed was rolled out to choose them."
+  },
+  "from_the_plan": [
+    "hypothesis sentence",
+    "required arms greedy, look-back, and feature-selected",
+    "feature rule: extract disturbance features from logged actions, contact forces, rewards, and intervention flags, and do not copy a hand-written window schedule into the policy",
+    "forbidden seeds 9 and 13",
+    "already used seeds 21, 34, 55, 71, 89, 101, 103, and 107 are not repeated",
+    "Promote(r) = C ∧ P ∧ R ∧ G",
+    "torque limit stays 25 Nm",
+    "no Level 4 writes"
+  ],
+  "from_this_supplement": [
+    "fresh seeds 109, 113, and 127",
+    "profile family lateral-dual-step and the numeric plant schedule",
+    "effect size ΔΦ ≥ 0.005 versus the better fixed arm, or the economy path",
+    "feature thresholds and the one-step causal latency",
+    "which measured signals drive the class cut"
+  ],
+  "seeds": {
+    "fresh": [109, 113, 127],
+    "forbidden_never_touch": [9, 13],
+    "already_used_in_fixtures": [1, 2, 3, 4, 5, 9, 11, 13, 17, 19, 21, 23, 31, 34, 35, 53, 55, 59, 71, 89, 101, 103, 107],
+    "already_used_note": "Taken from seed fields and seed lists under fixtures/ before this file existed. Includes the user-forbidden robotics seeds, the silicon tuning and held-out seeds, the PnR seeds 1 through 5, and the SCP seeds 11 and 19. Seeds 9 and 13 stay untouched. 31 and 35 stay unused because they are protected silicon seeds."
+  },
+  "plant": {
+    "law": "torque-aware-damping",
+    "source": "fixtures/trajectory/isaaclab-controller-prereg.json",
+    "kp_applied": 20,
+    "kd_applied": 1.5,
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged",
+    "lookback_window": 8,
+    "compensation_when_selected": "mean",
+    "steps": 200,
+    "dt_s": 0.02,
+    "correctness_tolerance_m": 0.05
+  },
+  "plant_disturbance": {
+    "family": "lateral-dual-step",
+    "profiles": {
+      "109": "seed-109.lateral-dual-step",
+      "113": "seed-113.lateral-dual-step",
+      "127": "seed-127.lateral-dual-step"
+    },
+    "joint": 1,
+    "noise_scale_nm": 0.04,
+    "impulse_slot": { "start_step": 56, "end_step": 72, "joint": 1, "amplitude_nm": 7 },
+    "extra_holds": [
+      { "start_step": 72, "end_step": 136, "joint": 1, "amplitude_nm": 0.35 },
+      { "start_step": 136, "end_step": 200, "joint": 1, "amplitude_nm": 7 }
+    ],
+    "chirp_amplitude_nm": 0,
+    "chirp_parser_window": { "start_step": 90, "end_step": 180, "joint": 1, "f0_hz": 0.4, "f_slope_hz_per_step": 0.015 },
+    "selector_must_not_read_this_object": true,
+    "why": "The existing fixture integrator already applies a constant impulse slot plus extra constant holds. These amplitudes are the committed 7 Nm full-activity constant and 0.05 times that constant. The selector is not given start_step, end_step, amplitude, or any window name."
+  },
+  "feature_rule": {
+    "source": "Frozen plan feature_rule, applied to the retained v0.3 class table.",
+    "class_table": {
+      "sparse": { "fraction": 0.004, "frames": 8, "silicon_strategy": "hybrid", "recovery": "greedy" },
+      "modest": { "fraction": 0.05, "frames": 8, "silicon_strategy": "hybrid", "recovery": "greedy" },
+      "burst": { "fraction": 1, "frames": 2, "silicon_strategy": "n4-full-scan", "recovery": "look-back" },
+      "sustained": { "fraction": 1, "frames": 8, "silicon_strategy": "hybrid", "recovery": "greedy" }
+    },
+    "class_table_source": "fixtures/capability/adaptive-compute-v03-prediction.json classes, strategy column retained. burst maps to look-back. sparse, modest, and sustained map to greedy. The table is not refit.",
+    "full_activity_nm": 7,
+    "full_activity_basis": "The committed full-activity constant used to scale silicon fraction onto torque. 0.05 times 7 Nm is 0.35 Nm. This supplement does not refit that constant.",
+    "latency_steps": 1,
+    "latency": "The decision for step t uses only completed steps 0 through t-1. Step 0 has an empty history and is sparse, so it is greedy. There is no look-ahead into the current step's torque or into later steps.",
+    "driving_signals": [
+      "residual_peak_nm of the previous completed step",
+      "full_run_steps, the count of consecutive completed steps ending at t-1 whose residual is on the full-activity side of the modest/full cut"
+    ],
+    "extracted_on_every_step_and_not_used_as_the_class_cut": [
+      "contact_force_n",
+      "action_abs_mean_nm",
+      "reward",
+      "tracking_error_m",
+      "intervention_flag"
+    ],
+    "why_residual_is_the_fraction_analogue": "Unexplained torque is inertia times joint acceleration, minus the command, plus viscous damping. In this plant that equals the applied disturbance torque plus the contact torque. It is a measurement. Logged action magnitude is not used as the fraction analogue because the tracking command is large when the disturbance is quiet.",
+    "fraction_hat": "residual_peak_nm / full_activity_nm on the previous completed step. Empty history uses fraction_hat 0.",
+    "sparse_modest_cut": 0.027,
+    "sparse_modest_cut_basis": "Midpoint of silicon fractions 0.004 and 0.05.",
+    "modest_full_cut": 0.525,
+    "modest_full_cut_basis": "Midpoint of silicon fractions 0.05 and 1.",
+    "burst_steps": 16,
+    "burst_steps_basis": "Silicon burst frames 2 times the committed look-back depth 8.",
+    "sustained_steps": 64,
+    "sustained_steps_basis": "Silicon sustained frames 8 times the committed look-back depth 8.",
+    "duration_tie_steps": 40,
+    "duration_rule": "A completed step is full when fraction_hat is greater than or equal to 0.525. full_run_steps counts consecutive full steps at the end of the completed history. If the previous step is not full, the class is sparse when fraction_hat is below 0.027 and modest otherwise, and the recovery is greedy. If the previous step is full and full_run_steps is less than or equal to 40, the class is burst and the recovery is look-back. If full_run_steps is greater than 40, the class is sustained and the recovery is greedy. 40 is the midpoint of 16 and 64. An equal distance picks burst, the shorter class, because the run has not become nearer to 64.",
+    "no_window_labels": "The selector does not read profile names, window names, start_step, end_step, or the ground-truth amplitude schedule."
+  },
+  "baseline": {
+    "arms": ["always-greedy", "always-look-back"],
+    "better_fixed_policy": "Higher Φ, then fewer interventions, then fewer safety stops, then always-greedy. The selector cannot move this choice."
+  },
+  "thresholds": {
+    "phi_effect_min": 0.005,
+    "phi_not_worse_tolerance": 0,
+    "correctness_tolerance_m": 0.05,
+    "C": "On every fresh seed, the feature-selected final distance is at or inside 0.05 m, every sample is finite, and safety_stop_count is 0.",
+    "P": "On every fresh seed, either ΔΦ is at least 0.005 versus the better fixed arm, or the selector has strictly fewer interventions and strictly fewer safety stops than each fixed arm and ΔΦ is at least 0 versus each fixed arm. A selector that uses one recovery on every step, or whose action hash equals either fixed arm, is degenerate and fails P. A fourth-decimal tie does not pass.",
+    "R": "Two measurement builds in one process share one measurement SHA-256, and every declared seed is scored on the declared profile.",
+    "G": "tau_max_nm stays 25. On every fresh seed the selector intervention count and safety_stop count are each less than or equal to each fixed arm. The run writes nothing under src/lib/level4. No production route imports the scorer.",
+    "promote": "Promote(r) = C ∧ P ∧ R ∧ G. RETAINED only when every condition passes. Any failure is REJECTED. These cuts are not revised after the rollouts."
+  },
+  "boundaries": {
+    "acquisition_gate": "LOCKED",
+    "acquisition_met_count": 0,
+    "acquisition_condition_count": 5,
+    "level4_writes": false,
+    "production_wiring": false,
+    "phi": false,
+    "clinical_claims": false,
+    "clinical_sentence": "Clinical validation and privacy safeguards are essential.",
+    "power": "needs real board",
+    "physical_validation": "not yet physically validated",
+    "single_score": false
+  },
+  "evidence_timestamp": "2026-11-30T23:00:00.000Z",
+  "replay_command": "npm run transfer:feature-selected",
+  "check_command": "npm run check:transfer-feature-selected"
+}

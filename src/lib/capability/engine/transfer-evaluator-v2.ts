@@ -72,6 +72,37 @@ function assertConsistent(verdict: TransferVerdict): void {
   if (verdict.promote_satisfied !== promote) throw new Error(`${verdict.id} Promote flag drifted`);
 }
 
+function scoredFeatureVerdict(measured: Evidence["featureSelected"], featureArms: readonly { seed: number }[]): TransferVerdict {
+  if (!measured.present || !measured.conditions || !measured.verdict || !measured.page_statement) {
+    throw new Error("feature-selected fixture is missing its verdict");
+  }
+  for (const seed of measured.seeds) {
+    if (!featureArms.some((feature) => feature.seed === seed.seed)) {
+      throw new Error(`missing feature-selected log for seed ${seed.seed}`);
+    }
+  }
+  const conditions: VerdictCondition[] = (["C", "P", "R", "G"] as const).map((id) => ({
+    id,
+    evaluated: true,
+    pass: measured.conditions![id].pass,
+    reason: measured.conditions![id].reason,
+  }));
+  const verdict = verdictFrom(conditions);
+  if (verdict !== measured.verdict) throw new Error("feature-selected verdict does not match C ∧ P ∧ R ∧ G");
+  const seeds = measured.seeds.map((seed) => seed.seed).join(", ");
+  return {
+    id: "silicon-rule-to-robotics-features",
+    scope: `Feature-based transfer of the retained silicon rule onto robotics. Seeds ${seeds}. The recovery is chosen from the measured residual and the completed full-activity run, at a latency of one step. A hand-written window schedule is not the selector.`,
+    verdict,
+    evaluated: true,
+    conditions,
+    promote_satisfied: promoteOf(conditions),
+    summary: `${featureArms.length} feature-selected logs were measured on seeds ${seeds}. ${measured.page_statement}`,
+    missing_experiment_id: null,
+    family_row_ids: measured.seeds.map((seed) => `robotics-feature-seed-${seed.seed}-vs-baseline`),
+  };
+}
+
 export function evaluateTransferV2(input: {
   evidence: Evidence;
   model: SystemModelResult;
@@ -105,22 +136,29 @@ export function evaluateTransferV2(input: {
     suiteConditions[2]!,
     suiteConditions[3]!,
   ];
-  const featureArms = input.model.features.length;
-  const selectorOnFeatureSeeds = input.model.records.filter((record) => {
-    const observed = record.x_t;
-    const action = record.u_t;
-    if (observed.domain !== "robotics" || action.domain !== "robotics" || action.policy !== "selector") return false;
-    return input.model.features.some((feature) => feature.seed === observed.seed && feature.disturbance_profile === observed.disturbance_profile);
-  });
+  const featureArms = input.model.features.filter((feature) => feature.policy === "feature-selected");
   if (!input.plan.candidates.some((item) => item.id === MISSING_LOG_ID)) {
     throw new Error("ExperimentPlanner did not propose the missing robotics log");
   }
-  const notEvaluated: VerdictCondition[] = (["C", "P", "R", "G"] as const).map((id) => ({
-    id,
-    evaluated: false,
-    pass: null,
-    reason: "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score.",
-  }));
+  const measured = input.evidence.featureSelected;
+  const featureVerdict: TransferVerdict = measured.present && measured.conditions && measured.verdict && measured.page_statement
+    ? scoredFeatureVerdict(measured, featureArms)
+    : {
+        id: "silicon-rule-to-robotics-features",
+        scope: "Feature-based transfer of the retained silicon rule onto robotics. Measured trajectory features are inputs. A hand-written window schedule is not the selector.",
+        verdict: "INSUFFICIENT_EVIDENCE",
+        evaluated: false,
+        conditions: (["C", "P", "R", "G"] as const).map((id) => ({
+          id,
+          evaluated: false,
+          pass: null,
+          reason: "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score.",
+        })),
+        promote_satisfied: null,
+        summary: `${input.model.features.length} measured policy logs were featurized (${featureArms.length} feature-selected arms on those seeds). Promote is not scored. The planner's top test, ${MISSING_LOG_ID}, is the missing experiment. v1's retained schedule test stays a separate result and is not reused as this verdict.`,
+        missing_experiment_id: MISSING_LOG_ID,
+        family_row_ids: [],
+      };
   const v2Fixture = input.graph.results.find((item) => item.id === "transfer-v2");
   const v2Verdict: TransferVerdict | null = v2Fixture
     ? {
@@ -159,15 +197,7 @@ export function evaluateTransferV2(input: {
       family_row_ids: familyIds,
     },
     {
-      id: "silicon-rule-to-robotics-features",
-      scope: "Feature-based transfer of the retained silicon rule onto robotics. Measured trajectory features are inputs. A hand-written window schedule is not the selector.",
-      verdict: "INSUFFICIENT_EVIDENCE",
-      evaluated: false,
-      conditions: notEvaluated,
-      promote_satisfied: null,
-      summary: `${featureArms} measured policy logs were featurized (${selectorOnFeatureSeeds.length} feature-selected arms on those seeds). Promote is not scored. The planner's top test, ${MISSING_LOG_ID}, is the missing experiment. v1's retained schedule test stays a separate result and is not reused as this verdict.`,
-      missing_experiment_id: MISSING_LOG_ID,
-      family_row_ids: [],
+      ...featureVerdict,
     },
     ...(v2Verdict ? [v2Verdict] : []),
   ];
