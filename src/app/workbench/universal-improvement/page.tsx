@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ImprovementMechanism } from "@/components/capability/ImprovementMechanism";
 import SiteHeader from "@/components/SiteHeader";
+import { AdaptiveModelDiscovery } from "@/components/AdaptiveModelDiscovery";
 import { FeatureSelectedTransfer } from "@/components/FeatureSelectedTransfer";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import { SiliconRoboticsTransferV2 } from "@/components/SiliconRoboticsTransferV2";
@@ -208,7 +209,7 @@ export default function UniversalImprovementPage() {
               <h3 className="font-semibold">2. Physical AI</h3>
               <p className="mt-1 text-sm text-zinc-300">Control policies, trajectory optimization, and disturbances.</p>
               <p className="mt-2 text-sm text-zinc-400">
-                The depth-8 pack, the depth-4 follow-up, and the torque-aware controller pack stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine. The v1 silicon-to-robotics test stays in the section below as history. The v2 result follows it. The feature-selected log follows v2.
+                The depth-8 pack, the depth-4 follow-up, and the torque-aware controller pack stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine. Adaptive model discovery is the current robotics comparison and is shown below. The v1 silicon-to-robotics test, the v2 result, and the feature-selected log stay after it as history.
               </p>
               <p className="mt-2 text-sm">
                 <Link href="/workbench/robotics" className={linkClass}>Long-horizon robotics policies</Link>
@@ -232,6 +233,11 @@ export default function UniversalImprovementPage() {
               </p>
             </li>
           </ol>
+          <AdaptiveModelDiscovery tone="dark" variant="full" />
+          <h3 className="text-lg font-semibold">History: silicon-class transfer attempts</h3>
+          <p className="text-sm text-zinc-400">
+            v1 retained a narrow ΔΦ of +0.0001 versus always-look-back. v2 is REJECTED. The feature-selected log is REJECTED. Adaptive model discovery, above, is the current comparison.
+          </p>
           <SiliconRoboticsTransfer tone="dark" variant="full" />
           <SiliconRoboticsTransferV2 tone="dark" variant="full" />
           <FeatureSelectedTransfer tone="dark" variant="full" />

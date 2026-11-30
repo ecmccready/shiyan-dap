@@ -3,7 +3,7 @@
     "automatic_charging": false,
     "clinical_claims": false,
     "clinical_note": "Clinical validation and privacy safeguards are essential.",
-    "general_transfer": "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. That does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
+    "general_transfer": "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. Adaptive model discovery is a separate robotics comparison fit on measured robotics fixtures. Neither settles general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
     "level4_writes": false,
     "m1_m5_unchanged": true,
     "phi": false,
@@ -2417,6 +2417,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        },
+        {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
           "pointer": "",
           "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
@@ -2531,6 +2536,11 @@
           "path": "fixtures/capability/adaptive-compute-v03.json",
           "pointer": "",
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        },
+        {
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
         },
         {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
@@ -2649,6 +2659,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        },
+        {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
           "pointer": "",
           "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
@@ -2763,6 +2778,11 @@
           "path": "fixtures/capability/adaptive-compute-v03.json",
           "pointer": "",
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        },
+        {
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
         },
         {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
@@ -2954,6 +2974,19 @@
         "claim": "Look-back depth alone beats greedy on the lateral-impulse-then-chirp packs.",
         "dependencies": [],
         "id": "principle-lookback-depth",
+        "kind": "principle",
+        "status": "unsupported"
+      },
+      {
+        "applicability": "The learned selector did not leave always-look-back, so this run does not show an adaptive advantage. This does not settle a live Isaac Lab run, physical hardware, or a general claim across domains. Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region. The fresh rollout did not resolve it. Abstention rate 0.489167. The selector fell back to look-back often enough that it matches always-look-back. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Verdict INSUFFICIENT_EVIDENCE. The learned selector is the current robotics comparison. Earlier transfers stay history. This claim stays unsupported unless Promote passes.",
+        "backing_result_ids": [
+          "adaptive-model-discovery"
+        ],
+        "claim": "Greedy can replace look-back in a low-residual region without a Φ or correctness loss.",
+        "dependencies": [
+          "adaptive-model-discovery"
+        ],
+        "id": "principle-low-residual-greedy",
         "kind": "principle",
         "status": "unsupported"
       }
@@ -3281,6 +3314,48 @@
         "promote_satisfied": false,
         "reusable_when": "This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
         "title": "Feature-selected silicon-to-robotics log"
+      },
+      {
+        "conditions": [
+          {
+            "evaluated": true,
+            "id": "C",
+            "pass": true,
+            "reason": "On every fresh seed and profile the learned selector is finite and the final distance is within 0.05 m."
+          },
+          {
+            "evaluated": true,
+            "id": "P",
+            "pass": false,
+            "reason": "P is not met. The selector matches always-look-back, so there is no Φ gain and no compute advantage."
+          },
+          {
+            "evaluated": true,
+            "id": "R",
+            "pass": true,
+            "reason": "Two measurement builds share one measurement hash, and every declared seed ran on both profiles."
+          },
+          {
+            "evaluated": true,
+            "id": "G",
+            "pass": true,
+            "reason": "Safety stops and interventions are not higher than always-look-back on any seed or profile. The torque limit stays 25 Nm. Level 4 is unchanged. No production route imports this module."
+          }
+        ],
+        "dependencies": [
+          "transfer-v1",
+          "transfer-v2",
+          "transfer-feature-selected"
+        ],
+        "disposition": "INSUFFICIENT_EVIDENCE",
+        "domain": "robotics",
+        "fixture_path": "fixtures/capability/adaptive-model-discovery-v1.json",
+        "fixture_sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1",
+        "id": "adaptive-model-discovery",
+        "kind": "result",
+        "promote_satisfied": false,
+        "reusable_when": "The learned selector did not leave always-look-back, so this run does not show an adaptive advantage. This does not settle a live Isaac Lab run, physical hardware, or a general claim across domains. Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region. The fresh rollout did not resolve it. Abstention rate 0.489167. The selector fell back to look-back often enough that it matches always-look-back. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Verdict INSUFFICIENT_EVIDENCE. The learned selector is the current robotics comparison. Earlier transfers stay history.",
+        "title": "Adaptive model discovery"
       }
     ],
     "v2": {
@@ -6870,6 +6945,10 @@
       "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
     },
     {
+      "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+      "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+    },
+    {
       "path": "fixtures/capability/transfer-feature-selected-v1.json",
       "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
     },
@@ -6944,7 +7023,7 @@
   ],
   "research_badge": "MINIMAL READ-ONLY RESEARCH IMPLEMENTATION",
   "research_status": "minimal read-only research implementation",
-  "snapshot_sha256": "b8a58509216296d975841109e7c4fd43506bb652bafe289b334b6c6148a93660",
+  "snapshot_sha256": "9eb8c33da96db27279b6cb4bc5e42d2c1b49ee50771c59a863d463970510a6db",
   "verdicts": [
     {
       "conditions": [

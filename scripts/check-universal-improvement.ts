@@ -130,6 +130,8 @@ const surfaces = [
   typesFile,
   "src/app/page.tsx",
   "src/app/workbench/compute-proof/page.tsx",
+  "src/components/AdaptiveModelDiscovery.tsx",
+  "src/app/workbench/robotics/page.tsx",
   "README.md",
   "src/lib/domains/groups.ts",
   "src/components/SiteHeader.tsx",

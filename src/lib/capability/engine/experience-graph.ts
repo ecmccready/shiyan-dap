@@ -28,7 +28,7 @@ export type ResultNode = {
   readonly kind: "result";
   readonly title: string;
   readonly domain: "silicon" | "robotics" | "silicon-to-robotics";
-  readonly disposition: "RETAINED" | "REJECTED";
+  readonly disposition: "RETAINED" | "REJECTED" | "INSUFFICIENT_EVIDENCE";
   readonly fixture_path: string;
   readonly fixture_sha256: string;
   readonly dependencies: readonly string[];
@@ -205,6 +205,30 @@ function featureNode(evidence: Evidence): ResultNode | null {
   };
 }
 
+function discoveryNode(evidence: Evidence): ResultNode | null {
+  const fixture = evidence.discovery;
+  if (!fixture.present || !fixture.sha256 || !fixture.verdict || !fixture.conditions || !fixture.page_statement || !fixture.settles || !fixture.does_not_settle || !fixture.remaining_uncertainty) return null;
+  const conditions = (["C", "P", "R", "G"] as const).map((id) => reading(id, fixture.conditions![id].pass, fixture.conditions![id].reason));
+  const promote = satisfied(conditions);
+  if ((fixture.verdict === "RETAINED") !== promote) throw new Error("adaptive discovery Promote does not match its verdict");
+  if (fixture.verdict === "INSUFFICIENT_EVIDENCE" && fixture.degenerate !== true) {
+    throw new Error("insufficient evidence requires an explicit degeneracy report");
+  }
+  return {
+    id: "adaptive-model-discovery",
+    kind: "result",
+    title: "Adaptive model discovery",
+    domain: "robotics",
+    disposition: fixture.verdict,
+    fixture_path: fixture.path,
+    fixture_sha256: fixture.sha256,
+    dependencies: ["transfer-v1", "transfer-v2", "transfer-feature-selected"],
+    reusable_when: `${fixture.settles} ${fixture.does_not_settle} ${fixture.remaining_uncertainty} ${fixture.page_statement}`,
+    conditions,
+    promote_satisfied: promote,
+  };
+}
+
 function transferV2Node(evidence: Evidence): ResultNode | null {
   const fixture = evidence.v2;
   if (!fixture.present || !fixture.sha256 || !fixture.verdict || !fixture.conditions || !fixture.page_statement || !fixture.v1_evidence_relation_reason) return null;
@@ -237,6 +261,7 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
   if (evidence.v03.v02_verdict !== evidence.v02.verdict) throw new Error("v03 history does not match the v02 fixture verdict");
   const v2Node = transferV2Node(evidence);
   const selectedNode = featureNode(evidence);
+  const discovery = discoveryNode(evidence);
   const results = [
     siliconV02(evidence),
     siliconV03(evidence, rows),
@@ -246,6 +271,7 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
     transferNode(evidence),
     ...(v2Node ? [v2Node] : []),
     ...(selectedNode ? [selectedNode] : []),
+    ...(discovery ? [discovery] : []),
   ];
   for (const result of results) {
     if (result.disposition === "RETAINED" && !result.promote_satisfied) throw new Error(`${result.id} is RETAINED without Promote`);
@@ -312,6 +338,15 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       [],
       false,
     ),
+    ...(discovery
+      ? [principle(
+        "principle-low-residual-greedy",
+        "Greedy can replace look-back in a low-residual region without a Φ or correctness loss.",
+        `${discovery.reusable_when} This claim stays unsupported unless Promote passes.`,
+        ["adaptive-model-discovery"],
+        false,
+      )]
+      : []),
   ];
   const gatePack = evidence.packs[0]!;
   return {

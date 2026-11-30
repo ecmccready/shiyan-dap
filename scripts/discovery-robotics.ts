@@ -411,6 +411,26 @@ function planShaOf(text: string): string {
   return String(recorded);
 }
 
+export function buildDiscoveryFixture(): { text: string; fixture_sha256: string; verdict: string; logs: { path: string; text: string }[] } {
+  if (!existsSync(join(root, PLAN_PATH))) throw new Error("frozen plan is missing. Run with --freeze and commit it first.");
+  const planText = read(PLAN_PATH);
+  const head = git(["show", `HEAD:${PLAN_PATH}`]);
+  if (head.status !== 0 || head.stdout !== planText) throw new Error("commit the frozen plan before any fresh rollout");
+  const fitted = fit();
+  const plan = JSON.parse(planText) as Record<string, unknown>;
+  const planSha = planShaOf(planText);
+  const parameters = parametersFromPlan(plan);
+  if (hashParameters(parameters) !== fitted.model_sha256 || plan.model_sha256 !== fitted.model_sha256) {
+    throw new Error("refit hash does not match the frozen plan");
+  }
+  const planCommit = git(["log", "-1", "--format=%H", "--", PLAN_PATH]).stdout.trim();
+  const seeds = (plan.seeds as { fresh: number[] }).fresh;
+  const measured = runRollout(fitted, parameters, seeds);
+  const report = score(measured.cells, fitted, planSha, planCommit, measured.measurement, measured.replayMatch);
+  const sealed = sealFixture(report);
+  return { text: sealed.text, fixture_sha256: sealed.fixture_sha256, verdict: report.verdict, logs: measured.logs };
+}
+
 function isDirectRun(): boolean {
   const entry = process.argv[1]?.replaceAll("\\", "/") ?? "";
   return entry.endsWith("/scripts/discovery-robotics.ts");
@@ -443,34 +463,22 @@ if (isDirectRun()) {
     writeFileSync(join(root, PLAN_PATH), sealed.text);
     console.log(JSON.stringify({ wrote: PLAN_PATH, plan_sha256: sealed.hash, model_sha256: fitted.model_sha256, seeds, targeted_id: fitted.targeted_id }, null, 2));
   } else {
-    if (!existsSync(join(root, PLAN_PATH))) throw new Error("frozen plan is missing. Run with --freeze and commit it first.");
-    const planText = read(PLAN_PATH);
-    const head = git(["show", `HEAD:${PLAN_PATH}`]);
-    if (head.status !== 0 || head.stdout !== planText) throw new Error("commit the frozen plan before any fresh rollout");
-    const plan = JSON.parse(planText) as Record<string, unknown>;
-    const planSha = planShaOf(planText);
-    const parameters = parametersFromPlan(plan);
-    if (hashParameters(parameters) !== fitted.model_sha256 || plan.model_sha256 !== fitted.model_sha256) {
-      throw new Error("refit hash does not match the frozen plan");
-    }
-    const planCommit = git(["log", "-1", "--format=%H", "--", PLAN_PATH]).stdout.trim();
-    const seeds = (plan.seeds as { fresh: number[] }).fresh;
-    const measured = runRollout(fitted, parameters, seeds);
-    const report = score(measured.cells, fitted, planSha, planCommit, measured.measurement, measured.replayMatch);
-    const sealed = sealFixture(report);
-    for (const log of measured.logs) writeFileSync(join(root, log.path), log.text);
-    writeFileSync(join(root, FIXTURE_PATH), sealed.text);
+    const built = buildDiscoveryFixture();
+    for (const log of built.logs) writeFileSync(join(root, log.path), log.text);
+    writeFileSync(join(root, FIXTURE_PATH), built.text);
+    const parsed = JSON.parse(built.text) as { verdict: string; degenerate: boolean; abstention_rate: number; fixture_sha256: string; plan_sha256: string; plan_commit: string; model_sha256: string; measurement_sha256: string; conditions: unknown };
     console.log(JSON.stringify({
       wrote: FIXTURE_PATH,
-      verdict: report.verdict,
-      degenerate: report.degenerate,
-      abstention_rate: report.abstention_rate,
-      fixture_sha256: sealed.fixture_sha256,
-      plan_sha256: planSha,
-      plan_commit: planCommit,
-      model_sha256: fitted.model_sha256,
-      measurement_sha256: measured.measurement,
-      conditions: report.conditions,
+      logs: built.logs.map((log) => log.path),
+      verdict: parsed.verdict,
+      degenerate: parsed.degenerate,
+      abstention_rate: parsed.abstention_rate,
+      fixture_sha256: parsed.fixture_sha256,
+      plan_sha256: parsed.plan_sha256,
+      plan_commit: parsed.plan_commit,
+      model_sha256: parsed.model_sha256,
+      measurement_sha256: parsed.measurement_sha256,
+      conditions: parsed.conditions,
     }, null, 2));
   }
 }
