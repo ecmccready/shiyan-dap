@@ -164,7 +164,7 @@ function readPrereg(text: string): FrozenPrereg {
   }
   if (!isRecord(value.disturbance_profiles) || value.disturbance_profiles.family !== FAMILY) throw new Error("profile family drifted");
   if (!isRecord(value.mapping) || !Array.isArray(value.mapping.windows)) throw new Error("mapping windows are missing");
-  const windows = value.mapping.windows.map((row) => {
+  const windows: WindowRow[] = value.mapping.windows.map((row): WindowRow => {
     if (!isRecord(row)) throw new Error("window must be an object");
     const recovery = row.recovery;
     if (recovery !== "greedy" && recovery !== "look-back") throw new Error("window recovery must be greedy or look-back");
@@ -191,9 +191,12 @@ function readPrereg(text: string): FrozenPrereg {
     throw new Error("prereg proof notes are missing");
   }
   if (!isRecord(value.evidence_relation_text)) throw new Error("evidence relation text is missing");
-  for (const key of ["STRENGTHENS", "WEAKENS", "LEAVES UNCHANGED"] as const) {
-    if (typeof value.evidence_relation_text[key] !== "string") throw new Error(`relation text ${key} is missing`);
-  }
+  const relationSource = value.evidence_relation_text;
+  const relationText = (key: "STRENGTHENS" | "WEAKENS" | "LEAVES UNCHANGED"): string => {
+    const sentence = relationSource[key];
+    if (typeof sentence !== "string") throw new Error(`relation text ${key} is missing`);
+    return sentence;
+  };
   if (value.evidence_timestamp !== EVIDENCE_TIMESTAMP) throw new Error("evidence timestamp drifted");
   return {
     hypothesis: HYPOTHESIS,
@@ -213,9 +216,9 @@ function readPrereg(text: string): FrozenPrereg {
     statements: { RETAINED: value.statements.RETAINED, REJECTED: value.statements.REJECTED },
     proof_notes: { RETAINED: value.proof_notes.RETAINED, REJECTED: value.proof_notes.REJECTED },
     relation_text: {
-      STRENGTHENS: value.evidence_relation_text.STRENGTHENS,
-      WEAKENS: value.evidence_relation_text.WEAKENS,
-      "LEAVES UNCHANGED": value.evidence_relation_text["LEAVES UNCHANGED"],
+      STRENGTHENS: relationText("STRENGTHENS"),
+      WEAKENS: relationText("WEAKENS"),
+      "LEAVES UNCHANGED": relationText("LEAVES UNCHANGED"),
     },
     evidence_timestamp: EVIDENCE_TIMESTAMP,
     raw: value,
