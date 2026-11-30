@@ -29,6 +29,18 @@ import { ISAACLAB_FIXTURE_LABEL } from "../src/lib/trajectory/labels";
 import { renderIsaacDiagnosis } from "../src/lib/trajectory/isaaclab-diagnosis";
 import { buildIsaacFollowup, decideFollowupSeed, followupModuleSource, parseIsaacFollowupPrereg } from "../src/lib/trajectory/isaaclab-followup";
 import {
+  buildIsaacController,
+  controllerModuleSource,
+  decideControllerSeed,
+  parseIsaacControllerPrereg,
+  renderIsaacControllerResult,
+} from "../src/lib/trajectory/isaaclab-controller";
+import {
+  ISAAC_CONTROLLER_EVIDENCE_JSON,
+  ISAAC_CONTROLLER_EVIDENCE_SHA256,
+  ISAAC_CONTROLLER_PREREG_TEXT,
+} from "../src/lib/trajectory/isaaclab-controller-text";
+import {
   ISAAC_FOLLOWUP_EVIDENCE_JSON,
   ISAAC_FOLLOWUP_EVIDENCE_SHA256,
   ISAAC_FOLLOWUP_PREREG_TEXT,
@@ -90,9 +102,11 @@ const pkg = JSON.parse(read("package.json")) as { scripts?: Record<string, strin
 check("package script is wired", pkg.scripts?.["check:isaaclab-robotics"]?.includes("scripts/check-isaaclab-robotics.ts") === true);
 check("regenerate script is wired", pkg.scripts?.["isaaclab:evidence"]?.includes("scripts/isaaclab-evidence.ts") === true);
 check("follow-up regenerate script is wired", pkg.scripts?.["isaaclab:followup"]?.includes("scripts/isaaclab-followup-evidence.ts") === true);
+check("controller regenerate script is wired", pkg.scripts?.["isaaclab:controller"]?.includes("scripts/isaaclab-controller-evidence.ts") === true);
 
 const readme = read("README.md");
 check("readme names the check and the limitation", readme.includes("npm run check:isaaclab-robotics") && readme.includes(ISAACLAB_FIXTURE_LABEL));
+check("readme names the controller regeneration", readme.includes("npm run isaaclab:controller") && readme.includes("docs/isaaclab-controller-result.md"));
 const pages = [
   "src/app/workbench/robotics/page.tsx",
   "src/app/workbench/robotics/value/page.tsx",
@@ -103,6 +117,7 @@ const pages = [
 check("pages render the fixture label", pages.every((rel) => read(rel).includes("ISAACLAB_FIXTURE_LABEL")));
 check("journey keeps the schema examples", read("src/app/workbench/journey/page.tsx").includes("EXAMPLE_GENERIC_JSONL") && read("src/app/workbench/journey/page.tsx").includes("EvidencePack"));
 check("robotics and journey keep the depth-8 history and show the follow-up", ["src/app/workbench/robotics/page.tsx", "src/app/workbench/journey/page.tsx"].every((rel) => read(rel).includes("Depth-8 history") && read(rel).includes("IsaacFollowupSection") && read(rel).includes("ISAACLAB_FIXTURE_LABEL")));
+check("robotics and journey show the controller result", ["src/app/workbench/robotics/page.tsx", "src/app/workbench/journey/page.tsx"].every((rel) => read(rel).includes("IsaacControllerSection") && read(rel).includes("ISAACLAB_FIXTURE_LABEL")));
 check("value page still marks the schema example", read("src/app/workbench/robotics/value/page.tsx").includes("AWAITING_REAL_LOGS"));
 const shown = pages.map(read).join("\n") + read("src/components/IsaacFixtureCard.tsx");
 check("pages do not say the gate is unlocked", !/gate is unlocked/i.test(shown) && !shown.includes("status_line: \"OPEN\""));
@@ -186,6 +201,46 @@ const failMtbi = decideFollowupSeed({ delta_phi: 0.01, look_correct: true, look_
 check("follow-up rule passes a correct zero-zero tie only with positive ΔΦ", passBothZero.passes && !failIncorrect.passes && !failNegative.passes);
 check("follow-up rule requires the intervention ranking", !failMoreInterventions.passes && passMtbi.passes && !failMtbi.passes);
 
+const legacyExplicit = simulateIsaacFixture(prereg, { mode: "mean" }, { mode: "legacy-pd" });
+check("explicit legacy law matches the default rollout", legacyExplicit.lerobot === artifacts.lerobot && legacyExplicit.isaacStyle === artifacts.isaacStyle);
+const controllerText = read("fixtures/trajectory/isaaclab-controller-prereg.json");
+const controllerHash = sha256Text(controllerText);
+const controllerParsed = parseIsaacControllerPrereg(JSON.parse(controllerText) as unknown, prereg);
+check("controller prereg locks torque-aware damping before results", controllerParsed.candidate_name === "torque-aware-damping-critical" && controllerParsed.replication.lookback_window === 8 && controllerParsed.replication.tau_max_nm === 25 && controllerParsed.replication.kp === 50 && controllerParsed.replication.kd === 5);
+check("controller confirmation seed is 55 and is not a used or held-out seed", controllerParsed.confirmation.length === 1 && controllerParsed.confirmation[0]!.seed === 55 && ![9, 13, 21, 34].includes(controllerParsed.confirmation[0]!.seed));
+check("controller keeps the depth-8 disturbance schedule and the 25 Nm limit", JSON.stringify(controllerParsed.replication.impulse) === JSON.stringify(prereg.impulse) && JSON.stringify(controllerParsed.replication.chirp) === JSON.stringify(prereg.chirp) && controllerParsed.replication.tau_max_nm === prereg.tau_max_nm);
+check("controller prereg embeds no measured verdict", !JSON.stringify(JSON.parse(controllerText)).includes("\"verdict\"") && !JSON.stringify(JSON.parse(controllerText)).includes("\"delta_phi\""));
+const controllerBuilt = buildIsaacController(controllerText, preregText);
+check("controller evidence matches regeneration", controllerBuilt.evidenceText === read("fixtures/trajectory/isaaclab-controller-evidence.json"));
+check("controller sidecar matches regeneration", `${controllerBuilt.evidenceSha256}\n` === read("fixtures/trajectory/isaaclab-controller-evidence.sha256"));
+check("controller prereg hash is inside the evidence before the pack is hashed", controllerBuilt.evidence.hashes.prereg_sha256 === controllerHash && controllerBuilt.evidenceText.includes(controllerHash) && sha256Text(controllerBuilt.evidenceText) === controllerBuilt.evidenceSha256);
+check("embedded controller pack matches the files", ISAAC_CONTROLLER_PREREG_TEXT === controllerText && ISAAC_CONTROLLER_EVIDENCE_JSON === controllerBuilt.evidenceText && ISAAC_CONTROLLER_EVIDENCE_SHA256 === controllerBuilt.evidenceSha256);
+check("controller module source matches", controllerModuleSource(controllerText, controllerBuilt.evidenceText, controllerBuilt.evidenceSha256) === read("src/lib/trajectory/isaaclab-controller-text.ts"));
+for (const log of controllerBuilt.logs) {
+  const stem = log.role === "undisturbed" ? "isaaclab-controller-undisturbed" : `isaaclab-controller-seed${log.seed}`;
+  check(`controller ${log.role} ${log.seed} lerobot matches`, log.lerobot === read(`fixtures/trajectory/${stem}.lerobot.jsonl`));
+  check(`controller ${log.role} ${log.seed} isaac-style matches`, log.isaacStyle === read(`fixtures/trajectory/${stem}.isaac.jsonl`));
+}
+const controllerConfirmation = controllerBuilt.evidence.seeds.find((seed) => seed.role === "confirmation");
+const controllerReplication = controllerBuilt.evidence.seeds.find((seed) => seed.role === "replication");
+check("controller confirmation seed is 55 and replication is 21", controllerConfirmation?.seed === 55 && controllerReplication?.seed === 21 && controllerConfirmation.disturbance_profile === "seed-55.lateral-impulse-then-chirp");
+check("controller gate stays locked at zero", controllerBuilt.evidence.gate.locked === true && controllerBuilt.evidence.gate.status_line === "LOCKED" && controllerBuilt.evidence.gate.met_count === 0 && controllerBuilt.evidence.gate.condition_count === 5);
+check("controller verdict matches the locked reasons", (controllerBuilt.evidence.verdict === "RETAINED") === (controllerBuilt.evidence.reasons.length === 0) && controllerBuilt.evidence.retention_requires_every_seed === true);
+check("controller label is the fixture limitation", controllerBuilt.evidence.label === ISAACLAB_FIXTURE_LABEL && controllerBuilt.evidence.live_isaac_lab_run === false && controllerBuilt.evidence.synthetic === true);
+check("controller torque limit stays 25 Nm", controllerBuilt.evidence.controller.tau_max_nm === 25 && controllerBuilt.evidence.controller.tau_max_status === "unchanged" && controllerBuilt.evidence.controller.kp_applied === 20 && controllerBuilt.evidence.controller.kd_applied === 1.5);
+check("controller result document matches regeneration", renderIsaacControllerResult(controllerText, preregText) === read("docs/isaaclab-controller-result.md"));
+const controllerPreregCommit = git(["log", "-1", "--format=%H", "--", "fixtures/trajectory/isaaclab-controller-prereg.json"]).stdout.trim();
+const controllerEvidenceCommit = git(["log", "-1", "--format=%H", "--", "fixtures/trajectory/isaaclab-controller-evidence.json"]).stdout.trim();
+check(
+  "controller prereg commit precedes the controller evidence commit",
+  controllerPreregCommit.length === 40 && controllerEvidenceCommit.length === 40 && controllerPreregCommit !== controllerEvidenceCommit && git(["merge-base", "--is-ancestor", controllerPreregCommit, controllerEvidenceCommit]).status === 0,
+  `prereg ${controllerPreregCommit} evidence ${controllerEvidenceCommit}`,
+);
+const controllerPass = decideControllerSeed({ delta_phi: 0.01, look_correct: true, look_interventions: 0, greedy_interventions: 0, look_mtbi_seconds: null, greedy_mtbi_seconds: null });
+const controllerNegative = decideControllerSeed({ delta_phi: -0.01, look_correct: true, look_interventions: 0, greedy_interventions: 1, look_mtbi_seconds: null, greedy_mtbi_seconds: 1 });
+const controllerStrict = decideControllerSeed({ delta_phi: 0.01, look_correct: true, look_interventions: 0, greedy_interventions: 1, look_mtbi_seconds: null, greedy_mtbi_seconds: 1 });
+check("controller rule requires positive ΔΦ even after an intervention win", controllerPass.passes && !controllerNegative.passes && controllerNegative.end_to_end_beats_baseline && controllerStrict.passes);
+
 const banned = new RegExp("\\b" + ["l", "a", "y", "e", "r"].join("") + "\\b", "i");
 const scanned = [
   "src/lib/trajectory/isaaclab.ts",
@@ -195,15 +250,22 @@ const scanned = [
   "src/lib/trajectory/isaaclab-diagnosis.ts",
   "src/lib/trajectory/isaaclab-followup.ts",
   "src/lib/trajectory/isaaclab-followup-load.ts",
+  "src/lib/trajectory/isaaclab-controller.ts",
+  "src/lib/trajectory/isaaclab-controller-load.ts",
+  "src/lib/trajectory/isaaclab-controller-text.ts",
   "src/components/IsaacFixtureCard.tsx",
   "src/components/IsaacFollowupSection.tsx",
+  "src/components/IsaacControllerSection.tsx",
   "docs/isaaclab-adapter.md",
   "docs/isaaclab-lookback-diagnosis.md",
+  "docs/isaaclab-controller-result.md",
   "fixtures/trajectory/isaaclab-followup-prereg.json",
+  "fixtures/trajectory/isaaclab-controller-prereg.json",
   "scripts/isaaclab-to-jsonl.py",
   "scripts/isaaclab-evidence.ts",
   "scripts/isaaclab-diagnosis.ts",
   "scripts/isaaclab-followup-evidence.ts",
+  "scripts/isaaclab-controller-evidence.ts",
   "scripts/check-isaaclab-robotics.ts",
   ...pages,
 ];

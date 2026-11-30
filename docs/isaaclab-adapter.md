@@ -72,6 +72,10 @@ The retention rule is labeled **computational domain → physical domain**. It c
 
 `fixtures/trajectory/isaaclab-followup-prereg.json` names mean look-back depth 4 before the measurement. The depth-8 prereg is not overwritten. Confirmation seed 34 was not used in the diagnosis. Seeds 9 and 13 are not used. The disturbance amplitudes and schedule are the same family. `npm run isaaclab:followup` regenerates the logs, `fixtures/trajectory/isaaclab-followup-evidence.json`, and its SHA-256 sidecar. The diagnosis is `docs/isaaclab-lookback-diagnosis.md`. The acquisition gate stays locked.
 
+## Torque-aware damping
+
+`fixtures/trajectory/isaaclab-controller-prereg.json` names candidate `torque-aware-damping-critical` before the measurement. The depth-8 and depth-4 preregs are not overwritten. Confirmation seed 55 was not used to choose the gains. Seeds 9, 13, 21, and 34 were not tuning seeds. Seed 34 is not reused. The impulse and chirp schedule are unchanged. The declared torque limit stays 25 Nm. The legacy PD remains the default simulator law, so the earlier packs still regenerate. `npm run isaaclab:controller` regenerates the logs, `fixtures/trajectory/isaaclab-controller-evidence.json`, and its SHA-256 sidecar. The result is `docs/isaaclab-controller-result.md`. The acquisition gate stays locked.
+
 ## Acquisition gate
 
 The fixture does not unlock the gate. It is synthetic, so it does not meet Non-synthetic source observations. Reproducible improvement against a declared baseline requires a real committed log, so the paired fixture run leaves that condition unmet. Independent review, measured customer outcome, and owner authorization are not supplied by the rollout.
