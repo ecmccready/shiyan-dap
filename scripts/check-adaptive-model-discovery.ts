@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { hashParameters, selectAdaptiveRecovery, type ModelParameters, type ObservedStep } from "../src/lib/capability/engine/adaptive-model-discovery";
 import { verifyFreezeBeforeResults } from "../src/lib/capability/engine/experiment-planner";
+import { buildRegistry } from "../src/lib/capability/engine/candidate-model-registry";
 import { buildDiscoveryFixture, logPath } from "./discovery-robotics";
 
 const root = resolve(join(import.meta.dirname, ".."));
@@ -33,6 +34,17 @@ function firstAdd(rel: string): string | null {
   return lines[lines.length - 1] ?? null;
 }
 
+const siliconAdapter = read("src/lib/capability/engine/adapters/silicon-adapter.ts");
+const roboticsAdapter = read("src/lib/capability/engine/adapters/robotics-adapter.ts");
+check("chip adapter does not import the robotics adapter or robotics fixtures",
+  !siliconAdapter.includes("robotics-adapter")
+  && !siliconAdapter.includes("fixtures/trajectory")
+  && !siliconAdapter.includes("look-back")
+  && !siliconAdapter.includes("isaaclab"));
+const roboticsImports = roboticsAdapter.split("\n").filter((line) => line.trim().startsWith("import"));
+check("robotics adapter does not import the chip adapter or a class-table fixture",
+  roboticsImports.every((line) => !line.includes("silicon-adapter") && !line.includes("feature-selector") && !line.includes("adaptive-compute"))
+  && !roboticsAdapter.includes("n4-full-scan"));
 const moduleText = read("src/lib/capability/engine/adaptive-model-discovery.ts");
 check("module does not import the silicon recovery selector", !moduleText.includes("feature-selector") && !moduleText.includes("selectRecoveryFromMeasuredFeatures"));
 check("module does not hard-code a silicon class policy map", !/n4-full-scan|silicon_class|silicon_strategy/.test(moduleText));
@@ -121,7 +133,7 @@ function walk(rel: string): string[] {
   }
   return out;
 }
-const importPattern = /from\s+["'][^"']*adaptive-model-discovery["']|import\s*\(\s*["'][^"']*adaptive-model-discovery["']/;
+const importPattern = /from\s+["'][^"']*(adaptive-model-discovery|candidate-model-registry|silicon-adapter|robotics-adapter)["']|import\s*\(\s*["'][^"']*(adaptive-model-discovery|candidate-model-registry|silicon-adapter|robotics-adapter)["']/;
 const importers: string[] = [];
 for (const rel of [...walk("src/app"), ...walk("src/lib/level4")]) {
   if (!/\.(ts|tsx|js|jsx)$/.test(rel)) continue;
@@ -154,6 +166,15 @@ check("forbidden tier word is absent", tierHits.length === 0, tierHits.join(", "
 const pkg = JSON.parse(read("package.json")) as { scripts?: Record<string, string> };
 check("discovery:robotics is wired", pkg.scripts?.["discovery:robotics"]?.includes("scripts/discovery-robotics.ts") === true);
 check("check:adaptive-model-discovery is wired", pkg.scripts?.["check:adaptive-model-discovery"]?.includes("scripts/check-adaptive-model-discovery.ts") === true);
+const registryBuilt = buildRegistry(root);
+const registryOnDisk = read("fixtures/capability/candidate-model-registry.json");
+check("candidate registry matches the recomputation", registryBuilt.text === registryOnDisk);
+const registry = JSON.parse(registryOnDisk) as { registry_sha256: string; models: { domain: string; verdict: string; model_hash: string }[] };
+check("registry seal matches", registry.registry_sha256 === registryBuilt.registry_sha256 && registry.registry_sha256.length === 64);
+check("registry keeps the promoted chip model and the robotics milestone",
+  registry.models.some((model) => model.domain === "silicon" && model.verdict === "PROMOTED" && model.model_hash === plan.model_sha256) === false
+  && registry.models.some((model) => model.domain === "silicon" && model.verdict === "PROMOTED")
+  && registry.models.some((model) => model.domain === "robotics" && model.verdict === report.verdict && model.model_hash === plan.model_sha256));
 
 if (failed) process.exit(1);
 console.log(`PASS check-adaptive-model-discovery (${n} checks)`);

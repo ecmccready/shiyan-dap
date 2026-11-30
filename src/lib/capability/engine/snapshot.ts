@@ -204,6 +204,23 @@ export function buildSnapshot(root: string): { body: Record<string, unknown>; te
       experiment: feature.experiment,
       traces: feature.traces,
     })),
+    candidate_registry: evidence.registry.present
+      ? {
+          path: evidence.registry.path,
+          sha256: evidence.registry.sha256,
+          silicon_verdict: evidence.registry.silicon_verdict,
+          robotics_verdict: evidence.registry.robotics_verdict,
+          silicon_model_hash: evidence.registry.silicon_model_hash,
+          robotics_model_hash: evidence.registry.robotics_model_hash,
+          seal_sha256: evidence.registry.seal_sha256,
+          note: "Candidate models stay separate by domain. Chip state is not robot state. Hashes are the values frozen before held-out evaluation.",
+        }
+      : {
+          path: evidence.registry.path,
+          sha256: null,
+          present: false,
+          note: "The candidate registry file is not in this tree.",
+        },
     provenance_files: Object.keys(evidence.files).sort().map((path) => ({ path, sha256: evidence.files[path] })),
   };
   const traces: NumberTrace[] = [];

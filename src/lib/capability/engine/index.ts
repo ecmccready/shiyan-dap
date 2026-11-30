@@ -10,3 +10,6 @@ export { experimentPlanner, buildPlanBody, freezePlan, readFrozenPlan, verifyFre
 export { experienceGraph, buildExperienceGraph } from "./experience-graph";
 export { transferEvaluatorV2, evaluateTransferV2 } from "./transfer-evaluator-v2";
 export { buildSnapshot, bareNumbersOutsideTraces } from "./snapshot";
+export { discoverSilicon } from "./adapters/silicon-adapter";
+export { runDiscovery, observe, discover, predict, experiment, retainOrReject } from "./adaptive-model-discovery";
+export { REGISTRY_PATH, buildRegistry } from "./candidate-model-registry";

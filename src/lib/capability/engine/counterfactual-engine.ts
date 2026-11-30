@@ -196,6 +196,29 @@ export function buildCounterfactuals(evidence: Evidence): CounterfactualRow[] {
     }
   }
 
+  if (evidence.discovery.present && evidence.discovery.sha256) {
+    for (const cell of evidence.discovery.cells) {
+      const pairs = [
+        ["look-back", cell.delta_phi_vs_look_back, `cells.${cell.index}.learned_selector.delta_phi_vs_look_back`],
+        ["greedy", cell.delta_phi_vs_greedy, `cells.${cell.index}.learned_selector.delta_phi_vs_greedy`],
+      ] as const;
+      for (const [label, value, pointer] of pairs) {
+        rows.push({
+          id: `discovery-robotics-seed-${cell.seed}-${cell.family}-vs-${label}`,
+          domain: "robotics",
+          intervention: "learned residual-bin selector",
+          baseline: label,
+          metric: "phi",
+          value_definition: ROBOTICS_VALUE,
+          predicted: absentPrediction(evidence, evidence.discovery.path, "targeted_uncertainty", "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds."),
+          measured: identity(evidence, evidence.discovery.path, pointer, value, "phi", "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction."),
+          predicted_strategy: null,
+          measured_note: `MEASURED ΔΦ for discovery seed ${cell.seed} ${cell.family} versus ${label}.`,
+        });
+      }
+    }
+  }
+
   for (const pack of evidence.packs) {
     pack.seeds.forEach((seed, index) => {
       const pointer = pack.pr === 48 ? "paired.delta_phi" : `seeds.${index}.paired.delta_phi`;

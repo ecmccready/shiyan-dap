@@ -13,6 +13,16 @@
     "scp_unwired": true,
     "single_score": false
   },
+  "candidate_registry": {
+    "note": "Candidate models stay separate by domain. Chip state is not robot state. Hashes are the values frozen before held-out evaluation.",
+    "path": "fixtures/capability/candidate-model-registry.json",
+    "robotics_model_hash": "5623122cbdd1551e4a111e2da200b2581b55cce5a9c9b91cad1522e76bc73634",
+    "robotics_verdict": "INSUFFICIENT_EVIDENCE",
+    "seal_sha256": "7a9426f3474c46ac2d7adc58976c74b0b15656e1a558405efe09e34c74ae0079",
+    "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074",
+    "silicon_model_hash": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "silicon_verdict": "PROMOTED"
+  },
   "counterfactuals": [
     {
       "baseline": "always-hybrid",
@@ -2183,6 +2193,510 @@
       "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
     },
     {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-131-lateral-dual-step-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.0.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 131 lateral-dual-step versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-131-lateral-dual-step-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.0.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0.7045
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 131 lateral-dual-step versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-132-lateral-dual-step-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.1.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 132 lateral-dual-step versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-132-lateral-dual-step-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.1.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0.7057
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 132 lateral-dual-step versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-133-lateral-dual-step-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.2.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 133 lateral-dual-step versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-133-lateral-dual-step-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.2.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0.7052
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 133 lateral-dual-step versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-131-lateral-impulse-then-chirp-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.3.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 131 lateral-impulse-then-chirp versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-131-lateral-impulse-then-chirp-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.3.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0011
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 131 lateral-impulse-then-chirp versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-132-lateral-impulse-then-chirp-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.4.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 132 lateral-impulse-then-chirp versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-132-lateral-impulse-then-chirp-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.4.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0.0006
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 132 lateral-impulse-then-chirp versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-133-lateral-impulse-then-chirp-vs-look-back",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.5.learned_selector.delta_phi_vs_look_back",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": 0
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 133 lateral-impulse-then-chirp versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "discovery-robotics-seed-133-lateral-impulse-then-chirp-vs-greedy",
+      "intervention": "learned residual-bin selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed fresh-seed ΔΦ for the learned selector. Measured, and separate from the empty prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "cells.5.learned_selector.delta_phi_vs_greedy",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0005
+      },
+      "measured_note": "MEASURED ΔΦ for discovery seed 133 lateral-impulse-then-chirp versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen residual-bin model does not state a numeric Φ prediction for the fresh seeds.",
+        "sources": [
+          {
+            "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+            "pointer": "targeted_uncertainty",
+            "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
       "baseline": "greedy",
       "domain": "robotics",
       "id": "robotics-pr48-depth8-seed-21-lookback-vs-greedy",
@@ -2422,6 +2936,11 @@
           "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
         },
         {
+          "path": "fixtures/capability/candidate-model-registry.json",
+          "pointer": "",
+          "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074"
+        },
+        {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
           "pointer": "",
           "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
@@ -2541,6 +3060,11 @@
           "path": "fixtures/capability/adaptive-model-discovery-v1.json",
           "pointer": "",
           "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        },
+        {
+          "path": "fixtures/capability/candidate-model-registry.json",
+          "pointer": "",
+          "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074"
         },
         {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
@@ -2664,6 +3188,11 @@
           "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
         },
         {
+          "path": "fixtures/capability/candidate-model-registry.json",
+          "pointer": "",
+          "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074"
+        },
+        {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
           "pointer": "",
           "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
@@ -2783,6 +3312,11 @@
           "path": "fixtures/capability/adaptive-model-discovery-v1.json",
           "pointer": "",
           "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        },
+        {
+          "path": "fixtures/capability/candidate-model-registry.json",
+          "pointer": "",
+          "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074"
         },
         {
           "path": "fixtures/capability/transfer-feature-selected-v1.json",
@@ -6949,6 +7483,10 @@
       "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
     },
     {
+      "path": "fixtures/capability/candidate-model-registry.json",
+      "sha256": "529a03db0ab7c60745e6ded464a780f51ec2c64381cbbc36dc5ce1cfb617a074"
+    },
+    {
       "path": "fixtures/capability/transfer-feature-selected-v1.json",
       "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
     },
@@ -7023,7 +7561,7 @@
   ],
   "research_badge": "MINIMAL READ-ONLY RESEARCH IMPLEMENTATION",
   "research_status": "minimal read-only research implementation",
-  "snapshot_sha256": "9eb8c33da96db27279b6cb4bc5e42d2c1b49ee50771c59a863d463970510a6db",
+  "snapshot_sha256": "caad262a7ceefad9fc53dd5545c94cfa8eb619fe0ac08d41fbc07b68cc0b258b",
   "verdicts": [
     {
       "conditions": [
@@ -7186,6 +7724,49 @@
       "scope": "Committed v2 fixture on seeds 101, 103, 107. The class rule was applied through the pre-registered windows. This engine does not rerun those seeds.",
       "summary": "The committed v2 result is REJECTED. v1_evidence_relation is WEAKENS. This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
       "verdict": "REJECTED"
+    },
+    {
+      "conditions": [
+        {
+          "evaluated": true,
+          "id": "C",
+          "pass": true,
+          "reason": "On every fresh seed and profile the learned selector is finite and the final distance is within 0.05 m."
+        },
+        {
+          "evaluated": true,
+          "id": "P",
+          "pass": false,
+          "reason": "P is not met. The selector matches always-look-back, so there is no Φ gain and no compute advantage."
+        },
+        {
+          "evaluated": true,
+          "id": "R",
+          "pass": true,
+          "reason": "Two measurement builds share one measurement hash, and every declared seed ran on both profiles."
+        },
+        {
+          "evaluated": true,
+          "id": "G",
+          "pass": true,
+          "reason": "Safety stops and interventions are not higher than always-look-back on any seed or profile. The torque limit stays 25 Nm. Level 4 is unchanged. No production route imports this module."
+        }
+      ],
+      "evaluated": true,
+      "family_row_ids": [
+        "discovery-robotics-seed-131-lateral-dual-step-vs-look-back",
+        "discovery-robotics-seed-132-lateral-dual-step-vs-look-back",
+        "discovery-robotics-seed-133-lateral-dual-step-vs-look-back",
+        "discovery-robotics-seed-131-lateral-impulse-then-chirp-vs-look-back",
+        "discovery-robotics-seed-132-lateral-impulse-then-chirp-vs-look-back",
+        "discovery-robotics-seed-133-lateral-impulse-then-chirp-vs-look-back"
+      ],
+      "id": "adaptive-model-discovery-robotics",
+      "missing_experiment_id": null,
+      "promote_satisfied": false,
+      "scope": "Held-out robotics seeds on lateral-dual-step and lateral-impulse-then-chirp. The residual-bin selector is compared with always-look-back and always-greedy. This is not a chip result.",
+      "summary": "The learned selector did not leave always-look-back, so this run does not show an adaptive advantage. This does not settle a live Isaac Lab run, physical hardware, or a general claim across domains. Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region. The fresh rollout did not resolve it. Abstention rate 0.489167. The selector fell back to look-back often enough that it matches always-look-back. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Verdict INSUFFICIENT_EVIDENCE. The learned selector is the current robotics comparison. Earlier transfers stay history.",
+      "verdict": "INSUFFICIENT_EVIDENCE"
     }
   ]
 }

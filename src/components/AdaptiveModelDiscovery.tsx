@@ -1,4 +1,5 @@
 import report from "../../fixtures/capability/adaptive-model-discovery-v1.json";
+import registry from "../../fixtures/capability/candidate-model-registry.json";
 
 function show(value: number | null): string {
   if (value === null) return "null";
@@ -20,7 +21,7 @@ export function AdaptiveModelDiscovery({ tone, variant }: { tone: "dark" | "ligh
   if (variant === "note") {
     return (
       <p className="text-sm text-zinc-300" data-adaptive-model-discovery={report.verdict}>
-        Adaptive model discovery is the current robotics comparison. Verdict {report.verdict}. Abstention rate {report.abstention_rate}. The selector matches always-look-back, so identical-to-baseline is not an advantage. {report.label}{" "}
+        Adaptive model discovery is the current comparison. One process, separate chip and robotics models. Virtual chip candidate {registry.models[0]?.verdict}, model hash {registry.models[0]?.model_hash}. Robotics milestone {report.verdict}, abstention rate {report.abstention_rate}. Registry {registry.registry_sha256}. {report.label}{" "}
         Replay: <span className="font-mono">{report.replay.command}</span>.
       </p>
     );
@@ -29,6 +30,30 @@ export function AdaptiveModelDiscovery({ tone, variant }: { tone: "dark" | "ligh
     <section className={shell} data-adaptive-model-discovery={report.verdict} id="adaptive-model-discovery">
       <p className="text-xs uppercase tracking-widest text-emerald-700">Current approach</p>
       <h2 className="text-xl font-medium">Adaptive model discovery</h2>
+      <p className={`text-sm ${muted}`}>
+        Shared steps: {registry.steps.join(" → ")}. {registry.state_note} Chip label: {registry.models[0]?.label} Robotics label: {registry.models[1]?.label}
+      </p>
+      <div className="space-y-3">
+        {registry.models.map((model) => (
+          <article key={model.id} className="space-y-2 rounded border border-current/10 p-3">
+            <h3 className="text-base font-medium">{model.domain} · {model.id} · {model.verdict}</h3>
+            <p className={`text-sm ${muted}`}>{model.applicable_conditions}</p>
+            <p className={`text-sm ${muted}`}>
+              Predicted action: {model.predicted_outcome.action}. Predicted numeric outcome: {model.predicted_outcome.numeric === null ? "absent" : String(model.predicted_outcome.numeric)}. {model.uncertainty}
+            </p>
+            <p className={`text-sm ${muted}`}>
+              Strongest baseline: {model.strongest_baseline}. Model hash {model.model_hash}. {model.model_hash_note}
+            </p>
+            <ul className={`list-disc space-y-1 pl-5 text-sm ${muted}`}>
+              {model.relationships.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p className={`text-sm ${muted}`}>Registry SHA-256 {registry.registry_sha256}.</p>
+      <h3 className="text-lg font-medium">Robotics milestone experiment</h3>
       <p className={`text-sm ${tone === "dark" ? "text-amber-200" : "text-amber-800"}`}>{report.label}</p>
       <p className={`text-sm ${muted}`}>{report.page_statement}</p>
       <p className={`text-sm ${muted}`}>
