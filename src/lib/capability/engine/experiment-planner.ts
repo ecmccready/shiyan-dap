@@ -256,6 +256,37 @@ export function verifyFreezeBeforeResults(root: string, input: { planPath: strin
   return { status: "ordered", plan_commit: planCommit, results_commit: resultsCommit };
 }
 
+export type PlannerEstimate = {
+  readonly id: string;
+  readonly information_gain: number;
+  readonly execution_cost: number;
+  readonly risk: number;
+  readonly uncertainty: number;
+  readonly summary: string;
+};
+
+export type RankedEstimate = PlannerEstimate & {
+  readonly rank: number;
+  readonly score: number;
+  readonly input_kind: "heuristic-estimate";
+};
+
+/** Rank declared heuristic estimates. The estimates are not measurements. */
+export function rankPlannerEstimates(items: readonly PlannerEstimate[]): RankedEstimate[] {
+  if (items.length === 0) throw new Error("planner needs at least one candidate");
+  const ranked = items.map((item) => ({
+    ...item,
+    score: heuristicScore(item),
+    input_kind: "heuristic-estimate" as const,
+    rank: 0,
+  }));
+  ranked.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  ranked.forEach((item, index) => {
+    item.rank = index + 1;
+  });
+  return ranked;
+}
+
 export function assertPlanHasNoMeasuredResults(plan: PlanBody): void {
   asBoolean(plan.executed, "executed");
   if (plan.executed !== false) throw new Error("the example plan must not be executed");

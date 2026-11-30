@@ -1,0 +1,405 @@
+{
+  "arms": [
+    "learned-selector",
+    "always-greedy",
+    "always-look-back"
+  ],
+  "boundaries": {
+    "acquisition_condition_count": 5,
+    "acquisition_gate": "LOCKED",
+    "acquisition_met_count": 0,
+    "clinical_claims": false,
+    "clinical_note": "Clinical validation and privacy safeguards are essential.",
+    "level4_writes": false,
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "single_score": false,
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged"
+  },
+  "candidates": [
+    {
+      "execution_cost": 0.45,
+      "id": "residual-low-recovery",
+      "information_gain": 0.7625,
+      "input_kind": "heuristic-estimate",
+      "rank": 1,
+      "risk": 0.22,
+      "score": 0.288,
+      "summary": "Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region.",
+      "uncertainty": 0.8
+    },
+    {
+      "execution_cost": 0.45,
+      "id": "residual-high-recovery",
+      "information_gain": 0.35,
+      "input_kind": "heuristic-estimate",
+      "rank": 2,
+      "risk": 0.22,
+      "score": 0.0255,
+      "summary": "Training assigns look-back in the high residual bin on intervention-rate (step share 0.5, intervention-rate gap 0.147685). The open question is whether that assignment holds on fresh seeds of both measured profiles.",
+      "uncertainty": 0.3
+    }
+  ],
+  "chosen_id": "residual-low-recovery",
+  "effect": {
+    "compute_measure": "lookback_depth8_evaluations: steps whose recovery is look-back and whose history window length is 8. Each such step adds 8 residual rows by 7 joints.",
+    "compute_reduction_min": 0.25,
+    "correctness_max_distance_m": 0.05,
+    "phi_effect_min": 0.005,
+    "phi_noninferiority_margin": 0.002,
+    "primary_paths": [
+      "ΔΦ ≥ 0.005 versus always-look-back on every seed and profile",
+      "depth-8 look-back evaluations reduced by at least 0.25 versus always-look-back, with ΔΦ ≥ -0.002 and correctness held, on every seed and profile"
+    ]
+  },
+  "executed": false,
+  "format": "adaptive-model-discovery-frozen-plan-v1",
+  "hypothesis": "On fresh seeds, the frozen residual-bin selector targets this uncertainty: Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region. Success is either ΔΦ ≥ 0.005 versus always-look-back, or at least 0.25 fewer depth-8 look-back evaluations with ΔΦ ≥ -0.002 and correctness held, on every seed and profile. A fourth-decimal Φ tie is not a win. Abstain falls back to look-back.",
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "locked_before_results": true,
+  "model_parameters": {
+    "abstain_fallback": "look-back",
+    "bins": [
+      {
+        "confidence": 0.496744,
+        "decision": "abstain",
+        "decision_basis": "abstain",
+        "greedy_intervention_rate": 0,
+        "greedy_reward_delta_mean": 0.013219,
+        "greedy_reward_delta_p10": -0.0002,
+        "greedy_reward_delta_p90": 0.051956,
+        "greedy_safety_stop_rate": 0,
+        "id": "low",
+        "intervals_overlap": true,
+        "intervention_rate_gap": 0,
+        "look_back_intervention_rate": 0,
+        "look_back_reward_delta_mean": 0.0089,
+        "look_back_reward_delta_p10": -0.000393,
+        "look_back_reward_delta_p90": 0.043279,
+        "look_back_safety_stop_rate": 0,
+        "n_greedy": 793,
+        "n_look_back": 799,
+        "previous_action_abs_mean_nm": 0.119052,
+        "previous_contact_mean_n": 0,
+        "previous_tracking_error_mean_m": 0.033507,
+        "residual_rule": "previous residual_peak_nm < 0.373032",
+        "step_share": 0.5
+      },
+      {
+        "confidence": 1,
+        "decision": "look-back",
+        "decision_basis": "intervention-rate",
+        "greedy_intervention_rate": 0.147685,
+        "greedy_reward_delta_mean": -0.009157,
+        "greedy_reward_delta_p10": -0.058874,
+        "greedy_reward_delta_p90": 0.019452,
+        "greedy_safety_stop_rate": 0.017522,
+        "id": "high",
+        "intervals_overlap": true,
+        "intervention_rate_gap": 0.147685,
+        "look_back_intervention_rate": 0,
+        "look_back_reward_delta_mean": 0.000357,
+        "look_back_reward_delta_p10": -0.032028,
+        "look_back_reward_delta_p90": 0.027052,
+        "look_back_safety_stop_rate": 0,
+        "n_greedy": 799,
+        "n_look_back": 793,
+        "previous_action_abs_mean_nm": 0.738029,
+        "previous_contact_mean_n": 1.6064,
+        "previous_tracking_error_mean_m": 0.086943,
+        "residual_rule": "previous residual_peak_nm >= 0.373032",
+        "step_share": 0.5
+      }
+    ],
+    "confidence_formula": "sample = min(n) / (min(n) + 40). On abstain, confidence = sample * width / (width + overlap + |reward-delta gap|). On a reward-delta choice, confidence = min(1, sample + |reward-delta gap| / (|reward-delta gap| + width)). On an intervention-rate choice, confidence = min(1, sample + |rate gap|). width is the wider 10th-to-90th reward-delta interval. overlap is the shared length of those two intervals.",
+    "decision_signal": "residual_peak_nm of the previous completed step",
+    "episodes": [
+      {
+        "delta_phi_look_back_minus_greedy": -0.0003,
+        "disturbance_profile": "seed-71.lateral-impulse-then-chirp",
+        "family": "lateral-impulse-then-chirp",
+        "greedy_final_error_m": 0.000212,
+        "greedy_interventions": 1,
+        "greedy_phi": 0.9244,
+        "greedy_safety_stops": 1,
+        "look_back_final_error_m": 0.000339,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9241,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 71,
+        "source_path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+        "source_sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/transfer-v1/seed71/greedy",
+          "robotics/transfer-v1/seed71/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": -0.0004,
+        "disturbance_profile": "seed-89.lateral-impulse-then-chirp",
+        "family": "lateral-impulse-then-chirp",
+        "greedy_final_error_m": 0.00059,
+        "greedy_interventions": 1,
+        "greedy_phi": 0.9231,
+        "greedy_safety_stops": 1,
+        "look_back_final_error_m": 0.000707,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9227,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 89,
+        "source_path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+        "source_sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/transfer-v1/seed89/greedy",
+          "robotics/transfer-v1/seed89/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7049,
+        "disturbance_profile": "seed-101.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.232805,
+        "greedy_interventions": 19,
+        "greedy_phi": 0.2202,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.00019,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9251,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 101,
+        "source_path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+        "source_sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/transfer-v2/seed101/greedy",
+          "robotics/transfer-v2/seed101/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7042,
+        "disturbance_profile": "seed-103.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.232848,
+        "greedy_interventions": 19,
+        "greedy_phi": 0.2203,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.000451,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9245,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 103,
+        "source_path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+        "source_sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/transfer-v2/seed103/greedy",
+          "robotics/transfer-v2/seed103/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7052,
+        "disturbance_profile": "seed-107.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.23286,
+        "greedy_interventions": 20,
+        "greedy_phi": 0.2193,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.000138,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9245,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 107,
+        "source_path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+        "source_sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/transfer-v2/seed107/greedy",
+          "robotics/transfer-v2/seed107/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7033,
+        "disturbance_profile": "seed-109.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.232684,
+        "greedy_interventions": 19,
+        "greedy_phi": 0.2203,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.000593,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9236,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 109,
+        "source_path": "fixtures/capability/transfer-feature-selected-v1.json",
+        "source_sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/features/feature-selected-v1/seed109/greedy",
+          "robotics/features/feature-selected-v1/seed109/greedy",
+          "robotics/features/feature-selected-v1/seed109/look-back",
+          "robotics/features/feature-selected-v1/seed109/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7058,
+        "disturbance_profile": "seed-113.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.233161,
+        "greedy_interventions": 20,
+        "greedy_phi": 0.219,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.000232,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.9248,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 113,
+        "source_path": "fixtures/capability/transfer-feature-selected-v1.json",
+        "source_sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/features/feature-selected-v1/seed113/greedy",
+          "robotics/features/feature-selected-v1/seed113/greedy",
+          "robotics/features/feature-selected-v1/seed113/look-back",
+          "robotics/features/feature-selected-v1/seed113/look-back"
+        ]
+      },
+      {
+        "delta_phi_look_back_minus_greedy": 0.7055,
+        "disturbance_profile": "seed-127.lateral-dual-step",
+        "family": "lateral-dual-step",
+        "greedy_final_error_m": 0.232959,
+        "greedy_interventions": 19,
+        "greedy_phi": 0.2195,
+        "greedy_safety_stops": 2,
+        "look_back_final_error_m": 0.000153,
+        "look_back_interventions": 0,
+        "look_back_phi": 0.925,
+        "look_back_safety_stops": 0,
+        "replay_matches_fixture": true,
+        "seed": 127,
+        "source_path": "fixtures/capability/transfer-feature-selected-v1.json",
+        "source_sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e",
+        "steps_per_policy": 200,
+        "system_model_ids": [
+          "robotics/features/feature-selected-v1/seed127/greedy",
+          "robotics/features/feature-selected-v1/seed127/greedy",
+          "robotics/features/feature-selected-v1/seed127/look-back",
+          "robotics/features/feature-selected-v1/seed127/look-back"
+        ]
+      }
+    ],
+    "format": "adaptive-model-discovery-parameters-v1",
+    "high_rule": "previous residual_peak_nm >= residual_median_nm",
+    "latency_steps": 1,
+    "low_rule": "previous residual_peak_nm < residual_median_nm",
+    "min_samples_per_policy": 40,
+    "residual_median_nm": 0.373032,
+    "signals": [
+      "residual_peak_nm",
+      "contact_force_n",
+      "tracking_error_m",
+      "action_abs_mean_nm",
+      "reward",
+      "intervention_flag"
+    ],
+    "training_seeds": [
+      71,
+      89,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127
+    ],
+    "training_step_rows": 3184
+  },
+  "model_sha256": "5623122cbdd1551e4a111e2da200b2581b55cce5a9c9b91cad1522e76bc73634",
+  "plan_sha256": "5870615889e602d77e5a690b2c1a1a07fb4c72b7274d7c81ced2634a8fca9859",
+  "profiles": [
+    "lateral-dual-step",
+    "lateral-impulse-then-chirp"
+  ],
+  "relationships": [
+    "lateral-dual-step: 6 committed seeds, mean Φ look-back 0.9246, mean Φ greedy 0.2198, mean interventions look-back 0, mean interventions greedy 19.3333.",
+    "lateral-impulse-then-chirp: 2 committed seeds, mean Φ look-back 0.9234, mean Φ greedy 0.9238, mean interventions look-back 0, mean interventions greedy 1.",
+    "Residual median used as the bin cut: 0.373032 Nm. The cut is the lower median of previous-step residual peaks on the training replays.",
+    "low residual (previous residual_peak_nm < 0.373032): n greedy 793, n look-back 799, step share 0.5. Mean reward delta greedy 0.013219, look-back 0.0089. 10th–90th greedy [-0.0002, 0.051956], look-back [-0.000393, 0.043279]. Reward-delta intervals overlap: true. Intervention rate greedy 0, look-back 0, gap 0. Previous-step mean contact 0 N, tracking error 0.033507 m, |action| 0.119052 Nm. Decision abstain on abstain, confidence 0.496744.",
+    "high residual (previous residual_peak_nm >= 0.373032): n greedy 799, n look-back 793, step share 0.5. Mean reward delta greedy -0.009157, look-back 0.000357. 10th–90th greedy [-0.058874, 0.019452], look-back [-0.032028, 0.027052]. Reward-delta intervals overlap: true. Intervention rate greedy 0.147685, look-back 0, gap 0.147685. Previous-step mean contact 1.6064 N, tracking error 0.086943 m, |action| 0.738029 Nm. Decision look-back on intervention-rate, confidence 1."
+  ],
+  "results_forbidden_in_this_file": true,
+  "results_path": null,
+  "scoring_formula": "score = information_gain - 0.35 * execution_cost - 0.35 * risk - 0.30 * uncertainty",
+  "scoring_inputs": "heuristic estimates, not measurements",
+  "seeds": {
+    "forbidden_never_touch": [
+      9,
+      13
+    ],
+    "fresh": [
+      131,
+      132,
+      133
+    ],
+    "not_repeated": [
+      9,
+      13,
+      17,
+      21,
+      23,
+      34,
+      53,
+      55,
+      59,
+      71,
+      89,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127
+    ]
+  },
+  "synthetic": true,
+  "targeted_uncertainty": "Can greedy replace look-back in the low residual region without a Φ or correctness loss, and with fewer depth-8 look-back evaluations? Training reward-delta intervals overlap there (n 793/799, step share 0.5, intervention rates 0 and 0). The selector abstains and uses look-back until a fresh measurement separates that region.",
+  "targeted_uncertainty_id": "residual-low-recovery",
+  "training_provenance": [
+    {
+      "path": "fixtures/trajectory/isaaclab-prereg.json",
+      "sha256": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26"
+    },
+    {
+      "path": "fixtures/capability/transfer-silicon-to-robotics-v2-prereg.json",
+      "sha256": "83c692ceb4ed87922189db49329496110b129c80bd34750516e7db22d22957ee"
+    },
+    {
+      "path": "fixtures/trajectory/isaaclab-controller-prereg.json",
+      "sha256": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c"
+    },
+    {
+      "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+      "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+    },
+    {
+      "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+      "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+    },
+    {
+      "path": "fixtures/capability/transfer-feature-selected-v1.json",
+      "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+    }
+  ]
+}

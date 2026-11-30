@@ -23,6 +23,7 @@
     "check:transfer-silicon-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-silicon-robotics.ts",
     "transfer:silicon-robotics-v2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/transfer-silicon-robotics-v2.ts",
     "check:transfer-silicon-robotics-v2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-silicon-robotics-v2.ts",
+    "discovery:robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/discovery-robotics.ts",
     "transfer:feature-selected": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/transfer-feature-selected.ts",
     "check:transfer-feature-selected": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-feature-selected.ts",
     "check:trajectory-adapter": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trajectory-adapter.ts",
