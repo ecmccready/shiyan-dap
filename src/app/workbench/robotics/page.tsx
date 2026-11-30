@@ -15,6 +15,11 @@ export default function RoboticsPage() {
       </p>
       <p className="mb-4 text-sm">
         <a href="#silicon-robotics-transfer" className="text-emerald-300 underline">Silicon to robotics transfer</a>
+        {" · "}
+        <a href="/workbench/universal-improvement#improvement-mechanism" className="text-emerald-300 underline">Improvement mechanism</a>
+      </p>
+      <p className="mb-4 text-sm text-neutral-400">
+        The mechanism reads these committed fixtures. It does not run a new seed. {ISAACLAB_FIXTURE_LABEL}
       </p>
       <h2 className="mb-2 text-lg font-medium text-white">Depth-8 history</h2>
       <p className="mb-4 text-sm text-neutral-400">

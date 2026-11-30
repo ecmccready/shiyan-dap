@@ -26,8 +26,8 @@ export default function HomePage() {
             Aethel Node is an Adaptive Intelligence and Optimization Engine.
             The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself.
             Five stages, Know, Know How, Show, Do, and Learn, are the proposed cycle.
-            Four modules stay proposed and are not yet implemented.
-            TransferEvaluator is a minimal read-only research implementation.
+            The five modules have minimal read-only research implementations.
+            They read committed fixtures.
             This standard does not write into Level 4.
           </p>
           <SiliconRoboticsTransfer tone="dark" variant="note" />

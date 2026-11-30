@@ -32,7 +32,7 @@ const modules = [
   "ExperienceGraph",
   "TransferEvaluator",
 ];
-const badge = "PROPOSED / NOT YET IMPLEMENTED";
+const badge = "MINIMAL READ-ONLY RESEARCH IMPLEMENTATION";
 
 check("page exists", existsSync(join(root, page)));
 check("page is a server component", !pageText.includes('"use client"') && !pageText.includes("'use client'"));
@@ -40,17 +40,14 @@ check("five stages in order", pageText.includes("Know · Know How · Show · Do 
 for (const stage of stages) {
   check(`page names stage ${stage}`, new RegExp(`<h3[^>]*>[\\s\\S]*?${stage}[\\s\\S]*?</h3>`).test(pageText));
 }
-check("four proposed badges remain", pageText.split(badge).length - 1 === 4);
-for (const name of modules.filter((item) => item !== "TransferEvaluator")) {
+check("five research implementation badges", pageText.split(badge).length - 1 === 5);
+check("old proposed badge is not used for these modules", !pageText.includes("PROPOSED / NOT YET IMPLEMENTED"));
+for (const name of modules) {
   const at = pageText.indexOf(`>${name}<`);
   const badgeAt = at >= 0 ? pageText.indexOf(badge, at) : -1;
-  check(`module ${name} is badged proposed`, at >= 0 && badgeAt > at && badgeAt - at < 400);
+  check(`module ${name} is a minimal read-only research implementation`, at >= 0 && badgeAt > at && badgeAt - at < 500);
 }
-const transferAt = pageText.indexOf(">TransferEvaluator<");
-const transferLabel = "minimal read-only research implementation";
-const transferLabelAt = transferAt >= 0 ? pageText.indexOf(transferLabel, transferAt) : -1;
-check("TransferEvaluator is the minimal read-only research implementation", transferAt >= 0 && transferLabelAt > transferAt && transferLabelAt - transferAt < 400);
-check("TransferEvaluator card is not badged proposed", transferAt >= 0 && (pageText.indexOf(badge, transferAt) === -1 || pageText.indexOf(badge, transferAt) - transferAt > 800));
+check("mechanism view is on the page", pageText.includes("ImprovementMechanism") && pageText.includes('id="improvement-mechanism"'));
 check("promotion rule", pageText.includes("Promote(r) = C ∧ P ∧ R ∧ G"));
 check("promotion conditions",
   pageText.includes("C = correctness holds")
@@ -73,12 +70,14 @@ check("a retained result is first evidence and not general proof",
   || (transferFixture.page_statement.includes("first evidence") && transferFixture.page_statement.includes("not proof of general cross-domain transfer")));
 check("a rejected result says transfer was not demonstrated",
   transferFixture.verdict !== "REJECTED" || transferFixture.page_statement.includes("was not demonstrated"));
-check("page does not claim the modules are implemented", !/modules are implemented/i.test(pageText) && /not yet implemented/i.test(pageText));
+check("page does not claim the modules are implemented", !/modules are implemented/i.test(pageText));
+check("page names the minimal read-only research implementation", /minimal read-only research implementation/i.test(pageText));
 check("state model is on the page", pageText.includes("S_t = (x_t, u_t, y_t, c_t, e_t)"));
 const importTypes = /from\s+["'][^"']*universal-interfaces["']|import\s*\(\s*["'][^"']*universal-interfaces["']|require\s*\(\s*["'][^"']*universal-interfaces["']/;
 check("page does not import the types file", !importTypes.test(pageText));
 
-check("types file says proposed and unimplemented", /proposed and unimplemented/i.test(typesText));
+check("types file names the minimal read-only research implementation", /minimal read-only research implementation/i.test(typesText));
+check("types file keeps the status literal compatible", /status: "proposed"/.test(typesText));
 check("types file says no runtime wiring into production routes or Level 4",
   /no runtime wiring into production routes or Level 4/i.test(typesText));
 check("state tuple type", /export type StateTuple\b/.test(typesText)

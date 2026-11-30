@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ImprovementMechanism } from "@/components/capability/ImprovementMechanism";
 import SiteHeader from "@/components/SiteHeader";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 
 export const metadata: Metadata = {
   title: "Universal Improvement Engine | Shiyan DAP",
   description:
-    "Aethel Node is an Adaptive Intelligence and Optimization Engine. Five stages, one state model, and five modules. Four modules are not yet implemented. TransferEvaluator is a minimal read-only research implementation. This page does not write into Level 4.",
+    "Aethel Node is an Adaptive Intelligence and Optimization Engine. Five stages, one state model, and five modules. The five modules have minimal read-only research implementations. This page does not write into Level 4.",
 };
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
@@ -29,7 +30,7 @@ export default function UniversalImprovementPage() {
             One common engine. The four test environments below are independent tests of that engine. Five stages operate across domains with the same underlying intelligence: Know · Know How · Show · Do · Learn.
           </p>
           <p className="text-sm text-amber-200">
-            Four of the five modules are proposed and not yet implemented. TransferEvaluator is a minimal read-only research implementation. It reads committed fixtures. It does not write into Level 4.
+            The five modules have minimal read-only research implementations. They read committed fixtures. They do not write into Level 4.
           </p>
         </header>
 
@@ -108,49 +109,57 @@ export default function UniversalImprovementPage() {
         </section>
 
         <section className="space-y-4" id="modules" aria-labelledby="modules-heading">
-          <h2 id="modules-heading" className="text-xl font-semibold">Five proposed modules</h2>
+          <h2 id="modules-heading" className="text-xl font-semibold">Five modules</h2>
           <p className="text-sm text-zinc-400">
-            Each module is specified as an isolated, read-only consumer of existing evidence. Four are not yet implemented. TransferEvaluator is a minimal read-only research implementation. None writes into Level 4 production memory. None makes automatic changes to M1–M5. None integrates 4D-SCP into a production route. The type declarations live in src/lib/capability/universal-interfaces.ts and are not imported by a production route.
+            Each module is a minimal read-only research implementation. It reads committed fixtures. None writes into Level 4 production memory. None makes automatic changes to M1–M5. None integrates 4D-SCP into a production route. The type declarations live in src/lib/capability/universal-interfaces.ts and are not imported by a production route. The measured outputs are in the mechanism section below.
           </p>
           <ol className="list-none space-y-3 p-0">
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">SystemModel</h3>
-                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">PROPOSED / NOT YET IMPLEMENTED</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">MINIMAL READ-ONLY RESEARCH IMPLEMENTATION</p>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">Converts domain-specific observations into the common state representation.</p>
+              <p className="mt-2 text-sm text-zinc-300">Converts silicon and robotics observations into the common state representation, with provenance and a measured or predicted channel.</p>
             </li>
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">CounterfactualEngine</h3>
-                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">PROPOSED / NOT YET IMPLEMENTED</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">MINIMAL READ-ONLY RESEARCH IMPLEMENTATION</p>
               </div>
               <p className="mt-2 text-sm text-zinc-300">
-                Generates and compares possible interventions. The comparison is ΔV_i = V(intervention_i) − V(baseline). That formula is a definition, not a measured result on this page.
+                Compares interventions by ΔV_i = V(intervention_i) − V(baseline). Predicted numbers and measured numbers stay in separate columns.
               </p>
             </li>
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">ExperimentPlanner</h3>
-                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">PROPOSED / NOT YET IMPLEMENTED</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">MINIMAL READ-ONLY RESEARCH IMPLEMENTATION</p>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">Selects the next experiment based on expected information gain, cost, and risk. It does not launch an experiment.</p>
+              <p className="mt-2 text-sm text-zinc-300">Ranks a next experiment from declared heuristic estimates of information gain, cost, risk, and uncertainty. It does not launch an experiment.</p>
             </li>
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">ExperienceGraph</h3>
-                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">PROPOSED / NOT YET IMPLEMENTED</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">MINIMAL READ-ONLY RESEARCH IMPLEMENTATION</p>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">Connects verified outcomes, failed hypotheses, and transferable principles. A result is distinct from a transferable principle.</p>
+              <p className="mt-2 text-sm text-zinc-300">Connects retained and rejected results with principles. A result is distinct from a transferable principle.</p>
             </li>
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">TransferEvaluator</h3>
-                <p className="text-xs font-medium tracking-wide text-amber-300">minimal read-only research implementation</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">MINIMAL READ-ONLY RESEARCH IMPLEMENTATION</p>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">Tests whether an improvement discovered in one domain works in another. The research implementation below is one simulation test. It is not a production write.</p>
+              <p className="mt-2 text-sm text-zinc-300">Tests whether an improvement discovered in one domain works in another. v1 is one simulation test. v2 is the feature-based reading in the mechanism section. Neither is a production write.</p>
             </li>
           </ol>
+        </section>
+
+        <section className="space-y-4" id="improvement-mechanism" aria-labelledby="mechanism-heading">
+          <h2 id="mechanism-heading" className="text-xl font-semibold">Mechanism with current evidence</h2>
+          <p className="text-sm text-zinc-400">
+            This view is rendered on the server from the committed snapshot. It does not re-run a simulator and it does not write into Level 4.
+          </p>
+          <ImprovementMechanism />
         </section>
 
         <section className="space-y-4" id="promotion" aria-labelledby="promotion-heading">
