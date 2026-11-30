@@ -196,7 +196,8 @@ export function buildTransferFixture(): { text: string; fixture_sha256: string; 
 }
 
 function isDirectRun(): boolean {
-  return Boolean(process.argv[1] && process.argv[1].endsWith("transfer-silicon-robotics.ts"));
+  const entry = process.argv[1]?.replaceAll("\\", "/") ?? "";
+  return entry.endsWith("/scripts/transfer-silicon-robotics.ts");
 }
 
 if (isDirectRun()) {
