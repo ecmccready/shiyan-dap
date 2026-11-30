@@ -1,6 +1,7 @@
 import { IsaacControllerSection } from "@/components/IsaacControllerSection";
 import { IsaacFixtureCard } from "@/components/IsaacFixtureCard";
 import { IsaacFollowupSection } from "@/components/IsaacFollowupSection";
+import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 
@@ -19,6 +20,7 @@ export default function RoboticsPage() {
       <IsaacFixtureCard view={view} tone="light" interactive />
       <IsaacFollowupSection tone="light" />
       <IsaacControllerSection tone="light" />
+      <SiliconRoboticsTransfer tone="light" variant="full" />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
+import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
 import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
@@ -68,10 +69,11 @@ export default function ComputeProofPage() {
         <p className="text-sm text-zinc-300">
           Silicon is one test environment of one engine.
           The five stages are Know, Know How, Show, Do, and Learn.
-          Five modules are proposed and not yet implemented.
-          Cross-domain transfer has not been demonstrated.
+          Four modules stay proposed and are not yet implemented.
+          TransferEvaluator is a minimal read-only research implementation.
           This section does not write into Level 4.
         </p>
+        <SiliconRoboticsTransfer tone="dark" variant="note" />
         <p className="text-sm">
           <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
         </p>

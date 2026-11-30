@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 
 export const metadata: Metadata = {
   title: "Universal Improvement Engine | Shiyan DAP",
   description:
-    "Aethel Node is an Adaptive Intelligence and Optimization Engine. Five stages, one state model, and five proposed modules. The modules are not yet implemented. Cross-domain transfer has not been demonstrated. This page does not write into Level 4.",
+    "Aethel Node is an Adaptive Intelligence and Optimization Engine. Five stages, one state model, and five modules. Four modules are not yet implemented. TransferEvaluator is a minimal read-only research implementation. This page does not write into Level 4.",
 };
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
@@ -28,7 +29,7 @@ export default function UniversalImprovementPage() {
             One common engine. The four test environments below are independent tests of that engine. Five stages operate across domains with the same underlying intelligence: Know · Know How · Show · Do · Learn.
           </p>
           <p className="text-sm text-amber-200">
-            The five modules on this page are proposed and not yet implemented. No running implementation is claimed. Cross-domain transfer has not been demonstrated.
+            Four of the five modules are proposed and not yet implemented. TransferEvaluator is a minimal read-only research implementation. It reads committed fixtures. It does not write into Level 4.
           </p>
         </header>
 
@@ -109,7 +110,7 @@ export default function UniversalImprovementPage() {
         <section className="space-y-4" id="modules" aria-labelledby="modules-heading">
           <h2 id="modules-heading" className="text-xl font-semibold">Five proposed modules</h2>
           <p className="text-sm text-zinc-400">
-            Each module is specified as an isolated, read-only consumer of existing evidence. None is implemented. None writes into Level 4 production memory. None makes automatic changes to M1–M5. None integrates 4D-SCP into a production route. The type declarations live in src/lib/capability/universal-interfaces.ts and are not imported by a production route.
+            Each module is specified as an isolated, read-only consumer of existing evidence. Four are not yet implemented. TransferEvaluator is a minimal read-only research implementation. None writes into Level 4 production memory. None makes automatic changes to M1–M5. None integrates 4D-SCP into a production route. The type declarations live in src/lib/capability/universal-interfaces.ts and are not imported by a production route.
           </p>
           <ol className="list-none space-y-3 p-0">
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
@@ -145,9 +146,9 @@ export default function UniversalImprovementPage() {
             <li className="min-w-0 rounded-xl border border-amber-900/50 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-mono text-sm text-zinc-100">TransferEvaluator</h3>
-                <p className="text-xs font-medium uppercase tracking-widest text-amber-300">PROPOSED / NOT YET IMPLEMENTED</p>
+                <p className="text-xs font-medium tracking-wide text-amber-300">minimal read-only research implementation</p>
               </div>
-              <p className="mt-2 text-sm text-zinc-300">Tests whether an improvement discovered in one domain works in another. Cross-domain transfer has not been demonstrated.</p>
+              <p className="mt-2 text-sm text-zinc-300">Tests whether an improvement discovered in one domain works in another. The research implementation below is one simulation test. It is not a production write.</p>
             </li>
           </ol>
         </section>
@@ -196,7 +197,7 @@ export default function UniversalImprovementPage() {
               <h3 className="font-semibold">2. Physical AI</h3>
               <p className="mt-1 text-sm text-zinc-300">Control policies, trajectory optimization, and disturbances.</p>
               <p className="mt-2 text-sm text-zinc-400">
-                Committed robotics records stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine.
+                The depth-8 pack, the depth-4 follow-up, and the torque-aware controller pack stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine. The separate silicon-to-robotics test is in the section below.
               </p>
               <p className="mt-2 text-sm">
                 <Link href="/workbench/robotics" className={linkClass}>Long-horizon robotics policies</Link>
@@ -220,9 +221,7 @@ export default function UniversalImprovementPage() {
               </p>
             </li>
           </ol>
-          <p className="text-sm text-zinc-200">
-            Cross-domain transfer has not been demonstrated. A result recorded in one test environment is not evidence that the same improvement works in another. TransferEvaluator is proposed and not yet implemented.
-          </p>
+          <SiliconRoboticsTransfer tone="dark" variant="full" />
         </section>
 
         <footer className="space-y-2 border-t border-zinc-800 pt-6 text-sm text-zinc-400">

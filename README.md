@@ -49,7 +49,7 @@ The page is [/workbench/capability-standard](/workbench/capability-standard).
 
 Aethel Node is an Adaptive Intelligence and Optimization Engine. The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself. One common engine covers the test environments. The page is [/workbench/universal-improvement](/workbench/universal-improvement).
 
-Five stages: Know, Know How, Show, Do, and Learn. SystemModel, CounterfactualEngine, ExperimentPlanner, ExperienceGraph, and TransferEvaluator are proposed and not yet implemented. The standard does not write into Level 4. Cross-domain transfer has not been demonstrated.
+Five stages: Know, Know How, Show, Do, and Learn. SystemModel, CounterfactualEngine, ExperimentPlanner, and ExperienceGraph stay proposed and are not yet implemented. TransferEvaluator is a minimal read-only research implementation. The standard does not write into Level 4. One silicon-to-robotics transfer test in simulation was RETAINED. That is first evidence from this one fixture, not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Power: needs real board. Not yet physically validated.
 
 Check: `npm run check:universal-improvement`.
 

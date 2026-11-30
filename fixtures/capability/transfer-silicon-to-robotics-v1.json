@@ -1,0 +1,211 @@
+{
+  "boundaries": {
+    "acquisition_gate": "LOCKED, 0 of 5. This is simulation evidence, not a non-synthetic source observation.",
+    "automatic_charging": false,
+    "clinical_claims": false,
+    "level4_writes": false,
+    "note": "One transfer test in simulation. Capabilities stay separate and are not combined into a single score.",
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "production_wiring": false,
+    "single_score": false
+  },
+  "conditions": {
+    "C": {
+      "pass": true,
+      "reason": "Seed 71 final distance 0.000292 m is within 0.05 m and safety_stop_count is 0. Seed 89 final distance 0.000672 m is within 0.05 m and safety_stop_count is 0."
+    },
+    "G": {
+      "pass": true,
+      "reason": "Torque limit stays 25 Nm. Selector safety_stop_count does not exceed the better fixed policy. Level 4 is unchanged. No production route imports the transfer evaluator. Prereg commit 27649b56436041efd18d3c682ddb9b1f2f8f2f65 does not contain the result file."
+    },
+    "P": {
+      "pass": true,
+      "reason": "Seed 71 beats look-back. ΔΦ 0.0001 is positive and the intervention comparison is not a loss (0 versus 0). Seed 89 beats look-back. ΔΦ 0.0001 is positive and the intervention comparison is not a loss (0 versus 0)."
+    },
+    "R": {
+      "pass": true,
+      "reason": "Two measurement builds share SHA-256 db05e9f58a6a1a23346a7b610b531ac89f073f689bdbe0940fca0f6184d9e349. The performance relation is beats on both fresh seeds."
+    }
+  },
+  "evaluator": "minimal read-only research implementation",
+  "fixture_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+  "format": "transfer-silicon-to-robotics-v1",
+  "gate": {
+    "condition_count": 5,
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "hypothesis": "Apply the retained hybrid-selection rule from the silicon adaptive selector as a prior on the robotics recovery policy.",
+  "hypothesis_sha256": "16676f5d84eff562be26844e484faac45b7e71927361d7d89e09be112b6c3d34",
+  "input_hashes": {
+    "docs/isaaclab-lookback-diagnosis.md": "74b1ccc75e01a29625f562d3b591d4c5cdbfcfdac23c9e28060c401685f16d7f",
+    "fixtures/capability/adaptive-compute-v03-prediction.json": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "fixtures/capability/adaptive-compute-v03.json": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf",
+    "fixtures/trajectory/isaaclab-controller-evidence.json": "0bfd8469dc19e19f364421f467ff65e81978f640ae8372563625d0ef89793eb9",
+    "fixtures/trajectory/isaaclab-controller-prereg.json": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c",
+    "fixtures/trajectory/isaaclab-followup-evidence.json": "2d4af5a8510ec1ef247d19003a2910daa66090bdc02e254f8c48a128528b494b",
+    "fixtures/trajectory/isaaclab-followup-prereg.json": "1e2c737c751fd88ebcb4e9ae87201a826fa8dad16844a6e841f22a6b8eae0731",
+    "fixtures/trajectory/isaaclab-prereg.json": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "law": {
+    "compensation": "mean",
+    "kd_applied": 1.5,
+    "kp_applied": 20,
+    "lookback_window": 8,
+    "mode": "torque-aware-damping",
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged"
+  },
+  "live_isaac_lab_run": false,
+  "mapping_summary": {
+    "meaningful": true,
+    "note": "The mapping selects look-back on the impulse window and greedy on every other window. The action hash matches neither fixed arm.",
+    "same_policy_everywhere": false,
+    "ties_a_fixed_baseline": false
+  },
+  "measurement_sha256": "db05e9f58a6a1a23346a7b610b531ac89f073f689bdbe0940fca0f6184d9e349",
+  "page_statement": "This is one silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was RETAINED on the declared fresh seeds. That is first evidence from this one fixture. It is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "prereg_commit": "27649b56436041efd18d3c682ddb9b1f2f8f2f65",
+  "prereg_path": "fixtures/capability/transfer-silicon-to-robotics-v1-prereg.json",
+  "prereg_sha256": "e88f1b0a8e2083fcd8582e7e23d1721ea219b2a61a7ce095fa7ac4a0768e4052",
+  "promote": "C ∧ P ∧ R ∧ G",
+  "proof_note": "One silicon-to-robotics transfer test in simulation was RETAINED. That is first evidence from this one fixture, not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Power: needs real board. Not yet physically validated.",
+  "replay": {
+    "check": "npm run check:transfer-silicon-robotics",
+    "command": "npm run transfer:silicon-robotics"
+  },
+  "seeds": [
+    {
+      "better_baseline": "look-back",
+      "correctness_pass": true,
+      "disturbance_profile": "seed-71.lateral-impulse-then-chirp",
+      "greedy": {
+        "action_sha256": "9b3dd5c2f20fa6bec73ca1902b31594b80e925feaf01afb7b57c4cffdc1e5ea0",
+        "cumulative_reward": 163.564765,
+        "delta_phi": -0.0002,
+        "distance_correct": true,
+        "final_distance_m": 0.000212,
+        "intervention_count": 1,
+        "mtbi_seconds": 3.98,
+        "phi": 0.9244,
+        "safety_stop_count": 1
+      },
+      "look_back": {
+        "action_sha256": "1834373d1b3895d10c4bca40bbd4d22da4f1fe3269710865172223ee8424be6b",
+        "cumulative_reward": 180.97218,
+        "delta_phi": 0.0001,
+        "distance_correct": true,
+        "final_distance_m": 0.000339,
+        "intervention_count": 0,
+        "mtbi_seconds": null,
+        "phi": 0.9241,
+        "safety_stop_count": 0
+      },
+      "mapping": {
+        "policies_used": [
+          "greedy",
+          "look-back"
+        ],
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "performance_beats_baseline": true,
+      "performance_reason": "ΔΦ 0.0001 is positive and the intervention comparison is not a loss (0 versus 0).",
+      "safety_stop_not_increased": true,
+      "seed": 71,
+      "selector": {
+        "action_sha256": "b923ba3a9aa1fe611d401f68492a0cd6baac324698a7212e666c2f48d570a4ed",
+        "cumulative_reward": 184.704405,
+        "delta_phi": 0.0001,
+        "delta_phi_vs_baseline": 0.0001,
+        "delta_phi_vs_greedy": -0.0002,
+        "delta_phi_vs_look_back": 0.0001,
+        "distance_correct": true,
+        "final_distance_m": 0.000292,
+        "finite": true,
+        "greedy_steps": 170,
+        "intervention_count": 0,
+        "lookback_steps": 30,
+        "mtbi_seconds": null,
+        "phi": 0.9242,
+        "safety_stop_count": 0
+      }
+    },
+    {
+      "better_baseline": "look-back",
+      "correctness_pass": true,
+      "disturbance_profile": "seed-89.lateral-impulse-then-chirp",
+      "greedy": {
+        "action_sha256": "13909f15a704358c69c858f223f0a459182360ea71046fa946b6feadf3436818",
+        "cumulative_reward": 163.466937,
+        "delta_phi": -0.0003,
+        "distance_correct": true,
+        "final_distance_m": 0.00059,
+        "intervention_count": 1,
+        "mtbi_seconds": 3.98,
+        "phi": 0.9231,
+        "safety_stop_count": 1
+      },
+      "look_back": {
+        "action_sha256": "eb5e6376f091cb41a93657388c0e330fbd920e7f6e82fdaecbffe898ddf529c6",
+        "cumulative_reward": 180.819481,
+        "delta_phi": 0.0001,
+        "distance_correct": true,
+        "final_distance_m": 0.000707,
+        "intervention_count": 0,
+        "mtbi_seconds": null,
+        "phi": 0.9227,
+        "safety_stop_count": 0
+      },
+      "mapping": {
+        "policies_used": [
+          "greedy",
+          "look-back"
+        ],
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "performance_beats_baseline": true,
+      "performance_reason": "ΔΦ 0.0001 is positive and the intervention comparison is not a loss (0 versus 0).",
+      "safety_stop_not_increased": true,
+      "seed": 89,
+      "selector": {
+        "action_sha256": "87ae02fbbf83cb063b97607d28a2166223a63dbf8dea1ef505f42094c51a4589",
+        "cumulative_reward": 184.593116,
+        "delta_phi": 0.0001,
+        "delta_phi_vs_baseline": 0.0001,
+        "delta_phi_vs_greedy": -0.0003,
+        "delta_phi_vs_look_back": 0.0001,
+        "distance_correct": true,
+        "final_distance_m": 0.000672,
+        "finite": true,
+        "greedy_steps": 170,
+        "intervention_count": 0,
+        "lookback_steps": 30,
+        "mtbi_seconds": null,
+        "phi": 0.9228,
+        "safety_stop_count": 0
+      }
+    }
+  ],
+  "silicon": {
+    "classes": {
+      "burst": "n4-full-scan",
+      "modest": "hybrid",
+      "sparse": "hybrid",
+      "sustained": "hybrid"
+    },
+    "prediction_sha256": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "verdict": "RETAINED"
+  },
+  "synthetic": true,
+  "timestamp": "2026-11-30T20:45:00.000Z",
+  "timestamp_basis": "Fixed evidence epoch for transfer-silicon-to-robotics-v1. Replay writes this same value. It is not a wall clock.",
+  "verdict": "RETAINED"
+}
