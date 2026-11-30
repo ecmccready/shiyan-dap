@@ -1,0 +1,970 @@
+{
+  "format": "adaptive-compute-v02",
+  "evaluator_version": "adaptive-compute-v02",
+  "milestone": "4D-SCP v0.2",
+  "title": "Aethel Adaptive Compute Fabric",
+  "positioning": "Aethel Adaptive Compute Fabric is an evidence-driven adaptive processor. It learns which computation is worth performing, how to perform it, and whether the improvement is real. This record is evidence-driven adaptive computing. The virtual chip uses the representation to make better computational decisions, not merely to execute a compressed representation.",
+  "timestamp": "2026-11-30T00:20:00.000Z",
+  "timestamp_basis": "Fixed evidence epoch for adaptive-compute-v02. Replay writes this same value. It is not a wall clock.",
+  "run_mode": "evaluated from committed fixture",
+  "run_mode_reason": "This replay does not run Yosys, nextpnr, or Icarus. Wall time is committed cycle counts divided by that strategy's own five-seed 45F median Fmax in MHz, the same formula as src/lib/capability/self-improvement-evaluator.ts. Seeds 9 and 13 are evaluation-only and are not used to tune.",
+  "evidence_label": "simulation / place-and-route evidence only",
+  "power": "needs real board",
+  "physical_validation": "not yet physically validated",
+  "processor_rewritten": false,
+  "tiers": [
+    {
+      "name": "State",
+      "status": "conceptual",
+      "detail": "Conceptual in this module. 4D-SCP already names the compressed state S(x,y,z,t). This controller does not maintain a new state. It reads committed measurements."
+    },
+    {
+      "name": "Compute",
+      "status": "partial",
+      "detail": "Partial. The three strategies are the committed designs loop-k1fast-w4l8, loop-fsd4-w4l8, and loop-hff-w4l8. This replay does not execute them. Wall time is cycles divided by each design's own five-seed 45F median Fmax."
+    },
+    {
+      "name": "Intelligence",
+      "status": "implemented for this evidence set",
+      "detail": "Implemented for this evidence set. The controller selects the lowest prior wall-time strategy for each workload class from seeds 31 and 35, then applies that frozen choice to the evaluation workloads."
+    },
+    {
+      "name": "Proof",
+      "status": "implemented for this evidence set",
+      "detail": "Implemented for this evidence set. The report checks the committed bit-exact flag, wall time, committed place-and-route resources, and the retain or reject decision. Power: needs real board."
+    }
+  ],
+  "loop": [
+    {
+      "step": "Observe",
+      "status": "implemented as a fixture read",
+      "detail": "This replay reads committed fixtures. It does not observe a live chip."
+    },
+    {
+      "step": "Compress",
+      "status": "conceptual",
+      "detail": "Conceptual. S(x,y,z,t) is the existing 4D-SCP representation. This module does not compress a new state."
+    },
+    {
+      "step": "Select",
+      "status": "implemented",
+      "detail": "The frozen prediction names one strategy per evaluation workload."
+    },
+    {
+      "step": "Compute",
+      "status": "not re-executed",
+      "detail": "Held-out cycles stay the committed simulation measurements."
+    },
+    {
+      "step": "Verify",
+      "status": "implemented",
+      "detail": "Correctness, wall time, and the comparison with each fixed strategy are in this report."
+    },
+    {
+      "step": "Adapt",
+      "status": "implemented as the gate",
+      "detail": "A reject leaves the processor unchanged. This run does not rewrite a design."
+    }
+  ],
+  "separate_criteria_note": "The verdict is the gate decision for this comparison. The seven criteria stay listed separately. They are not folded into one number.",
+  "held_out": {
+    "seeds": [
+      9,
+      13
+    ],
+    "used_to_fit": false,
+    "note": "Seeds 9 and 13 are evaluation-only. The prediction is hashed before their cycle files are read."
+  },
+  "prediction": {
+    "format": "adaptive-compute-v02-prediction",
+    "evaluator_version": "adaptive-compute-v02",
+    "rule": "For each known class, choose the selectable strategy with the lowest sum of prior wall time across ADDR_W 8, 10 and 12. An unseen class uses the selectable strategy with the lowest total prior wall time. N=4 full-scan has no prior cycle count on seeds 31 and 35, so it is not selectable. Seeds 9 and 13 are not inputs to the costs.",
+    "class_cut": 0.5,
+    "class_cut_basis": "Training openings are 0.05 (low-open) and 0.75 (high-open). A declared fraction median below 0.5 maps to low-open. A median at or above 0.5 maps to high-open. The cut is the midpoint between those two openings. It is not fit to held-out cycles.",
+    "tie_break": "The lowest wall wins. An exact tie keeps the earlier of event-driven, N=4 full-scan, hybrid.",
+    "percent": 8,
+    "hold": 1,
+    "fmax_mhz_used_for_prior_wall": 39.474205017089844,
+    "fmax_design": "loop-hff-w4l8",
+    "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+    "event_driven_prior_note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran.",
+    "n4_full_scan_prior": "unavailable",
+    "n4_full_scan_prior_reason": "No training row on seeds 31 or 35 has k1_frames 0. loop-fsd4-w4l8 was not measured on those seeds. It stays selectable only at evaluation, from the committed baseline cycles.",
+    "tuned_on_seeds": [
+      31,
+      35
+    ],
+    "not_used_for_tuning": [
+      9,
+      13
+    ],
+    "classes": {
+      "low-open": {
+        "strategy": "hybrid",
+        "basis": "seed 31 prior wall sum",
+        "prior_wall_us": {
+          "event-driven": 11105.226813566313,
+          "hybrid": 6958.670855589806
+        },
+        "prior_wall_us_6": {
+          "event-driven": 11105.226814,
+          "hybrid": 6958.670856
+        }
+      },
+      "high-open": {
+        "strategy": "hybrid",
+        "basis": "seed 35 prior wall sum",
+        "prior_wall_us": {
+          "event-driven": 13289.336663598096,
+          "hybrid": 7986.810623887337
+        },
+        "prior_wall_us_6": {
+          "event-driven": 13289.336664,
+          "hybrid": 7986.810624
+        }
+      },
+      "unseen": {
+        "strategy": "hybrid",
+        "basis": "lowest total prior wall time across seeds 31 and 35",
+        "prior_wall_us": {
+          "event-driven": 24394.56347716441,
+          "hybrid": 14945.481479477145
+        },
+        "prior_wall_us_6": {
+          "event-driven": 24394.563477,
+          "hybrid": 14945.481479
+        }
+      }
+    },
+    "workloads": [
+      {
+        "id": "original",
+        "seed": 9,
+        "synthetic": false,
+        "used_for_prediction": false,
+        "class_id": "low-open",
+        "fractions": [
+          0.01,
+          0.05,
+          0.2,
+          0.5
+        ],
+        "fraction_median": 0.125,
+        "strategy": "hybrid"
+      },
+      {
+        "id": "high",
+        "seed": 13,
+        "synthetic": false,
+        "used_for_prediction": false,
+        "class_id": "high-open",
+        "fractions": [
+          0.55,
+          0.65,
+          0.75,
+          0.85,
+          0.95
+        ],
+        "fraction_median": 0.75,
+        "strategy": "hybrid"
+      },
+      {
+        "id": "synthetic-paired-addr8",
+        "seed": null,
+        "synthetic": true,
+        "used_for_prediction": false,
+        "class_id": "unseen",
+        "fractions": null,
+        "fraction_median": null,
+        "strategy": "hybrid"
+      }
+    ],
+    "prior_cells": [
+      {
+        "seed": 31,
+        "class_id": "low-open",
+        "addr_w": 8,
+        "event_driven": {
+          "cycles": 34003,
+          "wall_us": 861.3979682498696,
+          "wall_us_6": 861.397968,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 21359,
+          "wall_us": 541.0875276842916,
+          "wall_us_6": 541.087528,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 55,
+          "k1_frames": 17,
+          "switches": 1,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      },
+      {
+        "seed": 31,
+        "class_id": "low-open",
+        "addr_w": 10,
+        "event_driven": {
+          "cycles": 134943,
+          "wall_us": 3418.5108969662133,
+          "wall_us_6": 3418.510897,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 84557,
+          "wall_us": 2142.0824045320774,
+          "wall_us_6": 2142.082405,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 55,
+          "k1_frames": 17,
+          "switches": 1,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      },
+      {
+        "seed": 31,
+        "class_id": "low-open",
+        "addr_w": 12,
+        "event_driven": {
+          "cycles": 269424,
+          "wall_us": 6825.31794835023,
+          "wall_us_6": 6825.317948,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 168772,
+          "wall_us": 4275.500923373437,
+          "wall_us_6": 4275.500923,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 55,
+          "k1_frames": 17,
+          "switches": 1,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      },
+      {
+        "seed": 35,
+        "class_id": "high-open",
+        "addr_w": 8,
+        "event_driven": {
+          "cycles": 40615,
+          "wall_us": 1028.8997582704012,
+          "wall_us_6": 1028.899758,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 24436,
+          "wall_us": 619.0371659016503,
+          "wall_us_6": 619.037166,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 64,
+          "k1_frames": 8,
+          "switches": 2,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      },
+      {
+        "seed": 35,
+        "class_id": "high-open",
+        "addr_w": 10,
+        "event_driven": {
+          "cycles": 161037,
+          "wall_us": 4079.550175368475,
+          "wall_us_6": 4079.550175,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 96916,
+          "wall_us": 2455.172940355391,
+          "wall_us_6": 2455.17294,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 64,
+          "k1_frames": 8,
+          "switches": 2,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      },
+      {
+        "seed": 35,
+        "class_id": "high-open",
+        "addr_w": 12,
+        "event_driven": {
+          "cycles": 322934,
+          "wall_us": 8180.886729959221,
+          "wall_us_6": 8180.88673,
+          "bit_exact": true,
+          "fsd_frames": 0,
+          "k1_frames": 72,
+          "source": "fixtures/scp/v0130-train.json",
+          "note": "Prior event-driven cycles are scp4d_hybrid_ff rows with fsd_frames 0 on seeds 31 and 35. They are not loop-k1fast cycles. Wall time uses the hybrid loop median Fmax because that is the module that ran."
+        },
+        "hybrid": {
+          "cycles": 193921,
+          "wall_us": 4912.600517630296,
+          "wall_us_6": 4912.600518,
+          "bit_exact": true,
+          "percent": 8,
+          "hold": 1,
+          "fsd_frames": 64,
+          "k1_frames": 8,
+          "switches": 2,
+          "source": "fixtures/scp/v0130-train.json"
+        },
+        "n4_full_scan": null
+      }
+    ],
+    "inputs_read_before_hash": [
+      "fixtures/scp/v0130-train.json",
+      "fixtures/scp/v0130-freeze.json",
+      "fixtures/scp/v0130-prereg.json",
+      "fixtures/scp/v0119-industry-benchmark.json"
+    ],
+    "not_read_before_hash": [
+      "fixtures/scp/v0130-heldout.json",
+      "fixtures/virtual-chip/ledger.json",
+      "fixtures/scp/versa-bitstream/summary.json",
+      "fixtures/capability/self-improvement-v1.json"
+    ]
+  },
+  "prediction_sha256": "21f04e9f9db5a2c7d858ba53969fb8d688ed231d46446f2b56ddda91b221a79a",
+  "prediction_hash_basis": "SHA-256 of the canonical prediction JSON, including the trailing newline. Computed before fixtures/scp/v0130-heldout.json, the virtual-chip ledger, the Versa summary, and the self-improvement fixture are read.",
+  "prior_agreement": {
+    "frozen_cycle_sum": 589961,
+    "freeze_reason_names_that_sum": true
+  },
+  "cells": [
+    {
+      "workload": "original",
+      "workload_label": "Original (seed 9)",
+      "seed": 9,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "low-open",
+      "addr_w": 8,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 16416,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 428.40835258506087,
+          "wall_us_6": 428.408353,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 12512,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 359.9827477608538,
+          "wall_us_6": 359.982748,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 11913,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 301.79201822664754,
+          "wall_us_6": 301.792018,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 301.79201822664754,
+      "selected_wall_us_6": 301.792018,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "original",
+      "workload_label": "Original (seed 9)",
+      "seed": 9,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "low-open",
+      "addr_w": 10,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 65255,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 1702.9597373256668,
+          "wall_us_6": 1702.959737,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 49609,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 1427.3005221921512,
+          "wall_us_6": 1427.300522,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 47140,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 1194.1975773696101,
+          "wall_us_6": 1194.197577,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 1194.1975773696101,
+      "selected_wall_us_6": 1194.197577,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "original",
+      "workload_label": "Original (seed 9)",
+      "seed": 9,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "low-open",
+      "addr_w": 12,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 131378,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 3428.5716706822686,
+          "wall_us_6": 3428.571671,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 99731,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 2869.3605672104945,
+          "wall_us_6": 2869.360567,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 94676,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 2398.427022381103,
+          "wall_us_6": 2398.427022,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 2398.427022381103,
+      "selected_wall_us_6": 2398.427022,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "high",
+      "workload_label": "High-churn (seed 13)",
+      "seed": 13,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "high-open",
+      "addr_w": 8,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 40497,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 1056.8502104432998,
+          "wall_us_6": 1056.85021,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 21374,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 614.9513467583511,
+          "wall_us_6": 614.951347,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 24017,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 608.422639280567,
+          "wall_us_6": 608.422639,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 608.422639280567,
+      "selected_wall_us_6": 608.422639,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "high",
+      "workload_label": "High-churn (seed 13)",
+      "seed": 13,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "high-open",
+      "addr_w": 10,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 161409,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 4212.2906787525635,
+          "wall_us_6": 4212.290679,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 84736,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 2437.939427290897,
+          "wall_us_6": 2437.939427,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 95135,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 2410.054868966013,
+          "wall_us_6": 2410.054869,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 2410.054868966013,
+      "selected_wall_us_6": 2410.054869,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "high",
+      "workload_label": "High-churn (seed 13)",
+      "seed": 13,
+      "synthetic": false,
+      "synthetic_note": null,
+      "used_for_prediction": false,
+      "class_id": "high-open",
+      "addr_w": 12,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 322876,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.k1",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 8426.094983507195,
+          "wall_us_6": 8426.094984,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 169499,
+          "cycles_derivation": "fixtures/virtual-chip/ledger.json v0.1.30 baselines.n4",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 4876.6556715726465,
+          "wall_us_6": 4876.655672,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 190171,
+          "cycles_derivation": "fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 4817.601771021556,
+          "wall_us_6": 4817.601771,
+          "bit_exact": true,
+          "bit_exact_note": "Committed bit_exact flag on fixtures/scp/v0130-heldout.json for scp4d_hybrid_ff."
+        }
+      },
+      "selected_wall_us": 4817.601771021556,
+      "selected_wall_us_6": 4817.601771,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    },
+    {
+      "workload": "synthetic-paired-addr8",
+      "workload_label": "Synthetic paired ADDR_W 8",
+      "seed": null,
+      "synthetic": true,
+      "synthetic_note": "Synthetic. Cycles are the sum of the committed original and high ADDR_W 8 counts for that strategy. This workload was not used to form the prediction.",
+      "used_for_prediction": false,
+      "class_id": "unseen",
+      "addr_w": 8,
+      "predicted_strategy": "hybrid",
+      "strategies": {
+        "event-driven": {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "design": "loop-k1fast-w4l8",
+          "cycles": 56913,
+          "cycles_derivation": "sum of committed original and high ADDR_W 8 cycles in fixtures/virtual-chip/ledger.json",
+          "fmax_mhz": 38.318580627441406,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 1485.2585630283606,
+          "wall_us_6": 1485.258563,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "n4-full-scan": {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "design": "loop-fsd4-w4l8",
+          "cycles": 33886,
+          "cycles_derivation": "sum of committed original and high ADDR_W 8 cycles in fixtures/virtual-chip/ledger.json",
+          "fmax_mhz": 34.75722122192383,
+          "fmax_source": "fixtures/scp/v0130-prereg.json confirmed by fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 974.9340945192049,
+          "wall_us_6": 974.934095,
+          "bit_exact": null,
+          "bit_exact_note": "The committed baseline cycle table does not carry a bit_exact flag. This replay does not re-simulate loop-k1fast-w4l8 or loop-fsd4-w4l8."
+        },
+        "hybrid": {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "design": "loop-hff-w4l8",
+          "cycles": 35930,
+          "cycles_derivation": "sum of committed original and high ADDR_W 8 cycles in fixtures/scp/v0130-heldout.json",
+          "fmax_mhz": 39.474205017089844,
+          "fmax_source": "fixtures/scp/v0119-industry-benchmark.json",
+          "wall_us": 910.2146575072145,
+          "wall_us_6": 910.214658,
+          "bit_exact": true,
+          "bit_exact_note": "Synthetic cell. Bit-exact is the conjunction of the two committed ADDR_W 8 hybrid flags. The sum was not re-simulated."
+        }
+      },
+      "selected_wall_us": 910.2146575072145,
+      "selected_wall_us_6": 910.214658,
+      "measured_best": "hybrid",
+      "prediction_matches_measured_best": true,
+      "selected_bit_exact": true
+    }
+  ],
+  "suite": {
+    "definition": "Six held-out cells (original and high at ADDR_W 8, 10 and 12) plus the synthetic paired ADDR_W 8 cell. A fixed baseline uses one strategy for every cell. The best fixed baseline is the lowest of those three sums.",
+    "held_out_cells": 6,
+    "synthetic_cells": 1,
+    "by_strategy": [
+      {
+        "strategy": "event-driven",
+        "label": "event-driven / K1",
+        "wall_us": 20740.434196324415,
+        "wall_us_6": 20740.434196
+      },
+      {
+        "strategy": "n4-full-scan",
+        "label": "N=4 full-scan",
+        "wall_us": 13561.1243773046,
+        "wall_us_6": 13561.124377
+      },
+      {
+        "strategy": "hybrid",
+        "label": "hybrid",
+        "wall_us": 12640.71055475271,
+        "wall_us_6": 12640.710555
+      }
+    ],
+    "adaptive_wall_us": 12640.71055475271,
+    "adaptive_wall_us_6": 12640.710555,
+    "best_fixed": {
+      "strategy": "hybrid",
+      "label": "hybrid",
+      "wall_us": 12640.71055475271,
+      "wall_us_6": 12640.710555
+    },
+    "beats_best_fixed": false,
+    "improvement_us": 0,
+    "improvement_us_6": 0,
+    "held_out_only": {
+      "by_strategy": [
+        {
+          "strategy": "event-driven",
+          "label": "event-driven / K1",
+          "wall_us": 19255.175633296054,
+          "wall_us_6": 19255.175633
+        },
+        {
+          "strategy": "n4-full-scan",
+          "label": "N=4 full-scan",
+          "wall_us": 12586.190282785396,
+          "wall_us_6": 12586.190283
+        },
+        {
+          "strategy": "hybrid",
+          "label": "hybrid",
+          "wall_us": 11730.495897245495,
+          "wall_us_6": 11730.495897
+        }
+      ],
+      "adaptive_wall_us": 11730.495897245495,
+      "adaptive_wall_us_6": 11730.495897,
+      "best_fixed_strategy": "hybrid",
+      "beats_best_fixed": false
+    }
+  },
+  "unseen": {
+    "workload": "synthetic-paired-addr8",
+    "synthetic": true,
+    "label": "Synthetic paired ADDR_W 8",
+    "predicted_strategy": "hybrid",
+    "measured_best": "hybrid",
+    "reproduced": true,
+    "note": "The controller did not see this workload while forming the prediction. The predicted strategy is strictly the lowest measured wall. That selection reproduces. It does not, by itself, mean the suite beats the best fixed baseline."
+  },
+  "correctness": {
+    "pass": true,
+    "summary": "The predicted strategy is bit-exact on every selected cell under the committed flag. Prediction: original=hybrid, high=hybrid, synthetic-paired-addr8=hybrid. Baseline designs loop-k1fast-w4l8 and loop-fsd4-w4l8 have no bit_exact flag in the cycle table, and this replay does not re-simulate them."
+  },
+  "resources": {
+    "source": "fixtures/scp/v0119-industry-benchmark.json",
+    "note": "Committed place-and-route resources at the median-Fmax seed. Not re-measured in this replay. Power is not in these figures.",
+    "designs": [
+      {
+        "strategy": "event-driven",
+        "design": "loop-k1fast-w4l8",
+        "seed": 5,
+        "lut": 32497,
+        "ff": 9988,
+        "bram": 39,
+        "routed": 5,
+        "seeds": 5
+      },
+      {
+        "strategy": "n4-full-scan",
+        "design": "loop-fsd4-w4l8",
+        "seed": 1,
+        "lut": 33281,
+        "ff": 10215,
+        "bram": 39,
+        "routed": 5,
+        "seeds": 5
+      },
+      {
+        "strategy": "hybrid",
+        "design": "loop-hff-w4l8",
+        "seed": 3,
+        "lut": 35438,
+        "ff": 10992,
+        "bram": 59,
+        "routed": 5,
+        "seeds": 5
+      }
+    ]
+  },
+  "not_used_for_wall_time": {
+    "source": "fixtures/scp/versa-bitstream/summary.json",
+    "reason": "The v0.1.31 Versa image is a reduced configuration. Its median Fmax is not the denominator. Wall time uses each full loop's own five-seed 45F median.",
+    "fmax_mhz_median": 53.61930465698242
+  },
+  "cross_check": {
+    "fixture": "fixtures/capability/self-improvement-v1.json",
+    "pass": true,
+    "summary": "The six held-out cells match the Self-improvement fixture cycles and the 6-decimal wall times."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "title": "Same workload, multiple available strategies",
+      "status": "met",
+      "detail": "Same workload, multiple available strategies. Event-driven/K1, N=4 full-scan, and hybrid are measured on every evaluation workload.",
+      "readme": "1. Met. Same workload, multiple available strategies. Event-driven/K1, N=4 full-scan, and hybrid are measured on every evaluation workload."
+    },
+    {
+      "id": 2,
+      "title": "The controller predicts the best strategy from prior measured evidence",
+      "status": "met",
+      "detail": "The controller predicts the best strategy from prior measured evidence on training seeds 31 and 35. Seeds 9 and 13 are not used to tune.",
+      "readme": "2. Met. The controller predicts the best strategy from prior measured evidence on training seeds 31 and 35. Seeds 9 and 13 are not used to tune."
+    },
+    {
+      "id": 3,
+      "title": "The prediction is frozen before held-out execution",
+      "status": "met",
+      "detail": "The prediction is frozen. Its SHA-256 is computed before the held-out cycle files are read.",
+      "readme": "3. Met. The prediction is frozen. Its SHA-256 is computed before the held-out cycle files are read."
+    },
+    {
+      "id": 4,
+      "title": "Correctness stays identical",
+      "status": "met",
+      "detail": "Correctness of the predicted strategy stays on the existing bit-exact rule. The committed flag is true on every selected cell.",
+      "readme": "4. Met. Correctness of the predicted strategy stays on the existing bit-exact rule. The committed flag is true on every selected cell."
+    },
+    {
+      "id": 5,
+      "title": "Wall-clock performance improves against the best fixed baseline",
+      "status": "not met",
+      "detail": "Wall-clock performance does not improve on the best fixed baseline. The prediction ties or loses to the fastest single strategy. The verdict is REJECTED.",
+      "readme": "5. Not met. Wall-clock performance does not improve on the best fixed baseline. The prediction ties or loses to the fastest single strategy. The verdict is REJECTED."
+    },
+    {
+      "id": 6,
+      "title": "Results are retained only when independently reproducible",
+      "status": "met",
+      "detail": "Results are retained only when they are independently reproducible and the suite is strictly faster than the best fixed baseline. This replay matches the fixture, and the gate does not retain a run that fails that test.",
+      "readme": "6. Met. Results are retained only when they are independently reproducible and the suite is strictly faster than the best fixed baseline. This replay matches the fixture, and the gate does not retain a run that fails that test."
+    },
+    {
+      "id": 7,
+      "title": "Physical FPGA results confirm the virtual measurements",
+      "status": "not met",
+      "detail": "Physical FPGA results are not in this record. Needs real board. Not yet physically validated.",
+      "readme": "7. Not met. Physical FPGA results are not in this record. Needs real board. Not yet physically validated."
+    }
+  ],
+  "failures": [
+    "Suite wall time does not beat the best fixed baseline."
+  ],
+  "verdict": "REJECTED",
+  "reason": "REJECTED. Adaptive suite wall 12640.710555 µs against the best fixed baseline hybrid at 12640.710555 µs. Improvement 0 µs. The unseen workload Synthetic paired ADDR_W 8 reproduces the selection: hybrid is the measured lowest wall. Correctness of the predicted strategy passes. Suite wall time does not beat the best fixed baseline.",
+  "gate": {
+    "kind": "ImprovementGate",
+    "pattern": "Self-improvement ImprovementGate",
+    "retain": false,
+    "rule": "Retain only when the prediction hash matches, seeds 9 and 13 were not used to tune, wall time matches the committed formula and the Self-improvement fixture, every selected cell is bit-exact, the suite is strictly faster than the best fixed baseline, and the unseen workload reproduces that advantage. A tie is not an improvement. This gate does not rewrite the processor."
+  },
+  "replay": {
+    "command": "npm run capability:adaptive-compute",
+    "check": "npm run check:capability-adaptive-compute",
+    "fixture": "fixtures/capability/adaptive-compute-v02.json"
+  },
+  "source_hashes": {
+    "fixtures/scp/v0130-train.json": "b1191d79473d7c055cb333a1475879345e58ab4c3efe5a10a872268ea90d4ece",
+    "fixtures/scp/v0130-freeze.json": "ca4d2004fc60e6a5dfaa6f99c61cb3b6336f0f4651828b20dd84fce0f8c485a6",
+    "fixtures/scp/v0130-prereg.json": "331b9f6a819e8038e46b87d194f394cfd975a28394f28f54a9f076505a0a4c62",
+    "fixtures/scp/v0119-industry-benchmark.json": "298836da1bc7cdd8cad0e4de924d94fa35b125bf9e44f6f96431dc755beddf35",
+    "fixtures/scp/v0130-heldout.json": "03cf2b07b7bdeaadfd31be8ca77309098475e0ba34c87a37bb077fd6113e7ebf",
+    "fixtures/virtual-chip/ledger.json": "a4340ea8d13fd874c915b4230da194fb3a9e2004e89c3d77da502f77d148f35a",
+    "fixtures/scp/versa-bitstream/summary.json": "711082c31f85c8dff034d7c7f9f97d6e70f57a7cb1253a3042fd115b118f1b3b",
+    "fixtures/capability/self-improvement-v1.json": "0ea9b65e000a7c3c8e9678277271ee33044d4e2d72c70854a999a416e8a509b8"
+  }
+}

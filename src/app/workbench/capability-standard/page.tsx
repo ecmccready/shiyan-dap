@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import SiteHeader from "@/components/SiteHeader";
 import {
   BOUNDARIES,
@@ -96,6 +97,8 @@ export default function CapabilityStandardPage() {
             ))}
           </ol>
         </section>
+
+        <AdaptiveComputeProof variant="short" />
 
         <section className="space-y-4" id="stack" aria-labelledby="stack-heading">
           <h2 id="stack-heading" className="text-xl font-semibold">Architecture stack</h2>
