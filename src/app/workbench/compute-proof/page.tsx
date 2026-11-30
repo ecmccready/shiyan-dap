@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
+import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
 import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
 import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
@@ -304,6 +305,8 @@ acceptance: retain only if measured improvement and correctness preserved`}
       </section>
 
       <AdaptiveComputeProof />
+
+      <AdaptiveComputeV03Proof />
 
       <section className="border border-zinc-700 rounded-lg p-5 space-y-3">
         <h2 className="text-xl font-semibold">Evidence pack</h2>

@@ -48,7 +48,7 @@ const TIMESTAMP_BASIS =
   "Fixed evidence epoch for adaptive-compute-v03. Replay writes this same value. It is not a wall clock.";
 
 const RUN_MODE_REASON =
-  "Training and held-out host cycles were measured with Icarus Verilog on hw/scp4d/tb/scp4d_loop_v03_activity_tb.v and committed. This replay does not re-run the simulator. Wall time is those host cycles divided by that strategy's own five-seed 45F median Fmax in MHz, the same formula as src/lib/capability/self-improvement-evaluator.ts. Seeds 9 and 13 stay evaluation-only for v0.1.30 and are not used here. The v0.1.30 percent and hold are not retuned.";
+  "Training and held-out host cycles were measured with Icarus Verilog on the v0.3 activity testbench and committed. This replay does not re-run the simulator. Wall time is those host cycles divided by that strategy's own five-seed 45F median Fmax in MHz, the same formula as src/lib/capability/self-improvement-evaluator.ts. Seeds 9 and 13 stay evaluation-only for v0.1.30 and are not used here. The v0.1.30 percent and hold are not retuned.";
 
 const POSITIONING =
   "Aethel Adaptive Compute Fabric is an evidence-driven adaptive processor. v0.3 asks whether a selector can choose different committed strategies for different activity classes and beat the best fixed strategy on held-out workloads. The record is simulation and place-and-route evidence. It is not a physical board result.";

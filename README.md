@@ -152,6 +152,20 @@ The seven acceptance criteria, with the status this evidence actually supports:
 5. Not met. Wall-clock performance does not improve on the best fixed baseline. The prediction ties or loses to the fastest single strategy. The verdict is REJECTED.
 6. Met. Results are retained only when they are independently reproducible and the suite is strictly faster than the best fixed baseline. This replay matches the fixture, and the gate does not retain a run that fails that test.
 7. Not met. Physical FPGA results are not in this record. Needs real board. Not yet physically validated.
+
+### 4D-SCP v0.3 — Verified Adaptive Advantage
+
+v0.3 keeps the v0.1.30 percent 8 / hold 1 pair and the v0.2 REJECTED record. It measures event-driven/K1, N=4 full-scan, and hybrid with Icarus Verilog on one constant-activity family, freezes the selector on training seeds 17 and 23, then scores held-out seeds 53 and 59. The selector chooses hybrid for the sparse, modest, and sustained classes and N=4 full-scan for the two-frame full-replacement burst. Evidence: `fixtures/capability/adaptive-compute-v03.json`. Replay: `npm run capability:adaptive-compute-v03`. Check: `npm run check:capability-adaptive-compute-v03`. Inspection: `/workbench/compute-proof#adaptive-compute-v03` and `/workbench/capability-standard#adaptive-compute-v03`. simulation / place-and-route evidence only. Power: needs real board. not yet physically validated. 4D-SCP stays unwired from production routes. Level 4 plant untouched.
+
+The seven acceptance criteria, with the status this evidence actually supports:
+
+1. Met. Same workload, multiple available strategies. Event-driven/K1, N=4 full-scan, and hybrid are measured on every held-out cell.
+2. Met. The controller predicts the strategy from training seeds 17 and 23. Seeds 9, 13, 31, 35, 53 and 59 are not used to tune.
+3. Met. The prediction is frozen. Its SHA-256 is computed before the held-out measurement file is read.
+4. Met. Correctness of every strategy on every held-out cell stays on the bit-exact rule recorded by the Icarus run.
+5. Met. Wall-clock performance improves against the best fixed baseline across the held-out suite.
+6. Met. Results are retained only when the replay matches the fixture and the suite is strictly faster than the best fixed baseline.
+7. Not met. Physical FPGA results are not in this record. Needs real board. Not yet physically validated.
 - Level 4 plant, durable experience store, replay verification, and the Workbench MCP contract are live and are not modified by the commercial surfaces.
 - Phase 3 surfaces (asset map, audit summary) are read-only and off-chain.
 - Eight original test events remain in the ledger. Only the project owner can purge them.
