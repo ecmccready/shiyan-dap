@@ -27,7 +27,12 @@ import {
 import { loadIsaacView } from "../src/lib/trajectory/isaaclab-load";
 import { ISAACLAB_FIXTURE_LABEL } from "../src/lib/trajectory/labels";
 import { renderIsaacDiagnosis } from "../src/lib/trajectory/isaaclab-diagnosis";
-import { decideFollowupSeed, parseIsaacFollowupPrereg } from "../src/lib/trajectory/isaaclab-followup";
+import { buildIsaacFollowup, decideFollowupSeed, followupModuleSource, parseIsaacFollowupPrereg } from "../src/lib/trajectory/isaaclab-followup";
+import {
+  ISAAC_FOLLOWUP_EVIDENCE_JSON,
+  ISAAC_FOLLOWUP_EVIDENCE_SHA256,
+  ISAAC_FOLLOWUP_PREREG_TEXT,
+} from "../src/lib/trajectory/isaaclab-followup-text";
 import { TRANSFER_LABEL, TRANSFER_SOURCE_FILE, TRANSFER_SOURCE_RULE } from "../src/lib/trajectory/isaaclab-rule";
 import { ingestJsonl, toOutcomeTransition } from "../src/lib/trajectory/schema";
 
@@ -84,6 +89,7 @@ check("loader repeats the limitation", view.label === ISAACLAB_FIXTURE_LABEL && 
 const pkg = JSON.parse(read("package.json")) as { scripts?: Record<string, string> };
 check("package script is wired", pkg.scripts?.["check:isaaclab-robotics"]?.includes("scripts/check-isaaclab-robotics.ts") === true);
 check("regenerate script is wired", pkg.scripts?.["isaaclab:evidence"]?.includes("scripts/isaaclab-evidence.ts") === true);
+check("follow-up regenerate script is wired", pkg.scripts?.["isaaclab:followup"]?.includes("scripts/isaaclab-followup-evidence.ts") === true);
 
 const readme = read("README.md");
 check("readme names the check and the limitation", readme.includes("npm run check:isaaclab-robotics") && readme.includes(ISAACLAB_FIXTURE_LABEL));
@@ -96,6 +102,7 @@ const pages = [
 ];
 check("pages render the fixture label", pages.every((rel) => read(rel).includes("ISAACLAB_FIXTURE_LABEL")));
 check("journey keeps the schema examples", read("src/app/workbench/journey/page.tsx").includes("EXAMPLE_GENERIC_JSONL") && read("src/app/workbench/journey/page.tsx").includes("EvidencePack"));
+check("robotics and journey keep the depth-8 history and show the follow-up", ["src/app/workbench/robotics/page.tsx", "src/app/workbench/journey/page.tsx"].every((rel) => read(rel).includes("Depth-8 history") && read(rel).includes("IsaacFollowupSection") && read(rel).includes("ISAACLAB_FIXTURE_LABEL")));
 check("value page still marks the schema example", read("src/app/workbench/robotics/value/page.tsx").includes("AWAITING_REAL_LOGS"));
 const shown = pages.map(read).join("\n") + read("src/components/IsaacFixtureCard.tsx");
 check("pages do not say the gate is unlocked", !/gate is unlocked/i.test(shown) && !shown.includes("status_line: \"OPEN\""));
@@ -143,10 +150,33 @@ check("follow-up prereg locks depth 4 before results", followup.candidate_name =
 check("follow-up confirmation seed is 34 and is not a held-out seed", followup.confirmation.length === 1 && followup.confirmation[0]!.seed === 34 && followup.confirmation[0]!.seed !== 9 && followup.confirmation[0]!.seed !== 13);
 check("follow-up keeps the depth-8 disturbance schedule", JSON.stringify(followup.replication.impulse) === JSON.stringify(prereg.impulse) && JSON.stringify(followup.replication.chirp) === JSON.stringify(prereg.chirp));
 check("follow-up prereg embeds no measured verdict", !JSON.stringify(JSON.parse(followupText)).includes("\"verdict\"") && !JSON.stringify(JSON.parse(followupText)).includes("\"delta_phi\""));
-const diagnosis = renderIsaacDiagnosis(preregText, followupText);
+const followupBuilt = buildIsaacFollowup(followupText, preregText);
+check("follow-up evidence matches regeneration", followupBuilt.evidenceText === read("fixtures/trajectory/isaaclab-followup-evidence.json"));
+check("follow-up sidecar matches regeneration", `${followupBuilt.evidenceSha256}\n` === read("fixtures/trajectory/isaaclab-followup-evidence.sha256"));
+check("follow-up prereg hash is inside the evidence before the pack is hashed", followupBuilt.evidence.hashes.prereg_sha256 === followupHash && followupBuilt.evidenceText.includes(followupHash) && sha256Text(followupBuilt.evidenceText) === followupBuilt.evidenceSha256);
+check("embedded follow-up pack matches the files", ISAAC_FOLLOWUP_PREREG_TEXT === followupText && ISAAC_FOLLOWUP_EVIDENCE_JSON === followupBuilt.evidenceText && ISAAC_FOLLOWUP_EVIDENCE_SHA256 === followupBuilt.evidenceSha256);
+check("follow-up module source matches", followupModuleSource(followupText, followupBuilt.evidenceText, followupBuilt.evidenceSha256) === read("src/lib/trajectory/isaaclab-followup-text.ts"));
+for (const log of followupBuilt.logs) {
+  check(`follow-up seed ${log.seed} lerobot matches`, log.lerobot === read(`fixtures/trajectory/isaaclab-followup-seed${log.seed}.lerobot.jsonl`));
+  check(`follow-up seed ${log.seed} isaac-style matches`, log.isaacStyle === read(`fixtures/trajectory/isaaclab-followup-seed${log.seed}.isaac.jsonl`));
+}
+const confirmation = followupBuilt.evidence.seeds.find((seed) => seed.role === "confirmation");
+const replication = followupBuilt.evidence.seeds.find((seed) => seed.role === "replication");
+check("confirmation seed is 34 and replication is 21", confirmation?.seed === 34 && replication?.seed === 21 && confirmation.disturbance_profile === "seed-34.lateral-impulse-then-chirp");
+check("confirmation seed was not a tuning seed", confirmation?.seed !== 21 && confirmation?.seed !== 9 && confirmation?.seed !== 13);
+check("follow-up gate stays locked at zero", followupBuilt.evidence.gate.locked === true && followupBuilt.evidence.gate.status_line === "LOCKED" && followupBuilt.evidence.gate.met_count === 0 && followupBuilt.evidence.gate.condition_count === 5);
+check("follow-up verdict matches every-seed retention", (followupBuilt.evidence.verdict === "RETAINED") === followupBuilt.evidence.seeds.every((seed) => seed.decision.passes));
+check("follow-up label is the fixture limitation", followupBuilt.evidence.label === ISAACLAB_FIXTURE_LABEL && followupBuilt.evidence.live_isaac_lab_run === false && followupBuilt.evidence.synthetic === true);
+const diagnosis = renderIsaacDiagnosis(preregText, followupText, followupBuilt.evidenceText);
 check("diagnosis document matches regeneration", diagnosis === read("docs/isaaclab-lookback-diagnosis.md"));
-check("diagnosis cites the historical pack and the prereg hash", diagnosis.includes(built.evidenceSha256) && diagnosis.includes(followupHash) && diagnosis.includes(ISAACLAB_FIXTURE_LABEL));
-check("diagnosis does not report a confirmation measurement", !diagnosis.includes("seed 34 Φ") && diagnosis.includes("does not contain that measurement"));
+check("diagnosis cites the historical pack, the prereg hash, and the confirmation seed", diagnosis.includes(built.evidenceSha256) && diagnosis.includes(followupHash) && diagnosis.includes(followupBuilt.evidenceSha256) && diagnosis.includes("Seed 34") && diagnosis.includes(ISAACLAB_FIXTURE_LABEL));
+const preregCommit = git(["log", "-1", "--format=%H", "--", "fixtures/trajectory/isaaclab-followup-prereg.json"]).stdout.trim();
+const evidenceCommit = git(["log", "-1", "--format=%H", "--", "fixtures/trajectory/isaaclab-followup-evidence.json"]).stdout.trim();
+check(
+  "prereg commit precedes the evidence commit",
+  preregCommit.length === 40 && evidenceCommit.length === 40 && preregCommit !== evidenceCommit && git(["merge-base", "--is-ancestor", preregCommit, evidenceCommit]).status === 0,
+  `prereg ${preregCommit} evidence ${evidenceCommit}`,
+);
 const passBothZero = decideFollowupSeed({ delta_phi: 0.01, look_correct: true, look_interventions: 0, greedy_interventions: 0, look_mtbi_seconds: null, greedy_mtbi_seconds: null });
 const failIncorrect = decideFollowupSeed({ delta_phi: 0.01, look_correct: false, look_interventions: 0, greedy_interventions: 0, look_mtbi_seconds: null, greedy_mtbi_seconds: null });
 const failNegative = decideFollowupSeed({ delta_phi: -0.01, look_correct: true, look_interventions: 0, greedy_interventions: 0, look_mtbi_seconds: null, greedy_mtbi_seconds: null });
@@ -164,13 +194,16 @@ const scanned = [
   "src/lib/trajectory/isaaclab-fixture-text.ts",
   "src/lib/trajectory/isaaclab-diagnosis.ts",
   "src/lib/trajectory/isaaclab-followup.ts",
+  "src/lib/trajectory/isaaclab-followup-load.ts",
   "src/components/IsaacFixtureCard.tsx",
+  "src/components/IsaacFollowupSection.tsx",
   "docs/isaaclab-adapter.md",
   "docs/isaaclab-lookback-diagnosis.md",
   "fixtures/trajectory/isaaclab-followup-prereg.json",
   "scripts/isaaclab-to-jsonl.py",
   "scripts/isaaclab-evidence.ts",
   "scripts/isaaclab-diagnosis.ts",
+  "scripts/isaaclab-followup-evidence.ts",
   "scripts/check-isaaclab-robotics.ts",
   ...pages,
 ];

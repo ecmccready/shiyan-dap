@@ -4,9 +4,15 @@
  * The decision function is fixed with the prereg. It does not read a verdict
  * out of the prereg file. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.
  */
+import { evaluateAcquisitionGate, type AcquisitionGateSnapshot } from "./acquisition-gate";
 import { ISAACLAB_FIXTURE_LABEL } from "./labels";
 import {
+  measureIsaacLerobot,
   parseIsaacPrereg,
+  sha256Text,
+  simulateIsaacFixture,
+  stableJson,
+  type IsaacEvidence,
   type IsaacPrereg,
 } from "./isaaclab";
 import {
@@ -226,4 +232,134 @@ function samePlant(candidate: IsaacPrereg, original: IsaacPrereg): void {
   if (JSON.stringify(candidate.q_max_rad) !== JSON.stringify(original.q_max_rad)) throw new Error("q_max drifted");
   if (JSON.stringify(candidate.dh) !== JSON.stringify(original.dh)) throw new Error("dh drifted");
   if (candidate.lookback_window === original.lookback_window) throw new Error("candidate depth must differ from the rejected depth");
+}
+
+export const FOLLOWUP_EVIDENCE_SCHEMA = "aethel.trajectory.isaaclab-followup-evidence.v1" as const;
+
+export type FollowupSeedRecord = {
+  seed: number;
+  role: "replication" | "confirmation";
+  disturbance_profile: string;
+  lookback_window: number;
+  lerobot_sha256: string;
+  isaac_style_sha256: string;
+  observation_sequence_sha256: string;
+  policy_actions_sha256: string;
+  intervention_events_sha256: string;
+  root_sha256: string;
+  greedy: IsaacEvidence["greedy"];
+  look_back: IsaacEvidence["look_back"];
+  paired: IsaacEvidence["paired"];
+  existing_lookback_comparison: IsaacEvidence["existing_lookback_comparison"];
+  decision: FollowupSeedDecision;
+};
+
+export type FollowupEvidence = {
+  schema: typeof FOLLOWUP_EVIDENCE_SCHEMA;
+  label: typeof ISAACLAB_FIXTURE_LABEL;
+  live_isaac_lab_run: false;
+  synthetic: true;
+  candidate_name: typeof FOLLOWUP_CANDIDATE;
+  compensation: "mean";
+  lookback_window: 4;
+  prior_prereg: typeof FOLLOWUP_PRIOR_PREREG;
+  hashes: {
+    prereg_sha256: string;
+  };
+  seeds: FollowupSeedRecord[];
+  verdict: "RETAINED" | "REJECTED";
+  retention_requires_every_seed: true;
+  gate: AcquisitionGateSnapshot;
+  commercial_bits_unset: true;
+};
+
+export type FollowupLogs = {
+  seed: number;
+  lerobot: string;
+  isaacStyle: string;
+};
+
+export function buildIsaacFollowup(followupText: string, originalText: string): {
+  evidence: FollowupEvidence;
+  evidenceText: string;
+  evidenceSha256: string;
+  logs: FollowupLogs[];
+} {
+  const original = parseIsaacPrereg(JSON.parse(originalText) as unknown);
+  const followup = parseIsaacFollowupPrereg(JSON.parse(followupText) as unknown, original);
+  const prereg_sha256 = sha256Text(followupText);
+  const planned = [
+    { role: "replication" as const, prereg: followup.replication },
+    ...followup.confirmation.map((prereg) => ({ role: "confirmation" as const, prereg })),
+  ];
+  const logs: FollowupLogs[] = [];
+  const seeds: FollowupSeedRecord[] = [];
+  for (const item of planned) {
+    if (item.prereg.seed === 9 || item.prereg.seed === 13) throw new Error("held-out seed was rolled out");
+    const artifacts = simulateIsaacFixture(item.prereg);
+    const measured = measureIsaacLerobot(item.prereg, artifacts.lerobot, {
+      prereg_sha256,
+      isaac_style_jsonl_sha256: sha256Text(artifacts.isaacStyle),
+      lerobot_jsonl_sha256: sha256Text(artifacts.lerobot),
+      observation_sequence_sha256: "",
+      policy_actions_sha256: "",
+      intervention_events_sha256: "",
+      root_sha256: "",
+    });
+    if (measured.gate.met_count !== 0 || measured.gate.status_line !== "LOCKED") {
+      throw new Error("follow-up measurement unlocked the acquisition gate");
+    }
+    const decision = decideFollowupSeed({
+      delta_phi: measured.paired.delta_phi,
+      look_correct: measured.look_back.correct,
+      look_interventions: measured.look_back.intervention_count,
+      greedy_interventions: measured.greedy.intervention_count,
+      look_mtbi_seconds: measured.look_back.mtbi_seconds,
+      greedy_mtbi_seconds: measured.greedy.mtbi_seconds,
+    });
+    logs.push({ seed: item.prereg.seed, lerobot: artifacts.lerobot, isaacStyle: artifacts.isaacStyle });
+    seeds.push({
+      seed: item.prereg.seed,
+      role: item.role,
+      disturbance_profile: item.prereg.disturbance_profile,
+      lookback_window: item.prereg.lookback_window,
+      lerobot_sha256: measured.hashes.lerobot_jsonl_sha256,
+      isaac_style_sha256: measured.hashes.isaac_style_jsonl_sha256,
+      observation_sequence_sha256: measured.hashes.observation_sequence_sha256,
+      policy_actions_sha256: measured.hashes.policy_actions_sha256,
+      intervention_events_sha256: measured.hashes.intervention_events_sha256,
+      root_sha256: measured.hashes.root_sha256,
+      greedy: measured.greedy,
+      look_back: measured.look_back,
+      paired: measured.paired,
+      existing_lookback_comparison: measured.existing_lookback_comparison,
+      decision,
+    });
+  }
+  const gate = evaluateAcquisitionGate({ synthetic: true });
+  if (gate.met_count !== 0 || gate.locked !== true || gate.status_line !== "LOCKED" || gate.condition_count !== 5) {
+    throw new Error("synthetic follow-up must leave the gate locked at 0 of 5");
+  }
+  const evidence: FollowupEvidence = {
+    schema: FOLLOWUP_EVIDENCE_SCHEMA,
+    label: ISAACLAB_FIXTURE_LABEL,
+    live_isaac_lab_run: false,
+    synthetic: true,
+    candidate_name: followup.candidate_name,
+    compensation: "mean",
+    lookback_window: 4,
+    prior_prereg: FOLLOWUP_PRIOR_PREREG,
+    hashes: { prereg_sha256 },
+    seeds,
+    verdict: seeds.every((seed) => seed.decision.passes) ? "RETAINED" : "REJECTED",
+    retention_requires_every_seed: true,
+    gate,
+    commercial_bits_unset: true,
+  };
+  const evidenceText = stableJson(evidence);
+  return { evidence, evidenceText, evidenceSha256: sha256Text(evidenceText), logs };
+}
+
+export function followupModuleSource(preregText: string, evidenceText: string, evidenceSha256: string): string {
+  return `/** Generated by scripts/isaaclab-followup-evidence.ts. Do not edit.\n * ${ISAACLAB_FIXTURE_LABEL}\n */\nexport const ISAAC_FOLLOWUP_PREREG_TEXT: string = ${JSON.stringify(preregText)};\nexport const ISAAC_FOLLOWUP_EVIDENCE_JSON: string = ${JSON.stringify(evidenceText)};\nexport const ISAAC_FOLLOWUP_EVIDENCE_SHA256: string = ${JSON.stringify(evidenceSha256)};\n`;
 }

@@ -7,7 +7,7 @@
  * Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.
  */
 import { lookbackPayoff } from "../level4/roe-lookback";
-import { parseIsaacFollowupPrereg } from "./isaaclab-followup";
+import { parseIsaacFollowupPrereg, type FollowupEvidence } from "./isaaclab-followup";
 import {
   buildIsaacEvidence,
   measureIsaacLerobot,
@@ -136,7 +136,7 @@ function rowLine(row: ProbeRow): string {
   return `| ${row.lookback_window} | ${range} | ${show(row.delta_phi ?? null)} | ${show(row.look_dist)} | ${show(row.greedy_dist)} | ${show(row.step198_look)} | ${show(row.step199_look)} | ${row.look_correct ? "yes" : "no"} | ${row.look_interventions}/${row.greedy_interventions} |`;
 }
 
-export function renderIsaacDiagnosis(depth8Text: string, followupText: string): string {
+export function renderIsaacDiagnosis(depth8Text: string, followupText: string, followupEvidenceText?: string): string {
   const prereg = parseIsaacPrereg(JSON.parse(depth8Text) as unknown);
   if (prereg.seed !== 21 || prereg.lookback_window !== 8) throw new Error("diagnosis expects the depth-8 seed-21 prereg");
   const followup = parseIsaacFollowupPrereg(JSON.parse(followupText) as unknown, prereg);
@@ -294,7 +294,8 @@ export function renderIsaacDiagnosis(depth8Text: string, followupText: string): 
   lines.push("");
   lines.push("The Level 4 look-back adapter is not the torque estimate. `trajectoryToExperienceEntries` sets the error of each step to the negation of that step's progress, rounded to 4 decimals, and `scoreSealedPaths` then scores sealed paths. Cumulative Δe is e0 minus e_final. That is the terminal progress change after the rounding, not the sum of rewards. The greedy selector picks the path with the largest single-step drop in error. The look-back selector picks the path with the largest cumulative Δe. A recovery payoff is reported only when those two selectors choose different paths.");
   lines.push("");
-  lines.push(`Greedy progress ${show(g0)} becomes error ${show(greedyCompared.e0)}, and final progress ${show(gFinal)} becomes error ${show(greedyCompared.e_final)}. Cumulative Δe is ${show(greedyCompared.cumulative_delta_e)}. Look-back's final error is ${show(lookCompared.e_final)} and its cumulative Δe is ${show(lookCompared.cumulative_delta_e)}. Φ rounds the unrounded reward difference first, so greedy Φ is ${show(evidence.greedy.phi ?? null)} while the adapter's cumulative Δe is ${show(greedyCompared.cumulative_delta_e)}. The 0.0001 gap is that rounding order.`);
+  const roundingGap = r6(Math.abs((evidence.greedy.phi ?? 0) - greedyCompared.cumulative_delta_e));
+  lines.push(`Greedy progress ${show(g0)} becomes error ${show(greedyCompared.e0)}, and final progress ${show(gFinal)} becomes error ${show(greedyCompared.e_final)}. Cumulative Δe is ${show(greedyCompared.cumulative_delta_e)}. Look-back's final error is ${show(lookCompared.e_final)} and its cumulative Δe is ${show(lookCompared.cumulative_delta_e)}. Φ rounds the unrounded reward difference first, so greedy Φ is ${show(evidence.greedy.phi ?? null)} while the adapter's cumulative Δe is ${show(greedyCompared.cumulative_delta_e)}. The gap is ${show(roundingGap)}. That is the rounding order.`);
   lines.push("");
   lines.push(`The largest single-step progress increase is ${show(greedyCompared.max_step_i)} at frame ${greedyPeak.frame} for greedy, and ${show(lookCompared.max_step_i)} at frame ${lookPeak.frame} for look-back. Both selectors therefore pick \`${compared.greedy?.run_id}\`. The recorded winner is \`${compared.winner}\` with Δe gain ${show(compared.delta_e_gain)}. \`lookbackPayoff\` returns ${payoff === null ? "null" : "a payoff"}. The Level 4 recovery window does not open, because the selector named look-back chooses the greedy path. The adapter never scores the reward sum that makes the proxy prefer the look-back policy.`);
   lines.push("");
@@ -337,7 +338,40 @@ export function renderIsaacDiagnosis(depth8Text: string, followupText: string): 
   lines.push("");
   lines.push(`\`fixtures/trajectory/isaaclab-followup-prereg.json\` names candidate \`${followup.candidate_name}\`, mean compensation, depth ${followup.lookback_window}, on the same impulse and chirp schedule. Replication seed ${followup.replication.seed}. Confirmation seed ${followup.confirmation[0]!.seed}, named before any rollout of this candidate on that seed. Held-out seeds 9 and 13 are not used. SHA-256 of that prereg file: \`${followupHash}\`.`);
   lines.push("");
-  lines.push("The locked rule keeps the 0.05 m final-distance test. It also replaces the vacuous half of the depth-8 intervention rule: a zero-zero tie is not a win and is not a loss, and a positive ΔΦ has to carry it. Retention still requires correctness and an end-to-end win on seed 21 and on the confirmation seed. The proxy remains recorded with retention_check false. This document does not contain that measurement. The depth-8 rejection above stays the historical record.");
+  lines.push("The locked rule keeps the 0.05 m final-distance test. It also replaces the vacuous half of the depth-8 intervention rule: a zero-zero tie is not a win and is not a loss, and a positive ΔΦ has to carry it. Retention still requires correctness and an end-to-end win on seed 21 and on the confirmation seed. The proxy remains recorded with retention_check false. The depth-8 rejection above stays the historical record.");
+  lines.push("");
+  if (followupEvidenceText) lines.push(...followupMeasurementLines(followupEvidenceText, followupHash));
+  else lines.push("This document does not contain that measurement.");
   lines.push("");
   return `${lines.join("\n")}\n`;
+}
+
+function followupMeasurementLines(evidenceText: string, followupHash: string): string[] {
+  const evidence = JSON.parse(evidenceText) as FollowupEvidence;
+  if (evidence.hashes.prereg_sha256 !== followupHash) throw new Error("follow-up evidence prereg hash does not match the prereg file");
+  if (evidence.label !== ISAACLAB_FIXTURE_LABEL || evidence.live_isaac_lab_run !== false || evidence.synthetic !== true) {
+    throw new Error("follow-up evidence dropped the fixture limitation");
+  }
+  if (evidence.gate.met_count !== 0 || evidence.gate.status_line !== "LOCKED" || evidence.gate.condition_count !== 5) {
+    throw new Error("follow-up evidence must leave the gate locked");
+  }
+  const lines: string[] = [];
+  lines.push("## Locked measurement");
+  lines.push("");
+  lines.push(`${ISAACLAB_FIXTURE_LABEL} Candidate \`${evidence.candidate_name}\`, mean compensation, depth ${evidence.lookback_window}. Verdict ${evidence.verdict}. Retention requires every seed. Evidence pack SHA-256 \`${sha256Text(evidenceText)}\`. The acquisition gate is ${evidence.gate.status_line}, ${evidence.gate.met_count} of ${evidence.gate.condition_count}.`);
+  lines.push("");
+  lines.push("| Seed | Role | Profile | Look-back Φ | Greedy Φ | ΔΦ | Failure-state ΔΦ | Look-back interventions | Greedy interventions | Look-back MTBI s | Greedy MTBI s | Look-back final m | Greedy final m | Look-back correct | Decision |");
+  lines.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const seed of evidence.seeds) {
+    const mtbi = (value: number | null) => value === null ? "null" : show(value);
+    lines.push(`| ${seed.seed} | ${seed.role} | \`${seed.disturbance_profile}\` | ${show(seed.look_back.phi)} | ${show(seed.greedy.phi)} | ${show(seed.paired.delta_phi)} | ${show(seed.paired.failure_state_delta_phi)} | ${seed.look_back.intervention_count} | ${seed.greedy.intervention_count} | ${mtbi(seed.look_back.mtbi_seconds)} | ${mtbi(seed.greedy.mtbi_seconds)} | ${show(seed.look_back.final_distance_m)} | ${show(seed.greedy.final_distance_m)} | ${seed.look_back.correct ? "yes" : "no"} | ${seed.decision.passes ? "pass" : "fail"} |`);
+  }
+  lines.push("");
+  for (const seed of evidence.seeds) {
+    if (!seed.decision.passes) lines.push(`Seed ${seed.seed} fails because ${seed.decision.reasons.join("; ")}.`);
+  }
+  lines.push("");
+  lines.push(`Proxy rewards are recorded and do not decide retention. ${evidence.seeds.map((seed) => `Seed ${seed.seed} cumulative reward is ${show(seed.look_back.cumulative_reward)} for look-back and ${show(seed.greedy.cumulative_reward)} for greedy.`).join(" ")}`);
+  lines.push("");
+  return lines;
 }

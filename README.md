@@ -100,7 +100,7 @@ Boundaries unchanged: no PHI, no clinical claims, Level 4 plant untouched, 4D-SC
 
 ### Isaac Lab fixture
 
-`npm run check:isaaclab-robotics` checks the Isaac Lab schema path. LeRobot JSONL stays the interchange format. The committed rollout is a high-fidelity fixture: Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Regenerate the pack with `npm run isaaclab:evidence`. See `docs/isaaclab-adapter.md`.
+`npm run check:isaaclab-robotics` checks the Isaac Lab schema path. LeRobot JSONL stays the interchange format. The committed rollout is a high-fidelity fixture: Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Regenerate the depth-8 pack with `npm run isaaclab:evidence`. The depth-8 rejection stays in place. `npm run isaaclab:followup` regenerates the pre-registered depth-4 pack, including confirmation seed 34. See `docs/isaaclab-adapter.md` and `docs/isaaclab-lookback-diagnosis.md`.
 
 ### Note: Early sole-founder and proprietary intent
 

@@ -68,6 +68,10 @@ The regeneration is byte-identical. The evidence pack holds the fixture hashes, 
 
 The retention rule is labeled **computational domain → physical domain**. It cites `fixtures/scp/v0130-prereg.json` rule `hybrid_success.wall_PASS`. Look-back is retained only when correctness holds and the end-to-end metric (MTBI, with zero interventions ranked above any positive count) beats the greedy baseline. Cumulative reward is the proxy. It is recorded and cannot retain or reject the candidate. The pages recompute the pack from the committed log. An independent verification step re-parses the log against the trajectory schema and recomputes the hashes.
 
+## Depth-4 follow-up
+
+`fixtures/trajectory/isaaclab-followup-prereg.json` names mean look-back depth 4 before the measurement. The depth-8 prereg is not overwritten. Confirmation seed 34 was not used in the diagnosis. Seeds 9 and 13 are not used. The disturbance amplitudes and schedule are the same family. `npm run isaaclab:followup` regenerates the logs, `fixtures/trajectory/isaaclab-followup-evidence.json`, and its SHA-256 sidecar. The diagnosis is `docs/isaaclab-lookback-diagnosis.md`. The acquisition gate stays locked.
+
 ## Acquisition gate
 
 The fixture does not unlock the gate. It is synthetic, so it does not meet Non-synthetic source observations. Reproducible improvement against a declared baseline requires a real committed log, so the paired fixture run leaves that condition unmet. Independent review, measured customer outcome, and owner authorization are not supplied by the rollout.

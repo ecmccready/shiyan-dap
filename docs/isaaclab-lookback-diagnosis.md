@@ -53,7 +53,7 @@ Removing the chirp and the noise, and keeping the impulse, makes the same depth-
 
 The Level 4 look-back adapter is not the torque estimate. `trajectoryToExperienceEntries` sets the error of each step to the negation of that step's progress, rounded to 4 decimals, and `scoreSealedPaths` then scores sealed paths. Cumulative Δe is e0 minus e_final. That is the terminal progress change after the rounding, not the sum of rewards. The greedy selector picks the path with the largest single-step drop in error. The look-back selector picks the path with the largest cumulative Δe. A recovery payoff is reported only when those two selectors choose different paths.
 
-Greedy progress 0.185567 becomes error -0.1856, and final progress 0.669843 becomes error -0.6698. Cumulative Δe is 0.4842. Look-back's final error is -0.6313 and its cumulative Δe is 0.4457. Φ rounds the unrounded reward difference first, so greedy Φ is 0.4843 while the adapter's cumulative Δe is 0.4842. The 0.0001 gap is that rounding order.
+Greedy progress 0.185567 becomes error -0.1856, and final progress 0.669843 becomes error -0.6698. Cumulative Δe is 0.4842. Look-back's final error is -0.6313 and its cumulative Δe is 0.4457. Φ rounds the unrounded reward difference first, so greedy Φ is 0.4843 while the adapter's cumulative Δe is 0.4842. The gap is 0.0001. That is the rounding order.
 
 The largest single-step progress increase is 0.3071 at frame 6 for greedy, and 0.3067 at frame 6 for look-back. Both selectors therefore pick `greedy-ep0`. The recorded winner is `agree` with Δe gain 0. `lookbackPayoff` returns null. The Level 4 recovery window does not open, because the selector named look-back chooses the greedy path. The adapter never scores the reward sum that makes the proxy prefer the look-back policy.
 
@@ -107,5 +107,20 @@ A retained result on this profile needs the final sample, step 199, at or inside
 
 `fixtures/trajectory/isaaclab-followup-prereg.json` names candidate `mean-lookback-depth-4`, mean compensation, depth 4, on the same impulse and chirp schedule. Replication seed 21. Confirmation seed 34, named before any rollout of this candidate on that seed. Held-out seeds 9 and 13 are not used. SHA-256 of that prereg file: `1e2c737c751fd88ebcb4e9ae87201a826fa8dad16844a6e841f22a6b8eae0731`.
 
-The locked rule keeps the 0.05 m final-distance test. It also replaces the vacuous half of the depth-8 intervention rule: a zero-zero tie is not a win and is not a loss, and a positive ΔΦ has to carry it. Retention still requires correctness and an end-to-end win on seed 21 and on the confirmation seed. The proxy remains recorded with retention_check false. This document does not contain that measurement. The depth-8 rejection above stays the historical record.
+The locked rule keeps the 0.05 m final-distance test. It also replaces the vacuous half of the depth-8 intervention rule: a zero-zero tie is not a win and is not a loss, and a positive ΔΦ has to carry it. Retention still requires correctness and an end-to-end win on seed 21 and on the confirmation seed. The proxy remains recorded with retention_check false. The depth-8 rejection above stays the historical record.
+
+## Locked measurement
+
+Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Candidate `mean-lookback-depth-4`, mean compensation, depth 4. Verdict REJECTED. Retention requires every seed. Evidence pack SHA-256 `2d4af5a8510ec1ef247d19003a2910daa66090bdc02e254f8c48a128528b494b`. The acquisition gate is LOCKED, 0 of 5.
+
+| Seed | Role | Profile | Look-back Φ | Greedy Φ | ΔΦ | Failure-state ΔΦ | Look-back interventions | Greedy interventions | Look-back MTBI s | Greedy MTBI s | Look-back final m | Greedy final m | Look-back correct | Decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 21 | replication | `seed-21.lateral-impulse-then-chirp` | 0.5185 | 0.4843 | 0.0342 | 0.0342 | 0 | 0 | null | null | 0.097647 | 0.108954 | no | fail |
+| 34 | confirmation | `seed-34.lateral-impulse-then-chirp` | 0.3933 | 0.3459 | 0.0474 | 0.0474 | 0 | 0 | null | null | 0.139049 | 0.154697 | no | fail |
+
+Seed 21 fails because look-back correctness is not held.
+Seed 34 fails because look-back correctness is not held.
+
+Proxy rewards are recorded and do not decide retention. Seed 21 cumulative reward is 145.380615 for look-back and 134.806283 for greedy. Seed 34 cumulative reward is 134.901222 for look-back and 125.692503 for greedy.
+
 
