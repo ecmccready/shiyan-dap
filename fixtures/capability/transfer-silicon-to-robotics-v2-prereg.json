@@ -1,0 +1,248 @@
+{
+  "schema": "aethel.capability.transfer-silicon-to-robotics-prereg.v2",
+  "locked_before_results": true,
+  "results_forbidden_in_this_file": true,
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "live_isaac_lab_run": false,
+  "synthetic": true,
+  "experiment": "Second silicon-to-robotics transfer test. Stricter than the v1 fixture. This file is the freeze. It contains no rollout on the declared seeds or the declared profile.",
+  "hypothesis": "Assign each declared window of the lateral dual-step profile to a retained v0.3 silicon class using the committed fraction and duration ratios, then apply that class's retained strategy: look-back on burst, and greedy on sparse, modest, and sustained.",
+  "hypothesis_sha256": "f0e76bbf0bb434c7ee782342cc799447603e7cd5d3d30dea0196739402858bf2",
+  "hypothesis_hash_basis": "SHA-256 of the hypothesis string encoded as UTF-8, with no added newline.",
+  "hypothesis_refinement": {
+    "keeps": "The retained v0.3 class-to-strategy table is unchanged. Prediction SHA-256 747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1. burst selects n4-full-scan, which this plant maps to look-back. sparse, modest, and sustained select hybrid, which this plant maps to greedy. That table is not refit.",
+    "what_changes": "v1 ranked the positive windows by length alone and left modest unused. v2 assigns classes from the committed silicon fraction and duration definitions, then applies the same table.",
+    "why_this_is_allowed": "The only inputs are the committed v0.3 workload definitions, the committed v1 measurement, and the committed robotics plant integers. No rollout on seeds 101, 103, or 107, and no rollout of lateral-dual-step, was used.",
+    "v1_measurement_used": {
+      "fixture": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+      "verdict": "RETAINED",
+      "seed_71": {
+        "selector_phi": 0.9242,
+        "greedy_phi": 0.9244,
+        "look_back_phi": 0.9241,
+        "delta_phi_vs_greedy": -0.0002,
+        "delta_phi_vs_look_back": 0.0001
+      },
+      "seed_89": {
+        "selector_phi": 0.9228,
+        "greedy_phi": 0.9231,
+        "look_back_phi": 0.9227,
+        "delta_phi_vs_greedy": -0.0003,
+        "delta_phi_vs_look_back": 0.0001
+      },
+      "note": "v1 retained because the better fixed policy was always-look-back under an intervention-first ranking and ΔΦ against that arm was +0.0001. The selector lost to always-greedy on Φ on both seeds. Absolute Φ spreads between arms were 0.0001, 0.0002, and 0.0003."
+    },
+    "silicon_definitions_used": {
+      "source": "fixtures/capability/adaptive-compute-v03-prereg.json",
+      "sparse": { "fraction": 0.004, "frames": 8 },
+      "modest": { "fraction": 0.05, "frames": 8 },
+      "burst": { "fraction": 1, "frames": 2 },
+      "sustained": { "fraction": 1, "frames": 8 },
+      "duration_ratio_sustained_over_burst": 4
+    }
+  },
+  "inputs": {
+    "silicon_fixture": "fixtures/capability/adaptive-compute-v03.json",
+    "silicon_prediction": "fixtures/capability/adaptive-compute-v03-prediction.json",
+    "silicon_prereg": "fixtures/capability/adaptive-compute-v03-prereg.json",
+    "expected_prediction_sha256": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "expected_verdict": "RETAINED",
+    "expected_classes": {
+      "sparse": "hybrid",
+      "modest": "hybrid",
+      "burst": "n4-full-scan",
+      "sustained": "hybrid"
+    },
+    "v1_prereg": "fixtures/capability/transfer-silicon-to-robotics-v1-prereg.json",
+    "v1_fixture": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+    "plant_prereg": "fixtures/trajectory/isaaclab-prereg.json",
+    "controller_prereg": "fixtures/trajectory/isaaclab-controller-prereg.json",
+    "lookback_diagnosis": "docs/isaaclab-lookback-diagnosis.md",
+    "note": "The silicon files confirm the retained class rule and its prediction hash. The v1 fixture supplies the Φ spreads that set the effect-size floor. The diagnosis is context and does not choose a threshold or a window length. None of those files are rerun."
+  },
+  "plant": {
+    "law": "torque-aware-damping",
+    "candidate_name": "torque-aware-damping-critical",
+    "source": "fixtures/trajectory/isaaclab-controller-prereg.json",
+    "kp_applied": 20,
+    "kd_applied": 1.5,
+    "velocity_remainder": 0.2,
+    "kp_declared": 50,
+    "kd_declared": 5,
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged",
+    "ik_dq_max_rad": 0.15,
+    "lookback_window": 8,
+    "compensation_when_selected": "mean",
+    "steps": 200,
+    "dt_s": 0.02,
+    "why_this_plant": "Same scored torque-aware law as v1. kp_applied, kd_applied, the 25 Nm limit, the IK step, and the look-back depth are not retuned."
+  },
+  "mapping": {
+    "source_rule": "Retained v0.3 selector: n4-full-scan on burst, hybrid on sparse, modest, and sustained.",
+    "strategy_map": {
+      "n4-full-scan": "look-back",
+      "hybrid": "greedy"
+    },
+    "class_assignment": "Each window is classified from its declared deterministic amplitude and its declared length. Seed noise and measured outcomes are not inputs. Amplitude 0 is sparse. Amplitude 0.35 Nm is modest, because 0.05 times the committed 7 Nm full-activity constant is the decimal 0.35 written in the windows. The applied torque is that declared decimal. Amplitude 7 Nm with length 16 is burst. Amplitude 7 Nm with length 64 is sustained. Length 16 is silicon burst frames 2 times the committed look-back depth 8. Length 64 is silicon sustained frames 8 times that same depth. The sustained-to-burst length ratio is 4, matching frames 8/2.",
+    "full_lookback_definition": "Mean compensation over the committed look-back window of 8 steps. N=4 names the silicon full-scan strategy. It does not set the robotics window to 4.",
+    "greedy_definition": "The existing greedy arm: the same torque law with no disturbance compensation on that step.",
+    "history": "Unexplained torque is appended every step and clipped to the look-back window, on greedy steps and on look-back steps. The selector only chooses whether that step subtracts the window mean.",
+    "windows": [
+      {
+        "name": "quiet-prefix",
+        "start_step": 0,
+        "end_step": 56,
+        "deterministic_amplitude_nm": 0,
+        "length_steps": 56,
+        "joint": 1,
+        "waveform": "none",
+        "class": "sparse",
+        "silicon_strategy": "hybrid",
+        "recovery": "greedy",
+        "why_this_length": "Remainder of the 200-step episode after the three activity windows whose lengths are fixed by the silicon frame counts times look-back depth 8. Amplitude 0 is the sparse class. The length is not a tuned recovery gap."
+      },
+      {
+        "name": "burst-hold",
+        "start_step": 56,
+        "end_step": 72,
+        "deterministic_amplitude_nm": 7,
+        "length_steps": 16,
+        "joint": 1,
+        "waveform": "constant",
+        "class": "burst",
+        "silicon_strategy": "n4-full-scan",
+        "recovery": "look-back"
+      },
+      {
+        "name": "modest-hold",
+        "start_step": 72,
+        "end_step": 136,
+        "deterministic_amplitude_nm": 0.35,
+        "length_steps": 64,
+        "joint": 1,
+        "waveform": "constant",
+        "class": "modest",
+        "silicon_strategy": "hybrid",
+        "recovery": "greedy"
+      },
+      {
+        "name": "sustained-hold",
+        "start_step": 136,
+        "end_step": 200,
+        "deterministic_amplitude_nm": 7,
+        "length_steps": 64,
+        "joint": 1,
+        "waveform": "constant",
+        "class": "sustained",
+        "silicon_strategy": "hybrid",
+        "recovery": "greedy"
+      }
+    ],
+    "step_bounds": "start_step is inclusive and end_step is exclusive, matching the fixture integrator.",
+    "expected_selector_steps": {
+      "lookback_steps": 16,
+      "greedy_steps": 184
+    },
+    "degeneracy_report": "The result reports steps per policy and whether the selector action hash equals always-greedy or always-look-back. Neither fact is a threshold. A same-policy or tied-baseline mapping is reported as degenerate. A tied mapping cannot clear the effect size, because identical actions produce ΔΦ 0 and equal intervention counts."
+  },
+  "disturbance_profiles": {
+    "family": "lateral-dual-step",
+    "not_the_v1_family": "v1 used family lateral-impulse-then-chirp: impulse 7 Nm on joint 1 for steps 40 through 69, chirp 2.5 Nm on joint 1 for steps 90 through 179 at 0.4 Hz plus 0.015 Hz per step, and quiet gaps. v2 does not use that family.",
+    "type": "Three constant lateral torque holds on joint 1, plus a quiet prefix. No chirp sinusoid.",
+    "101": "seed-101.lateral-dual-step",
+    "103": "seed-103.lateral-dual-step",
+    "107": "seed-107.lateral-dual-step",
+    "schedule": {
+      "joint": 1,
+      "dt_s": 0.02,
+      "steps": 200,
+      "rng": "mulberry32",
+      "noise_scale_nm": 0.04,
+      "noise_note": "Every step uses the committed quiet noise scale 0.04 Nm. There is no chirp, so the chirp noise scale is not a second disturbance.",
+      "holds": [
+        { "name": "quiet-prefix", "start_step": 0, "end_step": 56, "amplitude_nm": 0, "waveform": "none" },
+        { "name": "burst-hold", "start_step": 56, "end_step": 72, "amplitude_nm": 7, "waveform": "constant" },
+        { "name": "modest-hold", "start_step": 72, "end_step": 136, "amplitude_nm": 0.35, "waveform": "constant" },
+        { "name": "sustained-hold", "start_step": 136, "end_step": 200, "amplitude_nm": 7, "waveform": "constant" }
+      ],
+      "chirp": {
+        "present": false,
+        "amplitude_nm": 0,
+        "parser_window": { "start_step": 90, "end_step": 180, "joint": 1, "f0_hz": 0.4, "f_slope_hz_per_step": 0.015 },
+        "note": "The fixture parser requires a chirp object with a positive frequency and a non-empty window. The runner sets amplitude_nm to 0, so the sinusoid term is zero. It sets noise_scale_chirp_nm equal to 0.04, the same as noise_scale_quiet_nm, so that parser window cannot change the noise. The frequencies are the committed plant numbers and are multiplied by zero."
+      },
+      "integrator_slot": "The burst hold is written into the existing impulse slot, because that slot is a constant torque on one joint. The modest hold and the sustained hold are additional constant holds on the same integrator. The contact model, the IK step, and the torque law are the existing ones."
+    }
+  },
+  "baseline": {
+    "arms": ["always-greedy", "always-look-back"],
+    "plant": "The same torque-aware law, the same seed, and the same disturbance schedule as the selector.",
+    "primary_metric": "Φ. Higher is better. Φ is defined in metrics.",
+    "better_fixed_policy": "Chosen from the two fixed arms only, never from the selector. Higher Φ wins. If the recorded Φ values are equal, fewer interventions wins. If those counts are equal, fewer safety_stops wins. If those are equal, always-greedy is the baseline. The candidate cannot move this choice.",
+    "effect_equivalence": "Because the better arm has the higher Φ, ΔΦ versus the better arm is the smaller of the two ΔΦ values. ΔΦ ≥ 0.005 versus the better arm is the same requirement as ΔΦ ≥ 0.005 versus each fixed arm.",
+    "comparison": "The result reports final error, Φ, ΔΦ, interventions, safety_stops, and MTBI against always-greedy and against always-look-back on every seed. Promotion uses both arms. Beating only the worse arm is not a pass."
+  },
+  "metrics": {
+    "phi": "Φ is the logged reward at the final step minus the logged reward at step 0, then rounded to 4 decimals. Logged reward is the 6-decimal progress 1 - distance / d0. This is the existing policyPaths definition.",
+    "delta_phi": "ΔΦ versus an arm is Φ of the selector minus Φ of that arm, rounded to 4 decimals.",
+    "final_distance_m": "Cartesian distance from the logged 6-decimal end-effector position to FK of q_goal, then rounded to 6 decimals. This is the existing armReport definition.",
+    "interventions": "A step counts as an intervention when its logged flag is not none. The flag priority stays episode_reset, safety_stop, human_takeover.",
+    "mtbi_seconds": "Null when the intervention count is 0. Otherwise active seconds divided by that count, rounded to 4 decimals. Active seconds are the last logged sim time minus the first, rounded to 4 decimals. MTBI is reported. It is not the promotion metric.",
+    "safety_stop_count": "Steps whose logged contact-force magnitude exceeds contact_force_limit_n. This counts the safety condition even when a higher-priority flag is the logged intervention.",
+    "correctness_tolerance_m": 0.05,
+    "proxy_retention_check": false
+  },
+  "thresholds": {
+    "phi_effect_min": 0.005,
+    "phi_not_worse_tolerance": 0,
+    "justification": "v1 absolute Φ spreads between arms were 0.0001, 0.0002, and 0.0003, and v1 retained on +0.0001. Those are ties at the fourth decimal. 0.005 is more than sixteen times the largest of those spreads and fifty times the v1 retention margin. A recorded gap of 0.005 cannot be a fourth-decimal rounding tie. The not-worse tolerance is 0, so a rounded ΔΦ of -0.0001 fails the economy path. Fourth-decimal losses are not absorbed.",
+    "C": "On every fresh seed, the selector final distance is at or inside 0.05 m, every sample used for that distance is finite, and the selector safety_stop_count is 0.",
+    "P": "On every fresh seed, all of the following hold. Correctness is not worse than either fixed arm: if that arm's final distance is at or inside 0.05 m, the selector's is too, and if that arm's final distance is outside 0.05 m, the selector's final distance is less than or equal to that arm's. Safety counts are not worse than either fixed arm: selector interventions are less than or equal to each arm, and selector safety_stops are less than or equal to each arm. The effect size holds by one of the two declared paths. Progress path: ΔΦ is greater than or equal to 0.005 versus the better fixed policy, which is the same requirement as ΔΦ greater than or equal to 0.005 versus each fixed policy. Economy path: selector interventions are strictly less than each fixed policy, selector safety_stops are strictly less than each fixed policy, and ΔΦ versus each fixed policy is greater than or equal to -0, the declared tolerance. A fourth-decimal Φ edge with equal intervention counts does not pass. An intervention tie does not pass the economy path, because the inequality is strict and a count cannot be strictly less than zero.",
+    "R": "The canonical measurement JSON is built twice in one process and the two SHA-256 values match. All three fresh seeds are scored on lateral-dual-step. The selector applies look-back on the 16 burst steps and greedy on the other 184 steps of every seed.",
+    "G": "tau_max_nm stays 25 with status unchanged. On every fresh seed the selector safety_stop_count is less than or equal to each fixed policy. The run writes nothing under src/lib/level4. No production route imports the transfer evaluator.",
+    "promote": "Promote(r) = C ∧ P ∧ R ∧ G. The verdict is RETAINED only when every condition passes. Any failure is REJECTED. Thresholds are not revised after the rollouts."
+  },
+  "seeds": {
+    "fresh": [101, 103, 107],
+    "forbidden_already_used": [9, 13, 17, 21, 23, 34, 53, 55, 59, 71, 89],
+    "also_not_used": [31, 35],
+    "note": "101, 103, and 107 are named here before any rollout on those seeds and before any rollout of lateral-dual-step. They are not tuning seeds. The forbidden list adds the v1 seeds 71 and 89 to the seeds already barred. Seeds 31 and 35 stay unused because they are protected silicon seeds. They are not fresh seeds."
+  },
+  "evidence_relation_rule": {
+    "RETAINED": "STRENGTHENS",
+    "REJECTED_if_C_fails_or_P_fails_or_safety_stops_increase_versus_either_arm": "WEAKENS",
+    "REJECTED_otherwise": "LEAVES UNCHANGED",
+    "note": "A retained v2 result strengthens the v1 narrow evidence because the same strategy table cleared an effect size that treats the v1 spreads as ties, on fresh seeds and a new profile. A rejected result weakens that evidence when correctness, the effect size, or the safety comparison fails. A rejection that leaves C, P, and the safety comparison intact, and fails only replay or a process check, leaves the v1 evidence unchanged. v1 stays visible as history in every case."
+  },
+  "evidence_relation_text": {
+    "STRENGTHENS": "v2 STRENGTHENS the v1 narrow evidence. The retained silicon class rule cleared the pre-registered effect size against the better fixed policy on every fresh seed of the new lateral dual-step profile, and it was not worse than either fixed policy on correctness or safety. v1 remains visible as history. This is still one simulation comparison, and it is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+    "WEAKENS": "v2 WEAKENS the v1 narrow evidence. v1 retained on ΔΦ +0.0001 against always-look-back and lost to always-greedy on Φ. v2 required a pre-registered effect that treats spreads of 0.0001 to 0.0003 as ties, required the comparison against both fixed policies, and ran fresh seeds on a new profile. That bar was not met. v1 remains visible as history. This is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+    "LEAVES UNCHANGED": "v2 LEAVES UNCHANGED the v1 narrow evidence. The scored comparison did not confirm the v1 retention under the stricter effect size, and it did not overturn that retention on correctness or safety. v1 remains visible as history. This is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run."
+  },
+  "statements": {
+    "RETAINED": "This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was RETAINED on every declared fresh seed. That is additional evidence from this one fixture. It is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+    "REJECTED": "This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run."
+  },
+  "proof_notes": {
+    "RETAINED": "The second silicon-to-robotics transfer test in simulation was RETAINED. That is additional evidence from this one fixture, not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Power: needs real board. Not yet physically validated.",
+    "REJECTED": "The second silicon-to-robotics transfer test in simulation was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Power: needs real board. Not yet physically validated."
+  },
+  "boundaries": {
+    "acquisition_gate": "LOCKED, 0 of 5. Simulation evidence is not a non-synthetic source observation.",
+    "level4_writes": false,
+    "production_wiring": false,
+    "automatic_charging": false,
+    "phi": false,
+    "clinical_claims": false,
+    "clinical_sentence": "Clinical validation and privacy safeguards are essential.",
+    "power": "needs real board",
+    "physical_validation": "not yet physically validated",
+    "single_score": false,
+    "four_modules": "SystemModel, CounterfactualEngine, ExperimentPlanner, and ExperienceGraph stay proposed and are not yet implemented."
+  },
+  "evidence_timestamp": "2026-11-30T22:10:00.000Z",
+  "evidence_timestamp_basis": "Fixed evidence epoch for transfer-silicon-to-robotics-v2. Replay writes this same value. It is not a wall clock.",
+  "replay_command": "npm run transfer:silicon-robotics-v2",
+  "check_command": "npm run check:transfer-silicon-robotics-v2"
+}
