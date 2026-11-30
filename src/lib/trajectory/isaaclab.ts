@@ -479,6 +479,33 @@ function hypot3(a: number[]): number {
   return Math.hypot(a[0]!, a[1]!, a[2]!);
 }
 
+export type IsaacStepTrace = {
+  frame: number;
+  policy: "greedy" | "look-back";
+  /** Cartesian distance after the step, before the logged rounding. */
+  distance_m: number;
+  /** Progress 1 - distance/d0, before the logged rounding. */
+  reward: number;
+  /** History rows that formed distHat. Zero on the first step. */
+  window_depth: number;
+  tau_pd: number[];
+  tau_cmd: number[];
+  tau_dist: number[];
+  tau_contact: number[];
+  dist_hat: number[];
+  unexplained: number[];
+  contact_force: number[];
+  limit_hit: boolean;
+  intervention_flag: InterventionFlag;
+};
+
+/**
+ * mean: subtract the window mean. This is the committed look-back policy.
+ * hybrid-constant: subtract that mean only on joints whose window range is at most
+ * range_max_nm. A wide range means the window is not a constant disturbance.
+ */
+export type LookbackCompensation = { mode: "mean" } | { mode: "hybrid-constant"; range_max_nm: number };
+
 function rollout(
   prereg: IsaacPrereg,
   policy: "greedy" | "look-back",
@@ -486,6 +513,8 @@ function rollout(
   target: number[],
   plane: number,
   d0: number,
+  traces?: IsaacStepTrace[],
+  compensation: LookbackCompensation = { mode: "mean" },
 ): Sample[] {
   let q = prereg.q0_rad.slice();
   let qd = [0, 0, 0, 0, 0, 0, 0];
@@ -493,12 +522,24 @@ function rollout(
   const history: number[][] = [];
   const samples: Sample[] = [];
   for (let frame = 0; frame < prereg.steps; frame++) {
+    const depthUsed = history.length;
     const distHat = [0, 0, 0, 0, 0, 0, 0];
     if (policy === "look-back" && history.length) {
       for (const row of history) {
         for (let j = 0; j < 7; j++) distHat[j] = distHat[j]! + row[j]!;
       }
       for (let j = 0; j < 7; j++) distHat[j] = distHat[j]! / history.length;
+      if (compensation.mode === "hybrid-constant") {
+        for (let j = 0; j < 7; j++) {
+          let lo = Infinity;
+          let hi = -Infinity;
+          for (const row of history) {
+            lo = Math.min(lo, row[j]!);
+            hi = Math.max(hi, row[j]!);
+          }
+          if (hi - lo > compensation.range_max_nm) distHat[j] = 0;
+        }
+      }
     }
     const dq = dls(prereg, q, target);
     const qDes = q.map((value, j) => clamp(value + dq[j]!, prereg.q_min_rad[j]!, prereg.q_max_rad[j]!));
@@ -543,6 +584,25 @@ function rollout(
         break;
       }
     }
+    const reward = 1 - dist / d0;
+    if (traces) {
+      traces.push({
+        frame,
+        policy,
+        distance_m: dist,
+        reward,
+        window_depth: depthUsed,
+        tau_pd: tauPd.slice(),
+        tau_cmd: tauCmd.slice(),
+        tau_dist: tauDist.slice(),
+        tau_contact: tauContact.slice(),
+        dist_hat: distHat.slice(),
+        unexplained: unexplained.slice(),
+        contact_force: loggedForce.slice(),
+        limit_hit: limitHit,
+        intervention_flag: intervention,
+      });
+    }
     samples.push({
       sim_time: r6(frame * prereg.dt_s),
       joint_pos: q.map(r6),
@@ -550,7 +610,7 @@ function rollout(
       ee_quat_wxyz: eeNext.quat.map(r6),
       contact_forces: loggedForce.map(r6),
       action: tauCmd.map(r6),
-      reward: r6(1 - dist / d0),
+      reward: r6(reward),
       done: frame === prereg.steps - 1,
       intervention_flag: intervention,
       episode_index: 0,
@@ -672,20 +732,34 @@ export type IsaacArtifacts = {
   prereg: IsaacPrereg;
 };
 
-export function simulateIsaacFixture(prereg: IsaacPrereg): IsaacArtifacts {
+export function simulateIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }): IsaacArtifacts {
   const disturbance = disturbanceTable(prereg);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
   const d0 = Math.hypot(start[0]! - target[0]!, start[1]! - target[1]!, start[2]! - target[2]!);
   if (!(d0 > 1e-6)) throw new Error("start and goal are the same point");
   const plane = start[2]! - prereg.contact_plane_below_start_m;
-  const greedy = rollout(prereg, "greedy", disturbance, target, plane, d0);
-  const lookback = rollout(prereg, "look-back", disturbance, target, plane, d0);
+  const greedy = rollout(prereg, "greedy", disturbance, target, plane, d0, undefined, compensation);
+  const lookback = rollout(prereg, "look-back", disturbance, target, plane, d0, undefined, compensation);
   const samples = [...greedy, ...lookback];
   const head = jsonLine(banner(prereg));
   const isaacStyle = `${[head, ...samples.map((sample) => jsonLine(isaacRecord(sample)))].join("\n")}\n`;
   const lerobot = convertIsaacStyleToLerobot(isaacStyle);
   return { isaacStyle, lerobot, samples, prereg };
+}
+
+/** Same plant and disturbance table as simulateIsaacFixture, plus the torques the controller used. */
+export function traceIsaacFixture(prereg: IsaacPrereg, compensation: LookbackCompensation = { mode: "mean" }): { d0: number; target: number[]; traces: IsaacStepTrace[] } {
+  const disturbance = disturbanceTable(prereg);
+  const target = fk(prereg, prereg.q_goal_rad).pos;
+  const start = fk(prereg, prereg.q0_rad).pos;
+  const d0 = Math.hypot(start[0]! - target[0]!, start[1]! - target[1]!, start[2]! - target[2]!);
+  if (!(d0 > 1e-6)) throw new Error("start and goal are the same point");
+  const plane = start[2]! - prereg.contact_plane_below_start_m;
+  const traces: IsaacStepTrace[] = [];
+  rollout(prereg, "greedy", disturbance, target, plane, d0, traces, compensation);
+  rollout(prereg, "look-back", disturbance, target, plane, d0, traces, compensation);
+  return { d0, target, traces };
 }
 
 export type ArmReport = {
