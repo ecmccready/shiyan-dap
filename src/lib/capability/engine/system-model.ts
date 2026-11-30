@@ -478,6 +478,55 @@ export function buildSystemModel(evidence: Evidence): SystemModelResult {
     }
   }
 
+  if (evidence.v2.present && evidence.v2.sha256 && evidence.v2.tau_max_nm !== null) {
+    for (const seed of evidence.v2.seeds) {
+      const arms = [
+        ["selector", seed.selector, "selector"],
+        ["greedy", seed.greedy, "always_greedy"],
+        ["look-back", seed.look_back, "always_look_back"],
+      ] as const;
+      for (const [policy, arm, field] of arms) {
+        records.push({
+          id: `robotics/transfer-v2/seed${seed.seed}/${policy}`,
+          domain: "robotics",
+          evidence_kind: "measured",
+          origin: "fixture",
+          origin_label: ROBOTICS_LABEL,
+          provenance: { source_path: evidence.v2.path, source_sha256: evidence.v2.sha256, pointer: `seeds.${seed.index}.${field}.phi` },
+          x_t: {
+            domain: "robotics",
+            seed: seed.seed,
+            disturbance_profile: seed.disturbance_profile,
+            step_count: null,
+            contact_force_peak_n: null,
+            dominant_joint: null,
+            quartile_abs_action_mean: null,
+            feature_source: "transfer-arm",
+          },
+          u_t: { domain: "robotics", policy },
+          y_t: {
+            domain: "robotics",
+            phi: arm.phi,
+            final_distance_m: arm.final_error_m,
+            intervention_count: arm.interventions,
+            safety_stop_count: arm.safety_stops,
+            mtbi_seconds: arm.mtbi_seconds,
+            reward_first: null,
+            reward_last: null,
+            outcome_present: true,
+          },
+          c_t: roboticsConstraints(evidence.v2.tau_max_nm),
+          e_t: {
+            measured_or_predicted: "measured",
+            fixture_or_live: "fixture",
+            uncertainty: "v2 transfer arm from the committed fixture. Seeds 101, 103, and 107 are already used. This record is not a new rollout.",
+          },
+          traces: [],
+        });
+      }
+    }
+  }
+
   const features = evidence.trajectories.flatMap(featuresFor);
   for (const feature of features) {
     records.push({

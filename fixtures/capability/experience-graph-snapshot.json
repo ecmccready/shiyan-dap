@@ -1427,6 +1427,384 @@
       "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
     },
     {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-101-vs-baseline",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_baseline",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7129
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 101 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-101-vs-greedy",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_greedy",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.008
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 101 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-101-vs-look-back",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_look_back",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7129
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 101 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-103-vs-baseline",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_baseline",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7121
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 103 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-103-vs-greedy",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_greedy",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0079
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 103 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-103-vs-look-back",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_look_back",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7121
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 103 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-107-vs-baseline",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_baseline",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7134
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 107 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-107-vs-greedy",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_greedy",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0082
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 107 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-v2-seed-107-vs-look-back",
+      "intervention": "v2 class-window selector",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_look_back",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7134
+      },
+      "measured_note": "MEASURED ΔΦ for v2 seed 107 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The v2 hypothesis does not state a numeric Φ prediction.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+            "pointer": "hypothesis",
+            "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
       "baseline": "greedy",
       "domain": "robotics",
       "id": "robotics-pr48-depth8-seed-21-lookback-vs-greedy",
@@ -1666,6 +2044,11 @@
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
         },
         {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
           "pointer": "",
           "sha256": "0bfd8469dc19e19f364421f467ff65e81978f640ae8372563625d0ef89793eb9"
@@ -1727,7 +2110,7 @@
         }
       ],
       "unit": "count",
-      "value": 28
+      "value": 37
     },
     "robotics_predicted": {
       "baseline_sources": [],
@@ -1755,6 +2138,11 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -1848,6 +2236,11 @@
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
         },
         {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
           "pointer": "",
           "sha256": "0bfd8469dc19e19f364421f467ff65e81978f640ae8372563625d0ef89793eb9"
@@ -1937,6 +2330,11 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -2059,23 +2457,31 @@
         "status": "candidate"
       },
       {
-        "applicability": "That one fixture only. It is not proof of general cross-domain transfer.",
+        "applicability": "v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds 101, 103, 107 is REJECTED and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported.",
         "backing_result_ids": [
-          "transfer-v1"
+          "transfer-v1",
+          "transfer-v2"
         ],
-        "claim": "The v1 frozen window prior beats the better fixed recovery policy on seeds 71 and 89.",
+        "claim": "The retained silicon class rule transfers to robotics recovery.",
         "dependencies": [
-          "transfer-v1"
+          "transfer-v1",
+          "transfer-v2"
         ],
-        "id": "principle-v1-window-prior",
+        "id": "principle-silicon-selector-transfer",
         "kind": "principle",
-        "status": "candidate"
+        "status": "unsupported"
       },
       {
-        "applicability": "Would require at least two retained Promote results in different domains that are attached to this same claim. v0.3 and v1 are different claims, so neither is attached here.",
-        "backing_result_ids": [],
-        "claim": "The retained silicon selection rule transfers across domains as a general rule.",
-        "dependencies": [],
+        "applicability": "v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported.",
+        "backing_result_ids": [
+          "transfer-v1",
+          "transfer-v2"
+        ],
+        "claim": "The retained silicon class rule transfers across domains as a general rule.",
+        "dependencies": [
+          "transfer-v1",
+          "transfer-v2"
+        ],
         "id": "principle-general-cross-domain",
         "kind": "principle",
         "status": "unsupported"
@@ -2330,16 +2736,57 @@
         "promote_satisfied": true,
         "reusable_when": "This is one silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was RETAINED on the declared fresh seeds. That is first evidence from this one fixture. It is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
         "title": "Silicon-to-robotics transfer v1"
+      },
+      {
+        "conditions": [
+          {
+            "evaluated": true,
+            "id": "C",
+            "pass": false,
+            "reason": "Seed 101 final error 0.235464 m, finite true, safety_stops 1, correctness false. Seed 103 final error 0.235466 m, finite true, safety_stops 1, correctness false. Seed 107 final error 0.235562 m, finite true, safety_stops 1, correctness false."
+          },
+          {
+            "evaluated": true,
+            "id": "P",
+            "pass": false,
+            "reason": "Seed 101 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.008, versus look-back -0.7129, versus look-back -0.7129. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 103 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0079, versus look-back -0.7121, versus look-back -0.7121. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 107 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0082, versus look-back -0.7134, versus look-back -0.7134. Effect floor 0.005. Tolerance 0. Interventions 4 versus 20 and 0. Safety stops 1 versus 2 and 0."
+          },
+          {
+            "evaluated": true,
+            "id": "R",
+            "pass": true,
+            "reason": "Two measurement builds share SHA-256 b35fa338c6fef59216a0b150d5dc3bcbecdc01123bddac3fdaebbedba4367d26. Seeds 101, 103, 107 each ran lateral-dual-step with 16 look-back steps and 184 greedy steps."
+          },
+          {
+            "evaluated": true,
+            "id": "G",
+            "pass": false,
+            "reason": "Torque unchanged true. Safety not increased versus either arm false. Level 4 clean true. Production unwired true. Prereg commit contains result false."
+          }
+        ],
+        "dependencies": [
+          "transfer-v1",
+          "silicon-v03"
+        ],
+        "disposition": "REJECTED",
+        "domain": "silicon-to-robotics",
+        "fixture_path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+        "fixture_sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09",
+        "id": "transfer-v2",
+        "kind": "result",
+        "promote_satisfied": false,
+        "reusable_when": "WEAKENS v1. This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. v2 WEAKENS the v1 narrow evidence. v1 retained on ΔΦ +0.0001 against always-look-back and lost to always-greedy on Φ. v2 required a pre-registered effect that treats spreads of 0.0001 to 0.0003 as ties, required the comparison against both fixed policies, and ran fresh seeds on a new profile. That bar was not met. v1 remains visible as history. This is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+        "title": "Silicon-to-robotics transfer v2"
       }
     ],
     "v2": {
       "fixture_path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
-      "fixture_sha256": null,
+      "fixture_sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09",
       "id": "transfer-v2-fixture",
       "kind": "optional-fixture",
-      "note": "The optional v2 fixture is not in this tree. The engine runs without it.",
-      "present": false,
-      "verdict": null
+      "note": "v2 fixture verdict REJECTED. v1_evidence_relation WEAKENS. Seeds 101, 103, 107 are already used.",
+      "present": true,
+      "verdict": "REJECTED"
     }
   },
   "features": [
@@ -4237,7 +4684,10 @@
         34,
         55,
         71,
-        89
+        89,
+        101,
+        103,
+        107
       ],
       "domain": "robotics",
       "feature_rule": "Extract disturbance features from logged actions, contact forces, rewards, and intervention flags. Do not copy a hand-written window schedule into the policy.",
@@ -4260,7 +4710,7 @@
     "chosen_id": "commit-feature-selected-robotics-log",
     "formula": "score = information_gain - 0.35 * execution_cost - 0.35 * risk - 0.30 * uncertainty",
     "frozen_plan_path": "fixtures/capability/improvement-engine-plan-example.json",
-    "frozen_plan_sha256": "73fa7b74f83ff80d07b22e68a808e7c5b8674dce998c8f2785e79083f4da6246",
+    "frozen_plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
     "hypothesis": "A per-step robotics log on one seed outside the already measured set, and outside seeds 9 and 13, can record greedy, look-back, and the recovery arm chosen by applying the retained silicon class rule to disturbance features extracted from that same log. Until that log exists, a feature-based cross-domain Promote score has insufficient evidence. This plan does not collect the log.",
     "input_note": "information_gain, execution_cost, risk, and uncertainty are heuristic estimates in the unit interval. The weights 1, 0.35, 0.35, and 0.30 are declared here. None of these inputs is a measurement.",
     "ranked": [
@@ -4275,7 +4725,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.0.execution_cost",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4292,7 +4742,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.0.information_gain",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4310,7 +4760,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.0.risk",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4326,7 +4776,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.0.score",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4343,7 +4793,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.0.uncertainty",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4361,7 +4811,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.1.execution_cost",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4378,7 +4828,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.1.information_gain",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4396,7 +4846,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.1.risk",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4412,7 +4862,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.1.score",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4429,7 +4879,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.1.uncertainty",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4447,7 +4897,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.2.execution_cost",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4464,7 +4914,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.2.information_gain",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4482,7 +4932,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.2.risk",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4498,7 +4948,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.2.score",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4515,7 +4965,7 @@
             {
               "path": "fixtures/capability/improvement-engine-plan-example.json",
               "pointer": "candidates.2.uncertainty",
-              "sha256": "c94ce4ca2a0862d62a302c93488481f8f6a2bbf14ed1f6aadd906921f08e4d31"
+              "sha256": "af2c61b26226cbc2d286cfb4d8c31ce3acdf6980878632667144d8a62f0b2f64"
             }
           ],
           "unit": null,
@@ -4540,6 +4990,10 @@
     {
       "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
       "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+    },
+    {
+      "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+      "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
     },
     {
       "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -4592,7 +5046,7 @@
   ],
   "research_badge": "MINIMAL READ-ONLY RESEARCH IMPLEMENTATION",
   "research_status": "minimal read-only research implementation",
-  "snapshot_sha256": "25c83f87ba251b02cbd167c3a78a9fe7f22616003c70f838d5d6a3fe95b2056e",
+  "snapshot_sha256": "efa0d07e1dcfd4e4950dc4eced172b32961abe9996456f7833d7bbe23ff424af",
   "verdicts": [
     {
       "conditions": [
@@ -4711,6 +5165,46 @@
       "scope": "Feature-based transfer of the retained silicon rule onto robotics. Measured trajectory features are inputs. A hand-written window schedule is not the selector.",
       "summary": "12 measured policy logs were featurized (0 feature-selected arms on those seeds). Promote is not scored. The planner's top test, commit-feature-selected-robotics-log, is the missing experiment. v1's retained schedule test stays a separate result and is not reused as this verdict.",
       "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "conditions": [
+        {
+          "evaluated": true,
+          "id": "C",
+          "pass": false,
+          "reason": "Seed 101 final error 0.235464 m, finite true, safety_stops 1, correctness false. Seed 103 final error 0.235466 m, finite true, safety_stops 1, correctness false. Seed 107 final error 0.235562 m, finite true, safety_stops 1, correctness false."
+        },
+        {
+          "evaluated": true,
+          "id": "P",
+          "pass": false,
+          "reason": "Seed 101 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.008, versus look-back -0.7129, versus look-back -0.7129. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 103 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0079, versus look-back -0.7121, versus look-back -0.7121. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 107 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0082, versus look-back -0.7134, versus look-back -0.7134. Effect floor 0.005. Tolerance 0. Interventions 4 versus 20 and 0. Safety stops 1 versus 2 and 0."
+        },
+        {
+          "evaluated": true,
+          "id": "R",
+          "pass": true,
+          "reason": "Two measurement builds share SHA-256 b35fa338c6fef59216a0b150d5dc3bcbecdc01123bddac3fdaebbedba4367d26. Seeds 101, 103, 107 each ran lateral-dual-step with 16 look-back steps and 184 greedy steps."
+        },
+        {
+          "evaluated": true,
+          "id": "G",
+          "pass": false,
+          "reason": "Torque unchanged true. Safety not increased versus either arm false. Level 4 clean true. Production unwired true. Prereg commit contains result false."
+        }
+      ],
+      "evaluated": true,
+      "family_row_ids": [
+        "robotics-v2-seed-101-vs-baseline",
+        "robotics-v2-seed-103-vs-baseline",
+        "robotics-v2-seed-107-vs-baseline"
+      ],
+      "id": "silicon-rule-v2-committed-fixture",
+      "missing_experiment_id": null,
+      "promote_satisfied": false,
+      "scope": "Committed v2 fixture on seeds 101, 103, 107. The class rule was applied through the pre-registered windows. This engine does not rerun those seeds.",
+      "summary": "The committed v2 result is REJECTED. v1_evidence_relation is WEAKENS. This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+      "verdict": "REJECTED"
     }
   ]
 }

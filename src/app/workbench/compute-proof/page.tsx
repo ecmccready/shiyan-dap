@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
+import { SiliconRoboticsTransferV2 } from "@/components/SiliconRoboticsTransferV2";
 import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
 import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
@@ -74,6 +75,7 @@ export default function ComputeProofPage() {
           This section does not write into Level 4.
         </p>
         <SiliconRoboticsTransfer tone="dark" variant="note" />
+        <SiliconRoboticsTransferV2 tone="dark" variant="note" />
         <p className="text-sm">
           <Link href="/workbench/universal-improvement#improvement-mechanism" className={linkClass}>Improvement mechanism</Link>
           {" · "}

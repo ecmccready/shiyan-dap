@@ -103,6 +103,7 @@ function usedRoboticsSeeds(evidence: Evidence): number[] {
   const seeds = new Set<number>();
   for (const pack of evidence.packs) for (const seed of pack.seeds) seeds.add(seed.seed);
   for (const seed of evidence.transferV1.seeds) seeds.add(seed.seed);
+  for (const seed of evidence.v2.seeds) seeds.add(seed.seed);
   for (const log of evidence.trajectories) seeds.add(log.seed);
   return [...seeds].sort((a, b) => a - b);
 }

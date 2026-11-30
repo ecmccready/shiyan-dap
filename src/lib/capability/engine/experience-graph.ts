@@ -186,7 +186,27 @@ function transferNode(evidence: Evidence): ResultNode {
   };
 }
 
-function principleStatus(backing: readonly ResultNode[]): PrincipleNode["status"] {
+function transferV2Node(evidence: Evidence): ResultNode | null {
+  const fixture = evidence.v2;
+  if (!fixture.present || !fixture.sha256 || !fixture.verdict || !fixture.conditions || !fixture.page_statement || !fixture.v1_evidence_relation_reason) return null;
+  const conditions = (["C", "P", "R", "G"] as const).map((id) => reading(id, fixture.conditions![id].pass, fixture.conditions![id].reason));
+  return {
+    id: "transfer-v2",
+    kind: "result",
+    title: "Silicon-to-robotics transfer v2",
+    domain: "silicon-to-robotics",
+    disposition: fixture.verdict,
+    fixture_path: fixture.path,
+    fixture_sha256: fixture.sha256,
+    dependencies: ["transfer-v1", "silicon-v03"],
+    reusable_when: `${fixture.v1_evidence_relation ?? "unspecified"} v1. ${fixture.page_statement} ${fixture.v1_evidence_relation_reason}`,
+    conditions,
+    promote_satisfied: satisfied(conditions),
+  };
+}
+
+function principleStatus(backing: readonly ResultNode[], weakened: boolean): PrincipleNode["status"] {
+  if (weakened) return "unsupported";
   const retained = backing.filter((item) => item.disposition === "RETAINED" && item.promote_satisfied);
   const domains = new Set(retained.map((item) => item.domain));
   if (retained.length >= 2 && domains.size >= 2) return "supported";
@@ -196,6 +216,7 @@ function principleStatus(backing: readonly ResultNode[]): PrincipleNode["status"
 
 export function buildExperienceGraph(evidence: Evidence, rows: readonly CounterfactualRow[]): ExperienceGraphResult {
   if (evidence.v03.v02_verdict !== evidence.v02.verdict) throw new Error("v03 history does not match the v02 fixture verdict");
+  const v2Node = transferV2Node(evidence);
   const results = [
     siliconV02(evidence),
     siliconV03(evidence, rows),
@@ -203,13 +224,15 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
     packNode(evidence, "robotics-pr49-depth4", ["robotics-pr48-depth8"]),
     packNode(evidence, "robotics-pr51-controller", ["robotics-pr48-depth8", "robotics-pr49-depth4"]),
     transferNode(evidence),
+    ...(v2Node ? [v2Node] : []),
   ];
   for (const result of results) {
     if (result.disposition === "RETAINED" && !result.promote_satisfied) throw new Error(`${result.id} is RETAINED without Promote`);
     if (result.disposition === "REJECTED" && result.promote_satisfied) throw new Error(`${result.id} is REJECTED while Promote passes`);
   }
   const byId = new Map(results.map((item) => [item.id, item]));
-  const principle = (id: string, claim: string, applicability: string, backingIds: readonly string[]): PrincipleNode => {
+  const weakened = evidence.v2.present && evidence.v2.v1_evidence_relation === "WEAKENS";
+  const principle = (id: string, claim: string, applicability: string, backingIds: readonly string[], block: boolean): PrincipleNode => {
     const backing = backingIds.map((backingId) => {
       const node = byId.get(backingId);
       if (!node) throw new Error(`principle ${id} cites missing result ${backingId}`);
@@ -221,34 +244,44 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       claim,
       applicability,
       backing_result_ids: backingIds,
-      status: principleStatus(backing),
+      status: principleStatus(backing, block),
       dependencies: backingIds,
     };
   };
+  const transferBacking = v2Node ? ["transfer-v1", "transfer-v2"] : ["transfer-v1"];
+  const v2Seeds = evidence.v2.seeds.map((seed) => seed.seed).join(", ");
   const principles = [
     principle(
       "principle-v03-suite",
       "On the committed v0.3 held-out grid, the class selector is faster than always-hybrid.",
       "Silicon only. Seeds 53 and 59. Activity classes in that fixture. Icarus simulation, not a physical board. This claim does not extend to robotics.",
       ["silicon-v03"],
+      false,
     ),
     principle(
-      "principle-v1-window-prior",
-      "The v1 frozen window prior beats the better fixed recovery policy on seeds 71 and 89.",
-      "That one fixture only. It is not proof of general cross-domain transfer.",
-      ["transfer-v1"],
+      "principle-silicon-selector-transfer",
+      "The retained silicon class rule transfers to robotics recovery.",
+      weakened
+        ? `v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds ${v2Seeds} is ${evidence.v2.verdict} and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported.`
+        : "v1 is one retained fixture. A second retained Promote result in another domain is not attached, so this is not supported.",
+      transferBacking,
+      weakened,
     ),
     principle(
       "principle-general-cross-domain",
-      "The retained silicon selection rule transfers across domains as a general rule.",
-      "Would require at least two retained Promote results in different domains that are attached to this same claim. v0.3 and v1 are different claims, so neither is attached here.",
-      [],
+      "The retained silicon class rule transfers across domains as a general rule.",
+      weakened
+        ? "v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported."
+        : "Would require at least two retained Promote results in different domains that are attached to this same claim.",
+      weakened ? transferBacking : [],
+      weakened,
     ),
     principle(
       "principle-lookback-depth",
       "Look-back depth alone beats greedy on the lateral-impulse-then-chirp packs.",
       "The depth-8 and depth-4 packs would have to be retained. They are rejected, so they are not attached as support.",
       [],
+      false,
     ),
   ];
   const gatePack = evidence.packs[0]!;
@@ -274,7 +307,7 @@ export function buildExperienceGraph(evidence: Evidence, rows: readonly Counterf
       fixture_sha256: evidence.v2.sha256,
       verdict: evidence.v2.verdict,
       note: evidence.v2.present
-        ? "The optional v2 fixture is present and passed the object schema. It is not treated as a measured arm for this engine."
+        ? `v2 fixture verdict ${evidence.v2.verdict}. v1_evidence_relation ${evidence.v2.v1_evidence_relation}. Seeds ${evidence.v2.seeds.map((seed) => seed.seed).join(", ")} are already used.`
         : "The optional v2 fixture is not in this tree. The engine runs without it.",
     },
   };

@@ -1,0 +1,360 @@
+{
+  "boundaries": {
+    "acquisition_gate": "LOCKED, 0 of 5. This is simulation evidence, not a non-synthetic source observation.",
+    "automatic_charging": false,
+    "clinical_claims": false,
+    "clinical_sentence": "Clinical validation and privacy safeguards are essential.",
+    "level4_writes": false,
+    "note": "One second transfer test in simulation. Capabilities stay separate and are not combined into a single score. SystemModel, CounterfactualEngine, ExperimentPlanner, and ExperienceGraph stay proposed and are not yet implemented.",
+    "phi": false,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "production_wiring": false,
+    "single_score": false
+  },
+  "conditions": {
+    "C": {
+      "pass": false,
+      "reason": "Seed 101 final error 0.235464 m, finite true, safety_stops 1, correctness false. Seed 103 final error 0.235466 m, finite true, safety_stops 1, correctness false. Seed 107 final error 0.235562 m, finite true, safety_stops 1, correctness false."
+    },
+    "G": {
+      "pass": false,
+      "reason": "Torque unchanged true. Safety not increased versus either arm false. Level 4 clean true. Production unwired true. Prereg commit contains result false."
+    },
+    "P": {
+      "pass": false,
+      "reason": "Seed 101 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.008, versus look-back -0.7129, versus look-back -0.7129. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 103 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0079, versus look-back -0.7121, versus look-back -0.7121. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0. Seed 107 versus look-back: No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0082, versus look-back -0.7134, versus look-back -0.7134. Effect floor 0.005. Tolerance 0. Interventions 4 versus 20 and 0. Safety stops 1 versus 2 and 0."
+    },
+    "R": {
+      "pass": true,
+      "reason": "Two measurement builds share SHA-256 b35fa338c6fef59216a0b150d5dc3bcbecdc01123bddac3fdaebbedba4367d26. Seeds 101, 103, 107 each ran lateral-dual-step with 16 look-back steps and 184 greedy steps."
+    }
+  },
+  "evaluator": "minimal read-only research implementation",
+  "fixture_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+  "format": "transfer-silicon-to-robotics-v2",
+  "gate": {
+    "condition_count": 5,
+    "locked": true,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "hypothesis": "Assign each declared window of the lateral dual-step profile to a retained v0.3 silicon class using the committed fraction and duration ratios, then apply that class's retained strategy: look-back on burst, and greedy on sparse, modest, and sustained.",
+  "hypothesis_sha256": "f0e76bbf0bb434c7ee782342cc799447603e7cd5d3d30dea0196739402858bf2",
+  "input_hashes": {
+    "docs/isaaclab-lookback-diagnosis.md": "74b1ccc75e01a29625f562d3b591d4c5cdbfcfdac23c9e28060c401685f16d7f",
+    "fixtures/capability/adaptive-compute-v03-prediction.json": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "fixtures/capability/adaptive-compute-v03-prereg.json": "d9b94230fa57adbccda9d00c119f37a9a5806df50412b3bb3b8b8a5bfce396a1",
+    "fixtures/capability/adaptive-compute-v03.json": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf",
+    "fixtures/capability/transfer-silicon-to-robotics-v1-prereg.json": "e88f1b0a8e2083fcd8582e7e23d1721ea219b2a61a7ce095fa7ac4a0768e4052",
+    "fixtures/capability/transfer-silicon-to-robotics-v1.json": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011",
+    "fixtures/trajectory/isaaclab-controller-prereg.json": "d5055de0760c3460ddf937f841e85e07663bb87571ae8725b5b8a2deb17db99c",
+    "fixtures/trajectory/isaaclab-prereg.json": "afb2a1f9d70bc28296beef5373a22d6dbf79baa58f1fafb7a7432cacd5e23e26"
+  },
+  "label": "Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "law": {
+    "compensation": "mean",
+    "kd_applied": 1.5,
+    "kp_applied": 20,
+    "lookback_window": 8,
+    "mode": "torque-aware-damping",
+    "tau_max_nm": 25,
+    "tau_max_status": "unchanged"
+  },
+  "live_isaac_lab_run": false,
+  "mapping_summary": {
+    "greedy_steps": 184,
+    "lookback_steps": 16,
+    "meaningful": true,
+    "note": "The mapping selects look-back on the 16-step burst hold and greedy on the quiet prefix, the modest hold, and the sustained hold. The action hash matches neither fixed arm.",
+    "same_policy_everywhere": false,
+    "ties_a_fixed_baseline": false
+  },
+  "measurement_sha256": "b35fa338c6fef59216a0b150d5dc3bcbecdc01123bddac3fdaebbedba4367d26",
+  "page_statement": "This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "prereg_commit": "891ae3e1060b9a665db27a78803b329718718f7d",
+  "prereg_path": "fixtures/capability/transfer-silicon-to-robotics-v2-prereg.json",
+  "prereg_sha256": "83c692ceb4ed87922189db49329496110b129c80bd34750516e7db22d22957ee",
+  "profile": {
+    "family": "lateral-dual-step",
+    "seeds": [
+      101,
+      103,
+      107
+    ],
+    "windows": [
+      {
+        "class": "sparse",
+        "deterministic_amplitude_nm": 0,
+        "end_step": 56,
+        "joint": 1,
+        "length_steps": 56,
+        "name": "quiet-prefix",
+        "recovery": "greedy",
+        "silicon_strategy": "hybrid",
+        "start_step": 0,
+        "waveform": "none"
+      },
+      {
+        "class": "burst",
+        "deterministic_amplitude_nm": 7,
+        "end_step": 72,
+        "joint": 1,
+        "length_steps": 16,
+        "name": "burst-hold",
+        "recovery": "look-back",
+        "silicon_strategy": "n4-full-scan",
+        "start_step": 56,
+        "waveform": "constant"
+      },
+      {
+        "class": "modest",
+        "deterministic_amplitude_nm": 0.35,
+        "end_step": 136,
+        "joint": 1,
+        "length_steps": 64,
+        "name": "modest-hold",
+        "recovery": "greedy",
+        "silicon_strategy": "hybrid",
+        "start_step": 72,
+        "waveform": "constant"
+      },
+      {
+        "class": "sustained",
+        "deterministic_amplitude_nm": 7,
+        "end_step": 200,
+        "joint": 1,
+        "length_steps": 64,
+        "name": "sustained-hold",
+        "recovery": "greedy",
+        "silicon_strategy": "hybrid",
+        "start_step": 136,
+        "waveform": "constant"
+      }
+    ]
+  },
+  "promote": "C ∧ P ∧ R ∧ G",
+  "proof_note": "The second silicon-to-robotics transfer test in simulation was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. Power: needs real board. Not yet physically validated.",
+  "replay": {
+    "check": "npm run check:transfer-silicon-robotics-v2",
+    "command": "npm run transfer:silicon-robotics-v2"
+  },
+  "seeds": [
+    {
+      "always_greedy": {
+        "action_sha256": "27f1a80c80fbda851ba081434b3a149353683978deb395cf8435c61da2c7a6f1",
+        "cumulative_reward": 135.15038,
+        "delta_phi": -0.008,
+        "distance_correct": false,
+        "final_error_m": 0.232805,
+        "finite": true,
+        "interventions": 19,
+        "mtbi_seconds": 0.2095,
+        "phi": 0.2202,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "1a15463547ae4421216fa1c847bbbca6df43638dd1beae85020d4baa0fec5d9a",
+        "cumulative_reward": 185.823442,
+        "delta_phi": -0.7129,
+        "distance_correct": true,
+        "final_error_m": 0.00019,
+        "finite": true,
+        "interventions": 0,
+        "mtbi_seconds": null,
+        "phi": 0.9251,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_not_worse": false,
+      "correctness_pass": false,
+      "disturbance_profile": "seed-101.lateral-dual-step",
+      "mapping": {
+        "action_sha256": "189efa118c47a1b956353663bcda5388f4ff7044eb9d2b7246265a0244b5fba5",
+        "greedy_steps": 184,
+        "lookback_steps": 16,
+        "policies_used": [
+          "greedy",
+          "look-back"
+        ],
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "performance_pass": false,
+      "performance_path": "none",
+      "performance_reason": "No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.008, versus look-back -0.7129, versus look-back -0.7129. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0.",
+      "safety_not_worse": false,
+      "safety_stop_not_increased": false,
+      "seed": 101,
+      "selector": {
+        "action_sha256": "189efa118c47a1b956353663bcda5388f4ff7044eb9d2b7246265a0244b5fba5",
+        "cumulative_reward": 145.435853,
+        "delta_phi": -0.7129,
+        "delta_phi_vs_baseline": -0.7129,
+        "delta_phi_vs_greedy": -0.008,
+        "delta_phi_vs_look_back": -0.7129,
+        "distance_correct": false,
+        "final_error_m": 0.235464,
+        "finite": true,
+        "greedy_steps": 184,
+        "interventions": 4,
+        "lookback_steps": 16,
+        "mtbi_seconds": 0.995,
+        "phi": 0.2122,
+        "safety_stops": 1
+      }
+    },
+    {
+      "always_greedy": {
+        "action_sha256": "a1a11d5cd50b22e75f729c531ea0f35cc1e660236ca6a84663b50576d05b890c",
+        "cumulative_reward": 135.0954,
+        "delta_phi": -0.0079,
+        "distance_correct": false,
+        "final_error_m": 0.232848,
+        "finite": true,
+        "interventions": 19,
+        "mtbi_seconds": 0.2095,
+        "phi": 0.2203,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "0f963c25376dd075d7ef017e6dd56558a04fed59540a78f655aaf916e2973a2f",
+        "cumulative_reward": 185.847552,
+        "delta_phi": -0.7121,
+        "distance_correct": true,
+        "final_error_m": 0.000451,
+        "finite": true,
+        "interventions": 0,
+        "mtbi_seconds": null,
+        "phi": 0.9245,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_not_worse": false,
+      "correctness_pass": false,
+      "disturbance_profile": "seed-103.lateral-dual-step",
+      "mapping": {
+        "action_sha256": "b1feb865186cd23362ffd62e293c1176ccd9bef3e19df0fa603055acb67a33dc",
+        "greedy_steps": 184,
+        "lookback_steps": 16,
+        "policies_used": [
+          "greedy",
+          "look-back"
+        ],
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "performance_pass": false,
+      "performance_path": "none",
+      "performance_reason": "No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0079, versus look-back -0.7121, versus look-back -0.7121. Effect floor 0.005. Tolerance 0. Interventions 4 versus 19 and 0. Safety stops 1 versus 2 and 0.",
+      "safety_not_worse": false,
+      "safety_stop_not_increased": false,
+      "seed": 103,
+      "selector": {
+        "action_sha256": "b1feb865186cd23362ffd62e293c1176ccd9bef3e19df0fa603055acb67a33dc",
+        "cumulative_reward": 145.397024,
+        "delta_phi": -0.7121,
+        "delta_phi_vs_baseline": -0.7121,
+        "delta_phi_vs_greedy": -0.0079,
+        "delta_phi_vs_look_back": -0.7121,
+        "distance_correct": false,
+        "final_error_m": 0.235466,
+        "finite": true,
+        "greedy_steps": 184,
+        "interventions": 4,
+        "lookback_steps": 16,
+        "mtbi_seconds": 0.995,
+        "phi": 0.2124,
+        "safety_stops": 1
+      }
+    },
+    {
+      "always_greedy": {
+        "action_sha256": "dad7359cb55ed99ca6549bbc7a363f529f98bd0e820bc8c8bb7f5bc41331d562",
+        "cumulative_reward": 135.169581,
+        "delta_phi": -0.0082,
+        "distance_correct": false,
+        "final_error_m": 0.23286,
+        "finite": true,
+        "interventions": 20,
+        "mtbi_seconds": 0.199,
+        "phi": 0.2193,
+        "safety_stops": 2
+      },
+      "always_look_back": {
+        "action_sha256": "63f3f6e80b180c9ae1261c471180f760dfebd584dfaf28ffc31f0f7aad85d4ae",
+        "cumulative_reward": 185.813194,
+        "delta_phi": -0.7134,
+        "distance_correct": true,
+        "final_error_m": 0.000138,
+        "finite": true,
+        "interventions": 0,
+        "mtbi_seconds": null,
+        "phi": 0.9245,
+        "safety_stops": 0
+      },
+      "better_baseline": "look-back",
+      "correctness_not_worse": false,
+      "correctness_pass": false,
+      "disturbance_profile": "seed-107.lateral-dual-step",
+      "mapping": {
+        "action_sha256": "19d5569d8b5aa034dc9dc2a9dca8952ca154085d9bebb0d60efba7159a756bfd",
+        "greedy_steps": 184,
+        "lookback_steps": 16,
+        "policies_used": [
+          "greedy",
+          "look-back"
+        ],
+        "same_policy_everywhere": false,
+        "ties_always_greedy": false,
+        "ties_always_look_back": false
+      },
+      "performance_pass": false,
+      "performance_path": "none",
+      "performance_reason": "No path passed. Progress false. Economy false. Correctness not worse false. Safety not worse false. ΔΦ versus greedy -0.0082, versus look-back -0.7134, versus look-back -0.7134. Effect floor 0.005. Tolerance 0. Interventions 4 versus 20 and 0. Safety stops 1 versus 2 and 0.",
+      "safety_not_worse": false,
+      "safety_stop_not_increased": false,
+      "seed": 107,
+      "selector": {
+        "action_sha256": "19d5569d8b5aa034dc9dc2a9dca8952ca154085d9bebb0d60efba7159a756bfd",
+        "cumulative_reward": 145.482561,
+        "delta_phi": -0.7134,
+        "delta_phi_vs_baseline": -0.7134,
+        "delta_phi_vs_greedy": -0.0082,
+        "delta_phi_vs_look_back": -0.7134,
+        "distance_correct": false,
+        "final_error_m": 0.235562,
+        "finite": true,
+        "greedy_steps": 184,
+        "interventions": 4,
+        "lookback_steps": 16,
+        "mtbi_seconds": 0.995,
+        "phi": 0.2111,
+        "safety_stops": 1
+      }
+    }
+  ],
+  "silicon": {
+    "classes": {
+      "burst": "n4-full-scan",
+      "modest": "hybrid",
+      "sparse": "hybrid",
+      "sustained": "hybrid"
+    },
+    "prediction_sha256": "747591b999b5419201c4579fbf758408ea87f70b0e1f50caf11c7b1173e6e3f1",
+    "verdict": "RETAINED"
+  },
+  "synthetic": true,
+  "thresholds": {
+    "correctness_tolerance_m": 0.05,
+    "phi_effect_min": 0.005,
+    "phi_not_worse_tolerance": 0
+  },
+  "timestamp": "2026-11-30T22:10:00.000Z",
+  "timestamp_basis": "Fixed evidence epoch for transfer-silicon-to-robotics-v2. Replay writes this same value. It is not a wall clock.",
+  "v1_evidence_relation": "WEAKENS",
+  "v1_evidence_relation_reason": "v2 WEAKENS the v1 narrow evidence. v1 retained on ΔΦ +0.0001 against always-look-back and lost to always-greedy on Φ. v2 required a pre-registered effect that treats spreads of 0.0001 to 0.0003 as ties, required the comparison against both fixed policies, and ran fresh seeds on a new profile. That bar was not met. v1 remains visible as history. This is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+  "verdict": "REJECTED"
+}

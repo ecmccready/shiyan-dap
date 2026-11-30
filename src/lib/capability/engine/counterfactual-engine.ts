@@ -148,6 +148,30 @@ export function buildCounterfactuals(evidence: Evidence): CounterfactualRow[] {
     }
   });
 
+  if (evidence.v2.present && evidence.v2.sha256) {
+    for (const seed of evidence.v2.seeds) {
+      const baselines = [
+        ["baseline", seed.better_baseline, seed.delta_phi_vs_baseline, `seeds.${seed.index}.selector.delta_phi_vs_baseline`],
+        ["greedy", "greedy", seed.delta_phi_vs_greedy, `seeds.${seed.index}.selector.delta_phi_vs_greedy`],
+        ["look-back", "look-back", seed.delta_phi_vs_look_back, `seeds.${seed.index}.selector.delta_phi_vs_look_back`],
+      ] as const;
+      for (const [name, label, value, pointer] of baselines) {
+        rows.push({
+          id: `robotics-v2-seed-${seed.seed}-vs-${name}`,
+          domain: "robotics",
+          intervention: "v2 class-window selector",
+          baseline: label,
+          metric: "phi",
+          value_definition: ROBOTICS_VALUE,
+          predicted: absentPrediction(evidence, evidence.v2.path, "hypothesis", "The v2 hypothesis does not state a numeric Φ prediction."),
+          measured: identity(evidence, evidence.v2.path, pointer, value, "phi", "Committed v2 arm delta. This is the pre-registered class-window selector, not a new rollout."),
+          predicted_strategy: null,
+          measured_note: `MEASURED ΔΦ for v2 seed ${seed.seed} versus ${label}.`,
+        });
+      }
+    }
+  }
+
   for (const pack of evidence.packs) {
     pack.seeds.forEach((seed, index) => {
       const pointer = pack.pr === 48 ? "paired.delta_phi" : `seeds.${index}.paired.delta_phi`;

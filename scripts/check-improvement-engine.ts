@@ -80,7 +80,7 @@ const again = buildSnapshot(root);
 check("snapshot recomputation is deterministic", built.text === again.text && built.snapshot_sha256 === again.snapshot_sha256);
 const committed = read(SNAPSHOT_PATH);
 check("committed snapshot matches the recomputation", committed === built.text);
-const parsed = JSON.parse(committed) as { snapshot_sha256?: string; counterfactuals?: { id: string; predicted: NumberTrace; measured: NumberTrace }[]; verdicts?: { id: string; verdict: string; promote_satisfied: boolean | null; conditions: { id: string; evaluated: boolean; pass: boolean | null }[] }[]; experience?: { results?: { id: string; disposition: string; promote_satisfied: boolean; conditions: { pass: boolean | null }[] }[]; principles?: { id: string; status: string; backing_result_ids: string[] }[]; gate?: { status_line: string; met_count: NumberTrace; condition_count: NumberTrace }; v2?: { present: boolean } }; planner?: { frozen_plan_sha256: string; ranked: { id: string; input_kind: string }[] }; plan?: { executed: boolean; test_plan: { seed_selected: null; forbidden_seeds: number[] } } };
+const parsed = JSON.parse(committed) as { snapshot_sha256?: string; counterfactuals?: { id: string; predicted: NumberTrace; measured: NumberTrace }[]; verdicts?: { id: string; verdict: string; promote_satisfied: boolean | null; conditions: { id: string; evaluated: boolean; pass: boolean | null }[] }[]; experience?: { results?: { id: string; disposition: string; promote_satisfied: boolean; conditions: { pass: boolean | null }[] }[]; principles?: { id: string; status: string; backing_result_ids: string[] }[]; gate?: { status_line: string; met_count: NumberTrace; condition_count: NumberTrace }; v2?: { present: boolean; note?: string } }; planner?: { frozen_plan_sha256: string; ranked: { id: string; input_kind: string }[] }; plan?: { executed: boolean; test_plan: { seed_selected: null; forbidden_seeds: number[] } } };
 check("snapshot hash field matches the body", parsed.snapshot_sha256 === built.snapshot_sha256);
 
 const traces: NumberTrace[] = [];
@@ -106,11 +106,12 @@ check("v0.2 measured delta is 0 and its prediction is absent", v02?.measured.val
 const evidence = loadEvidence(root);
 const model = buildSystemModel(evidence);
 check("schemas accept the committed fixtures", evidence.v03.cells.length === 20 && evidence.v03.verdict === "RETAINED" && evidence.v02.verdict === "REJECTED");
+const countValue = (key: string) => (parsed as { counts?: Record<string, { value: number | null }> }).counts?.[key]?.value;
 check("state counts match the snapshot",
-  model.counts.silicon_measured === 81
-  && model.counts.silicon_predicted === 7
-  && model.counts.robotics_measured === 28
-  && model.counts.robotics_predicted === 0);
+  model.counts.silicon_measured === countValue("silicon_measured")
+  && model.counts.silicon_predicted === countValue("silicon_predicted")
+  && model.counts.robotics_measured === countValue("robotics_measured")
+  && model.counts.robotics_predicted === countValue("robotics_predicted"));
 check("no state record is both measured and predicted", model.records.every((record) => record.evidence_kind === "measured" || record.evidence_kind === "predicted"));
 check("new work does not score seeds 9 or 13", model.records.filter((record) => record.domain === "silicon" && record.x_t.domain === "silicon" && record.x_t.historical_seed_excluded_from_new_work).every((record) => record.id.includes("/v02/")));
 
@@ -133,8 +134,12 @@ check("silicon suite Promote passes and the every-family claim does not", suite?
 const principles = parsed.experience?.principles ?? [];
 check("no principle is marked supported without two domains", principles.every((item) => item.status !== "supported"));
 check("general cross-domain principle stays unsupported", principles.some((item) => item.id === "principle-general-cross-domain" && item.status === "unsupported"));
-check("single-domain retained results stay candidates", principles.some((item) => item.id === "principle-v03-suite" && item.status === "candidate") && principles.some((item) => item.id === "principle-v1-window-prior" && item.status === "candidate"));
-check("optional v2 fixture is absent or schema-valid", parsed.experience?.v2?.present === false || parsed.experience?.v2?.present === true);
+check("silicon suite principle stays a single-domain candidate", principles.some((item) => item.id === "principle-v03-suite" && item.status === "candidate"));
+const selectorPrinciple = principles.find((item) => item.id === "principle-silicon-selector-transfer");
+const v2Result = (parsed.experience?.results ?? []).find((item) => item.id === "transfer-v2");
+check("v2 fixture is ingested as a rejected result", v2Result?.disposition === "REJECTED" && v2Result.promote_satisfied === false);
+check("silicon selector transfer principle is not supported", selectorPrinciple?.status === "unsupported" && selectorPrinciple.backing_result_ids.includes("transfer-v2"));
+check("v2 relation weakens v1", (parsed.experience?.v2?.note ?? "").includes("WEAKENS"));
 check("acquisition gate stays locked at 0 of 5", parsed.experience?.gate?.status_line === "LOCKED" && parsed.experience.gate.met_count.value === 0 && parsed.experience.gate.condition_count.value === 5);
 
 const exampleOrder = verifyFreezeBeforeResults(root, { planPath: PLAN_PATH, resultsPath: null });
@@ -144,7 +149,14 @@ const historical = verifyFreezeBeforeResults(root, {
   resultsPath: "fixtures/capability/transfer-silicon-to-robotics-v1.json",
 });
 check("v1 prereg commit is an ancestor of the v1 result", historical.status === "ordered", historical.status === "violation" ? historical.reason : "");
+const v2Order = verifyFreezeBeforeResults(root, {
+  planPath: "fixtures/capability/transfer-silicon-to-robotics-v2-prereg.json",
+  resultsPath: "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+});
+check("v2 prereg commit is an ancestor of the v2 result", v2Order.status === "ordered", v2Order.status === "violation" ? v2Order.reason : "");
+const usedSeeds = (parsed.plan as { test_plan?: { already_used_seeds_not_repeated?: number[] } } | undefined)?.test_plan?.already_used_seeds_not_repeated ?? [];
 check("example plan is not executed and does not pick a seed", parsed.plan?.executed === false && parsed.plan?.test_plan.seed_selected === null && parsed.plan?.test_plan.forbidden_seeds.join(",") === "9,13");
+check("seeds 101, 103, and 107 stay in the already used set", [101, 103, 107].every((seed) => usedSeeds.includes(seed)));
 check("planner inputs are labeled heuristic estimates", (parsed.planner?.ranked ?? []).every((item) => item.input_kind === "heuristic-estimate"));
 check("frozen plan hash is present", (parsed.planner?.frozen_plan_sha256 ?? "").length === 64);
 

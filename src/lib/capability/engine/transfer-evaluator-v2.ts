@@ -121,6 +121,20 @@ export function evaluateTransferV2(input: {
     pass: null,
     reason: "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score.",
   }));
+  const v2Fixture = input.graph.results.find((item) => item.id === "transfer-v2");
+  const v2Verdict: TransferVerdict | null = v2Fixture
+    ? {
+        id: "silicon-rule-v2-committed-fixture",
+        scope: `Committed v2 fixture on seeds ${input.evidence.v2.seeds.map((seed) => seed.seed).join(", ")}. The class rule was applied through the pre-registered windows. This engine does not rerun those seeds.`,
+        verdict: verdictFrom(fromResult(v2Fixture)),
+        evaluated: true,
+        conditions: fromResult(v2Fixture),
+        promote_satisfied: promoteOf(fromResult(v2Fixture)),
+        summary: `The committed v2 result is ${v2Fixture.disposition}. v1_evidence_relation is ${input.evidence.v2.v1_evidence_relation}. ${input.evidence.v2.page_statement ?? ""}`,
+        missing_experiment_id: null,
+        family_row_ids: input.evidence.v2.seeds.map((seed) => `robotics-v2-seed-${seed.seed}-vs-baseline`),
+      }
+    : null;
   const verdicts: TransferVerdict[] = [
     {
       id: "silicon-suite-across-seeds",
@@ -155,6 +169,7 @@ export function evaluateTransferV2(input: {
       missing_experiment_id: MISSING_LOG_ID,
       family_row_ids: [],
     },
+    ...(v2Verdict ? [v2Verdict] : []),
   ];
   for (const verdict of verdicts) assertConsistent(verdict);
   if (input.evidence.v03.held_out_seeds.some((seed) => seed === 9 || seed === 13)) {

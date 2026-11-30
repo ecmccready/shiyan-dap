@@ -194,13 +194,48 @@ export type TrajectoryLog = {
   readonly steps: TrajectoryStep[];
 };
 
+export type V2Arm = {
+  readonly phi: number;
+  readonly final_error_m: number;
+  readonly interventions: number;
+  readonly safety_stops: number;
+  readonly mtbi_seconds: number | null;
+  readonly policy: string;
+};
+
+export type V2Seed = {
+  readonly index: number;
+  readonly seed: number;
+  readonly disturbance_profile: string;
+  readonly better_baseline: "greedy" | "look-back";
+  readonly delta_phi_vs_baseline: number;
+  readonly delta_phi_vs_greedy: number;
+  readonly delta_phi_vs_look_back: number;
+  readonly selector: V2Arm;
+  readonly greedy: V2Arm;
+  readonly look_back: V2Arm;
+};
+
 export type OptionalV2 = {
   readonly path: string;
   readonly present: boolean;
   readonly sha256: string | null;
   readonly format: string | null;
-  readonly verdict: string | null;
+  readonly verdict: "RETAINED" | "REJECTED" | null;
   readonly schema_ok: boolean;
+  readonly v1_evidence_relation: string | null;
+  readonly v1_evidence_relation_reason: string | null;
+  readonly label: string | null;
+  readonly live: boolean | null;
+  readonly synthetic: boolean | null;
+  readonly page_statement: string | null;
+  readonly prereg_commit: string | null;
+  readonly conditions: TransferV1["conditions"] | null;
+  readonly gate_locked: boolean | null;
+  readonly gate_met: number | null;
+  readonly gate_of: number | null;
+  readonly tau_max_nm: number | null;
+  readonly seeds: readonly V2Seed[];
 };
 
 export type Evidence = {
@@ -561,17 +596,93 @@ function loadTau(root: string, files: Record<string, string>, rel: string): numb
   return asFinite(value.tau_max_nm, `${rel}.tau_max_nm`);
 }
 
+function v2Arm(value: unknown, path: string, policy: string): V2Arm {
+  const row = asRecord(value, path);
+  return {
+    phi: asFinite(row.phi, `${path}.phi`),
+    final_error_m: asFinite(row.final_error_m, `${path}.final_error_m`),
+    interventions: asFinite(row.interventions, `${path}.interventions`),
+    safety_stops: asFinite(row.safety_stops, `${path}.safety_stops`),
+    mtbi_seconds: asFiniteOrNull(row.mtbi_seconds, `${path}.mtbi_seconds`),
+    policy,
+  };
+}
+
+const ABSENT_V2: OptionalV2 = {
+  path: V2_FIXTURE_PATH,
+  present: false,
+  sha256: null,
+  format: null,
+  verdict: null,
+  schema_ok: true,
+  v1_evidence_relation: null,
+  v1_evidence_relation_reason: null,
+  label: null,
+  live: null,
+  synthetic: null,
+  page_statement: null,
+  prereg_commit: null,
+  conditions: null,
+  gate_locked: null,
+  gate_met: null,
+  gate_of: null,
+  tau_max_nm: null,
+  seeds: [],
+};
+
 function loadV2(root: string, files: Record<string, string>): OptionalV2 {
   const abs = join(root, V2_FIXTURE_PATH);
-  if (!existsSync(abs)) {
-    return { path: V2_FIXTURE_PATH, present: false, sha256: null, format: null, verdict: null, schema_ok: true };
-  }
+  if (!existsSync(abs)) return ABSENT_V2;
   const loaded = readJson(root, V2_FIXTURE_PATH);
   files[V2_FIXTURE_PATH] = loaded.sha256;
   const value = asRecord(loaded.json, V2_FIXTURE_PATH);
-  const format = value.format === undefined ? null : asStringOrNull(value.format, "v2.format");
-  const verdict = value.verdict === undefined ? null : asStringOrNull(value.verdict, "v2.verdict");
-  return { path: V2_FIXTURE_PATH, present: true, sha256: loaded.sha256, format, verdict, schema_ok: true };
+  if (value.format !== "transfer-silicon-to-robotics-v2") throw new Error("v2 format drifted");
+  const conditionsIn = asRecord(value.conditions, "v2.conditions");
+  const conditions = {} as NonNullable<OptionalV2["conditions"]>;
+  for (const key of ["C", "P", "R", "G"] as const) {
+    const row = asRecord(conditionsIn[key], `v2.conditions.${key}`);
+    conditions[key] = { pass: asBoolean(row.pass, `v2.conditions.${key}.pass`), reason: asString(row.reason, `v2.conditions.${key}.reason`) };
+  }
+  const gate = gateAt(value.gate, "v2.gate");
+  const law = asRecord(value.law, "v2.law");
+  const seeds = asArray(value.seeds, "v2.seeds").map((seed, index) => {
+    const row = asRecord(seed, `v2.seeds.${index}`);
+    const selector = asRecord(row.selector, `v2.seeds.${index}.selector`);
+    return {
+      index,
+      seed: asFinite(row.seed, `v2.seeds.${index}.seed`),
+      disturbance_profile: asString(row.disturbance_profile, `v2.seeds.${index}.profile`),
+      better_baseline: oneOf(row.better_baseline, `v2.seeds.${index}.better_baseline`, ["greedy", "look-back"] as const),
+      delta_phi_vs_baseline: asFinite(selector.delta_phi_vs_baseline, `v2.seeds.${index}.selector.delta_phi_vs_baseline`),
+      delta_phi_vs_greedy: asFinite(selector.delta_phi_vs_greedy, `v2.seeds.${index}.selector.delta_phi_vs_greedy`),
+      delta_phi_vs_look_back: asFinite(selector.delta_phi_vs_look_back, `v2.seeds.${index}.selector.delta_phi_vs_look_back`),
+      selector: v2Arm(row.selector, `v2.seeds.${index}.selector`, "selector"),
+      greedy: v2Arm(row.always_greedy, `v2.seeds.${index}.always_greedy`, "greedy"),
+      look_back: v2Arm(row.always_look_back, `v2.seeds.${index}.always_look_back`, "look-back"),
+    };
+  });
+  if (seeds.length < 2) throw new Error("v2 fixture needs at least two seeds");
+  return {
+    path: V2_FIXTURE_PATH,
+    present: true,
+    sha256: loaded.sha256,
+    format: "transfer-silicon-to-robotics-v2",
+    verdict: oneOf(value.verdict, "v2.verdict", ["RETAINED", "REJECTED"]),
+    schema_ok: true,
+    v1_evidence_relation: asString(value.v1_evidence_relation, "v2.v1_evidence_relation"),
+    v1_evidence_relation_reason: asString(value.v1_evidence_relation_reason, "v2.v1_evidence_relation_reason"),
+    label: asString(value.label, "v2.label"),
+    live: asBoolean(value.live_isaac_lab_run, "v2.live"),
+    synthetic: asBoolean(value.synthetic, "v2.synthetic"),
+    page_statement: asString(value.page_statement, "v2.page_statement"),
+    prereg_commit: asString(value.prereg_commit, "v2.prereg_commit"),
+    conditions,
+    gate_locked: gate.locked,
+    gate_met: gate.met,
+    gate_of: gate.of,
+    tau_max_nm: asFinite(law.tau_max_nm, "v2.law.tau_max_nm"),
+    seeds,
+  };
 }
 
 export function loadEvidence(root: string): Evidence {

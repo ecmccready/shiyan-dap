@@ -51,7 +51,7 @@
   "format": "improvement-engine-frozen-plan-v1",
   "hypothesis": "A per-step robotics log on one seed outside the already measured set, and outside seeds 9 and 13, can record greedy, look-back, and the recovery arm chosen by applying the retained silicon class rule to disturbance features extracted from that same log. Until that log exists, a feature-based cross-domain Promote score has insufficient evidence. This plan does not collect the log.",
   "locked_before_results": true,
-  "plan_sha256": "73fa7b74f83ff80d07b22e68a808e7c5b8674dce998c8f2785e79083f4da6246",
+  "plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
   "results_forbidden_in_this_file": true,
   "results_path": null,
   "scoring_formula": "score = information_gain - 0.35 * execution_cost - 0.35 * risk - 0.30 * uncertainty",
@@ -63,7 +63,10 @@
       34,
       55,
       71,
-      89
+      89,
+      101,
+      103,
+      107
     ],
     "domain": "robotics",
     "feature_rule": "Extract disturbance features from logged actions, contact forces, rewards, and intervention flags. Do not copy a hand-written window schedule into the policy.",

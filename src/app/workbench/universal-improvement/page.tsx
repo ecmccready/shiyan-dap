@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ImprovementMechanism } from "@/components/capability/ImprovementMechanism";
 import SiteHeader from "@/components/SiteHeader";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
+import { SiliconRoboticsTransferV2 } from "@/components/SiliconRoboticsTransferV2";
 
 export const metadata: Metadata = {
   title: "Universal Improvement Engine | Shiyan DAP",
@@ -206,7 +207,7 @@ export default function UniversalImprovementPage() {
               <h3 className="font-semibold">2. Physical AI</h3>
               <p className="mt-1 text-sm text-zinc-300">Control policies, trajectory optimization, and disturbances.</p>
               <p className="mt-2 text-sm text-zinc-400">
-                The depth-8 pack, the depth-4 follow-up, and the torque-aware controller pack stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine. The separate silicon-to-robotics test is in the section below.
+                The depth-8 pack, the depth-4 follow-up, and the torque-aware controller pack stay REJECTED, and the acquisition gate stays LOCKED, 0 of 5. <span className="font-mono">fixtures/trajectory/isaaclab-evidence.json</span> records transfer verdict REJECTED, gate status_line LOCKED, met_count 0, and condition_count 5. <span className="font-mono">fixtures/trajectory/isaaclab-followup-evidence.json</span> and <span className="font-mono">fixtures/trajectory/isaaclab-controller-evidence.json</span> each record verdict REJECTED with the same LOCKED gate, 0 of 5. Those records are synthetic fixtures. Real robot control remains outside the engine. The v1 silicon-to-robotics test stays in the section below as history. The v2 result follows it.
               </p>
               <p className="mt-2 text-sm">
                 <Link href="/workbench/robotics" className={linkClass}>Long-horizon robotics policies</Link>
@@ -231,6 +232,7 @@ export default function UniversalImprovementPage() {
             </li>
           </ol>
           <SiliconRoboticsTransfer tone="dark" variant="full" />
+          <SiliconRoboticsTransferV2 tone="dark" variant="full" />
         </section>
 
         <footer className="space-y-2 border-t border-zinc-800 pt-6 text-sm text-zinc-400">
