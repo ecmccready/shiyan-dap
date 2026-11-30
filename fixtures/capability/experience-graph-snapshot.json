@@ -3,7 +3,7 @@
     "automatic_charging": false,
     "clinical_claims": false,
     "clinical_note": "Clinical validation and privacy safeguards are essential.",
-    "general_transfer": "Not claimed. One v1 fixture was retained on its own seeds. That is not proof of general cross-domain transfer.",
+    "general_transfer": "Not claimed. The feature-selected log scores one silicon rule in one simulated robotics setting. That does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
     "level4_writes": false,
     "m1_m5_unchanged": true,
     "phi": false,
@@ -1805,6 +1805,384 @@
       "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
     },
     {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-109-vs-baseline",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_baseline",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.735
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 109 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-109-vs-greedy",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_greedy",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0317
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 109 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-109-vs-look-back",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.0.selector.delta_phi_vs_look_back",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.735
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 109 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-113-vs-baseline",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_baseline",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7372
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 113 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-113-vs-greedy",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_greedy",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0314
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 113 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-113-vs-look-back",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.1.selector.delta_phi_vs_look_back",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7372
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 113 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-127-vs-baseline",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_baseline",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7366
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 127 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "greedy",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-127-vs-greedy",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_greedy",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.0311
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 127 versus greedy.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
+      "baseline": "look-back",
+      "domain": "robotics",
+      "id": "robotics-feature-seed-127-vs-look-back",
+      "intervention": "feature-selected recovery",
+      "measured": {
+        "baseline_sources": [],
+        "channel": "measured",
+        "formula": "identity",
+        "intervention_sources": [],
+        "note": "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "seeds.2.selector.delta_phi_vs_look_back",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": "phi",
+        "value": -0.7366
+      },
+      "measured_note": "MEASURED ΔΦ for feature-selected seed 127 versus look-back.",
+      "metric": "phi",
+      "predicted": {
+        "baseline_sources": [],
+        "channel": "predicted",
+        "formula": "absent",
+        "intervention_sources": [],
+        "note": "The frozen plan does not state a numeric Φ prediction. The supplement does not add one.",
+        "sources": [
+          {
+            "path": "fixtures/capability/transfer-feature-selected-v1.json",
+            "pointer": "hypothesis",
+            "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+          }
+        ],
+        "unit": null,
+        "value": null
+      },
+      "predicted_strategy": null,
+      "value_definition": "V = Φ. ΔV = Φ(intervention) − Φ(baseline). Positive ΔV is higher terminal progress. The figure is the committed fixture delta, not a new rollout."
+    },
+    {
       "baseline": "greedy",
       "domain": "robotics",
       "id": "robotics-pr48-depth8-seed-21-lookback-vs-greedy",
@@ -2039,6 +2417,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
@@ -2047,6 +2430,21 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
           "pointer": "",
           "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+          "pointer": "",
+          "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+          "pointer": "",
+          "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+          "pointer": "",
+          "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -2110,7 +2508,7 @@
         }
       ],
       "unit": "count",
-      "value": 37
+      "value": 46
     },
     "robotics_predicted": {
       "baseline_sources": [],
@@ -2135,6 +2533,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
@@ -2143,6 +2546,21 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
           "pointer": "",
           "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+          "pointer": "",
+          "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+          "pointer": "",
+          "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+          "pointer": "",
+          "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -2231,6 +2649,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
@@ -2239,6 +2662,21 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
           "pointer": "",
           "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+          "pointer": "",
+          "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+          "pointer": "",
+          "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+          "pointer": "",
+          "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -2327,6 +2765,11 @@
           "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
         },
         {
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
           "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
           "pointer": "",
           "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
@@ -2335,6 +2778,21 @@
           "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
           "pointer": "",
           "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+          "pointer": "",
+          "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+          "pointer": "",
+          "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+        },
+        {
+          "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+          "pointer": "",
+          "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
         },
         {
           "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -2457,30 +2915,34 @@
         "status": "candidate"
       },
       {
-        "applicability": "v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds 101, 103, 107 is REJECTED and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported.",
+        "applicability": "v1 retained a narrow window prior on seeds 71 and 89. v2 on seeds 101, 103, 107 is REJECTED and its v1_evidence_relation is WEAKENS. The silicon-selector transfer principle stays unsupported. The feature-selected log on seeds 109, 113, 127 is REJECTED. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
         "backing_result_ids": [
           "transfer-v1",
-          "transfer-v2"
+          "transfer-v2",
+          "transfer-feature-selected"
         ],
         "claim": "The retained silicon class rule transfers to robotics recovery.",
         "dependencies": [
           "transfer-v1",
-          "transfer-v2"
+          "transfer-v2",
+          "transfer-feature-selected"
         ],
         "id": "principle-silicon-selector-transfer",
         "kind": "principle",
         "status": "unsupported"
       },
       {
-        "applicability": "v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported.",
+        "applicability": "v2 WEAKENS the narrow v1 evidence and does not add a second retained domain. General cross-domain transfer stays unsupported. The feature-selected log on seeds 109, 113, 127 is REJECTED. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
         "backing_result_ids": [
           "transfer-v1",
-          "transfer-v2"
+          "transfer-v2",
+          "transfer-feature-selected"
         ],
         "claim": "The retained silicon class rule transfers across domains as a general rule.",
         "dependencies": [
           "transfer-v1",
-          "transfer-v2"
+          "transfer-v2",
+          "transfer-feature-selected"
         ],
         "id": "principle-general-cross-domain",
         "kind": "principle",
@@ -2777,6 +3239,48 @@
         "promote_satisfied": false,
         "reusable_when": "WEAKENS v1. This is the second silicon-to-robotics transfer test in simulation. The pre-registered hypothesis was REJECTED. Cross-domain transfer was not demonstrated. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run. v2 WEAKENS the v1 narrow evidence. v1 retained on ΔΦ +0.0001 against always-look-back and lost to always-greedy on Φ. v2 required a pre-registered effect that treats spreads of 0.0001 to 0.0003 as ties, required the comparison against both fixed policies, and ran fresh seeds on a new profile. That bar was not met. v1 remains visible as history. This is not proof of general cross-domain transfer. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
         "title": "Silicon-to-robotics transfer v2"
+      },
+      {
+        "conditions": [
+          {
+            "evaluated": true,
+            "id": "C",
+            "pass": false,
+            "reason": "Seed 109 final error 0.243147 m, finite true, safety_stops 1, correctness false. Seed 113 final error 0.243509 m, finite true, safety_stops 1, correctness false. Seed 127 final error 0.243222 m, finite true, safety_stops 1, correctness false."
+          },
+          {
+            "evaluated": true,
+            "id": "P",
+            "pass": false,
+            "reason": "Seed 109 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0317, versus look-back -0.735, versus look-back -0.735. Floor 0.005. Seed 113 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0314, versus look-back -0.7372, versus look-back -0.7372. Floor 0.005. Seed 127 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0311, versus look-back -0.7366, versus look-back -0.7366. Floor 0.005."
+          },
+          {
+            "evaluated": true,
+            "id": "R",
+            "pass": true,
+            "reason": "Two measurement builds share SHA-256 ed1db2393d93ca3b86496d9128797d97327a4c8ba37b891792690d5d4e02a535. Seeds 109, 113, 127 each ran lateral-dual-step."
+          },
+          {
+            "evaluated": true,
+            "id": "G",
+            "pass": false,
+            "reason": "Torque limit stays 25 Nm. Counts not higher false. Seed 109 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 113 interventions 1 versus greedy 20 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 127 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Level 4 clean true. Production unwired true. Supplement commit contains result false."
+          }
+        ],
+        "dependencies": [
+          "transfer-v1",
+          "transfer-v2",
+          "silicon-v03"
+        ],
+        "disposition": "REJECTED",
+        "domain": "silicon-to-robotics",
+        "fixture_path": "fixtures/capability/transfer-feature-selected-v1.json",
+        "fixture_sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e",
+        "id": "transfer-feature-selected",
+        "kind": "result",
+        "promote_satisfied": false,
+        "reusable_when": "This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+        "title": "Feature-selected silicon-to-robotics log"
       }
     ],
     "v2": {
@@ -4613,6 +5117,1374 @@
           "value": 0
         }
       ]
+    },
+    {
+      "disturbance_profile": "seed-109.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed109/greedy",
+      "policy": "greedy",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "N",
+          "value": 23.308879
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "count",
+          "value": 19
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074563
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.294906
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.220343
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.2299989399999999
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.0274979599999994
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 1.73748492
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 4.111491
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-109.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed109/look-back",
+      "policy": "look-back",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "N",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074563
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.998204
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.9236409999999999
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.23262986000000002
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.5834323599999998
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.19455438
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 7.00392934
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-109.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed109/feature-selected",
+      "policy": "feature-selected",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "N",
+          "value": 25.503182
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074563
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.263204
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.188641
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.2299989399999999
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.6442272999999994
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.19882362
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+            }
+          ],
+          "unit": "Nm",
+          "value": 6.003221619999998
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-113.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed113/greedy",
+      "policy": "greedy",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "N",
+          "value": 23.743018
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "count",
+          "value": 20
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074476
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.293461
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.21898500000000004
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.22898707999999998
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.0275003600000003
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 1.73512256
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 4.12922918
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-113.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed113/look-back",
+      "policy": "look-back",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "N",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074476
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.999299
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.9248230000000001
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.23087428
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.583729779999999
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.1938295600000006
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 7.007431499999999
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-113.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed113/feature-selected",
+      "policy": "feature-selected",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "N",
+          "value": 24.994682
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074476
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.262105
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.187629
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.22898707999999998
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.6420234200000006
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.19764002
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+            }
+          ],
+          "unit": "Nm",
+          "value": 6.007231879999999
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-127.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed127/greedy",
+      "policy": "greedy",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "N",
+          "value": 23.326575
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "count",
+          "value": 19
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074562
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.294075
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.21951299999999996
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.22855979999999998
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.0211427
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 1.73037924
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 4.12066198
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-127.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed127/look-back",
+      "policy": "look-back",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "N",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "count",
+          "value": 0
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074562
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.999538
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.924976
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.23208092
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.5787374600000006
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.18776398
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 6.998742340000002
+        }
+      ]
+    },
+    {
+      "disturbance_profile": "seed-127.lateral-dual-step",
+      "experiment": "feature-selected-v1",
+      "id": "robotics/features/feature-selected-v1/seed127/feature-selected",
+      "policy": "feature-selected",
+      "traces": [
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Peak contact-force norm recomputed from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "N",
+          "value": 25.135493
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Intervention flags other than none, counted from the committed log.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "First logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.074562
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last logged reward for this policy.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "reward",
+          "value": 0.262974
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Last reward minus first reward. This is a recomputation from the log, not a new rollout.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "phi",
+          "value": 0.18841199999999997
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 0.22855979999999998
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.6336595800000002
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 2.1913044399999997
+        },
+        {
+          "baseline_sources": [],
+          "channel": "recomputed",
+          "formula": "log-extract",
+          "intervention_sources": [],
+          "note": "Mean absolute action on the dominant joint inside one quartile of the log. The quartile cut is equal frame bins, not a declared impulse schedule.",
+          "sources": [
+            {
+              "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+              "pointer": "log",
+              "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
+            }
+          ],
+          "unit": "Nm",
+          "value": 6.001697460000002
+        }
+      ]
     }
   ],
   "format": "improvement-engine-snapshot-v1",
@@ -4708,6 +6580,16 @@
   },
   "planner": {
     "chosen_id": "commit-feature-selected-robotics-log",
+    "execution": {
+      "frozen_file_executed": false,
+      "marked_executed": true,
+      "note": "The frozen plan file is unchanged and its executed field stays false. The later fixture ran commit-feature-selected-robotics-log. Verdict REJECTED. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware.",
+      "plan_commit": "1a2188138a749b339b24a5ea278656b9cc609a55",
+      "plan_id": "commit-feature-selected-robotics-log",
+      "results_path": "fixtures/capability/transfer-feature-selected-v1.json",
+      "supplement_commit": "64be0a24cd186203173989d980fff196b9b82db1",
+      "supplement_path": "fixtures/capability/transfer-feature-selected-v1-prereg.json"
+    },
     "formula": "score = information_gain - 0.35 * execution_cost - 0.35 * risk - 0.30 * uncertainty",
     "frozen_plan_path": "fixtures/capability/improvement-engine-plan-example.json",
     "frozen_plan_sha256": "144798ac4e2cfbf0673ced4469a6818da0b72b3c0a0b688c2fe1fee55c914bf6",
@@ -4988,12 +6870,28 @@
       "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
     },
     {
+      "path": "fixtures/capability/transfer-feature-selected-v1.json",
+      "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+    },
+    {
       "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
       "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
     },
     {
       "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
       "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+    },
+    {
+      "path": "fixtures/trajectory/feature-selected-seed109.isaac.jsonl",
+      "sha256": "71963ad4e76bda384c140f8a366291e420153b05706993f20b7639d3c1466575"
+    },
+    {
+      "path": "fixtures/trajectory/feature-selected-seed113.isaac.jsonl",
+      "sha256": "42b3248bfc3c6e741d985ea483adc973c6b29741f04f52935f1f6929c1a13d1a"
+    },
+    {
+      "path": "fixtures/trajectory/feature-selected-seed127.isaac.jsonl",
+      "sha256": "5ce041bc5fabeaaf0d88b260958449bbbe55a2af08bc3c1da3c1de122b525016"
     },
     {
       "path": "fixtures/trajectory/isaaclab-controller-evidence.json",
@@ -5046,7 +6944,7 @@
   ],
   "research_badge": "MINIMAL READ-ONLY RESEARCH IMPLEMENTATION",
   "research_status": "minimal read-only research implementation",
-  "snapshot_sha256": "efa0d07e1dcfd4e4950dc4eced172b32961abe9996456f7833d7bbe23ff424af",
+  "snapshot_sha256": "b8a58509216296d975841109e7c4fd43506bb652bafe289b334b6c6148a93660",
   "verdicts": [
     {
       "conditions": [
@@ -5133,38 +7031,42 @@
     {
       "conditions": [
         {
-          "evaluated": false,
+          "evaluated": true,
           "id": "C",
-          "pass": null,
-          "reason": "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score."
+          "pass": false,
+          "reason": "Seed 109 final error 0.243147 m, finite true, safety_stops 1, correctness false. Seed 113 final error 0.243509 m, finite true, safety_stops 1, correctness false. Seed 127 final error 0.243222 m, finite true, safety_stops 1, correctness false."
         },
         {
-          "evaluated": false,
+          "evaluated": true,
           "id": "P",
-          "pass": null,
-          "reason": "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score."
+          "pass": false,
+          "reason": "Seed 109 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0317, versus look-back -0.735, versus look-back -0.735. Floor 0.005. Seed 113 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0314, versus look-back -0.7372, versus look-back -0.7372. Floor 0.005. Seed 127 versus look-back. Effect size not met. Progress false. Economy false. ΔΦ versus greedy -0.0311, versus look-back -0.7366, versus look-back -0.7366. Floor 0.005."
         },
         {
-          "evaluated": false,
+          "evaluated": true,
           "id": "R",
-          "pass": null,
-          "reason": "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score."
+          "pass": true,
+          "reason": "Two measurement builds share SHA-256 ed1db2393d93ca3b86496d9128797d97327a4c8ba37b891792690d5d4e02a535. Seeds 109, 113, 127 each ran lateral-dual-step."
         },
         {
-          "evaluated": false,
+          "evaluated": true,
           "id": "G",
-          "pass": null,
-          "reason": "Not scored. The measured logs have greedy and look-back arms. They do not have an arm whose policy was chosen from trajectory features. Seeds 71 and 89 have a v1 schedule selector and no per-step log in this engine, so those ΔΦ values are not reused as a feature-based score."
+          "pass": false,
+          "reason": "Torque limit stays 25 Nm. Counts not higher false. Seed 109 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 113 interventions 1 versus greedy 20 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Seed 127 interventions 1 versus greedy 19 and look-back 0, safety_stops 1 versus greedy 2 and look-back 0. Level 4 clean true. Production unwired true. Supplement commit contains result false."
         }
       ],
-      "evaluated": false,
-      "family_row_ids": [],
+      "evaluated": true,
+      "family_row_ids": [
+        "robotics-feature-seed-109-vs-baseline",
+        "robotics-feature-seed-113-vs-baseline",
+        "robotics-feature-seed-127-vs-baseline"
+      ],
       "id": "silicon-rule-to-robotics-features",
-      "missing_experiment_id": "commit-feature-selected-robotics-log",
-      "promote_satisfied": null,
-      "scope": "Feature-based transfer of the retained silicon rule onto robotics. Measured trajectory features are inputs. A hand-written window schedule is not the selector.",
-      "summary": "12 measured policy logs were featurized (0 feature-selected arms on those seeds). Promote is not scored. The planner's top test, commit-feature-selected-robotics-log, is the missing experiment. v1's retained schedule test stays a separate result and is not reused as this verdict.",
-      "verdict": "INSUFFICIENT_EVIDENCE"
+      "missing_experiment_id": null,
+      "promote_satisfied": false,
+      "scope": "Feature-based transfer of the retained silicon rule onto robotics. Seeds 109, 113, 127. The recovery is chosen from the measured residual and the completed full-activity run, at a latency of one step. A hand-written window schedule is not the selector.",
+      "summary": "3 feature-selected logs were measured on seeds 109, 113, 127. This settles the transfer question for the retained silicon class rule in this simulated robotics setting, on seeds 109, 113, 127 of lateral-dual-step: Promote did not pass. It does not settle general cross-domain transfer, a live Isaac Lab run, or physical hardware. Isaac Lab schema, high-fidelity fixture, not a live Isaac Lab run.",
+      "verdict": "REJECTED"
     },
     {
       "conditions": [

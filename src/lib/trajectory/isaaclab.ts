@@ -83,6 +83,17 @@ export type IsaacPrereg = {
   };
 };
 
+export type MeasuredStep = {
+  residual_peak_nm: number;
+  contact_force_n: number;
+  action_abs_mean_nm: number;
+  reward: number;
+  tracking_error_m: number;
+  intervention_flag: InterventionFlag;
+};
+
+type StepPolicy = "greedy" | "look-back" | ((frame: number, completed: readonly MeasuredStep[]) => "greedy" | "look-back");
+
 type Sample = {
   sim_time: number;
   joint_pos: number[];
@@ -554,7 +565,7 @@ export type LookbackCompensation = { mode: "mean" } | { mode: "hybrid-constant";
 
 function rollout(
   prereg: IsaacPrereg,
-  policy: "greedy" | "look-back" | ((frame: number) => "greedy" | "look-back"),
+  policy: StepPolicy,
   disturbance: number[][],
   target: number[],
   plane: number,
@@ -567,9 +578,10 @@ function rollout(
   let qd = [0, 0, 0, 0, 0, 0, 0];
   let prevEe = fk(prereg, q).pos.slice();
   const history: number[][] = [];
+  const causal: MeasuredStep[] = [];
   const samples: Sample[] = [];
   for (let frame = 0; frame < prereg.steps; frame++) {
-    const chosen: "greedy" | "look-back" = typeof policy === "function" ? policy(frame) : policy;
+    const chosen: "greedy" | "look-back" = typeof policy === "function" ? policy(frame, causal) : policy;
     const qdStart = qd.slice();
     const depthUsed = history.length;
     const distHat = [0, 0, 0, 0, 0, 0, 0];
@@ -634,6 +646,18 @@ function rollout(
       }
     }
     const reward = 1 - dist / d0;
+    let residualPeak = 0;
+    for (const value of unexplained) residualPeak = Math.max(residualPeak, Math.abs(value));
+    let actionAbs = 0;
+    for (const value of tauCmd) actionAbs += Math.abs(value);
+    causal.push({
+      residual_peak_nm: residualPeak,
+      contact_force_n: hypot3(loggedForce),
+      action_abs_mean_nm: actionAbs / tauCmd.length,
+      reward,
+      tracking_error_m: dist,
+      intervention_flag: intervention,
+    });
     if (traces) {
       traces.push({
       frame,
@@ -835,12 +859,12 @@ export type ChosenPolicyReport = {
  * A function chooses the strategy at each step and still uses that same integrator.
  * String-policy callers of rollout are unchanged: the chosen strategy is the string.
  */
-export function measureChosenPolicy(
+export function simulateChosenPolicy(
   prereg: IsaacPrereg,
-  policy: "greedy" | "look-back" | ((frame: number) => "greedy" | "look-back"),
+  policy: StepPolicy,
   law: ControllerLaw = { mode: "legacy-pd" },
   holds: readonly ConstantHold[] = [],
-): ChosenPolicyReport {
+): { report: ChosenPolicyReport; samples: Sample[] } {
   const disturbance = disturbanceTable(prereg, holds);
   const target = fk(prereg, prereg.q_goal_rad).pos;
   const start = fk(prereg, prereg.q0_rad).pos;
@@ -857,7 +881,7 @@ export function measureChosenPolicy(
   const finite = samples.every((sample) => [sample.reward, ...sample.joint_pos, ...sample.ee_pos, ...sample.ee_quat_wxyz, ...sample.contact_forces, ...sample.action].every((value) => Number.isFinite(value)));
   const intervention_count = samples.filter((sample) => sample.intervention_flag !== "none").length;
   const active_seconds = r4metric(last.sim_time - first.sim_time);
-  return {
+  const report: ChosenPolicyReport = {
     final_distance_m,
     phi: r4metric(last.reward - first.reward),
     cumulative_reward: r6(samples.reduce((sum, sample) => sum + sample.reward, 0)),
@@ -871,6 +895,35 @@ export function measureChosenPolicy(
     lookback_steps: traces.filter((step) => step.policy === "look-back").length,
     greedy_steps: traces.filter((step) => step.policy === "greedy").length,
   };
+  return { report, samples };
+}
+
+export function measureChosenPolicy(
+  prereg: IsaacPrereg,
+  policy: StepPolicy,
+  law: ControllerLaw = { mode: "legacy-pd" },
+  holds: readonly ConstantHold[] = [],
+): ChosenPolicyReport {
+  return simulateChosenPolicy(prereg, policy, law, holds).report;
+}
+
+export function isaacStyleLog(
+  prereg: IsaacPrereg,
+  samples: Sample[],
+  arm: "greedy" | "look-back" | "feature-selected",
+): string {
+  const head = jsonLine(banner(prereg));
+  const lines = samples.map((sample) => {
+    const row = isaacRecord(sample);
+    if (arm === "feature-selected") {
+      row.recovery = sample.policy;
+      row.policy = "feature-selected";
+    } else if (sample.policy !== arm) {
+      throw new Error(`log arm ${arm} received a ${sample.policy} step`);
+    }
+    return jsonLine(row);
+  });
+  return `${[head, ...lines].join("\n")}\n`;
 }
 
 export type ArmReport = {

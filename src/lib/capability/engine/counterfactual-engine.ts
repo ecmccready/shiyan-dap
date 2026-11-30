@@ -172,6 +172,30 @@ export function buildCounterfactuals(evidence: Evidence): CounterfactualRow[] {
     }
   }
 
+  if (evidence.featureSelected.present && evidence.featureSelected.sha256) {
+    for (const seed of evidence.featureSelected.seeds) {
+      const baselines = [
+        ["baseline", seed.better_baseline, seed.delta_phi_vs_baseline, `seeds.${seed.index}.selector.delta_phi_vs_baseline`],
+        ["greedy", "greedy", seed.delta_phi_vs_greedy, `seeds.${seed.index}.selector.delta_phi_vs_greedy`],
+        ["look-back", "look-back", seed.delta_phi_vs_look_back, `seeds.${seed.index}.selector.delta_phi_vs_look_back`],
+      ] as const;
+      for (const [name, label, value, pointer] of baselines) {
+        rows.push({
+          id: `robotics-feature-seed-${seed.seed}-vs-${name}`,
+          domain: "robotics",
+          intervention: "feature-selected recovery",
+          baseline: label,
+          metric: "phi",
+          value_definition: ROBOTICS_VALUE,
+          predicted: absentPrediction(evidence, evidence.featureSelected.path, "hypothesis", "The frozen plan does not state a numeric Φ prediction. The supplement does not add one."),
+          measured: identity(evidence, evidence.featureSelected.path, pointer, value, "phi", "Committed feature-selected arm delta. The policy was chosen from measured residuals, not from a window schedule."),
+          predicted_strategy: null,
+          measured_note: `MEASURED ΔΦ for feature-selected seed ${seed.seed} versus ${label}.`,
+        });
+      }
+    }
+  }
+
   for (const pack of evidence.packs) {
     pack.seeds.forEach((seed, index) => {
       const pointer = pack.pr === 48 ? "paired.delta_phi" : `seeds.${index}.paired.delta_phi`;

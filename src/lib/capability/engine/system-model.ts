@@ -9,6 +9,9 @@ import type { Evidence, StrategyCell, TrajectoryLog, TrajectoryStep, V02Cell, V0
 import { hasOnlyChannel } from "./schema";
 import { logExtract, type NumberTrace } from "./traces";
 
+export { selectRecoveryFromMeasuredFeatures } from "./feature-selector";
+export type { CausalFeature, FeatureThresholds, Selection, SiliconClass } from "./feature-selector";
+
 export const systemModel: SystemModel = {
   kind: "SystemModel",
   status: "proposed",
@@ -113,7 +116,7 @@ export type TrajectoryFeatures = {
   readonly experiment: string;
   readonly seed: number;
   readonly disturbance_profile: string;
-  readonly policy: "greedy" | "look-back";
+  readonly policy: "greedy" | "look-back" | "feature-selected";
   readonly step_count: number;
   readonly contact_force_peak_n: number;
   readonly intervention_count: number;
@@ -269,10 +272,13 @@ function quartileMeans(steps: readonly TrajectoryStep[], joint: number): [number
 }
 
 function featuresFor(log: TrajectoryLog): TrajectoryFeatures[] {
-  const policies = ["greedy", "look-back"] as const;
-  return policies.map((policy) => {
+  const policies = ["greedy", "look-back", "feature-selected"] as const;
+  return policies.flatMap((policy) => {
     const steps = log.steps.filter((step) => step.policy === policy).sort((a, b) => a.frame_index - b.frame_index);
-    if (steps.length === 0) throw new Error(`${log.path} has no ${policy} steps`);
+    if (steps.length === 0) {
+      if (policy === "feature-selected") return [];
+      throw new Error(`${log.path} has no ${policy} steps`);
+    }
     const joint = dominantJoint(steps);
     const quartiles = quartileMeans(steps, joint);
     const first = steps[0]!.reward;
