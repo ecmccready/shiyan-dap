@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { MultiscaleComputeHierarchy } from "@/components/capability/MultiscaleComputeHierarchy";
 import { TetrahedralClusterSection } from "@/components/capability/TetrahedralClusterSection";
+import { TetrahedralAdaptiveSection } from "@/components/capability/TetrahedralAdaptiveSection";
+import { TetrahedralLevel3Section } from "@/components/capability/TetrahedralLevel3Section";
 import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
@@ -64,6 +66,8 @@ export default function ComputeProofPage() {
       <VerifiedComputeWin />
       <MultiscaleComputeHierarchy />
       <TetrahedralClusterSection />
+      <TetrahedralLevel3Section />
+      <TetrahedralAdaptiveSection />
 
       <section className="space-y-2" data-capability-framework>
         <h2 className="text-xl font-semibold">Capability framework</h2>

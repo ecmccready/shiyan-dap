@@ -340,19 +340,27 @@ check("homepage links the Multiscale Aethel Compute view",
   && win.includes("4D-SCP v0.3")
   && win.includes("bit-exact")
   && !win.includes("use client"));
-check("the hierarchy uses Level and the required caption",
-  diagram.includes("LEVEL 3 — GLOBAL")
-  && diagram.includes("Autonomous optimization and resource allocation")
-  && diagram.includes("LEVEL 2 — CLUSTERS")
-  && diagram.includes("Coordinated compute cells")
+check("the hierarchy uses Scale and the required caption",
+  diagram.includes("SCALE 1 — CELL")
+  && diagram.includes("Tetrahedral Cell")
+  && diagram.includes("SCALE 2 — CLUSTER")
+  && diagram.includes("4-Cell Cluster")
+  && diagram.includes("SCALE 3 — RECURSIVE")
+  && diagram.includes("16-Cell Recursive Cluster + Adaptive Scaling")
+  && diagram.includes("SCALE 4 — PROPOSED")
+  && diagram.includes("Proposed Global / Extended Hierarchy")
   && diagram.includes("CELL A")
   && diagram.includes("CELL B")
   && diagram.includes("CELL C")
   && diagram.includes("CELL D")
   && diagram.includes("Tetrahedral processing unit")
   && diagram.includes("4 channels")
-  && diagram.split("data-cluster-block").length - 1 === 2
-  && diagram.includes("Conceptual hierarchy, not a demonstrated processor topology.")
+  && diagram.includes('data-scale="1"')
+  && diagram.includes('data-scale="2"')
+  && diagram.includes('data-scale="3"')
+  && diagram.includes('data-scale="4"')
+  && diagram.includes("Conceptual hierarchy. The higher levels are proposed extensions, not all completed or performance-validated.")
+  && diagram.includes("Not the Level 4 plant")
   && diagram.includes("⇅")
   && !diagram.includes("use client"));
 check("the cluster section shows both totals, the critical-path label, and the unit boundary",

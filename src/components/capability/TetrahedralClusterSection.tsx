@@ -20,7 +20,7 @@ export function TetrahedralClusterSection({ variant = "full" }: { variant?: "ful
       <p className="text-sm text-zinc-300">
         Four TetrahedralCell nodes, A, B, C, and D, sit in one TetrahedralCluster at v1, v2, v3, and v4.
         The same 20 committed v0.3 held-out tasks are partitioned across the cells. Each pass, cells exchange weights along the tetrahedral edges and a neighbor checks evidence before the cluster records the commit.
-        This is a Level 2 software simulation. Level 3 in the Multiscale Aethel Compute view is not measured here.
+        This is a Level 2 software simulation. Level 3 is measured in the next section as software coordination of four of these clusters, not as a physical allocator.
       </p>
       <p className="text-sm text-zinc-300">
         Power: needs real board. Not yet physically validated. No physical FPGA or chip validation is claimed.
