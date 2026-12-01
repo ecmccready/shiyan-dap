@@ -40,6 +40,10 @@ module scp4d_hybrid_ff #(
   output reg  [31:0]               cycles
 );
   localparam integer DEPTH = 1 << ADDR_W;
+  // One event per address, then a separate eof token, is DEPTH+1 beats.
+  // Indexing the old DEPTH-deep RAM with bwr[ADDR_W-1:0] wrapped that eof
+  // onto entry 0, so playback ended before any event was replayed.
+  localparam integer BDEP = DEPTH + 1;
   localparam integer BW = ADDR_W + 35;
   localparam integer P_BUF = 0, P_PRIME = 1, P_PLAY = 2, P_RUN = 3;
 
@@ -47,7 +51,7 @@ module scp4d_hybrid_ff #(
   reg use_fsd, prev_hi, last_seen;
   reg [31:0] ev_count;
   reg [ADDR_W:0] bwr, brd;
-  (* ram_style = "block" *) reg [BW-1:0] bufm [0:DEPTH-1];
+  (* ram_style = "block" *) reg [BW-1:0] bufm [0:BDEP-1];
   reg [BW-1:0] buf_q;
 
   wire ede_ready, fsd_ready, ede_ov, ede_od, ede_oe, fsd_oe;
@@ -127,7 +131,7 @@ module scp4d_hybrid_ff #(
 
   always @(posedge clk) begin
     if (rst) buf_q <= 0;
-    else buf_q <= bufm[brd[ADDR_W-1:0]];
+    else buf_q <= bufm[brd];
   end
 
   always @(posedge clk) begin
@@ -148,7 +152,7 @@ module scp4d_hybrid_ff #(
       case (phase)
         P_BUF: begin
           if (take) begin
-            bufm[bwr[ADDR_W-1:0]] <= {in_eof, in_last, in_event, in_elem, in_code};
+            bufm[bwr] <= {in_eof, in_last, in_event, in_elem, in_code};
             if (in_event) ev_count <= ev_count + 1;
             if (in_eof) begin
               use_fsd <= buf_hi;

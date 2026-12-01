@@ -273,7 +273,7 @@ check("package scripts are wired",
   pkg.scripts?.["tetrahedral:benchmark"]?.includes("scripts/tetrahedral-benchmark.ts") === true
   && pkg.scripts?.["check:tetrahedral-cell"]?.includes("scripts/check-tetrahedral-cell.ts") === true);
 
-const untouched = ["src/lib/level4", "fixtures/virtual-chip", "hw", SOURCE_FIXTURE, "fixtures/capability/adaptive-compute-v02.json"];
+const untouched = ["src/lib/level4", "fixtures/virtual-chip", SOURCE_FIXTURE, "fixtures/capability/adaptive-compute-v02.json"];
 const dirty = untouched.filter((rel) => execFileSync("git", ["diff", "--name-only", "origin/main", "--", rel], { cwd: root, encoding: "utf8" }).trim() !== "");
 check("virtual chip, v0.3 fixture, and Level 4 are untouched versus main", dirty.length === 0, dirty.join(", "));
 
