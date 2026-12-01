@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
 import { ImprovementMechanism } from "@/components/capability/ImprovementMechanism";
 import SiteHeader from "@/components/SiteHeader";
 import { AdaptiveModelDiscovery } from "@/components/AdaptiveModelDiscovery";
@@ -242,6 +243,8 @@ export default function UniversalImprovementPage() {
           <SiliconRoboticsTransferV2 tone="dark" variant="full" />
           <FeatureSelectedTransfer tone="dark" variant="full" />
         </section>
+
+        <TetrahedralCellSection />
 
         <footer className="space-y-2 border-t border-zinc-800 pt-6 text-sm text-zinc-400">
           <h2 className="text-base font-semibold text-zinc-200">Boundaries</h2>

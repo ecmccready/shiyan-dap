@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
+import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
 import { AdaptiveModelDiscovery } from "@/components/AdaptiveModelDiscovery";
 import { FeatureSelectedTransfer } from "@/components/FeatureSelectedTransfer";
@@ -331,6 +332,8 @@ acceptance: retain only if measured improvement and correctness preserved`}
       <AdaptiveComputeProof />
 
       <AdaptiveComputeV03Proof />
+
+      <TetrahedralCellSection />
 
       <section className="border border-zinc-700 rounded-lg p-5 space-y-3">
         <h2 className="text-xl font-semibold">Evidence pack</h2>

@@ -1,0 +1,3428 @@
+{
+  "acquisition_gate": {
+    "condition_count": 5,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "automatic_charging": false,
+  "by_workload": [
+    {
+      "base_operations": 1176,
+      "label": "Sparse (fraction 0.004, 8 frames)",
+      "measured_best_agreements": 6,
+      "reference_output_agreements": 6,
+      "selector_agreements": 6,
+      "tasks": 6,
+      "verification_operations": 24,
+      "virtual_chip_cycles": 13729,
+      "virtual_chip_wall_us": 347.79674458437376,
+      "workload": "sparse"
+    },
+    {
+      "base_operations": 1176,
+      "label": "Modest (fraction 0.05, 8 frames)",
+      "measured_best_agreements": 6,
+      "reference_output_agreements": 6,
+      "selector_agreements": 6,
+      "tasks": 6,
+      "verification_operations": 24,
+      "virtual_chip_cycles": 19290,
+      "virtual_chip_wall_us": 488.6735525553623,
+      "workload": "modest"
+    },
+    {
+      "base_operations": 784,
+      "label": "Full replacement (fraction 1, 2 frames)",
+      "measured_best_agreements": 4,
+      "reference_output_agreements": 4,
+      "selector_agreements": 4,
+      "tasks": 4,
+      "verification_operations": 16,
+      "virtual_chip_cycles": 11545,
+      "virtual_chip_wall_us": 332.16119108847965,
+      "workload": "burst"
+    },
+    {
+      "base_operations": 784,
+      "label": "Full replacement (fraction 1, 8 frames)",
+      "measured_best_agreements": 4,
+      "reference_output_agreements": 4,
+      "selector_agreements": 4,
+      "tasks": 4,
+      "verification_operations": 16,
+      "virtual_chip_cycles": 44882,
+      "virtual_chip_wall_us": 1136.9956654116004,
+      "workload": "sustained"
+    }
+  ],
+  "central_state": [
+    "State",
+    "Compute",
+    "Evidence"
+  ],
+  "channels": [
+    {
+      "id": "know",
+      "label": "Know",
+      "vector": "v1"
+    },
+    {
+      "id": "know_how",
+      "label": "Know How",
+      "vector": "v2"
+    },
+    {
+      "id": "show",
+      "label": "Show",
+      "vector": "v3"
+    },
+    {
+      "id": "do",
+      "label": "Do",
+      "vector": "v4"
+    }
+  ],
+  "clinical_claims": false,
+  "cluster": {
+    "cells": 4,
+    "delivered": 12,
+    "edge_dot_target": -0.3333333333333333,
+    "edge_dots_within_tolerance": true,
+    "messages": 12,
+    "nested_child_received": true,
+    "nested_grandchildren_quiet": true,
+    "nested_interface": true,
+    "pass": true,
+    "payloads_match": true,
+    "positions": [
+      {
+        "at": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "slot": 0,
+        "vector": "v1"
+      },
+      {
+        "at": [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "slot": 1,
+        "vector": "v2"
+      },
+      {
+        "at": [
+          -0.5773502691896258,
+          0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "slot": 2,
+        "vector": "v3"
+      },
+      {
+        "at": [
+          -0.5773502691896258,
+          -0.5773502691896258,
+          0.5773502691896258
+        ],
+        "slot": 3,
+        "vector": "v4"
+      }
+    ]
+  },
+  "cluster_interface": "A TetrahedralCluster holds 4 TetrahedralCell instances or 4 child TetrahedralCluster nodes at v1, v2, v3, and v4. Messages pass along the edge between those directions.",
+  "comparability": "The virtual chip figures are hardware-simulation microseconds: Icarus Verilog version 12.0 (stable) () closed-loop host cycles divided by the committed five-seed 45F place-and-route median Fmax. That division is the wall-time formula already recorded in fixtures/capability/adaptive-compute-v03.json. The tetrahedral cell runs in Node/TypeScript as a software simulation. Its processing cost is counted arithmetic operations and comparisons, with verification operations counted separately. Hardware-simulation microseconds and counted software operations are not directly comparable as silicon speed. No silicon speedup is claimed. process.hrtime host timing is not stored in this fixture because it is not stable across runs and is not a hardware-simulation microsecond.",
+  "contains_phi": false,
+  "correctness": {
+    "committed_tasks": 20,
+    "measured_best_agreements": 20,
+    "note": "reference_output_agreement means the committed strategy matches the frozen selector and both the action evidence and the reference selected_bit_exact flag are true. Bit-exact flags are read from the Icarus record. They are not recomputed.",
+    "probes_rejected": 20,
+    "reference_output_agreements": 20,
+    "reference_selected_bit_exact_tasks": 20,
+    "selector_agreements": 20,
+    "tasks": 20
+  },
+  "evidence_gate": {
+    "pass": true,
+    "strategy_mismatch_blocked": true,
+    "unverified_blocked": true,
+    "verified_committed": true
+  },
+  "fixture_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+  "format": "tetrahedral-cell-v1",
+  "geometry": {
+    "angle_degrees": 109.47122063449069,
+    "angle_degrees_target": 109.47122063449069,
+    "equal_pairwise_angle": true,
+    "norm": {
+      "v1": 1,
+      "v2": 1,
+      "v3": 1,
+      "v4": 1
+    },
+    "normalization": "v_i / ||v_i|| with ||v_i|| = sqrt(3)",
+    "normalized": {
+      "v1": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "v2": [
+        0.5773502691896258,
+        -0.5773502691896258,
+        -0.5773502691896258
+      ],
+      "v3": [
+        -0.5773502691896258,
+        0.5773502691896258,
+        -0.5773502691896258
+      ],
+      "v4": [
+        -0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ]
+    },
+    "normalized_sum": [
+      0,
+      0,
+      0
+    ],
+    "norms_are_one": true,
+    "operations": 188,
+    "pairwise_dot_target": -0.3333333333333333,
+    "pairwise_dots": [
+      {
+        "a": "v1",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v2",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      },
+      {
+        "a": "v1",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v3",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      },
+      {
+        "a": "v1",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v4",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      },
+      {
+        "a": "v2",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v3",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      },
+      {
+        "a": "v2",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v4",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      },
+      {
+        "a": "v3",
+        "angle_degrees": 109.47122063449069,
+        "angle_within_tolerance": true,
+        "b": "v4",
+        "dot": -0.3333333333333334,
+        "within_tolerance": true
+      }
+    ],
+    "pairwise_dots_match_target": true,
+    "pairwise_matrix": [
+      [
+        1.0000000000000002,
+        -0.3333333333333334,
+        -0.3333333333333334,
+        -0.3333333333333334
+      ],
+      [
+        -0.3333333333333334,
+        1.0000000000000002,
+        -0.3333333333333334,
+        -0.3333333333333334
+      ],
+      [
+        -0.3333333333333334,
+        -0.3333333333333334,
+        1.0000000000000002,
+        -0.3333333333333334
+      ],
+      [
+        -0.3333333333333334,
+        -0.3333333333333334,
+        -0.3333333333333334,
+        1.0000000000000002
+      ]
+    ],
+    "pass": true,
+    "raw": {
+      "v1": [
+        1,
+        1,
+        1
+      ],
+      "v2": [
+        1,
+        -1,
+        -1
+      ],
+      "v3": [
+        -1,
+        1,
+        -1
+      ],
+      "v4": [
+        -1,
+        -1,
+        1
+      ]
+    },
+    "raw_norm": {
+      "v1": 1.7320508075688772,
+      "v2": 1.7320508075688772,
+      "v3": 1.7320508075688772,
+      "v4": 1.7320508075688772
+    },
+    "raw_sum": [
+      0,
+      0,
+      0
+    ],
+    "tolerance": 1e-12,
+    "vector_sha256": "c2975a0450feaf6d62afad712694b9ee36b95a944c895ccd31e67cc58afb5f3f",
+    "zero_sum": true
+  },
+  "lambda": 1,
+  "level_4_writes": false,
+  "module_directory": "src/lib/capability/engine/tetrahedral",
+  "mu": 1,
+  "objective_formula": "min_θ [ E_prediction + λ E_verification + μ C_computation ]",
+  "objective_unit_note": "E_prediction and E_verification are rates in [0, 1]. C_computation is the counted base operations for that pass. λ = 1 and μ = 1 were declared before the run and were not fit to these measurements. The objective scalar adds those rates to that count. It is a bookkeeping scalar with mixed units, not a physical energy, not a hardware-simulation microsecond, and not a single score. The three terms stay separate. The overhead percentage and the objective scalar are calculated from the pass totals and are not added back into C_computation.",
+  "physical_fpga_or_chip_validation_claimed": false,
+  "physical_validation": "not yet physically validated",
+  "power": "needs real board",
+  "replaces_virtual_chip": false,
+  "replay": {
+    "check": "npm run check:tetrahedral-cell",
+    "command": "npm run tetrahedral:benchmark",
+    "fixture": "fixtures/capability/tetrahedral-cell-v1.json"
+  },
+  "sample_note": "Know How weights are updated on these same 20 cells from the committed v0.3 held-out record. Agreement is in-sample. It is not a second held-out trial and it does not retune the frozen selector. Seeds 9 and 13 are not read. Wall time and cycle counts are copied into the report and are not classifier inputs.",
+  "software_host_timing": {
+    "reason": "process.hrtime.bigint varies across runs and hosts. It is excluded so this fixture matches byte-for-byte on replay. Counted operations are the processing-cost record.",
+    "stored": false
+  },
+  "source": {
+    "fixture": "fixtures/capability/adaptive-compute-v03.json",
+    "fixture_sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "note": "Committed v0.3 numbers are copied from this file. The file is not modified. Icarus Verilog is not re-run. Seeds 9 and 13 are not read.",
+    "seeds": [
+      53,
+      59
+    ],
+    "simulator": "Icarus Verilog vvp, closed-loop host cycles of scp4d_loop_v03_activity_tb",
+    "strategy_order": [
+      "event-driven",
+      "n4-full-scan",
+      "hybrid"
+    ],
+    "workloads": [
+      "sparse",
+      "modest",
+      "burst",
+      "sustained"
+    ]
+  },
+  "status": "experimental, software simulation only, not a physical chip, not a challenge to or replacement for Google's TPU",
+  "tasks": [
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.848763388990748
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7539900563098693
+        },
+        {
+          "channel": "show",
+          "cosine": -0.09393220277192202
+        },
+        {
+          "channel": "do",
+          "cosine": 0.18870553545280075
+        }
+      ],
+      "balance_norm": 2.7236290657953113,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.7236290657953113,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 53,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.556888888888889,
+          0.556888888888889,
+          0.556888888888889
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.7425244586666669
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.18562962962962973
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.37125925925925946
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 557,
+      "selected_wall_us": 14.110480496284955,
+      "selected_wall_us_6": 14.11048,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8582128618158937
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7433501802814694
+        },
+        {
+          "channel": "show",
+          "cosine": -0.07975067120588607
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19461335274031044
+        }
+      ],
+      "balance_norm": 2.8057627521546387,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8057627521546387,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 53,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6124444444444446,
+          0.6124444444444446,
+          0.6124444444444446
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.8165991253333337
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.20414814814814825
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4082962962962965
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 2105,
+      "selected_wall_us": 53.32596309637313,
+      "selected_wall_us_6": 53.325963,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 12,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8668636384035487
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7330946231842909
+        },
+        {
+          "channel": "show",
+          "cosine": -0.06635581002923785
+        },
+        {
+          "channel": "do",
+          "cosine": 0.20012482524849556
+        }
+      ],
+      "balance_norm": 2.8887666006844905,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8887666006844905,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 12,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            1
+          ],
+          "seed": 53,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6680000000000003,
+          0.6680000000000003,
+          0.6680000000000003
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.8906737920000005
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.22266666666666682
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 4198,
+      "selected_wall_us": 106.34793020359828,
+      "selected_wall_us_6": 106.34793,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.848763388990748
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7539900563098693
+        },
+        {
+          "channel": "show",
+          "cosine": -0.09393220277192202
+        },
+        {
+          "channel": "do",
+          "cosine": 0.18870553545280075
+        }
+      ],
+      "balance_norm": 2.7236290657953113,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.7236290657953113,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 59,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.556888888888889,
+          0.556888888888889,
+          0.556888888888889
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.7425244586666669
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.18562962962962973
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.37125925925925946
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 556,
+      "selected_wall_us": 14.085147497189292,
+      "selected_wall_us_6": 14.085147,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8582128618158937
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7433501802814694
+        },
+        {
+          "channel": "show",
+          "cosine": -0.07975067120588607
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19461335274031044
+        }
+      ],
+      "balance_norm": 2.8057627521546387,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8057627521546387,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 59,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6124444444444446,
+          0.6124444444444446,
+          0.6124444444444446
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.8165991253333337
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.20414814814814825
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4082962962962965
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 2116,
+      "selected_wall_us": 53.604626086425434,
+      "selected_wall_us_6": 53.604626,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 12,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8668636384035487
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7330946231842909
+        },
+        {
+          "channel": "show",
+          "cosine": -0.06635581002923785
+        },
+        {
+          "channel": "do",
+          "cosine": 0.20012482524849556
+        }
+      ],
+      "balance_norm": 2.8887666006844905,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8887666006844905,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.000016,
+            "hybrid": 2.246016,
+            "n4-full-scan": -0.246
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 12,
+          "classifier_features": [
+            0.004,
+            1,
+            1
+          ],
+          "fraction": 0.004,
+          "frames": 8,
+          "know_features": [
+            0.004,
+            1,
+            1
+          ],
+          "seed": 59,
+          "workload": "sparse"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6680000000000003,
+          0.6680000000000003,
+          0.6680000000000003
+        ],
+        "know_how": [
+          -1.3333440000000003,
+          1.3333440000000003,
+          1.3333440000000003
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.004,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.8906737920000005
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.22266666666666682
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44444800000000023
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8888960000000005
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 4197,
+      "selected_wall_us": 106.32259720450263,
+      "selected_wall_us_6": 106.322597,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sparse",
+      "workload_label": "Sparse (fraction 0.004, 8 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8514325805706611
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7510485971006938
+        },
+        {
+          "channel": "show",
+          "cosine": -0.08995690551459844
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19034088898456575
+        }
+      ],
+      "balance_norm": 2.7463660935862144,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.7463660935862144,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 53,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.5722222222222223,
+          0.5722222222222223,
+          0.5722222222222223
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.7630392592592595
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.19074074074074082
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.38148148148148164
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 811,
+      "selected_wall_us": 20.54506226658366,
+      "selected_wall_us_6": 20.545062,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8606538347941813
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7405153475999515
+        },
+        {
+          "channel": "show",
+          "cosine": -0.07599820641145105
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19613669360568078
+        }
+      ],
+      "balance_norm": 2.8287454452590954,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8287454452590954,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 53,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6277777777777779,
+          0.6277777777777779,
+          0.6277777777777779
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.837120740740741
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.20925925925925934
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4185185185185187
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 2976,
+      "selected_wall_us": 75.39100530869663,
+      "selected_wall_us_6": 75.391005,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 12,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8690996345125256
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7303651509402621
+        },
+        {
+          "channel": "show",
+          "cosine": -0.06281119149536926
+        },
+        {
+          "channel": "do",
+          "cosine": 0.20154567506763274
+        }
+      ],
+      "balance_norm": 2.9119741390793075,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.9119741390793075,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 12,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            1
+          ],
+          "seed": 53,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6833333333333336,
+          0.6833333333333336,
+          0.6833333333333336
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.9112022222222228
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.2277777777777779
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4555555555555558
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 5917,
+      "selected_wall_us": 149.89535564904503,
+      "selected_wall_us_6": 149.895356,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8514325805706611
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7510485971006938
+        },
+        {
+          "channel": "show",
+          "cosine": -0.08995690551459844
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19034088898456575
+        }
+      ],
+      "balance_norm": 2.7463660935862144,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.7463660935862144,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 59,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.5722222222222223,
+          0.5722222222222223,
+          0.5722222222222223
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.7630392592592595
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.19074074074074082
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.38148148148148164
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 771,
+      "selected_wall_us": 19.531742302757092,
+      "selected_wall_us_6": 19.531742,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8606538347941813
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7405153475999515
+        },
+        {
+          "channel": "show",
+          "cosine": -0.07599820641145105
+        },
+        {
+          "channel": "do",
+          "cosine": 0.19613669360568078
+        }
+      ],
+      "balance_norm": 2.8287454452590954,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.8287454452590954,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 59,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6277777777777779,
+          0.6277777777777779,
+          0.6277777777777779
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.837120740740741
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.20925925925925934
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4185185185185187
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 2938,
+      "selected_wall_us": 74.42835134306141,
+      "selected_wall_us_6": 74.428351,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 12,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8690996345125256
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.7303651509402621
+        },
+        {
+          "channel": "show",
+          "cosine": -0.06281119149536926
+        },
+        {
+          "channel": "do",
+          "cosine": 0.20154567506763274
+        }
+      ],
+      "balance_norm": 2.9119741390793075,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.9119741390793075,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.0002,
+            "hybrid": 2.2002,
+            "n4-full-scan": -0.19999999999999996
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 12,
+          "classifier_features": [
+            0.05,
+            1,
+            1
+          ],
+          "fraction": 0.05,
+          "frames": 8,
+          "know_features": [
+            0.05,
+            1,
+            1
+          ],
+          "seed": 59,
+          "workload": "modest"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6833333333333336,
+          0.6833333333333336,
+          0.6833333333333336
+        ],
+        "know_how": [
+          -1.333466666666667,
+          1.333466666666667,
+          1.333466666666667
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 0.05,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.9112022222222228
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.2277777777777779
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.4555555555555558
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44448888888888916
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8889777777777783
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 5877,
+      "selected_wall_us": 148.88203568521845,
+      "selected_wall_us_6": 148.882036,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "modest",
+      "workload_label": "Modest (fraction 0.05, 8 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.7059834544873187
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6436564065142897
+        },
+        {
+          "channel": "show",
+          "cosine": 0.4263759798937958
+        },
+        {
+          "channel": "do",
+          "cosine": 0.48870302786682457
+        }
+      ],
+      "balance_norm": 2.5237176868586086,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.5237176868586086,
+          "predicted": "n4-full-scan",
+          "scores": {
+            "event-driven": -1.254,
+            "hybrid": -0.4335,
+            "n4-full-scan": 1.6875
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "n4-full-scan",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            1,
+            0.25,
+            1
+          ],
+          "fraction": 1,
+          "frames": 2,
+          "know_features": [
+            1,
+            0.25,
+            0.6666666666666666
+          ],
+          "seed": 53,
+          "workload": "burst"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6388888888888891,
+          0.6388888888888891,
+          0.6388888888888891
+        ],
+        "know_how": [
+          -0.8360000000000003,
+          0.8360000000000003,
+          0.8360000000000003
+        ],
+        "show": [
+          -0.3333333333333334,
+          0.3333333333333334,
+          -0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "n4-full-scan",
+      "fraction": 1,
+      "frames": 2,
+      "measured_best": "n4-full-scan",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.5341111111111114
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": -0.21296296296296308
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.42592592592592615
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": 0.27866666666666684
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.5573333333333337
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": 0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "n4-full-scan",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 1181,
+      "selected_wall_us": 33.97855059986959,
+      "selected_wall_us_6": 33.978551,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "n4-full-scan",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "burst",
+      "workload_label": "Full replacement (fraction 1, 2 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.7243564311030071
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6389400752866657
+        },
+        {
+          "channel": "show",
+          "cosine": 0.40268417571122295
+        },
+        {
+          "channel": "do",
+          "cosine": 0.4881005315275644
+        }
+      ],
+      "balance_norm": 2.59254683874971,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.59254683874971,
+          "predicted": "n4-full-scan",
+          "scores": {
+            "event-driven": -1.254,
+            "hybrid": -0.4335,
+            "n4-full-scan": 1.6875
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "n4-full-scan",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            1,
+            0.25,
+            1
+          ],
+          "fraction": 1,
+          "frames": 2,
+          "know_features": [
+            1,
+            0.25,
+            0.8333333333333334
+          ],
+          "seed": 53,
+          "workload": "burst"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6944444444444446,
+          0.6944444444444446,
+          0.6944444444444446
+        ],
+        "know_how": [
+          -0.8360000000000003,
+          0.8360000000000003,
+          0.8360000000000003
+        ],
+        "show": [
+          -0.3333333333333334,
+          0.3333333333333334,
+          -0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "n4-full-scan",
+      "fraction": 1,
+      "frames": 2,
+      "measured_best": "n4-full-scan",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.5805555555555559
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": -0.23148148148148162
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.46296296296296324
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": 0.27866666666666684
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.5573333333333337
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": 0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "n4-full-scan",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 4609,
+      "selected_wall_us": 132.6055374384411,
+      "selected_wall_us_6": 132.605537,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "n4-full-scan",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "burst",
+      "workload_label": "Full replacement (fraction 1, 2 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.7059834544873187
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6436564065142897
+        },
+        {
+          "channel": "show",
+          "cosine": 0.4263759798937958
+        },
+        {
+          "channel": "do",
+          "cosine": 0.48870302786682457
+        }
+      ],
+      "balance_norm": 2.5237176868586086,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.5237176868586086,
+          "predicted": "n4-full-scan",
+          "scores": {
+            "event-driven": -1.254,
+            "hybrid": -0.4335,
+            "n4-full-scan": 1.6875
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "n4-full-scan",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            1,
+            0.25,
+            1
+          ],
+          "fraction": 1,
+          "frames": 2,
+          "know_features": [
+            1,
+            0.25,
+            0.6666666666666666
+          ],
+          "seed": 59,
+          "workload": "burst"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6388888888888891,
+          0.6388888888888891,
+          0.6388888888888891
+        ],
+        "know_how": [
+          -0.8360000000000003,
+          0.8360000000000003,
+          0.8360000000000003
+        ],
+        "show": [
+          -0.3333333333333334,
+          0.3333333333333334,
+          -0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "n4-full-scan",
+      "fraction": 1,
+      "frames": 2,
+      "measured_best": "n4-full-scan",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.5341111111111114
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": -0.21296296296296308
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.42592592592592615
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": 0.27866666666666684
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.5573333333333337
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": 0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "n4-full-scan",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 1175,
+      "selected_wall_us": 33.80592460190243,
+      "selected_wall_us_6": 33.805925,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "n4-full-scan",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "burst",
+      "workload_label": "Full replacement (fraction 1, 2 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.7243564311030071
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6389400752866657
+        },
+        {
+          "channel": "show",
+          "cosine": 0.40268417571122295
+        },
+        {
+          "channel": "do",
+          "cosine": 0.4881005315275644
+        }
+      ],
+      "balance_norm": 2.59254683874971,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 2.59254683874971,
+          "predicted": "n4-full-scan",
+          "scores": {
+            "event-driven": -1.254,
+            "hybrid": -0.4335,
+            "n4-full-scan": 1.6875
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "n4-full-scan",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            1,
+            0.25,
+            1
+          ],
+          "fraction": 1,
+          "frames": 2,
+          "know_features": [
+            1,
+            0.25,
+            0.8333333333333334
+          ],
+          "seed": 59,
+          "workload": "burst"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.6944444444444446,
+          0.6944444444444446,
+          0.6944444444444446
+        ],
+        "know_how": [
+          -0.8360000000000003,
+          0.8360000000000003,
+          0.8360000000000003
+        ],
+        "show": [
+          -0.3333333333333334,
+          0.3333333333333334,
+          -0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "n4-full-scan",
+      "fraction": 1,
+      "frames": 2,
+      "measured_best": "n4-full-scan",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 0.5805555555555559
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": -0.23148148148148162
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.46296296296296324
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": 0.27866666666666684
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.5573333333333337
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": 0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "n4-full-scan",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 4580,
+      "selected_wall_us": 131.77117844826648,
+      "selected_wall_us_6": 131.771178,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "n4-full-scan",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "burst",
+      "workload_label": "Full replacement (fraction 1, 2 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8944105196401994
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6967121034297503
+        },
+        {
+          "channel": "show",
+          "cosine": -0.020341959224226328
+        },
+        {
+          "channel": "do",
+          "cosine": 0.21804037543467547
+        }
+      ],
+      "balance_norm": 3.2292676385647394,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 3.2292676385647394,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.004,
+            "hybrid": 1.254,
+            "n4-full-scan": 0.75
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            1,
+            1,
+            1
+          ],
+          "fraction": 1,
+          "frames": 8,
+          "know_features": [
+            1,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 53,
+          "workload": "sustained"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.8888888888888891,
+          0.8888888888888891,
+          0.8888888888888891
+        ],
+        "know_how": [
+          -1.3360000000000005,
+          1.3360000000000005,
+          1.3360000000000005
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 1,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 1.1875555555555561
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.29629629629629645
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.5925925925925929
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8906666666666673
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 4518,
+      "selected_wall_us": 114.45448991421082,
+      "selected_wall_us_6": 114.45449,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sustained",
+      "workload_label": "Full replacement (fraction 1, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.9001403992487004
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6882425045583952
+        },
+        {
+          "channel": "show",
+          "cosine": -0.010138284954138122
+        },
+        {
+          "channel": "do",
+          "cosine": 0.22203617964444347
+        }
+      ],
+      "balance_norm": 3.315611646829676,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 3.315611646829676,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.004,
+            "hybrid": 1.254,
+            "n4-full-scan": 0.75
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            1,
+            1,
+            1
+          ],
+          "fraction": 1,
+          "frames": 8,
+          "know_features": [
+            1,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 53,
+          "workload": "sustained"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.9444444444444446,
+          0.9444444444444446,
+          0.9444444444444446
+        ],
+        "know_how": [
+          -1.3360000000000005,
+          1.3360000000000005,
+          1.3360000000000005
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 1,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 1.2617777777777786
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.314814814814815
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.62962962962963
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8906666666666673
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 53,
+      "selected_bit_exact": true,
+      "selected_cycles": 17930,
+      "selected_wall_us": 454.220673785259,
+      "selected_wall_us_6": 454.220674,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sustained",
+      "workload_label": "Full replacement (fraction 1, 8 frames)"
+    },
+    {
+      "addr_w": 8,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.8944105196401994
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6967121034297503
+        },
+        {
+          "channel": "show",
+          "cosine": -0.020341959224226328
+        },
+        {
+          "channel": "do",
+          "cosine": 0.21804037543467547
+        }
+      ],
+      "balance_norm": 3.2292676385647394,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 3.2292676385647394,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.004,
+            "hybrid": 1.254,
+            "n4-full-scan": 0.75
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 8,
+          "classifier_features": [
+            1,
+            1,
+            1
+          ],
+          "fraction": 1,
+          "frames": 8,
+          "know_features": [
+            1,
+            1,
+            0.6666666666666666
+          ],
+          "seed": 59,
+          "workload": "sustained"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.8888888888888891,
+          0.8888888888888891,
+          0.8888888888888891
+        ],
+        "know_how": [
+          -1.3360000000000005,
+          1.3360000000000005,
+          1.3360000000000005
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 1,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 1.1875555555555561
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.29629629629629645
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.5925925925925929
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8906666666666673
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 4517,
+      "selected_wall_us": 114.42915691511516,
+      "selected_wall_us_6": 114.429157,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sustained",
+      "workload_label": "Full replacement (fraction 1, 8 frames)"
+    },
+    {
+      "addr_w": 10,
+      "alignments": [
+        {
+          "channel": "know",
+          "cosine": 0.9001403992487004
+        },
+        {
+          "channel": "know_how",
+          "cosine": 0.6882425045583952
+        },
+        {
+          "channel": "show",
+          "cosine": -0.010138284954138122
+        },
+        {
+          "channel": "do",
+          "cosine": 0.22203617964444347
+        }
+      ],
+      "balance_norm": 3.315611646829676,
+      "base_operations": 196,
+      "central": {
+        "compute": {
+          "balance_norm": 3.315611646829676,
+          "predicted": "hybrid",
+          "scores": {
+            "event-driven": -2.004,
+            "hybrid": 1.254,
+            "n4-full-scan": 0.75
+          }
+        },
+        "evidence": {
+          "committed": true,
+          "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+          "strategy": "hybrid",
+          "verified": true
+        },
+        "state": {
+          "addr_w": 10,
+          "classifier_features": [
+            1,
+            1,
+            1
+          ],
+          "fraction": 1,
+          "frames": 8,
+          "know_features": [
+            1,
+            1,
+            0.8333333333333334
+          ],
+          "seed": 59,
+          "workload": "sustained"
+        }
+      },
+      "channel_activations": {
+        "do": [
+          0.6666666666666669,
+          0.6666666666666669,
+          -0.6666666666666669
+        ],
+        "know": [
+          0.9444444444444446,
+          0.9444444444444446,
+          0.9444444444444446
+        ],
+        "know_how": [
+          -1.3360000000000005,
+          1.3360000000000005,
+          1.3360000000000005
+        ],
+        "show": [
+          0.3333333333333334,
+          -0.3333333333333334,
+          0.3333333333333334
+        ]
+      },
+      "committed": true,
+      "committed_strategy": "hybrid",
+      "fraction": 1,
+      "frames": 8,
+      "measured_best": "hybrid",
+      "measured_best_agreement": true,
+      "pairwise_dots": [
+        {
+          "a": "know",
+          "b": "know_how",
+          "dot": 1.2617777777777786
+        },
+        {
+          "a": "know",
+          "b": "show",
+          "dot": 0.314814814814815
+        },
+        {
+          "a": "know",
+          "b": "do",
+          "dot": 0.62962962962963
+        },
+        {
+          "a": "know_how",
+          "b": "show",
+          "dot": -0.44533333333333364
+        },
+        {
+          "a": "know_how",
+          "b": "do",
+          "dot": -0.8906666666666673
+        },
+        {
+          "a": "show",
+          "b": "do",
+          "dot": -0.22222222222222235
+        }
+      ],
+      "predicted_strategy": "hybrid",
+      "probe_rejected": true,
+      "reference_output_agreement": true,
+      "seed": 59,
+      "selected_bit_exact": true,
+      "selected_cycles": 17917,
+      "selected_wall_us": 453.89134479701534,
+      "selected_wall_us_6": 453.891345,
+      "selector_agreement": true,
+      "tetrahedral_predicted": "hybrid",
+      "verification_operations": 4,
+      "weight_updated": false,
+      "workload": "sustained",
+      "workload_label": "Full replacement (fraction 1, 8 frames)"
+    }
+  ],
+  "tetrahedral_cell": {
+    "cell_id": "benchmark-cell",
+    "cells_exercised": 1,
+    "cluster_used_for_throughput": false,
+    "experiment": {
+      "base_operations": 33806,
+      "operations_per_task_step": 215.2875,
+      "throughput_tasks_per_operation": 0.0046449515183185274,
+      "verification_operations": 640,
+      "verification_overhead_percent": 1.857980607327411
+    },
+    "final_central_state": {
+      "compute": {
+        "balance_norm": 3.315611646829676,
+        "predicted": "hybrid",
+        "scores": {
+          "event-driven": -2.004,
+          "hybrid": 1.254,
+          "n4-full-scan": 0.75
+        }
+      },
+      "evidence": {
+        "committed": true,
+        "source": "committed bit_exact flag for the predicted strategy in fixtures/capability/adaptive-compute-v03.json. The cell does not re-simulate RTL.",
+        "strategy": "hybrid",
+        "verified": true
+      },
+      "state": {
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "fraction": 1,
+        "frames": 8,
+        "know_features": [
+          1,
+          1,
+          0.8333333333333334
+        ],
+        "seed": 59,
+        "workload": "sustained"
+      }
+    },
+    "final_pass": {
+      "C_computation": 4223,
+      "E_prediction": 0,
+      "E_verification": 0,
+      "balance_norm_mean": 2.85663879075618,
+      "disagreements": 0,
+      "gate_checks": 40,
+      "gate_errors": 0,
+      "kind": "learning",
+      "measured_best_agreements": 20,
+      "objective": 4223,
+      "pass": 8,
+      "probes_rejected": 20,
+      "reduction_base_operations": 303,
+      "reduction_verification_operations": 0,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "task_step_base_operations": 3920,
+      "task_step_verification_operations": 80,
+      "tasks": 20,
+      "update_weights": true,
+      "updates": 0,
+      "verification_operations": 80,
+      "verification_overhead_percent": 1.8591680223100162,
+      "weights": {
+        "event-driven": [
+          -0.004,
+          -1,
+          -1
+        ],
+        "hybrid": [
+          -0.996,
+          2.25,
+          0
+        ],
+        "n4-full-scan": [
+          1,
+          -1.25,
+          1
+        ]
+      }
+    },
+    "learning_passes": 8,
+    "minimizing_pass": {
+      "C_computation": 4223,
+      "E_prediction": 0,
+      "E_verification": 0,
+      "objective": 4223,
+      "pass": 4,
+      "tie_break": "lowest objective, then lowest E_prediction, then lowest C_computation, then the earliest pass"
+    },
+    "passes": [
+      {
+        "C_computation": 4230,
+        "E_prediction": 0.15,
+        "E_verification": 0,
+        "balance_norm_mean": 2.8099598844870175,
+        "disagreements": 3,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 17,
+        "objective": 4230.15,
+        "pass": 1,
+        "probes_rejected": 20,
+        "reduction_base_operations": 300,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 17,
+        "selector_agreements": 17,
+        "task_step_base_operations": 3930,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 3,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8561484918793503,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            0.0040000000000000036,
+            1.75,
+            1
+          ],
+          "n4-full-scan": [
+            0,
+            -0.75,
+            0
+          ]
+        }
+      },
+      {
+        "C_computation": 4233,
+        "E_prediction": 0.1,
+        "E_verification": 0,
+        "balance_norm_mean": 2.8557757510788635,
+        "disagreements": 2,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 18,
+        "objective": 4233.1,
+        "pass": 2,
+        "probes_rejected": 20,
+        "reduction_base_operations": 301,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 18,
+        "selector_agreements": 18,
+        "task_step_base_operations": 3932,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 2,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8548574078367728,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            0.0040000000000000036,
+            2.5,
+            1
+          ],
+          "n4-full-scan": [
+            0,
+            -1.5,
+            0
+          ]
+        }
+      },
+      {
+        "C_computation": 4228,
+        "E_prediction": 0.05,
+        "E_verification": 0,
+        "balance_norm_mean": 2.844661566978673,
+        "disagreements": 1,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 19,
+        "objective": 4228.05,
+        "pass": 3,
+        "probes_rejected": 20,
+        "reduction_base_operations": 302,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 19,
+        "selector_agreements": 19,
+        "task_step_base_operations": 3926,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 1,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8570102135561743,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      },
+      {
+        "C_computation": 4223,
+        "E_prediction": 0,
+        "E_verification": 0,
+        "balance_norm_mean": 2.85663879075618,
+        "disagreements": 0,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 20,
+        "objective": 4223,
+        "pass": 4,
+        "probes_rejected": 20,
+        "reduction_base_operations": 303,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 20,
+        "selector_agreements": 20,
+        "task_step_base_operations": 3920,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 0,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8591680223100162,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      },
+      {
+        "C_computation": 4223,
+        "E_prediction": 0,
+        "E_verification": 0,
+        "balance_norm_mean": 2.85663879075618,
+        "disagreements": 0,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 20,
+        "objective": 4223,
+        "pass": 5,
+        "probes_rejected": 20,
+        "reduction_base_operations": 303,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 20,
+        "selector_agreements": 20,
+        "task_step_base_operations": 3920,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 0,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8591680223100162,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      },
+      {
+        "C_computation": 4223,
+        "E_prediction": 0,
+        "E_verification": 0,
+        "balance_norm_mean": 2.85663879075618,
+        "disagreements": 0,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 20,
+        "objective": 4223,
+        "pass": 6,
+        "probes_rejected": 20,
+        "reduction_base_operations": 303,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 20,
+        "selector_agreements": 20,
+        "task_step_base_operations": 3920,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 0,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8591680223100162,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      },
+      {
+        "C_computation": 4223,
+        "E_prediction": 0,
+        "E_verification": 0,
+        "balance_norm_mean": 2.85663879075618,
+        "disagreements": 0,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 20,
+        "objective": 4223,
+        "pass": 7,
+        "probes_rejected": 20,
+        "reduction_base_operations": 303,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 20,
+        "selector_agreements": 20,
+        "task_step_base_operations": 3920,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 0,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8591680223100162,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      },
+      {
+        "C_computation": 4223,
+        "E_prediction": 0,
+        "E_verification": 0,
+        "balance_norm_mean": 2.85663879075618,
+        "disagreements": 0,
+        "gate_checks": 40,
+        "gate_errors": 0,
+        "kind": "learning",
+        "measured_best_agreements": 20,
+        "objective": 4223,
+        "pass": 8,
+        "probes_rejected": 20,
+        "reduction_base_operations": 303,
+        "reduction_verification_operations": 0,
+        "reference_output_agreements": 20,
+        "selector_agreements": 20,
+        "task_step_base_operations": 3920,
+        "task_step_verification_operations": 80,
+        "tasks": 20,
+        "update_weights": true,
+        "updates": 0,
+        "verification_operations": 80,
+        "verification_overhead_percent": 1.8591680223100162,
+        "weights": {
+          "event-driven": [
+            -0.004,
+            -1,
+            -1
+          ],
+          "hybrid": [
+            -0.996,
+            2.25,
+            0
+          ],
+          "n4-full-scan": [
+            1,
+            -1.25,
+            1
+          ]
+        }
+      }
+    ],
+    "unit": "counted operations in a Node/TypeScript software simulation"
+  },
+  "virtual_chip": {
+    "derived_from": "suite.adaptive_wall_us in the committed v0.3 fixture, which is the sum of selected hardware-simulation wall times",
+    "microseconds_per_task": 115.28135768199078,
+    "selected_bit_exact_tasks": 20,
+    "selected_cycles_sum": 89446,
+    "selected_wall_us_sum": 2305.627153639816,
+    "selected_wall_us_sum_matches_suite": true,
+    "selector_matches_measured_best_tasks": 20,
+    "suite_wall_us": 2305.627153639816,
+    "suite_wall_us_6": 2305.627154,
+    "tasks": 20,
+    "throughput_tasks_per_microsecond": 0.008674429414325155,
+    "unit": "hardware-simulation microseconds"
+  }
+}
