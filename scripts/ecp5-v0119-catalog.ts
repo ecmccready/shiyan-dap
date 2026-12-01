@@ -139,18 +139,20 @@ const int = (v: unknown, what: string): number => {
   return v;
 };
 
-function load(root: string, rel: string): any {
+function load(root: string, rel: string): unknown {
   return JSON.parse(readFileSync(join(root, rel), "utf8"));
 }
 
 function frames(root: string, section: "temporal_only" | "relations", stream: string): number {
-  const rows = load(root, "fixtures/scp/v0113-rtl-report.json").comparison[section] as { stream: string; element_frames: number }[];
+  const report = load(root, "fixtures/scp/v0113-rtl-report.json") as { comparison: Record<string, { stream: string; element_frames: number }[]> };
+  const rows = report.comparison[section];
   const row = rows.find((r) => r.stream === stream);
   return int(row?.element_frames, `element_frames ${stream}`);
 }
 
 function measuredCycles(root: string, report: string, list: "decoder" | "encoder" | "loop" | "array", id: string, field: string): number {
-  const measured = load(root, report).measured;
+  const loaded = load(root, report) as { measured: Record<string, unknown> | unknown[] };
+  const measured = loaded.measured;
   const rows = (Array.isArray(measured) ? measured : measured[list]) as Record<string, unknown>[];
   if (!Array.isArray(rows)) throw new Error(`${report} measured.${list} is not an array`);
   const row = rows.find((r) => r.id === id || r.key === id);
@@ -333,7 +335,8 @@ export function workloadFor(root: string, d: Design): Workload {
   }
   const temporalKey = `tdec_w:${STREAM_T}`;
   const relKey = `rdec_w:${STREAM_R}`;
-  const table: Record<Design["workload"], { report: string; list: "decoder" | "encoder" | "loop"; id: string; stream: string; section: "temporal_only" | "relations" }> = {
+  type CodecWorkload = "tdec" | "tdec_w" | "rdec" | "rdec_w" | "tenc_w" | "tenc_p" | "tenc_q" | "loop_w" | "loop_p" | "loop_q" | "loop_r" | "loop_s";
+  const table: Record<CodecWorkload, { report: string; list: "decoder" | "encoder" | "loop"; id: string; stream: string; section: "temporal_only" | "relations" }> = {
     tdec: { report: "", list: "decoder", id: "", stream: STREAM_T, section: "temporal_only" },
     rdec: { report: "", list: "decoder", id: "", stream: STREAM_R, section: "relations" },
     tdec_w: { report: d.milestone === "v0.1.18" ? "fixtures/scp/v0118-rtl-report.json" : d.milestone === "v0.1.17" ? "fixtures/scp/v0117-rtl-report.json" : "fixtures/scp/v0113-rtl-report.json", list: "decoder", id: temporalKey, stream: STREAM_T, section: "temporal_only" },
@@ -347,7 +350,8 @@ export function workloadFor(root: string, d: Design): Workload {
     loop_r: { report: "fixtures/scp/v0117-rtl-report.json", list: "loop", id: STREAM_T, stream: STREAM_T, section: "temporal_only" },
     loop_s: { report: "fixtures/scp/v0118-rtl-report.json", list: "loop", id: STREAM_T, stream: STREAM_T, section: "temporal_only" },
   };
-  const t = table[d.workload];
+  const t = table[d.workload as CodecWorkload];
+  if (!t) throw new Error(`no codec report for workload ${d.workload}`);
   return {
     stream: t.stream,
     element_frames: frames(root, t.section, t.stream),

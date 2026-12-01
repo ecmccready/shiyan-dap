@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 
 type Evidence = {
@@ -15,24 +15,20 @@ type Evidence = {
   created_at: string;
 };
 
-export default function EvidencePage() {
-  const [evidence, setEvidence] = useState<Evidence | null>(null);
+const DEMO_EVIDENCE: Evidence = {
+  id: "ev_demo_1",
+  run_id: "run_20261105_001",
+  hash: "a1b2c3d4e5f6",
+  baseline: "Current measured e and Φ",
+  measured_e: 0.12,
+  measured_phi: 0.87,
+  verified: true,
+  reviewed: false,
+  created_at: "2026-11-05T00:00:00.000Z",
+};
 
-  useEffect(() => {
-    // In production this fetches from /api/evidence.
-    // Fixture matches the shape the API will return.
-    setEvidence({
-      id: "ev_demo_1",
-      run_id: "run_20261105_001",
-      hash: "a1b2c3d4e5f6",
-      baseline: "Current measured e and Φ",
-      measured_e: 0.12,
-      measured_phi: 0.87,
-      verified: true,
-      reviewed: false,
-      created_at: new Date().toISOString(),
-    });
-  }, []);
+export default function EvidencePage() {
+  const [evidence] = useState<Evidence>(DEMO_EVIDENCE);
 
   if (!evidence) return null;
 
@@ -115,7 +111,7 @@ export default function EvidencePage() {
         <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
           <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Drift review</div>
           <div className="text-sm text-zinc-400">
-            When Φ does not converge, the telemetry response includes review_flag: "DRIFT_EXCEEDED". Flag the runtime for human review.
+            When Φ does not converge, the telemetry response includes review_flag: &quot;DRIFT_EXCEEDED&quot;. Flag the runtime for human review.
           </div>
         </div>
 
@@ -129,7 +125,7 @@ export default function EvidencePage() {
         <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
           <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Live middleware</div>
           <div className="text-sm text-zinc-400">
-            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: "DRIFT_EXCEEDED". /api/v1/proof hashes and stores the result as an experience record.
+            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. /api/v1/proof hashes and stores the result as an experience record.
           </div>
         </div>
 

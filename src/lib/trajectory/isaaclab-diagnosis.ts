@@ -59,7 +59,10 @@ type ProbeRow = {
 
 function vary(
   prereg: IsaacPrereg,
-  patch: Partial<IsaacPrereg> & { impulse?: Partial<IsaacPrereg["impulse"]>; chirp?: Partial<IsaacPrereg["chirp"]> },
+  patch: Omit<Partial<IsaacPrereg>, "impulse" | "chirp"> & {
+    impulse?: Partial<IsaacPrereg["impulse"]>;
+    chirp?: Partial<IsaacPrereg["chirp"]>;
+  },
 ): IsaacPrereg {
   return {
     ...prereg,

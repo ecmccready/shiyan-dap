@@ -5,7 +5,11 @@ const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emer
 
 export function AdaptiveComputeV03Proof({ variant = "full" }: { variant?: "full" | "short" }) {
   const full = variant === "full";
-  const classes = report.prediction.workload_order.map((id) => report.prediction.classes[id]);
+  const classes = report.prediction.workload_order.map((id) => {
+    const row = report.prediction.classes[id as keyof typeof report.prediction.classes];
+    if (!row) throw new Error(`missing workload class ${id}`);
+    return row;
+  });
   return (
     <section id="adaptive-compute-v03" className="min-w-0 space-y-4 rounded-lg border border-zinc-700 p-5" data-adaptive-compute-v03>
       <h2 className="text-xl font-semibold">4D-SCP v0.3 — Verified Adaptive Advantage</h2>

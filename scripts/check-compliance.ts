@@ -18,6 +18,6 @@ assert.equal(buildComplianceInventory([]).sections.length, 0);
 for (const bad of [null, 1, "x", []]) assert.equal(validateComplianceInventory(bad).ok, false);
 assert.equal(validateComplianceInventory({ ...buildComplianceInventory(), schema: "aethel.assets.inventory.v1" }).ok, false);
 { const v = validateComplianceInventory({ ...buildComplianceInventory(), path: "/workbench/assets" }); assert.ok(v.ok); assert.equal(v.warnings.length, 1); }
-{ const x = buildComplianceInventory() as any; x.sections[1].title = 3; x.sections.push("x");
+{ const x = buildComplianceInventory() as unknown as { sections: Array<{ title?: unknown } | string> }; const section = x.sections[1]; if (section && typeof section !== "string") section.title = 3; x.sections.push("x");
   const v = validateComplianceInventory(x); assert.ok(v.errors.includes("sections[1].title: expected string")); assert.ok(v.errors.includes("sections[5]: expected object")); }
 console.log("check-compliance: OK");

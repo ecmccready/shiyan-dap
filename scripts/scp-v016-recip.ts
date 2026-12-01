@@ -253,7 +253,7 @@ function nextUp(x: number): number {
   const dv = new DataView(buf);
   dv.setFloat64(0, x, true);
   let lo = dv.getUint32(0, true);
-  let hi = dv.getUint32(4, true);
+  const hi = dv.getUint32(4, true);
   if (x > 0) {
     lo = (lo + 1) >>> 0;
     dv.setUint32(0, lo, true);

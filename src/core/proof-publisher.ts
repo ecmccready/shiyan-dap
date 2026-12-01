@@ -23,18 +23,24 @@ const recoveryObject = (value: unknown): Record<string, unknown> | undefined =>
 
 /** Shared proof path: canonical SHA-256 of a telemetry result, stored as an experience record. Throws on storage failure. */
 /** Builds the record only; tenant must come from authenticateTenant. Recovery, when present, is stored on the record and is part of the hashed payload. */
+function asRecord(value: unknown): Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : {};
+}
+
 function buildProofRecord(tenant: string, body: unknown): { record: ExperienceRecord; hash: string } {
-  const b = body as Record<string, any>;
+  const b = asRecord(body);
   const hash = createHash("sha256").update(canonical(body)).digest("hex");
   const timestamp = new Date().toISOString();
   const experience_id = `telemetry-${Date.now()}-${hash.slice(0, 12)}`;
   // Never trust a submitted verdict: recompute it from the recorded seed and inputs.
-  const proof = deterministic(b.proof) && b.proof.inputs ? evaluateDeterministicProof(b.proof.inputs, b.proof.seed) : null;
-  const frame = b.frame ?? {};
-  const emergent = b.emergentState ?? {};
+  const submitted = b.proof;
+  const proof = deterministic(submitted) && submitted.inputs ? evaluateDeterministicProof(submitted.inputs, submitted.seed) : null;
+  const frame = asRecord(b.frame);
+  const emergent = asRecord(b.emergentState);
   const predicted = num(frame.predictedValue ?? emergent.predictedValue, 0);
   const observed = num(frame.observedValue, num(emergent.observedValue, 0));
   const recovery = recoveryObject(b.recovery);
+  const converged = Boolean(b.converged);
   const record: ExperienceRecord = {
     experience_id,
     repo: "shiyan-dap",
@@ -57,13 +63,13 @@ function buildProofRecord(tenant: string, body: unknown): { record: ExperienceRe
       seed: num(b.seed, 0),
       transformation: "stochastic-drift",
       expected_relation: "phi stable within 0.05",
-      result: b.converged ? "converged" : "diverged",
-      converged: b.converged,
+      result: converged ? "converged" : "diverged",
+      converged,
     },
     tenant_id: tenant,
     provenance: { source: "api/v1/proof", run_id: hash, timestamp },
     reuse_eligibility: false,
-    z_next_action: b.converged ? "continue" : "investigate drift",
+    z_next_action: converged ? "continue" : "investigate drift",
     revision: 1,
     ...(recovery ? { recovery } : {}),
   };

@@ -9,7 +9,11 @@ import { roeEligibility } from "@/lib/level4/roe-eligibility";
 /**
  * Durable Level 4 experience store.
  *
- * GET  → ExperienceEntry[] (oldest first; consumers read the last item as "latest").
+ * GET  → ExperienceEntry[] (oldest first; consumers read the last item as "latest")
+ *      when the Upstash store is configured.
+ *      When UPSTASH_KV_REST_API_URL or UPSTASH_KV_REST_API_TOKEN is missing,
+ *      GET returns 200 { status: "unconfigured", configured: false, records: [] }
+ *      (ledger queries also include empty entries and ledger). No records are invented.
  * GET ?format=ledger (or ?view=ledger) → { entries, ledger } — uniform,
  *      domain-neutral audit view: DOMAIN, E0, E1, DELTA_E, PHI, STATUS
  *      (ELIGIBLE_EXPERIENCE when Δe > 0, else MISDIAGNOSIS_REJECTED).
@@ -138,15 +142,25 @@ function wantsLedger(req: NextRequest | undefined): boolean {
   return q?.get("format") === "ledger" || q?.get("view") === "ledger";
 }
 
+function unconfiguredResponse(ledger: boolean) {
+  const body: {
+    status: "unconfigured";
+    configured: false;
+    records: [];
+    entries?: [];
+    ledger?: [];
+  } = { status: "unconfigured", configured: false, records: [] };
+  if (ledger) {
+    body.entries = [];
+    body.ledger = [];
+  }
+  return NextResponse.json(body);
+}
+
 export async function GET(req: NextRequest) {
   const ledger = wantsLedger(req);
   const redis = client();
-  if (!redis) {
-    return NextResponse.json(
-      { error: "Experience store is not configured" },
-      { status: 503 }
-    );
-  }
+  if (!redis) return unconfiguredResponse(ledger);
   try {
     const stored = (await redis.lrange<unknown>(KEY, 0, -1)) ?? [];
     if (!Array.isArray(stored) || !stored.every(isExperienceEntry)) {

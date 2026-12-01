@@ -1,6 +1,7 @@
 // Run: npx tsx scripts/check-marketplace.ts
 // Checks the Φ marketplace listing contract and the license-intent stub on fixture records (no network, no writes).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   buildListings, buildIndex, createLicenseIntent, reuseHref, licenseGate,
   LICENSE_INTENT_PHI_MIN, LISTINGS_SCHEMA, INTENT_SCHEMA, DEFAULT_DOMAIN,
@@ -637,14 +638,14 @@ console.log("origin views     -> --with-view-surfaces parsing (combinable); no e
 }
 
 { // wiring: Copy view surfaces first-use pulse (success only, once per load)
-  const src = require("node:fs").readFileSync("src/app/workbench/marketplace/page.tsx", "utf8");
+  const src = readFileSync("src/app/workbench/marketplace/page.tsx", "utf8");
   const i = src.indexOf("function CopyViewSurfaces"); const body = src.slice(i, src.indexOf("\nconst PEERS", i));
   assert.ok(/if \(ok\)[^\n]*\n\s*if \(!pulsedOnce\.current\)/.test(body), "pulse gated on ok + once");
   assert.ok(body.includes("data-first-use-pulse") && body.includes("animate-pulse"));
   console.log("view surfaces    -> Copy view surfaces JSON first-use pulse wired (success only, once per load)");
 }
 { // wiring: Copy capabilities first-use pulse (success only, once per load)
-  const src = require("node:fs").readFileSync("src/app/workbench/marketplace/page.tsx", "utf8");
+  const src = readFileSync("src/app/workbench/marketplace/page.tsx", "utf8");
   const i = src.indexOf("function CopyCapabilities"); const body = src.slice(i, src.indexOf("function CopyViewSurfaces", i));
   assert.ok(/if \(ok\)[^\n]*\n\s*if \(!pulsedOnce\.current\)/.test(body), "caps pulse gated on ok + once");
   assert.ok(body.includes("data-first-use-pulse") && body.includes("animate-pulse"));

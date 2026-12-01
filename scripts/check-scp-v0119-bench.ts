@@ -8,10 +8,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { DESIGNS, READ_FILES, workloadFor } from "./ecp5-v0119-catalog.ts";
-import { median, paretoIds, throughputValuesPerSec, valuesPerCycle, THROUGHPUT_FORMULA } from "./ecp5-v0119-score.ts";
-import { adviseFromBenchmark, reuseDecision } from "../src/scp/evidence/benchmark-advisor.ts";
-import { POWER } from "./bench-ecp5-v0119.ts";
+import { DESIGNS, READ_FILES, workloadFor } from "./ecp5-v0119-catalog";
+import { median, paretoIds, throughputValuesPerSec, valuesPerCycle, THROUGHPUT_FORMULA } from "./ecp5-v0119-score";
+import { adviseFromBenchmark, reuseDecision } from "../src/scp/evidence/benchmark-advisor";
+import { POWER } from "./bench-ecp5-v0119";
 
 const root = resolve(join(import.meta.dirname, ".."));
 let passed = 0;

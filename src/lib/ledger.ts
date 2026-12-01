@@ -43,3 +43,27 @@ export function writeExtra(asset: LedgerAsset): void {
   all.push(asset);
   localStorage.setItem("aethel-ledger", JSON.stringify(all));
 }
+
+export type TradeState = "unlisted" | "listed" | "escrow" | "settled" | "cancelled";
+export type TradeEvent = "LIST" | "INITIATE_TRADE" | "EXECUTE_SETTLEMENT" | "ABORT";
+
+const TRADE_ALLOWED: Record<TradeState, Partial<Record<TradeEvent, TradeState>>> = {
+  unlisted: { LIST: "listed" },
+  listed: { INITIATE_TRADE: "escrow" },
+  escrow: { EXECUTE_SETTLEMENT: "settled", ABORT: "cancelled" },
+  settled: {},
+  cancelled: { LIST: "listed" },
+};
+
+export function nextState(state: string | undefined, event: TradeEvent): TradeState | null {
+  if (
+    state !== "unlisted" &&
+    state !== "listed" &&
+    state !== "escrow" &&
+    state !== "settled" &&
+    state !== "cancelled"
+  ) {
+    return null;
+  }
+  return TRADE_ALLOWED[state][event] ?? null;
+}

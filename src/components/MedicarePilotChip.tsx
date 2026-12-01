@@ -10,8 +10,9 @@ export default function MedicarePilotChip() {
   const [now, setNow] = useState(0);
   useEffect(() => {
     let s = false; try { s = localStorage.getItem(MEDICARE_PILOT_SEEN_KEY) === "1"; } catch {}
-    setSeen(s); if (s) return;
-    const t0 = Date.now(); setMount(t0); setNow(t0);
+    const t0 = Date.now();
+    queueMicrotask(() => { setSeen(s); if (!s) { setMount(t0); setNow(t0); } });
+    if (s) return;
     const iv = setInterval(() => setNow(Date.now()), 500);
     const to = setTimeout(() => clearInterval(iv), MEDICARE_PILOT_PULSE_MS + 600);
     return () => { clearInterval(iv); clearTimeout(to); };
