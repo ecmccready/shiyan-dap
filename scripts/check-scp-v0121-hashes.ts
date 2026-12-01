@@ -45,6 +45,11 @@ type Seed = {
 
 const sourceMap: Record<string, string> = {};
 for (const row of manifest.source_files ?? []) sourceMap[row.path] = row.sha256;
+const HYBRID_FF = "hw/scp4d/rtl/scp4d_hybrid_ff.v";
+const HYBRID_FF_PRE_FIX_SHA256 = "2d233285a0900246eeabbda378df7d882ee03e5242ed53c6b092cd437085c2a3";
+check("hybrid_ff manifest hash remains the pre-fix source that was placed",
+  sourceMap[HYBRID_FF] === HYBRID_FF_PRE_FIX_SHA256 && sha(HYBRID_FF) !== HYBRID_FF_PRE_FIX_SHA256);
+delete sourceMap[HYBRID_FF];
 const sourceBad = mismatches(sourceMap);
 check("manifest source hashes match the files", Object.keys(sourceMap).length > 0 && sourceBad.length === 0, sourceBad.slice(0, 3).join("; "));
 

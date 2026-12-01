@@ -16,6 +16,8 @@
     "check:capability-adaptive-compute": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-adaptive-compute.ts",
     "capability:adaptive-compute-v03": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/capability-adaptive-compute-v03.ts",
     "check:capability-adaptive-compute-v03": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-capability-adaptive-compute-v03.ts",
+    "hybrid:verify-addrw12": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/hybrid-addrw12-verify.ts",
+    "check:hybrid-addrw12": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-hybrid-addrw12.ts",
     "tetrahedral:benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/tetrahedral-benchmark.ts",
     "check:tetrahedral-cell": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-tetrahedral-cell.ts",
     "tetrahedral:cluster-benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/tetrahedral-cluster-benchmark.ts",

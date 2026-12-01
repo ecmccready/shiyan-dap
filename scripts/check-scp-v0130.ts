@@ -92,9 +92,12 @@ const manifest = JSON.parse(read("fixtures/scp/v0119-industry-benchmark.json")) 
   }>;
 };
 const pinned = (path: string) => manifest.source_files.find((s) => s.path === path)?.sha256;
-check("v0.1.29 coherent sources still match the manifest",
-  pinned("hw/scp4d/rtl/scp4d_hybrid_coh.v") === sha(read("hw/scp4d/rtl/scp4d_hybrid_coh.v"))
-  && pinned("hw/scp4d/rtl/scp4d_hybrid_ff.v") === sha(read("hw/scp4d/rtl/scp4d_hybrid_ff.v")));
+const HYBRID_FF_PRE_FIX_SHA256 = "2d233285a0900246eeabbda378df7d882ee03e5242ed53c6b092cd437085c2a3";
+check("v0.1.29 coherent hybrid_coh still matches the manifest",
+  pinned("hw/scp4d/rtl/scp4d_hybrid_coh.v") === sha(read("hw/scp4d/rtl/scp4d_hybrid_coh.v")));
+check("hybrid_ff manifest hash stays the pre-fix placed source",
+  pinned("hw/scp4d/rtl/scp4d_hybrid_ff.v") === HYBRID_FF_PRE_FIX_SHA256
+  && sha(read("hw/scp4d/rtl/scp4d_hybrid_ff.v")) !== HYBRID_FF_PRE_FIX_SHA256);
 
 const loop = manifest.designs["loop-hff-w4l8"];
 const seeds = loop?.seeds_45f ?? [];

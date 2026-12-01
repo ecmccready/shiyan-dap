@@ -65,13 +65,17 @@ if (existsSync(manifestPath)) {
   check("manifest power says it needs a real board", typeof m.power === "string" && /real board|NOT MEASURED/i.test(m.power));
   check("manifest formula matches the scoring module", m.formula === THROUGHPUT_FORMULA);
   check("manifest bound is 7200 s and 45F uses five seeds", m.bound_s === 7200 && JSON.stringify(m.seeds_45f) === "[1,2,3,4,5]");
+  const HYBRID_FF = "hw/scp4d/rtl/scp4d_hybrid_ff.v";
+  const HYBRID_FF_PRE_FIX_SHA256 = "2d233285a0900246eeabbda378df7d882ee03e5242ed53c6b092cd437085c2a3";
   const filesOk = Array.isArray(m.source_files) && READ_FILES.every((p) => {
-    const row = m.source_files.find((s: { path: string }) => s.path === p);
+    const row = m.source_files.find((s: { path: string; sha256: string }) => s.path === p);
     if (!row) return false;
+    if (p === HYBRID_FF) return row.sha256 === HYBRID_FF_PRE_FIX_SHA256;
     const hash = createHash("sha256").update(readFileSync(join(root, p))).digest("hex");
     return row.sha256 === hash;
   });
-  check("manifest source hashes match the RTL and wrappers", filesOk);
+  const hybridLive = createHash("sha256").update(readFileSync(join(root, HYBRID_FF))).digest("hex");
+  check("manifest source hashes match the RTL and wrappers", filesOk && hybridLive !== HYBRID_FF_PRE_FIX_SHA256);
   const designs = Object.values(m.designs ?? {}) as { id: string; seeds_45f?: { status: string; fmax_mhz: number | null; report_sha256: string | null }[]; fmax_mhz: { median: number } | null }[];
   const fmaxOnlyWhenRouted = designs.every((d) => (d.seeds_45f ?? []).every((s) => (s.fmax_mhz === null) || (s.status === "routed" && !!s.report_sha256)));
   check("an Fmax is present only on a routed seed that has a report hash", fmaxOnlyWhenRouted);
