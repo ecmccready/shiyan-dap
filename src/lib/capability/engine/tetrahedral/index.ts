@@ -42,4 +42,15 @@ export {
   SOURCE_FIXTURE_SHA256,
   STATUS_LABEL,
   buildTetrahedralFixture,
+  loadHeldOutSource,
 } from "./benchmark";
+export type { HeldOutSource } from "./benchmark";
+export {
+  CELL_SPECS,
+  CLUSTER_CHECK_COMMAND,
+  CLUSTER_FIXTURE_PATH,
+  CLUSTER_REPLAY_COMMAND,
+  CRITICAL_PATH_LABEL,
+  ROUTE_COORDINATION_OPS,
+  buildTetrahedralClusterFixture,
+} from "./cluster-benchmark";
