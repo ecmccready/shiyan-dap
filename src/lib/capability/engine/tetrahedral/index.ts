@@ -87,3 +87,23 @@ export {
   ADAPTIVE_REPLAY_COMMAND,
   buildTetrahedralAdaptiveFixture,
 } from "./adaptive-benchmark";
+export {
+  ADJUST_RULE_V2,
+  COORDINATION_RULE_V2,
+  FRESH_SEEDS,
+  INPUT_RULE_V2,
+  SUCCESS_CONDITION_V2,
+  adjustDepthV2,
+  demonstrateRuleV2,
+  preregistrationBody,
+  problemFromTaskV2,
+  selectInitialDepthV2,
+} from "./adaptive-v2";
+export {
+  ADAPTIVE_V2_CHECK_COMMAND,
+  ADAPTIVE_V2_CRITICAL_PATH_LABEL,
+  ADAPTIVE_V2_FIXTURE_PATH,
+  ADAPTIVE_V2_REPLAY_COMMAND,
+  buildTetrahedralAdaptiveV2Fixture,
+} from "./adaptive-v2-benchmark";
+export { CoordinationMachine } from "./coordination-machine";
