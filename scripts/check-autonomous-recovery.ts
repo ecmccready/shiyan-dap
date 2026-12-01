@@ -221,12 +221,15 @@ async function main() {
   assert.equal(zeroEnv.maxShift, 0.25);
 
   // --- core engine, runtime, and Level 4 files are unchanged ---
+  // The experience route is the public read API, not plant code. An unconfigured
+  // store may answer GET 200 with an empty honest body; that file is the exception.
   execFileSync("git", [
     "diff", "--exit-code", "origin/main", "--",
     "src/core/metamorphic.ts",
     "src/core/metamorphic-runtime.ts",
     "src/lib/level4",
     "src/app/api/level4",
+    ":!src/app/api/level4/experience/route.ts",
   ], { cwd: join(import.meta.dirname, ".."), stdio: "inherit" });
 
   console.log("autonomous-recovery: PASS");

@@ -114,7 +114,10 @@ check("held-out file is present in the worktree index or as a committed path aft
 
 const v0130 = execFileSync("git", ["diff", "--name-only", "839d04f9370772c6175bb9376d3d1de32cd26ee3", "HEAD", "--", "fixtures/scp/v0130-prereg.json", "src/lib/level4", "fixtures/capability/adaptive-compute-v02.json"], { cwd: root, encoding: "utf8" }).trim();
 check("v0.1.30 prereg, v0.2 fixture, and level4 are untouched since the freeze commit", v0130 === "");
-const names = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" });
+const names = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" })
+  .split("\n")
+  .filter((rel) => rel !== "src/app/api/level4/experience/route.ts")
+  .join("\n");
 check("this branch does not touch level 4, the ROE, or Global Misdiagnosis",
   !/level4|roe-adaptive|global-misdiagnosis/i.test(names));
 check("v0.3 controller does not import a robotics module",

@@ -178,12 +178,18 @@ if (iverilog && vvp) {
     }
     const asVec = {
       D, threshold: 0, mode: "temporal", fan: [] as EdeVector["fan"],
-      tokens: tokens.map((t) => ({ elem: t.elem, code: t.code, event: t.event ? 1 : 0, eof: t.eof ? 1 : 0, last: t.last ? 1 : 0 })),
+      tokens: tokens.map((t) => ({
+        elem: t.elem,
+        code: t.code,
+        event: (t.event ? 1 : 0) as 0 | 1,
+        eof: (t.eof ? 1 : 0) as 0 | 1,
+        last: (t.last ? 1 : 0) as 0 | 1,
+      })),
     };
     const got = run(stim(asVec, gold.changes, 0, gold.picks), `h${addrW}`);
     simN++;
     if (got.ok !== 1) { simFail++; console.error(`SIM FAIL held-out A${addrW} ${got.line}`); }
-    const switches = gold.picks.slice(1).reduce((n, p, i) => n + (p === gold.picks[i] ? 0 : 1), 0);
+    const switches = gold.picks.slice(1).reduce<number>((n, p, i) => n + (p === gold.picks[i] ? 0 : 1), 0);
     held.push({
       addr_w: addrW, hybrid_cycles: got.cycles, hybrid_evals: got.evals,
       ede_cycles: ede.cycles, ede_evals: ede.evals, fsd_cycles: fsd.cycles, fsd_evals: fsd.evals,

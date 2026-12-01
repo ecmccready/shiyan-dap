@@ -18,6 +18,6 @@ assert.equal(buildAssetsInventory([]).sections.length, 0);
 for (const bad of [null, 1, "x", []]) assert.equal(validateAssetsInventory(bad).ok, false);
 assert.equal(validateAssetsInventory({ ...buildAssetsInventory(), schema: "aethel.audit.inventory.v1" }).ok, false);
 { const v = validateAssetsInventory({ ...buildAssetsInventory(), path: "/workbench/audit" }); assert.ok(v.ok); assert.equal(v.warnings.length, 1); }
-{ const x = buildAssetsInventory() as any; x.sections[1].title = 3; x.sections.push("x");
+{ const x = buildAssetsInventory() as unknown as { sections: Array<{ title?: unknown } | string> }; const section = x.sections[1]; if (section && typeof section !== "string") section.title = 3; x.sections.push("x");
   const v = validateAssetsInventory(x); assert.ok(v.errors.includes("sections[1].title: expected string")); assert.ok(v.errors.includes("sections[4]: expected object")); }
 console.log("check-assets: OK");

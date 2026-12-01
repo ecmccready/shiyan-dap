@@ -16,7 +16,7 @@ export default function WorkbenchDashboardPage() {
     <main className="max-w-3xl mx-auto p-8 text-zinc-300">
       <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
       <p className="text-sm text-zinc-400 mb-6">
-        Live middleware: POST /api/v1/telemetry with predicted and observed. Non-converged runs return review_flag: "DRIFT_EXCEEDED". Optional auto_proof stores the result.
+        Live middleware: POST /api/v1/telemetry with predicted and observed. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. Optional auto_proof stores the result.
       </p>
       <div className="border border-zinc-800 rounded-xl p-5 bg-zinc-950 text-sm">
         Routes are force-dynamic. Suspense boundary is in the workbench layout.
@@ -66,13 +66,13 @@ export default function WorkbenchDashboardPage() {
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Live middleware</div>
         <div className="text-sm text-zinc-400">
-          /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: "DRIFT_EXCEEDED". /api/v1/proof hashes and stores the result as an experience record.
+          /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. /api/v1/proof hashes and stores the result as an experience record.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Drift review</div>
         <div className="text-sm text-zinc-400">
-          When Φ does not converge, the telemetry response includes review_flag: "DRIFT_EXCEEDED". Flag the runtime for human review.
+          When Φ does not converge, the telemetry response includes review_flag: &quot;DRIFT_EXCEEDED&quot;. Flag the runtime for human review.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
@@ -199,13 +199,13 @@ export default function WorkbenchDashboardPage() {
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Force-dynamic</div>
         <div className="text-sm text-zinc-400">
-          /api/v1/telemetry and /api/v1/proof export dynamic = "force-dynamic". Workbench layout wraps children in Suspense. Vercel build is stable.
+          /api/v1/telemetry and /api/v1/proof export dynamic = &quot;force-dynamic&quot;. Workbench layout wraps children in Suspense. Vercel build is stable.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Stream test</div>
         <div className="text-sm text-zinc-400">
-          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: "DRIFT_EXCEEDED". Both can include auto_proof.
+          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: &quot;DRIFT_EXCEEDED&quot;. Both can include auto_proof.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
@@ -271,7 +271,7 @@ export default function WorkbenchDashboardPage() {
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Platform contract</div>
         <div className="text-sm text-zinc-400">
-          PLATFORM_CONTRACT_VERSION = "1.1". Four stable interfaces: ExperienceRecord, VerificationResult, MetamorphicResult, NextActionProposal. A third-party Workbench produces these without modifying the core engine.
+          PLATFORM_CONTRACT_VERSION = &quot;1.1&quot;. Four stable interfaces: ExperienceRecord, VerificationResult, MetamorphicResult, NextActionProposal. A third-party Workbench produces these without modifying the core engine.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
@@ -283,19 +283,19 @@ export default function WorkbenchDashboardPage() {
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Stream harness result</div>
         <div className="text-sm text-zinc-400">
-          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges (Φ stable). Frame 2 returns review_flag: "DRIFT_EXCEEDED". Both can include auto_proof: true.
+          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges (Φ stable). Frame 2 returns review_flag: &quot;DRIFT_EXCEEDED&quot;. Both can include auto_proof: true.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Force-dynamic and Suspense</div>
         <div className="text-sm text-zinc-400">
-          /api/v1/telemetry and /api/v1/proof export dynamic = "force-dynamic". The workbench layout wraps children in Suspense. Vercel build is stable.
+          /api/v1/telemetry and /api/v1/proof export dynamic = &quot;force-dynamic&quot;. The workbench layout wraps children in Suspense. Vercel build is stable.
         </div>
       </div>
       <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
         <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Stream test result</div>
         <div className="text-sm text-zinc-400">
-          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: "DRIFT_EXCEEDED". Both can include auto_proof.
+          scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: &quot;DRIFT_EXCEEDED&quot;. Both can include auto_proof.
         </div>
       </div>
     </main>

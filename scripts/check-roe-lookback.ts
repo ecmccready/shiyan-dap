@@ -1,5 +1,10 @@
 import * as UrlView from "../src/lib/roe-lookback-url";
 import { readFileSync } from "node:fs";
+import * as nodeFs from "node:fs";
+import * as nodePath from "node:path";
+import * as roeLookbackLib from "../src/lib/level4/roe-lookback";
+import * as roeUrlLib from "../src/lib/roe-lookback-url";
+import * as evidencePacksLink from "../src/lib/evidence-packs-link";
 /** Fixture checks for the inspect-only ROE look-back (aethel.roe.lookback.v1). */
 import assert from "node:assert/strict";
 import { lookbackApplyViewShouldPulse, lookbackApplyViewPulse, LOOKBACK_APPLY_VIEW_PULSE_MS } from "../src/lib/level4/roe-lookback";
@@ -305,7 +310,7 @@ console.log("clear all -> with 1+ stacked look-back top toasts a ✕ Clear all N
   const st = lookbackToastStack({ agree: e.text }); assert.equal(dismissedLookbackToastHistory(pushLookbackToastHistory([], st), st).length, 0, "restored toast leaves the strip while live"); }
 console.log("restore -> 📌 on a look-back Recent toasts pill re-shows it as a live top toast (same slot/timer), no-op if already showing");
 console.log("OK");
-{ const h = [{ id: "win" as const, text: "A", tone: "green" as const }, { id: "agree" as const, text: "B", tone: "green" as const }, { id: "empty_filter" as const, text: "C", tone: "amber" as const }] as any[];
+{ const h = [{ id: "win" as const, text: "A", tone: "green" as const }, { id: "agree" as const, text: "B", tone: "green" as const }, { id: "empty_filter" as const, text: "C", tone: "amber" as const }] as never[];
   assert.deepEqual(removeLookbackToastHistoryEntry(h, h[1]).map((x) => x.text), ["A", "C"], "remove one keeps order");
   assert.equal(removeLookbackToastHistoryEntry(h, { text: "Z", tone: "green" }).length, 3);
   assert.equal(removeLookbackToastHistoryEntry(h, null).length, 3); assert.deepEqual(removeLookbackToastHistoryEntry(null, h[0]), []);
@@ -387,13 +392,13 @@ console.log("OK");
   for (const id of ["win", "agree", null, undefined, 3]) assert.equal(lookbackToastClickAction(id), "copy");
   console.log("empty-filter toast click -> resets Show to All (still copies)"); }
 
-{ for (const v of [null, undefined, 0, NaN]) assert.equal(lookbackPhiGapChip(v as any, "rank"), null);
+{ for (const v of [null, undefined, 0, NaN]) assert.equal(lookbackPhiGapChip(v as never, "rank"), null);
   const a = lookbackPhiGapChip(0.12, "rank")!; assert.equal(a.label, "Φ +0.12 vs greedy"); assert.equal(a.tone, "up"); assert.equal(a.nextSort, "dphi"); assert.equal(a.changes, true);
   const b = lookbackPhiGapChip(-0.05, "dphi")!; assert.equal(b.label, "Φ −0.05 vs greedy"); assert.equal(b.tone, "down"); assert.equal(b.changes, false);
   console.log("ok lookbackPhiGapChip"); }
 
 { assert.equal(lookbackVerdictCopiesCompare(null), false); assert.equal(lookbackVerdictCopiesCompare(undefined), false);
-  const c = scoreSealedPaths([] as any); assert.equal(lookbackVerdictCopiesCompare(c), lookbackComparePack(c) !== "");
+  const c = scoreSealedPaths([] as never); assert.equal(lookbackVerdictCopiesCompare(c), lookbackComparePack(c) !== "");
   console.log("ok lookbackVerdictCopiesCompare"); }
 
 assert.equal(lookbackDeltaECopiesSummary(c), true); assert.equal(lookbackDeltaECopiesSummary(same), lookbackSummaryJson(same) !== "");
@@ -467,10 +472,10 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.ok(LOOKBACK_KEYMAP.some((k) => k.key === "v")); console.log("lookbackVerdictKey OK"); }
 
 { assert.equal(lookbackRunnerUpLeadChip(null), null);
-  const P = (run_id: string, e: number) => ({ run_id, cumulative_delta_e: e, final_phi: 1, steps: 2 } as any);
-  assert.equal(lookbackRunnerUpLeadChip({ paths: [P("a", 1)] } as any), null);
-  const a = lookbackRunnerUpLeadChip({ paths: [P("b", 0.5), P("a", 0.62)] } as any)!; assert.equal(a.label, "lead +0.12 over #2"); assert.equal(a.runner_up, "b"); assert.equal(a.tie, false);
-  const t = lookbackRunnerUpLeadChip({ paths: [P("a", 0.5), P("b", 0.5)] } as any)!; assert.equal(t.tie, true); assert.equal(t.label, "tie with #2");
+  const P = (run_id: string, e: number) => ({ run_id, cumulative_delta_e: e, final_phi: 1, steps: 2 } as never);
+  assert.equal(lookbackRunnerUpLeadChip({ paths: [P("a", 1)] } as never), null);
+  const a = lookbackRunnerUpLeadChip({ paths: [P("b", 0.5), P("a", 0.62)] } as never)!; assert.equal(a.label, "lead +0.12 over #2"); assert.equal(a.runner_up, "b"); assert.equal(a.tie, false);
+  const t = lookbackRunnerUpLeadChip({ paths: [P("a", 0.5), P("b", 0.5)] } as never)!; assert.equal(t.tie, true); assert.equal(t.label, "tie with #2");
   console.log("ok lookbackRunnerUpLeadChip"); }
 
 { const P = lookbackRunnerUpPulse, M = LOOKBACK_RUNNER_UP_PULSE_MS; assert.equal(M, 2400); assert.equal(P(null, 5), false); assert.equal(P(1000, 1000), true); assert.equal(P(1000, 1000 + M - 1), true); assert.equal(P(1000, 1000 + M), false); assert.equal(P(1000, 999), false); assert.equal(P(NaN, 1), false);
@@ -481,34 +486,34 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.equal(K({ key: "2", ctrlKey: true }, "b", null), null); assert.equal(K({ key: "2", targetTag: "textarea" }, "b", null), null); assert.equal(K({ key: "2", editable: true }, "b", null), null);
   const a = K(E, "b", { filter: "winners", focus: null, open: null })!; assert.equal(a.target, "b"); assert.equal(a.changed, true); assert.equal(a.toast, "2 → runner-up (#2)");
   const n = K(E, "b", { filter: "all", focus: "b", open: "b" })!; assert.equal(n.changed, false); assert.equal(n.toast, null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "2")); console.log("lookbackRunnerUpKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "2")); console.log("lookbackRunnerUpKey OK"); }
 
 { const K = lookbackTopKey, E = { key: "1" };
   assert.equal(K(null, "a", null), null); assert.equal(K({ key: "2" }, "a", null), null); assert.equal(K(E, null, null), null); assert.equal(K(E, "", null), null);
   assert.equal(K({ key: "1", metaKey: true }, "a", null), null); assert.equal(K({ key: "1", targetTag: "input" }, "a", null), null); assert.equal(K({ key: "1", editable: true }, "a", null), null);
   const a = K(E, "a", { filter: "beaten", focus: "b", open: null })!; assert.equal(a.target, "a"); assert.equal(a.changed, true); assert.equal(a.toast, "1 → TOP (#1)");
   const n = K(E, "a", { filter: "all", focus: "a", open: "a" })!; assert.equal(n.changed, false); assert.equal(n.toast, null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "1")); console.log("lookbackTopKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "1")); console.log("lookbackTopKey OK"); }
 
 { const K = lookbackThirdKey, E = { key: "3" };
   assert.equal(K(null, "a", null), null); assert.equal(K({ key: "1" }, "a", null), null); assert.equal(K(E, null, null), null);
   assert.equal(K({ key: "3", ctrlKey: true }, "a", null), null); assert.equal(K({ key: "3", targetTag: "textarea" }, "a", null), null); assert.equal(K({ key: "3", editable: true }, "a", null), null);
   const a = K(E, "c", { filter: "winners", focus: "a", open: null })!; assert.equal(a.target, "c"); assert.equal(a.changed, true); assert.equal(a.toast, "3 → path #3");
   const n = K(E, "c", { filter: "all", focus: "c", open: "c" })!; assert.equal(n.changed, false); assert.equal(n.toast, null);
-  assert.equal(lookbackThirdFocusTarget(null), null); assert.equal(lookbackThirdFocusTarget({} as any), null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "3")); console.log("lookbackThirdKey OK (no-op <3 paths)"); }
+  assert.equal(lookbackThirdFocusTarget(null), null); assert.equal(lookbackThirdFocusTarget({} as never), null);
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "3")); console.log("lookbackThirdKey OK (no-op <3 paths)"); }
 
-{ assert.equal(lookbackThirdChip(null), null); assert.equal(lookbackThirdChip({} as any), null);
+{ assert.equal(lookbackThirdChip(null), null); assert.equal(lookbackThirdChip({} as never), null);
   const P = lookbackThirdPulse, M = LOOKBACK_THIRD_PULSE_MS; assert.equal(P(null, 1), false); assert.equal(P(10, 10), true); assert.equal(P(10, 10 + M), false); assert.equal(P(10, 9), false);
   const S = lookbackThirdShouldPulse; assert.equal(S(false, "p3"), true); assert.equal(S(true, "p3"), false); assert.equal(S(false, null), false); console.log("lookbackThirdChip/Pulse OK"); }
 
-{ assert.equal(lookbackSecondChip(null), null); assert.equal(lookbackSecondChip({} as any), null);
+{ assert.equal(lookbackSecondChip(null), null); assert.equal(lookbackSecondChip({} as never), null);
   console.log("lookbackSecondChip OK (null <2 paths; shares runner-up pulse)"); }
 
-{ assert.equal(lookbackFirstChip(null), null); assert.equal(lookbackFirstChip({} as any), null);
+{ assert.equal(lookbackFirstChip(null), null); assert.equal(lookbackFirstChip({} as never), null);
   console.log("lookbackFirstChip OK (null with no paths; reuses TOP badge pulse)"); }
 
-{ assert.equal(lookbackGreedyChip(null), null); assert.equal(lookbackGreedyChip({} as any), null); assert.equal(lookbackGreedyChip(scoreSealedPaths([])), null);
+{ assert.equal(lookbackGreedyChip(null), null); assert.equal(lookbackGreedyChip({} as never), null); assert.equal(lookbackGreedyChip(scoreSealedPaths([])), null);
   const P = lookbackGreedyChipPulse, M = LOOKBACK_GREEDY_CHIP_PULSE_MS; assert.equal(P(null, 1), false); assert.equal(P(10, 10), true); assert.equal(P(10, 10 + M), false); assert.equal(P(10, 9), false);
   const S = lookbackGreedyChipShouldPulse; assert.equal(S(false, "g"), true); assert.equal(S(true, "g"), false); assert.equal(S(false, null), false); console.log("lookbackGreedyChip/Pulse OK"); }
 
@@ -518,20 +523,20 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   const a = K(E, "g", { filter: "winners", focus: "a", open: null })!; assert.equal(a.target, "g"); assert.equal(a.changed, true); assert.equal(a.toast, "q → greedy path");
   const n = K(E, "g", { filter: "all", focus: "g", open: "g" })!; assert.equal(n.changed, false); assert.equal(n.toast, null);
   assert.equal(lookbackGreedyChipShouldPulse(false, a.target), true); assert.equal(lookbackGreedyChipShouldPulse(true, a.target), false);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "q")); console.log("lookbackGreedyKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "q")); console.log("lookbackGreedyKey OK"); }
 
 { const K = lookbackShowAllKey, E = { key: "a" };
   assert.deepEqual(K(E, "winner"), { next: "all", changed: true, toast: "a → Show All" });
   assert.deepEqual(K(E, "all"), { next: "all", changed: false, toast: null }, "already All: no toast");
   assert.equal(K(E, undefined)!.changed, false);
   for (const j of [{ key: "a", ctrlKey: true }, { key: "a", metaKey: true }, { key: "a", altKey: true }, { key: "a", targetTag: "input" }, { key: "a", targetTag: "TEXTAREA" }, { key: "a", editable: true }, { key: "A" }, { key: "b" }, null]) assert.equal(K(j as never, "winner"), null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "a")); console.log("lookbackShowAllKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "a")); console.log("lookbackShowAllKey OK"); }
 
 { const M = LOOKBACK_SHOW_ALL_PULSE_MS; assert.equal(M, 2400); assert.equal(lookbackShowAllPulse(null, 5), false); assert.equal(lookbackShowAllPulse(1000, 1000), true); assert.equal(lookbackShowAllPulse(1000, 1000 + M - 1), true); assert.equal(lookbackShowAllPulse(1000, 1000 + M), false); assert.equal(lookbackShowAllPulse(1000, 999), false); assert.equal(lookbackShowAllPulse(NaN, 1000), false);
   assert.equal(lookbackShowAllShouldPulse(false, true), true); assert.equal(lookbackShowAllShouldPulse(true, true), false); assert.equal(lookbackShowAllShouldPulse(false, false), false); assert.equal(lookbackShowAllShouldPulse(false, "x"), false); console.log("lookbackShowAllPulse OK"); }
 
 { assert.equal(lookbackShowAllChip("winner").show, true); assert.equal(lookbackShowAllChip("all").show, false); assert.equal(lookbackShowAllChip(null).show, false); assert.equal(lookbackShowAllChip("agree").label, "All ✕"); assert.equal(lookbackShowAllChip("x").next, "all");
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; const l = src.split("\n").find((x) => x.includes("data-roe-show-all-chip")) ?? ""; assert.ok(l.includes("lookbackShowAllShouldPulse") && l.includes('setRoleFilter("all")')); console.log("lookbackShowAllChip OK"); }
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; const l = src.split("\n").find((x) => x.includes("data-roe-show-all-chip")) ?? ""; assert.ok(l.includes("lookbackShowAllShouldPulse") && l.includes('setRoleFilter("all")')); console.log("lookbackShowAllChip OK"); }
 
 { const K = lookbackClearToastsKey;
   assert.deepEqual(K({ key: "d" }, 2), { changed: true, cleared: 2, toast: "d → cleared 2 toasts" });
@@ -539,7 +544,7 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.deepEqual(K({ key: "d" }, 0), { changed: false, cleared: 0, toast: null }, "none showing: no-op, no toast");
   assert.equal(K({ key: "d" }, NaN)!.changed, false); assert.equal(K({ key: "d" }, "3" as never)!.changed, false);
   for (const j of [{ key: "d", ctrlKey: true }, { key: "d", metaKey: true }, { key: "d", altKey: true }, { key: "d", targetTag: "input" }, { key: "d", targetTag: "TEXTAREA" }, { key: "d", editable: true }, { key: "D" }, { key: "x" }, null]) assert.equal(K(j as never, 2), null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "d")); console.log("lookbackClearToastsKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "d")); console.log("lookbackClearToastsKey OK"); }
 
 { const K = lookbackClearRecentKey;
   assert.deepEqual(K({ key: "e" }, 3), { changed: true, cleared: 3, toast: "e → cleared 3 recent toasts" });
@@ -547,8 +552,8 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.deepEqual(K({ key: "e" }, 0), { changed: false, cleared: 0, toast: null });
   assert.equal(K({ key: "e" }, NaN)!.changed, false);
   for (const j of [{ key: "e", ctrlKey: true }, { key: "e", metaKey: true }, { key: "e", altKey: true }, { key: "e", targetTag: "input" }, { key: "e", editable: true }, { key: "E" }, { key: "d" }, null]) assert.equal(K(j as never, 2), null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "e"));
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(src.includes("clearRecentKeyRef.current.clear = () => setToastHist((h) => clearLookbackToastHistory(h, topStack))")); console.log("lookbackClearRecentKey OK"); }
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "e"));
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(src.includes("clearRecentKeyRef.current.clear = () => setToastHist((h) => clearLookbackToastHistory(h, topStack))")); console.log("lookbackClearRecentKey OK"); }
 
 { const K = lookbackCopyRecentKey;
   assert.deepEqual(K({ key: "p", targetTag: "TR" }, 2), { changed: true, copied: 2, toast: "p → copied 2 recent toasts JSON" });
@@ -557,7 +562,7 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.equal(K({ key: "p", metaKey: true }, 2), null); assert.equal(K({ key: "p", targetTag: "textarea" }, 2), null); assert.equal(K({ key: "p", editable: true }, 2), null);
   assert.equal(K({ key: "e" }, 2), null); assert.equal(K(null, 2), null); assert.equal(K({ key: "p" }, NaN)?.changed, false);
   assert.ok(LOOKBACK_KEYMAP.some((r) => r.key === "p")); assert.equal(LOOKBACK_KEYMAP.filter((r) => r.key === "p").length, 1);
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(src.includes("copyRecentKeyRef.current.copy = (txt: string)")); assert.ok(src.includes("setCopyRecentPulseAt((p) => p ?? at); window.setTimeout(() => setCopyRecentAt((x) => (x === at ? null : x)), LOOKBACK_TOAST_PILL_COPIED_MS); setToast({ txt, at })"));
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(src.includes("copyRecentKeyRef.current.copy = (txt: string)")); assert.ok(src.includes("setCopyRecentPulseAt((p) => p ?? at); window.setTimeout(() => setCopyRecentAt((x) => (x === at ? null : x)), LOOKBACK_TOAST_PILL_COPIED_MS); setToast({ txt, at })"));
   console.log("lookbackCopyRecentKey OK"); }
 { const B = lookbackBeatenChip; assert.equal(B(0, "all").show, false); assert.equal(B(NaN, "all").show, false); assert.equal(B("x", "beaten").next, "beaten");
   assert.deepEqual(B(2, "all"), { show: true, label: "2 beaten", active: false, next: "beaten" }); assert.deepEqual(B(1, "beaten"), { show: true, label: "1 beaten ✓", active: true, next: "all" });
@@ -575,7 +580,7 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   const bk = K({ key: "b" }, 2, "all")!; assert.equal(bk.next, lookbackBeatenChip(2, "all").next); assert.equal(lookbackBeatenShouldPulse(false, "all", bk.next), true);
   assert.ok(LOOKBACK_KEYMAP.some((k) => k.key === "b")); console.log("lookbackBeatenKey OK (b shares chip next + pulse; effective-only toast; ? sheet)"); }
 
-{ const { lookbackWinnersChip: W, lookbackWinnersPulse: P, lookbackWinnersShouldPulse: S, lookbackWinnersKey: K, LOOKBACK_WINNERS_PULSE_MS: M } = require("../src/lib/level4/roe-lookback");
+{ const { lookbackWinnersChip: W, lookbackWinnersPulse: P, lookbackWinnersShouldPulse: S, lookbackWinnersKey: K, LOOKBACK_WINNERS_PULSE_MS: M } = roeLookbackLib;
   assert.equal(W(0, "all").show, false); assert.equal(W(NaN, "all").show, false);
   assert.deepEqual(W(2, "all"), { show: true, label: "2 winners", active: false, next: "winners" }); assert.deepEqual(W(1, "winners"), { show: true, label: "1 winner ✓", active: true, next: "all" });
   assert.equal(W(1, "beaten").next, "winners"); assert.equal(W(lookbackSummary(c).winners, "all").show, true); assert.equal(W(lookbackSummary(same).winners, "all").show, false);
@@ -585,7 +590,7 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.equal(K({ key: "w" }, 0, "all"), null); assert.equal(K({ key: "w", metaKey: true }, 1, "all"), null); assert.equal(K({ key: "w", targetTag: "input" }, 1, "all"), null); assert.equal(K({ key: "x" }, 1, "all"), null);
   assert.equal(LOOKBACK_KEYMAP.filter((k) => k.key === "w").length, 1); console.log("lookbackWinnersChip/Pulse/Key OK (w toggles ★ Winners ↔ All)"); }
 
-{ const { lookbackAgreeChip: A, lookbackAgreePulse: P, lookbackAgreeShouldPulse: S, lookbackAgreeKey: K, LOOKBACK_AGREE_PULSE_MS: M } = require("../src/lib/level4/roe-lookback");
+{ const { lookbackAgreeChip: A, lookbackAgreePulse: P, lookbackAgreeShouldPulse: S, lookbackAgreeKey: K, LOOKBACK_AGREE_PULSE_MS: M } = roeLookbackLib;
   assert.equal(A(0, "all").show, false); assert.equal(A(NaN, "all").show, false);
   assert.deepEqual(A(2, "all"), { show: true, label: "2 agree", active: false, next: "agree" }); assert.deepEqual(A(1, "agree"), { show: true, label: "1 agree ✓", active: true, next: "all" });
   assert.equal(A(1, "winners").next, "agree");
@@ -605,12 +610,12 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   assert.equal(K({ key: "z", ctrlKey: true }, "z1", null), null); assert.equal(K({ key: "z", targetTag: "textarea" }, "z1", null), null); assert.equal(K({ key: "z", editable: true }, "z1", null), null);
   const a = K(E, "z1", { filter: "beaten", focus: "x", open: null })!; assert.equal(a.target, "z1"); assert.equal(a.changed, true); assert.equal(a.toast, "z → last-ranked path");
   const n = K(E, "z1", { filter: "all", focus: "z1", open: "z1" })!; assert.equal(n.changed, false); assert.equal(n.toast, null);
-  assert.equal(lookbackLastFocusTarget(null), null); assert.equal(lookbackLastFocusTarget({} as any), null);
-  assert.ok(LOOKBACK_KEYMAP.some((x: any) => x.key === "z")); console.log("lookbackLastKey OK"); }
+  assert.equal(lookbackLastFocusTarget(null), null); assert.equal(lookbackLastFocusTarget({} as never), null);
+  assert.ok(LOOKBACK_KEYMAP.some((x: { key: string; tone?: string }) => x.key === "z")); console.log("lookbackLastKey OK"); }
 
-{ assert.equal(lookbackLastChip(null), null); assert.equal(lookbackLastChip({} as any), null);
+{ assert.equal(lookbackLastChip(null), null); assert.equal(lookbackLastChip({} as never), null);
   console.log("lookbackLastChip OK (null with <2 paths; click mirrors key z)"); }
-{ const F = lookbackFirstUpChip; assert.equal(F(null), null); assert.equal(F({} as any), null); assert.equal(F(scoreSealedPaths([])), null);
+{ const F = lookbackFirstUpChip; assert.equal(F(null), null); assert.equal(F({} as never), null); assert.equal(F(scoreSealedPaths([])), null);
   const f = F(c); assert.ok(f); assert.equal(f!.target, lookbackTopFocusTarget(c)); assert.equal(f!.label, "First ↑"); assert.equal(f!.target, lookbackFirstChip(c)!.target);
   assert.ok(lookbackLastChip(c)); assert.notEqual(f!.target, lookbackLastChip(c)!.target);
   console.log("lookbackFirstUpChip OK (pairs with Last ↓; same target as key 1 / #1)"); }
@@ -829,13 +834,13 @@ console.log("Δe copy    -> sticky +Δe click copies summary JSON (same as g)");
   const J = lookbackMaxGapJumpChanged; assert.equal(J(null, {}), false); assert.equal(J("t", { visible: true, focus: "t", open: "t" }), false); assert.equal(J("t", { visible: false, focus: "t", open: "t" }), true); assert.equal(J("t", { focus: "u", open: "t" }), true);
   assert.equal(lookbackMaxGapJumpPulse(0, 1), true); assert.equal(lookbackMaxGapJumpPulse(0, LOOKBACK_MAX_GAP_JUMP_PULSE_MS), false); assert.equal(lookbackMaxGapJumpPulse("x", 1), false);
   const rows = rankedLookbackRows(c); const mg = lookbackMaxGapJumpChip(c);
-  if (rows.length) { assert.ok(mg); const v = (r: any) => (typeof r.delta_phi_vs_greedy === "number" ? r.delta_phi_vs_greedy : -Infinity); const exp = [...rows].sort((a, b) => v(b) - v(a) || a.rank - b.rank)[0]; assert.equal(mg!.target, exp.run_id); assert.equal(mg!.label, "ΔΦ ↓"); } else assert.equal(mg, null);
+  if (rows.length) { assert.ok(mg); const v = (r: (typeof rows)[number]) => (typeof r.delta_phi_vs_greedy === "number" ? r.delta_phi_vs_greedy : -Infinity); const exp = [...rows].sort((a, b) => v(b) - v(a) || a.rank - b.rank)[0]; assert.equal(mg!.target, exp.run_id); assert.equal(mg!.label, "ΔΦ ↓"); } else assert.equal(mg, null);
   console.log(`ok lookbackMaxGapJumpChip / Changed / Pulse (sticky ΔΦ ↓ → ${mg?.target ?? "none"})`); }
 { assert.equal(lookbackMinPhiJumpChip(null), null);
   const J = lookbackMinPhiJumpChanged; assert.equal(J(null, {}), false); assert.equal(J("t", { visible: true, focus: "t", open: "t" }), false); assert.equal(J("t", { visible: false, focus: "t", open: "t" }), true); assert.equal(J("t", { focus: "t", open: null }), true);
   assert.equal(lookbackMinPhiJumpPulse(0, 1), true); assert.equal(lookbackMinPhiJumpPulse(0, LOOKBACK_MIN_PHI_JUMP_PULSE_MS), false); assert.equal(lookbackMinPhiJumpPulse("x", 1), false);
   const rows = rankedLookbackRows(c); const lp = lookbackMinPhiJumpChip(c);
-  if (rows.length) { assert.ok(lp); const v = (r: any) => (typeof r.final_phi === "number" ? r.final_phi : Infinity); const exp = [...rows].sort((a, b) => v(a) - v(b) || a.rank - b.rank)[0]; assert.equal(lp!.target, exp.run_id); assert.equal(lp!.label, "Φ ↑"); assert.equal(lp!.rank, exp.rank); } else assert.equal(lp, null);
+  if (rows.length) { assert.ok(lp); const v = (r: (typeof rows)[number]) => (typeof r.final_phi === "number" ? r.final_phi : Infinity); const exp = [...rows].sort((a, b) => v(a) - v(b) || a.rank - b.rank)[0]; assert.equal(lp!.target, exp.run_id); assert.equal(lp!.label, "Φ ↑"); assert.equal(lp!.rank, exp.rank); } else assert.equal(lp, null);
   const tie = { ...c!, paths: c!.paths.map((p) => ({ ...p, final_phi: 0.5 })) } as typeof c; assert.equal(lookbackMinPhiJumpChip(tie)!.target, rankedLookbackRows(tie)[0].run_id);
   const nul = { ...c!, paths: c!.paths.map((p) => ({ ...p, final_phi: null })) } as typeof c; assert.equal(lookbackMinPhiJumpChip(nul)!.rank, 1);
   console.log(`ok lookbackMinPhiJumpChip / Changed / Pulse (sticky Φ ↑ → ${lp?.target ?? "none"})`); }
@@ -891,10 +896,10 @@ if (rankedLookbackRows(c).length) { const vu = "https://x.test/workbench/status?
 if (rankedLookbackRows(c).length) { const vu = "https://x.test/workbench/status?lb_show=winners"; assert.equal(JSON.parse(lookbackAllStepsJson(c, vu)!).view_url, vu);
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(lookbackAllStepsJson(c, bad as never), lookbackAllStepsJson(c), "no view_url = unchanged all_steps");
   console.log("all_steps   -> optional view_url (shareable lb_* link); absent when not http(s)"); }
-{ const m = require("../src/lib/evidence-packs-link"); assert.equal(m.EVIDENCE_PACKS_HREF, "/workbench/offer#evidence-packs");
+{ const m = evidencePacksLink; assert.equal(m.EVIDENCE_PACKS_HREF, "/workbench/offer#evidence-packs");
   assert.equal(m.evidencePacksChipLabel("medicare"), "Medicare · Evidence packs →"); assert.equal(m.evidencePacksChipLabel("lookback"), "Evidence packs →");
   console.log("evidencePacksChip OK (→ /workbench/offer#evidence-packs)"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); assert.ok(c.includes('"/workbench/audit"')); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(s.includes('<AuditSummaryChip scope="lookback"'));
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); assert.ok(c.includes('"/workbench/audit"')); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(s.includes('<AuditSummaryChip scope="lookback"'));
   console.log("auditSummaryChip OK (sticky → /workbench/audit)"); }
 
 // Packs ▾/▴ toggle
@@ -1158,10 +1163,10 @@ console.log("check-roe-lookback: Esc order help → toasts → Packs ▴ → Jum
     assert.equal(sp.get("lb_focus"), "p1"); assert.equal(sp.get("lb_expand"), "1"); assert.equal(sp.get("lb_show"), "winners"); assert.equal(sp.get("lb_sort"), "dphi"); assert.equal(sp.get("lb_packs"), "1"); assert.equal(sp.get("k"), "1");
     assert.equal(U.lookbackShareableViewUrl("https://x.test/workbench/status", { ...st, focusRunId: "<x>", expandAll: false })!.includes("lb_focus"), false);
     assert.equal(U.lookbackShareableViewUrl("ftp://x/workbench/status", st), null); assert.equal(U.lookbackShareableViewUrl("nope", st), null);
-    const nsrc = readFileSync(require("path").join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(nsrc.includes("lookbackShareableViewUrl(window.location.href")); assert.ok(!/cmpViewUrl = \(\) => \{ try \{ return lookbackUrlWithView/.test(nsrc));
+    const nsrc = readFileSync(nodePath.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8") as string; assert.ok(nsrc.includes("lookbackShareableViewUrl(window.location.href")); assert.ok(!/cmpViewUrl = \(\) => \{ try \{ return lookbackUrlWithView/.test(nsrc));
     console.log("ok: lookbackShareableViewUrl -> all look-back pack view_urls carry lb_focus / lb_expand"); }
   console.log("url focus   -> lb_focus / lb_expand optional; defaults + invalid omitted; link/apply/reset sync"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes("aethel.lookback.auditChip.pulsed") && c.includes("firstUsePulseKey") && c.includes("data-first-use-pulse"), "audit chip first-use pulse"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_AUDIT_CHIP_PULSE_KEY}"), "look-back wires audit chip pulse"); console.log("ok: look-back Audit summary chip first-use pulse"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes("aethel.lookback.auditChip.pulsed") && c.includes("firstUsePulseKey") && c.includes("data-first-use-pulse"), "audit chip first-use pulse"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_AUDIT_CHIP_PULSE_KEY}"), "look-back wires audit chip pulse"); console.log("ok: look-back Audit summary chip first-use pulse"); }
 
 // `.` → Audit summary
 assert.ok(lookbackAuditKey({ key: "`" })); assert.ok(!lookbackAuditKey({ key: "`", targetTag: "INPUT" })); assert.ok(!lookbackAuditKey({ key: "`", editable: true })); assert.ok(!lookbackAuditKey({ key: "`", ctrlKey: true })); assert.ok(!lookbackAuditKey({ key: "`", metaKey: true })); assert.ok(!lookbackAuditKey({ key: "`", altKey: true })); assert.ok(!lookbackAuditKey({ key: "." })); assert.ok(!lookbackAuditKey({ key: "," })); assert.ok(LOOKBACK_KEYMAP.some((r) => r.key === "`")); assert.ok(!lookbackAuditKey(null));
@@ -1176,20 +1181,20 @@ assert.ok(!lookbackAssetsKey({ key: "," }) && !lookbackAuditKey({ key: "," }) &&
 { const src = readFileSync(new URL("../src/components/RoeLookbackNote.tsx", import.meta.url), "utf8"); assert.ok(src.includes("lookbackComplianceKey(") && src.includes(`'[data-compliance-chip="lookback"]'`)); }
 console.log("ok lookbackComplianceKey");
 
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('"/workbench/assets"') && c.includes("teal"), "asset map chip"); assert.ok(s.includes('<AssetMapChip scope="lookback"'), "look-back wires asset map chip"); console.log("ok: look-back Asset map chip"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('LOOKBACK_ASSET_MAP_CHIP_PULSE_KEY = "aethel.lookback.assetMapChip.pulsed"') && c.includes("data-first-use-pulse"), "asset map chip key"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_ASSET_MAP_CHIP_PULSE_KEY}"), "look-back wires asset map chip pulse"); console.log("ok: look-back Asset map chip first-use pulse"); }
-{ const m = require("../src/lib/level4/roe-lookback"); const h = [{ id: "win", text: "a", tone: "green" }, { id: "agree", text: "b", tone: "blue" }, { id: "win", text: "c", tone: "green" }] as any; const c = m.lookbackRecentToneCounts(h); assert.deepEqual(c, { all: 3, green: 2, blue: 1, amber: 0 }); assert.equal(m.filterLookbackRecentToasts(h, "green").length, 2); assert.equal(m.filterLookbackRecentToasts(h, "bogus").length, 3); assert.equal(m.filterLookbackRecentToasts(null, "all").length, 0); const ch = m.lookbackRecentToneChips(h, "all"); assert.deepEqual(ch.map((x: any) => x.tone), ["all", "green", "blue"]); assert.equal(ch[1].label, "✓ Win 2"); assert.ok(m.lookbackRecentToneChips(h, "amber").some((x: any) => x.tone === "amber" && x.active)); console.log("ok: Recent toasts tone filter"); }
-{ const m = require("../src/lib/level4/roe-lookback"); assert.equal(m.lookbackCopyRecentToast(2, "green"), "copied 2 Win recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(1, "blue"), "copied 1 Agree recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(0, "amber"), "copied 0 Empty recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(3, "all"), "copied 3 recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(3, "bogus"), "copied 3 recent toasts JSON"); console.log("ok: Copy recent toast chip labels"); }
-{ const U = require("../src/lib/roe-lookback-url"); const base = { show: "all", sort: "rank", packs: false, jumps: false } as any;
-  assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "green" }), { lb_tone: "win" }); assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "all" }), {}); assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "bogus" }), {});
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('"/workbench/assets"') && c.includes("teal"), "asset map chip"); assert.ok(s.includes('<AssetMapChip scope="lookback"'), "look-back wires asset map chip"); console.log("ok: look-back Asset map chip"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('LOOKBACK_ASSET_MAP_CHIP_PULSE_KEY = "aethel.lookback.assetMapChip.pulsed"') && c.includes("data-first-use-pulse"), "asset map chip key"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_ASSET_MAP_CHIP_PULSE_KEY}"), "look-back wires asset map chip pulse"); console.log("ok: look-back Asset map chip first-use pulse"); }
+{ const m = roeLookbackLib; const h = [{ id: "win", text: "a", tone: "green" }, { id: "agree", text: "b", tone: "blue" }, { id: "win", text: "c", tone: "green" }] as unknown as Parameters<typeof m.lookbackRecentToneCounts>[0]; const c = m.lookbackRecentToneCounts(h); assert.deepEqual(c, { all: 3, green: 2, blue: 1, amber: 0 }); assert.equal(m.filterLookbackRecentToasts(h, "green").length, 2); assert.equal(m.filterLookbackRecentToasts(h, "bogus").length, 3); assert.equal(m.filterLookbackRecentToasts(null, "all").length, 0); const ch = m.lookbackRecentToneChips(h, "all"); assert.deepEqual(ch.map((x) => x.tone), ["all", "green", "blue"]); assert.equal(ch[1].label, "✓ Win 2"); assert.ok(m.lookbackRecentToneChips(h, "amber").some((x) => x.tone === "amber" && x.active)); console.log("ok: Recent toasts tone filter"); }
+{ const m = roeLookbackLib; assert.equal(m.lookbackCopyRecentToast(2, "green"), "copied 2 Win recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(1, "blue"), "copied 1 Agree recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(0, "amber"), "copied 0 Empty recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(3, "all"), "copied 3 recent toasts JSON"); assert.equal(m.lookbackCopyRecentToast(3, "bogus"), "copied 3 recent toasts JSON"); console.log("ok: Copy recent toast chip labels"); }
+{ const U = roeUrlLib; const base = { show: "all" as const, sort: "rank" as const, packs: false, jumps: false };
+  assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "green" }), { lb_tone: "win" }); assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "all" }), {}); assert.deepEqual(U.serializeLookbackUrlView({ ...base, tone: "bogus" } as unknown as Parameters<typeof U.serializeLookbackUrlView>[0]), {});
   assert.deepEqual(U.parseLookbackUrlView("lb_tone=agree"), { tone: "blue" }); assert.deepEqual(U.parseLookbackUrlView("lb_tone=empty"), { tone: "amber" }); assert.deepEqual(U.parseLookbackUrlView("lb_tone=zzz"), {}); assert.equal(U.parseLookbackUrlView("lb_show=winners").tone, undefined);
   assert.equal(U.lookbackToneFromUrl(null), "all"); assert.equal(U.lookbackToneFromUrl("__proto__"), "all");
-  const su = U.lookbackShareableViewUrl("https://x.test/workbench/status?lb_tone=win", { show: "all", sort: "rank", packsOpen: false, jumpsOpen: false, recentTone: "amber" }); assert.equal(new URL(su).searchParams.get("lb_tone"), "empty");
-  assert.equal(new URL(U.lookbackShareableViewUrl("https://x.test/workbench/status?lb_tone=win", { show: "all", sort: "rank", packsOpen: false, jumpsOpen: false })).searchParams.get("lb_tone"), null);
+  const su = U.lookbackShareableViewUrl("https://x.test/workbench/status?lb_tone=win", { show: "all", sort: "rank", packsOpen: false, jumpsOpen: false, recentTone: "amber" }); assert.ok(su); assert.equal(new URL(su).searchParams.get("lb_tone"), "empty");
+  const suDefault = U.lookbackShareableViewUrl("https://x.test/workbench/status?lb_tone=win", { show: "all", sort: "rank", packsOpen: false, jumpsOpen: false }); assert.ok(suDefault); assert.equal(new URL(suDefault).searchParams.get("lb_tone"), null);
   assert.equal(U.stripLookbackUrlParams("https://x.test/workbench/status?lb_tone=win&a=1").href, "https://x.test/workbench/status?a=1");
   const l = U.parseLookbackLinkText("https://x.test/workbench/status?lb_tone=agree"); assert.ok(l.ok && l.view.tone === "blue"); assert.ok(U.lookbackApplyLinkToast(l).includes("recent agree"));
   assert.equal(U.lookbackApplyViewUrl("https://x.test/workbench/status", { show: "all", sort: "rank", packsOpen: false, jumpsOpen: false, recentTone: "green" }).href, "https://x.test/workbench/status?lb_tone=win");
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(src.includes("tone: recentTone }") && src.includes("allOpen, recentTone]") && src.includes('setRecentTone("all"); window.setTimeout') && src.includes("if (u.tone) setRecentTone"), "lb_tone wired");
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(src.includes("tone: recentTone }") && src.includes("allOpen, recentTone]") && src.includes('setRecentTone("all"); window.setTimeout') && src.includes("if (u.tone) setRecentTone"), "lb_tone wired");
   console.log("ok: lb_tone Recent tone filter in shareable view URL"); }
 
 { assert.deepEqual([...LOOKBACK_RECENT_TONE_CYCLE], ["all", "green", "blue", "amber"]); assert.equal(cycleLookbackRecentTone("all"), "green"); assert.equal(cycleLookbackRecentTone("green"), "blue"); assert.equal(cycleLookbackRecentTone("blue"), "amber"); assert.equal(cycleLookbackRecentTone("amber"), "all"); assert.equal(cycleLookbackRecentTone("bogus"), "green"); assert.equal(cycleLookbackRecentTone(undefined), "green");
@@ -1202,7 +1207,7 @@ console.log("ok lookbackComplianceKey");
   const src = readFileSync(new URL("../src/components/RoeLookbackNote.tsx", import.meta.url), "utf8"); assert.ok(src.includes("lookbackDivergenceTarget(c)") && src.includes("data-roe-lookback-step=") && src.includes("divCopyRef.current"), "⑂ chip jumps to step; Shift+D copy-only"); console.log("ok lookbackDivergenceTarget (⑂ chip jump + copy)"); }
 { const src = readFileSync(new URL("../src/components/RoeLookbackNote.tsx", import.meta.url), "utf8"); assert.ok(src.includes('LOOKBACK_DIVERGE_CHIP_PULSE_KEY = "aethel.lookback.divergeChip.pulsed"') && src.includes("<DivergeChipButton data-roe-summary-divergence") && src.includes("data-first-use-pulse={pulsing"), "⑂ diverge chip first-use pulse"); console.log("ok: look-back ⑂ diverge chip first-use pulse"); }
 { const src = readFileSync(new URL("../src/components/RoeLookbackNote.tsx", import.meta.url), "utf8"); assert.ok(src.includes('LOOKBACK_PAYOFF_CHIP_PULSE_KEY = "aethel.lookback.payoffChip.pulsed"') && src.includes("<PayoffChipButton data-roe-summary-payoff") && src.includes("function PayoffChipButton"), "↺ payoff chip first-use pulse"); console.log("ok: look-back ↺ payoff chip first-use pulse"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('"/workbench/compliance"') && c.includes("sky") && c.includes("data-compliance-chip"), "compliance chip"); assert.ok(s.includes('<ComplianceChip scope="lookback"'), "lookback wires compliance chip"); console.log("ok: lookback Compliance chip"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('LOOKBACK_COMPLIANCE_CHIP_PULSE_KEY = "aethel.lookback.complianceChip.pulsed"') && c.includes("data-first-use-pulse"), "compliance chip key"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_COMPLIANCE_CHIP_PULSE_KEY}"), "look-back wires compliance chip pulse"); console.log("ok: look-back Compliance chip first-use pulse"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('"/workbench/compliance"') && c.includes("sky") && c.includes("data-compliance-chip"), "compliance chip"); assert.ok(s.includes('<ComplianceChip scope="lookback"'), "lookback wires compliance chip"); console.log("ok: lookback Compliance chip"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const r = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8"); assert.ok(c.includes('LOOKBACK_COMPLIANCE_CHIP_PULSE_KEY = "aethel.lookback.complianceChip.pulsed"') && c.includes("data-first-use-pulse"), "compliance chip key"); assert.ok(r.includes("firstUsePulseKey={LOOKBACK_COMPLIANCE_CHIP_PULSE_KEY}"), "look-back wires compliance chip pulse"); console.log("ok: look-back Compliance chip first-use pulse"); }
 
 { const src = readFileSync(new URL("../src/components/RoeLookbackNote.tsx", import.meta.url), "utf8"); assert.ok(src.includes('ev.key === "P" && ev.shiftKey') && src.includes("payoffCopyRef.current = copyPo") && src.includes("(Shift+P copies only)"), "Shift+P copies ↺ payoff only"); assert.ok(LOOKBACK_KEYMAP.some((r) => r.key === "Shift+P") && LOOKBACK_KEYMAP.filter((r) => r.key.split(" / ").includes("P")).length === 0, "Shift+P on cheat sheet, P free"); assert.equal(lookbackCopyRecentKey({ key: "P", targetTag: "TR" }, 1), null, "P not Copy recent"); }

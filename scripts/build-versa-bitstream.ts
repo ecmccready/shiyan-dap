@@ -94,7 +94,7 @@ function route(seed: number, netHash: string, label: string): SeedRec {
     cwd: WORK, encoding: "utf8", env, timeout: BOUND_S * 1000, maxBuffer: 8 * 1024 * 1024,
   });
   const wall = (Date.now() - t0) / 1000;
-  const timedOut = r.error?.code === "ETIMEDOUT" || /ETIMEDOUT/.test(String(r.error ?? ""));
+  const timedOut = (r.error && "code" in r.error && r.error.code === "ETIMEDOUT") || /ETIMEDOUT/.test(String(r.error ?? ""));
   let clocks: SeedRec["clocks"] = {};
   let fmax: number | null = null;
   let comb: Util | null = null;

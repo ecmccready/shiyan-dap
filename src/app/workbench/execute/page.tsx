@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 
 type MetamorphicResult = {
@@ -11,20 +11,16 @@ type MetamorphicResult = {
   converged: boolean;
 };
 
-export default function ExecutePage() {
-  const [result, setResult] = useState<MetamorphicResult | null>(null);
+const DEMO_RESULT: MetamorphicResult = {
+  step: 2,
+  observedValue: 0.847,
+  predictedValue: 0.88,
+  phi: 0.1612,
+  converged: true,
+};
 
-  useEffect(() => {
-    // Fixture that matches the MetamorphicEngine output shape.
-    // In production this can be read from the experiment run artifact.
-    setResult({
-      step: 2,
-      observedValue: 0.847,
-      predictedValue: 0.88,
-      phi: 0.1612,
-      converged: true,
-    });
-  }, []);
+export default function ExecutePage() {
+  const [result] = useState<MetamorphicResult>(DEMO_RESULT);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -126,7 +122,7 @@ export default function ExecutePage() {
         <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
           <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Drift review</div>
           <div className="text-sm text-zinc-400">
-            When Φ does not converge, the telemetry response includes review_flag: "DRIFT_EXCEEDED". Flag the runtime for human review.
+            When Φ does not converge, the telemetry response includes review_flag: &quot;DRIFT_EXCEEDED&quot;. Flag the runtime for human review.
           </div>
         </div>
 
@@ -140,7 +136,7 @@ export default function ExecutePage() {
         <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
           <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Live middleware</div>
           <div className="text-sm text-zinc-400">
-            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: "DRIFT_EXCEEDED". /api/v1/proof hashes and stores the result as an experience record.
+            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. /api/v1/proof hashes and stores the result as an experience record.
           </div>
         </div>
 

@@ -49,7 +49,7 @@ const moduleText = read("src/lib/capability/engine/adaptive-model-discovery.ts")
 check("module does not import the silicon recovery selector", !moduleText.includes("feature-selector") && !moduleText.includes("selectRecoveryFromMeasuredFeatures"));
 check("module does not hard-code a silicon class policy map", !/n4-full-scan|silicon_class|silicon_strategy/.test(moduleText));
 const empty = selectAdaptiveRecovery(
-  { bins: [{ id: "low", decision: "abstain", confidence: 0.2 }], residual_median_nm: 1, abstain_fallback: "look-back" } as ModelParameters,
+  { bins: [{ id: "low", decision: "abstain", confidence: 0.2 }], residual_median_nm: 1, abstain_fallback: "look-back" } as unknown as ModelParameters,
   [],
 );
 check("empty history abstains to look-back", empty.abstain && empty.policy === "look-back" && empty.fallback === "look-back");
@@ -62,7 +62,7 @@ const low: ObservedStep = {
   intervention_flag: "none",
 };
 const abstained = selectAdaptiveRecovery(
-  { bins: [{ id: "low", decision: "abstain", confidence: 0.2 }, { id: "high", decision: "look-back", confidence: 1 }], residual_median_nm: 1, abstain_fallback: "look-back" } as ModelParameters,
+  { bins: [{ id: "low", decision: "abstain", confidence: 0.2 }, { id: "high", decision: "look-back", confidence: 1 }], residual_median_nm: 1, abstain_fallback: "look-back" } as unknown as ModelParameters,
   [low],
 );
 check("overlapping low bin abstains to look-back", abstained.abstain && abstained.policy === "look-back" && abstained.bin_id === "low");

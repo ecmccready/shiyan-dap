@@ -22,7 +22,7 @@ import { TRANSFER_LABEL, TRANSFER_SOURCE_FILE, TRANSFER_SOURCE_RULE } from "./is
 
 export type IsaacFollowupSeedView = FollowupSeedRecord & { view: IsaacView };
 
-export type IsaacFollowupPage = FollowupEvidence & {
+export type IsaacFollowupPage = Omit<FollowupEvidence, "seeds"> & {
   evidence_sha256: string;
   seeds: IsaacFollowupSeedView[];
 };

@@ -64,7 +64,7 @@ export default function CopyLiveInvestigation({ report, initial, brief, handoff 
     dispCopyFired.current = true; const t = Date.now(); setDispCopyAt(t); setDispCopyTick(t);
     window.setTimeout(() => setDispCopyTick(Date.now()), DISPOSITIONS_COPY_PULSE_MS + 50);
   }, [handoff, brief, copy.status]);
-  const dispCopyPulsing = !handoff && !brief && dispositionsCopyPulse(dispCopyAt, dispCopyTick, dispCopyFired.current);
+  const dispCopyPulsing = !handoff && !brief && dispositionsCopyPulse(dispCopyAt, dispCopyTick, dispCopyAt != null);
   useEffect(() => { if (handoff && copy.status === "copied") window.dispatchEvent(new CustomEvent(MEDICARE_HANDOFF_COPIED_EVENT, { detail: Date.now() })); }, [handoff, copy.status]);
   useEffect(() => { if (!handoff && !brief && copy.status === "copied") window.dispatchEvent(new CustomEvent(MEDICARE_DISPOSITIONS_COPIED_EVENT, { detail: Date.now() })); }, [handoff, brief, copy.status]);
   const hoCopyFired = useRef(false);
@@ -75,7 +75,7 @@ export default function CopyLiveInvestigation({ report, initial, brief, handoff 
     hoCopyFired.current = true; const t = Date.now(); setHoCopyAt(t); setHoCopyTick(t);
     window.setTimeout(() => setHoCopyTick(Date.now()), HANDOFF_COPY_PULSE_MS + 50);
   }, [handoff, copy.status]);
-  const hoCopyPulsing = !!handoff && handoffCopyPulse(hoCopyAt, hoCopyTick, hoCopyFired.current);
+  const hoCopyPulsing = !!handoff && handoffCopyPulse(hoCopyAt, hoCopyTick, hoCopyAt != null);
   const json = handoff && brief ? buildHandoffPack(r, brief.evidence, brief.provenance, timer) : brief ? formatReviewedCaseBrief(r, brief.evidence, brief.provenance) : currentDispositionsJson(r);
   const done = reviewCompletion(reviewProgress(r)).complete;
   const base = handoff ? (done ? "bg-emerald-400 text-black font-bold border-2 border-white shadow-lg shadow-emerald-500/30 h-10 px-5 text-sm" : "border-2 border-emerald-500 text-emerald-200 font-semibold") : done

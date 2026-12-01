@@ -6,7 +6,7 @@
 
 export type AdvisorDesign = {
   id: string;
-  kind: "encoder" | "decoder" | "loop";
+  kind: "encoder" | "decoder" | "loop" | "decision";
   milestone: string;
   fmax_mhz_median: number | null;
   throughput_values_per_s_median: number | null;

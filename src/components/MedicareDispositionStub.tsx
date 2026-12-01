@@ -27,7 +27,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   const helpRef = useRef(false);
   const stripRef = useRef<{ packs: boolean; jumps: boolean }>({ packs: false, jumps: false });
   useEffect(() => { const on = (ev: Event) => { const d = (ev as CustomEvent<{ packs?: unknown; jumps?: unknown }>).detail; stripRef.current = { packs: d?.packs === true, jumps: d?.jumps === true }; }; window.addEventListener(MEDICARE_STRIP_STATE_EVENT, on); return () => window.removeEventListener(MEDICARE_STRIP_STATE_EVENT, on); }, []);
-  helpRef.current = help;
+  useEffect(() => { helpRef.current = help; });
   const toastCountRef = useRef(0);
   const [toast, setToast] = useState<{ txt: string; at: number } | null>(null);
   const [copyAllAt, setCopyAllAt] = useState<number | null>(null);
@@ -55,7 +55,40 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
     redoPulsedRef.current = true; const t = Date.now(); setRedoPulseAt(t); setRedoPulseNow(t);
     setTimeout(() => setRedoPulseNow(Date.now()), REDO_PULSE_MS);
   };
-  const startRedoPulseRef = useRef(startRedoPulse); startRedoPulseRef.current = startRedoPulse;
+  const startRedoPulseRef = useRef(startRedoPulse); useEffect(() => { startRedoPulseRef.current = startRedoPulse; });
+  const [doneToast, setDoneToast] = useState<string | null>(null);
+  const [readyToast, setReadyToast] = useState<string | null>(null);
+  const [emptyToast, setEmptyToast] = useState<string | null>(null);
+  const [copyToast, setCopyToast] = useState<string | null>(null);
+  const [toastHist, setToastHist] = useState<ToastHistoryEntry[]>([]);
+  const [recentTone, setRecentTone] = useState<MedicareRecentToneFilter>("all");
+  const keyPulsedRef = useRef(false);
+  const [keyPulseAt, setKeyPulseAt] = useState<number | null>(null);
+  const [keyPulseNow, setKeyPulseNow] = useState(0);
+  const startKeyPulse = () => {
+    if (keyPulsedRef.current) return;
+    keyPulsedRef.current = true; const t = Date.now(); setKeyPulseAt(t); setKeyPulseNow(t);
+    setTimeout(() => setKeyPulseNow(Date.now()), KEY_TARGET_PULSE_MS);
+  };
+  const toastHoverRef = useRef(false);
+  const deferredRef = useRef<Map<MedicareToastId, () => void>>(new Map());
+  const prevCompleteRef = useRef<boolean | null>(null);
+  const report = useMemo(() => buildInvestigationReport({ pack, dispositions: disp }), [pack, disp]);
+  const entriesRef = useRef(report.entries);
+  const topStack = medicareToastStack({ complete: doneToast, empty_filter: emptyToast, handoff_ready: readyToast, copy_row: copyToast });
+  const pastToasts = dismissedToastHistory(toastHist, topStack);
+  const shownRecent = filterMedicareRecentToasts(pastToasts, recentTone);
+  const topStackRef = useRef(topStack);
+  const pastToastsRef = useRef(pastToasts);
+  const shownRecentRef = useRef(shownRecent);
+  useEffect(() => {
+    entriesRef.current = report.entries;
+    idsRef.current = report.entries.map((e) => e.item_id);
+    topStackRef.current = topStack;
+    toastCountRef.current = topStack.length;
+    pastToastsRef.current = pastToasts;
+    shownRecentRef.current = shownRecent;
+  });
   useEffect(() => {
     const on = (ev: KeyboardEvent) => {
       const el = ev.target as HTMLElement | null;
@@ -136,7 +169,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   }, []);
   const [filter, setFilter] = useState<RowFilter>(null);
   const rowFilterHydratedRef = useRef(false);
-  useEffect(() => { let st: Storage | null = null; try { st = window.sessionStorage; } catch {} const v = readMedicareRowFilter(st); if (v !== null) setFilter(v); rowFilterHydratedRef.current = true; }, []);
+  useEffect(() => { let st: Storage | null = null; try { st = window.sessionStorage; } catch {} const v = readMedicareRowFilter(st); queueMicrotask(() => { if (v !== null) setFilter(v); rowFilterHydratedRef.current = true; }); }, []);
   const keyTargetHydratedRef = useRef(false);
   useEffect(() => { let st: Storage | null = null; try { st = window.sessionStorage; } catch {} const v = readMedicareKeyTarget(st, idsRef.current); if (v) setFocusId(v); try { const ut = resolveMedicareUrlTarget(parseMedicareUrlView(window.location.search).target, idsRef.current); if (ut) setFocusId(ut); } catch {} keyTargetHydratedRef.current = true; }, []);
   // m_target URL sync: key-target change → replaceState (null keeps URL alone until Reset strips it).
@@ -146,7 +179,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   useEffect(() => { const on = (e: Event) => { const d = (e as CustomEvent<{ rowFilter: RowFilter; keyTarget: string | null }>).detail; if (!d) return; setFilter(d.rowFilter); setFocusId(d.keyTarget); }; window.addEventListener(MEDICARE_APPLY_VIEW_EVENT, on); return () => window.removeEventListener(MEDICARE_APPLY_VIEW_EVENT, on); }, []);
   useEffect(() => { const on = () => { setFilter(null); setFocusId(null); }; window.addEventListener(MEDICARE_RESET_VIEW_EVENT, on); return () => window.removeEventListener(MEDICARE_RESET_VIEW_EVENT, on); }, []);
   useEffect(() => { if (!rowFilterHydratedRef.current) return; let st: Storage | null = null; try { st = window.sessionStorage; } catch {} writeMedicareRowFilter(st, filter); }, [filter]);
-  filterRef.current = filter;
+  useEffect(() => { filterRef.current = filter; });
   useEffect(() => {
     const on = (ev: Event) => { const d = (ev as CustomEvent<RowFilter>).detail; setFilter(typeof d === "string" ? d : null); };
     window.addEventListener(MEDICARE_FILTER_EVENT, on);
@@ -165,7 +198,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   const [bulkPulseNow, setBulkPulseNow] = useState(0);
   const startBulkPulse = () => {
     if (bulkPulsedRef.current) return;
-    bulkPulsedRef.current = true; const t = Date.now(); setBulkPulseAt(t); setBulkPulseNow(t);
+    bulkPulsedRef.current = true; queueMicrotask(() => { const t = Date.now(); setBulkPulseAt(t); setBulkPulseNow(t); });
     setTimeout(() => setBulkPulseNow(Date.now()), BULK_SET_PULSE_MS);
   };
   const helpPulsedRef = useRef(false);
@@ -177,14 +210,6 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
     const h = setTimeout(() => setHelpPulseNow(Date.now()), CHEATSHEET_PULSE_MS);
     return () => clearTimeout(h);
   }, [help]);
-  const keyPulsedRef = useRef(false);
-  const [keyPulseAt, setKeyPulseAt] = useState<number | null>(null);
-  const [keyPulseNow, setKeyPulseNow] = useState(0);
-  const startKeyPulse = () => {
-    if (keyPulsedRef.current) return;
-    keyPulsedRef.current = true; const t = Date.now(); setKeyPulseAt(t); setKeyPulseNow(t);
-    setTimeout(() => setKeyPulseNow(Date.now()), KEY_TARGET_PULSE_MS);
-  };
   const notePulsedRef = useRef(false);
   const [notePulse, setNotePulse] = useState<{ id: string; at: number } | null>(null);
   const [notePulseNow, setNotePulseNow] = useState(0);
@@ -196,26 +221,21 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   const quickNotePulsedRef = useRef(false);
   const [quickNotePulseState, setQuickNotePulseState] = useState<{ id: string; at: number } | null>(null);
   const [quickNotePulseNow, setQuickNotePulseNow] = useState(0);
-  startQuickNotePulseRef.current = (id: string) => {
+  useEffect(() => { startQuickNotePulseRef.current = (id: string) => {
     if (quickNotePulsedRef.current) return;
     quickNotePulsedRef.current = true; const t = Date.now(); setQuickNotePulseState({ id, at: t }); setQuickNotePulseNow(t);
     setTimeout(() => setQuickNotePulseNow(Date.now()), QUICK_NOTE_PULSE_MS);
-  };
-  const undoPulsing = undoPulse(undoPulseAt, undoPulseNow, undoPulsedRef.current);
-  const redoPulsing = redoPulse(redoPulseAt, redoPulseNow, redoPulsedRef.current);
-  const bulkPulsing = bulkSetPulse(bulkPulseAt, bulkPulseNow, bulkPulsedRef.current);
+  }; });
+  const undoPulsing = undoPulse(undoPulseAt, undoPulseNow, undoPulseAt != null);
+  const redoPulsing = redoPulse(redoPulseAt, redoPulseNow, redoPulseAt != null);
+  const bulkPulsing = bulkSetPulse(bulkPulseAt, bulkPulseNow, bulkPulseAt != null);
   const rowFilterPulsing = rowFilterPulse(rowFilterPulseAt, rowFilterPulseNow, filter);
-  const report = useMemo(() => buildInvestigationReport({ pack, dispositions: disp }), [pack, disp]);
   const progress = useMemo(() => reviewProgress(report), [report]);
-  const toastHoverRef = useRef(false);
-  const deferredRef = useRef<Map<MedicareToastId, () => void>>(new Map());
   const expireToast = (id: MedicareToastId, clear: () => void) => { if (toastExpiry(toastHoverRef.current) === "defer") deferredRef.current.set(id, clear); else clear(); };
   const leaveStack = (showing: readonly { id: MedicareToastId }[]) => {
     toastHoverRef.current = false;
     window.setTimeout(() => { if (toastHoverRef.current) return; for (const id of toastsAfterLeave(deferredRef.current.keys(), showing)) deferredRef.current.get(id)?.(); deferredRef.current.clear(); }, TOAST_LEAVE_GRACE_MS);
   };
-  const prevCompleteRef = useRef<boolean | null>(null);
-  const [doneToast, setDoneToast] = useState<string | null>(null);
   useEffect(() => {
     const txt = reviewCompleteToast(prevCompleteRef.current, progress);
     prevCompleteRef.current = reviewCompletion(progress).complete;
@@ -224,7 +244,6 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
     window.setTimeout(() => expireToast("complete", () => setDoneToast((x) => (x === txt ? null : x))), COMPLETE_TOAST_MS);
   }, [progress]);
   const prevReadyRef = useRef<boolean | null>(null);
-  const [readyToast, setReadyToast] = useState<string | null>(null);
   useEffect(() => {
     const txt = handoffReadyToast(prevReadyRef.current, report);
     prevReadyRef.current = handoffReadyAnnotated(report).ready;
@@ -233,23 +252,19 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
     setReadyToast(txt);
     window.setTimeout(() => expireToast("handoff_ready", () => setReadyToast((x) => (x === txt ? null : x))), HANDOFF_READY_TOAST_MS);
   }, [report]);
-  const [emptyToast, setEmptyToast] = useState<string | null>(null);
-  const [copyToast, setCopyToast] = useState<string | null>(null);
   useEffect(() => { const on = (ev: Event) => { const d = (ev as CustomEvent<{ which?: unknown; json?: unknown }>).detail; const txt = medicareCopyRowToast(d?.which, d?.json); if (!txt) return; setCopyToast(null); window.setTimeout(() => { setCopyToast(txt); window.setTimeout(() => expireToast("copy_row", () => setCopyToast((x) => (x === txt ? null : x))), COPY_ROW_TOAST_MS); }, 0); }; window.addEventListener(MEDICARE_COPY_ROW_TOAST_EVENT, on); return () => window.removeEventListener(MEDICARE_COPY_ROW_TOAST_EVENT, on); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const on = (ev: Event) => { const txt = (ev as CustomEvent<unknown>).detail; if (typeof txt !== "string" || !txt) return; setCopyToast(null); window.setTimeout(() => { setCopyToast(txt); window.setTimeout(() => expireToast("copy_row", () => setCopyToast((x) => (x === txt ? null : x))), COPY_ROW_TOAST_MS); }, 0); }; window.addEventListener(MEDICARE_STICKY_JUMP_TOAST_EVENT, on); return () => window.removeEventListener(MEDICARE_STICKY_JUMP_TOAST_EVENT, on); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const [toastHist, setToastHist] = useState<ToastHistoryEntry[]>([]);
   const [pillCopied, setPillCopied] = useState<{ key: string; at: number } | null>(null);
   const emptyTxt = emptyRowFilterToast(filter, report.entries);
   useEffect(() => {
-    setEmptyToast(emptyTxt);
+    queueMicrotask(() => { setEmptyToast(emptyTxt); });
     if (!emptyTxt) return;
     const id = window.setTimeout(() => expireToast("empty_filter", () => setEmptyToast(null)), EMPTY_ROW_FILTER_TOAST_MS);
     return () => window.clearTimeout(id);
   }, [emptyTxt]);
   useEffect(() => { window.dispatchEvent(new CustomEvent(MEDICARE_PROGRESS_EVENT, { detail: progress })); window.dispatchEvent(new CustomEvent(MEDICARE_REPORT_EVENT, { detail: report })); }, [progress, report]);
   const targetEntry = report.entries.find((e) => e.item_id === target);
-  idsRef.current = report.entries.map((e) => e.item_id);
-  const entriesRef = useRef(report.entries); entriesRef.current = report.entries;
+  const targetLabel = targetEntry ? targetEntry.provider_id ?? targetEntry.item_id : "";
   useEffect(() => { window.dispatchEvent(new CustomEvent(MEDICARE_UNDO_DEPTH_EVENT, { detail: hist.past.length })); }, [hist.past.length]);
   useEffect(() => {
     const on = () => { if (!histRef.current.past.length) return; startUndoPulseRef.current(); setHist(undoDisposition); };
@@ -276,24 +291,15 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
     return () => window.removeEventListener(MEDICARE_PROGRESS_JUMP_EVENT, on);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  histRef.current = hist;
-  entryRef.current = targetEntry ?? null;
-  targetRef.current = { id: targetEntry ? targetEntry.item_id : null, label: targetEntry ? targetEntry.provider_id ?? targetEntry.item_id : "" };
-  const topStack = medicareToastStack({ complete: doneToast, empty_filter: emptyToast, handoff_ready: readyToast, copy_row: copyToast });
+  useEffect(() => { histRef.current = hist; entryRef.current = targetEntry ?? null; targetRef.current = { id: targetEntry ? targetEntry.item_id : null, label: targetLabel }; });
   const topKey = topStack.map((t) => medicareToastCopyText(t)).join("\n");
-  useEffect(() => { if (topStack.length) setToastHist((h) => pushToastHistory(h, topStack)); }, [topKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pastToasts = dismissedToastHistory(toastHist, topStack);
-  const [recentTone, setRecentTone] = useState<MedicareRecentToneFilter>("all");
-  const shownRecent = filterMedicareRecentToasts(pastToasts, recentTone);
+  useEffect(() => { if (topStack.length) queueMicrotask(() => { setToastHist((h) => pushToastHistory(h, topStack)); }); }, [topKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { window.dispatchEvent(new CustomEvent(MEDICARE_TOASTS_STATE_EVENT, { detail: topStack.length })); }, [topStack.length]);
-  const topStackRef = useRef(topStack); topStackRef.current = topStack;
   useEffect(() => { window.dispatchEvent(new CustomEvent(MEDICARE_RECENT_STATE_EVENT, { detail: pastToasts.length })); }, [pastToasts.length]);
-  const pastToastsRef = useRef(pastToasts); pastToastsRef.current = pastToasts;
-  const shownRecentRef = useRef(shownRecent); shownRecentRef.current = shownRecent;
-  const recentToneRef = useRef(recentTone); recentToneRef.current = recentTone;
+  const recentToneRef = useRef(recentTone); useEffect(() => { recentToneRef.current = recentTone; });
   // m_tone: URL overrides on mount; chip changes replaceState (no history); Apply link / Apply view / Reset set it via MEDICARE_URL_TONE_EVENT. Missing = all.
   const mToneReadyRef = useRef(false);
-  useEffect(() => { const t = parseMedicareUrlView(window.location.search).tone; if (t) setRecentTone(t as MedicareRecentToneFilter); }, []);
+  useEffect(() => { const t = parseMedicareUrlView(window.location.search).tone; if (t) queueMicrotask(() => { setRecentTone(t as MedicareRecentToneFilter); }); }, []);
   useEffect(() => { if (!mToneReadyRef.current) { mToneReadyRef.current = true; return; } try { const next = medicareUrlWithTone(window.location.href, recentTone); if (next !== window.location.href) window.history.replaceState(window.history.state, "", next); } catch {} }, [recentTone]);
   useEffect(() => { const on = (cev: Event) => { const d = (cev as CustomEvent<unknown>).detail; setRecentTone(d === "green" || d === "amber" ? d : "all"); }; window.addEventListener(MEDICARE_URL_TONE_EVENT, on); return () => window.removeEventListener(MEDICARE_URL_TONE_EVENT, on); }, []);
   useEffect(() => { window.dispatchEvent(new CustomEvent(MEDICARE_RECENT_SHOWN_STATE_EVENT, { detail: { count: shownRecent.length, tone: recentTone } })); }, [shownRecent.length, recentTone]);
@@ -304,7 +310,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
   useEffect(() => { const on = () => { const st = topStackRef.current; if (st.length < 1) return; const r = clearAllMedicareToasts(st); deferredRef.current.clear(); toastHoverRef.current = false; if (r.cleared.includes("complete")) setDoneToast(null); if (r.cleared.includes("handoff_ready")) setReadyToast(null); if (r.cleared.includes("empty_filter")) setEmptyToast(null); if (r.cleared.includes("copy_row")) setCopyToast(null); }; window.addEventListener(MEDICARE_TOASTS_CLEAR_EVENT, on); return () => window.removeEventListener(MEDICARE_TOASTS_CLEAR_EVENT, on); }, []);
   return (
     <div data-medicare-disposition-stub className="space-y-2">
-      {(() => { const stack = medicareToastStack({ complete: doneToast, empty_filter: emptyToast, handoff_ready: readyToast, copy_row: copyToast }); toastCountRef.current = stack.length; return stack.length ? (
+      {(() => { const stack = medicareToastStack({ complete: doneToast, empty_filter: emptyToast, handoff_ready: readyToast, copy_row: copyToast }); return stack.length ? (
         <>
         <style>{`@keyframes medicare-toast-timebar{from{transform:scaleX(1)}to{transform:scaleX(0)}}.medicare-toast-timebar{animation-name:medicare-toast-timebar;animation-timing-function:linear;animation-fill-mode:forwards}[data-medicare-toast-stack]:hover .medicare-toast-timebar{animation-play-state:paused}@media (prefers-reduced-motion: reduce){.medicare-toast-timebar{animation:none}}`}</style>
         <div data-medicare-toast-stack className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex w-max max-w-[92vw] flex-col items-center gap-2 pointer-events-none">
@@ -385,7 +391,7 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
         </div>
       )}
       <p data-medicare-shortcut-hint className="text-[11px] text-zinc-500">
-        Keys: <kbd className="rounded border border-zinc-600 px-1">1</kbd> needs_human_review · <kbd className="rounded border border-zinc-600 px-1">2</kbd> cleared_pattern_only · <kbd className="rounded border border-zinc-600 px-1">3</kbd> unreviewed · <kbd className="rounded border border-zinc-600 px-1">u</kbd> undo · <kbd className="rounded border border-zinc-600 px-1">r</kbd> redo · <kbd className="rounded border border-zinc-600 px-1">j</kbd>/<kbd className="rounded border border-zinc-600 px-1">k</kbd> move target · <kbd className="rounded border border-zinc-600 px-1">n</kbd> note (after a status) · <kbd className="rounded border border-zinc-600 px-1">h</kbd> copy 📦 hand-off pack · <kbd className="rounded border border-zinc-600 px-1">y</kbd> copy dispositions JSON (or sticky ⧉ Dispositions chip) · <kbd className="rounded border border-zinc-600 px-1">f</kbd> cycle filter · <kbd className="rounded border border-zinc-600 px-1">t</kbd> quick note · <kbd className="rounded border border-zinc-600 px-1">o</kbd> copy case brief · <kbd className="rounded border border-zinc-600 px-1">s</kbd> copy target row JSON · <button type="button" data-medicare-cheatsheet-open onClick={() => setHelp(true)} className="rounded border border-amber-400 px-1 text-amber-300 font-semibold">?</button> all keys{filter ? <span data-medicare-key-filter className="ml-1 text-white">({filter})</span> : null} — on {targetEntry ? <span className="text-sky-300 font-mono">{targetRef.current.label}</span> : "no row"} (click a row or press j/k to target it)
+        Keys: <kbd className="rounded border border-zinc-600 px-1">1</kbd> needs_human_review · <kbd className="rounded border border-zinc-600 px-1">2</kbd> cleared_pattern_only · <kbd className="rounded border border-zinc-600 px-1">3</kbd> unreviewed · <kbd className="rounded border border-zinc-600 px-1">u</kbd> undo · <kbd className="rounded border border-zinc-600 px-1">r</kbd> redo · <kbd className="rounded border border-zinc-600 px-1">j</kbd>/<kbd className="rounded border border-zinc-600 px-1">k</kbd> move target · <kbd className="rounded border border-zinc-600 px-1">n</kbd> note (after a status) · <kbd className="rounded border border-zinc-600 px-1">h</kbd> copy 📦 hand-off pack · <kbd className="rounded border border-zinc-600 px-1">y</kbd> copy dispositions JSON (or sticky ⧉ Dispositions chip) · <kbd className="rounded border border-zinc-600 px-1">f</kbd> cycle filter · <kbd className="rounded border border-zinc-600 px-1">t</kbd> quick note · <kbd className="rounded border border-zinc-600 px-1">o</kbd> copy case brief · <kbd className="rounded border border-zinc-600 px-1">s</kbd> copy target row JSON · <button type="button" data-medicare-cheatsheet-open onClick={() => setHelp(true)} className="rounded border border-amber-400 px-1 text-amber-300 font-semibold">?</button> all keys{filter ? <span data-medicare-key-filter className="ml-1 text-white">({filter})</span> : null} — on {targetEntry ? <span className="text-sky-300 font-mono">{targetLabel}</span> : "no row"} (click a row or press j/k to target it)
       </p>
       <ProgressBar p={progress} />
       {filter && (
@@ -394,15 +400,15 @@ export default function MedicareDispositionStub({ pack, highlight }: { pack: Evi
       {filter && (() => {
         const visible = report.entries.filter((e) => rowMatchesFilter(e, filter)).map((e) => e.item_id);
         const bulk = (to: DispositionStatus) => {
-          commit((d) => applyBulkDisposition(d, visible, to), `set ${visible.length} to ${to}`); startBulkPulse();
+          commit((d) => applyBulkDisposition(d, visible, to), `set ${visible.length} to ${to}`);
           const nf: RowFilter = filter === "has_note" && to !== "unreviewed" ? "has_note" : to; setFilter(nf); window.dispatchEvent(new CustomEvent(MEDICARE_FILTER_EVENT, { detail: nf }));
         };
         return visible.length > 0 ? (
           <div data-medicare-bulk data-pulsing={bulkPulsing ? "1" : undefined} className={`flex flex-wrap items-center gap-2 text-xs rounded${bulkPulsing ? " ring-4 ring-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.8)] motion-safe:animate-pulse" : ""}`}>
             <span className="text-zinc-400">Set all {visible.length} shown:</span>
-            {filter !== "needs_human_review" && <button type="button" data-medicare-bulk-set="needs_human_review" onClick={() => bulk("needs_human_review")} className="rounded-full bg-amber-400 text-black px-3 py-1 font-semibold">needs_human_review</button>}
-            {filter !== "cleared_pattern_only" && <button type="button" data-medicare-bulk-set="cleared_pattern_only" onClick={() => bulk("cleared_pattern_only")} className="rounded-full bg-emerald-400 text-black px-3 py-1 font-semibold">cleared_pattern_only</button>}
-            {filter !== "unreviewed" && <button type="button" data-medicare-bulk-set="unreviewed" onClick={() => bulk("unreviewed")} className="rounded-full border border-zinc-500 text-zinc-200 px-3 py-1">reset to unreviewed</button>}
+            {filter !== "needs_human_review" && <button type="button" data-medicare-bulk-set="needs_human_review" onClick={() => { bulk("needs_human_review"); startBulkPulse(); }} className="rounded-full bg-amber-400 text-black px-3 py-1 font-semibold">needs_human_review</button>}
+            {filter !== "cleared_pattern_only" && <button type="button" data-medicare-bulk-set="cleared_pattern_only" onClick={() => { bulk("cleared_pattern_only"); startBulkPulse(); }} className="rounded-full bg-emerald-400 text-black px-3 py-1 font-semibold">cleared_pattern_only</button>}
+            {filter !== "unreviewed" && <button type="button" data-medicare-bulk-set="unreviewed" onClick={() => { bulk("unreviewed"); startBulkPulse(); }} className="rounded-full border border-zinc-500 text-zinc-200 px-3 py-1">reset to unreviewed</button>}
           </div>
         ) : null;
       })()}

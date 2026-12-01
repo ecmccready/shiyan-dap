@@ -35,7 +35,7 @@ for (const bad of [null, 1, "x", []]) assert.equal(validateAuditInventory(bad).o
 { const v = validateAuditInventory({ ...buildAuditInventory(), schema: "nope" }); assert.equal(v.ok, false); assert.match(v.errors[0], /^schema/); }
 { const v = validateAuditInventory({ ...buildAuditInventory(), sections: {} }); assert.equal(v.ok, false); assert.ok(v.errors.includes("sections: expected array")); }
 { const v = validateAuditInventory({ ...buildAuditInventory(), path: 5 }); assert.ok(v.errors.includes("path: expected string")); }
-{ const inv = buildAuditInventory() as any; inv.sections[1].title = 3; inv.sections[2].items = ["ok", 7]; inv.sections[3].href = undefined; inv.sections.push("x");
+{ const inv = buildAuditInventory() as unknown as { sections: Array<{ title?: unknown; items?: unknown; href?: unknown } | string> }; const title = inv.sections[1]; const items = inv.sections[2]; const href = inv.sections[3]; if (title && typeof title !== "string") title.title = 3; if (items && typeof items !== "string") items.items = ["ok", 7]; if (href && typeof href !== "string") href.href = undefined; inv.sections.push("x");
   const v = validateAuditInventory(inv); assert.equal(v.ok, false);
   for (const e of ["sections[1].title: expected string", "sections[2].items: expected strings", "sections[3].href: expected string", "sections[4]: expected object"]) assert.ok(v.errors.includes(e), e); }
 { const { path, note, ...rest } = buildAuditInventory(); const inv = { ...rest, sections: rest.sections.map(({ link, ...s }) => s) };

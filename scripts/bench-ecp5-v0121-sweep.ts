@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { READ_FILES } from "./ecp5-v0119-catalog.ts";
+import { READ_FILES } from "./ecp5-v0119-catalog";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const OSS = process.env.OSS_CAD_SUITE ?? "/opt/eda/oss-cad-suite";

@@ -173,8 +173,7 @@ function readPrereg(text: string): FrozenPrereg {
   if (!isRecord(value.mapping) || !Array.isArray(value.mapping.windows)) throw new Error("mapping windows are missing");
   const windows = value.mapping.windows.map((row) => {
     if (!isRecord(row)) throw new Error("window must be an object");
-    const recovery = row.recovery;
-    if (recovery !== "greedy" && recovery !== "look-back") throw new Error("window recovery must be greedy or look-back");
+    const recovery = windowRecovery(row.recovery);
     return {
       name: String(row.name),
       start_step: Number(row.start_step),
@@ -210,6 +209,11 @@ function readPrereg(text: string): FrozenPrereg {
     proof_notes: { RETAINED: value.proof_notes.RETAINED, REJECTED: value.proof_notes.REJECTED },
     raw: value,
   };
+}
+
+function windowRecovery(value: unknown): "greedy" | "look-back" {
+  if (value === "greedy" || value === "look-back") return value;
+  throw new Error("window recovery must be greedy or look-back");
 }
 
 function assertWindows(prereg: FrozenPrereg, plant: PlantFacts): void {

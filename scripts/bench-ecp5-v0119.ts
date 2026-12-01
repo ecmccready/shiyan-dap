@@ -16,9 +16,9 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { DESIGNS, READ_FILES, workloadFor, type Design } from "./ecp5-v0119-catalog.ts";
-import { paretoIds, round6, throughputValuesPerSec, valuesPerCycle, median, THROUGHPUT_FORMULA, DECISIONS_FORMULA } from "./ecp5-v0119-score.ts";
-import { adviseFromBenchmark } from "../src/scp/evidence/benchmark-advisor.ts";
+import { DESIGNS, READ_FILES, workloadFor, type Design } from "./ecp5-v0119-catalog";
+import { paretoIds, round6, throughputValuesPerSec, valuesPerCycle, median, THROUGHPUT_FORMULA, DECISIONS_FORMULA } from "./ecp5-v0119-score";
+import { adviseFromBenchmark } from "../src/scp/evidence/benchmark-advisor";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const OSS = process.env.OSS_CAD_SUITE ?? "/opt/eda/oss-cad-suite";

@@ -13,13 +13,14 @@ import { mulberry32 } from "./scp-v012-fixtures";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const freeze = JSON.parse(readFileSync(join(root, "fixtures/scp/v0129-freeze.json"), "utf8")) as { percent: number; hold: number; start: string };
-if (freeze.percent !== 8 || freeze.hold !== 1 || freeze.start !== "k1") {
+const percent = freeze.percent;
+const hold = freeze.hold;
+const startMode: string = freeze.start;
+const startFsd = startMode === "fsd";
+if (percent !== 8 || hold !== 1 || startMode !== "k1") {
   console.error("freeze is not percent 8 hold 1 start k1");
   process.exit(1);
 }
-const percent = freeze.percent;
-const hold = freeze.hold;
-const startFsd = freeze.start === "fsd";
 
 function build(addrW: number, seed: number, groups: { fraction: number; n: number }[]): { D: number; tokens: Tok[]; grids: number[][]; shape: { nx: number; ny: number; nz: number; channels: number } } {
   const D = addrW >= 12 ? 2048 : 1 << addrW;

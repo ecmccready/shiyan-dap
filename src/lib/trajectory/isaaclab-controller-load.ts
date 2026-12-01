@@ -22,7 +22,7 @@ import { TRANSFER_LABEL, TRANSFER_SOURCE_FILE, TRANSFER_SOURCE_RULE } from "./is
 
 export type IsaacControllerSeedView = ControllerSeedRecord & { view: IsaacView };
 
-export type IsaacControllerPage = ControllerEvidence & {
+export type IsaacControllerPage = Omit<ControllerEvidence, "seeds"> & {
   evidence_sha256: string;
   seeds: IsaacControllerSeedView[];
 };

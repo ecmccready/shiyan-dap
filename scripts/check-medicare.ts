@@ -12,6 +12,11 @@ import { blankNoteStickyChip, blankNoteStickyChanged, blankNoteStickyPulse, BLAN
 import { medicarePilotPulse, MEDICARE_PILOT_PULSE_MS, MEDICARE_PILOT_SEEN_KEY, unreviewedFilterChip, clearedChip, clearedKey, clearedPulse, clearedShouldPulse, CLEARED_PULSE_MS, needsReviewKey, needsReviewPulse, needsReviewShouldPulse, NEEDS_REVIEW_PULSE_MS, filterAllKey, filterAllChip, needsReviewChip } from "../src/lib/medicare/investigation";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import * as nodeFs from "node:fs";
+import * as nodePath from "node:path";
+import * as medicareLib from "../src/lib/medicare/investigation";
+import * as caseBriefMod from "../src/lib/medicare/case-brief";
+import * as evidencePacksLink from "../src/lib/evidence-packs-link";
 import { medicareProgressElapsedMs } from "../src/lib/medicare/investigation";
 import { createHash } from "node:crypto";
 import { medicareDispositionsChip, medicareDispositionsChipShouldPulse, medicareDispositionsChipPulse, medicareDispositionsChipCopiedOk, MEDICARE_DISPOSITIONS_CHIP_PULSE_MS, MEDICARE_DISPOSITIONS_COPIED_EVENT, medicareHandoffChipCopiedOk, MEDICARE_HANDOFF_CHIP_PENDING_MS, MEDICARE_HANDOFF_COPIED_EVENT, medicareHandoffChip, medicareHandoffChipShouldPulse, medicareHandoffChipPulse, MEDICARE_HANDOFF_CHIP_PULSE_MS, medicareCopyRowChipShouldPulse, medicareCopyRowChipPulse, MEDICARE_COPY_ROW_CHIP_PULSE_MS, MEDICARE_COPY_ROW_PULSE_EVENT, medicareCopyFirstRowChip, medicareCopyLastRowChip, lastRowChip, lastRowPulse, lastRowShouldPulse, LAST_ROW_PULSE_MS, MEDICARE_LAST_ROW_PULSE_EVENT } from "../src/lib/medicare/investigation";
@@ -563,11 +568,11 @@ console.log("clear all -> with 1+ stacked top toasts a ✕ Clear all N (Esc) con
   const st = medicareToastStack({ complete: e.text }); assert.equal(dismissedToastHistory(pushToastHistory([], st), st).length, 0, "restored toast leaves the strip while live"); }
 console.log("restore -> 📌 on a Recent toasts pill re-shows it as a live top toast (same slot/timer), no-op if already showing");
 { // case brief copy: optional view_url (m_* link; omitted unless http(s))
-  const { caseBriefWithViewUrl } = require("../src/lib/medicare/case-brief");
+  const { caseBriefWithViewUrl } = caseBriefMod;
   assert.equal(caseBriefWithViewUrl("# Brief\n", "https://x.test/workbench/medicare?m_filter=has_note"), "# Brief\n\nview_url: https://x.test/workbench/medicare?m_filter=has_note\n");
   for (const bad of [null, undefined, "", "javascript:alert(1)", "/workbench/medicare", 3 as unknown as string]) assert.equal(caseBriefWithViewUrl("# Brief", bad), "# Brief");
   assert.equal(caseBriefWithViewUrl("", "https://x.test"), "");
-  const src = require("node:fs").readFileSync("src/components/CopyLiveInvestigation.tsx", "utf8");
+  const src = nodeFs.readFileSync("src/components/CopyLiveInvestigation.tsx", "utf8");
   assert.ok(src.includes("caseBriefWithViewUrl(json, medicareShareableViewUrl("), "brief button wires view_url");
   console.log("case brief  -> copy appends optional view_url (button / o / sticky chip share the button)"); }
 console.log("OK");
@@ -579,7 +584,7 @@ console.log("OK");
 { const h = [{ id: "complete" as const, text: "A", tone: "green" as const }, { id: "empty_filter" as const, text: "B", tone: "amber" as const }];
   const j = JSON.parse(medicareToastHistoryJson(h)); assert.equal(j.schema, "aethel.medicare.toast_history.v1"); assert.equal(j.domain_label, "medicare"); assert.equal(j.count, 2);
   assert.deepEqual(j.entries, [{ kind: "complete", text: "A", tone: "green" }, { kind: "empty_filter", text: "B", tone: "amber" }]);
-  assert.equal(JSON.parse(medicareToastHistoryJson(null)).count, 0); assert.equal(JSON.parse(medicareToastHistoryJson([{ text: " " }, null as any])).count, 0);
+  assert.equal(JSON.parse(medicareToastHistoryJson(null)).count, 0); assert.equal(JSON.parse(medicareToastHistoryJson([{ text: " " }, null as never])).count, 0);
   assert.equal(h.length, 2); console.log("medicareToastHistoryJson OK"); }
 { assert.equal(medicareCopyAllLabel(null, 5), "⧉ Copy all"); assert.equal(medicareCopyAllLabel(1000, 1000), "✓ Copied");
   assert.equal(medicareCopyAllLabel(1000, 1000 + TOAST_PILL_COPIED_MS - 1), "✓ Copied"); assert.equal(medicareCopyAllLabel(1000, 1000 + TOAST_PILL_COPIED_MS), "⧉ Copy all");
@@ -651,7 +656,7 @@ console.log("OK");
   assert.equal(m.label, "1 needs_human_review · 1 cleared_pattern_only · 1 unreviewed"); assert.equal(m.show, true);
   assert.equal(M({ entries: [{ status: "unreviewed" }, { status: "unreviewed" }, { status: "bogus" }] }).label, "2 unreviewed");
   assert.equal(M(null).show, false); assert.equal(M({ entries: "x" }).show, false); console.log("statusMix OK"); }
-{ const C = cycleRowFilter; let f: any = null; const seen: any[] = []; for (let i = 0; i < 5; i++) { f = C(f); seen.push(f); } assert.equal(seen[4], null); assert.equal(new Set(seen).size, 5); console.log("statusMix chip cycle OK"); }
+{ const C = cycleRowFilter; let f: ReturnType<typeof cycleRowFilter> = null; const seen: unknown[] = []; for (let i = 0; i < 5; i++) { f = C(f); seen.push(f); } assert.equal(seen[4], null); assert.equal(new Set(seen).size, 5); console.log("statusMix chip cycle OK"); }
 
 { const T = toggleRowFilter;
   assert.equal(T(null, "has_note"), "has_note"); assert.equal(T("has_note", "has_note"), null); assert.equal(T("needs_human_review", "has_note"), "has_note");
@@ -705,7 +710,7 @@ console.log("ok review complete banner click action");
   assert.equal(R(-1).can_redo, false); assert.equal(R(NaN).depth, 0); assert.equal(R("3").depth, 0); assert.equal(R(2.7).depth, 2); console.log("redoDepthChip OK"); }
 { const C = cheatsheetOpenChip; assert.deepEqual(C(true), { show: true, label: "keys open ✕" }); assert.deepEqual(C(false), { show: false, label: "" });
   assert.equal(C("true").show, false); assert.equal(C(undefined).show, false); assert.equal(C(1).show, false); console.log("cheatsheetOpenChip OK"); }
-{ const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(src.includes("data-medicare-cheatsheet-keys-open") && src.includes("z-[70]")); console.log("cheatsheet overlay keys-open chip OK"); }
+{ const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(src.includes("data-medicare-cheatsheet-keys-open") && src.includes("z-[70]")); console.log("cheatsheet overlay keys-open chip OK"); }
 
 { const T = medicareToastsChip; assert.deepEqual(T([]), { show: false, label: "", clearable: false }); assert.deepEqual(T(null), { show: false, label: "", clearable: false });
   assert.deepEqual(T([1]), { show: true, label: "1 toast ✕", clearable: true }); assert.deepEqual(T([1,2]), { show: true, label: "2 toasts ✕", clearable: true });
@@ -807,10 +812,10 @@ console.log("ok review complete banner click action");
 
 { const M = FILTER_ALL_PULSE_MS; assert.equal(M, 2400); assert.equal(MEDICARE_FILTER_ALL_PULSE_EVENT, "medicare:filter-all-pulse"); assert.equal(filterAllPulse(null, 5), false); assert.equal(filterAllPulse(1000, 1000), true); assert.equal(filterAllPulse(1000, 1000 + M - 1), true); assert.equal(filterAllPulse(1000, 1000 + M), false); assert.equal(filterAllPulse(1000, 999), false); assert.equal(filterAllPulse(NaN, 1000), false);
   assert.equal(filterAllShouldPulse(false, true), true); assert.equal(filterAllShouldPulse(true, true), false); assert.equal(filterAllShouldPulse(false, false), false); assert.equal(filterAllShouldPulse(false, "x"), false); console.log("filterAllPulse OK"); }
-{ const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; const line = (k: string) => src.split("\n").find((l) => l.includes(`a.kind === "${k}"`)) ?? ""; assert.ok(line("filter_all").includes("MEDICARE_FILTER_ALL_PULSE_EVENT")); assert.ok(!line("review_notes").includes("MEDICARE_FILTER_ALL_PULSE_EVENT")); console.log("filterAll pulse wiring OK"); }
+{ const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; const line = (k: string) => src.split("\n").find((l) => l.includes(`a.kind === "${k}"`)) ?? ""; assert.ok(line("filter_all").includes("MEDICARE_FILTER_ALL_PULSE_EVENT")); assert.ok(!line("review_notes").includes("MEDICARE_FILTER_ALL_PULSE_EVENT")); console.log("filterAll pulse wiring OK"); }
 
 { assert.equal(filterAllChip("has_note").show, true); assert.equal(filterAllChip(null).show, false); assert.equal(filterAllChip("").show, false); assert.equal(filterAllChip("unreviewed").label, "All ✕");
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; const l = src.split("\n").find((x) => x.includes("data-medicare-filter-all-chip")) ?? ""; assert.ok(l.includes("MEDICARE_FILTER_ALL_PULSE_EVENT") && l.includes("pick(null)")); console.log("filterAllChip OK"); }
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; const l = src.split("\n").find((x) => x.includes("data-medicare-filter-all-chip")) ?? ""; assert.ok(l.includes("MEDICARE_FILTER_ALL_PULSE_EVENT") && l.includes("pick(null)")); console.log("filterAllChip OK"); }
 
 { const K = medicareClearToastsKey;
   assert.deepEqual(K({ key: "d" }, 2), { changed: true, cleared: 2, toast: "d → cleared 2 toasts" });
@@ -829,7 +834,7 @@ console.log("ok review complete banner click action");
   for (const j of [{ key: "e", ctrlKey: true }, { key: "e", metaKey: true }, { key: "e", altKey: true }, { key: "e", targetTag: "input" }, { key: "e", editable: true }, { key: "E" }, { key: "d" }, null]) assert.equal(K(j as never, 2), null);
   assert.equal(dispositionShortcut({ key: "e" }), null);
   assert.ok(MEDICARE_KEYMAP.some((k) => k.key === "e"));
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; assert.ok(src.includes("medicareClearRecentKey(") && src.includes("setToastHist((h) => clearToastHistory(h, topStackRef.current)); if (ek.toast)")); console.log("medicareClearRecentKey OK"); }
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; assert.ok(src.includes("medicareClearRecentKey(") && src.includes("setToastHist((h) => clearToastHistory(h, topStackRef.current)); if (ek.toast)")); console.log("medicareClearRecentKey OK"); }
 
 { const K = medicareCopyRecentKey;
   assert.deepEqual(K({ key: "p", targetTag: "TR" }, 2), { changed: true, copied: 2, toast: "p → copied 2 recent toasts JSON" });
@@ -838,12 +843,12 @@ console.log("ok review complete banner click action");
   assert.equal(K({ key: "p", metaKey: true }, 2), null); assert.equal(K({ key: "p", targetTag: "textarea" }, 2), null); assert.equal(K({ key: "p", editable: true }, 2), null);
   assert.equal(K({ key: "e" }, 2), null); assert.equal(K(null, 2), null); assert.equal(K({ key: "p" }, NaN)?.changed, false);
   assert.equal(MEDICARE_KEYMAP.filter((r) => r.key === "p").length, 1);
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; assert.ok(src.includes("medicareCopyRecentKey(") && src.includes("new CustomEvent(MEDICARE_RECENT_COPY_EVENT, { detail: pk.toast })") && src.includes("MEDICARE_RECENT_COPIED_EVENT, { detail: at })")); console.log("medicareCopyRecentKey OK"); }
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string; assert.ok(src.includes("medicareCopyRecentKey(") && src.includes("new CustomEvent(MEDICARE_RECENT_COPY_EVENT, { detail: pk.toast })") && src.includes("MEDICARE_RECENT_COPIED_EVENT, { detail: at })")); console.log("medicareCopyRecentKey OK"); }
 
 { const N = needsReviewChip; assert.equal(N(0, null).show, false); assert.equal(N(NaN, null).show, false); assert.equal(N("x", "needs_human_review").next, "needs_human_review");
   assert.deepEqual(N(2, null), { show: true, label: "2 needs review", active: false, next: "needs_human_review" }); assert.deepEqual(N(1, "needs_human_review"), { show: true, label: "1 needs review ✓", active: true, next: null });
   assert.equal(N(1, "has_note").next, "needs_human_review");
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; assert.ok(src.includes("data-medicare-needs-review-chip") && src.includes("pick(nr.next)")); console.log("needsReviewChip OK"); }
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; assert.ok(src.includes("data-medicare-needs-review-chip") && src.includes("pick(nr.next)")); console.log("needsReviewChip OK"); }
 
 { const K = needsReviewKey; assert.deepEqual(K(2, null), { changes: true, next: "needs_human_review" }); assert.deepEqual(K(1, "needs_human_review"), { changes: true, next: null }); assert.deepEqual(K(0, null), { changes: false, next: null }); assert.deepEqual(K(0, "needs_human_review"), { changes: true, next: null }); assert.deepEqual(K(2, "has_note"), { changes: true, next: "needs_human_review" }); assert.deepEqual(K(NaN, undefined), { changes: false, next: null });
   assert.equal(K(1, null).next, needsReviewChip(1, null).next, "key b matches chip"); assert.equal(K(1, "needs_human_review").next, needsReviewChip(1, "needs_human_review").next);
@@ -853,7 +858,7 @@ console.log("ok review complete banner click action");
   const E = [{ status: "needs_human_review" }, { status: "unreviewed" }];
   assert.equal(keyActionChanges({ kind: "needs_review" }, { entries: E, row_filter: null }), true); assert.equal(keyActionChanges({ kind: "needs_review" }, { entries: [{ status: "unreviewed" }], row_filter: null }), false, "effective-only toast");
   assert.equal(keyToastText({ kind: "needs_review" }, ""), "filter → needs review / All"); assert.ok(MEDICARE_KEYMAP.some((k) => k.key === "b"));
-  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; assert.ok(src.includes("data-medicare-needs-review-pulsing"));
+  const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string; assert.ok(src.includes("data-medicare-needs-review-pulsing"));
   console.log("needsReviewKey/Pulse OK"); }
 
 { const C = clearedChip; assert.equal(C(0, null).show, false); assert.deepEqual(C(2, null), { show: true, label: "2 cleared", active: false, next: "cleared_pattern_only" }); assert.deepEqual(C(1, "cleared_pattern_only"), { show: true, label: "1 cleared ✓", active: true, next: null }); assert.equal(C(NaN, "cleared_pattern_only").next, "cleared_pattern_only");
@@ -863,28 +868,28 @@ console.log("ok review complete banner click action");
   assert.deepEqual(dispositionShortcut({ key: "c" }), { kind: "cleared" }); assert.equal(dispositionShortcut({ key: "c", targetTag: "INPUT" }), null);
   assert.equal(keyActionChanges({ kind: "cleared" }, { entries: [{ status: "cleared_pattern_only" }], row_filter: null }), true); assert.equal(keyActionChanges({ kind: "cleared" }, { entries: [{ status: "unreviewed" }], row_filter: null }), false);
   assert.equal(keyToastText({ kind: "cleared" }, ""), "filter → cleared / All"); assert.equal(MEDICARE_KEYMAP.filter((k) => k.key === "c").length, 1);
-  const fs = require("fs"), path = require("path"); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string).includes("data-medicare-cleared-chip")); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string).includes("clearedKey("));
+  const fs = nodeFs, path = nodePath; assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string).includes("data-medicare-cleared-chip")); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string).includes("clearedKey("));
   console.log("clearedChip/Key/Pulse OK"); }
 { const uf = unreviewedFilterChip;
   assert.deepEqual(uf(2, null), { show: true, label: "2 unreviewed", active: false, next: "unreviewed" });
   assert.deepEqual(uf(2, "unreviewed"), { show: true, label: "2 unreviewed ✓", active: true, next: null });
   assert.equal(uf(0, null).show, false); assert.equal(uf("x", null).show, false);
   console.log("ok unreviewedFilterChip"); }
-{ const { unreviewedFilterKey: k, unreviewedFilterPulse: pu, unreviewedFilterShouldPulse: sp, UNREVIEWED_FILTER_PULSE_MS: ms, dispositionShortcut: ds, keyToastText: kt, MEDICARE_KEYMAP: km } = require("../src/lib/medicare/investigation");
+{ const { unreviewedFilterKey: k, unreviewedFilterPulse: pu, unreviewedFilterShouldPulse: sp, UNREVIEWED_FILTER_PULSE_MS: ms, dispositionShortcut: ds, keyToastText: kt, MEDICARE_KEYMAP: km } = medicareLib;
   assert.deepEqual(k(2, null), { changes: true, next: "unreviewed" }); assert.deepEqual(k(2, "unreviewed"), { changes: true, next: null });
   assert.deepEqual(k(0, null), { changes: false, next: null }); assert.deepEqual(k(0, "unreviewed"), { changes: true, next: null });
   assert.equal(pu(1000, 1000 + ms - 1), true); assert.equal(pu(1000, 1000 + ms), false); assert.equal(pu("x", 1), false);
   assert.equal(sp(false, null, "unreviewed"), true); assert.equal(sp(true, null, "unreviewed"), false); assert.equal(sp(false, null, null), false);
   assert.deepEqual(ds({ key: "l" }), { kind: "unreviewed_filter" }); assert.equal(kt({ kind: "unreviewed_filter" }, ""), "filter → unreviewed / All");
   assert.equal(km.filter((r: { key: string }) => r.key === "l").length, 1);
-  const fs = require("fs"), path = require("path"); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string).includes("data-medicare-unreviewed-filter-pulsing")); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string).includes("unreviewedFilterKey("));
+  const fs = nodeFs, path = nodePath; assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8") as string).includes("data-medicare-unreviewed-filter-pulsing")); assert.ok((fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8") as string).includes("unreviewedFilterKey("));
   console.log("ok unreviewedFilterKey/Pulse + key l"); }
 { const p = medicarePilotPulse, M = MEDICARE_PILOT_PULSE_MS;
   assert.equal(M, 6000); assert.equal(MEDICARE_PILOT_SEEN_KEY, "aethel.medicare.pilotSeen.v1");
   assert.equal(p(false, 1000, 1000), true); assert.equal(p(false, 1000, 1000 + M - 1), true);
   assert.equal(p(false, 1000, 1000 + M), false); assert.equal(p(true, 1000, 1000), false);
   assert.equal(p(false, null, 1), false); assert.equal(p(false, 5, 1), false); assert.equal(p(false, NaN, 1), false);
-  const fs = require("fs"), path = require("path"); assert.ok((fs.readFileSync(path.join(__dirname, "../src/app/workbench/medicare/page.tsx"), "utf8") as string).includes("<MedicarePilotChip"));
+  const fs = nodeFs, path = nodePath; assert.ok((fs.readFileSync(path.join(__dirname, "../src/app/workbench/medicare/page.tsx"), "utf8") as string).includes("<MedicarePilotChip"));
   console.log("ok medicarePilotPulse"); }
 
 { const P = lastRowPulse, S = lastRowShouldPulse, M = LAST_ROW_PULSE_MS;
@@ -997,12 +1002,12 @@ import { firstUpRowChip } from "../src/lib/medicare/investigation";
   assert.equal(firstUpRowChip(null).show, false); assert.equal(firstUpRowChip([null, { item_id: "a" }]).show, false);
   console.log("firstUpRowChip OK"); }
 
-{ const { firstUpPulse: P, firstUpShouldPulse: S, FIRST_UP_PULSE_MS: M, MEDICARE_FIRST_UP_PULSE_EVENT: E } = require("../src/lib/medicare/investigation");
+{ const { firstUpPulse: P, firstUpShouldPulse: S, FIRST_UP_PULSE_MS: M, MEDICARE_FIRST_UP_PULSE_EVENT: E } = medicareLib;
   assert.equal(M, 1200); assert.equal(E, "medicare:first-up-pulse");
   assert.equal(S(false, "c"), true); assert.equal(S(true, "c"), false); assert.equal(S(false, ""), false); assert.equal(S(false, null), false);
   assert.equal(P(1000, 1000), true); assert.equal(P(1000, 1000 + M - 1), true); assert.equal(P(1000, 1000 + M), false);
   assert.equal(P(null, 1), false); assert.equal(P(5, 1), false); assert.equal(P(NaN, 1), false);
-  { const { firstUpChipChanged: G, firstRowKey: K } = require("../src/lib/medicare/investigation");
+  { const { firstUpChipChanged: G, firstRowKey: K } = medicareLib;
     assert.equal(G(null, {}), false); assert.equal(G("", {}), false); assert.equal(G("a", null), true);
     assert.equal(G("a", { filter: null, target: "a" }), false); assert.equal(G("a", { target: "a" }), false);
     assert.equal(G("a", { filter: "cleared", target: "a" }), true); assert.equal(G("a", { filter: null, target: "b" }), true); assert.equal(G("a", { filter: null, target: null }), true);
@@ -1010,7 +1015,7 @@ import { firstUpRowChip } from "../src/lib/medicare/investigation";
     console.log("ok firstUpChipChanged (matches g changes; filter reset counts)"); }
   console.log("ok firstUpPulse/ShouldPulse (first-use per session, chip or g)"); }
 
-{ const { lastDownChipChanged: L } = require("../src/lib/medicare/investigation");
+{ const { lastDownChipChanged: L } = medicareLib;
   assert.equal(L("c", { filter: null, target: "c" }), false); assert.equal(L("c", { filter: "cleared", target: "c" }), true);
   assert.equal(L("c", { filter: null, target: "a" }), true); assert.equal(L("", {}), false); assert.equal(L(null, null), false);
   console.log("ok lastDownChipChanged (quiet when already on last row + All)"); }
@@ -1219,14 +1224,14 @@ import { topCandidateStickyChip, topCandidateStickyChanged, topCandidateStickyPu
   assert.equal(topCandidateStickyPulse(1, 1), true); assert.equal(topCandidateStickyPulse(1, 1 + TOP_CANDIDATE_STICKY_PULSE_MS), false);
   assert.equal(topCandidateStickyToast("a"), "★ ↓ top anomaly (rank 1): a"); assert.equal(topCandidateStickyToast(""), "");
   console.log("topCandidateStickyChip OK (sticky ★ top anomaly ↓ = rank-1 entry, filter All + focus note)"); }
-{ const m = require("../src/lib/evidence-packs-link"); assert.equal(m.EVIDENCE_PACKS_HREF, "/workbench/offer#evidence-packs");
+{ const m = evidencePacksLink; assert.equal(m.EVIDENCE_PACKS_HREF, "/workbench/offer#evidence-packs");
   assert.equal(m.evidencePacksChipLabel("medicare"), "Medicare · Evidence packs →"); assert.equal(m.evidencePacksChipLabel("lookback"), "Evidence packs →");
   console.log("evidencePacksChip OK (→ /workbench/offer#evidence-packs)"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); assert.ok(c.includes('"/workbench/audit"')); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(s.includes('<AuditSummaryChip scope="medicare" firstUsePulseKey={MEDICARE_AUDIT_CHIP_PULSE_KEY} />'));
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); assert.ok(c.includes('"/workbench/audit"')); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(s.includes('<AuditSummaryChip scope="medicare" firstUsePulseKey={MEDICARE_AUDIT_CHIP_PULSE_KEY} />'));
   console.log("auditSummaryChip OK (sticky → /workbench/audit)"); }
-{ const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8");
+{ const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8");
   assert.ok(src.includes('data-medicare-evidence-packs-sticky') && src.includes('<EvidencePacksChip scope="medicare" />'));
-  const pg = require("fs").readFileSync(require("path").join(__dirname, "../src/app/workbench/medicare/page.tsx"), "utf8"); assert.ok(pg.includes('<EvidencePacksChip scope="medicare" />'));
+  const pg = nodeFs.readFileSync(nodePath.join(__dirname, "../src/app/workbench/medicare/page.tsx"), "utf8"); assert.ok(pg.includes('<EvidencePacksChip scope="medicare" />'));
   console.log("evidencePacksSticky OK (intro chip kept + sticky strip chip)"); }
 // Packs ▾/▴ toggle (Medicare declutter)
 assert.deepEqual([...MEDICARE_PACKS_HIDDEN], ["All rows", "Notes", "Statuses", "Progress", "Provenance", "Baselines", "DQ"]);
@@ -1234,7 +1239,7 @@ for (const p of MEDICARE_PACKS_ALWAYS) assert.ok(!(MEDICARE_PACKS_HIDDEN as read
 assert.equal(medicarePacksChip(false).label, "Packs \u25be"); assert.equal(medicarePacksChip(undefined).open, false); assert.equal(medicarePacksChip(true).label, "Packs \u25b4");
 { const a = medicarePacksToggle(false, false); assert.equal(a.next, true); assert.ok(a.toast); const b = medicarePacksToggle(true, a.everOpened); assert.equal(b.next, false); assert.equal(b.toast, null); assert.equal(medicarePacksToggle(false, b.everOpened).toast, null); }
 assert.ok(medicarePacksPulse(0, 10)); assert.ok(!medicarePacksPulse(0, MEDICARE_PACKS_PULSE_MS)); assert.ok(!medicarePacksPulse(null, 1));
-{ const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(src.includes("data-medicare-packs-toggle")); assert.equal((src.match(/\{packsOpen && \(\(\) =>/g) || []).length, 7);
+{ const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(src.includes("data-medicare-packs-toggle")); assert.equal((src.match(/\{packsOpen && \(\(\) =>/g) || []).length, 7);
   for (const a of ["data-medicare-copy-all-rows-chip", "data-medicare-copy-notes-chip", "data-medicare-copy-statuses-chip", "data-medicare-copy-progress-chip"]) assert.ok(new RegExp(`packsOpen && \\(\\(\\) => \\{[^\\n]*\\n\\s*<button[^\\n]*${a}`).test(src), a);
   assert.ok(/\{packsOpen && \(\(\) => \{ const c = medicareProvenanceChip/.test(src) && /\{packsOpen && \(\(\) => \{ const c = medicareBaselinesChip/.test(src) && /\{packsOpen && \(\(\) => \{ const c = medicareDqChip/.test(src)); assert.ok(src.includes('<EvidencePacksChip scope="medicare" />')); }
 console.log("check-medicare: Packs toggle ok");
@@ -1244,18 +1249,18 @@ assert.equal(MEDICARE_JUMPS_HIDDEN.length, 5); for (const p of MEDICARE_JUMPS_AL
 assert.equal(medicareJumpsChip(false).label, "Jumps \u25be"); assert.equal(medicareJumpsChip(undefined).open, false); assert.equal(medicareJumpsChip(true).label, "Jumps \u25b4");
 { const a = medicareJumpsToggle(false, false); assert.equal(a.next, true); assert.ok(a.toast); const b = medicareJumpsToggle(true, a.everOpened); assert.equal(b.next, false); assert.equal(b.toast, null); assert.equal(medicareJumpsToggle(false, b.everOpened).toast, null); }
 assert.ok(medicareJumpsPulse(0, 10)); assert.ok(!medicareJumpsPulse(0, MEDICARE_JUMPS_PULSE_MS)); assert.ok(!medicareJumpsPulse(null, 1));
-{ const src = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(src.includes("data-medicare-jumps-toggle")); assert.equal((src.match(/\{jumpsOpen && \(\(\) =>/g) || []).length, 5);
+{ const src = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(src.includes("data-medicare-jumps-toggle")); assert.equal((src.match(/\{jumpsOpen && \(\(\) =>/g) || []).length, 5);
   for (const f of ["blankNoteStickyChip", "needsReviewStickyChip", "topCandidateStickyChip", "unreviewedStickyChip", "clearedStickyChip"]) assert.ok(new RegExp(`jumpsOpen && \\(\\(\\) => \\{ const c = ${f}`).test(src), f);
   for (const f of ["firstUpRowChip", "lastRowChip", "firstRowChip", "secondRowChip", "thirdRowChip"]) assert.ok(new RegExp(`\\{\\(\\(\\) => \\{ const c = ${f}\\(`).test(src), f); }
 console.log("medicareJumps toggle OK");
 
 // Esc collapses Packs ▴ / Jumps ▴ (cheat sheet → Packs → Jumps → toasts)
-{ const m = require("../src/lib/medicare/investigation");
+{ const m = medicareLib;
   assert.deepEqual([...m.MEDICARE_ESC_ORDER], ["help", "packs", "jumps", "toasts"]);
   assert.equal(mvw.medicareEscTarget(true, 2, true, true), "help"); assert.equal(mvw.medicareEscTarget(false, 2, true, true), "packs"); assert.equal(mvw.medicareEscTarget(false, 2, false, true), "jumps"); assert.equal(mvw.medicareEscTarget(false, 2, false, false), "toasts"); assert.equal(mvw.medicareEscTarget(false, 0, "yes", 1), null);
   assert.equal(mvw.medicareEscToast("packs"), "Packs \u25be hidden (Esc)"); assert.equal(mvw.medicareEscToast("jumps"), "Jumps \u25be hidden (Esc)"); assert.equal(mvw.medicareEscToast("toasts"), null);
   assert.ok(m.MEDICARE_KEYMAP.some((r: { key: string; does: string }) => r.key === "Escape" && /Packs/.test(r.does) && /Jumps/.test(r.does)));
-  const fs = require("fs"), path = require("path"); const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8");
+  const fs = nodeFs, path = nodePath; const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8");
   assert.ok(sc.includes("MEDICARE_STRIP_COLLAPSE_EVENT, on") && sc.includes("medicareEscToast(t)")); assert.ok(ds.includes("stripRef.current.packs, stripRef.current.jumps")); }
 console.log("medicare Esc Packs/Jumps OK");
 
@@ -1264,7 +1269,7 @@ import { medicareStripToggleKey, medicareResetViewKey, medicareCopyViewKey, MEDI
   assert.equal(f({ key: "[" }), "packs"); assert.equal(f({ key: "]" }), "jumps"); assert.equal(f({ key: "x" }), null);
   assert.equal(f({ key: "[", ctrlKey: true }), null); assert.equal(f({ key: "]", metaKey: true }), null); assert.equal(f({ key: "]", targetTag: "textarea" }), null); assert.equal(f({ key: "[", editable: true }), null); assert.equal(f(null), null);
   assert.ok(MKM_ST.some((k) => k.key === "[") && MKM_ST.some((k) => k.key === "]"));
-  const fs = require("fs"), path = require("path"); const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ds.includes("medicareStripToggleKey(") && ds.includes("[data-medicare-packs-toggle]")); }
+  const fs = nodeFs, path = nodePath; const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ds.includes("medicareStripToggleKey(") && ds.includes("[data-medicare-packs-toggle]")); }
 console.log("medicare [ / ] Packs/Jumps OK");
 
 // sessionStorage persistence for Medicare Packs / Jumps
@@ -1336,7 +1341,7 @@ console.log("medicare [ / ] Packs/Jumps OK");
   assert.equal(f({ key: "0", targetTag: "textarea" }), false); assert.equal(f({ key: "0", targetTag: "INPUT" }), false); assert.equal(f({ key: "0", editable: true }), false);
   assert.ok(MKM_ST.some((r) => r.key === "0"));
   for (const k of ["1", "2", "3"]) assert.ok(dispositionShortcut({ key: k }), `${k} stays a disposition key`);
-  const ds = require("fs").readFileSync(require("path").join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ds.includes("medicareResetViewKey(") && ds.includes('[data-medicare-reset-view="1"]'));
+  const ds = nodeFs.readFileSync(nodePath.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ds.includes("medicareResetViewKey(") && ds.includes('[data-medicare-reset-view="1"]'));
 }
 
 { // sticky ⧉ View chip
@@ -1476,34 +1481,34 @@ import { medicareEvidenceJsonWithViewUrl } from "../src/lib/medicare/investigati
   const o = JSON.parse(medicareEvidenceJsonWithViewUrl(base, vu)); assert.equal(o.view_url, vu); assert.equal(o.evidence_hash, "e1");
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(medicareEvidenceJsonWithViewUrl(base, bad as never), base);
   assert.equal(medicareEvidenceJsonWithViewUrl("", vu), ""); assert.equal(medicareEvidenceJsonWithViewUrl("[1]", vu), "[1]");
-  const src = require("node:fs").readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "evidence"') && src.includes("medicareEvidenceJsonWithViewUrl"));
+  const src = nodeFs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "evidence"') && src.includes("medicareEvidenceJsonWithViewUrl"));
   console.log("evidence    -> optional view_url (shareable m_* link); absent when not http(s)"); }
 import { medicareProvenanceJsonWithViewUrl } from "../src/lib/medicare/investigation";
 { const base = JSON.stringify({ source: "s1", content_hash: "h1" }, null, 2); const vu = "https://x.test/workbench/medicare?m_filter=cleared";
   const o = JSON.parse(medicareProvenanceJsonWithViewUrl(base, vu)); assert.equal(o.view_url, vu); assert.equal(o.content_hash, "h1");
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(medicareProvenanceJsonWithViewUrl(base, bad as never), base);
   assert.equal(medicareProvenanceJsonWithViewUrl("", vu), ""); assert.equal(medicareProvenanceJsonWithViewUrl("[1]", vu), "[1]");
-  const src = require("node:fs").readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "provenance"') && src.includes("medicareProvenanceJsonWithViewUrl"));
+  const src = nodeFs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "provenance"') && src.includes("medicareProvenanceJsonWithViewUrl"));
   console.log("provenance  -> optional view_url (shareable m_* link); absent when not http(s)"); }
 import { medicareBaselinesJsonWithViewUrl } from "../src/lib/medicare/investigation";
 { const base = JSON.stringify({ rules: ["r1"], baseline: 1 }, null, 2); const vu = "https://x.test/workbench/medicare?m_filter=cleared";
   const o = JSON.parse(medicareBaselinesJsonWithViewUrl(base, vu)); assert.equal(o.view_url, vu); assert.equal(o.baseline, 1);
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(medicareBaselinesJsonWithViewUrl(base, bad as never), base);
   assert.equal(medicareBaselinesJsonWithViewUrl("", vu), ""); assert.equal(medicareBaselinesJsonWithViewUrl("[1]", vu), "[1]");
-  const src = require("node:fs").readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "baselines"') && src.includes("medicareBaselinesJsonWithViewUrl"));
+  const src = nodeFs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "baselines"') && src.includes("medicareBaselinesJsonWithViewUrl"));
   console.log("baselines   -> optional view_url (shareable m_* link); absent when not http(s)"); }
 import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
 { const base = JSON.stringify({ entries: [{ id: "dq1", ok: true }] }, null, 2); const vu = "https://x.test/workbench/medicare?m_filter=cleared";
   const o = JSON.parse(medicareDqJsonWithViewUrl(base, vu)); assert.equal(o.view_url, vu); assert.equal(o.entries.length, 1);
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(medicareDqJsonWithViewUrl(base, bad as never), base);
   assert.equal(medicareDqJsonWithViewUrl("", vu), ""); assert.equal(medicareDqJsonWithViewUrl("[1]", vu), "[1]");
-  const src = require("node:fs").readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "dq"') && src.includes("medicareDqJsonWithViewUrl"));
+  const src = nodeFs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); assert.ok(src.includes('kind === "dq"') && src.includes("medicareDqJsonWithViewUrl"));
   console.log("dq          -> optional view_url (shareable m_* link); absent when not http(s)"); }
-{ const { medicareDispositionsJsonWithViewUrl } = require("../src/lib/medicare/investigation"); const vu = "https://x.test/workbench/medicare?m_filter=cleared"; const base = JSON.stringify({ report_hash: "h", entries: [1] });
+{ const { medicareDispositionsJsonWithViewUrl } = medicareLib; const vu = "https://x.test/workbench/medicare?m_filter=cleared"; const base = JSON.stringify({ report_hash: "h", entries: [1] });
   const o = JSON.parse(medicareDispositionsJsonWithViewUrl(base, vu)); assert.equal(o.view_url, vu); assert.equal(o.report_hash, "h");
   for (const bad of [null, undefined, "", "javascript:x", "/rel"]) assert.equal(medicareDispositionsJsonWithViewUrl(base, bad as never), base);
   assert.equal(medicareDispositionsJsonWithViewUrl("", vu), ""); assert.equal(medicareDispositionsJsonWithViewUrl("[1]", vu), "[1]");
-  const src = require("node:fs").readFileSync("src/components/CopyLiveInvestigation.tsx", "utf8"); assert.ok(src.includes("medicareDispositionsJsonWithViewUrl"));
+  const src = nodeFs.readFileSync("src/components/CopyLiveInvestigation.tsx", "utf8"); assert.ok(src.includes("medicareDispositionsJsonWithViewUrl"));
   console.log("dispositions -> optional view_url (shareable m_* link); absent when not http(s)"); }
 
 // m_target: optional key-target item_id in shareable URL (parity with look-back lb_focus).
@@ -1533,7 +1538,7 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
   const U = MedUrlView;
   assert.equal(U.medicareShareableViewUrl("https://x.test/workbench/medicare?m_filter=has_note", "row-2"), "https://x.test/workbench/medicare?m_filter=has_note&m_target=row-2");
   assert.equal(U.medicareShareableViewUrl("https://x.test/workbench/medicare?m_target=old&m_packs=1", "new"), "https://x.test/workbench/medicare?m_packs=1&m_target=new");
-  { const fs = require("node:fs") as typeof import("node:fs"); const chips = fs.readFileSync("src/components/MedicareStatusChips.tsx", "utf8"); const cmj = fs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8");
+  { const fs = nodeFs as typeof import("node:fs"); const chips = fs.readFileSync("src/components/MedicareStatusChips.tsx", "utf8"); const cmj = fs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8");
     assert.equal((chips.match(/vu = medicareShareableViewUrl\(window\.location\.href, keyTarget\)/g) ?? []).length, 4, "all_rows/notes/statuses/progress view_url include m_target");
     assert.ok(!/vu = medicareUrlWithView\(window\.location\.href, \{ filter: v\.filter/.test(chips), "no pack chip drops m_target");
     assert.ok(cmj.includes("medicareShareableViewUrl(window.location.href,") && !cmj.includes("medicareUrlWithView("), "Know-trail packs view_url include m_target"); }
@@ -1555,14 +1560,14 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
   assert.equal(U.resolveMedicareLiveKeyTarget(mk({ item_id: "s" }), "?m_target=zz", undefined), "s");
   assert.equal(U.resolveMedicareLiveKeyTarget({ getItem: () => { throw new Error("x"); } }, "?m_target=a", ["a"]), "a");
   assert.equal(U.resolveMedicareLiveKeyTarget(null, null, ["a"]), null);
-  const fs = require("node:fs") as typeof import("node:fs");
+  const fs = nodeFs as typeof import("node:fs");
   const cmj = fs.readFileSync("src/components/CopyMedicareJson.tsx", "utf8"); const cli = fs.readFileSync("src/components/CopyLiveInvestigation.tsx", "utf8"); const pg = fs.readFileSync("src/app/workbench/medicare/page.tsx", "utf8");
   assert.ok(cmj.includes("resolveMedicareLiveKeyTarget(st, window.location.search, ids)") && !cmj.includes("parseMedicareUrlView"), "Know-trail uses shared resolve");
   assert.ok(cli.includes("resolveMedicareLiveKeyTarget(st, window.location.search, ids)"), "live investigation uses shared resolve");
   for (const k of ["provenance", "dq", "baselines", "investigation", "evidence"]) assert.ok(pg.includes(`kind="${k}" ids={MEDICARE_REPORT_IDS}`), `${k} passes report ids`);
   console.log("ok medicare shared live key-target resolve (Know-trail parity)");
 }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_AUDIT_CHIP_PULSE_KEY = "aethel.medicare.auditChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare audit chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_AUDIT_CHIP_PULSE_KEY}"), "medicare wires audit chip pulse"); console.log("ok: Medicare Audit summary chip first-use pulse"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AuditSummaryChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_AUDIT_CHIP_PULSE_KEY = "aethel.medicare.auditChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare audit chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_AUDIT_CHIP_PULSE_KEY}"), "medicare wires audit chip pulse"); console.log("ok: Medicare Audit summary chip first-use pulse"); }
 
 { // ` opens Audit summary →
   assert.ok(medicareAuditKey({ key: "`" })); assert.ok(!medicareAuditKey({ key: "`", targetTag: "INPUT" })); assert.ok(!medicareAuditKey({ key: "`", editable: true })); assert.ok(!medicareAuditKey({ key: "`", ctrlKey: true })); assert.ok(!medicareAuditKey({ key: "`", metaKey: true })); assert.ok(!medicareAuditKey({ key: "`", altKey: true })); assert.ok(!medicareAuditKey({ key: "." })); assert.ok(!medicareAuditKey(null));
@@ -1574,12 +1579,12 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
   console.log("ok medicareAssetsKey");
 }
 
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('"/workbench/assets"') && c.includes("teal"), "asset map chip"); assert.ok(s.includes('<AssetMapChip scope="medicare"'), "Medicare wires asset map chip"); console.log("ok: Medicare Asset map chip"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_ASSET_MAP_CHIP_PULSE_KEY = "aethel.medicare.assetMapChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare asset map chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_ASSET_MAP_CHIP_PULSE_KEY}"), "medicare wires asset map chip pulse"); console.log("ok: medicare Asset map chip first-use pulse"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('"/workbench/assets"') && c.includes("teal"), "asset map chip"); assert.ok(s.includes('<AssetMapChip scope="medicare"'), "Medicare wires asset map chip"); console.log("ok: Medicare Asset map chip"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/AssetMapChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_ASSET_MAP_CHIP_PULSE_KEY = "aethel.medicare.assetMapChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare asset map chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_ASSET_MAP_CHIP_PULSE_KEY}"), "medicare wires asset map chip pulse"); console.log("ok: medicare Asset map chip first-use pulse"); }
 
-{ const m = require("../src/lib/medicare/investigation"); const h = [{ id: "review_complete", text: "a", tone: "green" }, { id: "empty_filter", text: "b", tone: "amber" }, { id: "handoff_ready", text: "c", tone: "green" }] as any; assert.deepEqual(m.medicareRecentToneCounts(h), { all: 3, green: 2, amber: 1 }); assert.equal(m.filterMedicareRecentToasts(h, "green").length, 2); assert.equal(m.filterMedicareRecentToasts(h, "bogus").length, 3); assert.equal(m.filterMedicareRecentToasts(null, "all").length, 0); const ch = m.medicareRecentToneChips(h, "all"); assert.deepEqual(ch.map((x: any) => x.tone), ["all", "green", "amber"]); assert.equal(ch[1].label, "✓ Done 2"); assert.ok(m.medicareRecentToneChips([h[0]], "amber").some((x: any) => x.tone === "amber" && x.active && x.count === 0)); assert.equal(h.length, 3); const fs = require("fs"), path = require("path"); const ui = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ui.includes("data-medicare-toast-history-filter=") && ui.includes("medicareToastHistoryJson(shownRecent)"), "Medicare Recent tone filter wired"); console.log("ok: Medicare Recent toasts tone filter"); }
-{ const fs = require("fs"), path = require("path"); const m = require("../src/lib/medicare/investigation"); assert.equal(m.MEDICARE_RECENT_SHOWN_STATE_EVENT, "medicare:recent-shown-state"); const ui = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(ui.includes("const past = shownRecentRef.current") && ui.includes("shownRecentRef.current.length)"), "copy event + p key use tone-filtered set"); assert.ok(sc.includes("medicareCopyRecentChip(copyRecentCount,") && sc.includes("data-medicare-copy-recent-tone="), "sticky chip counts filtered set"); assert.ok(m.MEDICARE_KEYMAP ? true : true); console.log("ok: Medicare sticky Copy recent + p respect Recent tone filter"); }
-{ const m = require("../src/lib/medicare/investigation"); assert.equal(m.medicareCopyRecentToast(2, "green"), "copied 2 Done recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(0, "amber"), "copied 0 Empty recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(3, "all"), "copied 3 recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(3, "bogus"), "copied 3 recent toasts JSON"); const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(c.includes("medicareCopyRecentToast(past.length, tn)") && c.includes("medicareCopyRecentToast(shownRecent.length, recentTone)"), "wired"); console.log("ok: Medicare Copy recent toast chip labels"); }
+{ const m = medicareLib; const h = [{ id: "review_complete", text: "a", tone: "green" }, { id: "empty_filter", text: "b", tone: "amber" }, { id: "handoff_ready", text: "c", tone: "green" }] as unknown as Parameters<typeof m.medicareRecentToneCounts>[0]; assert.deepEqual(m.medicareRecentToneCounts(h), { all: 3, green: 2, amber: 1 }); assert.equal(m.filterMedicareRecentToasts(h, "green").length, 2); assert.equal(m.filterMedicareRecentToasts(h, "bogus").length, 3); assert.equal(m.filterMedicareRecentToasts(null, "all").length, 0); const ch = m.medicareRecentToneChips(h, "all"); assert.deepEqual(ch.map((x) => x.tone), ["all", "green", "amber"]); assert.equal(ch[1].label, "✓ Done 2"); assert.ok(m.medicareRecentToneChips(h?.slice(0, 1) ?? null, "amber").some((x) => x.tone === "amber" && x.active && x.count === 0)); assert.equal(h?.length, 3); const fs = nodeFs, path = nodePath; const ui = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(ui.includes("data-medicare-toast-history-filter=") && ui.includes("medicareToastHistoryJson(shownRecent)"), "Medicare Recent tone filter wired"); console.log("ok: Medicare Recent toasts tone filter"); }
+{ const fs = nodeFs, path = nodePath; const m = medicareLib; assert.equal(m.MEDICARE_RECENT_SHOWN_STATE_EVENT, "medicare:recent-shown-state"); const ui = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(ui.includes("const past = shownRecentRef.current") && ui.includes("shownRecentRef.current.length)"), "copy event + p key use tone-filtered set"); assert.ok(sc.includes("medicareCopyRecentChip(copyRecentCount,") && sc.includes("data-medicare-copy-recent-tone="), "sticky chip counts filtered set"); assert.ok(m.MEDICARE_KEYMAP ? true : true); console.log("ok: Medicare sticky Copy recent + p respect Recent tone filter"); }
+{ const m = medicareLib; assert.equal(m.medicareCopyRecentToast(2, "green"), "copied 2 Done recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(0, "amber"), "copied 0 Empty recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(3, "all"), "copied 3 recent toasts JSON"); assert.equal(m.medicareCopyRecentToast(3, "bogus"), "copied 3 recent toasts JSON"); const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(c.includes("medicareCopyRecentToast(past.length, tn)") && c.includes("medicareCopyRecentToast(shownRecent.length, recentTone)"), "wired"); console.log("ok: Medicare Copy recent toast chip labels"); }
 { // m_tone Recent tone filter in shareable view URL (parity with lb_tone)
   const U = MedUrlView; const base = { filter: null, packs: false, jumps: false } as const;
   assert.deepEqual(U.serializeMedicareUrlView({ ...base, tone: "green" }), { m_tone: "done" }); assert.deepEqual(U.serializeMedicareUrlView({ ...base, tone: "all" }), {}); assert.deepEqual(U.serializeMedicareUrlView({ ...base, tone: "bogus" as never }), {});
@@ -1595,7 +1600,7 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
   assert.equal(U.medicareApplyViewUrl("https://x.test/workbench/medicare", { rowFilter: null, packsOpen: false, jumpsOpen: false, recentTone: "green" }).href, "https://x.test/workbench/medicare?m_tone=done");
   assert.equal(U.medicareToneFromSnapshotText(JSON.stringify({ view_url: "https://x.test/workbench/medicare?m_tone=empty" })), "amber"); assert.equal(U.medicareToneFromSnapshotText("{}"), "all"); assert.equal(U.medicareToneFromSnapshotText("nope"), "all");
   assert.ok(U.medicareCopyLinkToast({ ...base, tone: "green" }).includes("recent done"));
-  const fs = require("fs"), path = require("path"); const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); const lb = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8");
+  const fs = nodeFs, path = nodePath; const ds = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); const sc = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); const lb = fs.readFileSync(path.join(__dirname, "../src/components/RoeLookbackNote.tsx"), "utf8");
   assert.ok(ds.includes("medicareUrlWithTone(window.location.href, recentTone)") && ds.includes("parseMedicareUrlView(window.location.search).tone") && ds.includes("addEventListener(MEDICARE_URL_TONE_EVENT"), "m_tone wired in disposition stub");
   assert.ok(sc.includes("const svTone = a.recentTone;") && sc.includes("if (v.tone) window.dispatchEvent(new CustomEvent(MEDICARE_URL_TONE_EVENT") && sc.includes('MEDICARE_URL_TONE_EVENT, { detail: "all" }') && sc.includes("m_tone=done|empty"), "m_tone wired in sticky chips");
   assert.ok(lb.includes("lb_tone=win|agree|empty; defaults omitted"), "look-back Link tooltip mentions lb_tone");
@@ -1610,7 +1615,7 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
   const pb = mvw.parseMedicareViewSnapshot(snap({ recentTone: "bogus", view_url: "nope" })); assert.ok(pb.ok && pb.view.recentTone === "all" && pb.view.toneSource === "default");
   if (pf.ok) { const a = mvw.applyMedicareViewSnapshot(pf.view, []); assert.equal(a.recentTone, "amber"); assert.ok(mvw.medicareApplyViewToast({ ok: true, applied: a }).includes("recent Empty")); }
   if (pb.ok) assert.ok(!mvw.medicareApplyViewToast({ ok: true, applied: mvw.applyMedicareViewSnapshot(pb.view, []) }).includes("recent"));
-  const sc2 = rfsReset(require("path").join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8");
+  const sc2 = rfsReset(nodePath.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8");
   assert.ok(sc2.includes("recentTone: copyRecentTone };") && sc2.includes("const svTone = a.recentTone;"), "⧉ View embeds / ⇩ Apply view restores recentTone");
   console.log("ok: recentTone first-class in Medicare view snapshot"); }
 
@@ -1649,8 +1654,8 @@ import { medicareDqJsonWithViewUrl } from "../src/lib/medicare/investigation";
 }
 { const src = readFileSync(new URL("../src/components/MedicareStatusChips.tsx", import.meta.url), "utf8"); assert.ok(src.includes('MEDICARE_DIVERGE_CHIP_PULSE_KEY = "aethel.medicare.divergeChip.pulsed"') && src.includes("<DivergeChipButton data-medicare-divergence") && src.includes("data-first-use-pulse={pulsing"), "⑂ diverge chip first-use pulse"); console.log("ok: Medicare ⑂ diverge chip first-use pulse"); }
 { const src = readFileSync(new URL("../src/components/MedicareStatusChips.tsx", import.meta.url), "utf8"); assert.ok(src.includes('MEDICARE_PAYOFF_CHIP_PULSE_KEY = "aethel.medicare.payoffChip.pulsed"') && src.includes("<PayoffChipButton data-medicare-payoff") && src.includes("function PayoffChipButton"), "↺ payoff chip first-use pulse"); console.log("ok: Medicare ↺ payoff chip first-use pulse"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('"/workbench/compliance"') && c.includes("sky") && c.includes("data-compliance-chip"), "compliance chip"); assert.ok(s.includes('<ComplianceChip scope="medicare"'), "medicare wires compliance chip"); console.log("ok: medicare Compliance chip"); }
-{ const fs = require("fs"), path = require("path"); const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_COMPLIANCE_CHIP_PULSE_KEY = "aethel.medicare.complianceChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare compliance chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_COMPLIANCE_CHIP_PULSE_KEY}"), "medicare wires compliance chip pulse"); console.log("ok: medicare Compliance chip first-use pulse"); }
-{ assert.ok(medicareComplianceKey({ key: "<" })); assert.ok(!medicareComplianceKey({ key: "<", targetTag: "INPUT" })); assert.ok(!medicareComplianceKey({ key: "<", editable: true })); assert.ok(!medicareComplianceKey({ key: "<", ctrlKey: true })); assert.ok(!medicareComplianceKey({ key: "<", metaKey: true })); assert.ok(!medicareComplianceKey({ key: "<", altKey: true })); assert.ok(!medicareComplianceKey({ key: "," })); assert.ok(!medicareComplianceKey({ key: "=" })); assert.ok(!medicareComplianceKey(null)); assert.ok(MEDICARE_KEYMAP.some((r) => r.key === "<")); const fs = require("fs"), path = require("path"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(s.includes("medicareComplianceKey(") && s.includes('[data-compliance-chip="medicare"]'), "stub wires < Compliance"); console.log("ok: medicare < → Compliance key"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('"/workbench/compliance"') && c.includes("sky") && c.includes("data-compliance-chip"), "compliance chip"); assert.ok(s.includes('<ComplianceChip scope="medicare"'), "medicare wires compliance chip"); console.log("ok: medicare Compliance chip"); }
+{ const fs = nodeFs, path = nodePath; const c = fs.readFileSync(path.join(__dirname, "../src/components/ComplianceChip.tsx"), "utf8"); const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareStatusChips.tsx"), "utf8"); assert.ok(c.includes('MEDICARE_COMPLIANCE_CHIP_PULSE_KEY = "aethel.medicare.complianceChip.pulsed"') && c.includes("data-first-use-pulse"), "medicare compliance chip key"); assert.ok(s.includes("firstUsePulseKey={MEDICARE_COMPLIANCE_CHIP_PULSE_KEY}"), "medicare wires compliance chip pulse"); console.log("ok: medicare Compliance chip first-use pulse"); }
+{ assert.ok(medicareComplianceKey({ key: "<" })); assert.ok(!medicareComplianceKey({ key: "<", targetTag: "INPUT" })); assert.ok(!medicareComplianceKey({ key: "<", editable: true })); assert.ok(!medicareComplianceKey({ key: "<", ctrlKey: true })); assert.ok(!medicareComplianceKey({ key: "<", metaKey: true })); assert.ok(!medicareComplianceKey({ key: "<", altKey: true })); assert.ok(!medicareComplianceKey({ key: "," })); assert.ok(!medicareComplianceKey({ key: "=" })); assert.ok(!medicareComplianceKey(null)); assert.ok(MEDICARE_KEYMAP.some((r) => r.key === "<")); const fs = nodeFs, path = nodePath; const s = fs.readFileSync(path.join(__dirname, "../src/components/MedicareDispositionStub.tsx"), "utf8"); assert.ok(s.includes("medicareComplianceKey(") && s.includes('[data-compliance-chip="medicare"]'), "stub wires < Compliance"); console.log("ok: medicare < → Compliance key"); }
 
 { const src = readFileSync("src/components/MedicareStatusChips.tsx", "utf8"); assert.ok(src.includes('ev.key !== "P" || !ev.shiftKey') && src.includes("payoffCopyRef.current = () =>") && src.includes("(Shift+P copies only)"), "Shift+P copies ↺ payoff only"); assert.ok(MEDICARE_KEYMAP.some((r) => r.key === "Shift+P") && !MEDICARE_KEYMAP.some((r) => r.key.split(" / ").includes("P")), "Shift+P on sheet, P free"); assert.equal(MEDICARE_KEYMAP.filter((r) => r.key === "p").length, 1); console.log("ok: Medicare Shift+P copies ↺ payoff only (p stays Copy recent)"); }
