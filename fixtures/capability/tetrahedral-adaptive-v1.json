@@ -1,0 +1,1361 @@
+{
+  "acquisition_gate": {
+    "condition_count": 5,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "adjust_rule": "After the intermediate pass, an unverified probe is rejected and is never a successful result. If the probe is not rejected, or the evidence is unverified, or the gate reports an error, depth expands by one when the resource cap allows. If the evidence is verified and the probe is rejected and the gate is clean, a disagreement expands depth by one only when the prior uncertainty is at least 0.5. When the evidence is verified, the probe is rejected, the gate is clean, and the prior uncertainty is below 0.5, depth contracts by one when it is above 1. Otherwise depth holds. Disagreement means the intermediate commit does not match the frozen selector. That comparison is in-sample. It is not a second held-out trial.",
+  "automatic_charging": false,
+  "clinical_claims": false,
+  "comparison": {
+    "adaptive": {
+      "base_operations": 34266,
+      "cells": 16,
+      "coordination_operations": 31774,
+      "depth": "adaptive",
+      "final_C_computation": 4291,
+      "final_E_prediction": 0.2,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 19368,
+      "probes_rejected": 20,
+      "reference_output_agreements": 16,
+      "selector_agreements": 16,
+      "sequential_total_operations": 67200,
+      "tasks": 20,
+      "verification_operations": 1160,
+      "verified_useful_outcomes": 16
+    },
+    "cost_per_verified_outcome": {
+      "adaptive": {
+        "C_communication": 31774,
+        "C_compute": 34266,
+        "C_verification": 1160,
+        "critical_path_cost_per_verified_outcome": 1210.5,
+        "definition": "An independently verified successful result is a final-pass task whose reference output agrees, whose evidence was verified, and whose unverified probe was rejected. The numerator is every counted operation across all learning passes. It is not a hardware-simulation microsecond.",
+        "modeled_parallel_critical_path_operations": 19368,
+        "sequential_cost_per_verified_outcome": 4200,
+        "sequential_operations": 67200,
+        "unit": "counted operations in a Node/TypeScript software simulation per independently verified successful result",
+        "verified_useful_outcomes": 16
+      },
+      "fixed_level_1": {
+        "C_communication": 0,
+        "C_compute": 33806,
+        "C_verification": 640,
+        "critical_path_cost_per_verified_outcome": 1722.3,
+        "definition": "An independently verified successful result is a final-pass task whose reference output agrees, whose evidence was verified, and whose unverified probe was rejected. The numerator is every counted operation across all learning passes. It is not a hardware-simulation microsecond.",
+        "modeled_parallel_critical_path_operations": 34446,
+        "sequential_cost_per_verified_outcome": 1722.3,
+        "sequential_operations": 34446,
+        "unit": "counted operations in a Node/TypeScript software simulation per independently verified successful result",
+        "verified_useful_outcomes": 20
+      },
+      "fixed_level_2": {
+        "C_communication": 7388,
+        "C_compute": 33944,
+        "C_verification": 1280,
+        "critical_path_cost_per_verified_outcome": 532.65,
+        "definition": "An independently verified successful result is a final-pass task whose reference output agrees, whose evidence was verified, and whose unverified probe was rejected. The numerator is every counted operation across all learning passes. It is not a hardware-simulation microsecond.",
+        "modeled_parallel_critical_path_operations": 10653,
+        "sequential_cost_per_verified_outcome": 2130.6,
+        "sequential_operations": 42612,
+        "unit": "counted operations in a Node/TypeScript software simulation per independently verified successful result",
+        "verified_useful_outcomes": 20
+      },
+      "fixed_level_3": {
+        "C_communication": 34224,
+        "C_compute": 34156,
+        "C_verification": 1920,
+        "critical_path_cost_per_verified_outcome": 346.65,
+        "definition": "An independently verified successful result is a final-pass task whose reference output agrees, whose evidence was verified, and whose unverified probe was rejected. The numerator is every counted operation across all learning passes. It is not a hardware-simulation microsecond.",
+        "modeled_parallel_critical_path_operations": 6933,
+        "sequential_cost_per_verified_outcome": 3515,
+        "sequential_operations": 70300,
+        "unit": "counted operations in a Node/TypeScript software simulation per independently verified successful result",
+        "verified_useful_outcomes": 20
+      }
+    },
+    "fixed_level_1": {
+      "base_operations": 33806,
+      "cells": 1,
+      "coordination_operations": 0,
+      "depth": 1,
+      "final_C_computation": 4223,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 34446,
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_total_operations": 34446,
+      "tasks": 20,
+      "verification_operations": 640,
+      "verified_useful_outcomes": 20
+    },
+    "fixed_level_2": {
+      "base_operations": 33944,
+      "cells": 4,
+      "coordination_operations": 7388,
+      "depth": 2,
+      "final_C_computation": 4232,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 10653,
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_total_operations": 42612,
+      "tasks": 20,
+      "verification_operations": 1280,
+      "verified_useful_outcomes": 20
+    },
+    "fixed_level_3": {
+      "base_operations": 34156,
+      "cells": 16,
+      "coordination_operations": 34224,
+      "depth": 3,
+      "final_C_computation": 4268,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 6933,
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_total_operations": 70300,
+      "tasks": 20,
+      "verification_operations": 1920,
+      "verified_useful_outcomes": 20
+    },
+    "hardware_unit": "hardware-simulation microseconds",
+    "hardware_wall_us_not_used_in_op_counts": true,
+    "note": "Fixed Level 1, Level 2, and Level 3 each run all 20 tasks at that depth for 8 passes. Adaptive runs one intermediate pass at the chosen depth and seven passes at the adjusted depth. A smaller adaptive total means tasks that did not need the 16-cell machine were not charged its coordination. It is not a silicon speedup. Hardware-simulation microseconds stay in the virtual-chip field.",
+    "software_unit": "counted operations in a Node/TypeScript software simulation"
+  },
+  "contains_phi": false,
+  "critical_path_formula": "Within a pass, each active depth uses its own cell, cluster, or 16-cell critical path. Depths do not feed each other in that pass, so the pass depth is the maximum of the active depths. Passes are sequential. An idle depth costs nothing. This is a software model, not hardware wall time.",
+  "critical_path_label": "modeled parallel critical path across the active depths in software simulation, not hardware wall time",
+  "distribution": {
+    "actions": {
+      "contract": 6,
+      "expand": 4,
+      "hold": 10
+    },
+    "final_depth": {
+      "1": 12,
+      "2": 0,
+      "3": 8
+    },
+    "initial_depth": {
+      "1": 6,
+      "2": 10,
+      "3": 4
+    },
+    "tasks": 20
+  },
+  "experiment": {
+    "base_operations": 34266,
+    "cells": 16,
+    "coordination_operations": 31774,
+    "depth": "adaptive",
+    "final_C_computation": 4291,
+    "final_E_prediction": 0.2,
+    "final_E_verification": 0,
+    "modeled_parallel_critical_path_operations": 19368,
+    "probes_rejected": 20,
+    "reference_output_agreements": 16,
+    "selector_agreements": 16,
+    "sequential_total_operations": 67200,
+    "tasks": 20,
+    "verification_operations": 1160,
+    "verified_useful_outcomes": 16
+  },
+  "final_pass": {
+    "C_computation": 4291,
+    "E_prediction": 0.2,
+    "E_verification": 0,
+    "intermediate_probes_rejected": 20,
+    "objective": 4291.2,
+    "probes_rejected": 20,
+    "reference_output_agreements": 16,
+    "selector_agreements": 16,
+    "tasks": 20,
+    "verified_useful_outcomes": 16
+  },
+  "fixed_depth_fixtures": {
+    "level_1": {
+      "fixture": "fixtures/capability/tetrahedral-cell-v1.json",
+      "fixture_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528"
+    },
+    "level_2": {
+      "fixture": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+      "fixture_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80"
+    },
+    "level_3": {
+      "fixture": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+      "fixture_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2"
+    }
+  },
+  "fixture_sha256": "1f9ab379dcdc6543e6b0aaa860c1eacfff1fe4e478403c19a1abfe60778393e3",
+  "format": "tetrahedral-adaptive-v1",
+  "hardware_unit": "hardware-simulation microseconds",
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. The file SHA-256 covers the sealed file and is locked by scripts/check-tetrahedral-adaptive.ts.",
+  "input_rule": "complexity = 0.75 * workloadComplexity + 0.25 * (addr_w / 12). workloadComplexity is sparse 0.25, modest 0.45, burst 0.70, sustained 0.90. uncertainty is the workload prior: sparse 0.20, modest 0.45, burst 0.65, sustained 0.80. expectedValue = min(1, (frames / 8) * min(1, fraction / 0.25)). availableResources is 1 in this benchmark. The score is 0.45 * complexity + 0.35 * uncertainty + 0.20 * expectedValue. Initial depth is 1 when the score is below 0.40, 2 when it is below 0.70, and 3 otherwise, then clamped by the resource cap. A resource value below 1/3 caps depth at 1. A value below 2/3 caps depth at 2. These inputs are not the frozen selector, the measured-best strategy, or a cycle count.",
+  "lambda": 1,
+  "level_4_writes": false,
+  "level_name": "Adaptive Scaling",
+  "mu": 1,
+  "not_a_tpu_challenge": true,
+  "objective_formula": "min_θ [ E_prediction + λ E_verification + μ C_computation ]",
+  "objective_unit_note": "E_prediction and E_verification are rates in [0, 1]. C_computation is the counted base operations for that pass. λ = 1 and μ = 1 were declared before the run and were not fit to these measurements. The objective scalar adds those rates to that count. It is a bookkeeping scalar with mixed units, not a physical energy, not a hardware-simulation microsecond, and not a single score. The three terms stay separate. The overhead percentage and the objective scalar are calculated from the pass totals and are not added back into C_computation.",
+  "passes": [
+    {
+      "active_depths": [
+        1,
+        2,
+        3
+      ],
+      "base_operations": 4276,
+      "coordination_operations": 4554,
+      "depths": [
+        {
+          "base_operations": 1266,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 12,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 1290,
+          "sequential_total_operations": 1290,
+          "tasks": 6,
+          "verification_operations": 24
+        },
+        {
+          "base_operations": 2130,
+          "coordination_operations": 774,
+          "depth": 2,
+          "gate_checks": 50,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 862,
+          "sequential_total_operations": 2984,
+          "tasks": 10,
+          "verification_operations": 80
+        },
+        {
+          "base_operations": 880,
+          "coordination_operations": 3780,
+          "depth": 3,
+          "gate_checks": 32,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 556,
+          "sequential_total_operations": 4708,
+          "tasks": 4,
+          "verification_operations": 48
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 1290,
+      "pass": 1,
+      "phase": "intermediate",
+      "sequential_total_operations": 8982,
+      "verification_operations": 152
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4244,
+      "coordination_operations": 3868,
+      "depths": [
+        {
+          "base_operations": 2532,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2580,
+          "sequential_total_operations": 2580,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1712,
+          "coordination_operations": 3868,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 586,
+          "sequential_total_operations": 5676,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2580,
+      "pass": 2,
+      "phase": "adjusted",
+      "sequential_total_operations": 8256,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3900,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3900,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 595,
+          "sequential_total_operations": 5752,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 3,
+      "phase": "adjusted",
+      "sequential_total_operations": 8335,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3884,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3884,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 597,
+          "sequential_total_operations": 5736,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 4,
+      "phase": "adjusted",
+      "sequential_total_operations": 8319,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3900,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3900,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 595,
+          "sequential_total_operations": 5752,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 5,
+      "phase": "adjusted",
+      "sequential_total_operations": 8335,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3884,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3884,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 597,
+          "sequential_total_operations": 5736,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 6,
+      "phase": "adjusted",
+      "sequential_total_operations": 8319,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3900,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3900,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 595,
+          "sequential_total_operations": 5752,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 7,
+      "phase": "adjusted",
+      "sequential_total_operations": 8335,
+      "verification_operations": 144
+    },
+    {
+      "active_depths": [
+        1,
+        3
+      ],
+      "base_operations": 4291,
+      "coordination_operations": 3884,
+      "depths": [
+        {
+          "base_operations": 2535,
+          "coordination_operations": 0,
+          "depth": 1,
+          "gate_checks": 24,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 2583,
+          "sequential_total_operations": 2583,
+          "tasks": 12,
+          "verification_operations": 48
+        },
+        {
+          "base_operations": 1756,
+          "coordination_operations": 3884,
+          "depth": 3,
+          "gate_checks": 64,
+          "gate_errors": 0,
+          "modeled_parallel_critical_path_operations": 597,
+          "sequential_total_operations": 5736,
+          "tasks": 8,
+          "verification_operations": 96
+        }
+      ],
+      "modeled_parallel_critical_path_operations": 2583,
+      "pass": 8,
+      "phase": "adjusted",
+      "sequential_total_operations": 8319,
+      "verification_operations": 144
+    }
+  ],
+  "physical_allocator": false,
+  "physical_fpga_or_chip_validation_claimed": false,
+  "physical_validation": "not yet physically validated",
+  "power": "needs real board",
+  "replaces_fixed_depth": false,
+  "replay": {
+    "check": "npm run check:tetrahedral-adaptive",
+    "command": "npm run tetrahedral:adaptive-benchmark",
+    "fixture": "fixtures/capability/tetrahedral-adaptive-v1.json"
+  },
+  "rule_demonstrations": [
+    {
+      "action": "hold",
+      "adjustedL": 1,
+      "finalL": 1,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.2,
+        "expectedValue": 0.05,
+        "uncertainty": 0.2
+      },
+      "name": "low-score-clean-hold",
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resourceCap": 3,
+      "score": 0.17
+    },
+    {
+      "action": "contract",
+      "adjustedL": 1,
+      "finalL": 1,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.55,
+        "expectedValue": 0.2,
+        "uncertainty": 0.4
+      },
+      "name": "mid-score-clean-contract",
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resourceCap": 3,
+      "score": 0.4275
+    },
+    {
+      "action": "expand",
+      "adjustedL": 3,
+      "finalL": 3,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.7,
+        "expectedValue": 0.25,
+        "uncertainty": 0.65
+      },
+      "name": "mid-score-disagree-expand",
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is at least 0.5, so depth expands by one. The disagreement is in-sample.",
+      "resourceCap": 3,
+      "score": 0.5925
+    },
+    {
+      "action": "expand",
+      "adjustedL": 2,
+      "finalL": 2,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.3,
+        "expectedValue": 0.1,
+        "uncertainty": 0.2
+      },
+      "name": "unverified-probe-rejected",
+      "reason": "The unverified probe was rejected. Depth expands by one so the task can be checked again. The rejected probe is not a successful result.",
+      "resourceCap": 3,
+      "score": 0.22500000000000003
+    },
+    {
+      "action": "hold",
+      "adjustedL": 1,
+      "finalL": 1,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 0.2,
+        "complexity": 0.9,
+        "expectedValue": 1,
+        "uncertainty": 0.9
+      },
+      "name": "resource-cap-blocks-expansion",
+      "reason": "The unverified probe was rejected. Available resources already cap the depth, so the depth holds. The rejected probe is not a successful result.",
+      "resourceCap": 1,
+      "score": 0.9199999999999999
+    }
+  ],
+  "sample_note": "Adaptive depth and the fixed depths use the same 20 committed v0.3 held-out tasks, seeds 53 and 59. Agreement is in-sample. It is not a second held-out trial and it does not retune the frozen selector. Seeds 9 and 13 are not read. The intermediate pass does not carry its weights into the adjusted depth. Counted software operations are not hardware-simulation microseconds.",
+  "silicon_speedup_claimed": false,
+  "software_host_timing": {
+    "reason": "process.hrtime.bigint varies across runs and hosts. It is excluded so this fixture matches byte-for-byte on replay.",
+    "stored": false
+  },
+  "software_unit": "counted operations in a Node/TypeScript software simulation",
+  "source": {
+    "fixture": "fixtures/capability/adaptive-compute-v03.json",
+    "fixture_sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "note": "Committed v0.3 numbers are copied. The file is not modified. Icarus Verilog is not re-run. Seeds 9 and 13 are not read.",
+    "seeds": [
+      53,
+      59
+    ],
+    "tasks": 20
+  },
+  "status": "experimental, software simulation only, not a physical chip, not a challenge to or replacement for Google's TPU",
+  "traces": [
+    {
+      "action": "hold",
+      "addr_w": 8,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 0,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.35416666666666663,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.232575,
+      "seed": 53,
+      "workload": "sparse"
+    },
+    {
+      "action": "hold",
+      "addr_w": 10,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 1,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.39583333333333337,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.251325,
+      "seed": 53,
+      "workload": "sparse"
+    },
+    {
+      "action": "hold",
+      "addr_w": 12,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 2,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.4375,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.27007499999999995,
+      "seed": 53,
+      "workload": "sparse"
+    },
+    {
+      "action": "hold",
+      "addr_w": 8,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 3,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.35416666666666663,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.232575,
+      "seed": 59,
+      "workload": "sparse"
+    },
+    {
+      "action": "hold",
+      "addr_w": 10,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 4,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.39583333333333337,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.251325,
+      "seed": 59,
+      "workload": "sparse"
+    },
+    {
+      "action": "hold",
+      "addr_w": 12,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.004,
+      "frames": 8,
+      "index": 5,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.4375,
+        "expectedValue": 0.016,
+        "uncertainty": 0.2
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly at depth 1 and the prior uncertainty is below 0.5, so the depth holds. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.27007499999999995,
+      "seed": 59,
+      "workload": "sparse"
+    },
+    {
+      "action": "contract",
+      "addr_w": 8,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 6,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5041666666666667,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.42437500000000006,
+      "seed": 53,
+      "workload": "modest"
+    },
+    {
+      "action": "contract",
+      "addr_w": 10,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 7,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5458333333333334,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.4431250000000001,
+      "seed": 53,
+      "workload": "modest"
+    },
+    {
+      "action": "contract",
+      "addr_w": 12,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 8,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5875,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.46187500000000004,
+      "seed": 53,
+      "workload": "modest"
+    },
+    {
+      "action": "contract",
+      "addr_w": 8,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 9,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5041666666666667,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.42437500000000006,
+      "seed": 59,
+      "workload": "modest"
+    },
+    {
+      "action": "contract",
+      "addr_w": 10,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 10,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5458333333333334,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.4431250000000001,
+      "seed": 59,
+      "workload": "modest"
+    },
+    {
+      "action": "contract",
+      "addr_w": 12,
+      "adjustedL": 1,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 1,
+      "fraction": 0.05,
+      "frames": 8,
+      "index": 11,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.5875,
+        "expectedValue": 0.2,
+        "uncertainty": 0.45
+      },
+      "intermediate": {
+        "disagreement": false,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "Verification passed cleanly and the prior uncertainty is below 0.5, so depth contracts by one. The unverified probe was rejected.",
+      "resource_cap": 3,
+      "score": 0.46187500000000004,
+      "seed": 59,
+      "workload": "modest"
+    },
+    {
+      "action": "expand",
+      "addr_w": 8,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 2,
+      "index": 12,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.6916666666666665,
+        "expectedValue": 0.25,
+        "uncertainty": 0.65
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is at least 0.5, so depth expands by one. The disagreement is in-sample.",
+      "resource_cap": 3,
+      "score": 0.58875,
+      "seed": 53,
+      "workload": "burst"
+    },
+    {
+      "action": "expand",
+      "addr_w": 10,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 2,
+      "index": 13,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.7333333333333333,
+        "expectedValue": 0.25,
+        "uncertainty": 0.65
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is at least 0.5, so depth expands by one. The disagreement is in-sample.",
+      "resource_cap": 3,
+      "score": 0.6074999999999999,
+      "seed": 53,
+      "workload": "burst"
+    },
+    {
+      "action": "expand",
+      "addr_w": 8,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 2,
+      "index": 14,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.6916666666666665,
+        "expectedValue": 0.25,
+        "uncertainty": 0.65
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is at least 0.5, so depth expands by one. The disagreement is in-sample.",
+      "resource_cap": 3,
+      "score": 0.58875,
+      "seed": 59,
+      "workload": "burst"
+    },
+    {
+      "action": "expand",
+      "addr_w": 10,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": false,
+        "probe_rejected": true,
+        "reference_output_agreement": true,
+        "selector_agreement": true,
+        "verified": true,
+        "verified_useful": true
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 2,
+      "index": 15,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.7333333333333333,
+        "expectedValue": 0.25,
+        "uncertainty": 0.65
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is at least 0.5, so depth expands by one. The disagreement is in-sample.",
+      "resource_cap": 3,
+      "score": 0.6074999999999999,
+      "seed": 59,
+      "workload": "burst"
+    },
+    {
+      "action": "hold",
+      "addr_w": 8,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": true,
+        "probe_rejected": true,
+        "reference_output_agreement": false,
+        "selector_agreement": false,
+        "verified": true,
+        "verified_useful": false
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 8,
+      "index": 16,
+      "initialL": 3,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.8416666666666667,
+        "expectedValue": 1,
+        "uncertainty": 0.8
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+      "resource_cap": 3,
+      "score": 0.8587499999999999,
+      "seed": 53,
+      "workload": "sustained"
+    },
+    {
+      "action": "hold",
+      "addr_w": 10,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": true,
+        "probe_rejected": true,
+        "reference_output_agreement": false,
+        "selector_agreement": false,
+        "verified": true,
+        "verified_useful": false
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 8,
+      "index": 17,
+      "initialL": 3,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.8833333333333334,
+        "expectedValue": 1,
+        "uncertainty": 0.8
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+      "resource_cap": 3,
+      "score": 0.8775,
+      "seed": 53,
+      "workload": "sustained"
+    },
+    {
+      "action": "hold",
+      "addr_w": 8,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": true,
+        "probe_rejected": true,
+        "reference_output_agreement": false,
+        "selector_agreement": false,
+        "verified": true,
+        "verified_useful": false
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 8,
+      "index": 18,
+      "initialL": 3,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.8416666666666667,
+        "expectedValue": 1,
+        "uncertainty": 0.8
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+      "resource_cap": 3,
+      "score": 0.8587499999999999,
+      "seed": 59,
+      "workload": "sustained"
+    },
+    {
+      "action": "hold",
+      "addr_w": 10,
+      "adjustedL": 3,
+      "final": {
+        "committed": true,
+        "disagreement": true,
+        "probe_rejected": true,
+        "reference_output_agreement": false,
+        "selector_agreement": false,
+        "verified": true,
+        "verified_useful": false
+      },
+      "finalL": 3,
+      "fraction": 1,
+      "frames": 8,
+      "index": 19,
+      "initialL": 3,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.8833333333333334,
+        "expectedValue": 1,
+        "uncertainty": 0.8
+      },
+      "intermediate": {
+        "disagreement": true,
+        "gate_errors": 0,
+        "probe_rejected": true,
+        "verified": true
+      },
+      "reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+      "resource_cap": 3,
+      "score": 0.8775,
+      "seed": 59,
+      "workload": "sustained"
+    }
+  ],
+  "units_are_not_directly_comparable": true,
+  "virtual_chip": {
+    "note": "The held-out suite wall is copied from fixtures/capability/adaptive-compute-v03.json. It is not a software operation count and it is not an adaptive-depth result. ADDR_W 12 full-replacement figures stay in the Level 3 fixture.",
+    "simulator_label": "Icarus Verilog 12.0 simulation",
+    "suite_wall_us_6": 2305.627154,
+    "tasks": 20,
+    "unit": "hardware-simulation microseconds"
+  }
+}

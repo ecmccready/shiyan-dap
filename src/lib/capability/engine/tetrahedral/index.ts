@@ -54,3 +54,36 @@ export {
   ROUTE_COORDINATION_OPS,
   buildTetrahedralClusterFixture,
 } from "./cluster-benchmark";
+export {
+  LEVEL3_CELL_SPECS,
+  LEVEL3_CLUSTER_SPECS,
+  LEVEL3_PARTITION_RULE,
+  LEVEL3_RECURSIVE_RULE,
+  TetrahedralLevel3Cluster,
+  level3Assignment,
+  verifyLevel3Assembly,
+} from "./level3";
+export {
+  LEVEL3_CHECK_COMMAND,
+  LEVEL3_CRITICAL_PATH_LABEL,
+  LEVEL3_FIXTURE_PATH,
+  LEVEL3_REPLAY_COMMAND,
+  buildTetrahedralLevel3Fixture,
+} from "./level3-benchmark";
+export {
+  ADJUST_RULE,
+  BENCHMARK_RESOURCES,
+  INPUT_RULE,
+  adjustDepth,
+  demonstrateRule,
+  problemFromTask,
+  selectInitialDepth,
+} from "./adaptive";
+export type { AdaptiveAction, AdaptiveDepth, DepthDecision, ProblemDescription } from "./adaptive";
+export {
+  ADAPTIVE_CHECK_COMMAND,
+  ADAPTIVE_CRITICAL_PATH_LABEL,
+  ADAPTIVE_FIXTURE_PATH,
+  ADAPTIVE_REPLAY_COMMAND,
+  buildTetrahedralAdaptiveFixture,
+} from "./adaptive-benchmark";

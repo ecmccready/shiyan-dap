@@ -40,6 +40,8 @@ export function VerifiedComputeWin() {
         <Link href="/workbench/compute-proof#adaptive-compute-v03" className={linkClass}>Full v0.3 comparison</Link>
         {" · "}
         <Link href="/workbench/compute-proof#tetrahedral-cluster-l2" className={linkClass}>Level 2 cluster benchmark</Link>
+        {" · "}
+        <Link href="/workbench/compute-proof#tetrahedral-cluster-l3" className={linkClass}>Level 3 cluster benchmark</Link>
       </p>
     </section>
   );
