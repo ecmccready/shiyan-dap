@@ -293,6 +293,11 @@ export class TetrahedralCell {
     return { base: this.ops.base, verification: this.ops.verification, coordination: this.ops.coordination };
   }
 
+  /** Read-only copy of the current weights. This read does not change counted operations. */
+  readWeights(): Weights {
+    return copyWeights(this.weights);
+  }
+
   /**
    * Replace weights with the mean of four snapshots.
    * Addition order is the array order. Each add and the division are coordination operations.
