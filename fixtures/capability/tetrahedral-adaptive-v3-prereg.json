@@ -1,0 +1,5777 @@
+{
+  "calibration_labels": [
+    "n4-full-scan",
+    "event-driven",
+    "event-driven",
+    "hybrid",
+    "n4-full-scan",
+    "event-driven"
+  ],
+  "clean_epsilons": [
+    0,
+    0.01,
+    -0.01,
+    0.015
+  ],
+  "coupled_patterns": [
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -2,
+        "y": 4
+      }
+    },
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -2,
+        "y": 5
+      }
+    },
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -1,
+        "y": 3
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": -1
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": 0.12
+      }
+    },
+    {
+      "majority": "hybrid",
+      "outlier": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "majority": "hybrid",
+      "outlier": {
+        "x": -1,
+        "y": -2
+      }
+    }
+  ],
+  "fresh_seeds": [
+    4547,
+    4583,
+    4597,
+    4637
+  ],
+  "hierarchical_patterns": [
+    [
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 5
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -1,
+          "y": 3
+        }
+      },
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      }
+    ],
+    [
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "hybrid",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      }
+    ],
+    [
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 5
+        }
+      },
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -1
+        }
+      }
+    ],
+    [
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "hybrid",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      },
+      {
+        "majority": "hybrid",
+        "outlier": {
+          "x": -1,
+          "y": -2
+        }
+      }
+    ]
+  ],
+  "policy": {
+    "adjust": {
+      "contractComplexityBelow": 0.15,
+      "contractUncertaintyBelow": 0.2
+    },
+    "adjust_rule": "The intermediate pass runs at the initial depth and is scored with the same evidence gate as the final pass. An unverified probe is rejected and is not a successful result. If the probe was not rejected, or the evidence does not verify, or the gate reports an error, depth expands by one when the resource cap allows. If the evidence verifies, the probe was rejected, the gate is clean, uncertainty is below 0.20, complexity is below 0.15, and depth is above 1, depth contracts to 1. A verified single-sensor geometry does not keep a cluster. If the evidence verifies, complexity is below 0.15, and depth is 3, depth contracts to 2. One tetrahedron does not need the outer cluster. Otherwise depth holds. A split local vote that still verifies is the coupling the current depth was selected to absorb, so it is not by itself a reason to expand. When depth changes, the task is evaluated again at the destination. The source machine's weights are not copied.",
+    "feature_scales": {
+      "betweenSpread": 1.2,
+      "withinSpread": 3
+    },
+    "initial": {
+      "level2MinComplexity": 0.28,
+      "level2MinUncertainty": 0.3,
+      "level3MinComplexity": 0.28,
+      "level3MinScore": 0.4,
+      "level3MinUncertainty": 0.2
+    },
+    "input_rule": "Features are numeric properties of the sensor geometry. Names are not a lookup table. Views are grouped into tetrahedra. withinSpread is the mean root-mean-square distance of views from their group centroid. betweenSpread is the root-mean-square distance of the group centroids, and it is 0 when the task has one group. complexity = min(1, betweenSpread / 1.2). uncertainty = min(1, withinSpread / 3). expectedValue = min(1, viewCount / 16). availableResources is 1 in this benchmark. The score is 0.50 * complexity + 0.30 * uncertainty + 0.20 * expectedValue. Initial depth is 3 when complexity is at least 0.28, uncertainty is at least 0.20, and the score is at least 0.40. Otherwise it is 2 when uncertainty is at least 0.30 or complexity is at least 0.28. Otherwise it is 1. The resource cap still applies: below 1/3 the cap is 1, below 2/3 the cap is 2. These inputs are not a beneficial-depth label.",
+    "score_weights": {
+      "complexity": 0.5,
+      "expectedValue": 0.2,
+      "uncertainty": 0.3
+    },
+    "success_condition": "On the frozen multi-regime suite, Adaptive v3 produces a verified useful outcome on every task, matching or beating every fixed depth, and rejects every unverified probe. Its verified useful outcomes per sequential operation are strictly higher than Fixed Level 1, Fixed Level 2, and Fixed Level 3, and its sequential operations per verified useful outcome are strictly lower than each of those three. Fixed Level 3 uses the Level 3.1 reduced-overhead coordination. The ratio uses counted software operations. Hardware-simulation microseconds are not in the ratio. The beneficial depth stored beside each task is for post-hoc alignment only."
+  },
+  "preregistrationHash": "910b779a008844365d758be48c7631c23cd0c95fd999bae135547d19742ed9b1",
+  "prototypes": {
+    "event-driven": {
+      "x": 0.12,
+      "y": 0.12
+    },
+    "hybrid": {
+      "x": 0.5,
+      "y": 0.88
+    },
+    "n4-full-scan": {
+      "x": 0.88,
+      "y": 0.12
+    }
+  },
+  "tasks": [
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-0"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-1"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-2"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-3"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-4"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-5"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-6"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-7"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-8"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-9"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-10"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-11"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-12"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-13"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-14"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-15"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-16"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-17"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-18"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-19"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-20"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-21"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-22"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-clean-23"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-24"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-25"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-26"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-27"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-28"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-29"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-30"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-31"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-32"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-33"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-34"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-35"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-36"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-37"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-38"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-39"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-40"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-41"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-42"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-43"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-44"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-45"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-46"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-coupled-47"
+    },
+    {
+      "expectedBeneficialDepth": 3,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0.5939217587827167,
+        "expectedValue": 1,
+        "uncertainty": 0.5920820975227427
+      },
+      "reference": "n4-full-scan",
+      "regime": "level3-beneficial",
+      "seed": 4547,
+      "taskId": "v3-4547-hierarchical-48"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-0"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-1"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-2"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-3"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-4"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-5"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-6"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-7"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-8"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-9"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-10"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-11"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-12"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-13"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-14"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-15"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-16"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-17"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-18"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-19"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-20"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-21"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-22"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-clean-23"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-24"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-25"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-26"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-27"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-28"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-29"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-30"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-31"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-32"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-33"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-34"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-35"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-36"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-37"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-38"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-39"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-40"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-41"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-42"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-43"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-44"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-45"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-46"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-coupled-47"
+    },
+    {
+      "expectedBeneficialDepth": 3,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0.3509891157500472,
+        "expectedValue": 1,
+        "uncertainty": 0.6162463416575262
+      },
+      "reference": "hybrid",
+      "regime": "level3-beneficial",
+      "seed": 4583,
+      "taskId": "v3-4583-hierarchical-48"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-0"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-1"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-2"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-3"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-4"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-5"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-6"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-7"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-8"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-9"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-10"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-11"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-12"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-13"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-14"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-15"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-16"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-17"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-18"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-19"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-20"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-21"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-22"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-clean-23"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-24"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-25"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-26"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-27"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-28"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-29"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-30"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-31"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-32"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-33"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-34"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-35"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-36"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-37"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-38"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-39"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-40"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-41"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-42"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-43"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-44"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-45"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-46"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-coupled-47"
+    },
+    {
+      "expectedBeneficialDepth": 3,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0.6766697454773966,
+        "expectedValue": 1,
+        "uncertainty": 0.5920820975227427
+      },
+      "reference": "hybrid",
+      "regime": "level3-beneficial",
+      "seed": 4597,
+      "taskId": "v3-4597-hierarchical-48"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-0"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-1"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-2"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-3"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-4"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-5"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-6"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-7"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-8"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-9"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-10"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-11"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-12"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.13,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-13"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.11,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-14"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.135,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "event-driven",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-15"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-16"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.89,
+            "y": 0.11499999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-17"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.87,
+            "y": 0.125
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-18"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.895,
+            "y": 0.11249999999999999
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "n4-full-scan",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-19"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-20"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.51,
+            "y": 0.875
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-21"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.49,
+            "y": 0.885
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-22"
+    },
+    {
+      "expectedBeneficialDepth": 1,
+      "groups": [
+        [
+          {
+            "x": 0.515,
+            "y": 0.8725
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.0625,
+        "uncertainty": 0
+      },
+      "reference": "hybrid",
+      "regime": "level1-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-clean-23"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-24"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-25"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-26"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-27"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-28"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-29"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-30"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-31"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-32"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-33"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-34"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-35"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-36"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-37"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-38"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-39"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.6381744797989549
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-40"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.7679626727039972
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-41"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "event-driven",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-42"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5161718060232788
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-43"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4460194315647395
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-44"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.41569219381653055
+      },
+      "reference": "n4-full-scan",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-45"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.5504619272332405
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-46"
+    },
+    {
+      "expectedBeneficialDepth": 2,
+      "groups": [
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0,
+        "expectedValue": 0.25,
+        "uncertainty": 0.4686949967729546
+      },
+      "reference": "hybrid",
+      "regime": "level2-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-coupled-47"
+    },
+    {
+      "expectedBeneficialDepth": 3,
+      "groups": [
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          },
+          {
+            "x": 0.12,
+            "y": 0.12
+          }
+        ],
+        [
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ],
+        [
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          },
+          {
+            "x": 0.5,
+            "y": 0.88
+          }
+        ]
+      ],
+      "observable": {
+        "availableResources": 1,
+        "complexity": 0.4871125597162665,
+        "expectedValue": 1,
+        "uncertainty": 0.5433758024571073
+      },
+      "reference": "hybrid",
+      "regime": "level3-beneficial",
+      "seed": 4637,
+      "taskId": "v3-4637-hierarchical-48"
+    }
+  ],
+  "wiring_rule": "Level 1 reads every view with one cell and commits the argmax of the summed linear scores. Level 2 wires four cells to the first tetrahedron, or broadcasts the only view when the task has a single sensor, exchanges votes on every directed edge, and commits the majority. Level 3 wires four tetrahedra when the task has four groups and otherwise replicates the Level 2 tetrahedron across the four clusters. Each cluster reduces its votes on a hub star. The outer hub reduces the four majorities to their sum modulo 3. A single clean view is unchanged by majority and by four identical copies modulo 3. A coupled tetrahedron is unchanged when it is replicated four times, because 4k modulo 3 equals k. Conflicting subproblem majorities are not."
+}
