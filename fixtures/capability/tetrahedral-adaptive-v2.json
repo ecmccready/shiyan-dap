@@ -1,0 +1,3090 @@
+{
+  "acquisition_gate": {
+    "condition_count": 5,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "adjust_rule": "The intermediate pass is the first pass of a fresh machine. Zero weights tie, and the tie-break predicts event-driven, so the margin is 0. That cold start is not evidence that a deeper shared mean is worthwhile. If the probe was not rejected, or the evidence is unverified, or the gate reports an error, depth expands by one when the resource cap allows. The unverified probe is rejected and is not a successful result. If the margin is 0 and uncertainty is at least 0.75 and depth is above 1, depth contracts to 1. High feature ambiguity is the regime where a thin shared mean oscillates, so the local cell is the depth that is worthwhile. If the margin is 0 and depth is above 1 and uncertainty is below 0.75, depth contracts by one. If the margin is above 0, the evidence is clean, and the commit still disagrees with the frozen selector, depth expands by one when uncertainty is at least 0.5 and complexity is at least 0.5 and the cap allows it. If the evidence is clean, the margin is above 0, uncertainty is below 0.5, complexity is below 0.55, and depth is above 1, depth contracts by one. Otherwise depth holds. When depth holds, the same machine continues and keeps its weights. When depth changes, the task joins the machine already running at the destination. That machine keeps the weights it has learned. The source machine's mean is not copied.",
+  "automatic_charging": false,
+  "clinical_claims": false,
+  "contains_phi": false,
+  "continuity": {
+    "adaptive_v1": {
+      "base_operations": 34266,
+      "coordination_operations": 31774,
+      "depth": "adaptive",
+      "final_C_computation": 4291,
+      "final_E_prediction": 0.2,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 19368,
+      "name": "Adaptive v1",
+      "probes_rejected": 20,
+      "reference_output_agreements": 16,
+      "selector_agreements": 16,
+      "sequential_operations_per_verified_useful_outcome": 4200,
+      "sequential_total_operations": 67200,
+      "tasks": 20,
+      "verification_operations": 1160,
+      "verified_useful_outcomes": 16
+    },
+    "adaptive_v2": {
+      "base_operations": 33827,
+      "cells": 16,
+      "coordination_operations": 2864,
+      "coordination_overhead_percent": 7.665337,
+      "critical_path_operations_per_verified_useful_outcome": 1678.55,
+      "depth": "adaptive",
+      "final_C_computation": 4223,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 33571,
+      "name": "Adaptive v2",
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_operations_per_verified_useful_outcome": 1868.15,
+      "sequential_total_operations": 37363,
+      "tasks": 20,
+      "verification_operations": 672,
+      "verified_useful_outcomes": 20,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.535289
+    },
+    "distribution": {
+      "actions": {
+        "contract": 4,
+        "expand": 0,
+        "hold": 16
+      },
+      "final_depth": {
+        "1": 20,
+        "2": 0,
+        "3": 0
+      },
+      "initial_depth": {
+        "1": 16,
+        "2": 0,
+        "3": 4
+      },
+      "tasks": 20
+    },
+    "fixed_level_1": {
+      "base_operations": 33806,
+      "cells": 1,
+      "coordination_operations": 0,
+      "coordination_overhead_percent": 0,
+      "critical_path_operations_per_verified_useful_outcome": 1722.3,
+      "depth": 1,
+      "final_C_computation": 4223,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 34446,
+      "name": "Fixed Level 1",
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_operations_per_verified_useful_outcome": 1722.3,
+      "sequential_total_operations": 34446,
+      "tasks": 20,
+      "verification_operations": 640,
+      "verified_useful_outcomes": 20,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.580619
+    },
+    "fixed_level_2": {
+      "base_operations": 33944,
+      "cells": 4,
+      "coordination_operations": 7388,
+      "coordination_overhead_percent": 17.337839,
+      "critical_path_operations_per_verified_useful_outcome": 532.65,
+      "depth": 2,
+      "final_C_computation": 4232,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 10653,
+      "name": "Fixed Level 2",
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_operations_per_verified_useful_outcome": 2130.6,
+      "sequential_total_operations": 42612,
+      "tasks": 20,
+      "verification_operations": 1280,
+      "verified_useful_outcomes": 20,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.469351
+    },
+    "fixed_level_3": {
+      "base_operations": 34156,
+      "cells": 16,
+      "coordination_operations": 34224,
+      "coordination_overhead_percent": 48.682788,
+      "critical_path_operations_per_verified_useful_outcome": 346.65,
+      "depth": 3,
+      "final_C_computation": 4268,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 6933,
+      "name": "Fixed Level 3",
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_operations_per_verified_useful_outcome": 3515,
+      "sequential_total_operations": 70300,
+      "tasks": 20,
+      "verification_operations": 1920,
+      "verified_useful_outcomes": 20,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.284495
+    },
+    "fixed_level_3_1": {
+      "base_operations": 34156,
+      "cells": 16,
+      "coordination_operations": 16304,
+      "coordination_overhead_percent": 31.126384,
+      "critical_path_operations_per_verified_useful_outcome": 283.25,
+      "depth": "level3.1",
+      "final_C_computation": 4268,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 5665,
+      "name": "Fixed Level 3.1",
+      "probes_rejected": 20,
+      "reference_output_agreements": 20,
+      "selector_agreements": 20,
+      "sequential_operations_per_verified_useful_outcome": 2619,
+      "sequential_total_operations": 52380,
+      "tasks": 20,
+      "verification_operations": 1920,
+      "verified_useful_outcomes": 20,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.381825
+    },
+    "note": "Continuity on the original 20 tasks. This is not the fresh-seed success condition. Adaptive v1 numbers are copied from the frozen fixture.",
+    "passes": [
+      {
+        "active_depths": [
+          1,
+          3
+        ],
+        "base_operations": 4261,
+        "coordination_operations": 2864,
+        "modeled_parallel_critical_path_operations": 3445,
+        "pass": 1,
+        "sequential_total_operations": 7237,
+        "verification_operations": 112
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4228,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4308,
+        "pass": 2,
+        "sequential_total_operations": 4308,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 3,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 4,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 5,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 6,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 7,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 4223,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 4303,
+        "pass": 8,
+        "sequential_total_operations": 4303,
+        "verification_operations": 80
+      }
+    ],
+    "seeds": [
+      53,
+      59
+    ],
+    "tasks": 20,
+    "traffic": [
+      {
+        "depth": 1,
+        "evidenceMessages": 0,
+        "weightMessages": 0,
+        "weightMessagesSkipped": 0
+      },
+      {
+        "depth": 3,
+        "evidenceMessages": 20,
+        "weightMessages": 30,
+        "weightMessagesSkipped": 0
+      }
+    ]
+  },
+  "coordination_reduction": {
+    "after": {
+      "coordination_operations": 16304,
+      "evidence_messages": 160,
+      "modeled_parallel_critical_path_operations": 5665,
+      "overhead_percent": 31.126384,
+      "sequential_total_operations": 52380,
+      "weight_messages": 92,
+      "weight_messages_skipped": 268
+    },
+    "agreement_series": [
+      4,
+      16,
+      16,
+      16,
+      20,
+      20,
+      20,
+      20
+    ],
+    "agreement_series_unchanged": true,
+    "base_operations_unchanged": true,
+    "before": {
+      "coordination_operations": 34224,
+      "evidence_messages": 160,
+      "overhead_percent": 48.682788,
+      "sequential_total_operations": 70300,
+      "source": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+      "weight_messages": 480
+    },
+    "coordination_operations_removed": 17920,
+    "coordination_reduction_percent": 52.360916,
+    "probes_rejected": 20,
+    "probes_rejected_of": 20,
+    "verification_operations_unchanged": true
+  },
+  "coordination_rule": "Level 3.1 coordinates the 16 cells with three gates. Weight snapshots move on a star of real tetrahedral edges into the hub vertex and back out, instead of every directed edge. A snapshot that still equals the last adopted weights is not sent; the hub reuses it. When every snapshot is unchanged, weight traffic stops for that pass. The evidence ring still runs on every pass, inside each cluster and across the four clusters, and the neighbor still rejects an unverified probe. Full Level 3 remains the published all-to-all exchange. Level 3.1 does not change the mean on a pass that still synchronizes, and it skips a pass only when that mean would not change.",
+  "critical_path_formula": "Within a pass, each active depth uses its own cell, cluster, or 16-cell critical path. The pass critical path is the maximum of those active depths. Passes are sequential. This is a software model, not hardware wall time.",
+  "critical_path_label": "modeled parallel critical path across the active depths in software simulation, not hardware wall time",
+  "fixture_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+  "format": "tetrahedral-adaptive-v2",
+  "fresh": {
+    "adaptive_v2": {
+      "base_operations": 50701,
+      "cells": 16,
+      "coordination_operations": 2908,
+      "coordination_overhead_percent": 5.32435,
+      "critical_path_operations_per_verified_useful_outcome": 1678.033333,
+      "depth": "adaptive",
+      "final_C_computation": 6333,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 50341,
+      "name": "Adaptive v2",
+      "probes_rejected": 30,
+      "reference_output_agreements": 30,
+      "selector_agreements": 30,
+      "sequential_operations_per_verified_useful_outcome": 1820.566667,
+      "sequential_total_operations": 54617,
+      "tasks": 30,
+      "verification_operations": 1008,
+      "verified_useful_outcomes": 30,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.54928
+    },
+    "agreement_series": {
+      "fixed_level_1": [
+        27,
+        28,
+        29,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "fixed_level_2": [
+        18,
+        22,
+        26,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "fixed_level_3": [
+        8,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "fixed_level_3_1": [
+        8,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    "bit_exact_resimulated": false,
+    "distribution": {
+      "actions": {
+        "contract": 6,
+        "expand": 0,
+        "hold": 24
+      },
+      "final_depth": {
+        "1": 30,
+        "2": 0,
+        "3": 0
+      },
+      "initial_depth": {
+        "1": 24,
+        "2": 0,
+        "3": 6
+      },
+      "tasks": 30
+    },
+    "fixed_level_1": {
+      "base_operations": 50686,
+      "cells": 1,
+      "coordination_operations": 0,
+      "coordination_overhead_percent": 0,
+      "critical_path_operations_per_verified_useful_outcome": 1721.533333,
+      "depth": 1,
+      "final_C_computation": 6333,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 51646,
+      "name": "Fixed Level 1",
+      "probes_rejected": 30,
+      "reference_output_agreements": 30,
+      "selector_agreements": 30,
+      "sequential_operations_per_verified_useful_outcome": 1721.533333,
+      "sequential_total_operations": 51646,
+      "tasks": 30,
+      "verification_operations": 960,
+      "verified_useful_outcomes": 30,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.580878
+    },
+    "fixed_level_2": {
+      "base_operations": 50824,
+      "cells": 4,
+      "coordination_operations": 8412,
+      "coordination_overhead_percent": 13.754987,
+      "critical_path_operations_per_verified_useful_outcome": 540.7,
+      "depth": 2,
+      "final_C_computation": 6342,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 16221,
+      "name": "Fixed Level 2",
+      "probes_rejected": 30,
+      "reference_output_agreements": 30,
+      "selector_agreements": 30,
+      "sequential_operations_per_verified_useful_outcome": 2038.533333,
+      "sequential_total_operations": 61156,
+      "tasks": 30,
+      "verification_operations": 1920,
+      "verified_useful_outcomes": 30,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.490549
+    },
+    "fixed_level_3": {
+      "base_operations": 51006,
+      "cells": 16,
+      "coordination_operations": 36268,
+      "coordination_overhead_percent": 40.228942,
+      "critical_path_operations_per_verified_useful_outcome": 249.366667,
+      "depth": 3,
+      "final_C_computation": 6378,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 7481,
+      "name": "Fixed Level 3",
+      "probes_rejected": 30,
+      "reference_output_agreements": 30,
+      "selector_agreements": 30,
+      "sequential_operations_per_verified_useful_outcome": 3005.133333,
+      "sequential_total_operations": 90154,
+      "tasks": 30,
+      "verification_operations": 2880,
+      "verified_useful_outcomes": 30,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.332764
+    },
+    "fixed_level_3_1": {
+      "base_operations": 51006,
+      "cells": 16,
+      "coordination_operations": 12508,
+      "coordination_overhead_percent": 18.839052,
+      "critical_path_operations_per_verified_useful_outcome": 183.133333,
+      "depth": "level3.1",
+      "final_C_computation": 6378,
+      "final_E_prediction": 0,
+      "final_E_verification": 0,
+      "modeled_parallel_critical_path_operations": 5494,
+      "name": "Fixed Level 3.1",
+      "probes_rejected": 30,
+      "reference_output_agreements": 30,
+      "selector_agreements": 30,
+      "sequential_operations_per_verified_useful_outcome": 2213.133333,
+      "sequential_total_operations": 66394,
+      "tasks": 30,
+      "verification_operations": 2880,
+      "verified_useful_outcomes": 30,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.451848
+    },
+    "grid": "10 tasks per seed: sparse and modest at ADDR_W 8, 10, and 12; burst and sustained at ADDR_W 8 and 10.",
+    "measured_best_remeasured": false,
+    "passes": [
+      {
+        "active_depths": [
+          1,
+          3
+        ],
+        "base_operations": 6365,
+        "coordination_operations": 2908,
+        "modeled_parallel_critical_path_operations": 5165,
+        "pass": 1,
+        "sequential_total_operations": 9441,
+        "verification_operations": 168
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6338,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6458,
+        "pass": 2,
+        "sequential_total_operations": 6458,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 3,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 4,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 5,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 6,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 7,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      },
+      {
+        "active_depths": [
+          1
+        ],
+        "base_operations": 6333,
+        "coordination_operations": 0,
+        "modeled_parallel_critical_path_operations": 6453,
+        "pass": 8,
+        "sequential_total_operations": 6453,
+        "verification_operations": 120
+      }
+    ],
+    "seeds": [
+      379,
+      1013,
+      1069
+    ],
+    "tasks": 30,
+    "traffic": [
+      {
+        "depth": 1,
+        "evidenceMessages": 0,
+        "weightMessages": 0,
+        "weightMessagesSkipped": 0
+      },
+      {
+        "depth": 3,
+        "evidenceMessages": 20,
+        "weightMessages": 30,
+        "weightMessagesSkipped": 0
+      }
+    ]
+  },
+  "fresh_seed_note": "Seeds 379, 1013, and 1069 have no prior occurrence in fixtures/ or scripts/. 137 occurs in scripts/scp-v015-cost-model.ts as a cited area constant, so it is not an untouched seed. Seeds 9 and 13 are not read. The fresh grid uses the frozen v0.3 workload fractions, frame counts, and address widths. The reference strategy is the committed class rule and is not refit. Icarus Verilog is not re-run. Cycles and wall times are not remeasured and are not classifier inputs. Bit-exact is the frozen grid rule for these workload and address pairs, not a new simulation.",
+  "hardware_unit": "hardware-simulation microseconds",
+  "input_rule": "Features are numeric. Workload names are not a lookup table. frameRatio = min(1, frames / 8). complexity = 0.50 * fraction + 0.35 * frameRatio + 0.15 * (addr_w / 12). uncertainty = 1 - abs(fraction - frameRatio). expectedValue = min(1, frameRatio * min(1, fraction / 0.25)). availableResources is 1 in this benchmark. The score is 0.34 * complexity + 0.33 * uncertainty + 0.33 * expectedValue. Initial depth is 3 when the score is at least 0.72 and uncertainty is at least 0.75 and complexity is at least 0.70. Otherwise it is 2 when the score is at least 0.45 and complexity is at least 0.55 and uncertainty is below 0.75. Otherwise it is 1. The resource cap still applies: below 1/3 the cap is 1, below 2/3 the cap is 2. These inputs are not the frozen selector, the measured-best strategy, or a cycle count.",
+  "lambda": 1,
+  "level_4_writes": false,
+  "level_name": "Level 3.1 — Adaptive Efficiency",
+  "mu": 1,
+  "not_a_tpu_challenge": true,
+  "objective_formula": "min_θ [ E_prediction + λ E_verification + μ C_computation ]",
+  "objective_unit_note": "E_prediction and E_verification are rates in [0, 1]. C_computation is the counted base operations for that pass. λ = 1 and μ = 1 were declared before the run and were not fit to these measurements. The objective scalar adds those rates to that count. It is a bookkeeping scalar with mixed units, not a physical energy, not a hardware-simulation microsecond, and not a single score. The three terms stay separate. The overhead percentage and the objective scalar are calculated from the pass totals and are not added back into C_computation.",
+  "physical_allocator": false,
+  "physical_fpga_or_chip_validation_claimed": false,
+  "physical_validation": "not yet physically validated",
+  "power": "needs real board",
+  "preregistration": {
+    "adjust": {
+      "contractComplexityBelow": 0.55,
+      "contractUncertaintyBelow": 0.5,
+      "informativeComplexity": 0.5,
+      "informativeUncertainty": 0.5,
+      "oscillationUncertainty": 0.75
+    },
+    "adjust_rule": "The intermediate pass is the first pass of a fresh machine. Zero weights tie, and the tie-break predicts event-driven, so the margin is 0. That cold start is not evidence that a deeper shared mean is worthwhile. If the probe was not rejected, or the evidence is unverified, or the gate reports an error, depth expands by one when the resource cap allows. The unverified probe is rejected and is not a successful result. If the margin is 0 and uncertainty is at least 0.75 and depth is above 1, depth contracts to 1. High feature ambiguity is the regime where a thin shared mean oscillates, so the local cell is the depth that is worthwhile. If the margin is 0 and depth is above 1 and uncertainty is below 0.75, depth contracts by one. If the margin is above 0, the evidence is clean, and the commit still disagrees with the frozen selector, depth expands by one when uncertainty is at least 0.5 and complexity is at least 0.5 and the cap allows it. If the evidence is clean, the margin is above 0, uncertainty is below 0.5, complexity is below 0.55, and depth is above 1, depth contracts by one. Otherwise depth holds. When depth holds, the same machine continues and keeps its weights. When depth changes, the task joins the machine already running at the destination. That machine keeps the weights it has learned. The source machine's mean is not copied.",
+    "coordination_rule": "Level 3.1 coordinates the 16 cells with three gates. Weight snapshots move on a star of real tetrahedral edges into the hub vertex and back out, instead of every directed edge. A snapshot that still equals the last adopted weights is not sent; the hub reuses it. When every snapshot is unchanged, weight traffic stops for that pass. The evidence ring still runs on every pass, inside each cluster and across the four clusters, and the neighbor still rejects an unverified probe. Full Level 3 remains the published all-to-all exchange. Level 3.1 does not change the mean on a pass that still synchronizes, and it skips a pass only when that mean would not change.",
+    "fresh_seeds": [
+      379,
+      1013,
+      1069
+    ],
+    "initial": {
+      "level2MaxUncertainty": 0.75,
+      "level2MinComplexity": 0.55,
+      "level2MinScore": 0.45,
+      "level3MinComplexity": 0.7,
+      "level3MinScore": 0.72,
+      "level3MinUncertainty": 0.75
+    },
+    "input_rule": "Features are numeric. Workload names are not a lookup table. frameRatio = min(1, frames / 8). complexity = 0.50 * fraction + 0.35 * frameRatio + 0.15 * (addr_w / 12). uncertainty = 1 - abs(fraction - frameRatio). expectedValue = min(1, frameRatio * min(1, fraction / 0.25)). availableResources is 1 in this benchmark. The score is 0.34 * complexity + 0.33 * uncertainty + 0.33 * expectedValue. Initial depth is 3 when the score is at least 0.72 and uncertainty is at least 0.75 and complexity is at least 0.70. Otherwise it is 2 when the score is at least 0.45 and complexity is at least 0.55 and uncertainty is below 0.75. Otherwise it is 1. The resource cap still applies: below 1/3 the cap is 1, below 2/3 the cap is 2. These inputs are not the frozen selector, the measured-best strategy, or a cycle count.",
+    "score_weights": {
+      "complexity": 0.34,
+      "expectedValue": 0.33,
+      "uncertainty": 0.33
+    },
+    "success_condition": "On the fresh untouched seeds, Adaptive v2 produces a verified useful outcome for every task, the same 100 percent correctness bar as fixed Level 2, and its sequential operations per verified useful outcome are strictly lower than fixed Level 2 on those same tasks. The ratio uses counted software operations. Hardware-simulation microseconds are not in the ratio. The 20-task seeds 53 and 59 are a continuity comparison and are not this condition."
+  },
+  "preregistrationHash": "f9bedc6070c3500339bf126f5b6a2270da068cbcc9d0f57cf9a667eab998d485",
+  "replay": {
+    "check": "npm run check:tetrahedral-adaptive-v2",
+    "command": "npm run tetrahedral:adaptive-v2-benchmark",
+    "fixture": "fixtures/capability/tetrahedral-adaptive-v2.json"
+  },
+  "rule_demonstrations": [
+    {
+      "action": "hold",
+      "adjustedL": 1,
+      "coldStart": false,
+      "finalL": 1,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.2,
+        "expectedValue": 0.05,
+        "uncertainty": 0.1
+      },
+      "margin": 0.4,
+      "name": "low-score-clean-hold",
+      "reason": "Verification passed and the depth already matches the score, so the depth holds and the machine keeps its weights. The unverified probe was rejected.",
+      "resourceCap": 3,
+      "score": 0.11750000000000001
+    },
+    {
+      "action": "contract",
+      "adjustedL": 1,
+      "coldStart": true,
+      "finalL": 1,
+      "initialL": 3,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.95,
+        "expectedValue": 1,
+        "uncertainty": 1
+      },
+      "margin": 0,
+      "name": "oscillation-cold-start-contract",
+      "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+      "resourceCap": 3,
+      "score": 0.9830000000000001
+    },
+    {
+      "action": "contract",
+      "adjustedL": 1,
+      "coldStart": true,
+      "finalL": 1,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.7,
+        "expectedValue": 0.8,
+        "uncertainty": 0.2
+      },
+      "margin": 0,
+      "name": "separated-cold-start-step-down",
+      "reason": "The intermediate scores were tied. A tie does not justify the current depth, so depth contracts by one. The features are separated enough that this is not the oscillation case.",
+      "resourceCap": 3,
+      "score": 0.5680000000000001
+    },
+    {
+      "action": "expand",
+      "adjustedL": 3,
+      "coldStart": false,
+      "finalL": 3,
+      "initialL": 2,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.7,
+        "expectedValue": 0.4,
+        "uncertainty": 0.6
+      },
+      "margin": 0.2,
+      "name": "informative-disagree-expand",
+      "reason": "The intermediate commit disagreed with the frozen selector after a nonzero margin, and complexity and uncertainty are both high enough that one more depth is worthwhile.",
+      "resourceCap": 3,
+      "score": 0.5680000000000001
+    },
+    {
+      "action": "expand",
+      "adjustedL": 2,
+      "coldStart": false,
+      "finalL": 2,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 1,
+        "complexity": 0.3,
+        "expectedValue": 0.1,
+        "uncertainty": 0.2
+      },
+      "margin": 0.2,
+      "name": "unverified-probe-rejected",
+      "reason": "The unverified probe was rejected. Depth expands by one so the task can be checked again. The rejected probe is not a successful result.",
+      "resourceCap": 3,
+      "score": 0.201
+    },
+    {
+      "action": "hold",
+      "adjustedL": 1,
+      "coldStart": false,
+      "finalL": 1,
+      "initialL": 1,
+      "inputs": {
+        "availableResources": 0.2,
+        "complexity": 0.9,
+        "expectedValue": 1,
+        "uncertainty": 0.9
+      },
+      "margin": 0.2,
+      "name": "resource-cap-blocks-expansion",
+      "reason": "Verification failed and the resource cap already holds the depth. The unverified probe was rejected and is not a successful result.",
+      "resourceCap": 1,
+      "score": 0.933
+    }
+  ],
+  "silicon_speedup_claimed": false,
+  "software_host_timing": {
+    "reason": "process.hrtime.bigint varies across runs and hosts. It is excluded so this fixture matches byte-for-byte on replay.",
+    "stored": false
+  },
+  "software_unit": "counted operations in a Node/TypeScript software simulation",
+  "status": "experimental, software simulation only, not a physical chip, not a challenge to or replacement for Google's TPU",
+  "success": {
+    "fixed_level_2_sequential_operations_per_verified_useful_outcome": 2038.533333,
+    "fresh_sequential_operations_per_verified_useful_outcome": 1820.566667,
+    "fresh_tasks": 30,
+    "fresh_verified_useful_outcomes": 30,
+    "met": true,
+    "reason": "SUCCESS CONDITION MET. Adaptive v2 verified 30 of 30 fresh tasks, matching the 100 percent bar, at 1820.566667 sequential operations per verified useful outcome against fixed Level 2 at 2038.533333.",
+    "verdict": "MET"
+  },
+  "success_condition": "On the fresh untouched seeds, Adaptive v2 produces a verified useful outcome for every task, the same 100 percent correctness bar as fixed Level 2, and its sequential operations per verified useful outcome are strictly lower than fixed Level 2 on those same tasks. The ratio uses counted software operations. Hardware-simulation microseconds are not in the ratio. The 20-task seeds 53 and 59 are a continuity comparison and are not this condition.",
+  "traces": {
+    "continuity": [
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 0,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.45199999999999996,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16027999999999998,
+        "seed": 53,
+        "tokens": 8,
+        "workload": "sparse"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 1,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.477,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16877999999999999,
+        "seed": 53,
+        "tokens": 32,
+        "workload": "sparse"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 2,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.502,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.17728000000000002,
+        "seed": 53,
+        "tokens": 63,
+        "workload": "sparse"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 3,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.45199999999999996,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16027999999999998,
+        "seed": 59,
+        "tokens": 8,
+        "workload": "sparse"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 4,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.477,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16877999999999999,
+        "seed": 59,
+        "tokens": 32,
+        "workload": "sparse"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 5,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.502,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.17728000000000002,
+        "seed": 59,
+        "tokens": 64,
+        "workload": "sparse"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 6,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.475,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.24400000000000002,
+        "seed": 53,
+        "tokens": 103,
+        "workload": "modest"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 7,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.5,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.25250000000000006,
+        "seed": 53,
+        "tokens": 405,
+        "workload": "modest"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 8,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.525,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.261,
+        "seed": 53,
+        "tokens": 809,
+        "workload": "modest"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 9,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.475,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.24400000000000002,
+        "seed": 59,
+        "tokens": 104,
+        "workload": "modest"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 10,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.5,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.25250000000000006,
+        "seed": 59,
+        "tokens": 404,
+        "workload": "modest"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 11,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.525,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.261,
+        "seed": 59,
+        "tokens": 813,
+        "workload": "modest"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 12,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.6875,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.39875000000000005,
+        "seed": 53,
+        "tokens": 512,
+        "workload": "burst"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 13,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.7125,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.40725000000000006,
+        "seed": 53,
+        "tokens": 2048,
+        "workload": "burst"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 14,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.6875,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.39875000000000005,
+        "seed": 59,
+        "tokens": 512,
+        "workload": "burst"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 15,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.7125,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.40725000000000006,
+        "seed": 59,
+        "tokens": 2048,
+        "workload": "burst"
+      },
+      {
+        "D": 256,
+        "action": "contract",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 16,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.95,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9830000000000001,
+        "seed": 53,
+        "tokens": 2048,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "contract",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 17,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.975,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9915,
+        "seed": 53,
+        "tokens": 8192,
+        "workload": "sustained"
+      },
+      {
+        "D": 256,
+        "action": "contract",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 18,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.95,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9830000000000001,
+        "seed": 59,
+        "tokens": 2048,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "contract",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 19,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.975,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9915,
+        "seed": 59,
+        "tokens": 8192,
+        "workload": "sustained"
+      }
+    ],
+    "fresh": [
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 0,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.45199999999999996,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16027999999999998,
+        "seed": 379,
+        "tokens": 8,
+        "workload": "sparse"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 1,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.477,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16877999999999999,
+        "seed": 379,
+        "tokens": 32,
+        "workload": "sparse"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 2,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.502,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.17728000000000002,
+        "seed": 379,
+        "tokens": 64,
+        "workload": "sparse"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 3,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.45199999999999996,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16027999999999998,
+        "seed": 1013,
+        "tokens": 8,
+        "workload": "sparse"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 4,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.477,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16877999999999999,
+        "seed": 1013,
+        "tokens": 32,
+        "workload": "sparse"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 5,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.502,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.17728000000000002,
+        "seed": 1013,
+        "tokens": 64,
+        "workload": "sparse"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 6,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.45199999999999996,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16027999999999998,
+        "seed": 1069,
+        "tokens": 8,
+        "workload": "sparse"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 7,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.477,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.16877999999999999,
+        "seed": 1069,
+        "tokens": 32,
+        "workload": "sparse"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.004,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 8,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.502,
+          "expectedValue": 0.016,
+          "uncertainty": 0.0040000000000000036
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.17728000000000002,
+        "seed": 1069,
+        "tokens": 64,
+        "workload": "sparse"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 9,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.475,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.24400000000000002,
+        "seed": 379,
+        "tokens": 104,
+        "workload": "modest"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 10,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.5,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.25250000000000006,
+        "seed": 379,
+        "tokens": 408,
+        "workload": "modest"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 11,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.525,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.261,
+        "seed": 379,
+        "tokens": 816,
+        "workload": "modest"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 12,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.475,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.24400000000000002,
+        "seed": 1013,
+        "tokens": 104,
+        "workload": "modest"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 13,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.5,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.25250000000000006,
+        "seed": 1013,
+        "tokens": 408,
+        "workload": "modest"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 14,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.525,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.261,
+        "seed": 1013,
+        "tokens": 816,
+        "workload": "modest"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 15,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.475,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.24400000000000002,
+        "seed": 1069,
+        "tokens": 104,
+        "workload": "modest"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 16,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.5,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.25250000000000006,
+        "seed": 1069,
+        "tokens": 408,
+        "workload": "modest"
+      },
+      {
+        "D": 2048,
+        "action": "hold",
+        "addr_w": 12,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 0.05,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 17,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.525,
+          "expectedValue": 0.2,
+          "uncertainty": 0.050000000000000044
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.261,
+        "seed": 1069,
+        "tokens": 816,
+        "workload": "modest"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 18,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.6875,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.39875000000000005,
+        "seed": 379,
+        "tokens": 512,
+        "workload": "burst"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 19,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.7125,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.40725000000000006,
+        "seed": 379,
+        "tokens": 2048,
+        "workload": "burst"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 20,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.6875,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.39875000000000005,
+        "seed": 1013,
+        "tokens": 512,
+        "workload": "burst"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 21,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.7125,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.40725000000000006,
+        "seed": 1013,
+        "tokens": 2048,
+        "workload": "burst"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 22,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.6875,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.39875000000000005,
+        "seed": 1069,
+        "tokens": 512,
+        "workload": "burst"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 2,
+        "frozen_selector": "n4-full-scan",
+        "index": 23,
+        "initialL": 1,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.7125,
+          "expectedValue": 0.25,
+          "uncertainty": 0.25
+        },
+        "intermediate": {
+          "disagreement": false,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied at depth 1. The local cell keeps the depth and keeps its weights. The unverified probe was rejected.",
+        "resource_cap": 3,
+        "score": 0.40725000000000006,
+        "seed": 1069,
+        "tokens": 2048,
+        "workload": "burst"
+      },
+      {
+        "D": 256,
+        "action": "contract",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 24,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.95,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9830000000000001,
+        "seed": 379,
+        "tokens": 2048,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "contract",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 25,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.975,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9915,
+        "seed": 379,
+        "tokens": 8192,
+        "workload": "sustained"
+      },
+      {
+        "D": 256,
+        "action": "contract",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 26,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.95,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9830000000000001,
+        "seed": 1013,
+        "tokens": 2048,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "contract",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 27,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.975,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9915,
+        "seed": 1013,
+        "tokens": 8192,
+        "workload": "sustained"
+      },
+      {
+        "D": 256,
+        "action": "contract",
+        "addr_w": 8,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 28,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.95,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9830000000000001,
+        "seed": 1069,
+        "tokens": 2048,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "contract",
+        "addr_w": 10,
+        "adjustedL": 1,
+        "cold_start": true,
+        "final": {
+          "committed": true,
+          "disagreement": false,
+          "probe_rejected": true,
+          "reference_output_agreement": true,
+          "selector_agreement": true,
+          "verified": true,
+          "verified_useful": true
+        },
+        "finalL": 1,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 29,
+        "initialL": 3,
+        "inputs": {
+          "availableResources": 1,
+          "complexity": 0.975,
+          "expectedValue": 1,
+          "uncertainty": 1
+        },
+        "intermediate": {
+          "disagreement": true,
+          "gate_errors": 0,
+          "probe_rejected": true,
+          "verified": true
+        },
+        "margin": 0,
+        "reason": "The intermediate scores were tied, so the disagreement is the cold-start tie-break and not a measured need for a shared mean. Uncertainty is high enough that a thin shared mean oscillates, so depth contracts to the local cell.",
+        "resource_cap": 3,
+        "score": 0.9915,
+        "seed": 1069,
+        "tokens": 8192,
+        "workload": "sustained"
+      }
+    ]
+  },
+  "units_are_not_directly_comparable": true,
+  "v1_failure_diagnosis": {
+    "count": 4,
+    "level3_cohort": [
+      {
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          0.25,
+          1
+        ],
+        "frozen_selector": "n4-full-scan",
+        "index": 12,
+        "seed": 53,
+        "workload": "burst"
+      },
+      {
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          0.25,
+          1
+        ],
+        "frozen_selector": "n4-full-scan",
+        "index": 13,
+        "seed": 53,
+        "workload": "burst"
+      },
+      {
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          0.25,
+          1
+        ],
+        "frozen_selector": "n4-full-scan",
+        "index": 14,
+        "seed": 59,
+        "workload": "burst"
+      },
+      {
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          0.25,
+          1
+        ],
+        "frozen_selector": "n4-full-scan",
+        "index": 15,
+        "seed": 59,
+        "workload": "burst"
+      },
+      {
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "frozen_selector": "hybrid",
+        "index": 16,
+        "seed": 53,
+        "workload": "sustained"
+      },
+      {
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "frozen_selector": "hybrid",
+        "index": 17,
+        "seed": 53,
+        "workload": "sustained"
+      },
+      {
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "frozen_selector": "hybrid",
+        "index": 18,
+        "seed": 59,
+        "workload": "sustained"
+      },
+      {
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "frozen_selector": "hybrid",
+        "index": 19,
+        "seed": 59,
+        "workload": "sustained"
+      }
+    ],
+    "summary": "All four Adaptive v1 misses are sustained tasks, seeds 53 and 59, ADDR_W 8 and 10. Each has fraction 1, 8 frames, and classifier features [1, 1, 1]. The frozen selector target is hybrid. v1's class prior puts them at Level 3. The intermediate pass is a cold start: every score is 0, the tie-break predicts event-driven, and the disagreement is that tie rather than a measured need for more cells. Burst tasks, features [1, 0.25, 1] and target n4-full-scan, expand into the same restarted Level 3 machine. Eight of the sixteen cells stay idle at zero weights. The shared mean of one burst update, one sustained update, and two zeros oscillates. On the seventh adjusted pass the sustained features score n4-full-scan above hybrid, so the commit misses the frozen selector. Fixed Level 1, Level 2, and the full 16-cell Level 3 do not make this thin mixture, and they agree on all 20 tasks. Sustained tasks alone also agree at every depth.",
+    "tasks": [
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "finalL": 3,
+        "final_prediction": "n4-full-scan",
+        "final_probe_rejected": true,
+        "final_reference_agreement": false,
+        "final_scores": {
+          "event-driven": -1.3125,
+          "hybrid": 0.5625,
+          "n4-full-scan": 0.75
+        },
+        "final_selector_agreement": false,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 16,
+        "initialL": 3,
+        "intermediate_disagreement": true,
+        "seed": 53,
+        "tokens": 2048,
+        "v1_inputs": {
+          "availableResources": 1,
+          "complexity": 0.8416666666666667,
+          "expectedValue": 1,
+          "uncertainty": 0.8
+        },
+        "v1_reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+        "v1_score": 0.8587499999999999,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "finalL": 3,
+        "final_prediction": "n4-full-scan",
+        "final_probe_rejected": true,
+        "final_reference_agreement": false,
+        "final_scores": {
+          "event-driven": -1.3125,
+          "hybrid": 0.5625,
+          "n4-full-scan": 0.75
+        },
+        "final_selector_agreement": false,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 17,
+        "initialL": 3,
+        "intermediate_disagreement": true,
+        "seed": 53,
+        "tokens": 8192,
+        "v1_inputs": {
+          "availableResources": 1,
+          "complexity": 0.8833333333333334,
+          "expectedValue": 1,
+          "uncertainty": 0.8
+        },
+        "v1_reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+        "v1_score": 0.8775,
+        "workload": "sustained"
+      },
+      {
+        "D": 256,
+        "action": "hold",
+        "addr_w": 8,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "finalL": 3,
+        "final_prediction": "n4-full-scan",
+        "final_probe_rejected": true,
+        "final_reference_agreement": false,
+        "final_scores": {
+          "event-driven": -1.3125,
+          "hybrid": 0.5625,
+          "n4-full-scan": 0.75
+        },
+        "final_selector_agreement": false,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 18,
+        "initialL": 3,
+        "intermediate_disagreement": true,
+        "seed": 59,
+        "tokens": 2048,
+        "v1_inputs": {
+          "availableResources": 1,
+          "complexity": 0.8416666666666667,
+          "expectedValue": 1,
+          "uncertainty": 0.8
+        },
+        "v1_reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+        "v1_score": 0.8587499999999999,
+        "workload": "sustained"
+      },
+      {
+        "D": 1024,
+        "action": "hold",
+        "addr_w": 10,
+        "classifier_features": [
+          1,
+          1,
+          1
+        ],
+        "finalL": 3,
+        "final_prediction": "n4-full-scan",
+        "final_probe_rejected": true,
+        "final_reference_agreement": false,
+        "final_scores": {
+          "event-driven": -1.3125,
+          "hybrid": 0.5625,
+          "n4-full-scan": 0.75
+        },
+        "final_selector_agreement": false,
+        "fraction": 1,
+        "frames": 8,
+        "frozen_selector": "hybrid",
+        "index": 19,
+        "initialL": 3,
+        "intermediate_disagreement": true,
+        "seed": 59,
+        "tokens": 8192,
+        "v1_inputs": {
+          "availableResources": 1,
+          "complexity": 0.8833333333333334,
+          "expectedValue": 1,
+          "uncertainty": 0.8
+        },
+        "v1_reason": "The intermediate commit disagreed with the frozen selector and the prior uncertainty is high, but available resources already cap the depth, so the depth holds.",
+        "v1_score": 0.8775,
+        "workload": "sustained"
+      }
+    ]
+  },
+  "virtual_chip": {
+    "continuity_suite_wall_us_6": 2305.627154,
+    "fresh_suite_wall_us": null,
+    "note": "The continuity wall is copied from the committed v0.3 record and is not an operation count. Fresh seeds were not simulated in Icarus, so no fresh hardware-simulation microseconds are claimed.",
+    "unit": "hardware-simulation microseconds"
+  }
+}
