@@ -1,0 +1,207 @@
+{
+  "boundaries": {
+    "acquisition_gate": "LOCKED, 0 of 5",
+    "clinical_claims": false,
+    "contains_phi": false,
+    "level_4_writes": false,
+    "not_a_tpu_challenge": true,
+    "physical_validation": "not yet physically validated",
+    "power": "needs real board",
+    "scp_unwired": true,
+    "silicon_speedup_claimed": false,
+    "status": "experimental, software simulation only, not a physical chip, not a challenge to or replacement for Google's TPU"
+  },
+  "clean_copies": 1,
+  "clean_epsilons": [
+    0,
+    0.01,
+    -0.01,
+    0.015
+  ],
+  "comparison": "Fixed Level 1 versus Fixed Level 2 on one fresh multi-regime suite.",
+  "coupled_copies": 1,
+  "coupled_patterns": [
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -2,
+        "y": 4
+      }
+    },
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -2,
+        "y": 5
+      }
+    },
+    {
+      "majority": "event-driven",
+      "outlier": {
+        "x": -1,
+        "y": 3
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": -1
+      }
+    },
+    {
+      "majority": "n4-full-scan",
+      "outlier": {
+        "x": -2,
+        "y": 0.12
+      }
+    },
+    {
+      "majority": "hybrid",
+      "outlier": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "majority": "hybrid",
+      "outlier": {
+        "x": -1,
+        "y": -2
+      }
+    }
+  ],
+  "evaluator": "DepthEvaluator from the committed tetrahedral regime runner. It counts base, verification, and coordination operations. The regime label and expectedBeneficialDepth are not inputs to the evaluator.",
+  "format": "superlinear-leverage-v1-prereg",
+  "fresh_seeds": [
+    900061,
+    900089,
+    900103
+  ],
+  "hierarchical_patterns": [
+    [
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 5
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -1,
+          "y": 3
+        }
+      },
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      }
+    ],
+    [
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "hybrid",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      }
+    ],
+    [
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -2
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 4
+        }
+      },
+      {
+        "majority": "event-driven",
+        "outlier": {
+          "x": -2,
+          "y": 5
+        }
+      },
+      {
+        "majority": "n4-full-scan",
+        "outlier": {
+          "x": -2,
+          "y": -1
+        }
+      }
+    ]
+  ],
+  "locked_before_results": true,
+  "preregistrationHash": "d28302f41af5f394d0f99827e54988a9aa22c6e8b92df6df2743303ab1431f3c",
+  "prototypes": {
+    "event-driven": {
+      "x": 0.12,
+      "y": 0.12
+    },
+    "hybrid": {
+      "x": 0.5,
+      "y": 0.88
+    },
+    "n4-full-scan": {
+      "x": 0.88,
+      "y": 0.12
+    }
+  },
+  "results_forbidden_in_this_file": true,
+  "seed_note": "Fresh seeds have no prior occurrence in fixtures/ or scripts/. Reserved seeds and every seed already used by a committed tetrahedral or silicon suite are excluded. That exclusion list stays in the experiment module so this file does not copy those seeds back into fixtures/.",
+  "success_condition": "MET requires every condition. Sequential operations are base plus verification plus coordination. The resource ratio, Level 2 sequential operations divided by Level 1 sequential operations, is at most 2.0. The verified-outcome ratio, Level 2 verified useful outcomes divided by Level 1 verified useful outcomes, is greater than 2.0. The efficiency gain, Level 2 verified outcomes per sequential operation divided by Level 1 verified outcomes per sequential operation, is at least 1.5. Every unverified probe is rejected and none is committed. Every task verified at Level 1 is verified at Level 2. If a verified-outcome denominator is zero, the verdict is INSUFFICIENT_EVIDENCE. Otherwise a missed condition is NOT MET. Hardware-simulation microseconds are not in these ratios.",
+  "suite_rule": "Each published clean epsilon and each published coupled pattern is included CLEAN_COPIES and COUPLED_COPIES times per fresh seed. Both copy counts are 1. The Adaptive v3 balancing repeats are not used. One hierarchical pattern is included per seed. The pattern index is the seed's position in fresh_seeds, so the three seeds use hierarchical patterns 0, 1, and 2. Pattern 3 is not used.",
+  "thresholds": {
+    "efficiency_gain_min": 1.5,
+    "probe_rejection_required": 1,
+    "regression_tasks_max": 0,
+    "resource_ratio_max": 2,
+    "verified_outcome_ratio_greater_than": 2
+  }
+}

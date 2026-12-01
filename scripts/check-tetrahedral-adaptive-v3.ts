@@ -163,7 +163,7 @@ for (const rel of [...walk("fixtures"), ...walk("scripts")]) {
 }
 check("fresh seeds have no prior occurrence in fixtures or scripts", seedHits.length === 0, seedHits.slice(0, 8).join(", "));
 check("fresh seeds are outside the reserved and previously used set",
-  FRESH_SEEDS.every((seed) => !RESERVED.includes(seed)) && new Set(FRESH_SEEDS).size === FRESH_SEEDS.length);
+  FRESH_SEEDS.every((seed) => !(RESERVED as readonly number[]).includes(seed)) && new Set(FRESH_SEEDS).size === FRESH_SEEDS.length);
 
 const selectorSources = [
   "src/lib/capability/engine/tetrahedral/adaptive-v3.ts",

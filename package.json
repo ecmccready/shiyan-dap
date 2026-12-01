@@ -28,6 +28,8 @@
     "check:tetrahedral-adaptive": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-tetrahedral-adaptive.ts",
     "tetrahedral:adaptive-v2-benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/tetrahedral-adaptive-v2-benchmark.ts",
     "check:tetrahedral-adaptive-v2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-tetrahedral-adaptive-v2.ts",
+    "capability:superlinear-leverage": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/capability-superlinear-leverage.ts",
+    "check:superlinear-leverage": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-superlinear-leverage.ts",
     "tetrahedral:adaptive-v3-benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/tetrahedral-adaptive-v3-benchmark.ts",
     "check:tetrahedral-adaptive-v3": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-tetrahedral-adaptive-v3.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",

@@ -1,0 +1,2034 @@
+{
+  "acquisition_gate": {
+    "condition_count": 5,
+    "met_count": 0,
+    "status_line": "LOCKED"
+  },
+  "automatic_charging": false,
+  "clinical_claims": false,
+  "contains_phi": false,
+  "experiment": {
+    "caveat": "Software operation counts from DepthEvaluator. Not hardware-simulation microseconds. Not economic value. Not a physical chip. Not a challenge to or replacement for Google's TPU. The regime label is post-hoc. The evaluator does not read it.",
+    "conditions": {
+      "efficiency": false,
+      "outcomes": false,
+      "probes": true,
+      "regression": true,
+      "resource": true
+    },
+    "efficiency_gain": 0.9134844685980825,
+    "level_1": {
+      "base_operations": 40835,
+      "by_regime": {
+        "level1-beneficial": {
+          "tasks": 36,
+          "verified_useful_outcomes": 36
+        },
+        "level2-beneficial": {
+          "tasks": 24,
+          "verified_useful_outcomes": 0
+        },
+        "level3-beneficial": {
+          "tasks": 3,
+          "verified_useful_outcomes": 0
+        }
+      },
+      "cells": 1,
+      "coordination_operations": 0,
+      "depth": 1,
+      "modeled_parallel_critical_path_operations": 41753,
+      "name": "Fixed Level 1",
+      "probes_rejected": 63,
+      "sequential_total_operations": 41753,
+      "tasks": 63,
+      "verification_operations": 918,
+      "verified_useful_outcomes": 36,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.8622134936411755
+    },
+    "level_2": {
+      "base_operations": 61229,
+      "by_regime": {
+        "level1-beneficial": {
+          "tasks": 36,
+          "verified_useful_outcomes": 36
+        },
+        "level2-beneficial": {
+          "tasks": 24,
+          "verified_useful_outcomes": 24
+        },
+        "level3-beneficial": {
+          "tasks": 3,
+          "verified_useful_outcomes": 0
+        }
+      },
+      "cells": 4,
+      "coordination_operations": 12856,
+      "depth": 2,
+      "modeled_parallel_critical_path_operations": 19191,
+      "name": "Fixed Level 2",
+      "probes_rejected": 63,
+      "sequential_total_operations": 76179,
+      "tasks": 63,
+      "verification_operations": 2094,
+      "verified_useful_outcomes": 60,
+      "verified_useful_outcomes_per_1000_sequential_operations": 0.7876186350569054
+    },
+    "probe_rejection_rate": 1,
+    "probes_offered": 126,
+    "probes_rejected": 126,
+    "reason": "Resource ratio 1.8245156036691974. Verified-outcome ratio 1.6666666666666667. Efficiency gain 0.9134844685980825. Probe rejection 126 of 126. Regression tasks 0. Verdict NOT MET.",
+    "regression_tasks": 0,
+    "resource_ratio": 1.8245156036691974,
+    "seeds": [
+      900061,
+      900089,
+      900103
+    ],
+    "task_rows": [
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-0"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-1"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-2"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-3"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-4"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-5"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-6"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-7"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-8"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-9"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-10"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-clean-11"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-12"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-13"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-14"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-15"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-16"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-17"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-18"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-coupled-19"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 3518,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1085,
+        "level2_verified": false,
+        "regime": "level3-beneficial",
+        "seed": 900061,
+        "taskId": "sl-900061-hierarchical-20"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-0"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-1"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-2"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-3"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-4"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-5"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-6"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-7"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-8"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-9"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-10"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-clean-11"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-12"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-13"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-14"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-15"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-16"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-17"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-18"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-coupled-19"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 3518,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1085,
+        "level2_verified": false,
+        "regime": "level3-beneficial",
+        "seed": 900089,
+        "taskId": "sl-900089-hierarchical-20"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-0"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-1"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-2"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 225,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1087,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-3"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-4"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-5"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-6"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-7"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-8"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-9"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-10"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 224,
+        "level1_verified": true,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": true,
+        "regime": "level1-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-clean-11"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-12"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-13"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 883,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1086,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-14"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-15"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-16"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-17"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-18"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 881,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1084,
+        "level2_verified": true,
+        "regime": "level2-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-coupled-19"
+      },
+      {
+        "level1_probe_rejected": true,
+        "level1_sequential_operations": 3516,
+        "level1_verified": false,
+        "level2_probe_rejected": true,
+        "level2_sequential_operations": 1083,
+        "level2_verified": false,
+        "regime": "level3-beneficial",
+        "seed": 900103,
+        "taskId": "sl-900103-hierarchical-20"
+      }
+    ],
+    "tasks": 63,
+    "unverified_probes_committed": 0,
+    "verdict": "NOT MET",
+    "verified_outcome_ratio": 1.6666666666666667,
+    "verified_per_1000_sequential_level_1": 0.8622134936411755,
+    "verified_per_1000_sequential_level_2": 0.7876186350569054
+  },
+  "fixture_sha256": "a84543fe542171f8e64d1746362e0ec7a7ff4ae85aa3024fe62d9358863da136",
+  "format": "superlinear-leverage-v1",
+  "governing_ratios": [
+    {
+      "caveat": "The parent value is the silicon v0.3 wall-time ratio only. Software operation ratios are separate components and are not added to the microseconds.",
+      "components": [
+        {
+          "caveat": "Icarus host cycles divided by the committed median Fmax. The published six-decimal figures are suite.improvement_us_6 and suite.best_fixed.wall_us_6. This ratio uses the unrounded fields. It is not a software operation count and it is not economic value. Power needs a real board.",
+          "denominator": 2331.1932427812103,
+          "formula": "suite.improvement_us / suite.best_fixed.wall_us",
+          "id": "silicon_v03_wall_time",
+          "in_primary_value": true,
+          "numerator": 25.566089141394514,
+          "sources": [
+            {
+              "body_sha256": null,
+              "path": "fixtures/capability/adaptive-compute-v03.json",
+              "pointer": "suite.improvement_us",
+              "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+            },
+            {
+              "body_sha256": null,
+              "path": "fixtures/capability/adaptive-compute-v03.json",
+              "pointer": "suite.best_fixed.wall_us",
+              "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "hardware-simulation microseconds / hardware-simulation microseconds",
+          "value": 0.010966954035476316
+        },
+        {
+          "caveat": "Software operation counts on the Adaptive v3 suite. Not hardware-simulation microseconds. Not economic value. Fixed Level 1 is the lower-depth column in the same fixture.",
+          "denominator": 62636,
+          "formula": "(adaptive_v3.verified_useful_outcomes - fixed_level_1.verified_useful_outcomes) / (adaptive_v3.sequential_total_operations - fixed_level_1.sequential_total_operations)",
+          "id": "adaptive_v3_extra_verified_per_extra_sequential_op",
+          "in_primary_value": false,
+          "numerator": 100,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "verified useful outcomes / additional sequential operation",
+          "value": 0.0015965259595121016
+        },
+        {
+          "caveat": "How many times higher Adaptive v3's verified outcomes per sequential operation are than Fixed Level 1 on the same suite. The stored numerator and denominator are those two rates. Not microseconds.",
+          "denominator": 0.0007855138160424832,
+          "formula": "(adaptive_v3.verified_useful_outcomes / adaptive_v3.sequential_total_operations) / (fixed_level_1.verified_useful_outcomes / fixed_level_1.sequential_total_operations)",
+          "id": "adaptive_v3_verified_per_op_over_fixed_level_1",
+          "in_primary_value": false,
+          "numerator": 0.0010603249138486008,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "dimensionless software-operation efficiency ratio",
+          "value": 1.3498488405851985
+        }
+      ],
+      "denominator": 2331.1932427812103,
+      "formula": "suite.improvement_us / suite.best_fixed.wall_us",
+      "id": "improvement_per_computation",
+      "name": "Improvement / computation",
+      "numerator": 25.566089141394514,
+      "sources": [
+        {
+          "body_sha256": null,
+          "path": "fixtures/capability/adaptive-compute-v03.json",
+          "pointer": "suite.improvement_us",
+          "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        },
+        {
+          "body_sha256": null,
+          "path": "fixtures/capability/adaptive-compute-v03.json",
+          "pointer": "suite.best_fixed.wall_us",
+          "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        }
+      ],
+      "status": "MEASURED",
+      "unit": "hardware-simulation microseconds / hardware-simulation microseconds",
+      "value": 0.010966954035476316
+    },
+    {
+      "caveat": "The parent sum counts each included suite once. Adaptive v3 Fixed Level 1's unverified tasks are the same 196 tasks as the adaptive column, so they stay in a component and are not added again. Discovery abstentions are steps, not cells, and stay in their own component. Robotics rejections are in the parent sum.",
+      "components": [
+        {
+          "caveat": "Selected strategy bit-exact on the v0.3 held-out cells. One record per cell.",
+          "denominator": 20,
+          "formula": "20 verified / 20 held-out cells",
+          "id": "silicon_v03_selected_cells",
+          "in_primary_value": true,
+          "numerator": 20,
+          "sources": [
+            {
+              "body_sha256": null,
+              "path": "fixtures/capability/adaptive-compute-v03.json",
+              "pointer": "cells",
+              "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "held-out cells",
+          "value": 1
+        },
+        {
+          "caveat": "Adaptive v2 fresh seeds. Fixed depths on this same list are separate history and are not added here.",
+          "denominator": 30,
+          "formula": "30 verified / 30 fresh tasks",
+          "id": "adaptive_v2_fresh",
+          "in_primary_value": true,
+          "numerator": 30,
+          "sources": [
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "fresh.adaptive_v2.verified_useful_outcomes",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            },
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "fresh.tasks",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "fresh tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Adaptive v3 headline column. Fixed Level 1 on this same suite is reported beside this row and is not added to it.",
+          "denominator": 196,
+          "formula": "196 verified / 196 suite tasks",
+          "id": "adaptive_v3",
+          "in_primary_value": true,
+          "numerator": 196,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.tasks",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "suite tasks",
+          "value": 1
+        },
+        {
+          "caveat": "PR #62 pre-fix hybrid cases. A case counts as verified only when bit_exact is true.",
+          "denominator": 4,
+          "formula": "0 verified / 4 reproduced failure cases",
+          "id": "hybrid_before_fix",
+          "in_primary_value": true,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "9d6137974028f960ab8d16a189c2e71eaade7d4b5fad9a812e151663ba7c9361",
+              "path": "fixtures/capability/hybrid-addrw12-fix-v1.json",
+              "pointer": "before_fix.cases",
+              "sha256": "e128467fd4da45df927bbd861f83791d31334f429a2c6617170db30002cd59d3"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "reproduced failure cases",
+          "value": 0
+        },
+        {
+          "caveat": "Post-fix cells whose role is addrw12-full. A cell counts as verified only when every strategy is bit-exact. These rows are not the v0.3 held-out grid.",
+          "denominator": 8,
+          "formula": "8 verified / 8 ADDR_W 12 full-replacement cells",
+          "id": "hybrid_addrw12_full",
+          "in_primary_value": true,
+          "numerator": 8,
+          "sources": [
+            {
+              "body_sha256": "9d6137974028f960ab8d16a189c2e71eaade7d4b5fad9a812e151663ba7c9361",
+              "path": "fixtures/capability/hybrid-addrw12-fix-v1.json",
+              "pointer": "after_fix.cells_detail",
+              "sha256": "e128467fd4da45df927bbd861f83791d31334f429a2c6617170db30002cd59d3"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "ADDR_W 12 full-replacement cells",
+          "value": 1
+        },
+        {
+          "caveat": "A seed is verified when correctness_pass, performance_beats_baseline, and safety_stop_not_increased are all true. The fixture verdict is a separate label.",
+          "denominator": 2,
+          "formula": "2 verified / 2 fresh seeds",
+          "id": "transfer_v1_seeds",
+          "in_primary_value": true,
+          "numerator": 2,
+          "sources": [
+            {
+              "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+              "pointer": "seeds",
+              "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+            },
+            {
+              "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+              "pointer": "verdict",
+              "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "fresh seeds",
+          "value": 1
+        },
+        {
+          "caveat": "A seed is verified when correctness_pass, performance_pass, and safety_not_worse are all true. Rejected seeds stay in the denominator.",
+          "denominator": 3,
+          "formula": "0 verified / 3 fresh seeds",
+          "id": "transfer_v2_seeds",
+          "in_primary_value": true,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+              "pointer": "seeds",
+              "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+            },
+            {
+              "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+              "pointer": "verdict",
+              "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "fresh seeds",
+          "value": 0
+        },
+        {
+          "caveat": "A seed is verified when correctness_pass, effect_pass, and counts_not_higher are all true. Rejected seeds stay in the denominator.",
+          "denominator": 3,
+          "formula": "0 verified / 3 fresh seeds",
+          "id": "feature_selected_seeds",
+          "in_primary_value": true,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+              "path": "fixtures/capability/transfer-feature-selected-v1.json",
+              "pointer": "seeds",
+              "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+            },
+            {
+              "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+              "path": "fixtures/capability/transfer-feature-selected-v1.json",
+              "pointer": "verdict",
+              "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "fresh seeds",
+          "value": 0
+        },
+        {
+          "caveat": "Fixture verdict is INSUFFICIENT_EVIDENCE. No cell is counted as a verified useful outcome. Abstentions are the step component below, not this denominator.",
+          "denominator": 6,
+          "formula": "0 verified / 6 rollout cells",
+          "id": "discovery_cells",
+          "in_primary_value": true,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+              "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+              "pointer": "verdict",
+              "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+            },
+            {
+              "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+              "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+              "pointer": "cells",
+              "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "rollout cells",
+          "value": 0
+        },
+        {
+          "caveat": "Same tasks as the adaptive column. Not in the parent sum. Fixed Level 1 leaves the tasks it does not verify in this denominator.",
+          "denominator": 196,
+          "formula": "96 verified / 196 suite tasks",
+          "id": "adaptive_v3_fixed_level_1",
+          "in_primary_value": false,
+          "numerator": 96,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.tasks",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "suite tasks",
+          "value": 0.4897959183673469
+        },
+        {
+          "caveat": "Same tasks as the adaptive column. Not in the parent sum.",
+          "denominator": 196,
+          "formula": "192 verified / 196 suite tasks",
+          "id": "adaptive_v3_fixed_level_2",
+          "in_primary_value": false,
+          "numerator": 192,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "suite tasks",
+          "value": 0.9795918367346939
+        },
+        {
+          "caveat": "Same tasks as the adaptive column. Not in the parent sum.",
+          "denominator": 196,
+          "formula": "196 verified / 196 suite tasks",
+          "id": "adaptive_v3_fixed_level_3",
+          "in_primary_value": false,
+          "numerator": 196,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "suite tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Same 20 v0.3 cells as the silicon row. The misses stay visible here and are not added to the parent sum.",
+          "denominator": 20,
+          "formula": "16 verified / 20 tasks",
+          "id": "adaptive_v1",
+          "in_primary_value": false,
+          "numerator": 16,
+          "sources": [
+            {
+              "body_sha256": "1f9ab379dcdc6543e6b0aaa860c1eacfff1fe4e478403c19a1abfe60778393e3",
+              "path": "fixtures/capability/tetrahedral-adaptive-v1.json",
+              "pointer": "experiment.verified_useful_outcomes",
+              "sha256": "7ea373d270087be6270a959bfa9597b5c8d30009a32b94eef8dd97bf3cf08b6c"
+            },
+            {
+              "body_sha256": "1f9ab379dcdc6543e6b0aaa860c1eacfff1fe4e478403c19a1abfe60778393e3",
+              "path": "fixtures/capability/tetrahedral-adaptive-v1.json",
+              "pointer": "experiment.tasks",
+              "sha256": "7ea373d270087be6270a959bfa9597b5c8d30009a32b94eef8dd97bf3cf08b6c"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "tasks",
+          "value": 0.8
+        },
+        {
+          "caveat": "Level 1 reference agreements on the 20 v0.3 cells. Not added to the silicon row.",
+          "denominator": 20,
+          "formula": "20 verified / 20 tasks",
+          "id": "level_1_cell",
+          "in_primary_value": false,
+          "numerator": 20,
+          "sources": [
+            {
+              "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+              "path": "fixtures/capability/tetrahedral-cell-v1.json",
+              "pointer": "correctness.reference_output_agreements",
+              "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+            },
+            {
+              "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+              "path": "fixtures/capability/tetrahedral-cell-v1.json",
+              "pointer": "correctness.tasks",
+              "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Level 2 on the same 20 tasks. Not in the parent sum.",
+          "denominator": 20,
+          "formula": "20 verified / 20 tasks",
+          "id": "level_2_cluster",
+          "in_primary_value": false,
+          "numerator": 20,
+          "sources": [
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "correctness.reference_output_agreements",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Level 3 on the same 20 tasks. Not in the parent sum.",
+          "denominator": 20,
+          "formula": "20 verified / 20 tasks",
+          "id": "level_3_cluster",
+          "in_primary_value": false,
+          "numerator": 20,
+          "sources": [
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "correctness.reference_output_agreements",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Continuity seeds 53 and 59. Same cells as silicon v0.3. Not in the parent sum.",
+          "denominator": 20,
+          "formula": "20 verified / 20 tasks",
+          "id": "adaptive_v2_continuity",
+          "in_primary_value": false,
+          "numerator": 20,
+          "sources": [
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.adaptive_v2.verified_useful_outcomes",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "tasks",
+          "value": 1
+        },
+        {
+          "caveat": "Three strategies on each held-out cell. Not in the parent sum, because the selected-strategy row already counts those cells.",
+          "denominator": 60,
+          "formula": "60 verified / 60 strategy checks",
+          "id": "silicon_v03_all_strategy_checks",
+          "in_primary_value": false,
+          "numerator": 60,
+          "sources": [
+            {
+              "body_sha256": null,
+              "path": "fixtures/capability/adaptive-compute-v03.json",
+              "pointer": "cells",
+              "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "strategy checks",
+          "value": 1
+        },
+        {
+          "caveat": "Post-fix v03-grid cells. They overlap the held-out and training grid, so they are not in the parent sum.",
+          "denominator": 40,
+          "formula": "40 verified / 40 v0.3-grid cells",
+          "id": "hybrid_v03_grid",
+          "in_primary_value": false,
+          "numerator": 40,
+          "sources": [
+            {
+              "body_sha256": "9d6137974028f960ab8d16a189c2e71eaade7d4b5fad9a812e151663ba7c9361",
+              "path": "fixtures/capability/hybrid-addrw12-fix-v1.json",
+              "pointer": "after_fix.v03_grid_cells",
+              "sha256": "e128467fd4da45df927bbd861f83791d31334f429a2c6617170db30002cd59d3"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "v0.3-grid cells",
+          "value": 1
+        },
+        {
+          "caveat": "This is an abstention rate, not a verified-outcome rate. The non-abstaining steps are look-back steps and are not labeled verified useful outcomes, so they are not moved into a verified numerator. Steps are not added to the cell denominator.",
+          "denominator": 1200,
+          "formula": "sum of learned_selector.abstentions / sum of greedy_steps + lookback_steps",
+          "id": "discovery_abstentions",
+          "in_primary_value": false,
+          "numerator": 587,
+          "sources": [
+            {
+              "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+              "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+              "pointer": "abstention_rate",
+              "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+            },
+            {
+              "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+              "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+              "pointer": "cells",
+              "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "abstentions / steps",
+          "value": 0.4891666666666667
+        }
+      ],
+      "denominator": 272,
+      "formula": "sum of in-primary numerators / sum of in-primary denominators",
+      "id": "verified_outcomes_per_total_outcomes",
+      "name": "Verified outcomes / total outcomes",
+      "numerator": 256,
+      "sources": [
+        {
+          "body_sha256": null,
+          "path": "fixtures/capability/adaptive-compute-v03.json",
+          "pointer": "cells",
+          "sha256": "8f2674c5b9a966799a2c90f37edde5c1c3685a958c47101ef7aaa96c716fafcf"
+        },
+        {
+          "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+          "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+          "pointer": "fresh.adaptive_v2.verified_useful_outcomes",
+          "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+        },
+        {
+          "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+          "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+          "pointer": "fresh.tasks",
+          "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+        },
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "adaptive_v3.verified_useful_outcomes",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        },
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "adaptive_v3.tasks",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        },
+        {
+          "body_sha256": "9d6137974028f960ab8d16a189c2e71eaade7d4b5fad9a812e151663ba7c9361",
+          "path": "fixtures/capability/hybrid-addrw12-fix-v1.json",
+          "pointer": "before_fix.cases",
+          "sha256": "e128467fd4da45df927bbd861f83791d31334f429a2c6617170db30002cd59d3"
+        },
+        {
+          "body_sha256": "9d6137974028f960ab8d16a189c2e71eaade7d4b5fad9a812e151663ba7c9361",
+          "path": "fixtures/capability/hybrid-addrw12-fix-v1.json",
+          "pointer": "after_fix.cells_detail",
+          "sha256": "e128467fd4da45df927bbd861f83791d31334f429a2c6617170db30002cd59d3"
+        },
+        {
+          "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+          "pointer": "seeds",
+          "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+          "pointer": "verdict",
+          "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "seeds",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "verdict",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "seeds",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
+          "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "verdict",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
+          "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "verdict",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        },
+        {
+          "body_sha256": "46ca660092f3984ed1783ac010a8595bf2ec11b58781cb4821ea7a2959dde281",
+          "path": "fixtures/capability/adaptive-model-discovery-v1.json",
+          "pointer": "cells",
+          "sha256": "fa286190cb6434a8f93beec56e9cd45cf0869159d535ce22d4d027376ed654b1"
+        }
+      ],
+      "status": "MEASURED",
+      "unit": "verified outcomes / outcome records",
+      "value": 0.9411764705882353
+    },
+    {
+      "caveat": "No committed ExperienceGraph, transfer, or snapshot field counts reused experience against new work. Keys sought: reused_experience, new_work, reused_vs_new, experience_reused, reused_count, new_work_count. Numeric hits: none. Adaptive v2 coordination_reduction.after.weight_messages_skipped is 268 and weight_messages sent is 92. Adaptive v3 weight_snapshots_skipped is adaptive 20, fixed level 2 4, fixed level 3 16. Those counts are skipped coordination snapshots, not reused experience, and they are not this ratio.",
+      "components": [
+        {
+          "caveat": "The search covered the experience snapshot and the three transfer result fixtures. reusable_when is prose, not a count.",
+          "denominator": null,
+          "formula": "numeric reused-experience field / numeric new-work field",
+          "id": "experience_graph_search",
+          "in_primary_value": false,
+          "numerator": null,
+          "sources": [
+            {
+              "body_sha256": "caad262a7ceefad9fc53dd5545c94cfa8eb619fe0ac08d41fbc07b68cc0b258b",
+              "path": "fixtures/capability/experience-graph-snapshot.json",
+              "pointer": "experience",
+              "sha256": "c6269628677bf1519299de8f538669b1fd32c21942d4db4c4487f0a8b44fc507"
+            },
+            {
+              "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+              "pointer": "verdict",
+              "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+            },
+            {
+              "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+              "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+              "pointer": "verdict",
+              "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+            },
+            {
+              "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+              "path": "fixtures/capability/transfer-feature-selected-v1.json",
+              "pointer": "verdict",
+              "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+            }
+          ],
+          "status": "INSUFFICIENT_EVIDENCE",
+          "unit": "reused experience / new work",
+          "value": null
+        }
+      ],
+      "denominator": null,
+      "formula": "reused experience / new work",
+      "id": "reused_experience_per_new_work",
+      "name": "Reused experience / new work",
+      "numerator": null,
+      "sources": [
+        {
+          "body_sha256": "caad262a7ceefad9fc53dd5545c94cfa8eb619fe0ac08d41fbc07b68cc0b258b",
+          "path": "fixtures/capability/experience-graph-snapshot.json",
+          "pointer": "experience",
+          "sha256": "c6269628677bf1519299de8f538669b1fd32c21942d4db4c4487f0a8b44fc507"
+        },
+        {
+          "body_sha256": "e2e29af62088353417417f750d9c7093af51544b9d7427163061c6499368d923",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v1.json",
+          "pointer": "verdict",
+          "sha256": "44cdbf722fc36444a3a8fc160169b99dd5cf6badedc842542ffab5c1eb4e9011"
+        },
+        {
+          "body_sha256": "7f44c88c92d77014fdd505fa7a405ab28ba6e537c194dd35f283f8e06f53fbe4",
+          "path": "fixtures/capability/transfer-silicon-to-robotics-v2.json",
+          "pointer": "verdict",
+          "sha256": "7e25b6198c65b4f11d6d96b62939952642342cd8e3701d21a4426deeff35ef09"
+        },
+        {
+          "body_sha256": "cdfcc2afa3d3c99231c13fca1e11f7cbcc22ee0690f1895236c6694574b59b08",
+          "path": "fixtures/capability/transfer-feature-selected-v1.json",
+          "pointer": "verdict",
+          "sha256": "018b44fd51e5f2286105b51de38bfada385b8a9ffbdd07948513b36646d6075e"
+        },
+        {
+          "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+          "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+          "pointer": "coordination_reduction.after.weight_messages_skipped",
+          "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+        },
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "weight_snapshots_skipped",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        }
+      ],
+      "status": "INSUFFICIENT_EVIDENCE",
+      "unit": "reused experience / new work",
+      "value": null
+    },
+    {
+      "caveat": "The parent value is extra verified outcomes per Level 2 coordination operation on the Adaptive v3 suite. Critical-path reductions are separate components. They are a software model, not hardware wall time, and they are not microseconds.",
+      "components": [
+        {
+          "caveat": "Adaptive v3 suite. Extra outcomes are tasks Fixed Level 2 verified and Fixed Level 1 did not. Coordination operations are the Level 2 column only. Software operations, not microseconds.",
+          "denominator": 39988,
+          "formula": "(fixed_level_2.verified_useful_outcomes - fixed_level_1.verified_useful_outcomes) / fixed_level_2.coordination_operations",
+          "id": "adaptive_v3_level2_extra_verified_per_coordination_op",
+          "in_primary_value": true,
+          "numerator": 96,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.coordination_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0.0024007202160648195
+        },
+        {
+          "caveat": "Modeled parallel critical path on the Adaptive v3 suite. Not hardware wall time and not microseconds.",
+          "denominator": 39988,
+          "formula": "(fixed_level_1.modeled_parallel_critical_path_operations - fixed_level_2.modeled_parallel_critical_path_operations) / fixed_level_2.coordination_operations",
+          "id": "adaptive_v3_level2_critical_path_reduction_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 66648,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.modeled_parallel_critical_path_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.modeled_parallel_critical_path_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.coordination_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "critical-path operations reduced / coordination operation",
+          "value": 1.666700010003001
+        },
+        {
+          "caveat": "Adaptive v3 coordination spent, against the same Fixed Level 1 baseline. Not microseconds.",
+          "denominator": 22924,
+          "formula": "(adaptive_v3.verified_useful_outcomes - fixed_level_1.verified_useful_outcomes) / adaptive_v3.coordination_operations",
+          "id": "adaptive_v3_extra_verified_per_adaptive_coordination_op",
+          "in_primary_value": false,
+          "numerator": 100,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.coordination_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0.004362240446693422
+        },
+        {
+          "caveat": "Fixed Level 3 on the Adaptive v3 suite. Its critical path is a separate software figure and is not used as this component's numerator.",
+          "denominator": 162696,
+          "formula": "(fixed_level_3.verified_useful_outcomes - fixed_level_1.verified_useful_outcomes) / fixed_level_3.coordination_operations",
+          "id": "adaptive_v3_level3_extra_verified_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 100,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_3.coordination_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0.0006146432610512858
+        },
+        {
+          "caveat": "The 20-task Level 2 fixture. Both columns already agree on every task, so the extra verified count is the difference of those fields. Not the Adaptive v3 suite and not microseconds.",
+          "denominator": 7388,
+          "formula": "(level_2 correctness.reference_output_agreements - one_cell final_pass.reference_output_agreements) / level_2_cluster.coordination_operations",
+          "id": "level2_cluster_extra_verified_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "correctness.reference_output_agreements",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            },
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "comparison.one_cell.final_pass.reference_output_agreements",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            },
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "comparison.level_2_cluster.coordination_operations",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0
+        },
+        {
+          "caveat": "Modeled parallel critical path on the 20-task Level 2 fixture. Not hardware wall time.",
+          "denominator": 7388,
+          "formula": "(one_cell.critical_path_per_cell_operations - level_2_cluster.critical_path_per_cell_operations) / level_2_cluster.coordination_operations",
+          "id": "level2_critical_path_reduction_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 23793,
+          "sources": [
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "comparison.one_cell.critical_path_per_cell_operations",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            },
+            {
+              "body_sha256": "eb6c223f81ade810031df2d919795755a5dbf8072a27f62de8b6e9afb0fb8d80",
+              "path": "fixtures/capability/tetrahedral-cluster-l2-v1.json",
+              "pointer": "comparison.level_2_cluster.critical_path_per_cell_operations",
+              "sha256": "48f773e2917a5d2c3667dbae06d5ee32c3943a44c7c2c79446db506a5c9a5e5a"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "critical-path operations reduced / coordination operation",
+          "value": 3.220492690850027
+        },
+        {
+          "caveat": "The 20-task Level 3 fixture. Critical-path reduction is the next component and is not hardware wall time.",
+          "denominator": 34224,
+          "formula": "(Level 3 reference_output_agreements - Level 1 final_pass.reference_output_agreements) / level_3.coordination_operations",
+          "id": "level3_extra_verified_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "correctness.reference_output_agreements",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            },
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "comparison.level_1.final_pass.reference_output_agreements",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            },
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "comparison.level_3.coordination_operations",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0
+        },
+        {
+          "caveat": "This component uses the 20-task Level 3 fixture only. It is not the Adaptive v3 suite.",
+          "denominator": 34224,
+          "formula": "(level_1.critical_path_operations - level_3.critical_path_per_cell_operations) / level_3.coordination_operations",
+          "id": "level3_critical_path_reduction_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 27513,
+          "sources": [
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "comparison.level_1.critical_path_operations",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            },
+            {
+              "body_sha256": "9ce9b531b6171b90c7f6a85c174341b0dc6eed8ebca913350407f2d480ceceb2",
+              "path": "fixtures/capability/tetrahedral-cluster-l3-v1.json",
+              "pointer": "comparison.level_3.critical_path_per_cell_operations",
+              "sha256": "43a14b2b58ec6f6bb5187489dff9be0905872b3dc28650ca08997eced909fbaf"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "critical-path operations reduced / coordination operation",
+          "value": 0.8039095371669004
+        },
+        {
+          "caveat": "Adaptive v2 continuity column, seeds 53 and 59. Level 3.1 coordination against Fixed Level 1 on that same 20-task list.",
+          "denominator": 16304,
+          "formula": "(continuity.fixed_level_3_1.verified_useful_outcomes - continuity.fixed_level_1.verified_useful_outcomes) / continuity.fixed_level_3_1.coordination_operations",
+          "id": "level31_extra_verified_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 0,
+          "sources": [
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.fixed_level_3_1.verified_useful_outcomes",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            },
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.fixed_level_1.verified_useful_outcomes",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            },
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.fixed_level_3_1.coordination_operations",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "extra verified useful outcomes / coordination operation",
+          "value": 0
+        },
+        {
+          "caveat": "Modeled parallel critical path. Not hardware wall time.",
+          "denominator": 16304,
+          "formula": "(continuity.fixed_level_1.modeled_parallel_critical_path_operations - continuity.fixed_level_3_1.modeled_parallel_critical_path_operations) / continuity.fixed_level_3_1.coordination_operations",
+          "id": "level31_critical_path_reduction_per_coordination_op",
+          "in_primary_value": false,
+          "numerator": 28781,
+          "sources": [
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.fixed_level_1.modeled_parallel_critical_path_operations",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            },
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "continuity.fixed_level_3_1.modeled_parallel_critical_path_operations",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "critical-path operations reduced / coordination operation",
+          "value": 1.7652723258096172
+        }
+      ],
+      "denominator": 39988,
+      "formula": "(fixed_level_2.verified_useful_outcomes - fixed_level_1.verified_useful_outcomes) / fixed_level_2.coordination_operations",
+      "id": "coordination_benefit_per_coordination_cost",
+      "name": "Coordination benefit / coordination cost",
+      "numerator": 96,
+      "sources": [
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "fixed_level_2.verified_useful_outcomes",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        },
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "fixed_level_1.verified_useful_outcomes",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        },
+        {
+          "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+          "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+          "pointer": "fixed_level_2.coordination_operations",
+          "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+        }
+      ],
+      "status": "MEASURED",
+      "unit": "extra verified useful outcomes / coordination operation",
+      "value": 0.0024007202160648195
+    },
+    {
+      "caveat": "No committed fixture records dollars, revenue, or production value. The acquisition gate is LOCKED, 0 of 5. 4D-SCP stays unwired. The components below are software proxies. They are not economic value and they are not hardware-simulation microseconds.",
+      "components": [
+        {
+          "caveat": "Insufficient evidence. The acquisition gate remains locked. No dollar figure is invented.",
+          "denominator": null,
+          "formula": "economic or production value / resources consumed",
+          "id": "economic_or_production_value",
+          "in_primary_value": false,
+          "numerator": null,
+          "sources": [
+            {
+              "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+              "path": "fixtures/capability/tetrahedral-cell-v1.json",
+              "pointer": "acquisition_gate.status_line",
+              "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+            },
+            {
+              "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+              "path": "fixtures/capability/tetrahedral-cell-v1.json",
+              "pointer": "acquisition_gate.met_count",
+              "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+            },
+            {
+              "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+              "path": "fixtures/capability/tetrahedral-cell-v1.json",
+              "pointer": "acquisition_gate.condition_count",
+              "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+            }
+          ],
+          "status": "INSUFFICIENT_EVIDENCE",
+          "unit": "economic value / resources",
+          "value": null
+        },
+        {
+          "caveat": "Software proxy only. Not economic or production value.",
+          "denominator": 184849,
+          "formula": "adaptive_v3.verified_useful_outcomes / adaptive_v3.sequential_total_operations",
+          "id": "software_proxy_adaptive_v3",
+          "in_primary_value": false,
+          "numerator": 196,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "adaptive_v3.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "verified useful outcomes / sequential operation",
+          "value": 0.0010603249138486008
+        },
+        {
+          "caveat": "Software proxy only. Not economic or production value.",
+          "denominator": 122213,
+          "formula": "fixed_level_1.verified_useful_outcomes / fixed_level_1.sequential_total_operations",
+          "id": "software_proxy_adaptive_v3_fixed_level_1",
+          "in_primary_value": false,
+          "numerator": 96,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_1.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "verified useful outcomes / sequential operation",
+          "value": 0.0007855138160424832
+        },
+        {
+          "caveat": "Software proxy only. Not economic or production value.",
+          "denominator": 220424,
+          "formula": "fixed_level_2.verified_useful_outcomes / fixed_level_2.sequential_total_operations",
+          "id": "software_proxy_adaptive_v3_fixed_level_2",
+          "in_primary_value": false,
+          "numerator": 192,
+          "sources": [
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.verified_useful_outcomes",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            },
+            {
+              "body_sha256": "f6d634025eae26885f67dee74d787b09238f154f47d3f36e6f480f9e8349b785",
+              "path": "fixtures/capability/tetrahedral-adaptive-v3.json",
+              "pointer": "fixed_level_2.sequential_total_operations",
+              "sha256": "81df4285abfa6cf7c00fba1b95d118081e97c2e864fe9c723a90192229de0609"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "verified useful outcomes / sequential operation",
+          "value": 0.0008710485246615614
+        },
+        {
+          "caveat": "Software proxy on the Adaptive v2 fresh seeds. Not economic value and not microseconds.",
+          "denominator": 54617,
+          "formula": "fresh.adaptive_v2.verified_useful_outcomes / fresh.adaptive_v2.sequential_total_operations",
+          "id": "software_proxy_adaptive_v2_fresh",
+          "in_primary_value": false,
+          "numerator": 30,
+          "sources": [
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "fresh.adaptive_v2.verified_useful_outcomes",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            },
+            {
+              "body_sha256": "52c8f3a155b1594cabaa09d05154b7098f65e3a9f68224cc0141094d9c274777",
+              "path": "fixtures/capability/tetrahedral-adaptive-v2.json",
+              "pointer": "fresh.adaptive_v2.sequential_total_operations",
+              "sha256": "eb5fb967fe5d7bed68a820e7c1f4e712b1bb26ed670353f6894b5b4959471ec0"
+            }
+          ],
+          "status": "MEASURED",
+          "unit": "verified useful outcomes / sequential operation",
+          "value": 0.0005492795283519783
+        }
+      ],
+      "denominator": null,
+      "formula": "economic or production value / resources consumed",
+      "id": "value_created_per_resources_consumed",
+      "name": "Value created / resources consumed",
+      "numerator": null,
+      "sources": [
+        {
+          "body_sha256": "057b2472b65aa9430535180bafa08ad92dbb197b00efdf6db5457e378f52b528",
+          "path": "fixtures/capability/tetrahedral-cell-v1.json",
+          "pointer": "acquisition_gate",
+          "sha256": "0bac71ea169192931be7e5f04005d24e0d379cff0c07a9bba73bbbfef4a7ee23"
+        }
+      ],
+      "status": "INSUFFICIENT_EVIDENCE",
+      "unit": "economic value / resources",
+      "value": null
+    }
+  ],
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. The file SHA-256 is the SHA-256 of the sealed file and is locked by scripts/check-superlinear-leverage.ts.",
+  "level_4_writes": false,
+  "not_a_tpu_challenge": true,
+  "physical_allocator": false,
+  "physical_fpga_or_chip_validation_claimed": false,
+  "physical_validation": "not yet physically validated",
+  "power": "needs real board",
+  "preregistrationHash": "d28302f41af5f394d0f99827e54988a9aa22c6e8b92df6df2743303ab1431f3c",
+  "preregistration_file_sha256": "ae9f553a4e82f0463a7d58b0a8f8d9eabb8e428117a8e429b6db91ac73b133f2",
+  "preregistration_path": "fixtures/capability/superlinear-leverage-v1-prereg.json",
+  "replay": {
+    "check": "npm run check:superlinear-leverage",
+    "command": "npm run capability:superlinear-leverage",
+    "fixture": "fixtures/capability/superlinear-leverage-v1.json",
+    "preregistration": "fixtures/capability/superlinear-leverage-v1-prereg.json"
+  },
+  "scp_unwired": true,
+  "silicon_speedup_claimed": false,
+  "software_host_timing": {
+    "stored": false
+  },
+  "status": "experimental, software simulation only, not a physical chip, not a challenge to or replacement for Google's TPU",
+  "units_are_not_directly_comparable": true
+}
