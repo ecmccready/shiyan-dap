@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MultiscaleComputeHierarchy } from "@/components/capability/MultiscaleComputeHierarchy";
 import { TetrahedralClusterSection } from "@/components/capability/TetrahedralClusterSection";
+import { GoverningRatiosSection } from "@/components/capability/GoverningRatiosSection";
 import { TetrahedralAdaptiveSection } from "@/components/capability/TetrahedralAdaptiveSection";
 import { TetrahedralEfficiencySection } from "@/components/capability/TetrahedralEfficiencySection";
 import { TetrahedralAdaptiveV3Section } from "@/components/capability/TetrahedralAdaptiveV3Section";
@@ -101,6 +102,7 @@ export default function ComputeProofPage() {
           {" · "}
           <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
         </p>
+        <GoverningRatiosSection variant="note" />
       </section>
 
       <LoopStrip here="silicon" note="The measured proof table on this page is semiconductor and FPGA verification." />
