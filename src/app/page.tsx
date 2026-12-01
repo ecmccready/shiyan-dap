@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
 import SemiconductorDoor from "@/components/SemiconductorDoor";
 import { SiliconRoboticsTransfer } from "@/components/SiliconRoboticsTransfer";
 import SiteHeader from "@/components/SiteHeader";
@@ -19,6 +20,8 @@ export default function HomePage() {
       <SiteHeader brand="Shiyan DAP" section="Compute / Silicon" />
       <main className="mx-auto max-w-5xl min-w-0 space-y-16 px-6 py-8">
         <SemiconductorDoor />
+
+        <VerifiedComputeWin />
 
         <section id="universal-improvement" className="max-w-3xl space-y-3" data-universal-improvement>
           <h2 className="text-xl font-semibold">Universal Improvement Engine</h2>

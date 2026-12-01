@@ -289,6 +289,31 @@ export class TetrahedralCell {
     this.inbox.push(message);
   }
 
+  get countedOperations(): { readonly base: number; readonly verification: number; readonly coordination: number } {
+    return { base: this.ops.base, verification: this.ops.verification, coordination: this.ops.coordination };
+  }
+
+  /**
+   * Replace weights with the mean of four snapshots.
+   * Addition order is the array order. Each add and the division are coordination operations.
+   */
+  adoptMean(group: readonly Weights[], ops: OpCounter): Weights {
+    if (group.length !== 4) throw new Error("a level 2 mean takes four weight snapshots");
+    for (const id of STRATEGY_ORDER) {
+      const row = this.weights[id];
+      for (let k = 0; k < 3; k += 1) {
+        let sum = group[0]![id][k]!;
+        for (let source = 1; source < group.length; source += 1) {
+          ops.coordinate(1);
+          sum += group[source]![id][k]!;
+        }
+        ops.coordinate(1);
+        row[k] = sum / group.length;
+      }
+    }
+    return copyWeights(this.weights);
+  }
+
   /** Do-channel gate. An action commits only when evidence is verified and names that strategy. */
   commit(proposal: ActionProposal, evidence: EvidenceRecord): CommitResult {
     this.ops.verify(1);

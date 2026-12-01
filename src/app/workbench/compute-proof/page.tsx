@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { MultiscaleComputeHierarchy } from "@/components/capability/MultiscaleComputeHierarchy";
+import { TetrahedralClusterSection } from "@/components/capability/TetrahedralClusterSection";
+import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
@@ -57,6 +60,10 @@ export default function ComputeProofPage() {
           <Link href="/" className={linkClass}>Reference card</Link>
         </p>
       </header>
+
+      <VerifiedComputeWin />
+      <MultiscaleComputeHierarchy />
+      <TetrahedralClusterSection />
 
       <section className="space-y-2" data-capability-framework>
         <h2 className="text-xl font-semibold">Capability framework</h2>

@@ -143,6 +143,13 @@ function loadSource(root: string): SourceLoad {
   };
 }
 
+export type HeldOutSource = SourceLoad;
+
+/** Same loader the one-cell benchmark uses. Does not modify the source fixture. */
+export function loadHeldOutSource(root: string): HeldOutSource {
+  return loadSource(root);
+}
+
 function comparability(iverilog: string): string {
   return [
     `The virtual chip figures are hardware-simulation microseconds: ${iverilog} closed-loop host cycles divided by the committed five-seed 45F place-and-route median Fmax.`,

@@ -4,7 +4,7 @@
  * Read-only with respect to the Level 4 plant.
  */
 import { TetrahedralCell, type CellMessage } from "./cell";
-import { NORMALIZED, PAIR_DOT_TARGET, TOLERANCE, VECTOR_IDS, dot, type Vec3, type VectorId } from "./geometry";
+import { NORMALIZED, PAIR_DOT_TARGET, TOLERANCE, VECTOR_IDS, type OpCounter, type Vec3, type VectorId } from "./geometry";
 
 export type Slot = 0 | 1 | 2 | 3;
 
@@ -29,13 +29,29 @@ export class TetrahedralCluster {
     ];
   }
 
-  route(from: Slot, to: Slot, body: string): CellMessage {
+  /**
+   * Send along the edge from one vertex to another.
+   * When `ops` is set, the distinct-vertex check, the 5-operation edge dot,
+   * the child-kind check, and the delivery are coordination operations.
+   * Calls without `ops` do not change the counted totals.
+   */
+  route(from: Slot, to: Slot, body: string, ops?: OpCounter): CellMessage {
+    ops?.coordinate(1);
     if (from === to) throw new Error("a tetrahedral edge connects two distinct vertices");
-    const edge = dot(this.positions[from], this.positions[to]);
+    const origin = this.positions[from];
+    const destination = this.positions[to];
+    ops?.coordinate(5);
+    const edge = origin[0] * destination[0] + origin[1] * destination[1] + origin[2] * destination[2];
     const message: CellMessage = { from, to, body, edge_dot: edge };
+    ops?.coordinate(1);
     const child = this.children[to];
-    if (child instanceof TetrahedralCluster) child.inbox.push(message);
-    else child.receive(message);
+    if (child instanceof TetrahedralCluster) {
+      ops?.coordinate(1);
+      child.inbox.push(message);
+    } else {
+      ops?.coordinate(1);
+      child.receive(message);
+    }
     return message;
   }
 }

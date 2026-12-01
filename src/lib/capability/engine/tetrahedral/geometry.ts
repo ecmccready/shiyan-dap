@@ -42,6 +42,8 @@ export const NORMALIZATION_LABEL = "v_i / ||v_i|| with ||v_i|| = sqrt(3)";
 export class OpCounter {
   base = 0;
   verification = 0;
+  /** Inter-cell routing and coordination. Not part of `base` or `verification`. */
+  coordination = 0;
 
   add(n = 1): void {
     if (!Number.isInteger(n) || n < 0) throw new Error("operation count must be a non-negative integer");
@@ -51,6 +53,11 @@ export class OpCounter {
   verify(n = 1): void {
     if (!Number.isInteger(n) || n < 0) throw new Error("verification count must be a non-negative integer");
     this.verification += n;
+  }
+
+  coordinate(n = 1): void {
+    if (!Number.isInteger(n) || n < 0) throw new Error("coordination count must be a non-negative integer");
+    this.coordination += n;
   }
 }
 
