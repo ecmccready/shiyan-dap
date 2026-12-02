@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TetrahedralClusterSection } from "@/components/capability/TetrahedralClusterSection";
 import { GoverningRatiosSection } from "@/components/capability/GoverningRatiosSection";
+import { BarrierNodeV1Section } from "@/components/capability/BarrierNodeV1Section";
 import { TetrahedralAdaptiveV4Section } from "@/components/capability/TetrahedralAdaptiveV4Section";
 import { TetrahedralAdaptiveSection } from "@/components/capability/TetrahedralAdaptiveSection";
 import { TetrahedralLevel3Section } from "@/components/capability/TetrahedralLevel3Section";
@@ -255,6 +256,7 @@ export default function UniversalImprovementPage() {
         <TetrahedralAdaptiveSection variant="summary" />
         <GoverningRatiosSection />
         <TetrahedralAdaptiveV4Section />
+        <BarrierNodeV1Section />
 
         <footer className="space-y-2 border-t border-zinc-800 pt-6 text-sm text-zinc-400">
           <h2 className="text-base font-semibold text-zinc-200">Boundaries</h2>

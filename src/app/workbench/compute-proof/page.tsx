@@ -5,6 +5,7 @@ import { GoverningRatiosSection } from "@/components/capability/GoverningRatiosS
 import { TetrahedralAdaptiveSection } from "@/components/capability/TetrahedralAdaptiveSection";
 import { TetrahedralEfficiencySection } from "@/components/capability/TetrahedralEfficiencySection";
 import { TetrahedralAdaptiveV3Section } from "@/components/capability/TetrahedralAdaptiveV3Section";
+import { BarrierNodeV1Section } from "@/components/capability/BarrierNodeV1Section";
 import { TetrahedralAdaptiveV4Section } from "@/components/capability/TetrahedralAdaptiveV4Section";
 import { TetrahedralLevel3Section } from "@/components/capability/TetrahedralLevel3Section";
 import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
@@ -75,6 +76,7 @@ export default function ComputeProofPage() {
       <TetrahedralEfficiencySection />
       <TetrahedralAdaptiveV3Section />
       <TetrahedralAdaptiveV4Section variant="note" />
+      <BarrierNodeV1Section variant="note" />
 
       <section className="space-y-2" data-capability-framework>
         <h2 className="text-xl font-semibold">Capability framework</h2>
