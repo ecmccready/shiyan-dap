@@ -1,0 +1,1436 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "cell": {
+    "costs": {
+      "communicationOps": 12,
+      "computeOps": 229,
+      "edgeMessages": 6,
+      "faceOps": 72,
+      "outcomeOps": 21,
+      "vertexOps": 136
+    },
+    "face_steps": 4,
+    "modulus": 65536,
+    "state": "S_i is four integers produced by this task. It is not a running accumulator across tasks.",
+    "vertex_steps": 8
+  },
+  "clinical_claims": false,
+  "cluster_simulated": false,
+  "configurations": [
+    {
+      "barrier": false,
+      "detail": "Full tetrahedral cell compute on every task. No BarrierNode reuse. No 4D-SCP stub.",
+      "id": "baseline",
+      "label": "Baseline",
+      "scpStub": false
+    },
+    {
+      "barrier": true,
+      "detail": "Tetrahedral cell plus BarrierNode v1 causal verified reuse. No 4D-SCP stub.",
+      "id": "barrier",
+      "label": "BarrierNode only",
+      "scpStub": false
+    },
+    {
+      "barrier": false,
+      "detail": "Tetrahedral cell plus the explicitly labeled bit-exact 4D-SCP stub. No BarrierNode.",
+      "id": "scp-stub",
+      "label": "4D-SCP stub only",
+      "scpStub": true
+    },
+    {
+      "barrier": true,
+      "detail": "Tetrahedral cell plus BarrierNode v1 and the explicitly labeled bit-exact 4D-SCP stub.",
+      "id": "integrated",
+      "label": "Integrated",
+      "scpStub": true
+    }
+  ],
+  "cost_rules": {
+    "barrier_loop_ops_per_enabled_task": 46,
+    "bitexact_verify_ops": 5,
+    "computations_avoided": "computationsAvoided counts skipped vertex updates, face updates, and the outcome fold of those updates. It equals the full computeOps of one cell evaluation on a verified reuse hit, and 0 otherwise. Skipped edge traffic is reported as fewer edgeMessages and communicationOps. It is not added into computationsAvoided. A hit is bit-exact with Baseline when the stored state and outcome match the Baseline state and outcome.",
+    "hit_verify_ops": 7,
+    "leverage": "leverageVsBaseline = (verifiedOutcomes_cfg / totalOps_cfg) / (verifiedOutcomes_baseline / totalOps_baseline)",
+    "memory": "Every configuration rejects an unverified probe before the cell runs and retrieves a future probe signature that is never stored. Both must fail closed. BarrierNode configurations may read only a verified record whose source task index is strictly less than the current task. A record is written only after the task matches Baseline bit-exactly and the unverified probe was rejected. Baseline and the 4D-SCP stub configuration do not store and do not reuse.",
+    "probe_verify_ops": 2,
+    "retrieve_ops": 5,
+    "scp_stub": "When the 4D-SCP stub is enabled, the four vertex integers are passed through the labeled delta placeholder and checked bit-exactly. The stub does not skip vertex or face updates. The encoded form is one header plus the base and three deltas, which is more integers than the raw state. No byte, energy, or bandwidth saving is claimed. This placeholder is not the RTL 4D-SCP hardware and it is not wired to a production route.",
+    "scp_stub_ops_per_enabled_task": 19,
+    "store_ops": 11,
+    "total_ops": "totalOps = computeOps + communicationOps + memoryStore + memoryRetrieve + memoryVerify + barrierLoopOps + scpStubOps. edgeMessages is the count of undirected edge exchanges. communicationOps counts the add and the mask inside each exchange. edgeMessages is not added again."
+  },
+  "format": "virtual-silicon-v0-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    810011,
+    810019,
+    810023,
+    660017
+  ],
+  "geometry": {
+    "edges": 6,
+    "edgesList": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "euler": 2,
+    "faces": 4,
+    "facesList": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "vertexNames": [
+      "V_0",
+      "V_1",
+      "V_2",
+      "V_3"
+    ],
+    "vertices": 4
+  },
+  "level4_writes": false,
+  "milestone": "V0",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "cc1e8658d40d4792c8b4cc13077adc1fde1e01166dfe06bc5131fb9bc8967254",
+  "reserved_seed_rule": "A fresh seed is rejected when it occurs anywhere under fixtures/ or scripts/ outside this pre-registration and its result fixture, or when it is one of the seeds already used by an earlier experiment. Those earlier integers are not copied into this document.",
+  "results_forbidden_in_this_file": true,
+  "scp_stub": {
+    "compression_bytes_claimed": false,
+    "encoded_integers": 5,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact lossless delta placeholder",
+    "label": "4D-SCP STUB — bit-exact lossless delta placeholder. This is not the RTL 4D-SCP hardware.",
+    "raw_integers": 4,
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "stream_passes": 4,
+  "tasks": [
+    {
+      "features": [
+        219,
+        170,
+        237,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "pass": 0,
+      "seed": 810011,
+      "signature": "219,170,237,34",
+      "taskId": "v0-p0-s810011-u0",
+      "taskIndex": 0,
+      "unique": 0
+    },
+    {
+      "features": [
+        75,
+        32,
+        161,
+        2
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "pass": 0,
+      "seed": 810011,
+      "signature": "75,32,161,2",
+      "taskId": "v0-p0-s810011-u1",
+      "taskIndex": 1,
+      "unique": 1
+    },
+    {
+      "features": [
+        239,
+        134,
+        35,
+        98
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        2
+      ],
+      "pass": 0,
+      "seed": 810011,
+      "signature": "239,134,35,98",
+      "taskId": "v0-p0-s810011-u2",
+      "taskIndex": 2,
+      "unique": 2
+    },
+    {
+      "features": [
+        125,
+        154,
+        31,
+        164
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        3
+      ],
+      "pass": 0,
+      "seed": 810011,
+      "signature": "125,154,31,164",
+      "taskId": "v0-p0-s810011-u3",
+      "taskIndex": 3,
+      "unique": 3
+    },
+    {
+      "features": [
+        237,
+        162,
+        5,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        4
+      ],
+      "pass": 0,
+      "seed": 810019,
+      "signature": "237,162,5,34",
+      "taskId": "v0-p0-s810019-u0",
+      "taskIndex": 4,
+      "unique": 0
+    },
+    {
+      "features": [
+        29,
+        240,
+        45,
+        6
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        5
+      ],
+      "pass": 0,
+      "seed": 810019,
+      "signature": "29,240,45,6",
+      "taskId": "v0-p0-s810019-u1",
+      "taskIndex": 5,
+      "unique": 1
+    },
+    {
+      "features": [
+        173,
+        4,
+        207,
+        124
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        6
+      ],
+      "pass": 0,
+      "seed": 810019,
+      "signature": "173,4,207,124",
+      "taskId": "v0-p0-s810019-u2",
+      "taskIndex": 6,
+      "unique": 2
+    },
+    {
+      "features": [
+        243,
+        132,
+        75,
+        142
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        7
+      ],
+      "pass": 0,
+      "seed": 810019,
+      "signature": "243,132,75,142",
+      "taskId": "v0-p0-s810019-u3",
+      "taskIndex": 7,
+      "unique": 3
+    },
+    {
+      "features": [
+        223,
+        158,
+        241,
+        136
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        8
+      ],
+      "pass": 0,
+      "seed": 810023,
+      "signature": "223,158,241,136",
+      "taskId": "v0-p0-s810023-u0",
+      "taskIndex": 8,
+      "unique": 0
+    },
+    {
+      "features": [
+        131,
+        48,
+        237,
+        110
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        9
+      ],
+      "pass": 0,
+      "seed": 810023,
+      "signature": "131,48,237,110",
+      "taskId": "v0-p0-s810023-u1",
+      "taskIndex": 9,
+      "unique": 1
+    },
+    {
+      "features": [
+        15,
+        64,
+        145,
+        12
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        10
+      ],
+      "pass": 0,
+      "seed": 810023,
+      "signature": "15,64,145,12",
+      "taskId": "v0-p0-s810023-u2",
+      "taskIndex": 10,
+      "unique": 2
+    },
+    {
+      "features": [
+        29,
+        246,
+        245,
+        108
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        11
+      ],
+      "pass": 0,
+      "seed": 810023,
+      "signature": "29,246,245,108",
+      "taskId": "v0-p0-s810023-u3",
+      "taskIndex": 11,
+      "unique": 3
+    },
+    {
+      "features": [
+        91,
+        238,
+        17,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        12
+      ],
+      "pass": 0,
+      "seed": 660017,
+      "signature": "91,238,17,20",
+      "taskId": "v0-p0-s660017-u0",
+      "taskIndex": 12,
+      "unique": 0
+    },
+    {
+      "features": [
+        225,
+        70,
+        163,
+        18
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        13
+      ],
+      "pass": 0,
+      "seed": 660017,
+      "signature": "225,70,163,18",
+      "taskId": "v0-p0-s660017-u1",
+      "taskIndex": 13,
+      "unique": 1
+    },
+    {
+      "features": [
+        211,
+        32,
+        169,
+        224
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        14
+      ],
+      "pass": 0,
+      "seed": 660017,
+      "signature": "211,32,169,224",
+      "taskId": "v0-p0-s660017-u2",
+      "taskIndex": 14,
+      "unique": 2
+    },
+    {
+      "features": [
+        85,
+        80,
+        215,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        15
+      ],
+      "pass": 0,
+      "seed": 660017,
+      "signature": "85,80,215,20",
+      "taskId": "v0-p0-s660017-u3",
+      "taskIndex": 15,
+      "unique": 3
+    },
+    {
+      "features": [
+        219,
+        170,
+        237,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        16
+      ],
+      "pass": 1,
+      "seed": 810011,
+      "signature": "219,170,237,34",
+      "taskId": "v0-p1-s810011-u0",
+      "taskIndex": 16,
+      "unique": 0
+    },
+    {
+      "features": [
+        75,
+        32,
+        161,
+        2
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        17
+      ],
+      "pass": 1,
+      "seed": 810011,
+      "signature": "75,32,161,2",
+      "taskId": "v0-p1-s810011-u1",
+      "taskIndex": 17,
+      "unique": 1
+    },
+    {
+      "features": [
+        239,
+        134,
+        35,
+        98
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        18
+      ],
+      "pass": 1,
+      "seed": 810011,
+      "signature": "239,134,35,98",
+      "taskId": "v0-p1-s810011-u2",
+      "taskIndex": 18,
+      "unique": 2
+    },
+    {
+      "features": [
+        125,
+        154,
+        31,
+        164
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        19
+      ],
+      "pass": 1,
+      "seed": 810011,
+      "signature": "125,154,31,164",
+      "taskId": "v0-p1-s810011-u3",
+      "taskIndex": 19,
+      "unique": 3
+    },
+    {
+      "features": [
+        237,
+        162,
+        5,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        20
+      ],
+      "pass": 1,
+      "seed": 810019,
+      "signature": "237,162,5,34",
+      "taskId": "v0-p1-s810019-u0",
+      "taskIndex": 20,
+      "unique": 0
+    },
+    {
+      "features": [
+        29,
+        240,
+        45,
+        6
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        21
+      ],
+      "pass": 1,
+      "seed": 810019,
+      "signature": "29,240,45,6",
+      "taskId": "v0-p1-s810019-u1",
+      "taskIndex": 21,
+      "unique": 1
+    },
+    {
+      "features": [
+        173,
+        4,
+        207,
+        124
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        22
+      ],
+      "pass": 1,
+      "seed": 810019,
+      "signature": "173,4,207,124",
+      "taskId": "v0-p1-s810019-u2",
+      "taskIndex": 22,
+      "unique": 2
+    },
+    {
+      "features": [
+        243,
+        132,
+        75,
+        142
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        23
+      ],
+      "pass": 1,
+      "seed": 810019,
+      "signature": "243,132,75,142",
+      "taskId": "v0-p1-s810019-u3",
+      "taskIndex": 23,
+      "unique": 3
+    },
+    {
+      "features": [
+        223,
+        158,
+        241,
+        136
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        24
+      ],
+      "pass": 1,
+      "seed": 810023,
+      "signature": "223,158,241,136",
+      "taskId": "v0-p1-s810023-u0",
+      "taskIndex": 24,
+      "unique": 0
+    },
+    {
+      "features": [
+        131,
+        48,
+        237,
+        110
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        25
+      ],
+      "pass": 1,
+      "seed": 810023,
+      "signature": "131,48,237,110",
+      "taskId": "v0-p1-s810023-u1",
+      "taskIndex": 25,
+      "unique": 1
+    },
+    {
+      "features": [
+        15,
+        64,
+        145,
+        12
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        26
+      ],
+      "pass": 1,
+      "seed": 810023,
+      "signature": "15,64,145,12",
+      "taskId": "v0-p1-s810023-u2",
+      "taskIndex": 26,
+      "unique": 2
+    },
+    {
+      "features": [
+        29,
+        246,
+        245,
+        108
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        27
+      ],
+      "pass": 1,
+      "seed": 810023,
+      "signature": "29,246,245,108",
+      "taskId": "v0-p1-s810023-u3",
+      "taskIndex": 27,
+      "unique": 3
+    },
+    {
+      "features": [
+        91,
+        238,
+        17,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        28
+      ],
+      "pass": 1,
+      "seed": 660017,
+      "signature": "91,238,17,20",
+      "taskId": "v0-p1-s660017-u0",
+      "taskIndex": 28,
+      "unique": 0
+    },
+    {
+      "features": [
+        225,
+        70,
+        163,
+        18
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        29
+      ],
+      "pass": 1,
+      "seed": 660017,
+      "signature": "225,70,163,18",
+      "taskId": "v0-p1-s660017-u1",
+      "taskIndex": 29,
+      "unique": 1
+    },
+    {
+      "features": [
+        211,
+        32,
+        169,
+        224
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        30
+      ],
+      "pass": 1,
+      "seed": 660017,
+      "signature": "211,32,169,224",
+      "taskId": "v0-p1-s660017-u2",
+      "taskIndex": 30,
+      "unique": 2
+    },
+    {
+      "features": [
+        85,
+        80,
+        215,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        31
+      ],
+      "pass": 1,
+      "seed": 660017,
+      "signature": "85,80,215,20",
+      "taskId": "v0-p1-s660017-u3",
+      "taskIndex": 31,
+      "unique": 3
+    },
+    {
+      "features": [
+        219,
+        170,
+        237,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        32
+      ],
+      "pass": 2,
+      "seed": 810011,
+      "signature": "219,170,237,34",
+      "taskId": "v0-p2-s810011-u0",
+      "taskIndex": 32,
+      "unique": 0
+    },
+    {
+      "features": [
+        75,
+        32,
+        161,
+        2
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        33
+      ],
+      "pass": 2,
+      "seed": 810011,
+      "signature": "75,32,161,2",
+      "taskId": "v0-p2-s810011-u1",
+      "taskIndex": 33,
+      "unique": 1
+    },
+    {
+      "features": [
+        239,
+        134,
+        35,
+        98
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        34
+      ],
+      "pass": 2,
+      "seed": 810011,
+      "signature": "239,134,35,98",
+      "taskId": "v0-p2-s810011-u2",
+      "taskIndex": 34,
+      "unique": 2
+    },
+    {
+      "features": [
+        125,
+        154,
+        31,
+        164
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        35
+      ],
+      "pass": 2,
+      "seed": 810011,
+      "signature": "125,154,31,164",
+      "taskId": "v0-p2-s810011-u3",
+      "taskIndex": 35,
+      "unique": 3
+    },
+    {
+      "features": [
+        237,
+        162,
+        5,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        36
+      ],
+      "pass": 2,
+      "seed": 810019,
+      "signature": "237,162,5,34",
+      "taskId": "v0-p2-s810019-u0",
+      "taskIndex": 36,
+      "unique": 0
+    },
+    {
+      "features": [
+        29,
+        240,
+        45,
+        6
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        37
+      ],
+      "pass": 2,
+      "seed": 810019,
+      "signature": "29,240,45,6",
+      "taskId": "v0-p2-s810019-u1",
+      "taskIndex": 37,
+      "unique": 1
+    },
+    {
+      "features": [
+        173,
+        4,
+        207,
+        124
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        38
+      ],
+      "pass": 2,
+      "seed": 810019,
+      "signature": "173,4,207,124",
+      "taskId": "v0-p2-s810019-u2",
+      "taskIndex": 38,
+      "unique": 2
+    },
+    {
+      "features": [
+        243,
+        132,
+        75,
+        142
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        39
+      ],
+      "pass": 2,
+      "seed": 810019,
+      "signature": "243,132,75,142",
+      "taskId": "v0-p2-s810019-u3",
+      "taskIndex": 39,
+      "unique": 3
+    },
+    {
+      "features": [
+        223,
+        158,
+        241,
+        136
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        40
+      ],
+      "pass": 2,
+      "seed": 810023,
+      "signature": "223,158,241,136",
+      "taskId": "v0-p2-s810023-u0",
+      "taskIndex": 40,
+      "unique": 0
+    },
+    {
+      "features": [
+        131,
+        48,
+        237,
+        110
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        41
+      ],
+      "pass": 2,
+      "seed": 810023,
+      "signature": "131,48,237,110",
+      "taskId": "v0-p2-s810023-u1",
+      "taskIndex": 41,
+      "unique": 1
+    },
+    {
+      "features": [
+        15,
+        64,
+        145,
+        12
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        42
+      ],
+      "pass": 2,
+      "seed": 810023,
+      "signature": "15,64,145,12",
+      "taskId": "v0-p2-s810023-u2",
+      "taskIndex": 42,
+      "unique": 2
+    },
+    {
+      "features": [
+        29,
+        246,
+        245,
+        108
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        43
+      ],
+      "pass": 2,
+      "seed": 810023,
+      "signature": "29,246,245,108",
+      "taskId": "v0-p2-s810023-u3",
+      "taskIndex": 43,
+      "unique": 3
+    },
+    {
+      "features": [
+        91,
+        238,
+        17,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        44
+      ],
+      "pass": 2,
+      "seed": 660017,
+      "signature": "91,238,17,20",
+      "taskId": "v0-p2-s660017-u0",
+      "taskIndex": 44,
+      "unique": 0
+    },
+    {
+      "features": [
+        225,
+        70,
+        163,
+        18
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        45
+      ],
+      "pass": 2,
+      "seed": 660017,
+      "signature": "225,70,163,18",
+      "taskId": "v0-p2-s660017-u1",
+      "taskIndex": 45,
+      "unique": 1
+    },
+    {
+      "features": [
+        211,
+        32,
+        169,
+        224
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        46
+      ],
+      "pass": 2,
+      "seed": 660017,
+      "signature": "211,32,169,224",
+      "taskId": "v0-p2-s660017-u2",
+      "taskIndex": 46,
+      "unique": 2
+    },
+    {
+      "features": [
+        85,
+        80,
+        215,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        47
+      ],
+      "pass": 2,
+      "seed": 660017,
+      "signature": "85,80,215,20",
+      "taskId": "v0-p2-s660017-u3",
+      "taskIndex": 47,
+      "unique": 3
+    },
+    {
+      "features": [
+        219,
+        170,
+        237,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        48
+      ],
+      "pass": 3,
+      "seed": 810011,
+      "signature": "219,170,237,34",
+      "taskId": "v0-p3-s810011-u0",
+      "taskIndex": 48,
+      "unique": 0
+    },
+    {
+      "features": [
+        75,
+        32,
+        161,
+        2
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        49
+      ],
+      "pass": 3,
+      "seed": 810011,
+      "signature": "75,32,161,2",
+      "taskId": "v0-p3-s810011-u1",
+      "taskIndex": 49,
+      "unique": 1
+    },
+    {
+      "features": [
+        239,
+        134,
+        35,
+        98
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        50
+      ],
+      "pass": 3,
+      "seed": 810011,
+      "signature": "239,134,35,98",
+      "taskId": "v0-p3-s810011-u2",
+      "taskIndex": 50,
+      "unique": 2
+    },
+    {
+      "features": [
+        125,
+        154,
+        31,
+        164
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        51
+      ],
+      "pass": 3,
+      "seed": 810011,
+      "signature": "125,154,31,164",
+      "taskId": "v0-p3-s810011-u3",
+      "taskIndex": 51,
+      "unique": 3
+    },
+    {
+      "features": [
+        237,
+        162,
+        5,
+        34
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        52
+      ],
+      "pass": 3,
+      "seed": 810019,
+      "signature": "237,162,5,34",
+      "taskId": "v0-p3-s810019-u0",
+      "taskIndex": 52,
+      "unique": 0
+    },
+    {
+      "features": [
+        29,
+        240,
+        45,
+        6
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        53
+      ],
+      "pass": 3,
+      "seed": 810019,
+      "signature": "29,240,45,6",
+      "taskId": "v0-p3-s810019-u1",
+      "taskIndex": 53,
+      "unique": 1
+    },
+    {
+      "features": [
+        173,
+        4,
+        207,
+        124
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        54
+      ],
+      "pass": 3,
+      "seed": 810019,
+      "signature": "173,4,207,124",
+      "taskId": "v0-p3-s810019-u2",
+      "taskIndex": 54,
+      "unique": 2
+    },
+    {
+      "features": [
+        243,
+        132,
+        75,
+        142
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        55
+      ],
+      "pass": 3,
+      "seed": 810019,
+      "signature": "243,132,75,142",
+      "taskId": "v0-p3-s810019-u3",
+      "taskIndex": 55,
+      "unique": 3
+    },
+    {
+      "features": [
+        223,
+        158,
+        241,
+        136
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        56
+      ],
+      "pass": 3,
+      "seed": 810023,
+      "signature": "223,158,241,136",
+      "taskId": "v0-p3-s810023-u0",
+      "taskIndex": 56,
+      "unique": 0
+    },
+    {
+      "features": [
+        131,
+        48,
+        237,
+        110
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        57
+      ],
+      "pass": 3,
+      "seed": 810023,
+      "signature": "131,48,237,110",
+      "taskId": "v0-p3-s810023-u1",
+      "taskIndex": 57,
+      "unique": 1
+    },
+    {
+      "features": [
+        15,
+        64,
+        145,
+        12
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        58
+      ],
+      "pass": 3,
+      "seed": 810023,
+      "signature": "15,64,145,12",
+      "taskId": "v0-p3-s810023-u2",
+      "taskIndex": 58,
+      "unique": 2
+    },
+    {
+      "features": [
+        29,
+        246,
+        245,
+        108
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        59
+      ],
+      "pass": 3,
+      "seed": 810023,
+      "signature": "29,246,245,108",
+      "taskId": "v0-p3-s810023-u3",
+      "taskIndex": 59,
+      "unique": 3
+    },
+    {
+      "features": [
+        91,
+        238,
+        17,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        60
+      ],
+      "pass": 3,
+      "seed": 660017,
+      "signature": "91,238,17,20",
+      "taskId": "v0-p3-s660017-u0",
+      "taskIndex": 60,
+      "unique": 0
+    },
+    {
+      "features": [
+        225,
+        70,
+        163,
+        18
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        61
+      ],
+      "pass": 3,
+      "seed": 660017,
+      "signature": "225,70,163,18",
+      "taskId": "v0-p3-s660017-u1",
+      "taskIndex": 61,
+      "unique": 1
+    },
+    {
+      "features": [
+        211,
+        32,
+        169,
+        224
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        62
+      ],
+      "pass": 3,
+      "seed": 660017,
+      "signature": "211,32,169,224",
+      "taskId": "v0-p3-s660017-u2",
+      "taskIndex": 62,
+      "unique": 2
+    },
+    {
+      "features": [
+        85,
+        80,
+        215,
+        20
+      ],
+      "futureProbe": [
+        -1,
+        -1,
+        -1,
+        63
+      ],
+      "pass": 3,
+      "seed": 660017,
+      "signature": "85,80,215,20",
+      "taskId": "v0-p3-s660017-u3",
+      "taskIndex": 63,
+      "unique": 3
+    }
+  ],
+  "uniques_per_seed": 4
+}

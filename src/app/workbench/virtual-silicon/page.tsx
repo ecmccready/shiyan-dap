@@ -8,7 +8,7 @@ import SiteHeader from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "AETHEL VIRTUAL SILICON | Shiyan DAP",
   description:
-    "Proposed tetrahedral multiscale computational architecture for Shiyan DAP. Not yet implemented. Not a physical chip. NVIDIA Blackwell is an organizational-principles reference only.",
+    "Proposed tetrahedral multiscale computational architecture for Shiyan DAP. The architecture is not yet implemented. Milestone V0 is a software simulation of one cell. Not a physical chip. NVIDIA Blackwell is an organizational-principles reference only.",
 };
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
@@ -28,6 +28,13 @@ export default function VirtualSiliconPage() {
           >
             PROPOSED / NOT YET IMPLEMENTED
           </p>
+          <p
+            className="inline-flex rounded-full border border-emerald-700 bg-emerald-950 px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-emerald-100"
+            data-v0-status-badge
+          >
+            Milestone V0: IMPLEMENTED — SOFTWARE SIMULATION
+          </p>
+          <p className="text-sm text-zinc-400">Milestones V1–V4 stay PROPOSED / NOT YET IMPLEMENTED.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -74,6 +81,8 @@ export default function VirtualSiliconPage() {
             <Link href="#four-levels" className={linkClass}>Levels</Link>
             {" · "}
             <Link href="#milestones" className={linkClass}>Milestones</Link>
+            {" · "}
+            <Link href="#v0-software-simulation" className={linkClass}>V0 simulation</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
             {" · "}
