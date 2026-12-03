@@ -439,6 +439,71 @@ function V02VerdictBadge({ verdict }: { verdict: V02Verdict }) {
   );
 }
 
+type V03Verdict = "MET" | "NOT MET";
+const V03_VERDICT: V03Verdict = "MET";
+
+const V03_PROXY_FORMULA =
+  "estimatedCostPerVerifiedOutcome = ((totalOps * softwareOpUnitCost) + (memoryOps * memoryOpUnitCost)) / verifiedOutcomes, where memoryOps = memoryStoreOps + memoryRetrieveOps + memoryVerifyOps. softwareOpUnitCost is the frozen integer 1 and memoryOpUnitCost is the frozen integer 2. Both are proxy weights. The label is proxy, not market price. memoryOps are already inside totalOps; the memory term adds the frozen memory weight on those same operations. The numerator is the exact integer (totalOps * softwareOpUnitCost) + (memoryOps * memoryOpUnitCost). The denominator is verifiedOutcomes. estimatedCostPerVerifiedOutcome is that quotient rounded to 12 decimal places.";
+
+const V03_DISCLOSURE =
+  "software simulation + place-and-route estimate only; power needs real board; not a physical chip claim.";
+
+const V03_BINS = [
+  {
+    id: "low",
+    missRate: "16/128",
+    missRateValue: "0.125",
+    leverageGvsB: "1.050649350649",
+    verdict: "MET" as const,
+    residues: "5 / 3 / 4 / 4",
+    arms: [
+      { id: "baseline", label: "Baseline", totalOps: "32896", verified: "128/128", avoided: "0", stub: "0", recovery: "0", faceOps: "9216", cost: "289", fraction: "36992/128" },
+      { id: "B", label: "Arm B", totalOps: "12944", verified: "128/128", avoided: "25648", stub: "0", recovery: "0", faceOps: "1152", cost: "151.125", fraction: "19344/128" },
+      { id: "G", label: "Arm G", totalOps: "12320", verified: "128/128", avoided: "26800", stub: "192", recovery: "336", faceOps: "0", cost: "146.25", fraction: "18720/128" },
+    ],
+  },
+  {
+    id: "medium",
+    missRate: "16/48",
+    missRateValue: "0.333333333333",
+    leverageGvsB: "1.092857142857",
+    verdict: "MET" as const,
+    residues: "5 / 5 / 3 / 3",
+    arms: [
+      { id: "baseline", label: "Baseline", totalOps: "12336", verified: "48/48", avoided: "0", stub: "0", recovery: "0", faceOps: "3456", cost: "289", fraction: "13872/48" },
+      { id: "B", label: "Arm B", totalOps: "7344", verified: "48/48", avoided: "7328", stub: "0", recovery: "0", faceOps: "1152", cost: "206.333333333333", fraction: "9904/48" },
+      { id: "G", label: "Arm G", totalOps: "6720", verified: "48/48", avoided: "8480", stub: "192", recovery: "336", faceOps: "0", cost: "193.333333333333", fraction: "9280/48" },
+    ],
+  },
+  {
+    id: "high",
+    missRate: "16/24",
+    missRateValue: "0.666666666667",
+    leverageGvsB: "1.12380952381",
+    verdict: "MET" as const,
+    residues: "2 / 6 / 4 / 4",
+    arms: [
+      { id: "baseline", label: "Baseline", totalOps: "6168", verified: "24/24", avoided: "0", stub: "0", recovery: "0", faceOps: "1728", cost: "289", fraction: "6936/24" },
+      { id: "B", label: "Arm B", totalOps: "5664", verified: "24/24", avoided: "1832", stub: "0", recovery: "0", faceOps: "1152", cost: "294.666666666667", fraction: "7072/24" },
+      { id: "G", label: "Arm G", totalOps: "5040", verified: "24/24", avoided: "2984", stub: "192", recovery: "336", faceOps: "0", cost: "268.666666666667", fraction: "6448/24" },
+    ],
+  },
+] as const;
+
+function V03VerdictBadge({ verdict }: { verdict: V03Verdict }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : "border-rose-700 bg-rose-950 text-rose-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v03-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
 function TetrahedralDiagram() {
   const vertices = [
     { id: "V1", x: 120, y: 28 },
@@ -1077,6 +1142,112 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.2-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v03-robustness" className="scroll-mt-8 space-y-4" aria-labelledby="v03-heading" data-v03-robustness>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v03-heading" className="text-xl font-semibold">V0.3 — Robustness, Hardware Translation Gate & Economic Proxy</h2>
+          <Mark label="RECORDED — SOFTWARE ROBUSTNESS TEST" />
+          <V03VerdictBadge verdict={V03_VERDICT} />
+        </div>
+        <p className="text-sm font-medium text-amber-200">This is a proposed architecture, not an established performance theorem.</p>
+        <p className="text-sm text-zinc-300">
+          Same face-sum skip-and-recovery rule as V0.2. The cell is the V0 tetrahedral cell. The memory is the V0 causal verified memory.
+          The only changes are the miss rate and the face-sum residue distribution, across three pre-declared bins.
+          Low is 16 misses out of 128 tasks. Medium is 16 misses out of 48 tasks. High is 16 misses out of 24 tasks.
+          Fresh seeds. Baseline, Arm B, and Arm G run in every bin. Arm G beats Arm B on ops per verified outcome in every bin.
+          Milestone V0 stays IMPLEMENTED. The V0.1 coupling test stays NOT MET. The V0.2 skip-and-recovery test stays MET.
+          Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v03-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            On a memory miss the stub counts 12 operations and recovery counts 21 operations. Those operations are inside totalOps.
+            On a memory hit both stay zero. Failing bins: none. The overall verdict is MET only because every bin is MET.
+          </p>
+        </div>
+        <p className="text-sm text-zinc-300" data-v03-proxy-formula>{V03_PROXY_FORMULA}</p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[72rem] text-left text-sm">
+            <caption className="sr-only">V0.3 miss-rate bins for Baseline, Arm B, and Arm G</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Bin</th>
+                <th className="px-3 py-2 font-medium">Miss rate</th>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">computationsAvoided</th>
+                <th className="px-3 py-2 font-medium">leverageGvsB</th>
+                <th className="px-3 py-2 font-medium">Bin result</th>
+                <th className="px-3 py-2 font-medium">Estimated cost / verified outcome (proxy, not market price)</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V03_BINS.map((bin) => bin.arms.map((arm, index) => (
+                <tr key={`${bin.id}-${arm.id}`} className="border-t border-zinc-800 align-top" data-v03-arm={`${bin.id}-${arm.id}`}>
+                  {index === 0 ? <th className="px-3 py-3 font-medium text-zinc-100" rowSpan={3}>{bin.id}</th> : null}
+                  {index === 0 ? <td className="px-3 py-3 font-mono" rowSpan={3}>{bin.missRate}</td> : null}
+                  <th className="px-3 py-3 font-medium text-zinc-100">{arm.label}</th>
+                  <td className="px-3 py-3 font-mono">{arm.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.verified}</td>
+                  <td className="px-3 py-3 font-mono">{arm.avoided}</td>
+                  {index === 0 ? <td className="px-3 py-3 font-mono" rowSpan={3}>{bin.leverageGvsB}</td> : null}
+                  {index === 0 ? <td className="px-3 py-3 font-mono" rowSpan={3}>{bin.verdict}</td> : null}
+                  <td className="px-3 py-3 font-mono">{arm.cost} ({arm.fraction})</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <dl className="grid gap-3 text-sm sm:grid-cols-3">
+          {V03_BINS.map((bin) => (
+            <div key={bin.id} className="rounded-lg border border-zinc-800 p-3" data-v03-residue={bin.id}>
+              <dt className="text-zinc-500">{bin.id} residue histogram</dt>
+              <dd className="mt-1 font-mono text-zinc-200">{bin.residues}</dd>
+              <dd className="mt-1 text-zinc-400">Counts in [0, 16384), [16384, 32768), [32768, 49152), [49152, 65536). Face stub {bin.arms[2].stub}, recovery {bin.arms[2].recovery}, face ops on Arm G {bin.arms[2].faceOps}.</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-sm text-zinc-300" data-v03-interpretation>
+          Every bin verified 100% of its tasks, rejected 100% of unverified probes, and matched Baseline bit for bit.
+          computationsAvoided is higher for Arm G than Arm B in every bin: 26800 &gt; 25648, 8480 &gt; 7328, and 2984 &gt; 1832.
+          leverageGvsB is 1.050649350649, 1.092857142857, and 1.12380952381. The overall sum is 24080 operations for Arm G and 25952 for Arm B across 200 verified outcomes.
+          That aggregate leverage is 1.077740863787 and does not override a bin. Failing bins: none. The verdict is MET.
+          Estimated cost / verified outcome (proxy, not market price) uses frozen weights 1 and 2. It is not a market price.
+        </p>
+        <div
+          className="space-y-2 rounded-xl border border-amber-900/80 bg-amber-950/30 p-4"
+          data-v03-hardware
+          data-v03-lut="328"
+          data-v03-ff="136"
+          data-v03-bram="0"
+          data-v03-fmax="123.31976318359375"
+        >
+          <h3 className="text-base font-semibold text-amber-100">Move 2 — ECP5 place-and-route estimate</h3>
+          <p className="text-sm text-zinc-200">
+            Target LFE5UM-45F, flag --um-45k, package CABGA381, router2, frequency argument 100 MHz.
+            Median of place-and-route seeds 1 through 5 is seed 4.
+            LUT TRELLIS_COMB 328. FF TRELLIS_FF 136. BRAM DP16KD 0. Post-route Fmax 123.31976318359375 MHz.
+          </p>
+          <p className="text-sm text-zinc-300">
+            Tool output: Yosys 0.33 (git sha1 2584903a060); nextpnr-ecp5 0.6-3build5; Icarus Verilog 12.0.
+            RTL simulation compared 129 vectors with the frozen face-sum rule and recorded 0 mismatches.
+          </p>
+          <p className="text-sm font-medium text-amber-100">{V03_DISCLOSURE}</p>
+        </div>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v03-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">3dd98bae1e0a8461534bf6bb1811c6693b6e01339bc622a2688a028aa8d23b92</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">b8345537d0ac6feb3c7a466be5507b2c6687dadbbd13a4087f08d7a2ba45d1fd</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">ac7b096907f1c1c84148d8d94e79cef57e6f71e26e04f3d5274ab6c4d7ea734d</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">93d2bcbdd19aa9b53d628637e244cde613110bca3bc4b69332ba8e2fadc1d2c1</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">1830211, 1830223, 1830253, 1830263, 1830287, 1830307, 1830319, 1830331, 1830337, 1830341, 1830343, 1830347</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.3-benchmark</code>
         </p>
       </section>
 

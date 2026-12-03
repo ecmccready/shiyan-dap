@@ -1,0 +1,76 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "disclosure": "software simulation + place-and-route estimate only; power needs real board; not a physical chip claim.",
+  "format": "virtual-silicon-v0.3-rtl",
+  "gate_status": "MEASURED",
+  "milestone": "V0.3",
+  "physical_chip_claim": false,
+  "place_and_route": {
+    "bram_dp16kd": 0,
+    "chosen_seed": 4,
+    "ff_trellis_ff": 136,
+    "fmax_mhz": 123.31976318359375,
+    "lut_trellis_comb": 328,
+    "seeds": [
+      {
+        "bram_dp16kd": 0,
+        "ff_trellis_ff": 136,
+        "fmax_mhz": 116.75423431396484,
+        "lut_trellis_comb": 328,
+        "seed": 1
+      },
+      {
+        "bram_dp16kd": 0,
+        "ff_trellis_ff": 136,
+        "fmax_mhz": 124.96875762939453,
+        "lut_trellis_comb": 328,
+        "seed": 2
+      },
+      {
+        "bram_dp16kd": 0,
+        "ff_trellis_ff": 136,
+        "fmax_mhz": 126.26262664794922,
+        "lut_trellis_comb": 328,
+        "seed": 3
+      },
+      {
+        "bram_dp16kd": 0,
+        "ff_trellis_ff": 136,
+        "fmax_mhz": 123.31976318359375,
+        "lut_trellis_comb": 328,
+        "seed": 4
+      },
+      {
+        "bram_dp16kd": 0,
+        "ff_trellis_ff": 136,
+        "fmax_mhz": 115.31365203857422,
+        "lut_trellis_comb": 328,
+        "seed": 5
+      }
+    ]
+  },
+  "power": "needs real board",
+  "preregistrationHash": "3dd98bae1e0a8461534bf6bb1811c6693b6e01339bc622a2688a028aa8d23b92",
+  "reason": null,
+  "replay_command": "npm run virtual-silicon:v0.3-benchmark",
+  "rtl_generated": true,
+  "rtl_path": "hw/virtual-silicon-exp/rtl/face_sum_recovery_v03.v",
+  "rtl_simulation": {
+    "mismatches": 0,
+    "vectors": 129
+  },
+  "software_verdict": "MET",
+  "target": {
+    "device": "LFE5UM-45F",
+    "device_flag": "--um-45k",
+    "freq_arg_mhz": 100,
+    "package": "CABGA381",
+    "router": "router2"
+  },
+  "tb_path": "hw/virtual-silicon-exp/tb/tb_face_sum_recovery_v03.v",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "nextpnr_ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.6-3build5)",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  }
+}
