@@ -21,7 +21,7 @@ const TIERS = [
     kicker: "Tier 2",
     name: "Execution and optimization",
     detail: "BarrierNode v1 (bounded execution and reuse) + 4D-SCP (specialized state processing)",
-    note: "BarrierNode v1 and 4D-SCP each have separate software-simulation records. Those records are not measurements of this stack. Integrating them here is proposed. 4D-SCP stays unwired from production routes. The proposed integration is NOT YET IMPLEMENTED.",
+    note: "BarrierNode v1 and 4D-SCP each have separate software-simulation records. Those records are not measurements of this stack. Milestone V0 calls the BarrierNode v1 loop and a 4D-SCP stub inside one software cell. That call is not this tier's production integration. 4D-SCP stays unwired from production routes. The proposed integration is NOT YET IMPLEMENTED.",
     marks: ["SIMULATION ONLY — UNWIRED", "PROPOSED INTEGRATION"],
   },
   {
@@ -29,7 +29,7 @@ const TIERS = [
     kicker: "Tier 3",
     name: "TETRAHEDRAL MULTISCALE FABRIC",
     detail: "Computational cells · clusters · interconnect · hierarchical state",
-    note: "A proposed fabric. No cell, cluster, or interconnect in this stack has been built.",
+    note: "Milestone V0 software simulation of one cell is implemented. The cluster and the interconnect in this stack are NOT YET IMPLEMENTED.",
     marks: ["PROPOSED", "NOT YET IMPLEMENTED"],
   },
   {
@@ -46,7 +46,7 @@ const LEVELS = [
   {
     id: "1",
     name: "Tetrahedral processing cell",
-    detail: "Four vertices, six edges, four faces, local state.",
+    detail: "Four vertices, six edges, four faces, local state. Milestone V0 simulates this cell in software. The level stays proposed as part of the stack.",
   },
   {
     id: "2",
@@ -68,33 +68,117 @@ const LEVELS = [
 const MILESTONES = [
   {
     id: "V0",
-    intent: "Specification and types",
+    intent: "Specification and types, and a tetrahedral cell software simulation",
+    status: "IMPLEMENTED",
     evidence:
-      "A committed specification and types-only descriptors for the cell, the system equation, the four levels, the milestones, and the benchmark plan. No runtime behavior. The types-only module in this repository does not close this milestone.",
+      "A sealed pre-registration, fresh seeds, and a software simulation of one tetrahedral cell across four configurations. Counted software operations only. The 4D-SCP path is a stub, not RTL hardware. No cluster. Power stays needs real board.",
   },
   {
     id: "V1",
     intent: "Cell and cluster software simulation and a pre-registered benchmark",
+    status: "PROPOSED",
     evidence:
-      "A frozen pre-registration, fresh untouched seeds, a software simulation of one cell and one cluster, full cost accounting, and a recorded 100% probe rejection. No such run exists.",
+      "A frozen pre-registration of one cell and one cluster together. Milestone V0 recorded a software simulation of one cell. No cluster simulation exists.",
   },
   {
     id: "V2",
     intent: "RTL generation and cycle-accurate verification",
+    status: "PROPOSED",
     evidence:
       "Generated RTL for this architecture and a cycle-accurate check against a frozen reference. Existing 4D-SCP RTL simulation is a separate research track and is not this milestone.",
   },
   {
     id: "V3",
     intent: "FPGA hardware bring-up and real-board power and timing measurement",
+    status: "PROPOSED",
     evidence:
       "A programmed board, a measured power result, and a measured timing result. Until that measurement exists, power stays needs real board.",
   },
   {
     id: "V4",
     intent: "ASIC design handoff and independent signoff",
+    status: "PROPOSED",
     evidence:
       "A design package handed off for ASIC design and a signoff written by a reviewer who did not author the design. No handoff exists.",
+  },
+] as const;
+
+const V0_ROWS = [
+  {
+    id: "baseline",
+    label: "Baseline",
+    totalOps: 16192,
+    computeOps: 14656,
+    communicationOps: 768,
+    edgeMessages: 384,
+    commPercent: "4.743083",
+    barrierLoopOps: 0,
+    scpStubOps: 0,
+    memoryStore: 0,
+    memoryRetrieve: 320,
+    memoryVerify: 448,
+    computationsAvoided: 0,
+    verified: "64/64",
+    probesRejected: 64,
+    opsPerVerifiedOutcome: "253",
+    leverageVsBaseline: "1",
+  },
+  {
+    id: "barrier",
+    label: "BarrierNode only",
+    totalOps: 8400,
+    computeOps: 3664,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "2.285714",
+    barrierLoopOps: 2944,
+    scpStubOps: 0,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 784,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: 64,
+    opsPerVerifiedOutcome: "131.25",
+    leverageVsBaseline: "1.927619047619",
+  },
+  {
+    id: "scp-stub",
+    label: "4D-SCP stub only",
+    totalOps: 17408,
+    computeOps: 14656,
+    communicationOps: 768,
+    edgeMessages: 384,
+    commPercent: "4.411765",
+    barrierLoopOps: 0,
+    scpStubOps: 1216,
+    memoryStore: 0,
+    memoryRetrieve: 320,
+    memoryVerify: 448,
+    computationsAvoided: 0,
+    verified: "64/64",
+    probesRejected: 64,
+    opsPerVerifiedOutcome: "272",
+    leverageVsBaseline: "0.930147058824",
+  },
+  {
+    id: "integrated",
+    label: "Integrated",
+    totalOps: 9616,
+    computeOps: 3664,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "1.996672",
+    barrierLoopOps: 2944,
+    scpStubOps: 1216,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 784,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: 64,
+    opsPerVerifiedOutcome: "150.25",
+    leverageVsBaseline: "1.683860232945",
   },
 ] as const;
 
@@ -125,13 +209,16 @@ const PRINCIPLES = [
 ] as const;
 
 function Mark({ label }: { label: string }) {
+  const implemented = label.startsWith("IMPLEMENTED");
   const simulation = label.startsWith("SIMULATION");
   const proposed = label.startsWith("PROPOSED");
-  const tone = simulation
-    ? "border-sky-800 bg-sky-950 text-sky-100"
-    : proposed
-      ? "border-amber-700 bg-amber-950 text-amber-100"
-      : "border-zinc-600 bg-zinc-900 text-zinc-200";
+  const tone = implemented
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : simulation
+      ? "border-sky-800 bg-sky-950 text-sky-100"
+      : proposed
+        ? "border-amber-700 bg-amber-950 text-amber-100"
+        : "border-zinc-600 bg-zinc-900 text-zinc-200";
   return (
     <span className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}>
       {label}
@@ -197,7 +284,7 @@ function TetrahedralDiagram() {
   );
 }
 
-/** Presentational proposal. No fixtures, no engine imports, no measured results. */
+/** Presentational page. Milestone V0 numbers are copied from the sealed software-simulation fixture. No engine import. */
 export function VirtualSiliconProposal() {
   return (
     <div className="space-y-10" data-virtual-silicon-proposal>
@@ -206,7 +293,7 @@ export function VirtualSiliconProposal() {
           <h2 id="stack-heading" className="text-xl font-semibold">Proposed technology stack</h2>
           <p className="text-sm text-zinc-400">
             Four tiers, read from orchestration at the top to engineering handoff at the bottom.
-            This is a proposed stack. Nothing in it is implemented as virtual silicon.
+            Milestone V0 simulates one tetrahedral cell in software. The rest of this stack is not implemented as virtual silicon.
           </p>
         </div>
         <ol className="space-y-3">
@@ -306,11 +393,10 @@ export function VirtualSiliconProposal() {
       <section id="milestones" className="scroll-mt-8 space-y-3" aria-labelledby="milestones-heading">
         <div className="flex flex-wrap items-center gap-2">
           <h2 id="milestones-heading" className="text-xl font-semibold">Milestones V0–V4</h2>
-          <ProposedMarks />
         </div>
         <p className="text-sm text-zinc-400">
-          Every milestone is proposed. The evidence column states what would be required.
-          None of that evidence has been produced for this architecture.
+          Milestone V0 is IMPLEMENTED — SOFTWARE SIMULATION of one tetrahedral cell.
+          Milestones V1, V2, V3, and V4 are PROPOSED and NOT YET IMPLEMENTED.
         </p>
         <div className="overflow-x-auto rounded-xl border border-zinc-700">
           <table className="w-full min-w-[40rem] text-left text-sm">
@@ -328,13 +414,121 @@ export function VirtualSiliconProposal() {
                 <tr key={row.id} className="border-t border-zinc-800 align-top" data-milestone={row.id}>
                   <th className="px-3 py-3 font-mono font-medium text-zinc-100">{row.id}</th>
                   <td className="px-3 py-3">{row.intent}</td>
-                  <td className="px-3 py-3"><ProposedMarks /></td>
+                  <td className="px-3 py-3">
+                    {row.status === "IMPLEMENTED" ? <Mark label="IMPLEMENTED — SOFTWARE SIMULATION" /> : <ProposedMarks />}
+                  </td>
                   <td className="px-3 py-3 text-zinc-400">{row.evidence}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="v0-software-simulation" className="scroll-mt-8 space-y-4" aria-labelledby="v0-heading" data-v0-simulation>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v0-heading" className="text-xl font-semibold">Milestone V0 software simulation</h2>
+          <Mark label="IMPLEMENTED — SOFTWARE SIMULATION" />
+        </div>
+        <p className="text-sm font-medium text-amber-200" data-architecture-framing>
+          This is a proposed architecture, not an established performance theorem.
+        </p>
+        <p className="text-sm text-zinc-300">
+          One tetrahedral cell, run in software on a sealed pre-registration. The same 64 tasks run in four configurations.
+          Counts are software operations. There is no physical FPGA result, no ASIC result, and no measured power.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact lossless delta placeholder. This is not the RTL 4D-SCP hardware.
+            4D-SCP stays unwired from production routes. The encoded form is 5 integers and the raw vertex state is 4 integers.
+            The stub adds counted operations and skips no vertex or face update. No byte, energy, or bandwidth saving is claimed.
+          </p>
+        </div>
+        <dl className="grid gap-3 text-sm sm:grid-cols-2">
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Cell geometry</dt>
+            <dd className="mt-1 text-zinc-200">
+              4 vertices (V_0, V_1, V_2, V_3), 6 undirected edges ((0,1), (0,2), (0,3), (1,2), (1,3), (2,3)), and 4 triangular faces ((0,1,2), (0,1,3), (0,2,3), (1,2,3)).
+              Euler characteristic V - E + F = 2.
+            </dd>
+          </div>
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Fresh seeds and suite</dt>
+            <dd className="mt-1 font-mono text-zinc-200">810011, 810019, 810023, 660017</dd>
+            <dd className="mt-1 text-zinc-400">64 tasks. 16 first-seen signatures and 48 repeats. Local state S_i is four integers from the current task. It is not a running accumulator.</dd>
+          </div>
+        </dl>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {V0_ROWS.map((row) => (
+            <article key={row.id} className="space-y-1 rounded-xl border border-zinc-700 p-4" data-v0-summary={row.id}>
+              <h3 className="font-semibold text-zinc-100">{row.label}</h3>
+              <p className="font-mono text-sm">totalOps {row.totalOps}</p>
+              <p className="font-mono text-sm">leverage vs baseline {row.leverageVsBaseline}</p>
+              <p className="text-sm text-zinc-400">
+                compute {row.computeOps} · communication {row.communicationOps} · barrier {row.barrierLoopOps} · stub {row.scpStubOps}
+              </p>
+              <p className="text-sm text-zinc-400">
+                memory {row.memoryStore}/{row.memoryRetrieve}/{row.memoryVerify} · avoided {row.computationsAvoided} · verified {row.verified} · probes rejected {row.probesRejected}/64
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[64rem] text-left text-sm">
+            <caption className="sr-only">Measured software-operation comparison of the four Milestone V0 configurations</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Configuration</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Leverage vs baseline</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">Probes rejected</th>
+                <th className="px-3 py-2 font-medium">Compute</th>
+                <th className="px-3 py-2 font-medium">Communication</th>
+                <th className="px-3 py-2 font-medium">Barrier loop</th>
+                <th className="px-3 py-2 font-medium">4D-SCP stub</th>
+                <th className="px-3 py-2 font-medium">Memory store / retrieve / verify</th>
+                <th className="px-3 py-2 font-medium">Avoided</th>
+                <th className="px-3 py-2 font-medium">Ops / verified</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V0_ROWS.map((row) => (
+                <tr key={row.id} className="border-t border-zinc-800 align-top" data-v0-config={row.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{row.label}</th>
+                  <td className="px-3 py-3 font-mono">{row.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.leverageVsBaseline}</td>
+                  <td className="px-3 py-3 font-mono">{row.verified}</td>
+                  <td className="px-3 py-3 font-mono">{row.probesRejected}/64</td>
+                  <td className="px-3 py-3 font-mono">{row.computeOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.communicationOps} ops · {row.edgeMessages} messages · {row.commPercent}%</td>
+                  <td className="px-3 py-3 font-mono">{row.barrierLoopOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.scpStubOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.memoryStore} / {row.memoryRetrieve} / {row.memoryVerify}</td>
+                  <td className="px-3 py-3 font-mono">{row.computationsAvoided}</td>
+                  <td className="px-3 py-3 font-mono">{row.opsPerVerifiedOutcome}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-400">
+          Every configuration verified 64 of 64 tasks and matched Baseline bit-exactly. Every unverified probe was rejected: 64 of 64 in each configuration.
+          BarrierNode only reuses 48 repeated signatures, so its counted-operation leverage versus Baseline is 1.927619047619.
+          The 4D-SCP stub only configuration avoids 0 computations. Its leverage versus Baseline is 0.930147058824 because the stub adds operations.
+          Integrated leverage versus Baseline is 1.683860232945. These ratios are counted software operations. They are not a device speedup.
+        </p>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300">
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">cc1e8658d40d4792c8b4cc13077adc1fde1e01166dfe06bc5131fb9bc8967254</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">20dd0ee48eadce8199178082a308c657376e8758f5df0d287a174f638e371981</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">333eb16c69f18f33bd0df9f165e99756484184e7e6e0e1bf1b514079a4b54e2f</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">bf6fdca11b2e418d3bb7701548a72e3620f6d331cd19854b5041250ef3ec7fb2</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0-benchmark</code>
+        </p>
       </section>
 
       <section id="first-benchmark-plan" className="scroll-mt-8 space-y-3" aria-labelledby="benchmark-heading" data-benchmark-plan>
@@ -344,9 +538,10 @@ export function VirtualSiliconProposal() {
           <Mark label="NOT YET IMPLEMENTED" />
         </div>
         <p className="text-sm text-zinc-300">
-          Four proposed configurations. Pre-registration, fresh untouched seeds, full cost accounting, and 100% probe rejection are required before any run.
+          Four proposed configurations for the full stack. Pre-registration, fresh untouched seeds, full cost accounting, and 100% probe rejection are required before any run.
+          The Milestone V0 cell simulation above is not this plan.
         </p>
-        <p className="text-sm font-medium text-amber-200">Zero runs have been executed yet.</p>
+        <p className="text-sm font-medium text-amber-200">Zero runs of this full-stack plan have been executed yet.</p>
         <ol className="list-decimal space-y-3 pl-5">
           {CONFIGURATIONS.map((row) => (
             <li key={row.name} className="space-y-1">
@@ -366,6 +561,7 @@ export function VirtualSiliconProposal() {
         <p className="text-sm text-zinc-300">
           Adaptive v4, BarrierNode v1, and 4D-SCP RTL simulation have committed software-simulation records on the pages below.
           Those records are not measurements of Aethel Virtual Silicon.
+          The Milestone V0 table on this page is a separate software cell simulation. It does not replace those records.
           This page does not restate them and does not treat them as results of the proposed stack.
           No physical FPGA result and no ASIC result is claimed here.
         </p>

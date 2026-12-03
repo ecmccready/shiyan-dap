@@ -127,7 +127,24 @@ const configurations = [
 check("four benchmark configurations are listed", configurations.every((name) => componentText.includes(name)));
 check("full stack formula is the proposed configuration", componentText.includes(STACK));
 check("benchmark is labeled proposed and not yet run", componentText.includes("PROPOSED — NOT YET RUN"));
-check("benchmark states that zero runs have been executed", componentText.includes("Zero runs have been executed yet."));
+check("full-stack benchmark plan states that zero runs of that plan have been executed",
+  componentText.includes("Zero runs of this full-stack plan have been executed yet."));
+check("V0 software simulation is marked implemented",
+  componentText.includes("IMPLEMENTED — SOFTWARE SIMULATION")
+  && componentText.includes('id: "V0"')
+  && componentText.includes('status: "IMPLEMENTED"')
+  && componentText.includes("4D-SCP STUB")
+  && componentText.includes("not the RTL 4D-SCP hardware")
+  && componentText.includes("V - E + F = 2"));
+for (const id of ["V1", "V2", "V3", "V4"]) {
+  const start = componentText.indexOf(`id: "${id}"`);
+  const next = id === "V4"
+    ? componentText.indexOf("const CONFIGURATIONS", start)
+    : componentText.indexOf(`id: "V${Number(id.slice(1)) + 1}"`, start + 4);
+  const block = start >= 0 && next > start ? componentText.slice(start, next) : "";
+  check(`milestone ${id} stays proposed and not yet implemented`,
+    block.includes('status: "PROPOSED"') && !block.includes("IMPLEMENTED"));
+}
 check("benchmark requires pre-registration, fresh seeds, full cost, and probe rejection",
   componentText.includes("Pre-registration, fresh untouched seeds, full cost accounting, and 100% probe rejection are required before any run."));
 

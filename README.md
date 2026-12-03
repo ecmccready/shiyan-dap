@@ -76,11 +76,11 @@ The project distinguishes implemented production capabilities from research prot
 
 ## Aethel Virtual Silicon
 
-**Status: proposed architecture, not yet implemented.**
+**Status: proposed architecture, not yet implemented.** Milestone V0 is a software simulation of one tetrahedral cell. The 4D-SCP path in that simulation is an explicitly labeled stub, not the RTL 4D-SCP hardware. Milestones V1 through V4 are not yet implemented.
 
 [Aethel Virtual Silicon](/workbench/virtual-silicon) is a proposed tetrahedral multiscale computational architecture for Shiyan DAP. The live page is [https://shiyan-dap.vercel.app/workbench/virtual-silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
 
-The proposal combines Aethel Node orchestration, BarrierNode v1 bounded execution, 4D-SCP specialized state processing, and a four-vertex, six-edge tetrahedral topology. The integrated stack has not been built. No benchmark of that stack has been run. It is an experimental software architecture proposal, not a physical chip. Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. 4D-SCP stays unwired. No PHI. No clinical claims. Proposed Level 4 on that page is Aethel Node orchestration. It does not replace the Level 4 plant.
+The proposal combines Aethel Node orchestration, BarrierNode v1 bounded execution, 4D-SCP specialized state processing, and a four-vertex, six-edge tetrahedral topology. The integrated stack has not been built. No benchmark of that stack has been run. Milestone V0 is a separate software simulation of one cell (`npm run virtual-silicon:v0-benchmark`). It is not a benchmark of the integrated stack. It is an experimental software architecture proposal, not a physical chip. Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. 4D-SCP stays unwired. No PHI. No clinical claims. Proposed Level 4 on that page is Aethel Node orchestration. It does not replace the Level 4 plant.
 
 > This is a proposed architecture, not an established performance theorem.
 
