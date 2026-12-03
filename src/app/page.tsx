@@ -23,6 +23,21 @@ export default function HomePage() {
 
         <VerifiedComputeWin />
 
+        <section id="aethel-virtual-silicon" className="max-w-3xl space-y-3" data-virtual-silicon>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-xl font-semibold">Aethel Virtual Silicon</h2>
+            <p className="rounded bg-amber-900 px-2 py-1 text-xs font-semibold text-amber-100">PROPOSED / NOT YET IMPLEMENTED</p>
+          </div>
+          <p className="text-sm text-zinc-300">
+            Tetrahedral Multiscale Computational Architecture. A proposed evolutionary development. Not yet implemented. Not a physical chip.
+          </p>
+          <p className="text-sm">
+            <Link href="/workbench/virtual-silicon" className="text-emerald-400 underline">
+              Aethel Virtual Silicon
+            </Link>
+          </p>
+        </section>
+
         <section id="universal-improvement" className="max-w-3xl space-y-3" data-universal-improvement>
           <h2 className="text-xl font-semibold">Universal Improvement Engine</h2>
           <p className="text-sm text-zinc-300">

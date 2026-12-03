@@ -492,6 +492,19 @@ npx tsx scripts/check-scp-all.ts   # hardware track (unwired)
         </div>
       </section>
 
+      <section className="space-y-2 rounded-lg border border-amber-900/70 p-5" data-virtual-silicon>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-xl font-semibold">Aethel Virtual Silicon</h2>
+          <p className="rounded bg-amber-900 px-2 py-1 text-xs font-semibold text-amber-100">PROPOSED / NOT YET IMPLEMENTED</p>
+        </div>
+        <p className="text-sm text-zinc-300">
+          A proposed tetrahedral multiscale computational architecture. It is not yet implemented, and it is not a physical chip. Adaptive v4, BarrierNode v1, and 4D-SCP RTL simulation on this page stay separate software-simulation evidence.
+        </p>
+        <p className="text-sm">
+          <Link href="/workbench/virtual-silicon" className={linkClass}>Aethel Virtual Silicon</Link>
+        </p>
+      </section>
+
       <LicensingNotice showTrajectory />
 
       <footer className="text-xs text-zinc-500">

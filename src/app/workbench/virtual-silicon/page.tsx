@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { VirtualSiliconProposal } from "@/components/capability/VirtualSiliconProposal";
+import LicensingNotice from "@/components/LicensingNotice";
+import { WiringStatus } from "@/components/ProofToPilot";
+import SiteHeader from "@/components/SiteHeader";
+
+export const metadata: Metadata = {
+  title: "AETHEL VIRTUAL SILICON | Shiyan DAP",
+  description:
+    "Proposed tetrahedral multiscale computational architecture for Shiyan DAP. Not yet implemented. Not a physical chip. NVIDIA Blackwell is an organizational-principles reference only.",
+};
+
+const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
+
+const BLACKWELL =
+  "NVIDIA Blackwell is an architectural reference for organizational principles only: dual-die coordination, specialized engines, high-speed interconnect, and reliability. This proposal is not a copy of the physical layout. It is not a physical chip. It does not compete with or replace NVIDIA Blackwell or Google's TPU.";
+
+export default function VirtualSiliconPage() {
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <SiteHeader brand="Shiyan DAP" section="Aethel Virtual Silicon" />
+      <main className="mx-auto max-w-5xl min-w-0 space-y-10 px-6 py-8" data-virtual-silicon>
+        <header className="space-y-5">
+          <p
+            className="inline-flex rounded-full border border-amber-600 bg-amber-950 px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-amber-100"
+            data-status-badge
+          >
+            PROPOSED / NOT YET IMPLEMENTED
+          </p>
+          <div className="space-y-2">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
+            <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
+            <p className="max-w-3xl text-zinc-300">
+              An evolutionary Shiyan DAP development combining autonomous orchestration, bounded computation, specialized state processing and a four-vertex/six-edge computational topology.
+            </p>
+          </div>
+          <dl className="grid gap-3 text-sm sm:grid-cols-3">
+            <div className="rounded-lg border border-zinc-800 p-3">
+              <dt className="text-zinc-500">Original architecture</dt>
+              <dd className="mt-1 text-zinc-200">BarrierNode v1 + 4D-SCP + tetrahedral topology. The combination is proposed.</dd>
+            </div>
+            <div className="rounded-lg border border-zinc-800 p-3">
+              <dt className="text-zinc-500">Development environment</dt>
+              <dd className="mt-1 text-zinc-200">Shiyan DAP</dd>
+            </div>
+            <div className="rounded-lg border border-zinc-800 p-3">
+              <dt className="text-zinc-500">Intelligence and orchestration</dt>
+              <dd className="mt-1 text-zinc-200">Aethel Node. Proposed. Not yet implemented.</dd>
+            </div>
+          </dl>
+          <p className="text-sm font-medium text-amber-200" data-architecture-framing>
+            This is a proposed architecture, not an established performance theorem.
+          </p>
+          <section className="space-y-2 rounded-xl border border-amber-900/80 bg-amber-950/30 p-4" data-boundary-notice>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-200">Boundary</h2>
+            <p className="text-sm text-zinc-200">
+              Experimental software architecture proposal only. Not a physical chip.
+              Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5.
+              4D-SCP stays unwired. No PHI. No clinical claims.
+              Proposed Level 4 on this page is Aethel Node orchestration. It does not replace the Level 4 plant.
+              This page does not write into Level 4.
+            </p>
+          </section>
+          <section className="space-y-2 rounded-xl border border-zinc-700 p-4" data-blackwell-disclaimer>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-300">Architectural reference</h2>
+            <p className="text-sm text-zinc-300">{BLACKWELL}</p>
+          </section>
+          <p className="text-sm">
+            <Link href="#proposed-stack" className={linkClass}>Stack</Link>
+            {" · "}
+            <Link href="#mathematical-framing" className={linkClass}>Framing</Link>
+            {" · "}
+            <Link href="#four-levels" className={linkClass}>Levels</Link>
+            {" · "}
+            <Link href="#milestones" className={linkClass}>Milestones</Link>
+            {" · "}
+            <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
+            {" · "}
+            <Link href="/workbench/compute-proof" className={linkClass}>Computational Improvement Proof</Link>
+            {" · "}
+            <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
+          </p>
+        </header>
+
+        <VirtualSiliconProposal />
+
+        <WiringStatus />
+        <LicensingNotice />
+
+        <footer className="text-xs text-zinc-500">
+          Boundaries: experimental software architecture proposal only · not a physical chip · power needs real board · acquisition gate LOCKED, 0 of 5 · 4D-SCP unwired · no PHI · no clinical claims · Level 4 plant unmodified.
+        </footer>
+      </main>
+    </div>
+  );
+}
