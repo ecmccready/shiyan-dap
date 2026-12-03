@@ -208,6 +208,99 @@ const PRINCIPLES = [
   ["Reliability", "A principle that a result is accepted only after a check. No reliability result has been measured for this stack."],
 ] as const;
 
+const V01_VERDICT = "NOT MET" as const;
+
+const V01_ROWS = [
+  {
+    id: "baseline",
+    label: "Baseline",
+    role: "Bit-exact reference",
+    totalOps: 16192,
+    computeOps: 14656,
+    communicationOps: 768,
+    edgeMessages: 384,
+    commPercent: "4.743083",
+    barrierLoopOps: 0,
+    scpStubOps: 0,
+    stubOnReused: 0,
+    stubOnComputed: 0,
+    memoryStore: 0,
+    memoryRetrieve: 320,
+    memoryVerify: 448,
+    computationsAvoided: 0,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "253",
+  },
+  {
+    id: "B",
+    label: "Arm B — BarrierNode only",
+    role: "No 4D-SCP stub",
+    totalOps: 8400,
+    computeOps: 3664,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "2.285714",
+    barrierLoopOps: 2944,
+    scpStubOps: 0,
+    stubOnReused: 0,
+    stubOnComputed: 0,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 784,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "131.25",
+  },
+  {
+    id: "D",
+    label: "Arm D — Integrated",
+    role: "4D-SCP stub on every task",
+    totalOps: 9616,
+    computeOps: 3664,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "1.996672",
+    barrierLoopOps: 2944,
+    scpStubOps: 1216,
+    stubOnReused: 912,
+    stubOnComputed: 304,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 784,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "150.25",
+  },
+  {
+    id: "F",
+    label: "Arm F — Tight-coupled Integrated",
+    role: "4D-SCP stub on newly computed tasks only",
+    totalOps: 8704,
+    computeOps: 3664,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "2.205882",
+    barrierLoopOps: 2944,
+    scpStubOps: 304,
+    stubOnReused: 0,
+    stubOnComputed: 304,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 784,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "136",
+  },
+] as const;
+
 function Mark({ label }: { label: string }) {
   const implemented = label.startsWith("IMPLEMENTED");
   const simulation = label.startsWith("SIMULATION");
@@ -231,6 +324,17 @@ function ProposedMarks() {
     <span className="inline-flex flex-wrap gap-1">
       <Mark label="PROPOSED" />
       <Mark label="NOT YET IMPLEMENTED" />
+    </span>
+  );
+}
+
+function VerdictBadge({ verdict }: { verdict: typeof V01_VERDICT }) {
+  return (
+    <span
+      className="inline-flex whitespace-nowrap rounded-full border border-rose-700 bg-rose-950 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-rose-100"
+      data-v01-verdict={verdict}
+    >
+      {verdict}
     </span>
   );
 }
@@ -528,6 +632,149 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v01-coupling-test" className="scroll-mt-8 space-y-4" aria-labelledby="v01-heading" data-v01-coupling>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v01-heading" className="text-xl font-semibold">V0.1 — 4D-SCP Stub + BarrierNode Coupling Test</h2>
+          <Mark label="RECORDED — SOFTWARE COUPLING TEST" />
+          <VerdictBadge verdict={V01_VERDICT} />
+        </div>
+        <p className="text-sm font-medium text-amber-200" data-architecture-framing>
+          This is a proposed architecture, not an established performance theorem.
+        </p>
+        <p className="text-sm text-zinc-300">
+          Same tetrahedral cell and the same BarrierNode causal verified-experience path as Milestone V0.
+          Fresh seeds. 64 tasks: 16 newly computed signatures and 48 repeats.
+          Arm B is BarrierNode only. Arm D applies the 4D-SCP STUB on every task.
+          Arm F applies that stub only to newly computed state and never applies it to state reused from verified memory.
+          Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v01-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact lossless delta placeholder. This is not the RTL 4D-SCP hardware.
+            4D-SCP stays unwired from production routes. The encoded form is 5 integers and the raw vertex state is 4 integers.
+            On a task where it runs, the stub adds 19 counted operations and skips no vertex or face update.
+            Arm F runs it on 16 memory misses (304 stub operations) and on 0 memory hits.
+            No byte, energy, or bandwidth saving is claimed.
+          </p>
+        </div>
+        <dl className="grid gap-3 text-sm sm:grid-cols-2">
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Cell geometry</dt>
+            <dd className="mt-1 text-zinc-200">
+              4 vertices, 6 undirected edges, 4 faces. Euler characteristic V - E + F = 2.
+            </dd>
+          </div>
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Fresh seeds and suite</dt>
+            <dd className="mt-1 font-mono text-zinc-200">410027, 410039, 410047, 410059</dd>
+            <dd className="mt-1 text-zinc-400">64 tasks. 16 first-seen signatures and 48 repeats. Counts are software operations.</dd>
+          </div>
+        </dl>
+        <div className="grid gap-3 lg:grid-cols-3">
+          {V01_ROWS.filter((row) => row.id !== "baseline").map((row) => (
+            <article key={row.id} className="space-y-1 rounded-xl border border-zinc-700 p-4" data-v01-summary={row.id}>
+              <h3 className="font-semibold text-zinc-100">{row.label}</h3>
+              <p className="text-sm text-zinc-400">{row.role}</p>
+              <p className="font-mono text-sm">totalOps {row.totalOps}</p>
+              <p className="font-mono text-sm">ops / verified {row.opsPerVerifiedOutcome}</p>
+              <p className="text-sm text-zinc-400">
+                stub {row.scpStubOps} · reused tasks {row.stubOnReused} · newly computed {row.stubOnComputed} · avoided {row.computationsAvoided}
+              </p>
+              <p className="text-sm text-zinc-400">
+                verified {row.verified} · probes rejected {row.probesRejected} · bit-exact {row.bitExact}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-rose-900/80 bg-rose-950/30 p-4" data-v01-leverage="F-vs-B">
+            <p className="text-sm text-zinc-400">leverageFvsB</p>
+            <p className="mt-1 font-mono text-lg text-zinc-100">0.965073529412</p>
+            <p className="mt-2 text-sm text-zinc-300">
+              (verified_F / totalOps_F) / (verified_B / totalOps_B) = (64 / 8704) / (64 / 8400).
+              Integer test: 64 × 8400 = 537600 and 64 × 8704 = 557056. 537600 is not greater than 557056.
+            </p>
+          </div>
+          <div className="rounded-xl border border-zinc-700 p-4" data-v01-leverage="F-vs-D">
+            <p className="text-sm text-zinc-400">leverageFvsD</p>
+            <p className="mt-1 font-mono text-lg text-zinc-100">1.104779411765</p>
+            <p className="mt-2 text-sm text-zinc-300">
+              (verified_F / totalOps_F) / (verified_D / totalOps_D) = (64 / 8704) / (64 / 9616).
+              Integer test: 64 × 9616 = 615424 and 64 × 8704 = 557056. 615424 is greater than 557056.
+              Secondary diagnostic only.
+            </p>
+          </div>
+        </div>
+        <p className="text-sm text-zinc-300">
+          Pre-registered verdicts are MET, NOT MET, and INSUFFICIENT_EVIDENCE.
+          MET requires leverageFvsB &gt; 1.0 with 100% verified outcomes, 100% probe rejection, 100% bit-exact matches versus Baseline, and every cost counted.
+          This run is <VerdictBadge verdict={V01_VERDICT} />.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[72rem] text-left text-sm">
+            <caption className="sr-only">Arm B, Arm D, and Arm F counted-operation comparison for the V0.1 coupling test</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / verified</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">Probes rejected</th>
+                <th className="px-3 py-2 font-medium">Bit-exact</th>
+                <th className="px-3 py-2 font-medium">Compute</th>
+                <th className="px-3 py-2 font-medium">Communication</th>
+                <th className="px-3 py-2 font-medium">Barrier loop</th>
+                <th className="px-3 py-2 font-medium">4D-SCP stub</th>
+                <th className="px-3 py-2 font-medium">Stub on reused / newly computed</th>
+                <th className="px-3 py-2 font-medium">Memory store / retrieve / verify</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V01_ROWS.map((row) => (
+                <tr key={row.id} className="border-t border-zinc-800 align-top" data-v01-arm={row.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{row.label}</th>
+                  <td className="px-3 py-3 font-mono">{row.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.opsPerVerifiedOutcome}</td>
+                  <td className="px-3 py-3 font-mono">{row.verified}</td>
+                  <td className="px-3 py-3 font-mono">{row.probesRejected}</td>
+                  <td className="px-3 py-3 font-mono">{row.bitExact}</td>
+                  <td className="px-3 py-3 font-mono">{row.computeOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.communicationOps} ops · {row.edgeMessages} messages · {row.commPercent}%</td>
+                  <td className="px-3 py-3 font-mono">{row.barrierLoopOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.scpStubOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.stubOnReused} / {row.stubOnComputed}</td>
+                  <td className="px-3 py-3 font-mono">{row.memoryStore} / {row.memoryRetrieve} / {row.memoryVerify}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300" data-v01-interpretation>
+          Arm F counts 8704 operations for 64 verified outcomes (136 per verified outcome).
+          Arm B counts 8400 operations for the same 64 verified outcomes (131.25 per verified outcome).
+          Arm F applies the 4D-SCP STUB on 16 newly computed tasks, which is 304 stub operations, and records 0 stub operations on 48 reused tasks.
+          Arm B records 0 stub operations. Compute, communication, memory, barrier, and edge-message counts are the same on Arm F and Arm B: 8400 non-stub operations.
+          The additional 304 operations are the stub round trips on memory misses. They do not remove any other counted operation.
+          Correctness holds on every arm: 64/64 verified, 64/64 unverified probes rejected, and 64/64 bit-exact versus Baseline.
+          The success condition also requires leverageFvsB &gt; 1.0. The measured leverageFvsB is 0.965073529412. The verdict is NOT MET.
+          Arm D counts 9616 operations (150.25 per verified outcome) because the stub runs on every task, including 912 stub operations on reused tasks.
+          leverageFvsD is 1.104779411765, so tight coupling uses fewer counted operations per verified outcome than the unconditional stub.
+          That comparison is a secondary diagnostic and is not the success condition.
+          These ratios are counted software operations. They are not a device speedup.
+        </p>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300">
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">6c0a99285ca21ac01aff1e2ff4476ce8c6d3ceddaf8ebb18fb554e1f1d4447b2</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">18720498ba0cbb740f25a660caece7738a42e32f044f925ec4ef838ddc736c04</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">b040838e160454196475f93856e577286470b9444c7985dffa0c9dc1311b33a9</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">7bf570f4b885d851b1bdfff89e6dc89350b8d5f38501c54c36e7d1c3678b6e4c</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.1-benchmark</code>
         </p>
       </section>
 
