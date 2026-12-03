@@ -301,6 +301,90 @@ const V01_ROWS = [
   },
 ] as const;
 
+type V02Verdict = "MET" | "NOT MET" | "INSUFFICIENT_EVIDENCE";
+const V02_VERDICT: V02Verdict = "MET";
+
+const V02_ROWS = [
+  {
+    id: "baseline",
+    label: "Baseline",
+    role: "Bit-exact reference",
+    totalOps: 16448,
+    computeOps: 14656,
+    vertexOps: 8704,
+    faceOps: 4608,
+    outcomeOps: 1344,
+    communicationOps: 768,
+    edgeMessages: 384,
+    commPercent: "4.669261",
+    barrierLoopOps: 0,
+    scpStubOps: 0,
+    recoveryOps: 0,
+    stubOnReused: 0,
+    recoveryOnReused: 0,
+    memoryStore: 0,
+    memoryRetrieve: 320,
+    memoryVerify: 704,
+    computationsAvoided: 0,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "257",
+  },
+  {
+    id: "B",
+    label: "Arm B — BarrierNode only",
+    role: "No 4D-SCP stub",
+    totalOps: 8464,
+    computeOps: 3664,
+    vertexOps: 2176,
+    faceOps: 1152,
+    outcomeOps: 336,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "2.268431",
+    barrierLoopOps: 2944,
+    scpStubOps: 0,
+    recoveryOps: 0,
+    stubOnReused: 0,
+    recoveryOnReused: 0,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 848,
+    computationsAvoided: 10992,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "132.25",
+  },
+  {
+    id: "G",
+    label: "Arm G — Tight-coupled 4D-SCP STUB",
+    role: "Skip-and-recovery on memory misses only",
+    totalOps: 7840,
+    computeOps: 2512,
+    vertexOps: 2176,
+    faceOps: 0,
+    outcomeOps: 336,
+    communicationOps: 192,
+    edgeMessages: 96,
+    commPercent: "2.44898",
+    barrierLoopOps: 2944,
+    scpStubOps: 192,
+    recoveryOps: 336,
+    stubOnReused: 0,
+    recoveryOnReused: 0,
+    memoryStore: 176,
+    memoryRetrieve: 640,
+    memoryVerify: 848,
+    computationsAvoided: 12144,
+    verified: "64/64",
+    probesRejected: "64/64",
+    bitExact: "64/64",
+    opsPerVerifiedOutcome: "122.5",
+  },
+] as const;
+
 function Mark({ label }: { label: string }) {
   const implemented = label.startsWith("IMPLEMENTED");
   const simulation = label.startsWith("SIMULATION");
@@ -333,6 +417,22 @@ function VerdictBadge({ verdict }: { verdict: typeof V01_VERDICT }) {
     <span
       className="inline-flex whitespace-nowrap rounded-full border border-rose-700 bg-rose-950 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-rose-100"
       data-v01-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
+function V02VerdictBadge({ verdict }: { verdict: V02Verdict }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v02-verdict={verdict}
     >
       {verdict}
     </span>
@@ -775,6 +875,208 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.1-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v02-skip-recovery" className="scroll-mt-8 space-y-4" aria-labelledby="v02-heading" data-v02-coupling>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v02-heading" className="text-xl font-semibold">V0.2 — Bit-Exact Skip-and-Recovery Coupling Test (Arm B vs Arm G)</h2>
+          <Mark label="RECORDED — SOFTWARE SKIP-AND-RECOVERY TEST" />
+          <V02VerdictBadge verdict={V02_VERDICT} />
+        </div>
+        <p className="text-sm font-medium text-amber-200" data-architecture-framing>
+          This is a proposed architecture, not an established performance theorem.
+        </p>
+        <p className="text-sm text-zinc-300">
+          Same tetrahedral cell and the same BarrierNode causal verified-experience path as Milestone V0.
+          Fresh seeds. 64 tasks: 16 memory misses and 48 memory hits.
+          Baseline is the bit-exact reference. Arm B is BarrierNode only, the current best from V0 and V0.1.
+          Arm G is the tight-coupled 4D-SCP STUB. On a memory miss it skips the four face updates and reconstructs those faces from the vertex-sum residue.
+          On a memory hit it performs zero stub operations and zero recovery operations, and reuse matches Arm B.
+          Milestone V0 stays IMPLEMENTED. The V0.1 coupling test stays NOT MET.
+          Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-zinc-700 p-4" data-v02-scope>
+          <p className="text-sm font-semibold text-zinc-100">No horizontal expansion</p>
+          <p className="text-sm text-zinc-300">
+            This record proves only the face-sum skip-and-recovery on memory misses.
+            It adds no architectural level, no cell type, and no memory system.
+            The cell is the V0 tetrahedral cell. The memory is the V0 causal verified memory.
+          </p>
+        </div>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v02-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            4D-SCP stays unwired from production routes. No byte, energy, or bandwidth saving is claimed.
+            The pre-declared skip is every face update: F_012 opposite V_3, F_013 opposite V_2, F_023 opposite V_1, and F_123 opposite V_0.
+            The reference face update adds the three vertex residues four times modulo 65536, which equals 4 times (vertex total minus the opposite vertex) modulo 65536.
+            The compressed form is a header and that vertex-sum residue. Recovery writes each skipped face from that residue.
+            On each memory miss the stub counts 12 operations, recovery counts 21 operations, and 72 face operations are not performed.
+            Those stub and recovery operations are inside totalOps. Arm G runs them on 16 memory misses (192 stub operations and 336 recovery operations) and records 0 stub operations and 0 recovery operations on 48 memory hits.
+          </p>
+        </div>
+        <dl className="grid gap-3 text-sm sm:grid-cols-2">
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Cell geometry</dt>
+            <dd className="mt-1 text-zinc-200">
+              4 vertices, 6 undirected edges, 4 faces. Euler characteristic V - E + F = 2.
+            </dd>
+          </div>
+          <div className="rounded-lg border border-zinc-800 p-3">
+            <dt className="text-zinc-500">Fresh seeds and suite</dt>
+            <dd className="mt-1 font-mono text-zinc-200">910103, 910109, 910127, 910139</dd>
+            <dd className="mt-1 text-zinc-400">64 tasks. 16 first-seen signatures and 48 repeats. Counts are software operations.</dd>
+          </div>
+        </dl>
+        <div className="grid gap-3 lg:grid-cols-3">
+          {V02_ROWS.map((row) => (
+            <article key={row.id} className="space-y-1 rounded-xl border border-zinc-700 p-4" data-v02-summary={row.id}>
+              <h3 className="font-semibold text-zinc-100">{row.label}</h3>
+              <p className="text-sm text-zinc-400">{row.role}</p>
+              <p className="font-mono text-sm">totalOps {row.totalOps}</p>
+              <p className="font-mono text-sm">ops / verified {row.opsPerVerifiedOutcome}</p>
+              <p className="text-sm text-zinc-400">
+                face {row.faceOps} · stub {row.scpStubOps} · recovery {row.recoveryOps} · avoided {row.computationsAvoided}
+              </p>
+              <p className="text-sm text-zinc-400">
+                verified {row.verified} · probes rejected {row.probesRejected} · bit-exact {row.bitExact}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-emerald-900/80 bg-emerald-950/30 p-4" data-v02-leverage="G-vs-B">
+            <p className="text-sm text-zinc-400">leverageGvsB</p>
+            <p className="mt-1 font-mono text-lg text-zinc-100">1.079591836735</p>
+            <p className="mt-2 text-sm text-zinc-300">
+              (verified_G / totalOps_G) / (verified_B / totalOps_B) = (64 / 7840) / (64 / 8464).
+              Integer test: 64 × 8464 = 541696 and 64 × 7840 = 501760. 541696 is greater than 501760.
+            </p>
+          </div>
+          <div className="rounded-xl border border-zinc-700 p-4" data-v02-avoided>
+            <p className="text-sm text-zinc-400">computationsAvoided delta (G − B)</p>
+            <p className="mt-1 font-mono text-lg text-zinc-100">1152</p>
+            <p className="mt-2 text-sm text-zinc-300">
+              Arm G avoided 12144 cell operations. Arm B avoided 10992. The difference is 16 memory misses times 72 skipped face operations.
+              Stub and recovery operations are not counted as computations avoided. They are counted in totalOps.
+            </p>
+          </div>
+        </div>
+        <p className="text-sm text-zinc-300">
+          Pre-registered verdicts are MET, NOT MET, and INSUFFICIENT_EVIDENCE.
+          MET requires leverageGvsB &gt; 1.0, computationsAvoided_G greater than computationsAvoided_B, 100% verified outcomes, 100% probe rejection, 100% bit-exact vertex state, face state, and outcome versus Baseline, and every cost counted.
+          This run is <V02VerdictBadge verdict={V02_VERDICT} />.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[80rem] text-left text-sm">
+            <caption className="sr-only">Baseline, Arm B, and Arm G counted-operation comparison for the V0.2 skip-and-recovery test</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / verified</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">Probes rejected</th>
+                <th className="px-3 py-2 font-medium">Bit-exact</th>
+                <th className="px-3 py-2 font-medium">Compute</th>
+                <th className="px-3 py-2 font-medium">Vertex / face / outcome</th>
+                <th className="px-3 py-2 font-medium">Communication</th>
+                <th className="px-3 py-2 font-medium">Barrier loop</th>
+                <th className="px-3 py-2 font-medium">scpStubOps</th>
+                <th className="px-3 py-2 font-medium">recoveryOps</th>
+                <th className="px-3 py-2 font-medium">Memory store / retrieve / verify</th>
+                <th className="px-3 py-2 font-medium">computationsAvoided</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V02_ROWS.map((row) => (
+                <tr key={row.id} className="border-t border-zinc-800 align-top" data-v02-arm={row.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{row.label}</th>
+                  <td className="px-3 py-3 font-mono">{row.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.opsPerVerifiedOutcome}</td>
+                  <td className="px-3 py-3 font-mono">{row.verified}</td>
+                  <td className="px-3 py-3 font-mono">{row.probesRejected}</td>
+                  <td className="px-3 py-3 font-mono">{row.bitExact}</td>
+                  <td className="px-3 py-3 font-mono">{row.computeOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.vertexOps} / {row.faceOps} / {row.outcomeOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.communicationOps} ops · {row.edgeMessages} messages · {row.commPercent}%</td>
+                  <td className="px-3 py-3 font-mono">{row.barrierLoopOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.scpStubOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.recoveryOps}</td>
+                  <td className="px-3 py-3 font-mono">{row.memoryStore} / {row.memoryRetrieve} / {row.memoryVerify}</td>
+                  <td className="px-3 py-3 font-mono">{row.computationsAvoided}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300" data-v02-interpretation>
+          Arm G counts 7840 operations for 64 verified outcomes (122.5 per verified outcome).
+          Arm B counts 8464 operations for the same 64 verified outcomes (132.25 per verified outcome).
+          Baseline counts 16448 operations (257 per verified outcome).
+          On 16 memory misses Arm G performs 0 face operations, where Arm B performs 1152, and pays 192 stub operations plus 336 recovery operations.
+          The miss total falls by 624, which is 1152 skipped face operations minus 192 stub operations minus 336 recovery operations.
+          Arm G records 0 stub operations and 0 recovery operations on 48 memory hits, and those hits match Arm B on compute, communication, memory, and barrier cost.
+          Vertex state, face state, and outcome match Baseline on every task: 64/64 bit-exact, 64/64 verified, and 64/64 unverified probes rejected.
+          computationsAvoided is 12144 for Arm G and 10992 for Arm B, a difference of 1152.
+          leverageGvsB is 1.079591836735. The integer comparison 541696 &gt; 501760 is true, so leverageGvsB &gt; 1.0.
+          The verdict is MET.
+          These ratios are counted software operations. They are not a device speedup.
+        </p>
+        <div className="space-y-3 rounded-xl border border-zinc-700 p-4" data-v02-software-metrics>
+          <h3 className="text-base font-semibold text-zinc-100">Software-simulation-only metrics</h3>
+          <p className="text-sm text-zinc-400">Software operation counts only. No wall clock. No device energy.</p>
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-zinc-500">Operations saved</dt>
+              <dd className="mt-1 text-zinc-200">computationsAvoided relative to BarrierNode-only (Arm B): 12144 − 10992 = 1152.</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">Execution time</dt>
+              <dd className="mt-1 text-zinc-200">totalOps 16448 / 8464 / 7840. Ops per verified outcome 257 / 132.25 / 122.5. Software op counts only.</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">Memory consumption</dt>
+              <dd className="mt-1 text-zinc-200">Store / retrieve / verify operation counts only. Baseline 0 / 320 / 704. Arm B and Arm G 176 / 640 / 848.</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">Correctness</dt>
+              <dd className="mt-1 text-zinc-200">Verified / total 64/64. Bit-exact vs baseline 64/64. Probes rejected 64/64. On Baseline, Arm B, and Arm G.</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">Cost per verified outcome</dt>
+              <dd className="mt-1 text-zinc-200">Counted ops per verified outcome, including stub and recovery ops: Baseline 257, Arm B 132.25, Arm G 122.5.</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">Energy estimates</dt>
+              <dd className="mt-1 font-mono text-zinc-100">not measured — needs real board</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="space-y-2 rounded-xl border border-amber-900/80 bg-amber-950/30 p-4" data-v02-hardware-gate>
+          <h3 className="text-base font-semibold text-amber-100">Hardware translation gate</h3>
+          <p className="text-sm text-zinc-200">
+            Can the skip-and-recovery rule be expressed as a finite, deterministic RTL fragment? <span className="font-mono">yes</span>.
+          </p>
+          <p className="text-sm text-zinc-300">
+            The datapath is a fixed sequence of 16-bit adds, one subtraction, masks, and a multiply by the constant 4 over exactly four faces, with frozen bounds and no dynamic allocation.
+          </p>
+          <p className="text-sm text-zinc-300">
+            Hardware path verdict: expressible — no RTL emitted. No RTL and no Verilog are in this record.
+            If the answer were no, the hardware path verdict would be INSUFFICIENT_EVIDENCE even when the software metric passes.
+            The software verdict above is not a hardware measurement.
+          </p>
+        </div>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300">
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">410d5bb1437fe8aeca3aed6256aa59f5a8c42eb72f44817f7057c19b9e54adfa</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">601fc771bda7d3a563f41d8fc5f01b73603ea6fcace937e498b131da72568f0e</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">6689b3544dd92daa3829dc590c1db0613e54d298e0d57000a8e8ed7639b4f90c</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">8538beb97802c2323de3dea37e73127f94b8e19430ac0540bf86ab42a17c17cb</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.2-benchmark</code>
         </p>
       </section>
 

@@ -36,6 +36,7 @@ export default function VirtualSiliconPage() {
           </p>
           <p className="text-sm text-zinc-400">Milestones V1–V4 stay PROPOSED / NOT YET IMPLEMENTED.</p>
           <p className="text-sm text-zinc-400">V0.1 records a software coupling test on the V0 cell. It leaves milestones V1–V4 proposed.</p>
+          <p className="text-sm text-zinc-400">V0.2 records a software skip-and-recovery test on the V0 cell. It leaves milestones V1–V4 proposed.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -86,6 +87,8 @@ export default function VirtualSiliconPage() {
             <Link href="#v0-software-simulation" className={linkClass}>V0 simulation</Link>
             {" · "}
             <Link href="#v01-coupling-test" className={linkClass}>V0.1 coupling test</Link>
+            {" · "}
+            <Link href="#v02-skip-recovery" className={linkClass}>V0.2 skip-and-recovery</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
             {" · "}
