@@ -23,7 +23,7 @@ Under that principle, computation should not be repeated when a bounded conditio
 - **Measured outcomes must remain traceable to committed fixtures and reproducible checks.**
 
 ```text
-Aethel Node intelligence layer
+Aethel Node intelligence
 Goal selection · strategy selection · verification · experience reuse
 
                          ↕
@@ -74,6 +74,20 @@ The project distinguishes implemented production capabilities from research prot
 - Demonstration and benchmark data may be synthetic or fixture-based; it is labeled as such.
 - This is not a clinical product, makes no clinical claims, and handles no PHI.
 
+## Aethel Virtual Silicon
+
+**Status: proposed architecture, not yet implemented.**
+
+[Aethel Virtual Silicon](/workbench/virtual-silicon) is a proposed tetrahedral multiscale computational architecture for Shiyan DAP. The live page is [https://shiyan-dap.vercel.app/workbench/virtual-silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
+
+The proposal combines Aethel Node orchestration, BarrierNode v1 bounded execution, 4D-SCP specialized state processing, and a four-vertex, six-edge tetrahedral topology. The integrated stack has not been built. No benchmark of that stack has been run. It is an experimental software architecture proposal, not a physical chip. Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. 4D-SCP stays unwired. No PHI. No clinical claims. Proposed Level 4 on that page is Aethel Node orchestration. It does not replace the Level 4 plant.
+
+> This is a proposed architecture, not an established performance theorem.
+
+NVIDIA Blackwell is an architectural reference for organizational principles only: dual-die coordination, specialized engines, high-speed interconnect, and reliability. This proposal is not a copy of the physical layout. It is not a physical chip. It does not compete with or replace NVIDIA Blackwell or Google's TPU.
+
+Existing Adaptive v4, BarrierNode v1, and 4D-SCP RTL simulation results remain separate software-simulation evidence. They are not results of this proposed virtual-silicon stack.
+
 ## 4D-SCP: readable research summary
 
 **Status: research prototype; unwired from production.** 4D-SCP (Four-Dimensional State Compression Processor) investigates whether changing state representation can be encoded, decoded, and processed efficiently. The work includes an integer software reference model, golden test vectors, Verilog implementations, simulation checks, and FPGA synthesis/place-and-route studies.
@@ -104,6 +118,7 @@ Install dependencies with `npm ci`. Useful checks include:
 npx tsx scripts/check-scp4d-all.ts
 npm run check:universal-improvement
 npm run check:isaaclab-robotics
+npm run check:virtual-silicon
 ```
 
 The SCP suite runs the committed checks and reports failures or drift. A simulator and FPGA tools are needed to reproduce the corresponding hardware-track measurements; without them, checks may validate committed reports rather than rerun hardware simulation or place-and-route.

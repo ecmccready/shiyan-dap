@@ -29,6 +29,7 @@ function isSemiconductorPath(pathname: string): boolean {
     || pathname.startsWith("/journey/")
     || pathname === "/workbench/reference-ledger"
     || pathname === "/workbench/compute-proof"
+    || pathname === "/workbench/virtual-silicon"
     || pathname === "/workbench/capability-standard"
     || pathname === "/workbench/universal-improvement"
     || pathname === "/workbench/offer"
