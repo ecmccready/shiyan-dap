@@ -367,13 +367,14 @@ const allow = new Set([
   V07_FIXTURE_PATH,
   V07_PREREG_PATH,
 ]);
-const unexpected = [...changed].filter((rel) => !allow.has(rel));
-check("the diff stays inside the V0.7 files", unexpected.length === 0, unexpected.join(", "));
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.8(?:-prereg)?\.json|virtual-silicon-v0\.8-benchmark\.ts|check-virtual-silicon-v0\.8\.ts|hierarchy-v08\.ts|cluster-v08\.ts|routing-v08\.ts|accounting-v08\.ts|benchmark-v08\.ts|suite-v08\.ts)$/;
+const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
+check("the diff stays inside the V0.7 files or the V0.8 milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/rtl/")
   || rel.startsWith("hw/scp4d/")
-  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.7"))
+  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.7") && !rel.includes("v0.8"))
   || rel === "src/lib/capability/engine/virtual-silicon/cell.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/memory.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/skip-recovery.ts"

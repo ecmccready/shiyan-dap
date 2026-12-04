@@ -1,0 +1,1803 @@
+{
+  "acceptance": [
+    {
+      "detail": "4 Level 1 children",
+      "id": 1,
+      "name": "Hierarchy",
+      "passed": true
+    },
+    {
+      "detail": "16 cells per task",
+      "id": 2,
+      "name": "Base units",
+      "passed": true
+    },
+    {
+      "detail": "6 private reads rejected",
+      "id": 3,
+      "name": "Interface isolation",
+      "passed": true
+    },
+    {
+      "detail": "bit-exact against the flat 16-cell reference",
+      "id": 4,
+      "name": "Correctness",
+      "passed": true
+    },
+    {
+      "detail": "undeclared route rejected; declared bonds delivered on both arms",
+      "id": 5,
+      "name": "Routing",
+      "passed": true
+    },
+    {
+      "detail": "level and message rows sum to totalOps",
+      "id": 6,
+      "name": "Accounting",
+      "passed": true
+    },
+    {
+      "detail": "4c869f4e87e458f3f733e93ba477f017e8b0598d3dc944000795ce976e8ca3f2",
+      "id": 7,
+      "name": "Repeatability",
+      "passed": true
+    },
+    {
+      "detail": "42 frozen files hashed",
+      "id": 8,
+      "name": "Regression",
+      "passed": true
+    },
+    {
+      "detail": "npm run virtual-silicon:v0.8-benchmark",
+      "id": 9,
+      "name": "Evidence",
+      "passed": true
+    }
+  ],
+  "acquisition_gate": {
+    "line": "LOCKED, 0 of 5",
+    "met": 0,
+    "of": 5
+  },
+  "aggregate": {
+    "accounted": true,
+    "bound_passed": true,
+    "bound_test": "3529354752 <= 4296281904",
+    "cells": 256,
+    "correct": true,
+    "flat": {
+      "interLevelMessages": 5424,
+      "interLevelOps": 16048,
+      "opsPerVerifiedOutcome": 5211,
+      "totalOps": 83376,
+      "verifiedOutcomes": 16
+    },
+    "hierarchical": {
+      "interLevelMessages": 9232,
+      "interLevelOps": 23664,
+      "opsPerVerifiedOutcome": 5742,
+      "totalOps": 91872,
+      "verifiedOutcomes": 16
+    },
+    "ratio": 1.101899827288,
+    "speedup_claimed": false,
+    "speedup_rule": "A speedup is claimed only when hierarchical totalOps is strictly smaller than flat totalOps.",
+    "tasks": 16
+  },
+  "baseline_rule": "The flat arm is the baseline. It computes the same function as the hierarchical arm: the same 16 cells, the same six intra-cluster bonds inside each child, and the same six inter-cluster bonds. It is the V0.7 flat driver applied to each group of four cells, followed by the same aggregation and the same declared inter-cluster delivery. It is not a weaker driver that skips bonds or drops the Level 2 state.",
+  "bond_rule": "The four Level 1 children sit on the four vertices of one tetrahedron. The six Level 2 bonds are the same index pairs as the V0.4 four-cell bonds: 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3. Bond (a, b) carries child a's committed edge aEdge and child b's committed edge bEdge. Those edge indices are 0, 1, and 2. Each child's committed edges 3, 4, and 5 stay off the Level 2 bonds, which is the same incidence the V0.4 cell uses when edges 3, 4, and 5 stay inside the cell. The payload is the committed edge residue already published by commit. The parent does not read a vertex register, a face register, or any field outside the child interface. V0.7 Level 1 fold throws, so the delivered residue is accepted and counted, and it is not folded into the child outcome. The Level 2 aggregate still uses the committed edges and the committed outcome.",
+  "bonds": [
+    {
+      "bond": "0-1",
+      "child_a_edge": 0,
+      "child_b_edge": 0,
+      "edge": 0,
+      "payload": "child 0 committed edge 0 and child 1 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "0-2",
+      "child_a_edge": 1,
+      "child_b_edge": 0,
+      "edge": 1,
+      "payload": "child 0 committed edge 1 and child 2 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "0-3",
+      "child_a_edge": 2,
+      "child_b_edge": 0,
+      "edge": 2,
+      "payload": "child 0 committed edge 2 and child 3 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "1-2",
+      "child_a_edge": 1,
+      "child_b_edge": 1,
+      "edge": 3,
+      "payload": "child 1 committed edge 1 and child 2 committed edge 1",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "1-3",
+      "child_a_edge": 2,
+      "child_b_edge": 1,
+      "edge": 4,
+      "payload": "child 1 committed edge 2 and child 3 committed edge 1",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "2-3",
+      "child_a_edge": 2,
+      "child_b_edge": 2,
+      "edge": 5,
+      "payload": "child 2 committed edge 2 and child 3 committed edge 2",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "bound": {
+    "denominator": 38416,
+    "numerator": 51529,
+    "prior_level_denominator": 196,
+    "prior_level_numerator": 227,
+    "rule": "The bound is the square of the V0.7 measured per-level ratio 227/196. V0.7 recorded hierarchical 1362 and flat 1176 operations per verified outcome, which reduce to 227/196. A Level 2 parent adds a second composition level, so the pre-declared cap is (227/196)^2 = 51529/38416. The integer test is hierarchicalTotal * 38416 <= flatTotal * 51529. The bound is not the reduced ratio of a V0.8 cost ledger, and it is not revised after the arms run. A larger hierarchical total is NOT MET. The test is an overhead cap. A speedup is claimed only when the measured hierarchical total is strictly smaller than the flat total."
+  },
+  "clinical_claims": false,
+  "configuration": {
+    "barrier_node": false,
+    "cells": 16,
+    "children": 4,
+    "edge_nodes": false,
+    "passes": 1,
+    "rule": "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB is not called. No memory record is stored.",
+    "skip_and_recovery": false
+  },
+  "correctness_rule": "The flat arm is the reference. It addresses 16 Level 0 cells and routes every declared intra-cluster bond and every declared inter-cluster bond itself. The hierarchical arm addresses one Level 2 unit. A task is bit-exact when all 16 cell states, faces, and folded outcomes match, each of the four Level 1 committed views matches, and the Level 2 ports, edges, and outcome match. The flat cells are also checked against a pure reference that calls the V0 step and foldReceived directly and does not use the coordinator. A mismatch there stops the run as an invariant failure. Every unverified probe on both arms must be rejected.",
+  "decisions": [
+    "V0.8 adds a Level 2 parent over four unmodified V0.7 Level 1 clusters. That is 16 Level 0 cells. Level 3 is not built.",
+    "The parent implements four ports, six edges, and load, step, commit, accept, fold, and accounting. The frozen TetrahedralUnit level union cannot name 2, so the Level 2 commit view uses a V0.8 view type with level 2. A later Level 3 can hold four of these parents without a change to this class.",
+    "Each child is sealed. A read of witness, executionTrace, children, state, faces, or acceptedEdges through the seal throws. The parent calls only load, step, commit, and accept.",
+    "V0.7 Level 1 fold throws, and this milestone does not edit V0.7. Inter-cluster delivery calls accept on the committed child and counts the V0.7 route ledger. The residue is not folded into the child outcome. Both arms follow that rule. The Level 2 ports and edges are aggregated from committed outcomes and committed edges.",
+    "The six inter-cluster bonds copy the V0.4 four-cell bond table. Bond (a, b) carries child a committed edge aEdge and child b committed edge bEdge. Those indices are 0, 1, and 2. Child edges 3, 4, and 5 are not bonded. An undeclared route throws before accept.",
+    "The flat driver addresses the 16 cells directly. Inside each group of four it uses the V0.7 flat driver. It then aggregates each group, delivers the same six inter-cluster bonds, and aggregates the Level 2 state with the same function the parent uses.",
+    "The bound is (227/196)^2 from the V0.7 measurement. It is fixed before the arms run. It is not computed from the V0.8 ledger.",
+    "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB keeps its label and is not called. Probes use the existing V0 memory retrieve and the existing unverified-probe refusal. Nothing is stored.",
+    "The V0.4 through V0.7 check allowlists gain only the names of these new files, so those checks can see a later milestone. No V0 through V0.7 fixture, engine, benchmark, or verification result is edited.",
+    "Level 3 and above stay proposed. Customer savings does not gain a V0.8 row. Milestone V1 in the earlier roadmap stays proposed."
+  ],
+  "fixture_sha256": "8001930a82f5a805a22ac1774073000c09fcb9d1fe6a50561d10b59f6caf7730",
+  "format": "virtual-silicon-v0.8",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    9408419,
+    9408433,
+    9408451,
+    9408467
+  ],
+  "frozen_files": [
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.json",
+      "sha256": "bf6fdca11b2e418d3bb7701548a72e3620f6d331cd19854b5041250ef3ec7fb2"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0-prereg.json",
+      "sha256": "20dd0ee48eadce8199178082a308c657376e8758f5df0d287a174f638e371981"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1.json",
+      "sha256": "7bf570f4b885d851b1bdfff89e6dc89350b8d5f38501c54c36e7d1c3678b6e4c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1-prereg.json",
+      "sha256": "18720498ba0cbb740f25a660caece7738a42e32f044f925ec4ef838ddc736c04"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2.json",
+      "sha256": "8538beb97802c2323de3dea37e73127f94b8e19430ac0540bf86ab42a17c17cb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2-prereg.json",
+      "sha256": "601fc771bda7d3a563f41d8fc5f01b73603ea6fcace937e498b131da72568f0e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3.json",
+      "sha256": "93d2bcbdd19aa9b53d628637e244cde613110bca3bc4b69332ba8e2fadc1d2c1"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-prereg.json",
+      "sha256": "b8345537d0ac6feb3c7a466be5507b2c6687dadbbd13a4087f08d7a2ba45d1fd"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-rtl.json",
+      "sha256": "ec72ae5bc14fadf0d07c00e96b19c9e5255e5e53ff835a0ebdfa9e67be6c31e0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4.json",
+      "sha256": "bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4-prereg.json",
+      "sha256": "74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5.json",
+      "sha256": "5f08697840c040991c15e130b9e763d64eacbf7304d357ce7abb3998e3479165"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5-prereg.json",
+      "sha256": "612048ab29807f1d966de6624e0848d83d8b84c6bc17cd9db443b20beeef577e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6.json",
+      "sha256": "ef093d8bee14381a1a9fe3ceab4d1f8bb853116a268af7e91311aeb0865c26da"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6-prereg.json",
+      "sha256": "f0e33f4bb3a97a62b6e0ed079ef195ac41e5ba0816f4a6413f66d12ffef3588a"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7.json",
+      "sha256": "28da749b6019b93913cc43f2cdb4ae3f10cce900b9b76dd38c8522aa43b4ee7e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7-prereg.json",
+      "sha256": "d7daba23832935c06068a22c1ae2eb7421510ccacf9c3c1661709c036a451fa3"
+    },
+    {
+      "path": "src/lib/capability/engine/barrier-node.ts",
+      "sha256": "a44a256346bcae025691beffbe4cb77656b0d747e5e42e87c441c9b7c8b7294a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v01.ts",
+      "sha256": "5fe97d0c564b50742761179aac047a319fb26cde0970573c52d36fb7d0fe35ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v02.ts",
+      "sha256": "67d152995c7f3ab3fdd26162099ca4f2848c0174c8d248981df142baba16817c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v03.ts",
+      "sha256": "ff20701ea6b43dc957bcb046de6dfe47528ec88649820b65ad5bdc34f8a44e76"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+      "sha256": "ad20c9c416efcc5fc8ef050c4404078afff0849a8d5d9c4c076cb9c2551f6502"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v05.ts",
+      "sha256": "5471bf206c64f590da43614b20c370c54bf186fab7e7c748fae78b1572de55b1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v06.ts",
+      "sha256": "4d91be42e581bb8b6c786fcd0d19f8d60d23d8bfaa9b55f21950a15a8e368ec8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v07.ts",
+      "sha256": "523042e74346386a34dc576ca6f09b4d15334b554940cddf6810cf6db7eabb8b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark.ts",
+      "sha256": "e790d6cd983f0740e714b515090cbeb030c8bc322b64cc3e1e9441caee69db50"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cell.ts",
+      "sha256": "b58a1eeff03b08b688ba91f30f208414f40610a4d147e1c2672f1748fca2e37a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+      "sha256": "6b4003da1657a834d910db102a62668e6a8f96fcb887c519a10c5dc8171e8927"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v05.ts",
+      "sha256": "5bc759b8857481cf20eb10d9e458642ba199dafb61a8299afcd7f1ea5d9dbbaa"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v06.ts",
+      "sha256": "cbc5b4aa3e332f61ae262bead1046c3d585189f7e27e594559f35566a6a52263"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/memory.ts",
+      "sha256": "55f1099ff48357a71b9d27449ed935c0d1ee27a883364a5cb10ea9d5001600f6"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/scp-stub.ts",
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/skip-recovery.ts",
+      "sha256": "27ae2023cdc09163285150876bd13b42253ebd79fa121fd71e17fa8ca1320dbb"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v01.ts",
+      "sha256": "da12bc2538ec253ff8fff00e87e7b5e504283440ab98a02e2a2a5b94c145e9d4"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v02.ts",
+      "sha256": "1f32cdd59d90f510cb27287226cdbe1dafeabd6304c2786bf18df296721ef29a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v03.ts",
+      "sha256": "c72363ed4eae06549d2f70c09bbf546bf46e0397e0601b07e3a9ad7b28bf18dc"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+      "sha256": "9be1d2dcc6fd405abd55a536217e465c51a5aac99abd142a1c410e09682fdac3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v05.ts",
+      "sha256": "a3dd0abf6c16c8395a271a1846b320dd000c76c5a129af916a34ff2856b33857"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v06.ts",
+      "sha256": "8c78c642b8f67f0c2fc6212e1c11b58d5d5c25268f605974a3e50615967ea3a1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v07.ts",
+      "sha256": "be2c6b410dfb589d07fc068d3ba71cd647d890a587e0d48b2f33d2bd122b3a17"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite.ts",
+      "sha256": "4fc49e08a02c6ff04ce4f6a7765b1eef14658087a626a28123accdfb1548ff15"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/tetrahedral-unit-v07.ts",
+      "sha256": "d1280dbcea29bafd16169db45371e6f0d9694e1ea048b21d5a95c0a952e2906f"
+    }
+  ],
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any arm ran.",
+  "interface": {
+    "cells": 16,
+    "children": 4,
+    "commit_rule": "Commit is the barrier. After each child commits, the only words that may cross to the parent are that child's committed ports, edges, and outcome. Inter-cluster routes read those committed edges and call accept on the destination child. Aggregation reads the committed views captured at commit, not a private register. A route before commit throws inside the child accept.",
+    "edges": 6,
+    "flat_order_length": 179,
+    "level2_order": [
+      "load",
+      "forward-0",
+      "forward-1",
+      "forward-2",
+      "forward-3",
+      "step-0",
+      "step-1",
+      "step-2",
+      "step-3",
+      "commit-0",
+      "commit-1",
+      "commit-2",
+      "commit-3",
+      "route-0-1-ab",
+      "route-0-1-ba",
+      "route-0-2-ab",
+      "route-0-2-ba",
+      "route-0-3-ab",
+      "route-0-3-ba",
+      "route-1-2-ab",
+      "route-1-2-ba",
+      "route-1-3-ab",
+      "route-1-3-ba",
+      "route-2-3-ab",
+      "route-2-3-ba",
+      "aggregate-port-0",
+      "aggregate-port-1",
+      "aggregate-port-2",
+      "aggregate-port-3",
+      "aggregate-edge-0",
+      "aggregate-edge-1",
+      "aggregate-edge-2",
+      "aggregate-edge-3",
+      "aggregate-edge-4",
+      "aggregate-edge-5",
+      "aggregate-outcome",
+      "commit"
+    ],
+    "name": "TetrahedralUnit",
+    "ports": 4,
+    "rule": "Level2Supercluster has four ports, six edges, and load, step, commit, accept, fold, and accounting. The frozen TetrahedralUnit level union is 0 or 1, and the frozen CommittedView level union is the same. This file does not edit that union. The Level 2 commit view uses level 2 on the V0.8 view type. A later Level 3 can hold four of these units and call the same methods. fold throws because Level 3 is not built."
+  },
+  "level3": "PROPOSED",
+  "level3_fold_refused": true,
+  "level4_writes": false,
+  "messages": {
+    "flat": [
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "aggregate"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 63232,
+        "type": "cell-compute"
+      },
+      {
+        "count": 1024,
+        "level": 0,
+        "ops": 2048,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "parent-read"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 1792,
+        "type": "probe"
+      },
+      {
+        "count": 2560,
+        "level": 0,
+        "ops": 5120,
+        "type": "publish"
+      },
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "route"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 2304,
+        "type": "verify"
+      },
+      {
+        "count": 704,
+        "level": 1,
+        "ops": 4032,
+        "type": "aggregate"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "cell-compute"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "parent-read"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "probe"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "publish"
+      },
+      {
+        "count": 768,
+        "level": 1,
+        "ops": 3072,
+        "type": "route"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "verify"
+      },
+      {
+        "count": 176,
+        "level": 2,
+        "ops": 1008,
+        "type": "aggregate"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "cell-compute"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "parent-read"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "probe"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "publish"
+      },
+      {
+        "count": 192,
+        "level": 2,
+        "ops": 768,
+        "type": "route"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "verify"
+      }
+    ],
+    "hierarchical": [
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "aggregate"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 63232,
+        "type": "cell-compute"
+      },
+      {
+        "count": 1024,
+        "level": 0,
+        "ops": 2048,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "parent-read"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 1792,
+        "type": "probe"
+      },
+      {
+        "count": 2560,
+        "level": 0,
+        "ops": 5120,
+        "type": "publish"
+      },
+      {
+        "count": 0,
+        "level": 0,
+        "ops": 0,
+        "type": "route"
+      },
+      {
+        "count": 256,
+        "level": 0,
+        "ops": 2304,
+        "type": "verify"
+      },
+      {
+        "count": 704,
+        "level": 1,
+        "ops": 4032,
+        "type": "aggregate"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "cell-compute"
+      },
+      {
+        "count": 1024,
+        "level": 1,
+        "ops": 2048,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 704,
+        "level": 1,
+        "ops": 1408,
+        "type": "parent-read"
+      },
+      {
+        "count": 0,
+        "level": 1,
+        "ops": 0,
+        "type": "probe"
+      },
+      {
+        "count": 704,
+        "level": 1,
+        "ops": 1408,
+        "type": "publish"
+      },
+      {
+        "count": 768,
+        "level": 1,
+        "ops": 3072,
+        "type": "route"
+      },
+      {
+        "count": 64,
+        "level": 1,
+        "ops": 704,
+        "type": "verify"
+      },
+      {
+        "count": 176,
+        "level": 2,
+        "ops": 1008,
+        "type": "aggregate"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "cell-compute"
+      },
+      {
+        "count": 1024,
+        "level": 2,
+        "ops": 2048,
+        "type": "feature-crossing"
+      },
+      {
+        "count": 176,
+        "level": 2,
+        "ops": 352,
+        "type": "parent-read"
+      },
+      {
+        "count": 0,
+        "level": 2,
+        "ops": 0,
+        "type": "probe"
+      },
+      {
+        "count": 176,
+        "level": 2,
+        "ops": 352,
+        "type": "publish"
+      },
+      {
+        "count": 192,
+        "level": 2,
+        "ops": 768,
+        "type": "route"
+      },
+      {
+        "count": 16,
+        "level": 2,
+        "ops": 176,
+        "type": "verify"
+      }
+    ]
+  },
+  "milestone": "V0.8",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_chip_claim": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "b7aac07820bdb6b5006d39da487238406a200f792eee2d8157c7152726217d4c",
+  "preregistration_file_sha256": "399eaa3c5e92ca87bf939acc303ef79f99cb31160c653aedb249073a11aaeeda",
+  "probes_rejected": true,
+  "question": {
+    "failing_workloads": [],
+    "id": "Q1",
+    "prompt": "Does the Level 2 supercluster match the flat 16-cell reference inside the compounded overhead bound?",
+    "verdict": "MET"
+  },
+  "repeatability": {
+    "hash": "4c869f4e87e458f3f733e93ba477f017e8b0598d3dc944000795ce976e8ca3f2",
+    "match": true,
+    "runs": 2
+  },
+  "replay": {
+    "check": "npm run check:virtual-silicon-v0.8",
+    "command": "npm run virtual-silicon:v0.8-benchmark"
+  },
+  "rtl_generated": false,
+  "scope": {
+    "all_to_all": false,
+    "edge_nodes": 0,
+    "level2": true,
+    "level3": false,
+    "new_memory_systems": false,
+    "recursive_optimizer": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "called": false,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "ops": 0,
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "RECORDED — SOFTWARE LEVEL-2 SUPERCLUSTER TEST",
+  "total_ops_rule": "totalOps is the sum of the level 0, level 1, and level 2 ledgers. Each ledger is vertexOps + faceOps + outcomeOps + localCommunicationOps + routeOps + featureCrossingOps + publishOps + parentReadOps + aggregationOps + probeOps + verifyOps + scpStubOps. Probe checks, witness compares, scale-crossing aggregations, inter-cluster routes, and the Level 2 publish and parent read sit inside that sum. The 4D-SCP stub is not called. Edge-node operations and the BarrierNode loop are zero.",
+  "verdict": "MET",
+  "workloads": [
+    {
+      "accounted": true,
+      "arms": [
+        {
+          "bitExactMatches": 128,
+          "bitExactRatio": "128/128",
+          "channelsSumToTotal": true,
+          "declaredRoutes": 96,
+          "faceMismatches": 0,
+          "id": "flat",
+          "interLevelMessages": 2712,
+          "interLevelOps": 8024,
+          "levels": [
+            {
+              "acceptedResidues": 384,
+              "aggregationOps": 0,
+              "aggregations": 0,
+              "directedMessages": 0,
+              "faceOps": 9216,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1792,
+              "interLevelOps": 3584,
+              "level": 0,
+              "localCommunicationOps": 1536,
+              "outcomeOps": 3456,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 896,
+              "publishCrossings": 1280,
+              "publishOps": 2560,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 37248,
+              "verifyOps": 1152,
+              "vertexOps": 17408
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 2016,
+              "aggregations": 352,
+              "directedMessages": 384,
+              "faceOps": 0,
+              "featureCrossingOps": 0,
+              "featureCrossings": 0,
+              "interLevelMessages": 736,
+              "interLevelOps": 3552,
+              "level": 1,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 0,
+              "publishCrossings": 0,
+              "publishOps": 0,
+              "routeOps": 1536,
+              "scpStubOps": 0,
+              "totalOps": 3552,
+              "verifyOps": 0,
+              "vertexOps": 0
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 504,
+              "aggregations": 88,
+              "directedMessages": 96,
+              "faceOps": 0,
+              "featureCrossingOps": 0,
+              "featureCrossings": 0,
+              "interLevelMessages": 184,
+              "interLevelOps": 888,
+              "level": 2,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 0,
+              "publishCrossings": 0,
+              "publishOps": 0,
+              "routeOps": 384,
+              "scpStubOps": 0,
+              "totalOps": 888,
+              "verifyOps": 0,
+              "vertexOps": 0
+            }
+          ],
+          "messages": [
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 31616,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 0,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 1280,
+              "level": 0,
+              "ops": 2560,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "route"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "aggregate"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 896,
+              "type": "probe"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 1152,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 384,
+              "level": 1,
+              "ops": 1536,
+              "type": "route"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 2016,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 96,
+              "level": 2,
+              "ops": 384,
+              "type": "route"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 504,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "verify"
+            }
+          ],
+          "opsPerVerifiedOutcome": 5211,
+          "probeRatio": "128/128",
+          "probesRejected": 128,
+          "totalCells": 128,
+          "totalOps": 41688,
+          "totalTasks": 8,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "bitExactMatches": 128,
+          "bitExactRatio": "128/128",
+          "channelsSumToTotal": true,
+          "declaredRoutes": 96,
+          "faceMismatches": 0,
+          "id": "hierarchical",
+          "interLevelMessages": 4616,
+          "interLevelOps": 11832,
+          "levels": [
+            {
+              "acceptedResidues": 384,
+              "aggregationOps": 0,
+              "aggregations": 0,
+              "directedMessages": 0,
+              "faceOps": 9216,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1792,
+              "interLevelOps": 3584,
+              "level": 0,
+              "localCommunicationOps": 1536,
+              "outcomeOps": 3456,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 896,
+              "publishCrossings": 1280,
+              "publishOps": 2560,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 37248,
+              "verifyOps": 1152,
+              "vertexOps": 17408
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 2016,
+              "aggregations": 352,
+              "directedMessages": 384,
+              "faceOps": 0,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1952,
+              "interLevelOps": 5984,
+              "level": 1,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 704,
+              "parentReads": 352,
+              "probeOps": 0,
+              "publishCrossings": 352,
+              "publishOps": 704,
+              "routeOps": 1536,
+              "scpStubOps": 0,
+              "totalOps": 6336,
+              "verifyOps": 352,
+              "vertexOps": 0
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 504,
+              "aggregations": 88,
+              "directedMessages": 96,
+              "faceOps": 0,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 872,
+              "interLevelOps": 2264,
+              "level": 2,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 176,
+              "parentReads": 88,
+              "probeOps": 0,
+              "publishCrossings": 88,
+              "publishOps": 176,
+              "routeOps": 384,
+              "scpStubOps": 0,
+              "totalOps": 2352,
+              "verifyOps": 88,
+              "vertexOps": 0
+            }
+          ],
+          "messages": [
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 31616,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 0,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 1280,
+              "level": 0,
+              "ops": 2560,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "route"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "aggregate"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 896,
+              "type": "probe"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 1152,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 1,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 704,
+              "type": "publish"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 704,
+              "type": "parent-read"
+            },
+            {
+              "count": 384,
+              "level": 1,
+              "ops": 1536,
+              "type": "route"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 2016,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 32,
+              "level": 1,
+              "ops": 352,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 2,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 176,
+              "type": "publish"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 176,
+              "type": "parent-read"
+            },
+            {
+              "count": 96,
+              "level": 2,
+              "ops": 384,
+              "type": "route"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 504,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 8,
+              "level": 2,
+              "ops": 88,
+              "type": "verify"
+            }
+          ],
+          "opsPerVerifiedOutcome": 5742,
+          "probeRatio": "128/128",
+          "probesRejected": 128,
+          "totalCells": 128,
+          "totalOps": 45936,
+          "totalTasks": 8,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        }
+      ],
+      "bound_passed": true,
+      "bound_test": "1764677376 <= 2148140952",
+      "correct": true,
+      "finite": true,
+      "id": "compact",
+      "levels": [
+        {
+          "flatInterLevelOps": 3584,
+          "flatOps": 37248,
+          "hierarchicalInterLevelOps": 3584,
+          "hierarchicalOps": 37248,
+          "level": 0
+        },
+        {
+          "flatInterLevelOps": 3552,
+          "flatOps": 3552,
+          "hierarchicalInterLevelOps": 5984,
+          "hierarchicalOps": 6336,
+          "level": 1
+        },
+        {
+          "flatInterLevelOps": 888,
+          "flatOps": 888,
+          "hierarchicalInterLevelOps": 2264,
+          "hierarchicalOps": 2352,
+          "level": 2
+        }
+      ],
+      "passed": true,
+      "passes": 1,
+      "profile": "compact",
+      "seeds": [
+        9408419,
+        9408433
+      ],
+      "tasks": 8
+    },
+    {
+      "accounted": true,
+      "arms": [
+        {
+          "bitExactMatches": 128,
+          "bitExactRatio": "128/128",
+          "channelsSumToTotal": true,
+          "declaredRoutes": 96,
+          "faceMismatches": 0,
+          "id": "flat",
+          "interLevelMessages": 2712,
+          "interLevelOps": 8024,
+          "levels": [
+            {
+              "acceptedResidues": 384,
+              "aggregationOps": 0,
+              "aggregations": 0,
+              "directedMessages": 0,
+              "faceOps": 9216,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1792,
+              "interLevelOps": 3584,
+              "level": 0,
+              "localCommunicationOps": 1536,
+              "outcomeOps": 3456,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 896,
+              "publishCrossings": 1280,
+              "publishOps": 2560,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 37248,
+              "verifyOps": 1152,
+              "vertexOps": 17408
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 2016,
+              "aggregations": 352,
+              "directedMessages": 384,
+              "faceOps": 0,
+              "featureCrossingOps": 0,
+              "featureCrossings": 0,
+              "interLevelMessages": 736,
+              "interLevelOps": 3552,
+              "level": 1,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 0,
+              "publishCrossings": 0,
+              "publishOps": 0,
+              "routeOps": 1536,
+              "scpStubOps": 0,
+              "totalOps": 3552,
+              "verifyOps": 0,
+              "vertexOps": 0
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 504,
+              "aggregations": 88,
+              "directedMessages": 96,
+              "faceOps": 0,
+              "featureCrossingOps": 0,
+              "featureCrossings": 0,
+              "interLevelMessages": 184,
+              "interLevelOps": 888,
+              "level": 2,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 0,
+              "publishCrossings": 0,
+              "publishOps": 0,
+              "routeOps": 384,
+              "scpStubOps": 0,
+              "totalOps": 888,
+              "verifyOps": 0,
+              "vertexOps": 0
+            }
+          ],
+          "messages": [
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 31616,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 0,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 1280,
+              "level": 0,
+              "ops": 2560,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "route"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "aggregate"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 896,
+              "type": "probe"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 1152,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 384,
+              "level": 1,
+              "ops": 1536,
+              "type": "route"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 2016,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 96,
+              "level": 2,
+              "ops": 384,
+              "type": "route"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 504,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "verify"
+            }
+          ],
+          "opsPerVerifiedOutcome": 5211,
+          "probeRatio": "128/128",
+          "probesRejected": 128,
+          "totalCells": 128,
+          "totalOps": 41688,
+          "totalTasks": 8,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "bitExactMatches": 128,
+          "bitExactRatio": "128/128",
+          "channelsSumToTotal": true,
+          "declaredRoutes": 96,
+          "faceMismatches": 0,
+          "id": "hierarchical",
+          "interLevelMessages": 4616,
+          "interLevelOps": 11832,
+          "levels": [
+            {
+              "acceptedResidues": 384,
+              "aggregationOps": 0,
+              "aggregations": 0,
+              "directedMessages": 0,
+              "faceOps": 9216,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1792,
+              "interLevelOps": 3584,
+              "level": 0,
+              "localCommunicationOps": 1536,
+              "outcomeOps": 3456,
+              "parentReadOps": 0,
+              "parentReads": 0,
+              "probeOps": 896,
+              "publishCrossings": 1280,
+              "publishOps": 2560,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 37248,
+              "verifyOps": 1152,
+              "vertexOps": 17408
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 2016,
+              "aggregations": 352,
+              "directedMessages": 384,
+              "faceOps": 0,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 1952,
+              "interLevelOps": 5984,
+              "level": 1,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 704,
+              "parentReads": 352,
+              "probeOps": 0,
+              "publishCrossings": 352,
+              "publishOps": 704,
+              "routeOps": 1536,
+              "scpStubOps": 0,
+              "totalOps": 6336,
+              "verifyOps": 352,
+              "vertexOps": 0
+            },
+            {
+              "acceptedResidues": 0,
+              "aggregationOps": 504,
+              "aggregations": 88,
+              "directedMessages": 96,
+              "faceOps": 0,
+              "featureCrossingOps": 1024,
+              "featureCrossings": 512,
+              "interLevelMessages": 872,
+              "interLevelOps": 2264,
+              "level": 2,
+              "localCommunicationOps": 0,
+              "outcomeOps": 0,
+              "parentReadOps": 176,
+              "parentReads": 88,
+              "probeOps": 0,
+              "publishCrossings": 88,
+              "publishOps": 176,
+              "routeOps": 384,
+              "scpStubOps": 0,
+              "totalOps": 2352,
+              "verifyOps": 88,
+              "vertexOps": 0
+            }
+          ],
+          "messages": [
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 31616,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 0,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 1280,
+              "level": 0,
+              "ops": 2560,
+              "type": "publish"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "parent-read"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "route"
+            },
+            {
+              "count": 0,
+              "level": 0,
+              "ops": 0,
+              "type": "aggregate"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 896,
+              "type": "probe"
+            },
+            {
+              "count": 128,
+              "level": 0,
+              "ops": 1152,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 1,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 704,
+              "type": "publish"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 704,
+              "type": "parent-read"
+            },
+            {
+              "count": 384,
+              "level": 1,
+              "ops": 1536,
+              "type": "route"
+            },
+            {
+              "count": 352,
+              "level": 1,
+              "ops": 2016,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 1,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 32,
+              "level": 1,
+              "ops": 352,
+              "type": "verify"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "cell-compute"
+            },
+            {
+              "count": 512,
+              "level": 2,
+              "ops": 1024,
+              "type": "feature-crossing"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 176,
+              "type": "publish"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 176,
+              "type": "parent-read"
+            },
+            {
+              "count": 96,
+              "level": 2,
+              "ops": 384,
+              "type": "route"
+            },
+            {
+              "count": 88,
+              "level": 2,
+              "ops": 504,
+              "type": "aggregate"
+            },
+            {
+              "count": 0,
+              "level": 2,
+              "ops": 0,
+              "type": "probe"
+            },
+            {
+              "count": 8,
+              "level": 2,
+              "ops": 88,
+              "type": "verify"
+            }
+          ],
+          "opsPerVerifiedOutcome": 5742,
+          "probeRatio": "128/128",
+          "probesRejected": 128,
+          "totalCells": 128,
+          "totalOps": 45936,
+          "totalTasks": 8,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        }
+      ],
+      "bound_passed": true,
+      "bound_test": "1764677376 <= 2148140952",
+      "correct": true,
+      "finite": true,
+      "id": "spread",
+      "levels": [
+        {
+          "flatInterLevelOps": 3584,
+          "flatOps": 37248,
+          "hierarchicalInterLevelOps": 3584,
+          "hierarchicalOps": 37248,
+          "level": 0
+        },
+        {
+          "flatInterLevelOps": 3552,
+          "flatOps": 3552,
+          "hierarchicalInterLevelOps": 5984,
+          "hierarchicalOps": 6336,
+          "level": 1
+        },
+        {
+          "flatInterLevelOps": 888,
+          "flatOps": 888,
+          "hierarchicalInterLevelOps": 2264,
+          "hierarchicalOps": 2352,
+          "level": 2
+        }
+      ],
+      "passed": true,
+      "passes": 1,
+      "profile": "spread",
+      "seeds": [
+        9408451,
+        9408467
+      ],
+      "tasks": 8
+    }
+  ]
+}
