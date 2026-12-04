@@ -1,0 +1,5301 @@
+{
+  "acquisition_gate": {
+    "line": "LOCKED, 0 of 5",
+    "met": 0,
+    "of": 5
+  },
+  "aggregate": {
+    "flat": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "flat",
+      "interLevelMessages": 24408,
+      "interLevelOps": 72216,
+      "levels": [
+        {
+          "interLevelOps": 32256,
+          "level": 0,
+          "totalOps": 335232
+        },
+        {
+          "interLevelOps": 31968,
+          "level": 1,
+          "totalOps": 31968
+        },
+        {
+          "interLevelOps": 7992,
+          "level": 2,
+          "totalOps": 7992
+        }
+      ],
+      "memoryProbesAdversarial": 0,
+      "memoryProbesRejected": 0,
+      "opsPerVerifiedOutcome": 5211,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 5435,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 8064,
+        "numerator": 391320,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": null,
+      "tasks": 72,
+      "totalOps": 375192,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "hierarchical-v0.8": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "hierarchical-v0.8",
+      "interLevelMessages": 41544,
+      "interLevelOps": 106488,
+      "levels": [
+        {
+          "interLevelOps": 32256,
+          "level": 0,
+          "totalOps": 335232
+        },
+        {
+          "interLevelOps": 53856,
+          "level": 1,
+          "totalOps": 57024
+        },
+        {
+          "interLevelOps": 20376,
+          "level": 2,
+          "totalOps": 21168
+        }
+      ],
+      "memoryProbesAdversarial": 0,
+      "memoryProbesRejected": 0,
+      "opsPerVerifiedOutcome": 5742,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 5966,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 8064,
+        "numerator": 429552,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": null,
+      "tasks": 72,
+      "totalOps": 413424,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "hierarchical-v0.9": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "hierarchical-v0.9",
+      "interLevelMessages": 24912,
+      "interLevelOps": 65064,
+      "levels": [
+        {
+          "interLevelOps": 18816,
+          "level": 0,
+          "totalOps": 203232
+        },
+        {
+          "interLevelOps": 28152,
+          "level": 1,
+          "totalOps": 107467
+        },
+        {
+          "interLevelOps": 18096,
+          "level": 2,
+          "totalOps": 19338
+        }
+      ],
+      "memoryProbesAdversarial": 15,
+      "memoryProbesRejected": 15,
+      "opsPerVerifiedOutcome": 4583.847222222223,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 6923.041666666667,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 84211,
+        "numerator": 498459,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": {
+        "eligibleLookups": 240,
+        "fraction": "120/240",
+        "liveRejections": 0,
+        "rate": 0.5,
+        "verifiedHits": 120
+      },
+      "tasks": 72,
+      "totalOps": 330037,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "memory-only": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "memory-only",
+      "interLevelMessages": 32472,
+      "interLevelOps": 80544,
+      "levels": [
+        {
+          "interLevelOps": 18816,
+          "level": 0,
+          "totalOps": 203232
+        },
+        {
+          "interLevelOps": 40536,
+          "level": 1,
+          "totalOps": 119851
+        },
+        {
+          "interLevelOps": 21192,
+          "level": 2,
+          "totalOps": 22434
+        }
+      ],
+      "memoryProbesAdversarial": 15,
+      "memoryProbesRejected": 15,
+      "opsPerVerifiedOutcome": 4798.847222222223,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 7138.041666666667,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 84211,
+        "numerator": 513939,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": {
+        "eligibleLookups": 240,
+        "fraction": "120/240",
+        "liveRejections": 0,
+        "rate": 0.5,
+        "verifiedHits": 120
+      },
+      "tasks": 72,
+      "totalOps": 345517,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "no-autonomy": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "no-autonomy",
+      "interLevelMessages": 24504,
+      "interLevelOps": 64248,
+      "levels": [
+        {
+          "interLevelOps": 18816,
+          "level": 0,
+          "totalOps": 203232
+        },
+        {
+          "interLevelOps": 28152,
+          "level": 1,
+          "totalOps": 113179
+        },
+        {
+          "interLevelOps": 17280,
+          "level": 2,
+          "totalOps": 18072
+        }
+      ],
+      "memoryProbesAdversarial": 15,
+      "memoryProbesRejected": 15,
+      "opsPerVerifiedOutcome": 4645.597222222223,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 7143.458333333333,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 89923,
+        "numerator": 514329,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": {
+        "eligibleLookups": 288,
+        "fraction": "120/288",
+        "liveRejections": 0,
+        "rate": 0.416666666667,
+        "verifiedHits": 120
+      },
+      "tasks": 72,
+      "totalOps": 334483,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "reduction-only": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "reduction-only",
+      "interLevelMessages": 33984,
+      "interLevelOps": 91008,
+      "levels": [
+        {
+          "interLevelOps": 32256,
+          "level": 0,
+          "totalOps": 335232
+        },
+        {
+          "interLevelOps": 41472,
+          "level": 1,
+          "totalOps": 44640
+        },
+        {
+          "interLevelOps": 17280,
+          "level": 2,
+          "totalOps": 18072
+        }
+      ],
+      "memoryProbesAdversarial": 0,
+      "memoryProbesRejected": 0,
+      "opsPerVerifiedOutcome": 5527,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 5751,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 8064,
+        "numerator": 414072,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": null,
+      "tasks": 72,
+      "totalOps": 397944,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    },
+    "v0.8-parity": {
+      "allVerified": true,
+      "bitExact": true,
+      "channelsSumToTotal": true,
+      "controlProbePassed": true,
+      "id": "v0.8-parity",
+      "interLevelMessages": 41544,
+      "interLevelOps": 106488,
+      "levels": [
+        {
+          "interLevelOps": 32256,
+          "level": 0,
+          "totalOps": 335232
+        },
+        {
+          "interLevelOps": 53856,
+          "level": 1,
+          "totalOps": 57024
+        },
+        {
+          "interLevelOps": 20376,
+          "level": 2,
+          "totalOps": 21168
+        }
+      ],
+      "memoryProbesAdversarial": 0,
+      "memoryProbesRejected": 0,
+      "opsPerVerifiedOutcome": 5742,
+      "proxy": {
+        "estimatedCostPerVerifiedOutcome": 5966,
+        "label": "proxy, not market price",
+        "memoryOpUnitCost": 2,
+        "memoryOps": 8064,
+        "numerator": 429552,
+        "softwareOpUnitCost": 1
+      },
+      "reuse": null,
+      "tasks": 72,
+      "totalOps": 413424,
+      "v0ProbesRejected": true,
+      "verifiedOutcomes": 72
+    }
+  },
+  "clinical_claims": false,
+  "commercialization": {
+    "basis": "Measured counted software operations on this simulated workload mix, weighted with the frozen V0.3 proxy weights. Not a market price, not revenue, not a device speedup, and not a time measurement.",
+    "customer_benefit": "Counted operations per verified outcome are lower than flat on the pooled workload mix. Under the frozen economic proxy the cost per verified outcome is higher than flat, because the proxy weights every memory operation at 2 and V0.9 counts each witness-chain verification, record write, and lookup as a memory operation. On this proxy V0.9 shows no customer saving. The no-repeat workload costs more than flat on both measures. No live customer billing is claimed.",
+    "flat_cost_per_verified_outcome": 5435,
+    "label": "proxy, not market price",
+    "ops_per_verified_outcome": {
+      "flat": 5211,
+      "v08": 5742,
+      "v09": 4583.847222222223
+    },
+    "ops_v09_vs_flat_reduction_fraction": 0.120351713256,
+    "ops_v09_vs_v08_reduction_fraction": 0.201698498394,
+    "per_workload": [
+      {
+        "flat": 5435,
+        "id": "repeat-cycle",
+        "v08": 5966,
+        "v09": 6796.375
+      },
+      {
+        "flat": 5435,
+        "id": "hot-cold",
+        "v08": 5966,
+        "v09": 7161.041666666667
+      },
+      {
+        "flat": 5435,
+        "id": "no-repeat",
+        "v08": 5966,
+        "v09": 6811.708333333333
+      }
+    ],
+    "proxy_lower_than_flat": false,
+    "v08_cost_per_verified_outcome": 5966,
+    "v09_cost_per_verified_outcome": 6923.041666666667,
+    "v09_vs_flat_reduction_fraction": -0.273788715118,
+    "v09_vs_v08_reduction_fraction": -0.160415968265
+  },
+  "configuration": {
+    "barrier_node": false,
+    "cells": 16,
+    "children": 4,
+    "edge_nodes": false,
+    "epochs": 6,
+    "skip_and_recovery": false,
+    "tasks_per_epoch": 4
+  },
+  "contracts": {
+    "closedFormCases": 1000,
+    "undeclaredRejected": true,
+    "v08IsolationAttempts": 6,
+    "v09IsolationAttempts": 8
+  },
+  "decisions": [
+    "V0.9 adds no architectural level. Level 0 is the frozen V0.7 cell, Level 1 and Level 2 keep the V0.8 shape: four ports, six edges, load, step, commit, accept, fold, accounting. The V0.9 units are new classes in new files; V0 through V0.8 files are imported and never edited.",
+    "One overhead reduction: commit in place. The duplicated 11-word publish copy and the 11-word parent range read at Level 1 and Level 2 are removed; a 1-operation commit flag replaces them. The function computed is unchanged, so no new reference function is needed.",
+    "Memory: each of the four Level 1 child slots owns a bounded `.self()` record store, capacity 8, least recently used eviction. Records persist across tasks within a workload. They are cleared between workloads.",
+    "Reuse requires identity, conditions, generation, and an independent witness chain recomputed from the inbound features. The record never certifies itself. The chain cost is counted on every lookup that finds a candidate.",
+    "Autonomy: the Level 2 parent picks REUSE_AND_RECORD or COMPUTE_ONLY for the next epoch from measured verified hits and lookups, with a 2-epoch warm-up, a fixed 1/4 threshold, and a re-probe after 2 compute-only epochs.",
+    "Adversarial memory probes run once per memory arm per workload, at the end of epoch 1: poisoned output word, poisoned but internally consistent record, stale generation, mismatched condition key, and mismatched identity. All must be rejected. One unmodified control entry must be accepted, so the gate is shown not to reject everything. Their costs are charged to the arm.",
+    "Workloads: K = 6 epochs of 4 tasks. repeat-cycle is the demonstration task. hot-cold mixes 2 repeating and 2 new tasks per epoch. no-repeat never repeats. The verdict uses the pooled aggregate. Each workload is reported.",
+    "Fresh seeds: 11 seeds that are not 9 or 13 and do not appear in any earlier capability fixture. The check script reads every fixture and asserts disjointness.",
+    "Economic proxy: the frozen V0.3 weights 1 per software operation and 2 per memory operation, labeled proxy, not market price. Memory operations are the V0 probe retrieve and verify plus every V0.9 memory lookup, verification, write, eviction, touch, and probe-harness operation. No revenue is claimed.",
+    "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB keeps its label and is not called; the face-sum identity in the witness chain is recomputed in software.",
+    "V1.0 Recursive verified memory and V1.1 Hardware correspondence stay PROPOSED. V0.9 includes a small bounded memory; V1.0 would extend it."
+  ],
+  "fixture_sha256": "a6ed90bb75073b7ede7258fbcfb64cece0e1803aca87716c28481a8f090c43b2",
+  "format": "virtual-silicon-v0.9",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    10593203,
+    10593209,
+    10593217,
+    10593241,
+    10593253,
+    10593259,
+    10593271,
+    10593283,
+    10593301,
+    10593311,
+    10593323
+  ],
+  "frozen_files": [
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.json",
+      "sha256": "bf6fdca11b2e418d3bb7701548a72e3620f6d331cd19854b5041250ef3ec7fb2"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0-prereg.json",
+      "sha256": "20dd0ee48eadce8199178082a308c657376e8758f5df0d287a174f638e371981"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1.json",
+      "sha256": "7bf570f4b885d851b1bdfff89e6dc89350b8d5f38501c54c36e7d1c3678b6e4c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1-prereg.json",
+      "sha256": "18720498ba0cbb740f25a660caece7738a42e32f044f925ec4ef838ddc736c04"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2.json",
+      "sha256": "8538beb97802c2323de3dea37e73127f94b8e19430ac0540bf86ab42a17c17cb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2-prereg.json",
+      "sha256": "601fc771bda7d3a563f41d8fc5f01b73603ea6fcace937e498b131da72568f0e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3.json",
+      "sha256": "93d2bcbdd19aa9b53d628637e244cde613110bca3bc4b69332ba8e2fadc1d2c1"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-prereg.json",
+      "sha256": "b8345537d0ac6feb3c7a466be5507b2c6687dadbbd13a4087f08d7a2ba45d1fd"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-rtl.json",
+      "sha256": "ec72ae5bc14fadf0d07c00e96b19c9e5255e5e53ff835a0ebdfa9e67be6c31e0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4.json",
+      "sha256": "bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4-prereg.json",
+      "sha256": "74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5.json",
+      "sha256": "5f08697840c040991c15e130b9e763d64eacbf7304d357ce7abb3998e3479165"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5-prereg.json",
+      "sha256": "612048ab29807f1d966de6624e0848d83d8b84c6bc17cd9db443b20beeef577e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6.json",
+      "sha256": "ef093d8bee14381a1a9fe3ceab4d1f8bb853116a268af7e91311aeb0865c26da"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6-prereg.json",
+      "sha256": "f0e33f4bb3a97a62b6e0ed079ef195ac41e5ba0816f4a6413f66d12ffef3588a"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7.json",
+      "sha256": "28da749b6019b93913cc43f2cdb4ae3f10cce900b9b76dd38c8522aa43b4ee7e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7-prereg.json",
+      "sha256": "d7daba23832935c06068a22c1ae2eb7421510ccacf9c3c1661709c036a451fa3"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8.json",
+      "sha256": "3ce3fe85b9737dc0acbe28f45267f9c8fe57c6634ab77627539d6061340102a5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8-prereg.json",
+      "sha256": "399eaa3c5e92ca87bf939acc303ef79f99cb31160c653aedb249073a11aaeeda"
+    },
+    {
+      "path": "src/lib/capability/engine/barrier-node.ts",
+      "sha256": "a44a256346bcae025691beffbe4cb77656b0d747e5e42e87c441c9b7c8b7294a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/accounting-v08.ts",
+      "sha256": "75ef395c724d32615fefb81d25f2572b369c1de848b1724feaaa9a57f5e3c776"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v01.ts",
+      "sha256": "5fe97d0c564b50742761179aac047a319fb26cde0970573c52d36fb7d0fe35ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v02.ts",
+      "sha256": "67d152995c7f3ab3fdd26162099ca4f2848c0174c8d248981df142baba16817c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v03.ts",
+      "sha256": "ff20701ea6b43dc957bcb046de6dfe47528ec88649820b65ad5bdc34f8a44e76"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+      "sha256": "ad20c9c416efcc5fc8ef050c4404078afff0849a8d5d9c4c076cb9c2551f6502"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v05.ts",
+      "sha256": "5471bf206c64f590da43614b20c370c54bf186fab7e7c748fae78b1572de55b1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v06.ts",
+      "sha256": "4d91be42e581bb8b6c786fcd0d19f8d60d23d8bfaa9b55f21950a15a8e368ec8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v07.ts",
+      "sha256": "523042e74346386a34dc576ca6f09b4d15334b554940cddf6810cf6db7eabb8b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v08.ts",
+      "sha256": "6d86560834eb4b027303cecc1d5fa3e32cd4039cb4a878d5f65af4df6ef5996f"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark.ts",
+      "sha256": "e790d6cd983f0740e714b515090cbeb030c8bc322b64cc3e1e9441caee69db50"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cell.ts",
+      "sha256": "b58a1eeff03b08b688ba91f30f208414f40610a4d147e1c2672f1748fca2e37a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+      "sha256": "6b4003da1657a834d910db102a62668e6a8f96fcb887c519a10c5dc8171e8927"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v08.ts",
+      "sha256": "9dfb6d3702e903dd926ee889668746a8b1178b3aa8a533842a12913774130d44"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v05.ts",
+      "sha256": "5bc759b8857481cf20eb10d9e458642ba199dafb61a8299afcd7f1ea5d9dbbaa"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v06.ts",
+      "sha256": "cbc5b4aa3e332f61ae262bead1046c3d585189f7e27e594559f35566a6a52263"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v08.ts",
+      "sha256": "58641832b43721afacf3a730d5b1a09b02362958cd656c91fa58bc8b7d2d667a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/memory.ts",
+      "sha256": "55f1099ff48357a71b9d27449ed935c0d1ee27a883364a5cb10ea9d5001600f6"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/routing-v08.ts",
+      "sha256": "42a8412b02beeacff2c9e0f5ce08aa8c734f492ac3def147d3f0b2ec49958179"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/scp-stub.ts",
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/skip-recovery.ts",
+      "sha256": "27ae2023cdc09163285150876bd13b42253ebd79fa121fd71e17fa8ca1320dbb"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v01.ts",
+      "sha256": "da12bc2538ec253ff8fff00e87e7b5e504283440ab98a02e2a2a5b94c145e9d4"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v02.ts",
+      "sha256": "1f32cdd59d90f510cb27287226cdbe1dafeabd6304c2786bf18df296721ef29a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v03.ts",
+      "sha256": "c72363ed4eae06549d2f70c09bbf546bf46e0397e0601b07e3a9ad7b28bf18dc"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+      "sha256": "9be1d2dcc6fd405abd55a536217e465c51a5aac99abd142a1c410e09682fdac3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v05.ts",
+      "sha256": "a3dd0abf6c16c8395a271a1846b320dd000c76c5a129af916a34ff2856b33857"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v06.ts",
+      "sha256": "8c78c642b8f67f0c2fc6212e1c11b58d5d5c25268f605974a3e50615967ea3a1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v07.ts",
+      "sha256": "be2c6b410dfb589d07fc068d3ba71cd647d890a587e0d48b2f33d2bd122b3a17"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v08.ts",
+      "sha256": "46a9c802fe0d9c4cbe553c07a01e329593c4fd2adf2505bfacd86c3081be7edf"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite.ts",
+      "sha256": "4fc49e08a02c6ff04ce4f6a7765b1eef14658087a626a28123accdfb1548ff15"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/tetrahedral-unit-v07.ts",
+      "sha256": "d1280dbcea29bafd16169db45371e6f0d9694e1ea048b21d5a95c0a952e2906f"
+    }
+  ],
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any arm ran.",
+  "level4_writes": false,
+  "milestone": "V0.9",
+  "new_architectural_levels": 0,
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_chip_claim": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "0a1f8cf7bf62d12e9654de131844321280041aa11b0c333b7de798caba86c528",
+  "preregistration_file_sha256": "86ff5fdddaec376c3aa0556019e065e5ba47e0c894f0a75f6997cd770a26f01f",
+  "primary": {
+    "accounted": true,
+    "beats_flat": true,
+    "beats_flat_test": "23762664 < 27013824",
+    "beats_v08": true,
+    "beats_v08_test": "23762664 < 29766528",
+    "bit_exact": true,
+    "probes_rejected": true,
+    "reuse_gated": true,
+    "v08_parity": true
+  },
+  "question": {
+    "id": "Q1",
+    "prompt": "Does hierarchical V0.9 deliver strictly fewer operations per verified outcome than both flat and hierarchical V0.8, bit-exact, with every probe rejected and every cost counted?",
+    "verdict": "MET"
+  },
+  "repeatability": {
+    "hash": "5a79efa4be84b5796f70d86fbd97221aa5242df91e5a46eac4657736f79d615c",
+    "match": true,
+    "runs": 2
+  },
+  "replay": {
+    "check": "npm run check:virtual-silicon-v0.9",
+    "command": "npm run virtual-silicon:v0.9-benchmark"
+  },
+  "roadmap": [
+    {
+      "code": "V0.9",
+      "mark": "CURRENT",
+      "name": "Adaptive multiscale execution"
+    },
+    {
+      "code": "V1.0",
+      "mark": "PROPOSED",
+      "name": "Recursive verified memory"
+    },
+    {
+      "code": "V1.1",
+      "mark": "PROPOSED",
+      "name": "Hardware correspondence"
+    }
+  ],
+  "rtl_generated": false,
+  "rules": {
+    "ablation": "Ablations run on the same tasks and are reported, not used for the verdict. reduction-only: commit in place, no memory, no autonomy. memory-only: the V0.8 publish and parent-read ledger with the same bounded memory and the same autonomy. no-autonomy: commit in place and memory with REUSE_AND_RECORD fixed for every epoch. v0.8-parity: the V0.9 unit code with the V0.8 ledger, no memory, and no autonomy; it must reproduce the V0.8 hierarchical totals exactly, which checks that the V0.9 units changed nothing but the declared mechanisms.",
+    "autonomy": "State S_t is (action A_t, epochs spent in that action, the four bounded child records). Actions are REUSE_AND_RECORD (each child looks up its `.self()` record, reuses only a verified entry, and records fresh commits) and COMPUTE_ONLY (no lookup and no write). Evidence E_t is measured on epoch t: eligible lookups L_t and verified hits H_t summed over the four child slots. F: epochs 0 and 1 are warm-up and use REUSE_AND_RECORD. After epoch t >= 1, if A_t is REUSE_AND_RECORD and L_t > 0 and 4 * H_t < L_t (verified hit rate below 1/4), A_{t+1} is COMPUTE_ONLY; otherwise A_{t+1} stays REUSE_AND_RECORD. If A_t is COMPUTE_ONLY and it has run 2 epochs, A_{t+1} is REUSE_AND_RECORD for one re-probe epoch, then the same test applies. Each decision reads 8 evidence words (16 operations) and runs 6 decision operations. Each lookup and each verified hit adds 1 counter operation. The control word to each child costs 2 operations per task. The threshold 1/4 is fixed before the run and is not revised after it.",
+    "capacity": "Each Level 1 child slot owns one bounded record store with capacity 8 entries. When a write would exceed 8 entries, the least recently used entry is evicted first. Use means a verified hit or a write. Eviction costs 1 counted operation (the index delete).",
+    "commit_in_place": "Overhead reduction (one mechanism): commit in place. In V0.8 every Level 1 and Level 2 commit copied its 11 aggregated words into a published register (2 operations per word) and the parent then read each published word back and checked its residue range (2 operations per word). The aggregation step already wrote those 11 words with a mask by 65535, so the copy duplicates a write and the range check duplicates the mask. In V0.9 the aggregation registers are the committed registers. Commit writes one commit flag (1 operation, 1 crossing) and the parent reads the aggregation registers directly inside its own counted aggregation. Words, order, and values are unchanged, so every arm computes the same function. Level 0 publish is unchanged because the V0.7 cell is frozen.",
+    "control": "The Level 2 parent sends one control word to each Level 1 child before load: 0 = COMPUTE_ONLY, 1 = REUSE_AND_RECORD. The write and the child read cost 2 operations per child. The child never chooses its own action.",
+    "correctness": "The flat arm is the reference. It is the V0.8 flat 16-cell driver. Its cells are checked against a pure reference that calls the V0 step and foldReceived directly. Every other arm is compared to the flat arm on all 16 cell states, faces, and folded outcomes, on the four Level 1 committed views, and on the Level 2 view. On a verified reuse the cell words come from the record and the faces from the face-sum identity applied to the checked port words; they are compared to the flat cells like any computed task. A task is a verified outcome when every word matches and all 16 V0 probes are rejected.",
+    "entry": "An entry holds the workload identity key (the 16 inbound feature words of the child, compared word for word, not a hash), the execution-condition key (4 words), the generation word, the committed outputs (for each of the 4 cells: the 4 committed port words S, the 6 committed edge residues, the local outcome, and the folded outcome; then the 11-word Level 1 committed view), and the verification witness (for each cell the face-sum residue T = S0 + S1 + S2 + S3 mod 65536). A write first derives T for each cell (3 adds and 1 mask, 16 operations for 4 cells), then costs 1 operation per stored word plus 1 index insert: 16 + 16 + 4 + 1 + 4 x 13 + 11 + 1 = 101.",
+    "flat_memory_note": "Flat has no memory. A V0.9 win over flat on a repeat workload is a reuse advantage that the hierarchy enables (each Level 1 child owns a bounded record and the Level 2 parent decides when to use it). It is not an advantage of the hierarchy alone. Level 0 work is identical on every computed task, so the overhead reduction alone cannot beat flat.",
+    "primary": "PRIMARY success. Pooled over the three pre-declared workloads, hierarchical V0.9 operations per verified outcome are STRICTLY less than flat and STRICTLY less than hierarchical V0.8. The integer tests are v09Ops * flatVerified < flatOps * v09Verified and v09Ops * v08Verified < v08Ops * v09Verified. In addition every task on every arm is bit-exact against the flat reference (the flat reference itself matches a pure V0 recomputation), 100% of probes are rejected (every V0 unverified probe and every adversarial memory probe), every level, message, memory, control, and decision cost is inside totalOps, and every reuse passed identity, conditions, generation, and the witness chain. If all hold, the verdict is MET. If the counts are finite and any part fails, the verdict is NOT MET. If an arm has no verified outcome or the repeat run disagrees, the verdict is INSUFFICIENT_EVIDENCE. The verdict is not revised after the arms run.",
+    "reuse": "Reuse is allowed only when all of these pass on the same lookup: (1) identity: the 16 stored identity words equal the 16 inbound words; (2) conditions: the 4 stored condition words equal the current condition key; (3) generation: the stored generation equals the current generation, otherwise the entry is stale; (4) correctness: an independent witness chain recomputed from the inbound feature words and the stored port words matches every stored committed word. The chain has no early exit, so its cost is the same on every verified lookup. A failed lookup falls back to full computation through the cells, and the fresh commit overwrites the rejected entry.",
+    "soundness": "Why the witness chain is sound. (a) Vertex binding: the V0 vertex update starts at f and applies VERTEX_STEPS = 8 rounds of x -> c*x + f + k modulo 65536 with c = v + 3. Every round is affine in f over the ring of integers modulo 65536, so S_v = (A_v * f_v + K_v) mod 65536 for constants A_v and K_v computed from the frozen recurrence. The check script proves the identity for every legal feature 1..250 on all four vertices. A stored port word that does not belong to the inbound features fails this check, even when every other stored word was forged to agree with it. (b) Edge residues: each committed edge must equal (S_u + S_v) mod 65536 on its declared edge, which is the V0 edge payload. (c) Face sum: the V0 face loop adds S_i + S_j + S_k four times, so each face equals 4 * (T - S_opposite) mod 65536 with T = S0 + S1 + S2 + S3. That is the frozen V0.2 face-sum identity used by the 4D-SCP STUB recovery rule; this chain recomputes it in software and does not call the stub. (d) Local outcome: the sum of the four faces and six edges modulo 65536, as in the V0 step. (e) Fold: each cell's folded outcome is its local outcome plus the residues its bonded neighbours send on the V0.4 bonds, taken from the neighbours' already checked edges. (f) The Level 1 view is re-aggregated from the checked cell words with the V0.8 aggregation and compared word for word. Together (a) through (f) recompute every stored committed word from the inbound features, so a stored word that differs from what the V0 cell would compute is rejected. The chain is cheaper than recomputation because (a) and (c) are closed forms of the V0 loops. Those closed forms could also shorten fresh computation in every arm, flat included; V0.9 does not use them for fresh computation, so every computed task runs the frozen V0 step.",
+    "total_ops": "totalOps is the sum of the level 0, level 1, and level 2 ledgers. Each ledger is the V0.8 sum (vertex, face, outcome, local communication, route, feature crossing, publish, parent read, aggregation, probe, verify, 4D-SCP stub) plus the V0.9 terms: memory lookup, memory verification (the witness chain), memory write, eviction, LRU touch, adversarial probe harness, control words, evidence reads, evidence counters, and decision operations. Memory and probe-harness costs sit at level 1, where the records live. Control, evidence reads, evidence counters, and decisions sit at level 2. The 4D-SCP stub is not called. BarrierNode and edge nodes are off."
+  },
+  "scp_stub": {
+    "called": false,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "ops": 0,
+    "wired_to_production": false
+  },
+  "secondary": {
+    "ablation": [
+      {
+        "beats_flat": false,
+        "beats_v08": true,
+        "config": {
+          "autonomy": false,
+          "commitInPlace": true,
+          "memory": false
+        },
+        "id": "reduction-only",
+        "opsPerVerifiedOutcome": 5527,
+        "totalOps": 397944
+      },
+      {
+        "beats_flat": true,
+        "beats_v08": true,
+        "config": {
+          "autonomy": true,
+          "commitInPlace": false,
+          "memory": true
+        },
+        "id": "memory-only",
+        "opsPerVerifiedOutcome": 4798.847222222223,
+        "totalOps": 345517
+      },
+      {
+        "beats_flat": true,
+        "beats_v08": true,
+        "config": {
+          "autonomy": false,
+          "commitInPlace": true,
+          "memory": true
+        },
+        "id": "no-autonomy",
+        "opsPerVerifiedOutcome": 4645.597222222223,
+        "totalOps": 334483
+      }
+    ],
+    "flat_memory_note": "Flat has no memory. A V0.9 win over flat on a repeat workload is a reuse advantage that the hierarchy enables (each Level 1 child owns a bounded record and the Level 2 parent decides when to use it). It is not an advantage of the hierarchy alone. Level 0 work is identical on every computed task, so the overhead reduction alone cannot beat flat.",
+    "memory_probe_rejections": {
+      "adversarial": 15,
+      "rejected": 15
+    },
+    "no_repeat": {
+      "flatPer": 5211,
+      "id": "no-repeat",
+      "kind": "no-repeat",
+      "memoryOnlyPer": 6105.291666666667,
+      "noAutonomyPer": 6113.708333333333,
+      "reductionOnlyPer": 5527,
+      "reuseRate": "0/48",
+      "v08Per": 5742,
+      "v09BeatsFlat": false,
+      "v09BeatsFlatTest": "3392808 < 3001536",
+      "v09BeatsV08": false,
+      "v09BeatsV08Test": "3392808 < 3307392",
+      "v09Per": 5890.291666666667
+    },
+    "overhead_reduction": {
+      "mechanism": "commit in place",
+      "overhead_ops_removed": 15480,
+      "overhead_removed_fraction": 0.404896421846,
+      "overhead_removed_per_task": 215,
+      "reduction_only_beats_flat": false,
+      "reduction_only_beats_flat_test": "28651968 < 27013824",
+      "statement": "The overhead reduction alone does not beat flat. Level 0 work is identical on every computed task, and the hierarchy still pays Level 1 and Level 2 feature crossings that flat does not.",
+      "v08_overhead_over_flat_ops": 38232,
+      "v09_reduction_only_overhead_over_flat_ops": 22752
+    },
+    "per_workload": [
+      {
+        "flatPer": 5211,
+        "id": "repeat-cycle",
+        "kind": "repeat-heavy",
+        "memoryOnlyPer": 3412.625,
+        "noAutonomyPer": 3177.708333333334,
+        "reductionOnlyPer": 5527,
+        "reuseRate": "80/96",
+        "v08Per": 5742,
+        "v09BeatsFlat": true,
+        "v09BeatsFlatTest": "1841832 < 3001536",
+        "v09BeatsV08": true,
+        "v09BeatsV08Test": "1841832 < 3307392",
+        "v09Per": 3197.625
+      },
+      {
+        "flatPer": 5211,
+        "id": "hot-cold",
+        "kind": "mixed",
+        "memoryOnlyPer": 4878.625,
+        "noAutonomyPer": 4645.375,
+        "reductionOnlyPer": 5527,
+        "reuseRate": "40/96",
+        "v08Per": 5742,
+        "v09BeatsFlat": true,
+        "v09BeatsFlatTest": "2686248 < 3001536",
+        "v09BeatsV08": true,
+        "v09BeatsV08Test": "2686248 < 3307392",
+        "v09Per": 4663.625
+      },
+      {
+        "flatPer": 5211,
+        "id": "no-repeat",
+        "kind": "no-repeat",
+        "memoryOnlyPer": 6105.291666666667,
+        "noAutonomyPer": 6113.708333333333,
+        "reductionOnlyPer": 5527,
+        "reuseRate": "0/48",
+        "v08Per": 5742,
+        "v09BeatsFlat": false,
+        "v09BeatsFlatTest": "3392808 < 3001536",
+        "v09BeatsV08": false,
+        "v09BeatsV08Test": "3392808 < 3307392",
+        "v09Per": 5890.291666666667
+      }
+    ],
+    "reuse": {
+      "eligibleLookups": 240,
+      "fraction": "120/240",
+      "liveRejections": 0,
+      "rate": 0.5,
+      "verifiedHits": 120
+    }
+  },
+  "software_simulation_only": true,
+  "status": "RECORDED — SOFTWARE ADAPTIVE MULTISCALE EXECUTION TEST",
+  "title": "Adaptive multiscale execution",
+  "verdict": "MET",
+  "workloads": [
+    {
+      "arms": [
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "flat",
+          "interLevelMessages": 8136,
+          "interLevelOps": 24072,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 2208,
+              "interLevelOps": 10656,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 10656,
+              "verifyOps": 0
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 552,
+              "interLevelOps": 2664,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 2664,
+              "verifyOps": 0
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5211,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5435,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 130440,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 125064,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.8",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 2,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 3,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24066,
+              "opsPerVerifiedOutcome": 6016.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 1,
+              "ops": 12691,
+              "opsPerVerifiedOutcome": 3172.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 2,
+              "ops": 10002,
+              "opsPerVerifiedOutcome": 2500.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 3,
+              "ops": 10002,
+              "opsPerVerifiedOutcome": 2500.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 4,
+              "ops": 10002,
+              "opsPerVerifiedOutcome": 2500.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 5,
+              "ops": 9980,
+              "opsPerVerifiedOutcome": 2495,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.9",
+          "interLevelMessages": 5144,
+          "interLevelOps": 12768,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 15808,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 512,
+              "interLevelMessages": 896,
+              "interLevelOps": 1792,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 1280,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 23744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 1008,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2000,
+              "interLevelOps": 4944,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 1632,
+              "memTouchOps": 80,
+              "memVerifyOps": 34480,
+              "memWriteOps": 1616,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 768,
+              "scpStubOps": 0,
+              "totalOps": 46497,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 176,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2248,
+              "interLevelOps": 6032,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6502,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 80,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 320,
+            "childComputationsAvoided": 80,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 0,
+            "liveRejections": 0,
+            "misses": 16,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.833333333333,
+            "reuseRateFraction": "80/96",
+            "verifiedHits": 80,
+            "writes": 16
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 3197.625,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 6796.375,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 43185,
+            "numerator": 163113,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 76743,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "reduction-only",
+          "interLevelMessages": 11328,
+          "interLevelOps": 30336,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 3840,
+              "interLevelOps": 13824,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 14880,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5527,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5751,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 138024,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 132648,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 2,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 3,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 16
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24926,
+              "opsPerVerifiedOutcome": 6231.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 1,
+              "ops": 13551,
+              "opsPerVerifiedOutcome": 3387.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 2,
+              "ops": 10862,
+              "opsPerVerifiedOutcome": 2715.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 3,
+              "ops": 10862,
+              "opsPerVerifiedOutcome": 2715.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 4,
+              "ops": 10862,
+              "opsPerVerifiedOutcome": 2715.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 16,
+              "epoch": 5,
+              "ops": 10840,
+              "opsPerVerifiedOutcome": 2710,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "memory-only",
+          "interLevelMessages": 7664,
+          "interLevelOps": 17928,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 15808,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 512,
+              "interLevelMessages": 896,
+              "interLevelOps": 1792,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 1280,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 23744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 1008,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 4016,
+              "interLevelOps": 9072,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 1632,
+              "memTouchOps": 80,
+              "memVerifyOps": 34480,
+              "memWriteOps": 1616,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 768,
+              "scpStubOps": 0,
+              "totalOps": 50625,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 176,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2752,
+              "interLevelOps": 7064,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7534,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 80,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 320,
+            "childComputationsAvoided": 80,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 0,
+            "liveRejections": 0,
+            "misses": 16,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.833333333333,
+            "reuseRateFraction": "80/96",
+            "verifiedHits": 80,
+            "writes": 16
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 3412.625,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7011.375,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 43185,
+            "numerator": 168273,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 81903,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 23996,
+              "opsPerVerifiedOutcome": 5999,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 16,
+              "epoch": 1,
+              "ops": 12605,
+              "opsPerVerifiedOutcome": 3151.25,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 16,
+              "epoch": 2,
+              "ops": 9916,
+              "opsPerVerifiedOutcome": 2479,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 16,
+              "epoch": 3,
+              "ops": 9916,
+              "opsPerVerifiedOutcome": 2479,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 16,
+              "epoch": 4,
+              "ops": 9916,
+              "opsPerVerifiedOutcome": 2479,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 16,
+              "epoch": 5,
+              "ops": 9916,
+              "opsPerVerifiedOutcome": 2479,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "no-autonomy",
+          "interLevelMessages": 5008,
+          "interLevelOps": 12496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 15808,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 512,
+              "interLevelMessages": 896,
+              "interLevelOps": 1792,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 1280,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 23744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 1008,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2000,
+              "interLevelOps": 4944,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 1632,
+              "memTouchOps": 80,
+              "memVerifyOps": 34480,
+              "memWriteOps": 1616,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 768,
+              "scpStubOps": 0,
+              "totalOps": 46497,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 80,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 320,
+            "childComputationsAvoided": 80,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 0,
+            "liveRejections": 0,
+            "misses": 16,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.833333333333,
+            "reuseRateFraction": "80/96",
+            "verifiedHits": 80,
+            "writes": 16
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 3177.708333333334,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 6776.458333333333,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 43185,
+            "numerator": 162635,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 76265,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "v0.8-parity",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        }
+      ],
+      "distinctTasks": 4,
+      "epochs": 6,
+      "id": "repeat-cycle",
+      "kind": "repeat-heavy",
+      "parity": {
+        "exact": true,
+        "matches": 24,
+        "tasks": 24
+      },
+      "profile": "compact",
+      "seeds": [
+        10593203
+      ],
+      "tasks": 24,
+      "tasksPerEpoch": 4
+    },
+    {
+      "arms": [
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "flat",
+          "interLevelMessages": 8136,
+          "interLevelOps": 24072,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 2208,
+              "interLevelOps": 10656,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 10656,
+              "verifyOps": 0
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 552,
+              "interLevelOps": 2664,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 2664,
+              "verifyOps": 0
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5211,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5435,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 130440,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 125064,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.8",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 2,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 3,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24066,
+              "opsPerVerifiedOutcome": 6016.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 1,
+              "ops": 19723,
+              "opsPerVerifiedOutcome": 4930.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 2,
+              "ops": 17034,
+              "opsPerVerifiedOutcome": 4258.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 3,
+              "ops": 17042,
+              "opsPerVerifiedOutcome": 4260.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 4,
+              "ops": 17042,
+              "opsPerVerifiedOutcome": 4260.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 5,
+              "ops": 17020,
+              "opsPerVerifiedOutcome": 4255,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.9",
+          "interLevelMessages": 8304,
+          "interLevelOps": 21688,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 55328,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 1792,
+              "interLevelMessages": 3136,
+              "interLevelOps": 6272,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 4480,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 67744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 3528,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2920,
+              "interLevelOps": 9384,
+              "level": 1,
+              "memEvictOps": 24,
+              "memLookupOps": 1632,
+              "memTouchOps": 40,
+              "memVerifyOps": 17240,
+              "memWriteOps": 5656,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 2688,
+              "scpStubOps": 0,
+              "totalOps": 37721,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 136,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2248,
+              "interLevelOps": 6032,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6462,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 40,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 160,
+            "childComputationsAvoided": 40,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 24,
+            "liveRejections": 0,
+            "misses": 56,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.416666666667,
+            "reuseRateFraction": "40/96",
+            "verifiedHits": 40,
+            "writes": 56
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 4663.625,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7161.041666666667,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 29969,
+            "numerator": 171865,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 111927,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "reduction-only",
+          "interLevelMessages": 11328,
+          "interLevelOps": 30336,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 3840,
+              "interLevelOps": 13824,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 14880,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5527,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5751,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 138024,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 132648,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 2,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 3,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "verified hit rate at or above 1/4",
+              "rejections": 0,
+              "verifiedHits": 8
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24926,
+              "opsPerVerifiedOutcome": 6231.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 1,
+              "ops": 20583,
+              "opsPerVerifiedOutcome": 5145.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 2,
+              "ops": 17894,
+              "opsPerVerifiedOutcome": 4473.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 3,
+              "ops": 17902,
+              "opsPerVerifiedOutcome": 4475.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 4,
+              "ops": 17902,
+              "opsPerVerifiedOutcome": 4475.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 8,
+              "epoch": 5,
+              "ops": 17880,
+              "opsPerVerifiedOutcome": 4470,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "memory-only",
+          "interLevelMessages": 10824,
+          "interLevelOps": 26848,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 55328,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 1792,
+              "interLevelMessages": 3136,
+              "interLevelOps": 6272,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 4480,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 67744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 3528,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 4936,
+              "interLevelOps": 13512,
+              "level": 1,
+              "memEvictOps": 24,
+              "memLookupOps": 1632,
+              "memTouchOps": 40,
+              "memVerifyOps": 17240,
+              "memWriteOps": 5656,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 2688,
+              "scpStubOps": 0,
+              "totalOps": 41849,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 136,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2752,
+              "interLevelOps": 7064,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7494,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 40,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 160,
+            "childComputationsAvoided": 40,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 24,
+            "liveRejections": 0,
+            "misses": 56,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.416666666667,
+            "reuseRateFraction": "40/96",
+            "verifiedHits": 40,
+            "writes": 56
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 4878.625,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7376.041666666667,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 29969,
+            "numerator": 177025,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 117087,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 23996,
+              "opsPerVerifiedOutcome": 5999,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 8,
+              "epoch": 1,
+              "ops": 19645,
+              "opsPerVerifiedOutcome": 4911.25,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 8,
+              "epoch": 2,
+              "ops": 16956,
+              "opsPerVerifiedOutcome": 4239,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 8,
+              "epoch": 3,
+              "ops": 16964,
+              "opsPerVerifiedOutcome": 4241,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 8,
+              "epoch": 4,
+              "ops": 16964,
+              "opsPerVerifiedOutcome": 4241,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 8,
+              "epoch": 5,
+              "ops": 16964,
+              "opsPerVerifiedOutcome": 4241,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "no-autonomy",
+          "interLevelMessages": 8168,
+          "interLevelOps": 21416,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 55328,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 1792,
+              "interLevelMessages": 3136,
+              "interLevelOps": 6272,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 4480,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 67744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 3528,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2920,
+              "interLevelOps": 9384,
+              "level": 1,
+              "memEvictOps": 24,
+              "memLookupOps": 1632,
+              "memTouchOps": 40,
+              "memVerifyOps": 17240,
+              "memWriteOps": 5656,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 2688,
+              "scpStubOps": 0,
+              "totalOps": 37721,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 40,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 160,
+            "childComputationsAvoided": 40,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 24,
+            "liveRejections": 0,
+            "misses": 56,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0.416666666667,
+            "reuseRateFraction": "40/96",
+            "verifiedHits": 40,
+            "writes": 56
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 4645.375,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7142.791666666667,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 29969,
+            "numerator": 171427,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 111489,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "v0.8-parity",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        }
+      ],
+      "distinctTasks": 14,
+      "epochs": 6,
+      "id": "hot-cold",
+      "kind": "mixed",
+      "parity": {
+        "exact": true,
+        "matches": 24,
+        "tasks": 24
+      },
+      "profile": "spread",
+      "seeds": [
+        10593209,
+        10593217,
+        10593241,
+        10593253
+      ],
+      "tasks": 24,
+      "tasksPerEpoch": 4
+    },
+    {
+      "arms": [
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 20844,
+              "opsPerVerifiedOutcome": 5211,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "flat",
+          "interLevelMessages": 8136,
+          "interLevelOps": 24072,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 2208,
+              "interLevelOps": 10656,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 10656,
+              "verifyOps": 0
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 0,
+              "interLevelMessages": 552,
+              "interLevelOps": 2664,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 0,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 2664,
+              "verifyOps": 0
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5211,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5435,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 130440,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 125064,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.8",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "verified hit rate below 1/4",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "epoch": 2,
+              "lookups": 0,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "compute-only hold",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "epoch": 3,
+              "lookups": 0,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "re-probe after 2 compute-only epochs",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "verified hit rate below 1/4",
+              "rejections": 0,
+              "verifiedHits": 0
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24066,
+              "opsPerVerifiedOutcome": 6016.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 26755,
+              "opsPerVerifiedOutcome": 6688.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22162,
+              "opsPerVerifiedOutcome": 5540.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22162,
+              "opsPerVerifiedOutcome": 5540.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 24082,
+              "opsPerVerifiedOutcome": 6020.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22140,
+              "opsPerVerifiedOutcome": 5535,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "hierarchical-v0.9",
+          "interLevelMessages": 11464,
+          "interLevelOps": 30608,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 3840,
+              "interLevelOps": 13824,
+              "level": 1,
+              "memEvictOps": 16,
+              "memLookupOps": 816,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 4848,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 23249,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 48,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2248,
+              "interLevelOps": 6032,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6374,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 0,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 0,
+            "childComputationsAvoided": 0,
+            "childSlots": 4,
+            "eligibleLookups": 48,
+            "evictions": 16,
+            "liveRejections": 0,
+            "misses": 48,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0,
+            "reuseRateFraction": "0/48",
+            "verifiedHits": 0,
+            "writes": 48
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 5890.291666666667,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 6811.708333333333,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 11057,
+            "numerator": 163481,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 141367,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22108,
+              "opsPerVerifiedOutcome": 5527,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "reduction-only",
+          "interLevelMessages": 11328,
+          "interLevelOps": 30336,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 3840,
+              "interLevelOps": 13824,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 14880,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5527,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5751,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 138024,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 132648,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 0,
+              "lookups": 16,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "warm-up",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 1,
+              "lookups": 16,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "verified hit rate below 1/4",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "epoch": 2,
+              "lookups": 0,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "compute-only hold",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "epoch": 3,
+              "lookups": 0,
+              "nextAction": "REUSE_AND_RECORD",
+              "ops": 22,
+              "reason": "re-probe after 2 compute-only epochs",
+              "rejections": 0,
+              "verifiedHits": 0
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "epoch": 4,
+              "lookups": 16,
+              "nextAction": "COMPUTE_ONLY",
+              "ops": 22,
+              "reason": "verified hit rate below 1/4",
+              "rejections": 0,
+              "verifiedHits": 0
+            }
+          ],
+          "epochs": [
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 24926,
+              "opsPerVerifiedOutcome": 6231.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 27615,
+              "opsPerVerifiedOutcome": 6903.75,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 23022,
+              "opsPerVerifiedOutcome": 5755.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 23022,
+              "opsPerVerifiedOutcome": 5755.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "REUSE_AND_RECORD",
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 24942,
+              "opsPerVerifiedOutcome": 6235.5,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": "COMPUTE_ONLY",
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 23000,
+              "opsPerVerifiedOutcome": 5750,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "memory-only",
+          "interLevelMessages": 13984,
+          "interLevelOps": 35768,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 16,
+              "memLookupOps": 816,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 4848,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 27377,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 192,
+              "decisionOps": 30,
+              "evidenceCountOps": 48,
+              "evidenceReadOps": 80,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2752,
+              "interLevelOps": 7064,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7406,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 0,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 0,
+            "childComputationsAvoided": 0,
+            "childSlots": 4,
+            "eligibleLookups": 48,
+            "evictions": 16,
+            "liveRejections": 0,
+            "misses": 48,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0,
+            "reuseRateFraction": "0/48",
+            "verifiedHits": 0,
+            "writes": 48
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 6105.291666666667,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7026.708333333333,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 11057,
+            "numerator": 168641,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 146527,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 23996,
+              "opsPerVerifiedOutcome": 5999,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 26685,
+              "opsPerVerifiedOutcome": 6671.25,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 24012,
+              "opsPerVerifiedOutcome": 6003,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 24012,
+              "opsPerVerifiedOutcome": 6003,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 24012,
+              "opsPerVerifiedOutcome": 6003,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 24012,
+              "opsPerVerifiedOutcome": 6003,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "no-autonomy",
+          "interLevelMessages": 11328,
+          "interLevelOps": 30336,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 3840,
+              "interLevelOps": 13824,
+              "level": 1,
+              "memEvictOps": 64,
+              "memLookupOps": 1632,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 9696,
+              "parentReadOps": 0,
+              "probeHarnessOps": 2689,
+              "probeOps": 0,
+              "publishOps": 96,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 28961,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2112,
+              "interLevelOps": 5760,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 24,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 6024,
+              "verifyOps": 264
+            }
+          ],
+          "memory": {
+            "candidates": 0,
+            "capacityPerChild": 8,
+            "cellComputationsAvoided": 0,
+            "childComputationsAvoided": 0,
+            "childSlots": 4,
+            "eligibleLookups": 96,
+            "evictions": 64,
+            "liveRejections": 0,
+            "misses": 96,
+            "rejectedCondition": 0,
+            "rejectedIdentity": 0,
+            "rejectedStale": 0,
+            "rejectedWitness": 0,
+            "reuseRate": 0,
+            "reuseRateFraction": "0/96",
+            "verifiedHits": 0,
+            "writes": 96
+          },
+          "memoryProbeCases": [
+            {
+              "expect": "rejected",
+              "id": "poisoned-output",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "poisoned-consistent",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "witness"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "stale-generation",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "stale"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-condition",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "condition"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "rejected",
+              "id": "mismatched-identity",
+              "ops": 448,
+              "passed": true,
+              "reasons": [
+                "identity"
+              ],
+              "result": "rejected"
+            },
+            {
+              "expect": "accepted",
+              "id": "valid-control",
+              "ops": 449,
+              "passed": true,
+              "reasons": [],
+              "result": "accepted"
+            }
+          ],
+          "memoryProbesAdversarial": 5,
+          "memoryProbesRejected": 5,
+          "opsPerVerifiedOutcome": 6113.708333333333,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 7511.125,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 16769,
+            "numerator": 180267,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 146729,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        },
+        {
+          "bitExactMatches": 384,
+          "bitExactRatio": "384/384",
+          "cells": 384,
+          "channelsSumToTotal": true,
+          "decisions": [],
+          "epochs": [
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 0,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 1,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 2,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 3,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 4,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            },
+            {
+              "action": null,
+              "childHits": 0,
+              "epoch": 5,
+              "ops": 22968,
+              "opsPerVerifiedOutcome": 5742,
+              "tasks": 4,
+              "verifiedOutcomes": 4
+            }
+          ],
+          "faceMismatches": 0,
+          "id": "v0.8-parity",
+          "interLevelMessages": 13848,
+          "interLevelOps": 35496,
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 94848,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5376,
+              "interLevelOps": 10752,
+              "level": 0,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 0,
+              "probeHarnessOps": 0,
+              "probeOps": 2688,
+              "publishOps": 7680,
+              "routeOps": 0,
+              "scpStubOps": 0,
+              "totalOps": 111744,
+              "verifyOps": 3456
+            },
+            {
+              "aggregationOps": 6048,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 5856,
+              "interLevelOps": 17952,
+              "level": 1,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 2112,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 2112,
+              "routeOps": 4608,
+              "scpStubOps": 0,
+              "totalOps": 19008,
+              "verifyOps": 1056
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "controlOps": 0,
+              "decisionOps": 0,
+              "evidenceCountOps": 0,
+              "evidenceReadOps": 0,
+              "featureCrossingOps": 3072,
+              "interLevelMessages": 2616,
+              "interLevelOps": 6792,
+              "level": 2,
+              "memEvictOps": 0,
+              "memLookupOps": 0,
+              "memTouchOps": 0,
+              "memVerifyOps": 0,
+              "memWriteOps": 0,
+              "parentReadOps": 528,
+              "probeHarnessOps": 0,
+              "probeOps": 0,
+              "publishOps": 528,
+              "routeOps": 1152,
+              "scpStubOps": 0,
+              "totalOps": 7056,
+              "verifyOps": 264
+            }
+          ],
+          "memory": null,
+          "memoryProbeCases": [],
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "opsPerVerifiedOutcome": 5742,
+          "proxy": {
+            "estimatedCostPerVerifiedOutcome": 5966,
+            "label": "proxy, not market price",
+            "memoryOpUnitCost": 2,
+            "memoryOps": 2688,
+            "numerator": 143184,
+            "softwareOpUnitCost": 1
+          },
+          "tasks": 24,
+          "totalOps": 137808,
+          "v0ProbeRatio": "384/384",
+          "v0ProbesRejected": 384,
+          "verifiedOutcomes": 24,
+          "verifiedRatio": "24/24"
+        }
+      ],
+      "distinctTasks": 24,
+      "epochs": 6,
+      "id": "no-repeat",
+      "kind": "no-repeat",
+      "parity": {
+        "exact": true,
+        "matches": 24,
+        "tasks": 24
+      },
+      "profile": "compact",
+      "seeds": [
+        10593259,
+        10593271,
+        10593283,
+        10593301,
+        10593311,
+        10593323
+      ],
+      "tasks": 24,
+      "tasksPerEpoch": 4
+    }
+  ]
+}

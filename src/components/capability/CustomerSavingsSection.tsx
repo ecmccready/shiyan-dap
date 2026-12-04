@@ -2,6 +2,7 @@ import { AcquisitionGateAudit } from "@/components/capability/AcquisitionGateAud
 import {
   buildCustomerSavings,
   formatFixtureNumber,
+  type MeasuredComparison,
   type ProxyArm,
   type SavingsRow,
 } from "@/lib/capability/customer-savings";
@@ -88,6 +89,48 @@ function SavingsTable({ rows }: { rows: SavingsRow[] }) {
 }
 
 /** Shared measured-savings section. Numbers are read from the frozen fixtures at render. */
+function percent(fraction: number): string {
+  return `${formatFixtureNumber(Math.round(fraction * 1000) / 10)}%`;
+}
+
+function MeasuredBlock({ item }: { item: MeasuredComparison }) {
+  const rows = [
+    { id: "flat", label: "Flat 16-cell reference", ops: item.opsPerVerifiedOutcome.flat, proxy: item.proxyCostPerVerifiedOutcome.flat },
+    { id: "v08", label: "Hierarchical V0.8", ops: item.opsPerVerifiedOutcome.v08, proxy: item.proxyCostPerVerifiedOutcome.v08 },
+    { id: "v09", label: "Hierarchical V0.9", ops: item.opsPerVerifiedOutcome.v09, proxy: item.proxyCostPerVerifiedOutcome.v09 },
+  ];
+  return (
+    <div className="space-y-2" data-measured-comparison={item.milestone} data-measured-verdict={item.verdict} data-proxy-label={item.label}>
+      <h3 className="text-base font-semibold text-zinc-100">{item.milestone} measured comparison ({item.label})</h3>
+      <p className="text-sm text-zinc-300">
+        Verdict {item.verdict}. Read from {item.fixturePath} through a frozen field map. Counted operations per verified outcome change by {percent(item.opsReductionVsFlat)} against flat
+        (positive means fewer). The proxy cost per verified outcome changes by {percent(item.proxyReductionVsFlat)} against flat.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[480px] text-left text-sm">
+          <thead className="text-zinc-400">
+            <tr>
+              <th className="px-3 py-2 font-medium">Arm</th>
+              <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+              <th className="px-3 py-2 font-medium">{item.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id} className="border-t border-zinc-800" data-measured-arm={row.id}>
+                <td className="px-3 py-2">{row.label}</td>
+                <td className="px-3 py-2 font-mono">{show(row.ops)}</td>
+                <td className="px-3 py-2 font-mono">{show(row.proxy)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm text-zinc-300" data-measured-statement>{item.statement}</p>
+    </div>
+  );
+}
+
 export function CustomerSavingsSection() {
   const report = buildCustomerSavings();
   const proxyRows = report.rows.filter((row) => row.proxy !== null);
@@ -125,6 +168,7 @@ export function CustomerSavingsSection() {
           </div>
         ))}
       </div>
+      {report.measured.map((item) => <MeasuredBlock key={item.milestone} item={item} />)}
       <div
         className="space-y-2 rounded-xl border border-amber-900/80 bg-amber-950/30 p-4"
         data-hardware-performance

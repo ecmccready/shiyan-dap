@@ -64,6 +64,20 @@ export type UnmappedMilestone = {
   fixturePath: string;
 };
 
+/** V0.9 measured comparison. Every number is a recorded fixture field read through the frozen V0.9 field map. */
+export type MeasuredComparison = {
+  milestone: "V0.9";
+  verdict: string;
+  fixturePath: string;
+  label: typeof PROXY_LABEL;
+  opsPerVerifiedOutcome: { flat: number; v08: number; v09: number };
+  proxyCostPerVerifiedOutcome: { flat: number; v08: number; v09: number };
+  opsReductionVsFlat: number;
+  proxyReductionVsFlat: number;
+  proxyLowerThanFlat: boolean;
+  statement: string;
+};
+
 export type HardwarePerformance = {
   label: typeof PNR_LABEL;
   disclosure: string;
@@ -82,6 +96,7 @@ export type CustomerSavingsReport = {
   notSavings: NotSavingsNote[];
   omitted: OmittedMilestone[];
   unmapped: UnmappedMilestone[];
+  measured: MeasuredComparison[];
   hardware: HardwarePerformance;
   power: "needs real board";
   proxyLabel: typeof PROXY_LABEL;
@@ -382,6 +397,52 @@ function readV05(): { rows: SavingsRow[]; notSavings: NotSavingsNote[]; omitted:
   }
 }
 
+const V09_PATH = "fixtures/capability/virtual-silicon-v0.9.json";
+
+/**
+ * Frozen V0.9 field map. Reads only recorded commercialization fields of the V0.9 fixture.
+ * Returns null when any field is missing or the proxy label differs. It does not throw.
+ */
+export function mapV09(fixture: Record<string, unknown>, fixturePath: string): MeasuredComparison | null {
+  try {
+    if (fixture.milestone !== "V0.9") return null;
+    const verdict = str(fixture, "verdict");
+    const money = fixture.commercialization;
+    if (!isRecord(money) || money.label !== PROXY_LABEL) return null;
+    const ops = money.ops_per_verified_outcome;
+    if (!isRecord(ops)) return null;
+    if (typeof money.proxy_lower_than_flat !== "boolean") return null;
+    return {
+      milestone: "V0.9",
+      verdict,
+      fixturePath,
+      label: PROXY_LABEL,
+      opsPerVerifiedOutcome: { flat: num(ops, "flat"), v08: num(ops, "v08"), v09: num(ops, "v09") },
+      proxyCostPerVerifiedOutcome: {
+        flat: num(money, "flat_cost_per_verified_outcome"),
+        v08: num(money, "v08_cost_per_verified_outcome"),
+        v09: num(money, "v09_cost_per_verified_outcome"),
+      },
+      opsReductionVsFlat: num(money, "ops_v09_vs_flat_reduction_fraction"),
+      proxyReductionVsFlat: num(money, "v09_vs_flat_reduction_fraction"),
+      proxyLowerThanFlat: money.proxy_lower_than_flat,
+      statement: str(money, "customer_benefit"),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function readMeasured(): MeasuredComparison[] {
+  try {
+    if (!existsSync(join(repoRoot(), V09_PATH))) return [];
+    const row = mapV09(readJson(V09_PATH), V09_PATH);
+    return row ? [row] : [];
+  } catch {
+    return [];
+  }
+}
+
 const MAPPED_FIXTURES = new Set([
   "virtual-silicon-v0.2.json",
   "virtual-silicon-v0.3.json",
@@ -400,6 +461,7 @@ function readUnmappedFixtures(): UnmappedMilestone[] {
   for (const name of names) {
     if (!/^virtual-silicon-v0\.\d+\.json$/.test(name) || MAPPED_FIXTURES.has(name)) continue;
     const fixturePath = `fixtures/capability/${name}`;
+    if (fixturePath === V09_PATH && readMeasured().length > 0) continue;
     try {
       const parsed: unknown = JSON.parse(readFileSync(join(repoRoot(), fixturePath), "utf8"));
       const fixture = isRecord(parsed) ? parsed : {};
@@ -465,6 +527,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
   const v05 = readV05();
   if (v05.rows.length > 0) rows.push(...v05.rows);
   const unmapped = [...v05.unmapped, ...readUnmappedFixtures()];
+  const measured = readMeasured();
   const stubLabel = rows[0]?.stubLabel;
   if (!stubLabel || rows.some((row) => row.stubLabel !== stubLabel)) {
     throw new Error("4D-SCP STUB label is not the same on every MET row");
@@ -476,6 +539,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
     notSavings: [readNotMet(V01_PATH, "V0.1", "leverageFvsB"), ...v05.notSavings],
     omitted: v05.omitted,
     unmapped,
+    measured,
     hardware: readHardware(v03, v03rtl),
     power: "needs real board",
     proxyLabel: PROXY_LABEL,

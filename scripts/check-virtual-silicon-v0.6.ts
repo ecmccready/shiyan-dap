@@ -451,13 +451,13 @@ const allow = new Set([
   V06_FIXTURE_PATH,
   V06_PREREG_PATH,
 ]);
-const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts|virtual-silicon-v0\.8(?:-prereg)?\.json|virtual-silicon-v0\.8-benchmark\.ts|check-virtual-silicon-v0\.8\.ts|hierarchy-v08\.ts|cluster-v08\.ts|routing-v08\.ts|accounting-v08\.ts|benchmark-v08\.ts|suite-v08\.ts)$/;
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts|virtual-silicon-v0\.8(?:-prereg)?\.json|virtual-silicon-v0\.8-benchmark\.ts|check-virtual-silicon-v0\.8\.ts|hierarchy-v08\.ts|cluster-v08\.ts|routing-v08\.ts|accounting-v08\.ts|benchmark-v08\.ts|suite-v08\.ts|virtual-silicon-v0\.9(?:-prereg)?\.json|virtual-silicon-v0\.9-benchmark\.ts|check-virtual-silicon-v0\.9\.ts|suite-v09\.ts|self-memory-v09\.ts|hierarchy-v09\.ts|autonomy-v09\.ts|benchmark-v09\.ts|VirtualSiliconV09Section\.tsx|customer-savings\.ts|CustomerSavingsSection\.tsx)$/;
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
 check("the diff stays inside the V0.6 files or the V0.7 milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")
-  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.6") && !rel.includes("v0.7") && !rel.includes("v0.8"))
+  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.6") && !rel.includes("v0.7") && !rel.includes("v0.8") && !rel.includes("v0.9"))
   || rel === "src/lib/capability/engine/virtual-silicon/cell.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/memory.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/skip-recovery.ts"
