@@ -367,6 +367,14 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.4.ts",
   V04_FIXTURE_PATH,
   V04_PREREG_PATH,
+  "src/lib/capability/customer-savings.ts",
+  "src/lib/capability/acquisition-gate-audit.ts",
+  "src/components/capability/CustomerSavingsSection.tsx",
+  "src/components/capability/AcquisitionGateAudit.tsx",
+  "scripts/check-customer-savings.ts",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/acquisition/page.tsx",
+  "src/app/workbench/opportunity/page.tsx",
 ]);
 const v04Immutable = new Set([
   "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",

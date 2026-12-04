@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsSection";
 import { VirtualSiliconProposal } from "@/components/capability/VirtualSiliconProposal";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
@@ -109,6 +110,8 @@ export default function VirtualSiliconPage() {
             <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
           </p>
         </header>
+
+        <CustomerSavingsSection />
 
         <VirtualSiliconProposal />
 

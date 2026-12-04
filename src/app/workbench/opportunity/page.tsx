@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { CustomerSavingsPointer } from "@/components/capability/AcquisitionGateAudit";
 
 export default function OpportunityPage() {
   const [record, setRecord] = useState({
@@ -40,6 +41,10 @@ export default function OpportunityPage() {
         <p className="text-zinc-300 mb-10">
           Persist the prospect, their problem, proposed value, objective, baseline, success metric and acceptance threshold before any work begins.
         </p>
+
+        <div className="mb-8 rounded-xl border border-zinc-800 bg-zinc-950 p-5" data-customer-savings-link>
+          <CustomerSavingsPointer />
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

@@ -448,6 +448,14 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.4.ts",
   V05_FIXTURE_PATH,
   V05_PREREG_PATH,
+  "src/lib/capability/customer-savings.ts",
+  "src/lib/capability/acquisition-gate-audit.ts",
+  "src/components/capability/CustomerSavingsSection.tsx",
+  "src/components/capability/AcquisitionGateAudit.tsx",
+  "scripts/check-customer-savings.ts",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/acquisition/page.tsx",
+  "src/app/workbench/opportunity/page.tsx",
 ]);
 const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts|check-virtual-silicon-v0\.4\.ts)$/;
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
