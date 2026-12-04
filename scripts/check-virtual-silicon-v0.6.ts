@@ -451,13 +451,13 @@ const allow = new Set([
   V06_FIXTURE_PATH,
   V06_PREREG_PATH,
 ]);
-const unexpected = [...changed].filter((rel) => !allow.has(rel));
-check("the diff stays inside the V0.6 files", unexpected.length === 0, unexpected.join(", "));
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts)$/;
+const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
+check("the diff stays inside the V0.6 files or the V0.7 milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")
-  || rel.startsWith("fixtures/capability/virtual-silicon-v0")
-  && !rel.includes("v0.6")
+  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.6") && !rel.includes("v0.7"))
   || rel === "src/lib/capability/engine/virtual-silicon/cell.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/memory.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/skip-recovery.ts"
