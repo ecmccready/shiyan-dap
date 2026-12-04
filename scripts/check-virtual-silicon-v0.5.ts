@@ -457,8 +457,9 @@ const allow = new Set([
   "src/app/workbench/acquisition/page.tsx",
   "src/app/workbench/opportunity/page.tsx",
 ]);
-const unexpected = [...changed].filter((rel) => !allow.has(rel));
-check("the diff stays inside the V0.5 files", unexpected.length === 0, unexpected.join(", "));
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts|check-virtual-silicon-v0\.4\.ts)$/;
+const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
+check("the diff stays inside the V0.5 files or the V0.6 milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")

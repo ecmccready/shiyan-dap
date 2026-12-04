@@ -1,0 +1,2950 @@
+{
+  "acquisition_gate": {
+    "line": "LOCKED, 0 of 5",
+    "met": 0,
+    "of": 5
+  },
+  "aggregate": {
+    "arms": [
+      {
+        "communicationOps": 14352,
+        "edgeNodeOps": 0,
+        "id": "A",
+        "opsPerVerifiedOutcome": 1528,
+        "totalOps": 67232,
+        "verifiedOutcomes": 44
+      },
+      {
+        "communicationOps": 14352,
+        "edgeNodeOps": 2200,
+        "id": "B",
+        "opsPerVerifiedOutcome": 1578,
+        "totalOps": 69432,
+        "verifiedOutcomes": 44
+      },
+      {
+        "communicationOps": 4368,
+        "edgeNodeOps": 0,
+        "id": "C",
+        "opsPerVerifiedOutcome": 693.636363636364,
+        "totalOps": 30520,
+        "verifiedOutcomes": 44
+      },
+      {
+        "communicationOps": 4368,
+        "edgeNodeOps": 800,
+        "id": "D",
+        "opsPerVerifiedOutcome": 711.818181818182,
+        "totalOps": 31320,
+        "verifiedOutcomes": 44
+      },
+      {
+        "communicationOps": 4368,
+        "edgeNodeOps": 800,
+        "id": "E",
+        "opsPerVerifiedOutcome": 655.090909090909,
+        "totalOps": 28824,
+        "verifiedOutcomes": 44
+      },
+      {
+        "communicationOps": 4368,
+        "edgeNodeOps": 0,
+        "id": "F",
+        "opsPerVerifiedOutcome": 636.909090909091,
+        "totalOps": 28024,
+        "verifiedOutcomes": 44
+      }
+    ],
+    "best_fixed_arm": "E",
+    "evaluation_tasks": 44
+  },
+  "barrier_contract_demonstration": {
+    "admit_only_at_zero": true,
+    "cap_stops_before_zero": true,
+    "contracts_from_one_to_zero": true,
+    "deterministic": true,
+    "duplicate_store_rejected": true,
+    "finite_bound": true,
+    "future_record_invisible": true,
+    "loop_ops_match_declaration": true,
+    "probe_store_rejected": true,
+    "unverified_store_rejected": true,
+    "y_is_one": true
+  },
+  "clinical_claims": false,
+  "correctness_rule": "Each arm is bit-exact against its own full-recompute reference: the same workload, the same placement mask, the same features, and the full face update. Memory hits must reproduce the stored vertex state and outcome. Skip-and-recovery must reproduce the reference faces. Edge nodes change residue payloads, so arms with different masks are not required to share outcomes. The shared check is separate: vertex state and faces are identical on every arm of the same task, because a node map does not enter the local vertex update or the face recovery, and every arm that uses the same mask produces the same outcome. A cluster outcome is verified when all four cells are bit-exact and every unverified probe was rejected.",
+  "fixed_point_rule": {
+    "choice": "predicate-dependent-contraction",
+    "false_path_ops": 7,
+    "identity_on_all_residues": true,
+    "only_residue": 0,
+    "residues_checked": 65536,
+    "residues_where_predicate_holds": 1,
+    "summary": "At y = 1 the predicate (2*x) mod 65536 === x holds only at x = 0, which is the only residue in 0..65535. floor(0 / 2) = 0, so the contracted write equals the incoming residue. Every other residue is forwarded unchanged. The fixed-point node is therefore an identity on payloads. Its cost is 7 operations when the predicate fails and 9 when it holds. The 9-operation path is the V0.5 ledger length, and it is reached only at x = 0. The node never changes a folded outcome relative to forwarding the raw residue. Turning it on adds cost and does not change the bit pattern.",
+    "true_path_ops": 9
+  },
+  "fixture_sha256": "38f8c3663903bcd431f2d72f144cb806d2c64b20cecbe40200bc4a6bc855a9e8",
+  "format": "virtual-silicon-v0.6",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    5182031,
+    5182043,
+    5182061,
+    5182073,
+    5182091,
+    5182117,
+    5182129,
+    5182141
+  ],
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any arm ran.",
+  "milestone": "V0.6",
+  "phi": false,
+  "physical_asic": false,
+  "physical_chip_claim": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "04549fb796df85fdbf0ff7d257f5538b59c849c94a5946f2f3288215c17ae9cc",
+  "questions": [
+    {
+      "aggregate_overrides_verdict": false,
+      "aggregate_passed": false,
+      "failing_workloads": [
+        "repeat",
+        "once",
+        "wide-comm",
+        "heavy"
+      ],
+      "id": "Q1",
+      "prompt": "Does the edge topology itself help?",
+      "require_aggregate": false,
+      "verdict": "NOT MET",
+      "workloads": [
+        {
+          "B_beats_A": false,
+          "B_vs_A": "296960 > 309760",
+          "D_beats_C": false,
+          "D_vs_C": "108544 > 111744",
+          "correct": true,
+          "finite": true,
+          "passed": false,
+          "workload": "repeat"
+        },
+        {
+          "B_beats_A": false,
+          "B_vs_A": "18560 > 19360",
+          "D_beats_C": false,
+          "D_vs_C": "20320 > 21120",
+          "correct": true,
+          "finite": true,
+          "passed": false,
+          "workload": "once"
+        },
+        {
+          "B_beats_A": false,
+          "B_vs_A": "416768 > 429568",
+          "D_beats_C": false,
+          "D_vs_C": "138496 > 141696",
+          "correct": true,
+          "finite": true,
+          "passed": false,
+          "workload": "wide-comm"
+        },
+        {
+          "B_beats_A": false,
+          "B_vs_A": "143872 > 147072",
+          "D_beats_C": false,
+          "D_vs_C": "80000 > 81600",
+          "correct": true,
+          "finite": true,
+          "passed": false,
+          "workload": "heavy"
+        }
+      ]
+    },
+    {
+      "aggregate_overrides_verdict": false,
+      "aggregate_passed": true,
+      "failing_workloads": [
+        "once"
+      ],
+      "id": "Q2",
+      "prompt": "Does BarrierNode improve the result?",
+      "require_aggregate": false,
+      "verdict": "NOT MET",
+      "workloads": [
+        {
+          "C_beats_A": true,
+          "C_vs_A": "296960 > 108544",
+          "D_beats_B": true,
+          "D_vs_B": "309760 > 111744",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "repeat"
+        },
+        {
+          "C_beats_A": false,
+          "C_vs_A": "18560 > 20320",
+          "D_beats_B": false,
+          "D_vs_B": "19360 > 21120",
+          "correct": true,
+          "finite": true,
+          "passed": false,
+          "workload": "once"
+        },
+        {
+          "C_beats_A": true,
+          "C_vs_A": "416768 > 138496",
+          "D_beats_B": true,
+          "D_vs_B": "429568 > 141696",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "wide-comm"
+        },
+        {
+          "C_beats_A": true,
+          "C_vs_A": "143872 > 80000",
+          "D_beats_B": true,
+          "D_vs_B": "147072 > 81600",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "heavy"
+        }
+      ]
+    },
+    {
+      "aggregate_overrides_verdict": false,
+      "aggregate_passed": true,
+      "failing_workloads": [],
+      "id": "Q3",
+      "prompt": "Does skip-and-recovery add further improvement?",
+      "require_aggregate": false,
+      "verdict": "MET",
+      "workloads": [
+        {
+          "E_beats_D": true,
+          "E_vs_D": "111744 > 101760",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "repeat"
+        },
+        {
+          "E_beats_D": true,
+          "E_vs_D": "21120 > 18624",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "once"
+        },
+        {
+          "E_beats_D": true,
+          "E_vs_D": "141696 > 131712",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "wide-comm"
+        },
+        {
+          "E_beats_D": true,
+          "E_vs_D": "81600 > 76608",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "heavy"
+        }
+      ]
+    },
+    {
+      "aggregate_overrides_verdict": false,
+      "aggregate_passed": true,
+      "failing_workloads": [],
+      "id": "Q4",
+      "prompt": "Does adaptive placement beat the best fixed arm on the held-out evaluation?",
+      "require_aggregate": true,
+      "verdict": "MET",
+      "workloads": [
+        {
+          "F_beats_best": true,
+          "F_vs_best": "101760 > 98560",
+          "best_fixed_arm": "E",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "repeat"
+        },
+        {
+          "F_beats_best": true,
+          "F_vs_best": "18560 > 17824",
+          "best_fixed_arm": "A",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "once"
+        },
+        {
+          "F_beats_best": true,
+          "F_vs_best": "131712 > 128512",
+          "best_fixed_arm": "E",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "wide-comm"
+        },
+        {
+          "F_beats_best": true,
+          "F_vs_best": "76608 > 75008",
+          "best_fixed_arm": "E",
+          "correct": true,
+          "finite": true,
+          "passed": true,
+          "workload": "heavy"
+        }
+      ]
+    }
+  ],
+  "replay": {
+    "check": "npm run check:virtual-silicon-v0.6",
+    "command": "npm run virtual-silicon:v0.6-benchmark"
+  },
+  "rtl_generated": false,
+  "scope": {
+    "all_to_all": false,
+    "new_architectural_tiers": false,
+    "new_links": 0,
+    "new_memory_systems": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware."
+  },
+  "shared_check": {
+    "detail": "On every evaluation task, every arm reproduced Arm A's vertex state and faces. Arms that used the same placement mask produced the same outcome.",
+    "passed": true
+  },
+  "software_simulation_only": true,
+  "status": "RECORDED — SOFTWARE ADAPTIVE-EDGE TEST",
+  "strategy_memory": {
+    "kind": "fixture record of calibration placements",
+    "new_memory_system": false,
+    "reason_counts": [
+      {
+        "count": 64,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute"
+      }
+    ],
+    "records": [
+      {
+        "bit_exact": true,
+        "bonds": [],
+        "calibration_totalOps": 6160,
+        "mask": 0,
+        "matched_baseline_totalOps": 18560,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1"
+        ],
+        "calibration_totalOps": 6208,
+        "mask": 1,
+        "matched_baseline_totalOps": 18752,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2"
+        ],
+        "calibration_totalOps": 6208,
+        "mask": 2,
+        "matched_baseline_totalOps": 18752,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2"
+        ],
+        "calibration_totalOps": 6256,
+        "mask": 3,
+        "matched_baseline_totalOps": 18944,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3"
+        ],
+        "calibration_totalOps": 6208,
+        "mask": 4,
+        "matched_baseline_totalOps": 18752,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3"
+        ],
+        "calibration_totalOps": 6256,
+        "mask": 5,
+        "matched_baseline_totalOps": 18944,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 6256,
+        "mask": 6,
+        "matched_baseline_totalOps": 18944,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 6304,
+        "mask": 7,
+        "matched_baseline_totalOps": 19136,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "2-3"
+        ],
+        "calibration_totalOps": 6216,
+        "mask": 8,
+        "matched_baseline_totalOps": 18784,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "2-3"
+        ],
+        "calibration_totalOps": 6264,
+        "mask": 9,
+        "matched_baseline_totalOps": 18976,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 6264,
+        "mask": 10,
+        "matched_baseline_totalOps": 18976,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 6312,
+        "mask": 11,
+        "matched_baseline_totalOps": 19168,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 6264,
+        "mask": 12,
+        "matched_baseline_totalOps": 18976,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 6312,
+        "mask": 13,
+        "matched_baseline_totalOps": 19168,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 6312,
+        "mask": 14,
+        "matched_baseline_totalOps": 19168,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 6360,
+        "mask": 15,
+        "matched_baseline_totalOps": 19360,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [],
+        "calibration_totalOps": 4456,
+        "mask": 0,
+        "matched_baseline_totalOps": 4640,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1"
+        ],
+        "calibration_totalOps": 4504,
+        "mask": 1,
+        "matched_baseline_totalOps": 4688,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2"
+        ],
+        "calibration_totalOps": 4504,
+        "mask": 2,
+        "matched_baseline_totalOps": 4688,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2"
+        ],
+        "calibration_totalOps": 4552,
+        "mask": 3,
+        "matched_baseline_totalOps": 4736,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3"
+        ],
+        "calibration_totalOps": 4504,
+        "mask": 4,
+        "matched_baseline_totalOps": 4688,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3"
+        ],
+        "calibration_totalOps": 4552,
+        "mask": 5,
+        "matched_baseline_totalOps": 4736,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 4552,
+        "mask": 6,
+        "matched_baseline_totalOps": 4736,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 4600,
+        "mask": 7,
+        "matched_baseline_totalOps": 4784,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "2-3"
+        ],
+        "calibration_totalOps": 4512,
+        "mask": 8,
+        "matched_baseline_totalOps": 4696,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "2-3"
+        ],
+        "calibration_totalOps": 4560,
+        "mask": 9,
+        "matched_baseline_totalOps": 4744,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 4560,
+        "mask": 10,
+        "matched_baseline_totalOps": 4744,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 4608,
+        "mask": 11,
+        "matched_baseline_totalOps": 4792,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 4560,
+        "mask": 12,
+        "matched_baseline_totalOps": 4744,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 4608,
+        "mask": 13,
+        "matched_baseline_totalOps": 4792,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 4608,
+        "mask": 14,
+        "matched_baseline_totalOps": 4792,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 4656,
+        "mask": 15,
+        "matched_baseline_totalOps": 4840,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [],
+        "calibration_totalOps": 8032,
+        "mask": 0,
+        "matched_baseline_totalOps": 26048,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1"
+        ],
+        "calibration_totalOps": 8080,
+        "mask": 1,
+        "matched_baseline_totalOps": 26240,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2"
+        ],
+        "calibration_totalOps": 8080,
+        "mask": 2,
+        "matched_baseline_totalOps": 26240,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2"
+        ],
+        "calibration_totalOps": 8128,
+        "mask": 3,
+        "matched_baseline_totalOps": 26432,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3"
+        ],
+        "calibration_totalOps": 8080,
+        "mask": 4,
+        "matched_baseline_totalOps": 26240,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3"
+        ],
+        "calibration_totalOps": 8128,
+        "mask": 5,
+        "matched_baseline_totalOps": 26432,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 8128,
+        "mask": 6,
+        "matched_baseline_totalOps": 26432,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 8176,
+        "mask": 7,
+        "matched_baseline_totalOps": 26624,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "2-3"
+        ],
+        "calibration_totalOps": 8088,
+        "mask": 8,
+        "matched_baseline_totalOps": 26272,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "2-3"
+        ],
+        "calibration_totalOps": 8136,
+        "mask": 9,
+        "matched_baseline_totalOps": 26464,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 8136,
+        "mask": 10,
+        "matched_baseline_totalOps": 26464,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 8184,
+        "mask": 11,
+        "matched_baseline_totalOps": 26656,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 8136,
+        "mask": 12,
+        "matched_baseline_totalOps": 26464,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 8184,
+        "mask": 13,
+        "matched_baseline_totalOps": 26656,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 8184,
+        "mask": 14,
+        "matched_baseline_totalOps": 26656,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 8232,
+        "mask": 15,
+        "matched_baseline_totalOps": 26848,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [],
+        "calibration_totalOps": 9376,
+        "mask": 0,
+        "matched_baseline_totalOps": 17984,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1"
+        ],
+        "calibration_totalOps": 9424,
+        "mask": 1,
+        "matched_baseline_totalOps": 18080,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2"
+        ],
+        "calibration_totalOps": 9424,
+        "mask": 2,
+        "matched_baseline_totalOps": 18080,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2"
+        ],
+        "calibration_totalOps": 9472,
+        "mask": 3,
+        "matched_baseline_totalOps": 18176,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3"
+        ],
+        "calibration_totalOps": 9424,
+        "mask": 4,
+        "matched_baseline_totalOps": 18080,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3"
+        ],
+        "calibration_totalOps": 9472,
+        "mask": 5,
+        "matched_baseline_totalOps": 18176,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 9472,
+        "mask": 6,
+        "matched_baseline_totalOps": 18176,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3"
+        ],
+        "calibration_totalOps": 9520,
+        "mask": 7,
+        "matched_baseline_totalOps": 18272,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "2-3"
+        ],
+        "calibration_totalOps": 9432,
+        "mask": 8,
+        "matched_baseline_totalOps": 18096,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "2-3"
+        ],
+        "calibration_totalOps": 9480,
+        "mask": 9,
+        "matched_baseline_totalOps": 18192,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 9480,
+        "mask": 10,
+        "matched_baseline_totalOps": 18192,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "2-3"
+        ],
+        "calibration_totalOps": 9528,
+        "mask": 11,
+        "matched_baseline_totalOps": 18288,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 9480,
+        "mask": 12,
+        "matched_baseline_totalOps": 18192,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 9528,
+        "mask": 13,
+        "matched_baseline_totalOps": 18288,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 9528,
+        "mask": 14,
+        "matched_baseline_totalOps": 18288,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      },
+      {
+        "bit_exact": true,
+        "bonds": [
+          "0-1",
+          "0-2",
+          "0-3",
+          "2-3"
+        ],
+        "calibration_totalOps": 9576,
+        "mask": 15,
+        "matched_baseline_totalOps": 18384,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      }
+    ],
+    "rejected": 0,
+    "retained": 64,
+    "selected": [
+      {
+        "bonds": [],
+        "mask": 0,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "repeat"
+      },
+      {
+        "bonds": [],
+        "mask": 0,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "once"
+      },
+      {
+        "bonds": [],
+        "mask": 0,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "wide-comm"
+      },
+      {
+        "bonds": [],
+        "mask": 0,
+        "reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+        "retained": true,
+        "workload": "heavy"
+      }
+    ],
+    "summary": "64 of 64 calibration placements were retained. 0 were rejected. The cost policy's selected mask on each workload is listed with the same retain-or-reject reason."
+  },
+  "v05_context": {
+    "edge_node_ops_on_full_recompute": 3456,
+    "edge_node_ops_on_reuse_arms": 864,
+    "note": "V0.5 charged 864 edge-node operations on both reuse arms and 3456 on its full recompute. Those arms shared the nodes, so the cost cancelled in the comparison. The seed sets differ. This is context, not a paired test.",
+    "paired_comparison": false,
+    "seeds_differ": true
+  },
+  "verdict_aggregation": "Each question is scored on the evaluation split of every workload. A question is MET only when every workload passes its integer tests and every arm in those tests is fully verified, fully bit-exact, and rejects every probe, with zero face mismatches. It is NOT MET when the counts are complete and at least one workload fails an integer test or a correctness count. The failing workload ids are listed. It is INSUFFICIENT_EVIDENCE only when an arm is missing, a verified count is not positive, a total is not positive, or a ratio is not finite. The aggregate sum is reported beside the per-workload results. For Q1, Q2, and Q3 the aggregate does not override the every-workload rule. For Q4 the every-workload rule and the aggregate test must both pass.",
+  "workloads": [
+    {
+      "adaptive_bonds": [],
+      "adaptive_mask": 0,
+      "adaptive_reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+      "adaptive_retained": true,
+      "all_four_nodes_change_an_outcome": true,
+      "arms": [
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 2496,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.134483,
+          "computationsAvoided": 0,
+          "computeOps": 15040,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "A",
+          "label": "Arm A",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 704,
+          "misses": 16,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1160,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 18560,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 2496,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.128926,
+          "computationsAvoided": 0,
+          "computeOps": 15040,
+          "edgeNodeMessages": 128,
+          "edgeNodeOps": 800,
+          "edgeNodeShareOfTotalOps": 0.041322,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "B",
+          "label": "Arm B",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 704,
+          "misses": 16,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 224,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1210,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 19360,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.091981,
+          "computationsAvoided": 11280,
+          "computeOps": 3760,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "C",
+          "label": "Arm C",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 424,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 6784,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.089347,
+          "computationsAvoided": 11280,
+          "computeOps": 3760,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.028637,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "D",
+          "label": "Arm D",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 436.5,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 6984,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.098113,
+          "computationsAvoided": 12432,
+          "computeOps": 2608,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.031447,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "E",
+          "label": "Arm E",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 397.5,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 64,
+          "totalOps": 6360,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.101299,
+          "computationsAvoided": 12432,
+          "computeOps": 2608,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "F",
+          "label": "Arm F",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 385,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 64,
+          "totalOps": 6160,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        }
+      ],
+      "best_fixed_arm": "E",
+      "calibration_tasks": 16,
+      "cell_workload": 1,
+      "communication_weight": 1,
+      "evaluation_tasks": 16,
+      "factor": "High repetition. Four passes of each cold cluster. Compact features, vertex ledger once, communication weight 1.",
+      "fixed_point_only_matches_raw_outcome": true,
+      "id": "repeat",
+      "passes": 4,
+      "profile": "compact",
+      "seeds": [
+        5182031,
+        5182043
+      ]
+    },
+    {
+      "adaptive_bonds": [],
+      "adaptive_mask": 0,
+      "adaptive_reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+      "adaptive_retained": true,
+      "all_four_nodes_change_an_outcome": true,
+      "arms": [
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 16,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.134483,
+          "computationsAvoided": 0,
+          "computeOps": 3760,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "A",
+          "label": "Arm A",
+          "memoryRetrieveOps": 80,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1160,
+          "placementMask": 0,
+          "probesRejected": 16,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 16,
+          "totalOps": 4640,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        },
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 16,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.128926,
+          "computationsAvoided": 0,
+          "computeOps": 3760,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.041322,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "B",
+          "label": "Arm B",
+          "memoryRetrieveOps": 80,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1210,
+          "placementMask": 15,
+          "probesRejected": 16,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 16,
+          "totalOps": 4840,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 184,
+          "bitExactMatches": 16,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.122835,
+          "computationsAvoided": 0,
+          "computeOps": 3760,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "C",
+          "label": "Arm C",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1270,
+          "placementMask": 0,
+          "probesRejected": 16,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 16,
+          "totalOps": 5080,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 184,
+          "bitExactMatches": 16,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.118182,
+          "computationsAvoided": 0,
+          "computeOps": 3760,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.037879,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "D",
+          "label": "Arm D",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1320,
+          "placementMask": 15,
+          "probesRejected": 16,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 16,
+          "totalOps": 5280,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 184,
+          "bitExactMatches": 16,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.134021,
+          "computationsAvoided": 1152,
+          "computeOps": 2608,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.042955,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "E",
+          "label": "Arm E",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1164,
+          "placementMask": 15,
+          "probesRejected": 16,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 16,
+          "totalOps": 4656,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 184,
+          "bitExactMatches": 16,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.140036,
+          "computationsAvoided": 1152,
+          "computeOps": 2608,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "F",
+          "label": "Arm F",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 176,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1114,
+          "placementMask": 0,
+          "probesRejected": 16,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 16,
+          "totalOps": 4456,
+          "verifiedOutcomes": 4,
+          "verifiedRatio": "4/4"
+        }
+      ],
+      "best_fixed_arm": "A",
+      "calibration_tasks": 4,
+      "cell_workload": 1,
+      "communication_weight": 1,
+      "evaluation_tasks": 4,
+      "factor": "No repetition. One pass, so a barrier arm has no hit. Compact features, vertex ledger once, communication weight 1.",
+      "fixed_point_only_matches_raw_outcome": true,
+      "id": "once",
+      "passes": 1,
+      "profile": "compact",
+      "seeds": [
+        5182061,
+        5182073
+      ]
+    },
+    {
+      "adaptive_bonds": [],
+      "adaptive_mask": 0,
+      "adaptive_reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+      "adaptive_retained": true,
+      "all_four_nodes_change_an_outcome": true,
+      "arms": [
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 2496,
+          "communicationOps": 9984,
+          "communicationShareOfTotalOps": 0.383292,
+          "computationsAvoided": 0,
+          "computeOps": 15040,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "A",
+          "label": "Arm A",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 704,
+          "misses": 16,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1628,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 26048,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 2496,
+          "communicationOps": 9984,
+          "communicationShareOfTotalOps": 0.371871,
+          "computationsAvoided": 0,
+          "computeOps": 15040,
+          "edgeNodeMessages": 128,
+          "edgeNodeOps": 800,
+          "edgeNodeShareOfTotalOps": 0.029797,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "B",
+          "label": "Arm B",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 704,
+          "misses": 16,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 192,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 32,
+              "messagesTo": 32,
+              "ops": 224,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1678,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 26848,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.288355,
+          "computationsAvoided": 11280,
+          "computeOps": 3760,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "C",
+          "label": "Arm C",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 541,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 8656,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.281843,
+          "computationsAvoided": 11280,
+          "computeOps": 3760,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.022584,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "D",
+          "label": "Arm D",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 553.5,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 64,
+          "totalOps": 8856,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.303207,
+          "computationsAvoided": 12432,
+          "computeOps": 2608,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.024295,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "E",
+          "label": "Arm E",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 514.5,
+          "placementMask": 15,
+          "probesRejected": 64,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 64,
+          "totalOps": 8232,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 736,
+          "bitExactMatches": 64,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 2496,
+          "communicationShareOfTotalOps": 0.310757,
+          "computationsAvoided": 12432,
+          "computeOps": 2608,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 12,
+          "id": "F",
+          "label": "Arm F",
+          "memoryRetrieveOps": 640,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 848,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 502,
+          "placementMask": 0,
+          "probesRejected": 64,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 64,
+          "totalOps": 8032,
+          "verifiedOutcomes": 16,
+          "verifiedRatio": "16/16"
+        }
+      ],
+      "best_fixed_arm": "E",
+      "calibration_tasks": 16,
+      "cell_workload": 1,
+      "communication_weight": 4,
+      "evaluation_tasks": 16,
+      "factor": "Spread feature map and communication weight 4. Four passes, vertex ledger once.",
+      "fixed_point_only_matches_raw_outcome": true,
+      "id": "wide-comm",
+      "passes": 4,
+      "profile": "spread",
+      "seeds": [
+        5182091,
+        5182117
+      ]
+    },
+    {
+      "adaptive_bonds": [],
+      "adaptive_mask": 0,
+      "adaptive_reason": "retained: bit-exact and strictly cheaper than the same-mask full recompute",
+      "adaptive_retained": true,
+      "all_four_nodes_change_an_outcome": true,
+      "arms": [
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 32,
+          "bonds": [],
+          "communicationLedgerOps": 1248,
+          "communicationOps": 1248,
+          "communicationShareOfTotalOps": 0.069395,
+          "computationsAvoided": 0,
+          "computeOps": 16224,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "A",
+          "label": "Arm A",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 352,
+          "misses": 8,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 2248,
+          "placementMask": 0,
+          "probesRejected": 32,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 32,
+          "totalOps": 17984,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "barrier": false,
+          "barrierLoopOps": 0,
+          "bitExactMatches": 32,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 1248,
+          "communicationOps": 1248,
+          "communicationShareOfTotalOps": 0.067885,
+          "computationsAvoided": 0,
+          "computeOps": 16224,
+          "edgeNodeMessages": 64,
+          "edgeNodeOps": 400,
+          "edgeNodeShareOfTotalOps": 0.021758,
+          "faceMismatches": 0,
+          "hits": 0,
+          "id": "B",
+          "label": "Arm B",
+          "memoryRetrieveOps": 160,
+          "memoryStoreOps": 0,
+          "memoryVerifyOps": 352,
+          "misses": 8,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 16,
+              "messagesTo": 16,
+              "ops": 96,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 16,
+              "messagesTo": 16,
+              "ops": 96,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 16,
+              "messagesTo": 16,
+              "ops": 96,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 16,
+              "messagesTo": 16,
+              "ops": 112,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 2298,
+          "placementMask": 15,
+          "probesRejected": 32,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 32,
+          "totalOps": 18384,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 368,
+          "bitExactMatches": 32,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.0624,
+          "computationsAvoided": 8112,
+          "computeOps": 8112,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 4,
+          "id": "C",
+          "label": "Arm C",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 400,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1250,
+          "placementMask": 0,
+          "probesRejected": 32,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 32,
+          "totalOps": 10000,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 368,
+          "bitExactMatches": 32,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.061176,
+          "computationsAvoided": 8112,
+          "computeOps": 8112,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.019608,
+          "faceMismatches": 0,
+          "hits": 4,
+          "id": "D",
+          "label": "Arm D",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 400,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1275,
+          "placementMask": 15,
+          "probesRejected": 32,
+          "recoveryOps": 0,
+          "scpStubOps": 0,
+          "skipRecovery": false,
+          "totalCells": 32,
+          "totalOps": 10200,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 368,
+          "bitExactMatches": 32,
+          "bonds": [
+            "0-1",
+            "0-2",
+            "0-3",
+            "2-3"
+          ],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.065163,
+          "computationsAvoided": 9264,
+          "computeOps": 6960,
+          "edgeNodeMessages": 32,
+          "edgeNodeOps": 200,
+          "edgeNodeShareOfTotalOps": 0.020886,
+          "faceMismatches": 0,
+          "hits": 4,
+          "id": "E",
+          "label": "Arm E",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 400,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": true,
+              "id": "intersection-0",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-1",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "intersection-2",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 48,
+              "role": "intersection"
+            },
+            {
+              "enabled": true,
+              "id": "fixed-point",
+              "messagesFrom": 8,
+              "messagesTo": 8,
+              "ops": 56,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1197,
+          "placementMask": 15,
+          "probesRejected": 32,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 32,
+          "totalOps": 9576,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        },
+        {
+          "barrier": true,
+          "barrierLoopOps": 368,
+          "bitExactMatches": 32,
+          "bonds": [],
+          "communicationLedgerOps": 624,
+          "communicationOps": 624,
+          "communicationShareOfTotalOps": 0.066553,
+          "computationsAvoided": 9264,
+          "computeOps": 6960,
+          "edgeNodeMessages": 0,
+          "edgeNodeOps": 0,
+          "edgeNodeShareOfTotalOps": 0,
+          "faceMismatches": 0,
+          "hits": 4,
+          "id": "F",
+          "label": "Arm F",
+          "memoryRetrieveOps": 320,
+          "memoryStoreOps": 176,
+          "memoryVerifyOps": 400,
+          "misses": 4,
+          "nodes": [
+            {
+              "enabled": false,
+              "id": "intersection-0",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-1",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "intersection-2",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "intersection"
+            },
+            {
+              "enabled": false,
+              "id": "fixed-point",
+              "messagesFrom": 0,
+              "messagesTo": 0,
+              "ops": 0,
+              "role": "fixed-point"
+            }
+          ],
+          "opsPerVerifiedOutcome": 1172,
+          "placementMask": 0,
+          "probesRejected": 32,
+          "recoveryOps": 336,
+          "scpStubOps": 192,
+          "skipRecovery": true,
+          "totalCells": 32,
+          "totalOps": 9376,
+          "verifiedOutcomes": 8,
+          "verifiedRatio": "8/8"
+        }
+      ],
+      "best_fixed_arm": "E",
+      "calibration_tasks": 8,
+      "cell_workload": 3,
+      "communication_weight": 1,
+      "evaluation_tasks": 8,
+      "factor": "Medium repetition, two passes, and a vertex ledger counted three times. Compact features, communication weight 1.",
+      "fixed_point_only_matches_raw_outcome": true,
+      "id": "heavy",
+      "passes": 2,
+      "profile": "compact",
+      "seeds": [
+        5182129,
+        5182141
+      ]
+    }
+  ]
+}

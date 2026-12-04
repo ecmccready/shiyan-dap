@@ -41,6 +41,7 @@ export default function VirtualSiliconPage() {
           <p className="text-sm text-zinc-400">V0.3 records that same skip-and-recovery rule on three miss-rate bins. It leaves milestones V1–V4 proposed.</p>
           <p className="text-sm text-zinc-400">V0.4 records that same skip-and-recovery rule when cells interact only through declared edges. It leaves milestones V1–V4 proposed.</p>
           <p className="text-sm text-zinc-400">V0.5 records that same rule on the 4-cell cluster plus four constrained edge nodes. It leaves milestones V1–V4 proposed.</p>
+          <p className="text-sm text-zinc-400">V0.6 records where computation runs on that same cluster: inside the cell, on an existing bond, or from verified memory. It leaves milestones V1–V4 proposed.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -100,7 +101,7 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v05-edge-nodes" className={linkClass}>V0.5 edge nodes</Link>
             {" · "}
-            <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
+            <Link href="#v06-adaptive-edge" className={linkClass}>V0.6 adaptive edge</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
             {" · "}

@@ -1,0 +1,7028 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "arms": [
+    {
+      "detail": "Edge nodes off, BarrierNode off, skip-and-recovery off. Full face updates and the six-bond exchange of raw residues on every task.",
+      "id": "A"
+    },
+    {
+      "detail": "All four V0.5 edge nodes on, BarrierNode off, skip-and-recovery off. Same full recompute as Arm A with the four maps applied.",
+      "id": "B"
+    },
+    {
+      "detail": "Edge nodes off, BarrierNode on, skip-and-recovery off. Raw residues. Reuse on a whole-cluster hit. No face skip.",
+      "id": "C"
+    },
+    {
+      "detail": "All four edge nodes on, BarrierNode on, skip-and-recovery off. The V0.5 Arm B shape, with the V0.6 fixed-point rule.",
+      "id": "D"
+    },
+    {
+      "detail": "All four edge nodes on, BarrierNode on, skip-and-recovery on. The V0.5 Arm G shape, with the V0.6 fixed-point rule.",
+      "id": "E"
+    },
+    {
+      "detail": "BarrierNode on, skip-and-recovery on, and the placement mask chosen on the calibration split. Evaluated on the held-out split with a fresh memory.",
+      "id": "F"
+    }
+  ],
+  "cell": {
+    "cell_workload_scales": "vertex ledger only",
+    "communication_weight_scales": "local edge messages, send ledger, and receive ledger",
+    "costs": {
+      "communicationOps": 12,
+      "computeOps": 229,
+      "edgeMessages": 6,
+      "faceOps": 72,
+      "outcomeOps": 21,
+      "vertexOps": 136
+    },
+    "euler": "V - E + F = 2",
+    "modulus": 65536
+  },
+  "clinical_claims": false,
+  "correctness_rule": "Each arm is bit-exact against its own full-recompute reference: the same workload, the same placement mask, the same features, and the full face update. Memory hits must reproduce the stored vertex state and outcome. Skip-and-recovery must reproduce the reference faces. Edge nodes change residue payloads, so arms with different masks are not required to share outcomes. The shared check is separate: vertex state and faces are identical on every arm of the same task, because a node map does not enter the local vertex update or the face recovery, and every arm that uses the same mask produces the same outcome. A cluster outcome is verified when all four cells are bit-exact and every unverified probe was rejected.",
+  "cost_rules": {
+    "barrier_loop_ops_per_enabled_task": 46,
+    "fixed_point_false_ledger": [
+      "read payload",
+      "read frozen y",
+      "multiply payload by y",
+      "add the product to itself",
+      "mask residue",
+      "compare masked product with payload",
+      "write forwarded residue"
+    ],
+    "fixed_point_false_ops": 7,
+    "fixed_point_true_ledger": [
+      "read payload",
+      "read frozen y",
+      "multiply payload by y",
+      "add the product to itself",
+      "mask residue",
+      "compare masked product with payload",
+      "halve payload",
+      "mask residue",
+      "write contracted residue"
+    ],
+    "fixed_point_true_ops": 9,
+    "intersection_ledger": [
+      "read payload",
+      "read frozen y",
+      "multiply payload by y",
+      "add the product to itself",
+      "mask residue",
+      "write residue"
+    ],
+    "intersection_ops": 6,
+    "recovery_op_ledger": [
+      "read compressed total",
+      "F_012: subtract opposite vertex",
+      "F_012: mask residue",
+      "F_012: multiply residue by frozen FACE_STEPS",
+      "F_012: mask face",
+      "F_012: write face",
+      "F_013: subtract opposite vertex",
+      "F_013: mask residue",
+      "F_013: multiply residue by frozen FACE_STEPS",
+      "F_013: mask face",
+      "F_013: write face",
+      "F_023: subtract opposite vertex",
+      "F_023: mask residue",
+      "F_023: multiply residue by frozen FACE_STEPS",
+      "F_023: mask face",
+      "F_023: write face",
+      "F_123: subtract opposite vertex",
+      "F_123: mask residue",
+      "F_123: multiply residue by frozen FACE_STEPS",
+      "F_123: mask face",
+      "F_123: write face"
+    ],
+    "scp_stub_kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "scp_stub_label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "stub_op_ledger": [
+      "read S0",
+      "read S1",
+      "read S2",
+      "read S3",
+      "emit header",
+      "add S0+S1",
+      "add S2+S3",
+      "add pair01+pair23",
+      "mask vertex-sum residue",
+      "write compressed total",
+      "read header",
+      "compare header to frozen face-sum code"
+    ],
+    "total_ops": "A cell total is vertexOps + faceOps + outcomeOps + weighted communication + edgeNodeOps + memoryStoreOps + memoryRetrieveOps + memoryVerifyOps + scpStubOps + recoveryOps. vertexOps is the V0 vertex ledger times the workload's cell-workload integer. The mathematical state is still one V0 step. Communication inside the total is the V0.4 local-edge, send, and receive ledgers times the workload's communication weight. Edge-node ops are not multiplied by that weight. Aggregate total adds barrierLoopOps once per cluster task when the arm has BarrierNode on. A hit adds no vertex, face, outcome, communication, edge-node, stub, or recovery operations."
+  },
+  "decisions": [
+    "Freeze predicate-dependent contraction for the fixed-point node. The relation is a predicate. V0.5 computed it and then applied floor(x / 2) anyway. V0.6 applies the contraction only when the predicate holds. The intersection nodes stay the unconditional V0.5 output map, (2*x) mod 65536, at 6 operations.",
+    "Prove, before any arm, that at y = 1 the predicate holds only at x = 0, and that the resulting map is an identity on every residue. The false path costs 7 operations. The true path costs 9 and is reached only at 0, where floor(0 / 2) is 0. The node's only contribution is cost.",
+    "Reuse the V0.4 4-cell cluster and the six bonds. Adaptive placement chooses a subset of the four V0.5 sites. Bonds 1-2 and 1-3 stay raw. No new link, no moved site, and no fifth node type.",
+    "Keep the V0.2/V0.3 face-sum skip inside each cell, with the 4D-SCP STUB label. BarrierNode admission stays the isolated v1 orbit, counted once per task, and is not repeated inside the edge node.",
+    "Declare four workloads, not a full factorial: repeat (4 passes, compact, cell workload 1, communication weight 1), once (1 pass, compact, 1, 1), wide-comm (4 passes, spread, 1, 4), and heavy (2 passes, compact, 3, 1). Repetition is the pass count. A barrier arm's hit rate is (passes - 1) / passes. An arm without BarrierNode has no hits.",
+    "Cell workload multiplies the vertex ledger only. Communication weight multiplies the existing communication ledger only. Neither changes the vertex state.",
+    "Split each workload by unique index. Uniques 0 and 1 are calibration. Uniques 2 and 3 are evaluation. The placement policy sees only calibration.",
+    "Arm A is nodes off, BarrierNode off, skip off. Arm B is all four nodes on, BarrierNode off, skip off. Arm C is nodes off, BarrierNode on, skip off. Arm D is all four nodes on, BarrierNode on, skip off. Arm E is all four nodes on, BarrierNode on, skip on. Arm F is the calibration-chosen mask, BarrierNode on, skip on.",
+    "Score ops per verified outcome with the integer cross-multiplication test. Q1 asks whether B beats A and D beats C. Q2 asks whether C beats A and D beats B. Q3 asks whether E beats D. Q4 asks whether F beats the best of A-E on every evaluation workload and in the aggregate.",
+    "Retain a calibration strategy only when it is bit-exact and strictly cheaper than its same-mask full recompute. Store the retain-or-reject reason in the fixture record. Do not build a new memory system."
+  ],
+  "energy_estimates": "not measured — needs real board",
+  "fixed_point_consequence": "At y = 1 the predicate (2*x) mod 65536 === x holds only at x = 0, which is the only residue in 0..65535. floor(0 / 2) = 0, so the contracted write equals the incoming residue. Every other residue is forwarded unchanged. The fixed-point node is therefore an identity on payloads. Its cost is 7 operations when the predicate fails and 9 when it holds. The 9-operation path is the V0.5 ledger length, and it is reached only at x = 0. The node never changes a folded outcome relative to forwarding the raw residue. Turning it on adds cost and does not change the bit pattern.",
+  "fixed_point_domain": {
+    "false_path_ops": 7,
+    "identity_on_all_residues": true,
+    "modulus": 65536,
+    "only_residue": 0,
+    "residues_checked": 65536,
+    "residues_where_predicate_holds": 1,
+    "true_path_ops": 9,
+    "y": 1
+  },
+  "fixed_point_rule": "V0.6 freezes predicate-dependent contraction for the fixed-point node. The relation x*y + x*y = x is a predicate, not an output equation. The node evaluates (y*x + y*x) mod 65536 === x with the frozen y = 1. It applies floor(x / 2) only when that predicate holds, then masks and writes. When the predicate fails it writes the incoming residue and does not halve. V0.5 evaluated the same predicate and then ignored it, writing floor(x / 2) on every residue. That unconditional branch is not used. The intersection nodes are unchanged: they implement the output equation y*x + y*x = z and still write (2*x) mod 65536 at 6 operations.",
+  "fixed_point_rule_id": "predicate-dependent-contraction",
+  "format": "virtual-silicon-v0.6-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    5182031,
+    5182043,
+    5182061,
+    5182073,
+    5182091,
+    5182117,
+    5182129,
+    5182141
+  ],
+  "hit_rule": "On a memory hit, Arm G performs zero 4D-SCP stub operations and zero recovery operations. It does not encode a compressed form and it does not reconstruct faces. It reuses the stored vertex state and the stored outcome through the same V0 causal verified memory as Arm B. Reused tasks perform zero vertex updates, zero face updates, zero edge messages, and zero outcome folds. The V0 record does not hold faces.",
+  "level4_writes": false,
+  "milestone": "V0.6",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "placement_sites": [
+    {
+      "bit": 0,
+      "bond": "0-1",
+      "id": "intersection-0",
+      "role": "intersection"
+    },
+    {
+      "bit": 1,
+      "bond": "0-2",
+      "id": "intersection-1",
+      "role": "intersection"
+    },
+    {
+      "bit": 2,
+      "bond": "0-3",
+      "id": "intersection-2",
+      "role": "intersection"
+    },
+    {
+      "bit": 3,
+      "bond": "2-3",
+      "id": "fixed-point",
+      "role": "fixed-point"
+    }
+  ],
+  "placement_space_rule": "A placement is a mask from 0 through 15. Bit 0 is the intersection node on bond 0-1, bit 1 is the intersection node on bond 0-2, bit 2 is the intersection node on bond 0-3, and bit 3 is the fixed-point node on bond 2-3. A set bit runs that V0.5 site. A clear bit forwards the raw residue on that bond and charges no node operations. Bonds 1-2 and 1-3 have no site. The mask does not add a bond, move a site, or invent a fifth node type.",
+  "policy_rule": "Calibration is uniques 0 and 1. Evaluation is uniques 2 and 3. The splits share no signature. For each workload, on the calibration tasks only, run all 16 placement masks with BarrierNode on and skip-and-recovery on, each against the same-mask full recompute. A mask is eligible when that calibration run is fully verified, fully bit-exact, and rejects every probe. Choose the eligible mask with the smallest calibration totalOps. Ties break toward the smaller mask, which prefers a bond with no node. Record the choice, then run evaluation with a fresh memory. Evaluation totals are the question totals. Calibration totals are not added to them and are not read while choosing a later workload's mask.",
+  "power": "needs real board",
+  "preregistrationHash": "04549fb796df85fdbf0ff7d257f5538b59c849c94a5946f2f3288215c17ae9cc",
+  "questions": [
+    {
+      "id": "Q1",
+      "prompt": "Does the edge topology itself help?",
+      "tests": [
+        "B beats A",
+        "D beats C"
+      ]
+    },
+    {
+      "id": "Q2",
+      "prompt": "Does BarrierNode improve the result?",
+      "tests": [
+        "C beats A",
+        "D beats B"
+      ]
+    },
+    {
+      "id": "Q3",
+      "prompt": "Does skip-and-recovery add further improvement?",
+      "tests": [
+        "E beats D"
+      ]
+    },
+    {
+      "id": "Q4",
+      "prompt": "Does adaptive placement beat the best fixed arm on the held-out evaluation?",
+      "tests": [
+        "F beats the best of A-E on every workload",
+        "F beats the best of A-E in aggregate"
+      ]
+    }
+  ],
+  "recovery_rule": "On a memory miss, after the four vertex updates and before the outcome fold, Arm G skips every face update. The skipped faces are face 0 on vertices (0, 1, 2) opposite vertex 3, face 1 on vertices (0, 1, 3) opposite vertex 2, face 2 on vertices (0, 2, 3) opposite vertex 1, and face 3 on vertices (1, 2, 3) opposite vertex 0. The reference face update sets an accumulator to 0 and, for FACE_STEPS = 4, replaces it with (accumulator + S_i + S_j + S_k) mod 65536. That result equals (4 * (S_i + S_j + S_k)) mod 65536. The 4D-SCP STUB reads S0, S1, S2, and S3, emits header 1, adds S0+S1, adds S2+S3, adds those pair sums, masks the sum with 65535, and writes that residue as T. It then reads the header and compares it to 1. The compressed form is (header, T). Recovery reads T once. For each skipped face, with opposite vertex v, it subtracts S_v from T, masks with 65535, multiplies by the frozen FACE_STEPS value 4, masks with 65535, and writes the face. Because S_i + S_j + S_k is congruent to T - S_v modulo 65536, the written face equals the skipped update bit for bit. Vertex updates, the six edge messages, and the outcome fold still run. Their operation counts are unchanged.",
+  "reserved_seed_rule": "A fresh seed is rejected when it is 9 or 13, when it appears as a seed field in an earlier capability fixture, or when its decimal digits occur anywhere under fixtures, scripts, src, or hw outside this pre-registration, its result fixture, its schedule module, and the workbench copy that quotes the recorded run.",
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "scope": {
+    "all_to_all": false,
+    "bonds": [
+      "0-1",
+      "0-2",
+      "0-3",
+      "1-2",
+      "1-3",
+      "2-3"
+    ],
+    "edge_node_bound": 4,
+    "new_architectural_tiers": false,
+    "new_links": false,
+    "new_memory_systems": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "is_rtl_hardware": false,
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "strategy_memory_rule": "Strategy memory is a record in this fixture. It is not a new memory system. A record is one placement mask on one workload, measured on the calibration split with BarrierNode on and skip-and-recovery on. It is retained only when that run is bit-exact against the matched baseline and strictly cheaper on the integer test. The matched baseline is the same mask, the same calibration tasks, BarrierNode off, and skip-and-recovery off. A record that fails either condition is rejected, and the reason is stored. The record does not change the placement after the cost policy has chosen. The existing per-cell causal verified memory is the only memory used during a run.",
+  "tasks": [
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            19,
+            37,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "105,19,37,23"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            37,
+            56,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "122,37,56,43"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            62,
+            82,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "146,62,82,70"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            95,
+            116,
+            105
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "178,95,116,105"
+        }
+      ],
+      "clusterSignature": "105,19,37,23|122,37,56,43|146,62,82,70|178,95,116,105",
+      "pass": 0,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p0-s5182031-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            97,
+            167,
+            225,
+            163
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "97,167,225,163"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            185,
+            244,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "114,185,244,183"
+        },
+        {
+          "cell": 2,
+          "features": [
+            138,
+            210,
+            20,
+            210
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "138,210,20,210"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            243,
+            54,
+            245
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "170,243,54,245"
+        }
+      ],
+      "clusterSignature": "97,167,225,163|114,185,244,183|138,210,20,210|170,243,54,245",
+      "pass": 0,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p0-s5182031-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            109,
+            7,
+            41,
+            125
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "109,7,41,125"
+        },
+        {
+          "cell": 1,
+          "features": [
+            126,
+            25,
+            60,
+            145
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "126,25,60,145"
+        },
+        {
+          "cell": 2,
+          "features": [
+            150,
+            50,
+            86,
+            172
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "150,50,86,172"
+        },
+        {
+          "cell": 3,
+          "features": [
+            182,
+            83,
+            120,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "182,83,120,207"
+        }
+      ],
+      "clusterSignature": "109,7,41,125|126,25,60,145|150,50,86,172|182,83,120,207",
+      "pass": 0,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p0-s5182043-u0-i2",
+      "taskIndex": 2,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            183,
+            97,
+            21
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "153,183,97,21"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            201,
+            116,
+            41
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "170,201,116,41"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            226,
+            142,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "194,226,142,68"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            9,
+            176,
+            103
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "226,9,176,103"
+        }
+      ],
+      "clusterSignature": "153,183,97,21|170,201,116,41|194,226,142,68|226,9,176,103",
+      "pass": 0,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p0-s5182043-u1-i3",
+      "taskIndex": 3,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            19,
+            37,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "105,19,37,23"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            37,
+            56,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "122,37,56,43"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            62,
+            82,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "146,62,82,70"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            95,
+            116,
+            105
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "178,95,116,105"
+        }
+      ],
+      "clusterSignature": "105,19,37,23|122,37,56,43|146,62,82,70|178,95,116,105",
+      "pass": 1,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p1-s5182031-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            97,
+            167,
+            225,
+            163
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "97,167,225,163"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            185,
+            244,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "114,185,244,183"
+        },
+        {
+          "cell": 2,
+          "features": [
+            138,
+            210,
+            20,
+            210
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "138,210,20,210"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            243,
+            54,
+            245
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "170,243,54,245"
+        }
+      ],
+      "clusterSignature": "97,167,225,163|114,185,244,183|138,210,20,210|170,243,54,245",
+      "pass": 1,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p1-s5182031-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            109,
+            7,
+            41,
+            125
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "109,7,41,125"
+        },
+        {
+          "cell": 1,
+          "features": [
+            126,
+            25,
+            60,
+            145
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "126,25,60,145"
+        },
+        {
+          "cell": 2,
+          "features": [
+            150,
+            50,
+            86,
+            172
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "150,50,86,172"
+        },
+        {
+          "cell": 3,
+          "features": [
+            182,
+            83,
+            120,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "182,83,120,207"
+        }
+      ],
+      "clusterSignature": "109,7,41,125|126,25,60,145|150,50,86,172|182,83,120,207",
+      "pass": 1,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p1-s5182043-u0-i6",
+      "taskIndex": 6,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            183,
+            97,
+            21
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "153,183,97,21"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            201,
+            116,
+            41
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "170,201,116,41"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            226,
+            142,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "194,226,142,68"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            9,
+            176,
+            103
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "226,9,176,103"
+        }
+      ],
+      "clusterSignature": "153,183,97,21|170,201,116,41|194,226,142,68|226,9,176,103",
+      "pass": 1,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p1-s5182043-u1-i7",
+      "taskIndex": 7,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            19,
+            37,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "signature": "105,19,37,23"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            37,
+            56,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "signature": "122,37,56,43"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            62,
+            82,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "signature": "146,62,82,70"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            95,
+            116,
+            105
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "signature": "178,95,116,105"
+        }
+      ],
+      "clusterSignature": "105,19,37,23|122,37,56,43|146,62,82,70|178,95,116,105",
+      "pass": 2,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p2-s5182031-u0-i8",
+      "taskIndex": 8,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            97,
+            167,
+            225,
+            163
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "signature": "97,167,225,163"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            185,
+            244,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "signature": "114,185,244,183"
+        },
+        {
+          "cell": 2,
+          "features": [
+            138,
+            210,
+            20,
+            210
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "signature": "138,210,20,210"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            243,
+            54,
+            245
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "signature": "170,243,54,245"
+        }
+      ],
+      "clusterSignature": "97,167,225,163|114,185,244,183|138,210,20,210|170,243,54,245",
+      "pass": 2,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p2-s5182031-u1-i9",
+      "taskIndex": 9,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            109,
+            7,
+            41,
+            125
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "signature": "109,7,41,125"
+        },
+        {
+          "cell": 1,
+          "features": [
+            126,
+            25,
+            60,
+            145
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "signature": "126,25,60,145"
+        },
+        {
+          "cell": 2,
+          "features": [
+            150,
+            50,
+            86,
+            172
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "signature": "150,50,86,172"
+        },
+        {
+          "cell": 3,
+          "features": [
+            182,
+            83,
+            120,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "signature": "182,83,120,207"
+        }
+      ],
+      "clusterSignature": "109,7,41,125|126,25,60,145|150,50,86,172|182,83,120,207",
+      "pass": 2,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p2-s5182043-u0-i10",
+      "taskIndex": 10,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            183,
+            97,
+            21
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "signature": "153,183,97,21"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            201,
+            116,
+            41
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "signature": "170,201,116,41"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            226,
+            142,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "signature": "194,226,142,68"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            9,
+            176,
+            103
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "signature": "226,9,176,103"
+        }
+      ],
+      "clusterSignature": "153,183,97,21|170,201,116,41|194,226,142,68|226,9,176,103",
+      "pass": 2,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p2-s5182043-u1-i11",
+      "taskIndex": 11,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            19,
+            37,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "signature": "105,19,37,23"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            37,
+            56,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "signature": "122,37,56,43"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            62,
+            82,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "signature": "146,62,82,70"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            95,
+            116,
+            105
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "signature": "178,95,116,105"
+        }
+      ],
+      "clusterSignature": "105,19,37,23|122,37,56,43|146,62,82,70|178,95,116,105",
+      "pass": 3,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p3-s5182031-u0-i12",
+      "taskIndex": 12,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            97,
+            167,
+            225,
+            163
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "signature": "97,167,225,163"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            185,
+            244,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "signature": "114,185,244,183"
+        },
+        {
+          "cell": 2,
+          "features": [
+            138,
+            210,
+            20,
+            210
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "signature": "138,210,20,210"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            243,
+            54,
+            245
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "signature": "170,243,54,245"
+        }
+      ],
+      "clusterSignature": "97,167,225,163|114,185,244,183|138,210,20,210|170,243,54,245",
+      "pass": 3,
+      "seed": 5182031,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p3-s5182031-u1-i13",
+      "taskIndex": 13,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            109,
+            7,
+            41,
+            125
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "signature": "109,7,41,125"
+        },
+        {
+          "cell": 1,
+          "features": [
+            126,
+            25,
+            60,
+            145
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "signature": "126,25,60,145"
+        },
+        {
+          "cell": 2,
+          "features": [
+            150,
+            50,
+            86,
+            172
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "signature": "150,50,86,172"
+        },
+        {
+          "cell": 3,
+          "features": [
+            182,
+            83,
+            120,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "signature": "182,83,120,207"
+        }
+      ],
+      "clusterSignature": "109,7,41,125|126,25,60,145|150,50,86,172|182,83,120,207",
+      "pass": 3,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p3-s5182043-u0-i14",
+      "taskIndex": 14,
+      "unique": 0,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            183,
+            97,
+            21
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "signature": "153,183,97,21"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            201,
+            116,
+            41
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "signature": "170,201,116,41"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            226,
+            142,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "signature": "194,226,142,68"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            9,
+            176,
+            103
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "signature": "226,9,176,103"
+        }
+      ],
+      "clusterSignature": "153,183,97,21|170,201,116,41|194,226,142,68|226,9,176,103",
+      "pass": 3,
+      "seed": 5182043,
+      "split": "calibration",
+      "taskId": "v06-repeat-calibration-p3-s5182043-u1-i15",
+      "taskIndex": 15,
+      "unique": 1,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            197,
+            19,
+            49,
+            213
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "197,19,49,213"
+        },
+        {
+          "cell": 1,
+          "features": [
+            214,
+            37,
+            68,
+            233
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "214,37,68,233"
+        },
+        {
+          "cell": 2,
+          "features": [
+            238,
+            62,
+            94,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "238,62,94,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            20,
+            95,
+            128,
+            45
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "20,95,128,45"
+        }
+      ],
+      "clusterSignature": "197,19,49,213|214,37,68,233|238,62,94,10|20,95,128,45",
+      "pass": 0,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p0-s5182031-u2-i0",
+      "taskIndex": 0,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            7,
+            249,
+            181,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "7,249,181,109"
+        },
+        {
+          "cell": 1,
+          "features": [
+            24,
+            17,
+            200,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "24,17,200,129"
+        },
+        {
+          "cell": 2,
+          "features": [
+            48,
+            42,
+            226,
+            156
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "48,42,226,156"
+        },
+        {
+          "cell": 3,
+          "features": [
+            80,
+            75,
+            10,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "80,75,10,191"
+        }
+      ],
+      "clusterSignature": "7,249,181,109|24,17,200,129|48,42,226,156|80,75,10,191",
+      "pass": 0,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p0-s5182031-u3-i1",
+      "taskIndex": 1,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            223,
+            245,
+            113,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "223,245,113,127"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            13,
+            132,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "240,13,132,147"
+        },
+        {
+          "cell": 2,
+          "features": [
+            14,
+            38,
+            158,
+            174
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "14,38,158,174"
+        },
+        {
+          "cell": 3,
+          "features": [
+            46,
+            71,
+            192,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "46,71,192,209"
+        }
+      ],
+      "clusterSignature": "223,245,113,127|240,13,132,147|14,38,158,174|46,71,192,209",
+      "pass": 0,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p0-s5182043-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            161,
+            91,
+            191,
+            53
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "161,91,191,53"
+        },
+        {
+          "cell": 1,
+          "features": [
+            178,
+            109,
+            210,
+            73
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "178,109,210,73"
+        },
+        {
+          "cell": 2,
+          "features": [
+            202,
+            134,
+            236,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "202,134,236,100"
+        },
+        {
+          "cell": 3,
+          "features": [
+            234,
+            167,
+            20,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "234,167,20,135"
+        }
+      ],
+      "clusterSignature": "161,91,191,53|178,109,210,73|202,134,236,100|234,167,20,135",
+      "pass": 0,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p0-s5182043-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            197,
+            19,
+            49,
+            213
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "197,19,49,213"
+        },
+        {
+          "cell": 1,
+          "features": [
+            214,
+            37,
+            68,
+            233
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "214,37,68,233"
+        },
+        {
+          "cell": 2,
+          "features": [
+            238,
+            62,
+            94,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "238,62,94,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            20,
+            95,
+            128,
+            45
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "20,95,128,45"
+        }
+      ],
+      "clusterSignature": "197,19,49,213|214,37,68,233|238,62,94,10|20,95,128,45",
+      "pass": 1,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p1-s5182031-u2-i4",
+      "taskIndex": 4,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            7,
+            249,
+            181,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "7,249,181,109"
+        },
+        {
+          "cell": 1,
+          "features": [
+            24,
+            17,
+            200,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "24,17,200,129"
+        },
+        {
+          "cell": 2,
+          "features": [
+            48,
+            42,
+            226,
+            156
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "48,42,226,156"
+        },
+        {
+          "cell": 3,
+          "features": [
+            80,
+            75,
+            10,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "80,75,10,191"
+        }
+      ],
+      "clusterSignature": "7,249,181,109|24,17,200,129|48,42,226,156|80,75,10,191",
+      "pass": 1,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p1-s5182031-u3-i5",
+      "taskIndex": 5,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            223,
+            245,
+            113,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "223,245,113,127"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            13,
+            132,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "240,13,132,147"
+        },
+        {
+          "cell": 2,
+          "features": [
+            14,
+            38,
+            158,
+            174
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "14,38,158,174"
+        },
+        {
+          "cell": 3,
+          "features": [
+            46,
+            71,
+            192,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "46,71,192,209"
+        }
+      ],
+      "clusterSignature": "223,245,113,127|240,13,132,147|14,38,158,174|46,71,192,209",
+      "pass": 1,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p1-s5182043-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            161,
+            91,
+            191,
+            53
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "161,91,191,53"
+        },
+        {
+          "cell": 1,
+          "features": [
+            178,
+            109,
+            210,
+            73
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "178,109,210,73"
+        },
+        {
+          "cell": 2,
+          "features": [
+            202,
+            134,
+            236,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "202,134,236,100"
+        },
+        {
+          "cell": 3,
+          "features": [
+            234,
+            167,
+            20,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "234,167,20,135"
+        }
+      ],
+      "clusterSignature": "161,91,191,53|178,109,210,73|202,134,236,100|234,167,20,135",
+      "pass": 1,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p1-s5182043-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            197,
+            19,
+            49,
+            213
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "signature": "197,19,49,213"
+        },
+        {
+          "cell": 1,
+          "features": [
+            214,
+            37,
+            68,
+            233
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "signature": "214,37,68,233"
+        },
+        {
+          "cell": 2,
+          "features": [
+            238,
+            62,
+            94,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "signature": "238,62,94,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            20,
+            95,
+            128,
+            45
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "signature": "20,95,128,45"
+        }
+      ],
+      "clusterSignature": "197,19,49,213|214,37,68,233|238,62,94,10|20,95,128,45",
+      "pass": 2,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p2-s5182031-u2-i8",
+      "taskIndex": 8,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            7,
+            249,
+            181,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "signature": "7,249,181,109"
+        },
+        {
+          "cell": 1,
+          "features": [
+            24,
+            17,
+            200,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "signature": "24,17,200,129"
+        },
+        {
+          "cell": 2,
+          "features": [
+            48,
+            42,
+            226,
+            156
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "signature": "48,42,226,156"
+        },
+        {
+          "cell": 3,
+          "features": [
+            80,
+            75,
+            10,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "signature": "80,75,10,191"
+        }
+      ],
+      "clusterSignature": "7,249,181,109|24,17,200,129|48,42,226,156|80,75,10,191",
+      "pass": 2,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p2-s5182031-u3-i9",
+      "taskIndex": 9,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            223,
+            245,
+            113,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "signature": "223,245,113,127"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            13,
+            132,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "signature": "240,13,132,147"
+        },
+        {
+          "cell": 2,
+          "features": [
+            14,
+            38,
+            158,
+            174
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "signature": "14,38,158,174"
+        },
+        {
+          "cell": 3,
+          "features": [
+            46,
+            71,
+            192,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "signature": "46,71,192,209"
+        }
+      ],
+      "clusterSignature": "223,245,113,127|240,13,132,147|14,38,158,174|46,71,192,209",
+      "pass": 2,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p2-s5182043-u2-i10",
+      "taskIndex": 10,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            161,
+            91,
+            191,
+            53
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "signature": "161,91,191,53"
+        },
+        {
+          "cell": 1,
+          "features": [
+            178,
+            109,
+            210,
+            73
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "signature": "178,109,210,73"
+        },
+        {
+          "cell": 2,
+          "features": [
+            202,
+            134,
+            236,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "signature": "202,134,236,100"
+        },
+        {
+          "cell": 3,
+          "features": [
+            234,
+            167,
+            20,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "signature": "234,167,20,135"
+        }
+      ],
+      "clusterSignature": "161,91,191,53|178,109,210,73|202,134,236,100|234,167,20,135",
+      "pass": 2,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p2-s5182043-u3-i11",
+      "taskIndex": 11,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            197,
+            19,
+            49,
+            213
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "signature": "197,19,49,213"
+        },
+        {
+          "cell": 1,
+          "features": [
+            214,
+            37,
+            68,
+            233
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "signature": "214,37,68,233"
+        },
+        {
+          "cell": 2,
+          "features": [
+            238,
+            62,
+            94,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "signature": "238,62,94,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            20,
+            95,
+            128,
+            45
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "signature": "20,95,128,45"
+        }
+      ],
+      "clusterSignature": "197,19,49,213|214,37,68,233|238,62,94,10|20,95,128,45",
+      "pass": 3,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p3-s5182031-u2-i12",
+      "taskIndex": 12,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            7,
+            249,
+            181,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "signature": "7,249,181,109"
+        },
+        {
+          "cell": 1,
+          "features": [
+            24,
+            17,
+            200,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "signature": "24,17,200,129"
+        },
+        {
+          "cell": 2,
+          "features": [
+            48,
+            42,
+            226,
+            156
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "signature": "48,42,226,156"
+        },
+        {
+          "cell": 3,
+          "features": [
+            80,
+            75,
+            10,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "signature": "80,75,10,191"
+        }
+      ],
+      "clusterSignature": "7,249,181,109|24,17,200,129|48,42,226,156|80,75,10,191",
+      "pass": 3,
+      "seed": 5182031,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p3-s5182031-u3-i13",
+      "taskIndex": 13,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            223,
+            245,
+            113,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "signature": "223,245,113,127"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            13,
+            132,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "signature": "240,13,132,147"
+        },
+        {
+          "cell": 2,
+          "features": [
+            14,
+            38,
+            158,
+            174
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "signature": "14,38,158,174"
+        },
+        {
+          "cell": 3,
+          "features": [
+            46,
+            71,
+            192,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "signature": "46,71,192,209"
+        }
+      ],
+      "clusterSignature": "223,245,113,127|240,13,132,147|14,38,158,174|46,71,192,209",
+      "pass": 3,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p3-s5182043-u2-i14",
+      "taskIndex": 14,
+      "unique": 2,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            161,
+            91,
+            191,
+            53
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "signature": "161,91,191,53"
+        },
+        {
+          "cell": 1,
+          "features": [
+            178,
+            109,
+            210,
+            73
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "signature": "178,109,210,73"
+        },
+        {
+          "cell": 2,
+          "features": [
+            202,
+            134,
+            236,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "signature": "202,134,236,100"
+        },
+        {
+          "cell": 3,
+          "features": [
+            234,
+            167,
+            20,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "signature": "234,167,20,135"
+        }
+      ],
+      "clusterSignature": "161,91,191,53|178,109,210,73|202,134,236,100|234,167,20,135",
+      "pass": 3,
+      "seed": 5182043,
+      "split": "evaluation",
+      "taskId": "v06-repeat-evaluation-p3-s5182043-u3-i15",
+      "taskIndex": 15,
+      "unique": 3,
+      "workload": "repeat"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            115,
+            137,
+            149,
+            5
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "115,137,149,5"
+        },
+        {
+          "cell": 1,
+          "features": [
+            132,
+            155,
+            168,
+            25
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "132,155,168,25"
+        },
+        {
+          "cell": 2,
+          "features": [
+            156,
+            180,
+            194,
+            52
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "156,180,194,52"
+        },
+        {
+          "cell": 3,
+          "features": [
+            188,
+            213,
+            228,
+            87
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "188,213,228,87"
+        }
+      ],
+      "clusterSignature": "115,137,149,5|132,155,168,25|156,180,194,52|188,213,228,87",
+      "pass": 0,
+      "seed": 5182061,
+      "split": "calibration",
+      "taskId": "v06-once-calibration-p0-s5182061-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            237,
+            105,
+            7,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "237,105,7,137"
+        },
+        {
+          "cell": 1,
+          "features": [
+            4,
+            123,
+            26,
+            157
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "4,123,26,157"
+        },
+        {
+          "cell": 2,
+          "features": [
+            28,
+            148,
+            52,
+            184
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "28,148,52,184"
+        },
+        {
+          "cell": 3,
+          "features": [
+            60,
+            181,
+            86,
+            219
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "60,181,86,219"
+        }
+      ],
+      "clusterSignature": "237,105,7,137|4,123,26,157|28,148,52,184|60,181,86,219",
+      "pass": 0,
+      "seed": 5182061,
+      "split": "calibration",
+      "taskId": "v06-once-calibration-p0-s5182061-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            119,
+            125,
+            153,
+            107
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "119,125,153,107"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            143,
+            172,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "136,143,172,127"
+        },
+        {
+          "cell": 2,
+          "features": [
+            160,
+            168,
+            198,
+            154
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "160,168,198,154"
+        },
+        {
+          "cell": 3,
+          "features": [
+            192,
+            201,
+            232,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "192,201,232,189"
+        }
+      ],
+      "clusterSignature": "119,125,153,107|136,143,172,127|160,168,198,154|192,201,232,189",
+      "pass": 0,
+      "seed": 5182073,
+      "split": "calibration",
+      "taskId": "v06-once-calibration-p0-s5182073-u0-i2",
+      "taskIndex": 2,
+      "unique": 0,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            43,
+            167,
+            83,
+            245
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "43,167,83,245"
+        },
+        {
+          "cell": 1,
+          "features": [
+            60,
+            185,
+            102,
+            15
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "60,185,102,15"
+        },
+        {
+          "cell": 2,
+          "features": [
+            84,
+            210,
+            128,
+            42
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "84,210,128,42"
+        },
+        {
+          "cell": 3,
+          "features": [
+            116,
+            243,
+            162,
+            77
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "116,243,162,77"
+        }
+      ],
+      "clusterSignature": "43,167,83,245|60,185,102,15|84,210,128,42|116,243,162,77",
+      "pass": 0,
+      "seed": 5182073,
+      "split": "calibration",
+      "taskId": "v06-once-calibration-p0-s5182073-u1-i3",
+      "taskIndex": 3,
+      "unique": 1,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            137,
+            61,
+            107,
+            169
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "137,61,107,169"
+        },
+        {
+          "cell": 1,
+          "features": [
+            154,
+            79,
+            126,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "154,79,126,189"
+        },
+        {
+          "cell": 2,
+          "features": [
+            178,
+            104,
+            152,
+            216
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "178,104,152,216"
+        },
+        {
+          "cell": 3,
+          "features": [
+            210,
+            137,
+            186,
+            1
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "210,137,186,1"
+        }
+      ],
+      "clusterSignature": "137,61,107,169|154,79,126,189|178,104,152,216|210,137,186,1",
+      "pass": 0,
+      "seed": 5182061,
+      "split": "evaluation",
+      "taskId": "v06-once-evaluation-p0-s5182061-u2-i0",
+      "taskIndex": 0,
+      "unique": 2,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            17,
+            183,
+            183,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "17,183,183,117"
+        },
+        {
+          "cell": 1,
+          "features": [
+            34,
+            201,
+            202,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "34,201,202,137"
+        },
+        {
+          "cell": 2,
+          "features": [
+            58,
+            226,
+            228,
+            164
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "58,226,228,164"
+        },
+        {
+          "cell": 3,
+          "features": [
+            90,
+            9,
+            12,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "90,9,12,199"
+        }
+      ],
+      "clusterSignature": "17,183,183,117|34,201,202,137|58,226,228,164|90,9,12,199",
+      "pass": 0,
+      "seed": 5182061,
+      "split": "evaluation",
+      "taskId": "v06-once-evaluation-p0-s5182061-u3-i1",
+      "taskIndex": 1,
+      "unique": 3,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            209,
+            241,
+            171,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "209,241,171,129"
+        },
+        {
+          "cell": 1,
+          "features": [
+            226,
+            9,
+            190,
+            149
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "226,9,190,149"
+        },
+        {
+          "cell": 2,
+          "features": [
+            250,
+            34,
+            216,
+            176
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "250,34,216,176"
+        },
+        {
+          "cell": 3,
+          "features": [
+            32,
+            67,
+            250,
+            211
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "32,67,250,211"
+        }
+      ],
+      "clusterSignature": "209,241,171,129|226,9,190,149|250,34,216,176|32,67,250,211",
+      "pass": 0,
+      "seed": 5182073,
+      "split": "evaluation",
+      "taskId": "v06-once-evaluation-p0-s5182073-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            171,
+            25,
+            147,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "171,25,147,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            188,
+            43,
+            166,
+            81
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "188,43,166,81"
+        },
+        {
+          "cell": 2,
+          "features": [
+            212,
+            68,
+            192,
+            108
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "212,68,192,108"
+        },
+        {
+          "cell": 3,
+          "features": [
+            244,
+            101,
+            226,
+            143
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "244,101,226,143"
+        }
+      ],
+      "clusterSignature": "171,25,147,61|188,43,166,81|212,68,192,108|244,101,226,143",
+      "pass": 0,
+      "seed": 5182073,
+      "split": "evaluation",
+      "taskId": "v06-once-evaluation-p0-s5182073-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "once"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            126,
+            67,
+            214,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "126,67,214,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            206,
+            164,
+            78,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "206,164,78,232"
+        },
+        {
+          "cell": 2,
+          "features": [
+            155,
+            130,
+            61,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "155,130,61,232"
+        },
+        {
+          "cell": 3,
+          "features": [
+            240,
+            232,
+            180,
+            118
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "240,232,180,118"
+        }
+      ],
+      "clusterSignature": "126,67,214,101|206,164,78,232|155,130,61,232|240,232,180,118",
+      "pass": 0,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p0-s5182091-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            160,
+            27,
+            158,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "160,27,158,209"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            124,
+            22,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "240,124,22,90"
+        },
+        {
+          "cell": 2,
+          "features": [
+            189,
+            90,
+            5,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "189,90,5,90"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            192,
+            124,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "24,192,124,226"
+        }
+      ],
+      "clusterSignature": "160,27,158,209|240,124,22,90|189,90,5,90|24,192,124,226",
+      "pass": 0,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p0-s5182091-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            34,
+            141,
+            106,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "34,141,106,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            238,
+            220,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "114,238,220,192"
+        },
+        {
+          "cell": 2,
+          "features": [
+            63,
+            204,
+            203,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "63,204,203,192"
+        },
+        {
+          "cell": 3,
+          "features": [
+            148,
+            56,
+            72,
+            78
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "148,56,72,78"
+        }
+      ],
+      "clusterSignature": "34,141,106,61|114,238,220,192|63,204,203,192|148,56,72,78",
+      "pass": 0,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p0-s5182117-u0-i2",
+      "taskIndex": 2,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            56,
+            205,
+            156,
+            249
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "56,205,156,249"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            52,
+            20,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "136,52,20,130"
+        },
+        {
+          "cell": 2,
+          "features": [
+            85,
+            18,
+            3,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "85,18,3,130"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            120,
+            122,
+            16
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "170,120,122,16"
+        }
+      ],
+      "clusterSignature": "56,205,156,249|136,52,20,130|85,18,3,130|170,120,122,16",
+      "pass": 0,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p0-s5182117-u1-i3",
+      "taskIndex": 3,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            126,
+            67,
+            214,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "126,67,214,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            206,
+            164,
+            78,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "206,164,78,232"
+        },
+        {
+          "cell": 2,
+          "features": [
+            155,
+            130,
+            61,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "155,130,61,232"
+        },
+        {
+          "cell": 3,
+          "features": [
+            240,
+            232,
+            180,
+            118
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "240,232,180,118"
+        }
+      ],
+      "clusterSignature": "126,67,214,101|206,164,78,232|155,130,61,232|240,232,180,118",
+      "pass": 1,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p1-s5182091-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            160,
+            27,
+            158,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "160,27,158,209"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            124,
+            22,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "240,124,22,90"
+        },
+        {
+          "cell": 2,
+          "features": [
+            189,
+            90,
+            5,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "189,90,5,90"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            192,
+            124,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "24,192,124,226"
+        }
+      ],
+      "clusterSignature": "160,27,158,209|240,124,22,90|189,90,5,90|24,192,124,226",
+      "pass": 1,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p1-s5182091-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            34,
+            141,
+            106,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "34,141,106,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            238,
+            220,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "114,238,220,192"
+        },
+        {
+          "cell": 2,
+          "features": [
+            63,
+            204,
+            203,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "63,204,203,192"
+        },
+        {
+          "cell": 3,
+          "features": [
+            148,
+            56,
+            72,
+            78
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "148,56,72,78"
+        }
+      ],
+      "clusterSignature": "34,141,106,61|114,238,220,192|63,204,203,192|148,56,72,78",
+      "pass": 1,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p1-s5182117-u0-i6",
+      "taskIndex": 6,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            56,
+            205,
+            156,
+            249
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "56,205,156,249"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            52,
+            20,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "136,52,20,130"
+        },
+        {
+          "cell": 2,
+          "features": [
+            85,
+            18,
+            3,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "85,18,3,130"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            120,
+            122,
+            16
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "170,120,122,16"
+        }
+      ],
+      "clusterSignature": "56,205,156,249|136,52,20,130|85,18,3,130|170,120,122,16",
+      "pass": 1,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p1-s5182117-u1-i7",
+      "taskIndex": 7,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            126,
+            67,
+            214,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "signature": "126,67,214,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            206,
+            164,
+            78,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "signature": "206,164,78,232"
+        },
+        {
+          "cell": 2,
+          "features": [
+            155,
+            130,
+            61,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "signature": "155,130,61,232"
+        },
+        {
+          "cell": 3,
+          "features": [
+            240,
+            232,
+            180,
+            118
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "signature": "240,232,180,118"
+        }
+      ],
+      "clusterSignature": "126,67,214,101|206,164,78,232|155,130,61,232|240,232,180,118",
+      "pass": 2,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p2-s5182091-u0-i8",
+      "taskIndex": 8,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            160,
+            27,
+            158,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "signature": "160,27,158,209"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            124,
+            22,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "signature": "240,124,22,90"
+        },
+        {
+          "cell": 2,
+          "features": [
+            189,
+            90,
+            5,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "signature": "189,90,5,90"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            192,
+            124,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "signature": "24,192,124,226"
+        }
+      ],
+      "clusterSignature": "160,27,158,209|240,124,22,90|189,90,5,90|24,192,124,226",
+      "pass": 2,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p2-s5182091-u1-i9",
+      "taskIndex": 9,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            34,
+            141,
+            106,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "signature": "34,141,106,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            238,
+            220,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "signature": "114,238,220,192"
+        },
+        {
+          "cell": 2,
+          "features": [
+            63,
+            204,
+            203,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "signature": "63,204,203,192"
+        },
+        {
+          "cell": 3,
+          "features": [
+            148,
+            56,
+            72,
+            78
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "signature": "148,56,72,78"
+        }
+      ],
+      "clusterSignature": "34,141,106,61|114,238,220,192|63,204,203,192|148,56,72,78",
+      "pass": 2,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p2-s5182117-u0-i10",
+      "taskIndex": 10,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            56,
+            205,
+            156,
+            249
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "signature": "56,205,156,249"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            52,
+            20,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "signature": "136,52,20,130"
+        },
+        {
+          "cell": 2,
+          "features": [
+            85,
+            18,
+            3,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "signature": "85,18,3,130"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            120,
+            122,
+            16
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "signature": "170,120,122,16"
+        }
+      ],
+      "clusterSignature": "56,205,156,249|136,52,20,130|85,18,3,130|170,120,122,16",
+      "pass": 2,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p2-s5182117-u1-i11",
+      "taskIndex": 11,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            126,
+            67,
+            214,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "signature": "126,67,214,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            206,
+            164,
+            78,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "signature": "206,164,78,232"
+        },
+        {
+          "cell": 2,
+          "features": [
+            155,
+            130,
+            61,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "signature": "155,130,61,232"
+        },
+        {
+          "cell": 3,
+          "features": [
+            240,
+            232,
+            180,
+            118
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "signature": "240,232,180,118"
+        }
+      ],
+      "clusterSignature": "126,67,214,101|206,164,78,232|155,130,61,232|240,232,180,118",
+      "pass": 3,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p3-s5182091-u0-i12",
+      "taskIndex": 12,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            160,
+            27,
+            158,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "signature": "160,27,158,209"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            124,
+            22,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "signature": "240,124,22,90"
+        },
+        {
+          "cell": 2,
+          "features": [
+            189,
+            90,
+            5,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "signature": "189,90,5,90"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            192,
+            124,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "signature": "24,192,124,226"
+        }
+      ],
+      "clusterSignature": "160,27,158,209|240,124,22,90|189,90,5,90|24,192,124,226",
+      "pass": 3,
+      "seed": 5182091,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p3-s5182091-u1-i13",
+      "taskIndex": 13,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            34,
+            141,
+            106,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "signature": "34,141,106,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            114,
+            238,
+            220,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "signature": "114,238,220,192"
+        },
+        {
+          "cell": 2,
+          "features": [
+            63,
+            204,
+            203,
+            192
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "signature": "63,204,203,192"
+        },
+        {
+          "cell": 3,
+          "features": [
+            148,
+            56,
+            72,
+            78
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "signature": "148,56,72,78"
+        }
+      ],
+      "clusterSignature": "34,141,106,61|114,238,220,192|63,204,203,192|148,56,72,78",
+      "pass": 3,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p3-s5182117-u0-i14",
+      "taskIndex": 14,
+      "unique": 0,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            56,
+            205,
+            156,
+            249
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "signature": "56,205,156,249"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            52,
+            20,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "signature": "136,52,20,130"
+        },
+        {
+          "cell": 2,
+          "features": [
+            85,
+            18,
+            3,
+            130
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "signature": "85,18,3,130"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            120,
+            122,
+            16
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "signature": "170,120,122,16"
+        }
+      ],
+      "clusterSignature": "56,205,156,249|136,52,20,130|85,18,3,130|170,120,122,16",
+      "pass": 3,
+      "seed": 5182117,
+      "split": "calibration",
+      "taskId": "v06-wide-comm-calibration-p3-s5182117-u1-i15",
+      "taskIndex": 15,
+      "unique": 1,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            92,
+            233,
+            82,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "92,233,82,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            172,
+            80,
+            196,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "172,80,196,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            121,
+            46,
+            179,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "121,46,179,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            206,
+            148,
+            48,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "206,148,48,182"
+        }
+      ],
+      "clusterSignature": "92,233,82,165|172,80,196,46|121,46,179,46|206,148,48,182",
+      "pass": 0,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p0-s5182091-u2-i0",
+      "taskIndex": 0,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            242,
+            35,
+            140,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "242,35,140,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            72,
+            132,
+            4,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "72,132,4,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            21,
+            98,
+            237,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "21,98,237,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            106,
+            200,
+            106,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "106,200,106,182"
+        }
+      ],
+      "clusterSignature": "242,35,140,165|72,132,4,46|21,98,237,46|106,200,106,182",
+      "pass": 0,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p0-s5182091-u3-i1",
+      "taskIndex": 1,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            40,
+            145,
+            122,
+            71
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "40,145,122,71"
+        },
+        {
+          "cell": 1,
+          "features": [
+            120,
+            242,
+            236,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "120,242,236,202"
+        },
+        {
+          "cell": 2,
+          "features": [
+            69,
+            208,
+            219,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "69,208,219,202"
+        },
+        {
+          "cell": 3,
+          "features": [
+            154,
+            60,
+            88,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "154,60,88,88"
+        }
+      ],
+      "clusterSignature": "40,145,122,71|120,242,236,202|69,208,219,202|154,60,88,88",
+      "pass": 0,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p0-s5182117-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            50,
+            225,
+            2,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "50,225,2,129"
+        },
+        {
+          "cell": 1,
+          "features": [
+            130,
+            72,
+            116,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "130,72,116,10"
+        },
+        {
+          "cell": 2,
+          "features": [
+            79,
+            38,
+            99,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "79,38,99,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            164,
+            140,
+            218,
+            146
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "164,140,218,146"
+        }
+      ],
+      "clusterSignature": "50,225,2,129|130,72,116,10|79,38,99,10|164,140,218,146",
+      "pass": 0,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p0-s5182117-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            92,
+            233,
+            82,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "92,233,82,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            172,
+            80,
+            196,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "172,80,196,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            121,
+            46,
+            179,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "121,46,179,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            206,
+            148,
+            48,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "206,148,48,182"
+        }
+      ],
+      "clusterSignature": "92,233,82,165|172,80,196,46|121,46,179,46|206,148,48,182",
+      "pass": 1,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p1-s5182091-u2-i4",
+      "taskIndex": 4,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            242,
+            35,
+            140,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "242,35,140,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            72,
+            132,
+            4,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "72,132,4,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            21,
+            98,
+            237,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "21,98,237,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            106,
+            200,
+            106,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "106,200,106,182"
+        }
+      ],
+      "clusterSignature": "242,35,140,165|72,132,4,46|21,98,237,46|106,200,106,182",
+      "pass": 1,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p1-s5182091-u3-i5",
+      "taskIndex": 5,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            40,
+            145,
+            122,
+            71
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "40,145,122,71"
+        },
+        {
+          "cell": 1,
+          "features": [
+            120,
+            242,
+            236,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "120,242,236,202"
+        },
+        {
+          "cell": 2,
+          "features": [
+            69,
+            208,
+            219,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "69,208,219,202"
+        },
+        {
+          "cell": 3,
+          "features": [
+            154,
+            60,
+            88,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "154,60,88,88"
+        }
+      ],
+      "clusterSignature": "40,145,122,71|120,242,236,202|69,208,219,202|154,60,88,88",
+      "pass": 1,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p1-s5182117-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            50,
+            225,
+            2,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "50,225,2,129"
+        },
+        {
+          "cell": 1,
+          "features": [
+            130,
+            72,
+            116,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "130,72,116,10"
+        },
+        {
+          "cell": 2,
+          "features": [
+            79,
+            38,
+            99,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "79,38,99,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            164,
+            140,
+            218,
+            146
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "164,140,218,146"
+        }
+      ],
+      "clusterSignature": "50,225,2,129|130,72,116,10|79,38,99,10|164,140,218,146",
+      "pass": 1,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p1-s5182117-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            92,
+            233,
+            82,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "signature": "92,233,82,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            172,
+            80,
+            196,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "signature": "172,80,196,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            121,
+            46,
+            179,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "signature": "121,46,179,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            206,
+            148,
+            48,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "signature": "206,148,48,182"
+        }
+      ],
+      "clusterSignature": "92,233,82,165|172,80,196,46|121,46,179,46|206,148,48,182",
+      "pass": 2,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p2-s5182091-u2-i8",
+      "taskIndex": 8,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            242,
+            35,
+            140,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "signature": "242,35,140,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            72,
+            132,
+            4,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "signature": "72,132,4,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            21,
+            98,
+            237,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "signature": "21,98,237,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            106,
+            200,
+            106,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "signature": "106,200,106,182"
+        }
+      ],
+      "clusterSignature": "242,35,140,165|72,132,4,46|21,98,237,46|106,200,106,182",
+      "pass": 2,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p2-s5182091-u3-i9",
+      "taskIndex": 9,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            40,
+            145,
+            122,
+            71
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "signature": "40,145,122,71"
+        },
+        {
+          "cell": 1,
+          "features": [
+            120,
+            242,
+            236,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "signature": "120,242,236,202"
+        },
+        {
+          "cell": 2,
+          "features": [
+            69,
+            208,
+            219,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "signature": "69,208,219,202"
+        },
+        {
+          "cell": 3,
+          "features": [
+            154,
+            60,
+            88,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "signature": "154,60,88,88"
+        }
+      ],
+      "clusterSignature": "40,145,122,71|120,242,236,202|69,208,219,202|154,60,88,88",
+      "pass": 2,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p2-s5182117-u2-i10",
+      "taskIndex": 10,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            50,
+            225,
+            2,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "signature": "50,225,2,129"
+        },
+        {
+          "cell": 1,
+          "features": [
+            130,
+            72,
+            116,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "signature": "130,72,116,10"
+        },
+        {
+          "cell": 2,
+          "features": [
+            79,
+            38,
+            99,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "signature": "79,38,99,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            164,
+            140,
+            218,
+            146
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "signature": "164,140,218,146"
+        }
+      ],
+      "clusterSignature": "50,225,2,129|130,72,116,10|79,38,99,10|164,140,218,146",
+      "pass": 2,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p2-s5182117-u3-i11",
+      "taskIndex": 11,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            92,
+            233,
+            82,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "signature": "92,233,82,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            172,
+            80,
+            196,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "signature": "172,80,196,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            121,
+            46,
+            179,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "signature": "121,46,179,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            206,
+            148,
+            48,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "signature": "206,148,48,182"
+        }
+      ],
+      "clusterSignature": "92,233,82,165|172,80,196,46|121,46,179,46|206,148,48,182",
+      "pass": 3,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p3-s5182091-u2-i12",
+      "taskIndex": 12,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            242,
+            35,
+            140,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "signature": "242,35,140,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            72,
+            132,
+            4,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "signature": "72,132,4,46"
+        },
+        {
+          "cell": 2,
+          "features": [
+            21,
+            98,
+            237,
+            46
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "signature": "21,98,237,46"
+        },
+        {
+          "cell": 3,
+          "features": [
+            106,
+            200,
+            106,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "signature": "106,200,106,182"
+        }
+      ],
+      "clusterSignature": "242,35,140,165|72,132,4,46|21,98,237,46|106,200,106,182",
+      "pass": 3,
+      "seed": 5182091,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p3-s5182091-u3-i13",
+      "taskIndex": 13,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            40,
+            145,
+            122,
+            71
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "signature": "40,145,122,71"
+        },
+        {
+          "cell": 1,
+          "features": [
+            120,
+            242,
+            236,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "signature": "120,242,236,202"
+        },
+        {
+          "cell": 2,
+          "features": [
+            69,
+            208,
+            219,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "signature": "69,208,219,202"
+        },
+        {
+          "cell": 3,
+          "features": [
+            154,
+            60,
+            88,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "signature": "154,60,88,88"
+        }
+      ],
+      "clusterSignature": "40,145,122,71|120,242,236,202|69,208,219,202|154,60,88,88",
+      "pass": 3,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p3-s5182117-u2-i14",
+      "taskIndex": 14,
+      "unique": 2,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            50,
+            225,
+            2,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "signature": "50,225,2,129"
+        },
+        {
+          "cell": 1,
+          "features": [
+            130,
+            72,
+            116,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "signature": "130,72,116,10"
+        },
+        {
+          "cell": 2,
+          "features": [
+            79,
+            38,
+            99,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "signature": "79,38,99,10"
+        },
+        {
+          "cell": 3,
+          "features": [
+            164,
+            140,
+            218,
+            146
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "signature": "164,140,218,146"
+        }
+      ],
+      "clusterSignature": "50,225,2,129|130,72,116,10|79,38,99,10|164,140,218,146",
+      "pass": 3,
+      "seed": 5182117,
+      "split": "evaluation",
+      "taskId": "v06-wide-comm-evaluation-p3-s5182117-u3-i15",
+      "taskIndex": 15,
+      "unique": 3,
+      "workload": "wide-comm"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            69,
+            141,
+            15
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "153,69,141,15"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            87,
+            160,
+            35
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "170,87,160,35"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            112,
+            186,
+            62
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "194,112,186,62"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            145,
+            220,
+            97
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "226,145,220,97"
+        }
+      ],
+      "clusterSignature": "153,69,141,15|170,87,160,35|194,112,186,62|226,145,220,97",
+      "pass": 0,
+      "seed": 5182129,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p0-s5182129-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            221,
+            189,
+            159,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "221,189,159,135"
+        },
+        {
+          "cell": 1,
+          "features": [
+            238,
+            207,
+            178,
+            155
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "238,207,178,155"
+        },
+        {
+          "cell": 2,
+          "features": [
+            12,
+            232,
+            204,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "12,232,204,182"
+        },
+        {
+          "cell": 3,
+          "features": [
+            44,
+            15,
+            238,
+            217
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "44,15,238,217"
+        }
+      ],
+      "clusterSignature": "221,189,159,135|238,207,178,155|12,232,204,182|44,15,238,217",
+      "pass": 0,
+      "seed": 5182129,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p0-s5182129-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            157,
+            57,
+            99,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "157,57,99,117"
+        },
+        {
+          "cell": 1,
+          "features": [
+            174,
+            75,
+            118,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "174,75,118,137"
+        },
+        {
+          "cell": 2,
+          "features": [
+            198,
+            100,
+            144,
+            164
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "198,100,144,164"
+        },
+        {
+          "cell": 3,
+          "features": [
+            230,
+            133,
+            178,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "230,133,178,199"
+        }
+      ],
+      "clusterSignature": "157,57,99,117|174,75,118,137|198,100,144,164|230,133,178,199",
+      "pass": 0,
+      "seed": 5182141,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p0-s5182141-u0-i2",
+      "taskIndex": 2,
+      "unique": 0,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            231,
+            1,
+            235,
+            243
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "231,1,235,243"
+        },
+        {
+          "cell": 1,
+          "features": [
+            248,
+            19,
+            4,
+            13
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "248,19,4,13"
+        },
+        {
+          "cell": 2,
+          "features": [
+            22,
+            44,
+            30,
+            40
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "22,44,30,40"
+        },
+        {
+          "cell": 3,
+          "features": [
+            54,
+            77,
+            64,
+            75
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "54,77,64,75"
+        }
+      ],
+      "clusterSignature": "231,1,235,243|248,19,4,13|22,44,30,40|54,77,64,75",
+      "pass": 0,
+      "seed": 5182141,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p0-s5182141-u1-i3",
+      "taskIndex": 3,
+      "unique": 1,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            153,
+            69,
+            141,
+            15
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "153,69,141,15"
+        },
+        {
+          "cell": 1,
+          "features": [
+            170,
+            87,
+            160,
+            35
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "170,87,160,35"
+        },
+        {
+          "cell": 2,
+          "features": [
+            194,
+            112,
+            186,
+            62
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "194,112,186,62"
+        },
+        {
+          "cell": 3,
+          "features": [
+            226,
+            145,
+            220,
+            97
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "226,145,220,97"
+        }
+      ],
+      "clusterSignature": "153,69,141,15|170,87,160,35|194,112,186,62|226,145,220,97",
+      "pass": 1,
+      "seed": 5182129,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p1-s5182129-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            221,
+            189,
+            159,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "221,189,159,135"
+        },
+        {
+          "cell": 1,
+          "features": [
+            238,
+            207,
+            178,
+            155
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "238,207,178,155"
+        },
+        {
+          "cell": 2,
+          "features": [
+            12,
+            232,
+            204,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "12,232,204,182"
+        },
+        {
+          "cell": 3,
+          "features": [
+            44,
+            15,
+            238,
+            217
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "44,15,238,217"
+        }
+      ],
+      "clusterSignature": "221,189,159,135|238,207,178,155|12,232,204,182|44,15,238,217",
+      "pass": 1,
+      "seed": 5182129,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p1-s5182129-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            157,
+            57,
+            99,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "157,57,99,117"
+        },
+        {
+          "cell": 1,
+          "features": [
+            174,
+            75,
+            118,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "174,75,118,137"
+        },
+        {
+          "cell": 2,
+          "features": [
+            198,
+            100,
+            144,
+            164
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "198,100,144,164"
+        },
+        {
+          "cell": 3,
+          "features": [
+            230,
+            133,
+            178,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "230,133,178,199"
+        }
+      ],
+      "clusterSignature": "157,57,99,117|174,75,118,137|198,100,144,164|230,133,178,199",
+      "pass": 1,
+      "seed": 5182141,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p1-s5182141-u0-i6",
+      "taskIndex": 6,
+      "unique": 0,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            231,
+            1,
+            235,
+            243
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "231,1,235,243"
+        },
+        {
+          "cell": 1,
+          "features": [
+            248,
+            19,
+            4,
+            13
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "248,19,4,13"
+        },
+        {
+          "cell": 2,
+          "features": [
+            22,
+            44,
+            30,
+            40
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "22,44,30,40"
+        },
+        {
+          "cell": 3,
+          "features": [
+            54,
+            77,
+            64,
+            75
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "54,77,64,75"
+        }
+      ],
+      "clusterSignature": "231,1,235,243|248,19,4,13|22,44,30,40|54,77,64,75",
+      "pass": 1,
+      "seed": 5182141,
+      "split": "calibration",
+      "taskId": "v06-heavy-calibration-p1-s5182141-u1-i7",
+      "taskIndex": 7,
+      "unique": 1,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            43,
+            219,
+            99,
+            107
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "43,219,99,107"
+        },
+        {
+          "cell": 1,
+          "features": [
+            60,
+            237,
+            118,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "60,237,118,127"
+        },
+        {
+          "cell": 2,
+          "features": [
+            84,
+            12,
+            144,
+            154
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "84,12,144,154"
+        },
+        {
+          "cell": 3,
+          "features": [
+            116,
+            45,
+            178,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "116,45,178,189"
+        }
+      ],
+      "clusterSignature": "43,219,99,107|60,237,118,127|84,12,144,154|116,45,178,189",
+      "pass": 0,
+      "seed": 5182129,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p0-s5182129-u2-i0",
+      "taskIndex": 0,
+      "unique": 2,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            201,
+            75,
+            139,
+            157
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "201,75,139,157"
+        },
+        {
+          "cell": 1,
+          "features": [
+            218,
+            93,
+            158,
+            177
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "218,93,158,177"
+        },
+        {
+          "cell": 2,
+          "features": [
+            242,
+            118,
+            184,
+            204
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "242,118,184,204"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            151,
+            218,
+            239
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "24,151,218,239"
+        }
+      ],
+      "clusterSignature": "201,75,139,157|218,93,158,177|242,118,184,204|24,151,218,239",
+      "pass": 0,
+      "seed": 5182129,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p0-s5182129-u3-i1",
+      "taskIndex": 1,
+      "unique": 3,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            69,
+            149,
+            163,
+            67
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "69,149,163,67"
+        },
+        {
+          "cell": 1,
+          "features": [
+            86,
+            167,
+            182,
+            87
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "86,167,182,87"
+        },
+        {
+          "cell": 2,
+          "features": [
+            110,
+            192,
+            208,
+            114
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "110,192,208,114"
+        },
+        {
+          "cell": 3,
+          "features": [
+            142,
+            225,
+            242,
+            149
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "142,225,242,149"
+        }
+      ],
+      "clusterSignature": "69,149,163,67|86,167,182,87|110,192,208,114|142,225,242,149",
+      "pass": 0,
+      "seed": 5182141,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p0-s5182141-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            167,
+            149,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "105,167,149,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            185,
+            168,
+            121
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "122,185,168,121"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            210,
+            194,
+            148
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "146,210,194,148"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            243,
+            228,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "178,243,228,183"
+        }
+      ],
+      "clusterSignature": "105,167,149,101|122,185,168,121|146,210,194,148|178,243,228,183",
+      "pass": 0,
+      "seed": 5182141,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p0-s5182141-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            43,
+            219,
+            99,
+            107
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "43,219,99,107"
+        },
+        {
+          "cell": 1,
+          "features": [
+            60,
+            237,
+            118,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "60,237,118,127"
+        },
+        {
+          "cell": 2,
+          "features": [
+            84,
+            12,
+            144,
+            154
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "84,12,144,154"
+        },
+        {
+          "cell": 3,
+          "features": [
+            116,
+            45,
+            178,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "116,45,178,189"
+        }
+      ],
+      "clusterSignature": "43,219,99,107|60,237,118,127|84,12,144,154|116,45,178,189",
+      "pass": 1,
+      "seed": 5182129,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p1-s5182129-u2-i4",
+      "taskIndex": 4,
+      "unique": 2,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            201,
+            75,
+            139,
+            157
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "201,75,139,157"
+        },
+        {
+          "cell": 1,
+          "features": [
+            218,
+            93,
+            158,
+            177
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "218,93,158,177"
+        },
+        {
+          "cell": 2,
+          "features": [
+            242,
+            118,
+            184,
+            204
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "242,118,184,204"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            151,
+            218,
+            239
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "24,151,218,239"
+        }
+      ],
+      "clusterSignature": "201,75,139,157|218,93,158,177|242,118,184,204|24,151,218,239",
+      "pass": 1,
+      "seed": 5182129,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p1-s5182129-u3-i5",
+      "taskIndex": 5,
+      "unique": 3,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            69,
+            149,
+            163,
+            67
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "69,149,163,67"
+        },
+        {
+          "cell": 1,
+          "features": [
+            86,
+            167,
+            182,
+            87
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "86,167,182,87"
+        },
+        {
+          "cell": 2,
+          "features": [
+            110,
+            192,
+            208,
+            114
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "110,192,208,114"
+        },
+        {
+          "cell": 3,
+          "features": [
+            142,
+            225,
+            242,
+            149
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "142,225,242,149"
+        }
+      ],
+      "clusterSignature": "69,149,163,67|86,167,182,87|110,192,208,114|142,225,242,149",
+      "pass": 1,
+      "seed": 5182141,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p1-s5182141-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "heavy"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            105,
+            167,
+            149,
+            101
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "105,167,149,101"
+        },
+        {
+          "cell": 1,
+          "features": [
+            122,
+            185,
+            168,
+            121
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "122,185,168,121"
+        },
+        {
+          "cell": 2,
+          "features": [
+            146,
+            210,
+            194,
+            148
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "146,210,194,148"
+        },
+        {
+          "cell": 3,
+          "features": [
+            178,
+            243,
+            228,
+            183
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "178,243,228,183"
+        }
+      ],
+      "clusterSignature": "105,167,149,101|122,185,168,121|146,210,194,148|178,243,228,183",
+      "pass": 1,
+      "seed": 5182141,
+      "split": "evaluation",
+      "taskId": "v06-heavy-evaluation-p1-s5182141-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "heavy"
+    }
+  ],
+  "verdict_aggregation": "Each question is scored on the evaluation split of every workload. A question is MET only when every workload passes its integer tests and every arm in those tests is fully verified, fully bit-exact, and rejects every probe, with zero face mismatches. It is NOT MET when the counts are complete and at least one workload fails an integer test or a correctness count. The failing workload ids are listed. It is INSUFFICIENT_EVIDENCE only when an arm is missing, a verified count is not positive, a total is not positive, or a ratio is not finite. The aggregate sum is reported beside the per-workload results. For Q1, Q2, and Q3 the aggregate does not override the every-workload rule. For Q4 the every-workload rule and the aggregate test must both pass.",
+  "workload_grid": [
+    {
+      "calibration_uniques": [
+        0,
+        1
+      ],
+      "cell_workload": 1,
+      "communication_weight": 1,
+      "evaluation_uniques": [
+        2,
+        3
+      ],
+      "factor": "High repetition. Four passes of each cold cluster. Compact features, vertex ledger once, communication weight 1.",
+      "id": "repeat",
+      "passes": 4,
+      "profile": "compact",
+      "seeds": [
+        5182031,
+        5182043
+      ]
+    },
+    {
+      "calibration_uniques": [
+        0,
+        1
+      ],
+      "cell_workload": 1,
+      "communication_weight": 1,
+      "evaluation_uniques": [
+        2,
+        3
+      ],
+      "factor": "No repetition. One pass, so a barrier arm has no hit. Compact features, vertex ledger once, communication weight 1.",
+      "id": "once",
+      "passes": 1,
+      "profile": "compact",
+      "seeds": [
+        5182061,
+        5182073
+      ]
+    },
+    {
+      "calibration_uniques": [
+        0,
+        1
+      ],
+      "cell_workload": 1,
+      "communication_weight": 4,
+      "evaluation_uniques": [
+        2,
+        3
+      ],
+      "factor": "Spread feature map and communication weight 4. Four passes, vertex ledger once.",
+      "id": "wide-comm",
+      "passes": 4,
+      "profile": "spread",
+      "seeds": [
+        5182091,
+        5182117
+      ]
+    },
+    {
+      "calibration_uniques": [
+        0,
+        1
+      ],
+      "cell_workload": 3,
+      "communication_weight": 1,
+      "evaluation_uniques": [
+        2,
+        3
+      ],
+      "factor": "Medium repetition, two passes, and a vertex ledger counted three times. Compact features, communication weight 1.",
+      "id": "heavy",
+      "passes": 2,
+      "profile": "compact",
+      "seeds": [
+        5182129,
+        5182141
+      ]
+    }
+  ]
+}

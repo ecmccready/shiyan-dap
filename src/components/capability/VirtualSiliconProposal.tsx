@@ -890,6 +890,93 @@ function TetrahedralDiagram() {
 }
 
 /** Presentational page. Milestone V0 numbers are copied from the sealed software-simulation fixture. No engine import. */
+function V06VerdictBadge({ verdict }: { verdict: string }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v06-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
+const V06 = {
+  hash: "04549fb796df85fdbf0ff7d257f5538b59c849c94a5946f2f3288215c17ae9cc",
+  body: "38f8c3663903bcd431f2d72f144cb806d2c64b20cecbe40200bc4a6bc855a9e8",
+  seeds: "5182031, 5182043, 5182061, 5182073, 5182091, 5182117, 5182129, 5182141",
+  choice: "predicate-dependent-contraction",
+  falseOps: "7",
+  trueOps: "9",
+  checked: "65536",
+  only: "0",
+  retained: "64",
+  rejected: "0",
+  memorySummary: "64 of 64 calibration placements were retained. 0 were rejected. The cost policy's selected mask on each workload is listed with the same retain-or-reject reason.",
+  best: "E",
+  evalTasks: "44",
+  context: "V0.5 charged 864 edge-node operations on both reuse arms and 3456 on its full recompute. Those arms shared the nodes, so the cost cancelled in the comparison. The seed sets differ. This is context, not a paired test.",
+  questions: [
+    { id: "Q1", prompt: "Does the edge topology itself help?", verdict: "NOT MET", failing: "repeat, once, wide-comm, heavy", aggregate: "did not pass" },
+    { id: "Q2", prompt: "Does BarrierNode improve the result?", verdict: "NOT MET", failing: "once", aggregate: "passed" },
+    { id: "Q3", prompt: "Does skip-and-recovery add further improvement?", verdict: "MET", failing: "none", aggregate: "passed" },
+    { id: "Q4", prompt: "Does adaptive placement beat the best fixed arm on the held-out evaluation?", verdict: "MET", failing: "none", aggregate: "passed" },
+  ],
+  workloads: [
+    { id: "repeat", passes: "4", profile: "compact", cell: "1", commWeight: "1", tasks: "16", bonds: "none", best: "E", arms: [
+      { id: "A", label: "Arm A", totalOps: "18560", per: "1160", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "2496", hits: "0/16" },
+      { id: "B", label: "Arm B", totalOps: "19360", per: "1210", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "800", comm: "2496", hits: "0/16" },
+      { id: "C", label: "Arm C", totalOps: "6784", per: "424", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "624", hits: "12/4" },
+      { id: "D", label: "Arm D", totalOps: "6984", per: "436.5", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "200", comm: "624", hits: "12/4" },
+      { id: "E", label: "Arm E", totalOps: "6360", per: "397.5", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "200", comm: "624", hits: "12/4" },
+      { id: "F", label: "Arm F", totalOps: "6160", per: "385", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "624", hits: "12/4" },
+    ] },
+    { id: "once", passes: "1", profile: "compact", cell: "1", commWeight: "1", tasks: "4", bonds: "none", best: "A", arms: [
+      { id: "A", label: "Arm A", totalOps: "4640", per: "1160", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "0", comm: "624", hits: "0/4" },
+      { id: "B", label: "Arm B", totalOps: "4840", per: "1210", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "200", comm: "624", hits: "0/4" },
+      { id: "C", label: "Arm C", totalOps: "5080", per: "1270", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "0", comm: "624", hits: "0/4" },
+      { id: "D", label: "Arm D", totalOps: "5280", per: "1320", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "200", comm: "624", hits: "0/4" },
+      { id: "E", label: "Arm E", totalOps: "4656", per: "1164", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "200", comm: "624", hits: "0/4" },
+      { id: "F", label: "Arm F", totalOps: "4456", per: "1114", verified: "4/4", exact: "16/16", probes: "16/16", nodeOps: "0", comm: "624", hits: "0/4" },
+    ] },
+    { id: "wide-comm", passes: "4", profile: "spread", cell: "1", commWeight: "4", tasks: "16", bonds: "none", best: "E", arms: [
+      { id: "A", label: "Arm A", totalOps: "26048", per: "1628", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "9984", hits: "0/16" },
+      { id: "B", label: "Arm B", totalOps: "26848", per: "1678", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "800", comm: "9984", hits: "0/16" },
+      { id: "C", label: "Arm C", totalOps: "8656", per: "541", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "2496", hits: "12/4" },
+      { id: "D", label: "Arm D", totalOps: "8856", per: "553.5", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "200", comm: "2496", hits: "12/4" },
+      { id: "E", label: "Arm E", totalOps: "8232", per: "514.5", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "200", comm: "2496", hits: "12/4" },
+      { id: "F", label: "Arm F", totalOps: "8032", per: "502", verified: "16/16", exact: "64/64", probes: "64/64", nodeOps: "0", comm: "2496", hits: "12/4" },
+    ] },
+    { id: "heavy", passes: "2", profile: "compact", cell: "3", commWeight: "1", tasks: "8", bonds: "none", best: "E", arms: [
+      { id: "A", label: "Arm A", totalOps: "17984", per: "2248", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "0", comm: "1248", hits: "0/8" },
+      { id: "B", label: "Arm B", totalOps: "18384", per: "2298", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "400", comm: "1248", hits: "0/8" },
+      { id: "C", label: "Arm C", totalOps: "10000", per: "1250", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "0", comm: "624", hits: "4/4" },
+      { id: "D", label: "Arm D", totalOps: "10200", per: "1275", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "200", comm: "624", hits: "4/4" },
+      { id: "E", label: "Arm E", totalOps: "9576", per: "1197", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "200", comm: "624", hits: "4/4" },
+      { id: "F", label: "Arm F", totalOps: "9376", per: "1172", verified: "8/8", exact: "32/32", probes: "32/32", nodeOps: "0", comm: "624", hits: "4/4" },
+    ] },
+  ],
+  aggregate: [
+    { id: "A", totalOps: "67232", per: "1528", verified: "44", nodeOps: "0", comm: "14352" },
+    { id: "B", totalOps: "69432", per: "1578", verified: "44", nodeOps: "2200", comm: "14352" },
+    { id: "C", totalOps: "30520", per: "693.636363636364", verified: "44", nodeOps: "0", comm: "4368" },
+    { id: "D", totalOps: "31320", per: "711.818181818182", verified: "44", nodeOps: "800", comm: "4368" },
+    { id: "E", totalOps: "28824", per: "655.090909090909", verified: "44", nodeOps: "800", comm: "4368" },
+    { id: "F", totalOps: "28024", per: "636.909090909091", verified: "44", nodeOps: "0", comm: "4368" },
+  ],
+  selected: [
+    { workload: "repeat", mask: "0", bonds: "none", retained: "retained", reason: "retained: bit-exact and strictly cheaper than the same-mask full recompute" },
+    { workload: "once", mask: "0", bonds: "none", retained: "retained", reason: "retained: bit-exact and strictly cheaper than the same-mask full recompute" },
+    { workload: "wide-comm", mask: "0", bonds: "none", retained: "retained", reason: "retained: bit-exact and strictly cheaper than the same-mask full recompute" },
+    { workload: "heavy", mask: "0", bonds: "none", retained: "retained", reason: "retained: bit-exact and strictly cheaper than the same-mask full recompute" },
+  ],
+} as const;
+
 export function VirtualSiliconProposal() {
   return (
     <div className="space-y-10" data-virtual-silicon-proposal>
@@ -1931,6 +2018,171 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.5-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v06-adaptive-edge" className="scroll-mt-8 space-y-4" aria-labelledby="v06-heading" data-v06-adaptive-edge>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v06-heading" className="text-xl font-semibold">V0.6 — Adaptive edge placement</h2>
+          <Mark label="RECORDED — SOFTWARE ADAPTIVE-EDGE TEST" />
+        </div>
+        <p className="text-sm font-medium text-amber-200">{FRAMING}</p>
+        <p className="text-sm text-zinc-300">
+          The cluster is still four cells and the six bonds 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3.
+          A payload is one residue, (S_u + S_v) mod 65536. No new link is added.
+          Intersection nodes still write (2*x) mod 65536 at 6 operations.
+          The fixed-point rule is frozen as {V06.choice}. A false predicate costs {V06.falseOps} operations and forwards the residue.
+          A true predicate costs {V06.trueOps} operations and writes floor(x / 2).
+          The predicate was checked on all {V06.checked} residues. It holds only at residue {V06.only}.
+          The map is an identity on every residue, so the fixed-point node adds cost and does not change the bit pattern.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v06-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            Stub, recovery, edge-node, communication, barrier, and memory costs are inside totalOps.
+            Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5.
+            No PHI. No clinical claims. Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          </p>
+        </div>
+        <p className="text-sm text-zinc-300">
+          Each arm is bit-exact against its own full recompute with the same bond mask. Arms with different masks are not required to share outcomes, because an intersection node changes the residue. Vertex state and faces stay the same on every arm. A cluster outcome counts only when all four cells match and every unverified probe is rejected.
+        </p>
+        <div className="flex flex-wrap gap-2" data-v06-questions>
+          {V06.questions.map((question) => (
+            <div key={question.id} className="flex items-center gap-2 rounded-full border border-zinc-700 px-3 py-1" data-v06-question={question.id}>
+              <span className="font-mono text-xs text-zinc-300">{question.id}</span>
+              <V06VerdictBadge verdict={question.verdict} />
+            </div>
+          ))}
+        </div>
+        <div className="space-y-3">
+          {V06.questions.map((question) => (
+            <p key={question.id} className="text-sm text-zinc-300" data-v06-question-detail={question.id}>
+              {question.id}: {question.prompt} Verdict {question.verdict}.
+              Failing workloads: {question.failing}.
+              Aggregate comparison {question.aggregate}.
+              The every-workload rule decides Q1, Q2, and Q3. Q4 also requires the aggregate.
+            </p>
+          ))}
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <caption className="sr-only">Pre-declared V0.6 workload grid</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Workload</th>
+                <th className="px-3 py-2 font-medium">Passes</th>
+                <th className="px-3 py-2 font-medium">Profile</th>
+                <th className="px-3 py-2 font-medium">Cell workload</th>
+                <th className="px-3 py-2 font-medium">Comm weight</th>
+                <th className="px-3 py-2 font-medium">Eval tasks</th>
+                <th className="px-3 py-2 font-medium">Chosen bonds</th>
+                <th className="px-3 py-2 font-medium">Best fixed arm</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V06.workloads.map((workload) => (
+                <tr key={workload.id} className="border-t border-zinc-800" data-v06-workload={workload.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{workload.id}</th>
+                  <td className="px-3 py-3 font-mono">{workload.passes}</td>
+                  <td className="px-3 py-3 font-mono">{workload.profile}</td>
+                  <td className="px-3 py-3 font-mono">{workload.cell}</td>
+                  <td className="px-3 py-3 font-mono">{workload.commWeight}</td>
+                  <td className="px-3 py-3 font-mono">{workload.tasks}</td>
+                  <td className="px-3 py-3 font-mono">{workload.bonds}</td>
+                  <td className="px-3 py-3 font-mono">{workload.best}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[72rem] text-left text-sm">
+            <caption className="sr-only">V0.6 five fixed arms and adaptive arm F</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Workload</th>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / outcome</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">Bit-exact</th>
+                <th className="px-3 py-2 font-medium">Probes</th>
+                <th className="px-3 py-2 font-medium">Edge-node ops</th>
+                <th className="px-3 py-2 font-medium">Comm ops</th>
+                <th className="px-3 py-2 font-medium">Hits / misses</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V06.workloads.flatMap((workload) => workload.arms.map((arm) => (
+                <tr key={`${workload.id}-${arm.id}`} className="border-t border-zinc-800" data-v06-arm={`${workload.id}-${arm.id}`}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{workload.id}</th>
+                  <td className="px-3 py-3">{arm.label}</td>
+                  <td className="px-3 py-3 font-mono">{arm.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.per}</td>
+                  <td className="px-3 py-3 font-mono">{arm.verified}</td>
+                  <td className="px-3 py-3 font-mono">{arm.exact}</td>
+                  <td className="px-3 py-3 font-mono">{arm.probes}</td>
+                  <td className="px-3 py-3 font-mono">{arm.nodeOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.comm}</td>
+                  <td className="px-3 py-3 font-mono">{arm.hits}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <caption className="sr-only">V0.6 aggregate across the evaluation workloads</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / outcome</th>
+                <th className="px-3 py-2 font-medium">Verified outcomes</th>
+                <th className="px-3 py-2 font-medium">Edge-node ops</th>
+                <th className="px-3 py-2 font-medium">Comm ops</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V06.aggregate.map((arm) => (
+                <tr key={arm.id} className="border-t border-zinc-800" data-v06-aggregate={arm.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">Arm {arm.id}</th>
+                  <td className="px-3 py-3 font-mono">{arm.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.per}</td>
+                  <td className="px-3 py-3 font-mono">{arm.verified}</td>
+                  <td className="px-3 py-3 font-mono">{arm.nodeOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.comm}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300">
+          Aggregate best fixed arm: {V06.best}. Evaluation cluster tasks: {V06.evalTasks}. {V06.context}
+        </p>
+        <div className="space-y-2 rounded-xl border border-zinc-700 p-4" data-v06-strategy-memory>
+          <p className="text-sm font-semibold text-zinc-100">Strategy memory</p>
+          <p className="text-sm text-zinc-300">{V06.memorySummary}</p>
+          <p className="text-sm text-zinc-300">
+            Retained {V06.retained}. Rejected {V06.rejected}. This record is inside the fixture. It is not a new memory system.
+          </p>
+          <ul className="space-y-1 text-sm text-zinc-300">
+            {V06.selected.map((item) => (
+              <li key={item.workload} data-v06-selected={item.workload}>
+                {item.workload}: mask {item.mask}, bonds {item.bonds}, {item.retained}. {item.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v06-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">{V06.hash}</dd></div>
+          <div><dt className="text-zinc-500">Fixture body SHA-256</dt><dd className="break-all">{V06.body}</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">{V06.seeds}</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.6-benchmark</code>
         </p>
       </section>
 
