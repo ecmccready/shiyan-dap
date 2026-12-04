@@ -376,11 +376,11 @@ const v04Immutable = new Set([
   V04_FIXTURE_PATH,
   V04_PREREG_PATH,
 ]);
-const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.5(?:-prereg)?\.json|virtual-silicon-v0\.5-benchmark\.ts|check-virtual-silicon-v0\.5\.ts|edge-nodes-v05\.ts|suite-v05\.ts|benchmark-v05\.ts)$/;
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.5(?:-prereg)?\.json|virtual-silicon-v0\.5-benchmark\.ts|check-virtual-silicon-v0\.5\.ts|edge-nodes-v05\.ts|suite-v05\.ts|benchmark-v05\.ts|virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts)$/;
 const immutableTouched = [...changed].filter((rel) => v04Immutable.has(rel));
 check("V0.4 engine, benchmark, and fixtures stay untouched", immutableTouched.length === 0, immutableTouched.join(", "));
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
-check("the diff stays inside the V0.4 allow list or the V0.5 milestone", unexpected.length === 0, unexpected.join(", "));
+check("the diff stays inside the V0.4 allow list or a later recorded milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")
