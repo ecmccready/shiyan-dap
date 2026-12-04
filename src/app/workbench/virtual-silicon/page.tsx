@@ -103,6 +103,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v06-adaptive-edge" className={linkClass}>V0.6 adaptive edge</Link>
             {" · "}
+            <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
+            {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
             {" · "}
             <Link href="/workbench/compute-proof" className={linkClass}>Computational Improvement Proof</Link>
