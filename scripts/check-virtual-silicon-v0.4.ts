@@ -367,6 +367,14 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.4.ts",
   V04_FIXTURE_PATH,
   V04_PREREG_PATH,
+  "src/lib/capability/customer-savings.ts",
+  "src/lib/capability/acquisition-gate-audit.ts",
+  "src/components/capability/CustomerSavingsSection.tsx",
+  "src/components/capability/AcquisitionGateAudit.tsx",
+  "scripts/check-customer-savings.ts",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/acquisition/page.tsx",
+  "src/app/workbench/opportunity/page.tsx",
 ]);
 const v04Immutable = new Set([
   "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
@@ -380,7 +388,7 @@ const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.5(?:-prereg)?\.json|virtu
 const immutableTouched = [...changed].filter((rel) => v04Immutable.has(rel));
 check("V0.4 engine, benchmark, and fixtures stay untouched", immutableTouched.length === 0, immutableTouched.join(", "));
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
-check("the diff stays inside the V0.4 allow list or a later recorded milestone", unexpected.length === 0, unexpected.join(", "));
+check("the diff stays inside the V0.4 allow list, the customer-savings surfaces, or a later recorded milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsSection";
 import { VirtualSiliconProposal } from "@/components/capability/VirtualSiliconProposal";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
@@ -102,6 +103,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v06-adaptive-edge" className={linkClass}>V0.6 adaptive edge</Link>
             {" · "}
+            <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
+            {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
             {" · "}
             <Link href="/workbench/compute-proof" className={linkClass}>Computational Improvement Proof</Link>
@@ -109,6 +112,8 @@ export default function VirtualSiliconPage() {
             <Link href="/workbench/universal-improvement" className={linkClass}>Universal Improvement Engine</Link>
           </p>
         </header>
+
+        <CustomerSavingsSection />
 
         <VirtualSiliconProposal />
 

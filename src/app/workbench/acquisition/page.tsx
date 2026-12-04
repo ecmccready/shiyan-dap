@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AcquisitionGateAudit, CustomerSavingsPointer } from "@/components/capability/AcquisitionGateAudit";
 import SiteHeader from "@/components/SiteHeader";
 
 type Opportunity = {
@@ -48,6 +49,11 @@ export default function AcquisitionPage() {
         <p className="text-zinc-300 mb-6">
           Know what the workload is. Know how 4D-SCP and the Versa path work. Show the reference card and the ledger. Do: hand off to Stage 01 Discover. The agent does not redefine the semiconductor core. This page does not send email, messages, or outreach.
         </p>
+
+        <div className="mb-8 space-y-4 rounded-xl border border-zinc-800 bg-zinc-950 p-5" data-customer-savings-link>
+          <CustomerSavingsPointer />
+          <AcquisitionGateAudit />
+        </div>
         <ol className="mb-8 list-decimal space-y-1 pl-5 text-sm text-zinc-300">
           <li>Know — the workload and the constraint.</li>
           <li>Know-how — 4D-SCP exploration and the ECP5 Versa (LFE5UM-45F) target.</li>
