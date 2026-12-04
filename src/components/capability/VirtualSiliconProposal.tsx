@@ -674,6 +674,142 @@ const V04_CLUSTERS = [
   },
 ] as const;
 
+type V05Verdict = "MET" | "NOT MET" | "INSUFFICIENT_EVIDENCE";
+
+const V05_VERDICT: V05Verdict = "MET";
+const V05_INTEGER_TEST = "1792000 > 1632256";
+
+const V05_NODE_PLACEMENT = [
+  { id: "intersection-0", bond: "0-1", cell: "0", edge: "0", endpoints: "0 and 1", other: "cell 1 edge 0" },
+  { id: "intersection-1", bond: "0-2", cell: "0", edge: "1", endpoints: "0 and 2", other: "cell 2 edge 0" },
+  { id: "intersection-2", bond: "0-3", cell: "0", edge: "2", endpoints: "0 and 3", other: "cell 3 edge 0" },
+  { id: "fixed-point", bond: "2-3", cell: "2", edge: "2", endpoints: "0 and 3", other: "cell 3 edge 2" },
+] as const;
+
+const V05_ARMS = [
+  {
+    id: "baseline",
+    label: "Baseline",
+    totalOps: "77696",
+    per: "1214",
+    verified: "64/64",
+    exact: "256/256",
+    probes: "256/256",
+    edges: "3072",
+    localEdges: "1536",
+    inter: "1536",
+    directed: "768",
+    comm: "9984",
+    share: "0.128501",
+    nodeOps: "3456",
+    nodeMsgs: "512",
+    nodeShare: "0.044481",
+    avoided: "0",
+    stub: "0",
+    recovery: "0",
+    barrier: "0",
+    faceOps: "18432",
+    cells: [
+      { cell: "0", totalOps: "19712", per: "308", edges: "768", inter: "384", comm: "2496", share: "0.126623", nodeOps: "1152", nodeShare: "0.058442" },
+      { cell: "1", totalOps: "18944", per: "296", edges: "768", inter: "384", comm: "2496", share: "0.131757", nodeOps: "384", nodeShare: "0.02027" },
+      { cell: "2", totalOps: "19520", per: "305", edges: "768", inter: "384", comm: "2496", share: "0.127869", nodeOps: "960", nodeShare: "0.04918" },
+      { cell: "3", totalOps: "19520", per: "305", edges: "768", inter: "384", comm: "2496", share: "0.127869", nodeOps: "960", nodeShare: "0.04918" },
+    ],
+    nodes: [
+      { id: "intersection-0", to: "128", from: "128", ops: "768" },
+      { id: "intersection-1", to: "128", from: "128", ops: "768" },
+      { id: "intersection-2", to: "128", from: "128", ops: "768" },
+      { id: "fixed-point", to: "128", from: "128", ops: "1152" },
+    ],
+  },
+  {
+    id: "B",
+    label: "Arm B",
+    totalOps: "28000",
+    per: "437.5",
+    verified: "64/64",
+    exact: "256/256",
+    probes: "256/256",
+    edges: "768",
+    localEdges: "384",
+    inter: "384",
+    directed: "192",
+    comm: "2496",
+    share: "0.089143",
+    nodeOps: "864",
+    nodeMsgs: "128",
+    nodeShare: "0.030857",
+    avoided: "45120",
+    stub: "0",
+    recovery: "0",
+    barrier: "2944",
+    faceOps: "4608",
+    cells: [
+      { cell: "0", totalOps: "6336", per: "99", edges: "192", inter: "96", comm: "624", share: "0.098485", nodeOps: "288", nodeShare: "0.045455" },
+      { cell: "1", totalOps: "6144", per: "96", edges: "192", inter: "96", comm: "624", share: "0.101563", nodeOps: "96", nodeShare: "0.015625" },
+      { cell: "2", totalOps: "6288", per: "98.25", edges: "192", inter: "96", comm: "624", share: "0.099237", nodeOps: "240", nodeShare: "0.038168" },
+      { cell: "3", totalOps: "6288", per: "98.25", edges: "192", inter: "96", comm: "624", share: "0.099237", nodeOps: "240", nodeShare: "0.038168" },
+    ],
+    nodes: [
+      { id: "intersection-0", to: "32", from: "32", ops: "192" },
+      { id: "intersection-1", to: "32", from: "32", ops: "192" },
+      { id: "intersection-2", to: "32", from: "32", ops: "192" },
+      { id: "fixed-point", to: "32", from: "32", ops: "288" },
+    ],
+  },
+  {
+    id: "G",
+    label: "Arm G",
+    totalOps: "25504",
+    per: "398.5",
+    verified: "64/64",
+    exact: "256/256",
+    probes: "256/256",
+    edges: "768",
+    localEdges: "384",
+    inter: "384",
+    directed: "192",
+    comm: "2496",
+    share: "0.097867",
+    nodeOps: "864",
+    nodeMsgs: "128",
+    nodeShare: "0.033877",
+    avoided: "49728",
+    stub: "768",
+    recovery: "1344",
+    barrier: "2944",
+    faceOps: "0",
+    cells: [
+      { cell: "0", totalOps: "5712", per: "89.25", edges: "192", inter: "96", comm: "624", share: "0.109244", nodeOps: "288", nodeShare: "0.05042" },
+      { cell: "1", totalOps: "5520", per: "86.25", edges: "192", inter: "96", comm: "624", share: "0.113043", nodeOps: "96", nodeShare: "0.017391" },
+      { cell: "2", totalOps: "5664", per: "88.5", edges: "192", inter: "96", comm: "624", share: "0.110169", nodeOps: "240", nodeShare: "0.042373" },
+      { cell: "3", totalOps: "5664", per: "88.5", edges: "192", inter: "96", comm: "624", share: "0.110169", nodeOps: "240", nodeShare: "0.042373" },
+    ],
+    nodes: [
+      { id: "intersection-0", to: "32", from: "32", ops: "192" },
+      { id: "intersection-1", to: "32", from: "32", ops: "192" },
+      { id: "intersection-2", to: "32", from: "32", ops: "192" },
+      { id: "fixed-point", to: "32", from: "32", ops: "288" },
+    ],
+  },
+] as const;
+
+function V05VerdictBadge({ verdict }: { verdict: V05Verdict }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v05-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
 function V04VerdictBadge({ verdict }: { verdict: V04Verdict }) {
   const tone = verdict === "MET"
     ? "border-emerald-700 bg-emerald-950 text-emerald-100"
@@ -1587,6 +1723,214 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.4-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v05-edge-nodes" className="scroll-mt-8 space-y-4" aria-labelledby="v05-heading" data-v05-edge-nodes>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v05-heading" className="text-xl font-semibold">V0.5 — Four constrained edge nodes</h2>
+          <Mark label="RECORDED — SOFTWARE EDGE-NODE TEST" />
+          <V05VerdictBadge verdict={V05_VERDICT} />
+        </div>
+        <p className="text-sm font-medium text-amber-200">This is a proposed architecture, not an established performance theorem.</p>
+        <p className="text-sm text-zinc-300">
+          The topology is the V0.4 4-cell cluster. Four cells, six bonds, in order 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3.
+          Each cell still has 4 vertices, 6 edges, and 4 faces, with V - E + F = 2.
+          A payload is one residue, (S_u + S_v) mod 65536. Exactly four constrained nodes sit on existing bonds.
+          Three intersection nodes apply y*x + y*x = z with y = 1, so each directed residue x is replaced by (2*x) mod 65536, at a cost of 6 operations.
+          The fixed-point node applies x*y + x*y = x with the same y. It evaluates the predicate and writes floor(x / 2), one contraction step, at a cost of 9 operations.
+          The full BarrierNode orbit from 256 to 0 stays a separate per-task cost. It is not repeated inside the node.
+          Bonds 1-2 and 1-3 have no node and forward the raw residue. No new link, no shared bus, and no new memory.
+          The face-sum skip-and-recovery rule is the same rule as V0.2 and V0.3, inside each cell on a miss.
+          Milestone V0 stays IMPLEMENTED. V0.1 stays NOT MET. V0.2, V0.3, and V0.4 stay MET.
+          Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v05-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            On a cell miss the stub counts 12 operations and recovery counts 21 operations. Those operations are inside totalOps.
+            On a hit both stay zero, and the edge nodes are not visited. Every edge-node, communication, barrier, memory, stub, and recovery cost is counted.
+          </p>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700" data-v05-placement>
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <caption className="sr-only">Placement of the four constrained edge nodes</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Node</th>
+                <th className="px-3 py-2 font-medium">Bond</th>
+                <th className="px-3 py-2 font-medium">Cell</th>
+                <th className="px-3 py-2 font-medium">Edge</th>
+                <th className="px-3 py-2 font-medium">Endpoints</th>
+                <th className="px-3 py-2 font-medium">Same bond</th>
+                <th className="px-3 py-2 font-medium">Position</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V05_NODE_PLACEMENT.map((node) => (
+                <tr key={node.id} className="border-t border-zinc-800" data-v05-place={node.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{node.id}</th>
+                  <td className="px-3 py-3 font-mono">{node.bond}</td>
+                  <td className="px-3 py-3 font-mono">{node.cell}</td>
+                  <td className="px-3 py-3 font-mono">{node.edge}</td>
+                  <td className="px-3 py-3 font-mono">{node.endpoints}</td>
+                  <td className="px-3 py-3">{node.other}</td>
+                  <td className="px-3 py-3">integer midpoint, weights 1 and 1</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300">
+          64 cluster tasks, 16 misses, 48 hits. Aggregate leverage G vs B is 1.097867001255. Leverage G vs Baseline is 3.046424090339.
+          The integer test is {V05_INTEGER_TEST}. computationsAvoided is 49728 for Arm G and 45120 for Arm B, a difference of 4608.
+          The result is MET.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[80rem] text-left text-sm">
+            <caption className="sr-only">V0.5 aggregate totals for Baseline, Arm B, and Arm G</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+                <th className="px-3 py-2 font-medium">Verified</th>
+                <th className="px-3 py-2 font-medium">Bit-exact</th>
+                <th className="px-3 py-2 font-medium">Probes rejected</th>
+                <th className="px-3 py-2 font-medium">Edge messages</th>
+                <th className="px-3 py-2 font-medium">Inter-cell</th>
+                <th className="px-3 py-2 font-medium">Comm ops</th>
+                <th className="px-3 py-2 font-medium">Comm share</th>
+                <th className="px-3 py-2 font-medium">Edge-node ops</th>
+                <th className="px-3 py-2 font-medium">Node share</th>
+                <th className="px-3 py-2 font-medium">Avoided</th>
+                <th className="px-3 py-2 font-medium">Stub / recovery</th>
+                <th className="px-3 py-2 font-medium">Barrier</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V05_ARMS.map((arm) => (
+                <tr
+                  key={arm.id}
+                  className="border-t border-zinc-800 align-top"
+                  data-v05-arm={arm.id}
+                  data-v05-summary={`${arm.id}|${arm.totalOps}|${arm.per}|${arm.edges}|${arm.inter}|${arm.comm}|${arm.share}|${arm.nodeOps}|${arm.nodeShare}|${arm.avoided}|${arm.stub}|${arm.recovery}|${arm.barrier}`}
+                >
+                  <th className="px-3 py-3 font-medium text-zinc-100">{arm.label}</th>
+                  <td className="px-3 py-3 font-mono">{arm.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.per}</td>
+                  <td className="px-3 py-3 font-mono">{arm.verified}</td>
+                  <td className="px-3 py-3 font-mono">{arm.exact}</td>
+                  <td className="px-3 py-3 font-mono">{arm.probes}</td>
+                  <td className="px-3 py-3 font-mono">{arm.edges} ({arm.localEdges} local)</td>
+                  <td className="px-3 py-3 font-mono">{arm.inter} ({arm.directed} directed)</td>
+                  <td className="px-3 py-3 font-mono">{arm.comm}</td>
+                  <td className="px-3 py-3 font-mono">{arm.share}</td>
+                  <td className="px-3 py-3 font-mono">{arm.nodeOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm.nodeShare}</td>
+                  <td className="px-3 py-3 font-mono">{arm.avoided}</td>
+                  <td className="px-3 py-3 font-mono">{arm.stub} / {arm.recovery}</td>
+                  <td className="px-3 py-3 font-mono">{arm.barrier}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[72rem] text-left text-sm">
+            <caption className="sr-only">V0.5 per-cell totals</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Cell</th>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+                <th className="px-3 py-2 font-medium">Edge messages</th>
+                <th className="px-3 py-2 font-medium">Inter-cell</th>
+                <th className="px-3 py-2 font-medium">Comm ops</th>
+                <th className="px-3 py-2 font-medium">Comm share</th>
+                <th className="px-3 py-2 font-medium">Edge-node ops</th>
+                <th className="px-3 py-2 font-medium">Node share</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V05_ARMS.flatMap((arm) => arm.cells.map((cell) => (
+                <tr
+                  key={`${arm.id}-${cell.cell}`}
+                  className="border-t border-zinc-800"
+                  data-v05-cell={`${arm.id}-${cell.cell}`}
+                  data-v05-cell-summary={`${arm.id}|${cell.cell}|${cell.totalOps}|${cell.per}|${cell.edges}|${cell.inter}|${cell.comm}|${cell.share}|${cell.nodeOps}|${cell.nodeShare}`}
+                >
+                  <th className="px-3 py-3 font-medium text-zinc-100">{cell.cell}</th>
+                  <td className="px-3 py-3">{arm.label}</td>
+                  <td className="px-3 py-3 font-mono">{cell.totalOps}</td>
+                  <td className="px-3 py-3 font-mono">{cell.per}</td>
+                  <td className="px-3 py-3 font-mono">{cell.edges}</td>
+                  <td className="px-3 py-3 font-mono">{cell.inter}</td>
+                  <td className="px-3 py-3 font-mono">{cell.comm}</td>
+                  <td className="px-3 py-3 font-mono">{cell.share}</td>
+                  <td className="px-3 py-3 font-mono">{cell.nodeOps}</td>
+                  <td className="px-3 py-3 font-mono">{cell.nodeShare}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">Messages to and from each constrained edge node</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">Node</th>
+                <th className="px-3 py-2 font-medium">Messages to</th>
+                <th className="px-3 py-2 font-medium">Messages from</th>
+                <th className="px-3 py-2 font-medium">Node ops</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V05_ARMS.flatMap((arm) => arm.nodes.map((node) => (
+                <tr
+                  key={`${arm.id}-${node.id}`}
+                  className="border-t border-zinc-800"
+                  data-v05-node={`${arm.id}-${node.id}`}
+                  data-v05-node-summary={`${arm.id}|${node.id}|${node.to}|${node.from}|${node.ops}`}
+                >
+                  <th className="px-3 py-3 font-medium text-zinc-100">{arm.label}</th>
+                  <td className="px-3 py-3 font-mono">{node.id}</td>
+                  <td className="px-3 py-3 font-mono">{node.to}</td>
+                  <td className="px-3 py-3 font-mono">{node.from}</td>
+                  <td className="px-3 py-3 font-mono">{node.ops}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-zinc-300" data-v05-interpretation>
+          Per-cell totalOps includes that cell&apos;s edge-node ops and omits the shared BarrierNode cost. Aggregate totalOps adds that cost once: 2944 on Arm B and on Arm G, and 0 on Baseline.
+          Arm B cell totals 6336, 6144, 6288, and 6288 sum to 25056. Arm G cell totals 5712, 5520, 5664, and 5664 sum to 22560. Adding 2944 gives 28000 and 25504.
+          The gap is 2496, which is 39 operations on each of 64 cell misses: 72 skipped face operations minus 12 stub operations minus 21 recovery operations.
+          The four nodes add 864 operations to Arm B and the same 864 to Arm G, and 3456 to Baseline, which recomputes all 64 tasks.
+          On Arm B and Arm G the edge-message total is 768, of which 384 are inter-cell endpoint counts, equal to 192 directed transmissions. 128 of those pass through the four nodes and 64 stay on the two bonds with no node.
+          Each node on those arms receives 32 residues and emits 32. Baseline, with no hits, receives and emits 128 at each node.
+          Messages from a node are the mapped residue leaving on the same bond. They are not a second edge.
+          Communication is 2496 operations on Arm B, share 0.089143, and 2496 on Arm G, share 0.097867. Edge-node ops are 864 on each, shares 0.030857 and 0.033877.
+          Every cell row matches Baseline bit for bit. Every unverified probe is rejected. The integer comparison {V05_INTEGER_TEST} is true, so leverageGvsB is 1.097867001255 and the verdict is MET.
+          V0.4 4-cell context, different seed set, not a paired comparison: Arm B 27136, Arm G 24640, leverage 1.101298701299, which is 1.1013 at 4 decimal places.
+          V0.5 minus that context is 864 Arm B operations, 864 Arm G operations, and leverage -0.003431700044.
+          These ratios are counted software operations. They are not a device speedup.
+        </p>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v05-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">ad432f34083b858a86b7f70ae63d66027428f73ea4297715403a6704dca011ce</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">612048ab29807f1d966de6624e0848d83d8b84c6bc17cd9db443b20beeef577e</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">1d98f8c2dac264ee7ce025567a7e1366e85fa4165dfcf5169df235e453752ce2</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">5f08697840c040991c15e130b9e763d64eacbf7304d357ce7abb3998e3479165</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">4182031, 4182043, 4182061, 4182073</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.5-benchmark</code>
         </p>
       </section>
 
