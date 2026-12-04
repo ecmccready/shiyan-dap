@@ -279,6 +279,20 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.8.ts",
   V09_FIXTURE_PATH,
   V09_PREREG_PATH,
+  "fixtures/capability/virtual-silicon-v1.0.json",
+  "fixtures/capability/virtual-silicon-v1.0-prereg.json",
+  "scripts/virtual-silicon-v1.0-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.0.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/persistent-memory-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/hierarchy-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/closed-form-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v10.ts",
+  "src/components/capability/VirtualSiliconV10Section.tsx",
+  "src/components/capability/VirtualSiliconEvidenceEntry.tsx",
+  "src/app/workbench/acceptance/page.tsx",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/pilot/page.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.9 files and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
@@ -387,8 +401,8 @@ check("workbench shows the V0.9 table, ablation, overhead, reuse, epoch curve, p
   && page.includes('href="#v09-adaptive"')
   && page.includes("<VirtualSiliconV09Section />")
   && page.includes('href="#v08-supercluster"')
-  && proposal.includes('{ code: "V0.9", name: "Adaptive multiscale execution", mark: "CURRENT" }')
-  && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "PROPOSED" }')
+  && proposal.includes('{ code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" }')
+  && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" }')
   && proposal.includes('{ code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" }')
   && savingsSection.includes("data-measured-comparison"));
 

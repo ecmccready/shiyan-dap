@@ -3,6 +3,7 @@ import {
   buildCustomerSavings,
   formatFixtureNumber,
   type MeasuredComparison,
+  type MeasuredComparisonV10,
   type ProxyArm,
   type SavingsRow,
 } from "@/lib/capability/customer-savings";
@@ -131,6 +132,55 @@ function MeasuredBlock({ item }: { item: MeasuredComparison }) {
   );
 }
 
+const V10_BASELINE_LABELS: Record<string, string> = {
+  flat: "Flat 16-cell reference",
+  "flat-closed-form": "Flat + same closed forms",
+  "hierarchical-v0.9": "Hierarchical V0.9",
+};
+
+function MeasuredBlockV10({ item }: { item: MeasuredComparisonV10 }) {
+  const rows = [
+    { id: "flat", label: V10_BASELINE_LABELS.flat, ops: item.opsPerVerifiedOutcome.flat, proxy: item.proxyCostPerVerifiedOutcome.flat },
+    { id: "flat-closed-form", label: V10_BASELINE_LABELS["flat-closed-form"], ops: item.opsPerVerifiedOutcome.flatClosedForm, proxy: item.proxyCostPerVerifiedOutcome.flatClosedForm },
+    { id: "hierarchical-v0.9", label: V10_BASELINE_LABELS["hierarchical-v0.9"], ops: item.opsPerVerifiedOutcome.v09, proxy: item.proxyCostPerVerifiedOutcome.v09 },
+    { id: "hierarchical-v1.0", label: "Hierarchical V1.0", ops: item.opsPerVerifiedOutcome.v10, proxy: item.proxyCostPerVerifiedOutcome.v10 },
+  ];
+  return (
+    <div className="space-y-2" data-measured-comparison={item.milestone} data-measured-verdict={item.verdict} data-proxy-label={item.label}>
+      <h3 className="text-base font-semibold text-zinc-100">{item.milestone} measured comparison ({item.label})</h3>
+      <p className="text-sm text-zinc-300">
+        Verdict {item.verdict}. Read from {item.fixturePath} through a frozen field map. Against hierarchical V0.9, counted operations per verified outcome change by {percent(item.opsReductionVsV09)} and the proxy cost per verified outcome changes by {percent(item.proxyReductionVsV09)}.
+        Against flat, they change by {percent(item.opsReductionVsFlat)} and {percent(item.proxyReductionVsFlat)} (positive means fewer).
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[480px] text-left text-sm">
+          <thead className="text-zinc-400">
+            <tr>
+              <th className="px-3 py-2 font-medium">Arm</th>
+              <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+              <th className="px-3 py-2 font-medium">{item.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id} className="border-t border-zinc-800" data-measured-arm={row.id}>
+                <td className="px-3 py-2">{row.label}</td>
+                <td className="px-3 py-2 font-mono">{show(row.ops)}</td>
+                <td className="px-3 py-2 font-mono">{show(row.proxy)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-sm text-zinc-300" data-measured-saving-baselines>
+        Proxy saving shown only against: {item.savingBaselines.length > 0 ? item.savingBaselines.map((id) => V10_BASELINE_LABELS[id] ?? id).join(", ") : "none"}.
+        No proxy saving against: {item.noSavingBaselines.length > 0 ? item.noSavingBaselines.map((id) => V10_BASELINE_LABELS[id] ?? id).join(", ") : "none"}.
+      </p>
+      <p className="text-sm text-zinc-300" data-measured-statement>{item.statement}</p>
+    </div>
+  );
+}
+
 export function CustomerSavingsSection() {
   const report = buildCustomerSavings();
   const proxyRows = report.rows.filter((row) => row.proxy !== null);
@@ -169,6 +219,7 @@ export function CustomerSavingsSection() {
         ))}
       </div>
       {report.measured.map((item) => <MeasuredBlock key={item.milestone} item={item} />)}
+      {report.measuredV10.map((item) => <MeasuredBlockV10 key={item.milestone} item={item} />)}
       <div
         className="space-y-2 rounded-xl border border-amber-900/80 bg-amber-950/30 p-4"
         data-hardware-performance

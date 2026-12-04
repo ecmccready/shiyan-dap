@@ -967,8 +967,8 @@ const V07 = {
 
 const V08_SEQUENCE = [
   { code: "V0.8", name: "Level 2 supercluster", mark: "RECORDED" },
-  { code: "V0.9", name: "Adaptive multiscale execution", mark: "CURRENT" },
-  { code: "V1.0", name: "Recursive verified memory", mark: "PROPOSED" },
+  { code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" },
+  { code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" },
   { code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" },
 ] as const;
 
