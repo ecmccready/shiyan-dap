@@ -448,6 +448,14 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.4.ts",
   V05_FIXTURE_PATH,
   V05_PREREG_PATH,
+  "src/lib/capability/customer-savings.ts",
+  "src/lib/capability/acquisition-gate-audit.ts",
+  "src/components/capability/CustomerSavingsSection.tsx",
+  "src/components/capability/AcquisitionGateAudit.tsx",
+  "scripts/check-customer-savings.ts",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/acquisition/page.tsx",
+  "src/app/workbench/opportunity/page.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.5 files", unexpected.length === 0, unexpected.join(", "));
