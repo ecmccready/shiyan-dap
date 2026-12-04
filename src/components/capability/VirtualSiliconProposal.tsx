@@ -29,7 +29,7 @@ const TIERS = [
     kicker: "Tier 3",
     name: "TETRAHEDRAL MULTISCALE FABRIC",
     detail: "Computational cells · clusters · interconnect · hierarchical state",
-    note: "Milestone V0 software simulation of one cell is implemented. The cluster and the interconnect in this stack are NOT YET IMPLEMENTED.",
+    note: "Milestone V0 software simulation of one cell is implemented. V0.7 tests four cells as one Level 1 unit. The full cluster and the interconnect in this stack are NOT YET IMPLEMENTED.",
     marks: ["PROPOSED", "NOT YET IMPLEMENTED"],
   },
   {
@@ -51,7 +51,7 @@ const LEVELS = [
   {
     id: "2",
     name: "Tetrahedral cluster",
-    detail: "A proposed grouping of cells. No cluster in this stack has been built.",
+    detail: "A proposed grouping of cells in the full stack. V0.7 runs a small-scale Level 1 test of four V0 cells. That test does not complete this level, and it does not complete milestone V1.",
   },
   {
     id: "3",
@@ -78,7 +78,7 @@ const MILESTONES = [
     intent: "Cell and cluster software simulation and a pre-registered benchmark",
     status: "PROPOSED",
     evidence:
-      "A frozen pre-registration of one cell and one cluster together. Milestone V0 recorded a software simulation of one cell. No cluster simulation exists.",
+      "A frozen pre-registration of one cell and one cluster together, covering the full milestone scope. V0.7 records a small-scale Level 1 test of four cells. That test does not complete this milestone.",
   },
   {
     id: "V2",
@@ -889,7 +889,99 @@ function TetrahedralDiagram() {
   );
 }
 
+const COMPOSITION = [
+  {
+    scale: "V0",
+    name: "V0 cell",
+    mark: "SOFTWARE CELL",
+    detail: "Level 0. Four vertices and six edges. This is the existing V0 cell.",
+  },
+  {
+    scale: "V1",
+    name: "V1 cluster",
+    mark: "SMALL-SCALE TEST",
+    detail: "The Level 1 unit tested in V0.7. Four V0 cells and the six V0.4 bonds, addressed through the same interface. Milestone V1 stays proposed.",
+  },
+  {
+    scale: "V2",
+    name: "V2 supercluster",
+    mark: "PROPOSED",
+    detail: "A tetrahedron of Level 1 clusters. Not built.",
+  },
+  {
+    scale: "V3",
+    name: "V3 virtual chip",
+    mark: "PROPOSED",
+    detail: "A composition of superclusters. Not a physical chip. Not built.",
+  },
+] as const;
+
+const V07 = {
+  hash: "45d9f5190a21ac90593ab72d610a3a7165a42a7eef4e6e2a3275c4818f511bf3",
+  body: "513c8170dfa419e82ca578e054b46f384adefe614f7d876f9a4398364b260d17",
+  seeds: "7303003, 7303031, 7303061, 7303063",
+  verdict: "MET",
+  bound: "227/196",
+  ratio: "1.158163265306",
+  test: "25627392 <= 25627392",
+  flatOps: "18816",
+  flatPer: "1176",
+  flatMessages: "1088",
+  flatMessageOps: "2560",
+  hierarchicalOps: "21792",
+  hierarchicalPer: "1362",
+  hierarchicalMessages: "1872",
+  hierarchicalMessageOps: "4784",
+  verified: "16/16",
+  exact: "64/64",
+  probes: "64/64",
+  workloads: [
+    {
+      id: "compact",
+      tasks: "8",
+      flatOps: "9408",
+      hierarchicalOps: "10896",
+      flatMessages: "544",
+      hierarchicalMessages: "936",
+      flatMessageOps: "1280",
+      hierarchicalMessageOps: "2392",
+      test: "12813696 <= 12813696",
+    },
+    {
+      id: "spread",
+      tasks: "8",
+      flatOps: "9408",
+      hierarchicalOps: "10896",
+      flatMessages: "544",
+      hierarchicalMessages: "936",
+      flatMessageOps: "1280",
+      hierarchicalMessageOps: "2392",
+      test: "12813696 <= 12813696",
+    },
+  ],
+  channels: {
+    flat: { feature: "256", featureOps: "512", publish: "640", publishOps: "1280", parent: "0", parentOps: "0", routes: "192", routeOps: "768", aggregations: "0", aggregationOps: "0" },
+    hierarchical: { feature: "512", featureOps: "1024", publish: "816", publishOps: "1632", parent: "176", parentOps: "352", routes: "192", routeOps: "768", aggregations: "176", aggregationOps: "1008" },
+  },
+} as const;
+
 /** Presentational page. Milestone V0 numbers are copied from the sealed software-simulation fixture. No engine import. */
+function V07VerdictBadge({ verdict }: { verdict: string }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v07-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
 function V06VerdictBadge({ verdict }: { verdict: string }) {
   const tone = verdict === "MET"
     ? "border-emerald-700 bg-emerald-950 text-emerald-100"
@@ -1066,6 +1158,7 @@ export function VirtualSiliconProposal() {
           <p className="text-sm text-zinc-400">
             Each level is proposed. Proposed Level 4 is Aethel Node orchestration of this architecture.
             It is not the Level 4 plant. This page does not write into Level 4.
+            The composition scale below uses different labels and does not mark these four levels complete.
           </p>
         </div>
         <ol className="grid gap-3 sm:grid-cols-2">
@@ -1077,6 +1170,28 @@ export function VirtualSiliconProposal() {
               </div>
               <h3 className="font-semibold">{level.name}</h3>
               <p className="text-sm text-zinc-400">{level.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="composition-hierarchy" className="scroll-mt-8 space-y-4" aria-labelledby="composition-heading" data-composition-hierarchy>
+        <div className="space-y-2">
+          <h2 id="composition-heading" className="text-xl font-semibold">Composition hierarchy</h2>
+          <p className="text-sm text-zinc-400">
+            The same four-vertex, six-edge topology is the building block at every scale.
+            This scale is separate from milestones V0–V4. V0.7 tests only the step from the V0 cell to the V1 cluster.
+            V2 supercluster and V3 virtual chip are PROPOSED and are not built.
+          </p>
+        </div>
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {COMPOSITION.map((item) => (
+            <li key={item.scale} className="space-y-2 rounded-xl border border-zinc-700 p-4" data-composition={item.scale}>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">{item.name}</p>
+                {item.mark === "PROPOSED" ? <ProposedMarks /> : <Mark label={item.mark} />}
+              </div>
+              <p className="text-sm text-zinc-400">{item.detail}</p>
             </li>
           ))}
         </ol>
@@ -2183,6 +2298,107 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.6-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v07-composition" className="scroll-mt-8 space-y-4" aria-labelledby="v07-heading" data-v07-composition>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v07-heading" className="text-xl font-semibold">V0.7 — Level 1 interface</h2>
+          <Mark label="RECORDED — SOFTWARE LEVEL-1 INTERFACE TEST" />
+          <V07VerdictBadge verdict={V07.verdict} />
+        </div>
+        <p className="text-sm font-medium text-amber-200">{FRAMING}</p>
+        <p className="text-sm text-zinc-300">
+          Level 0 is the V0 cell. Level 1 is four of those cells joined by bonds 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3.
+          Both implement TetrahedralUnit: four ports, six edges, load, step, and commit.
+          A cluster port is the child&apos;s folded outcome. A cluster edge is the sum of the two committed bond residues, modulo 65536.
+          The flat arm addresses each cell through that interface and routes the six bonds itself. The hierarchical arm addresses only the Level 1 unit.
+          BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. This is a small-scale Level 1 test. Milestone V1 stays proposed.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v07-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            The stub is not called in V0.7, so its operation count is 0. The label stays.
+            Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5.
+            No PHI. No clinical claims. Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          </p>
+        </div>
+        <p className="text-sm text-zinc-300" data-v07-bound>
+          Bound {V07.bound}. Ratio {V07.ratio}. Integer test {V07.test}. Verdict {V07.verdict}.
+          Flat totalOps {V07.flatOps}, {V07.flatPer} per verified outcome, {V07.flatMessages} inter-level messages, {V07.flatMessageOps} inter-level ops.
+          Hierarchical totalOps {V07.hierarchicalOps}, {V07.hierarchicalPer} per verified outcome, {V07.hierarchicalMessages} inter-level messages, {V07.hierarchicalMessageOps} inter-level ops.
+          Verified {V07.verified}. Bit-exact {V07.exact}. Probes rejected {V07.probes}.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[64rem] text-left text-sm">
+            <caption className="sr-only">V0.7 flat and hierarchical arms</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Workload</th>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / outcome</th>
+                <th className="px-3 py-2 font-medium">Messages</th>
+                <th className="px-3 py-2 font-medium">Message ops</th>
+                <th className="px-3 py-2 font-medium">Integer test</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V07.workloads.flatMap((workload) => (["flat", "hierarchical"] as const).map((arm) => (
+                <tr key={`${workload.id}-${arm}`} className="border-t border-zinc-800" data-v07-arm={`${workload.id}-${arm}`}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{workload.id}</th>
+                  <td className="px-3 py-3">{arm}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatOps : workload.hierarchicalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? V07.flatPer : V07.hierarchicalPer}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatMessages : workload.hierarchicalMessages}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatMessageOps : workload.hierarchicalMessageOps}</td>
+                  <td className="px-3 py-3 font-mono">{workload.test}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <caption className="sr-only">V0.7 inter-level message channels across both workloads</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">Feature crossings</th>
+                <th className="px-3 py-2 font-medium">Publishes</th>
+                <th className="px-3 py-2 font-medium">Parent reads</th>
+                <th className="px-3 py-2 font-medium">Bond routes</th>
+                <th className="px-3 py-2 font-medium">Aggregations</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              <tr className="border-t border-zinc-800" data-v07-channels="flat">
+                <th className="px-3 py-3 font-medium text-zinc-100">Flat</th>
+                <td className="px-3 py-3 font-mono">{V07.channels.flat.feature} / {V07.channels.flat.featureOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.flat.publish} / {V07.channels.flat.publishOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.flat.parent} / {V07.channels.flat.parentOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.flat.routes} / {V07.channels.flat.routeOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.flat.aggregations} / {V07.channels.flat.aggregationOps}</td>
+              </tr>
+              <tr className="border-t border-zinc-800" data-v07-channels="hierarchical">
+                <th className="px-3 py-3 font-medium text-zinc-100">Hierarchical</th>
+                <td className="px-3 py-3 font-mono">{V07.channels.hierarchical.feature} / {V07.channels.hierarchical.featureOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.hierarchical.publish} / {V07.channels.hierarchical.publishOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.hierarchical.parent} / {V07.channels.hierarchical.parentOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.hierarchical.routes} / {V07.channels.hierarchical.routeOps}</td>
+                <td className="px-3 py-3 font-mono">{V07.channels.hierarchical.aggregations} / {V07.channels.hierarchical.aggregationOps}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v07-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">{V07.hash}</dd></div>
+          <div><dt className="text-zinc-500">Fixture body SHA-256</dt><dd className="break-all">{V07.body}</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">{V07.seeds}</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.7-benchmark</code>
         </p>
       </section>
 

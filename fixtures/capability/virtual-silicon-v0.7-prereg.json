@@ -1,0 +1,1516 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "barrier_node": false,
+  "bound_denominator": 196,
+  "bound_numerator": 227,
+  "bound_rule": "The bound is the reduced ratio of the declared hierarchical per-task ledger to the declared flat per-task ledger. It is fixed from those ledgers before either arm runs. The example bound 1.05 is not used: the required second feature crossing, cluster publish, parent read, aggregation, and witness compare already exceed five percent of the flat ledger. An implementation that adds an operation past the declared hierarchical ledger fails the integer test. The test is hierarchicalTotal * flatDeclared <= flatTotal * hierarchicalDeclared, with flatDeclared and hierarchicalDeclared equal to the per-task ledgers times the task count.",
+  "clinical_claims": false,
+  "cluster_backing": {
+    "edges": [
+      {
+        "backing": "child 0 committed edge 0 plus child 1 committed edge 0, modulo 65536",
+        "bond": "0-1",
+        "child_a_edge": 0,
+        "child_b_edge": 0,
+        "edge": 0,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      },
+      {
+        "backing": "child 0 committed edge 1 plus child 2 committed edge 0, modulo 65536",
+        "bond": "0-2",
+        "child_a_edge": 1,
+        "child_b_edge": 0,
+        "edge": 1,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      },
+      {
+        "backing": "child 0 committed edge 2 plus child 3 committed edge 0, modulo 65536",
+        "bond": "0-3",
+        "child_a_edge": 2,
+        "child_b_edge": 0,
+        "edge": 2,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      },
+      {
+        "backing": "child 1 committed edge 1 plus child 2 committed edge 1, modulo 65536",
+        "bond": "1-2",
+        "child_a_edge": 1,
+        "child_b_edge": 1,
+        "edge": 3,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      },
+      {
+        "backing": "child 1 committed edge 2 plus child 3 committed edge 1, modulo 65536",
+        "bond": "1-3",
+        "child_a_edge": 2,
+        "child_b_edge": 1,
+        "edge": 4,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      },
+      {
+        "backing": "child 2 committed edge 2 plus child 3 committed edge 2, modulo 65536",
+        "bond": "2-3",
+        "child_a_edge": 2,
+        "child_b_edge": 2,
+        "edge": 5,
+        "internal_state": "the two committed Level 0 edge residues on that bond, not the vertex registers"
+      }
+    ],
+    "ports": [
+      {
+        "backing": "child 0 committed folded outcome",
+        "internal_state": "the outcome register fold() returns after the received-residue fold",
+        "port": 0
+      },
+      {
+        "backing": "child 1 committed folded outcome",
+        "internal_state": "the outcome register fold() returns after the received-residue fold",
+        "port": 1
+      },
+      {
+        "backing": "child 2 committed folded outcome",
+        "internal_state": "the outcome register fold() returns after the received-residue fold",
+        "port": 2
+      },
+      {
+        "backing": "child 3 committed folded outcome",
+        "internal_state": "the outcome register fold() returns after the received-residue fold",
+        "port": 3
+      }
+    ]
+  },
+  "configuration_rule": "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB keeps its label and is not called, so stub operations are zero. V0.2 through V0.6 already measured reuse, face skip, and edge nodes. Those mechanisms change which operations run or which residues move. V0.7 asks whether a Level 1 unit addressed only through the shared interface computes the same cell states, faces, and outcomes as four Level 0 cells addressed directly, and whether the extra interface cost stays inside the declared bound. One pass is enough: without BarrierNode a repeated signature only repeats the same ledger.",
+  "correctness_rule": "The hierarchical arm is bit-exact against the flat arm when every cell state, every face, and every folded outcome matches. A cluster task is verified when all four cells match and every unverified probe on both arms was rejected. The Level 1 ports, edges, and outcome are checked against the flat cells' committed outcomes and edge residues. A mismatch there is a correctness failure.",
+  "decisions": [
+    "One TypeScript interface, TetrahedralUnit, is implemented by Level0Cell and Level1Cluster. It has four ports, six edges, load, step, commit, accept, and fold. The flat order and the Level 1 order are frozen lists.",
+    "Level 0 port i is vertex register S_i. Level 0 edge k is (S_u + S_v) mod 65536, the residue the V0 step already counted. Face registers stay off the interface. The harness witness is not part of the interface.",
+    "Level 1 wraps four Level 0 cells with the six V0.4 bonds 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3. Each cell bonds edges 0, 1, and 2. Edges 3, 4, and 5 stay inside the cell. The cluster holds each child behind a seal that throws if a property outside the interface is read.",
+    "Cluster port i is child i's committed folded outcome. Cluster edge k is the sum of the two children's committed residues on that bond, modulo 65536. The cluster outcome adds the four ports and the six edges with the same 21-operation shape as a cell outcome. None of those reads use a vertex register.",
+    "The flat driver addresses the four cells through the cell interface. It unpacks each four-word port message into four one-word port loads, steps and commits in index order, then routes the six bonds itself in bond-list order, lower index first, using only committed edge residues, then folds in index order.",
+    "The hierarchical parent calls load, step, and commit on the Level 1 unit and nothing else. The unit runs the same child step, commit, bond, and fold order inside that call.",
+    "Configuration is neither BarrierNode nor skip-and-recovery, and edge nodes stay off. The 4D-SCP STUB label is kept. The stub is not called. Level 2 and Level 3 are not built.",
+    "The bound is the closed-form ledger ratio, not 1.05. 1.05 would reject the port crossings, publish, parent read, and aggregation this comparison exists to count. The integer test uses that ratio. Equality is the expected result. A larger hierarchical total is NOT MET.",
+    "Every inter-level word is counted: feature writes, publishes, parent reads, directed routes, and aggregations. Probe checks use the existing V0 memory retrieve and the existing unverified-probe refusal. Nothing is stored. No new memory system is added.",
+    "V0.7 is a small-scale Level 1 test. Milestone V1 stays proposed. The workbench shows V2 supercluster and V3 virtual chip as proposed. Customer savings does not gain a V0.7 row.",
+    "The V0.4, V0.5, and V0.6 check allowlists grow only enough to recognize these later files. No V0 through V0.6 fixture, engine, or benchmark behavior changes."
+  ],
+  "declared_flat_ledger": {
+    "acceptedResidues": 0,
+    "aggregationOps": 0,
+    "aggregations": 0,
+    "declared_ops": 1176,
+    "directedMessages": 12,
+    "faceOps": 288,
+    "featureCrossingOps": 32,
+    "featureCrossings": 16,
+    "inter_level_messages": 68,
+    "inter_level_ops": 160,
+    "localCommunicationOps": 48,
+    "outcomeOps": 108,
+    "parentReadOps": 0,
+    "parentReads": 0,
+    "probeOps": 28,
+    "publishCrossings": 40,
+    "publishOps": 80,
+    "routeOps": 48,
+    "scpStubOps": 0,
+    "verifyOps": 0,
+    "vertexOps": 544
+  },
+  "declared_flat_ops_per_task": 1176,
+  "declared_hierarchical_ledger": {
+    "acceptedResidues": 0,
+    "aggregationOps": 63,
+    "aggregations": 11,
+    "declared_ops": 1362,
+    "directedMessages": 12,
+    "faceOps": 288,
+    "featureCrossingOps": 64,
+    "featureCrossings": 32,
+    "inter_level_messages": 117,
+    "inter_level_ops": 299,
+    "localCommunicationOps": 48,
+    "outcomeOps": 108,
+    "parentReadOps": 22,
+    "parentReads": 11,
+    "probeOps": 28,
+    "publishCrossings": 51,
+    "publishOps": 102,
+    "routeOps": 48,
+    "scpStubOps": 0,
+    "verifyOps": 47,
+    "vertexOps": 544
+  },
+  "declared_hierarchical_ops_per_task": 1362,
+  "edge_nodes": false,
+  "flat_bond_rule": "The flat driver addresses four Level 0 units and no Level 1 unit. After every cell has loaded, stepped, and committed, the driver routes the six V0.4 bonds itself, in bond-list order. On each bond the lower cell index sends first and the higher cell index sends second. A send reads the source's committed edge residue and calls accept on the destination. The driver does not read vertex registers, face registers, or a child's private fields. After the twelve directed deliveries, the driver folds each cell in index order. That is the same bond function the Level 1 unit runs inside step.",
+  "flat_order": [
+    "load-0",
+    "step-0",
+    "commit-0",
+    "load-1",
+    "step-1",
+    "commit-1",
+    "load-2",
+    "step-2",
+    "commit-2",
+    "load-3",
+    "step-3",
+    "commit-3",
+    "route-0-1-ab",
+    "route-0-1-ba",
+    "route-0-2-ab",
+    "route-0-2-ba",
+    "route-0-3-ab",
+    "route-0-3-ba",
+    "route-1-2-ab",
+    "route-1-2-ba",
+    "route-1-3-ab",
+    "route-1-3-ba",
+    "route-2-3-ab",
+    "route-2-3-ba",
+    "fold-0",
+    "fold-1",
+    "fold-2",
+    "fold-3"
+  ],
+  "format": "virtual-silicon-v0.7-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    7303003,
+    7303031,
+    7303061,
+    7303063
+  ],
+  "hierarchical_driver_rule": "The parent driver of the hierarchical arm calls load, step, and commit on one Level 1 unit. It does not call accept, fold, accounting, or any child. Load, step, and commit are the whole address path.",
+  "level0_edge_backing": "Edge k is the residue (S_u + S_v) mod 65536 for undirected edge k. The V0 step already counts that add and mask.",
+  "level0_port_backing": "Port i is the cell's vertex register S_i. The four face registers are not on the interface.",
+  "level1_order": [
+    "load",
+    "forward-0",
+    "forward-1",
+    "forward-2",
+    "forward-3",
+    "step-0",
+    "step-1",
+    "step-2",
+    "step-3",
+    "commit-0",
+    "commit-1",
+    "commit-2",
+    "commit-3",
+    "route-0-1-ab",
+    "route-0-1-ba",
+    "route-0-2-ab",
+    "route-0-2-ba",
+    "route-0-3-ab",
+    "route-0-3-ba",
+    "route-1-2-ab",
+    "route-1-2-ba",
+    "route-1-3-ab",
+    "route-1-3-ba",
+    "route-2-3-ab",
+    "route-2-3-ba",
+    "fold-0",
+    "fold-1",
+    "fold-2",
+    "fold-3",
+    "aggregate-port-0",
+    "aggregate-port-1",
+    "aggregate-port-2",
+    "aggregate-port-3",
+    "aggregate-edge-0",
+    "aggregate-edge-1",
+    "aggregate-edge-2",
+    "aggregate-edge-3",
+    "aggregate-edge-4",
+    "aggregate-edge-5",
+    "aggregate-outcome",
+    "commit"
+  ],
+  "level4_writes": false,
+  "levels_built": [
+    0,
+    1
+  ],
+  "levels_not_built": [
+    2,
+    3
+  ],
+  "milestone": "V0.7",
+  "milestone_v1_status": "PROPOSED",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "45d9f5190a21ac90593ab72d610a3a7165a42a7eef4e6e2a3275c4818f511bf3",
+  "questions": [
+    {
+      "id": "Q1",
+      "prompt": "Does the Level 1 unit match the flat arm inside the declared cost bound?",
+      "tests": [
+        "hierarchical cell state, faces, and outcomes match the flat arm",
+        "every cluster task is verified",
+        "every unverified probe is rejected",
+        "every cost channel is inside the total",
+        "hierarchical ops per verified outcome are at most flat times the declared bound"
+      ]
+    }
+  ],
+  "reserved_seed_rule": "A fresh seed is rejected when it is 9 or 13, when it appears as a seed field in an earlier capability fixture, or when its decimal digits occur anywhere under fixtures, scripts, src, or hw outside this pre-registration, its result fixture, its schedule module, and the workbench copy that quotes the recorded run.",
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "scope": {
+    "all_to_all": false,
+    "bonds": [
+      "0-1",
+      "0-2",
+      "0-3",
+      "1-2",
+      "1-3",
+      "2-3"
+    ],
+    "edge_nodes": 0,
+    "level2": false,
+    "level3": false,
+    "new_memory_systems": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "called": false,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "skip_and_recovery": false,
+  "small_scale_level1_test": true,
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "tasks": [
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            161,
+            127,
+            213,
+            61
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "161,127,213,61"
+        },
+        {
+          "cell": 1,
+          "features": [
+            178,
+            145,
+            232,
+            81
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "178,145,232,81"
+        },
+        {
+          "cell": 2,
+          "features": [
+            202,
+            170,
+            8,
+            108
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "202,170,8,108"
+        },
+        {
+          "cell": 3,
+          "features": [
+            234,
+            203,
+            42,
+            143
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "234,203,42,143"
+        }
+      ],
+      "clusterSignature": "161,127,213,61|178,145,232,81|202,170,8,108|234,203,42,143",
+      "pass": 0,
+      "seed": 7303003,
+      "taskId": "v07-compact-p0-s7303003-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            119,
+            227,
+            143,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "119,227,143,191"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            245,
+            162,
+            211
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "136,245,162,211"
+        },
+        {
+          "cell": 2,
+          "features": [
+            160,
+            20,
+            188,
+            238
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "160,20,188,238"
+        },
+        {
+          "cell": 3,
+          "features": [
+            192,
+            53,
+            222,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "192,53,222,23"
+        }
+      ],
+      "clusterSignature": "119,227,143,191|136,245,162,211|160,20,188,238|192,53,222,23",
+      "pass": 0,
+      "seed": 7303003,
+      "taskId": "v07-compact-p0-s7303003-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            49,
+            23,
+            11,
+            153
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "49,23,11,153"
+        },
+        {
+          "cell": 1,
+          "features": [
+            66,
+            41,
+            30,
+            173
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "66,41,30,173"
+        },
+        {
+          "cell": 2,
+          "features": [
+            90,
+            66,
+            56,
+            200
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "90,66,56,200"
+        },
+        {
+          "cell": 3,
+          "features": [
+            122,
+            99,
+            90,
+            235
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "122,99,90,235"
+        }
+      ],
+      "clusterSignature": "49,23,11,153|66,41,30,173|90,66,56,200|122,99,90,235",
+      "pass": 0,
+      "seed": 7303003,
+      "taskId": "v07-compact-p0-s7303003-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            227,
+            161,
+            171,
+            57
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "227,161,171,57"
+        },
+        {
+          "cell": 1,
+          "features": [
+            244,
+            179,
+            190,
+            77
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "244,179,190,77"
+        },
+        {
+          "cell": 2,
+          "features": [
+            18,
+            204,
+            216,
+            104
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "18,204,216,104"
+        },
+        {
+          "cell": 3,
+          "features": [
+            50,
+            237,
+            250,
+            139
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "50,237,250,139"
+        }
+      ],
+      "clusterSignature": "227,161,171,57|244,179,190,77|18,204,216,104|50,237,250,139",
+      "pass": 0,
+      "seed": 7303003,
+      "taskId": "v07-compact-p0-s7303003-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            155,
+            99,
+            207,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "155,99,207,117"
+        },
+        {
+          "cell": 1,
+          "features": [
+            172,
+            117,
+            226,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "172,117,226,137"
+        },
+        {
+          "cell": 2,
+          "features": [
+            196,
+            142,
+            2,
+            164
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "196,142,2,164"
+        },
+        {
+          "cell": 3,
+          "features": [
+            228,
+            175,
+            36,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "228,175,36,199"
+        }
+      ],
+      "clusterSignature": "155,99,207,117|172,117,226,137|196,142,2,164|228,175,36,199",
+      "pass": 0,
+      "seed": 7303031,
+      "taskId": "v07-compact-p0-s7303031-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            83,
+            159,
+            33,
+            11
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "83,159,33,11"
+        },
+        {
+          "cell": 1,
+          "features": [
+            100,
+            177,
+            52,
+            31
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "100,177,52,31"
+        },
+        {
+          "cell": 2,
+          "features": [
+            124,
+            202,
+            78,
+            58
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "124,202,78,58"
+        },
+        {
+          "cell": 3,
+          "features": [
+            156,
+            235,
+            112,
+            93
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "156,235,112,93"
+        }
+      ],
+      "clusterSignature": "83,159,33,11|100,177,52,31|124,202,78,58|156,235,112,93",
+      "pass": 0,
+      "seed": 7303031,
+      "taskId": "v07-compact-p0-s7303031-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            239,
+            239,
+            123,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "239,239,123,165"
+        },
+        {
+          "cell": 1,
+          "features": [
+            6,
+            7,
+            142,
+            185
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "6,7,142,185"
+        },
+        {
+          "cell": 2,
+          "features": [
+            30,
+            32,
+            168,
+            212
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "30,32,168,212"
+        },
+        {
+          "cell": 3,
+          "features": [
+            62,
+            65,
+            202,
+            247
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "62,65,202,247"
+        }
+      ],
+      "clusterSignature": "239,239,123,165|6,7,142,185|30,32,168,212|62,65,202,247",
+      "pass": 0,
+      "seed": 7303031,
+      "taskId": "v07-compact-p0-s7303031-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            117,
+            209,
+            19,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "117,209,19,207"
+        },
+        {
+          "cell": 1,
+          "features": [
+            134,
+            227,
+            38,
+            227
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "134,227,38,227"
+        },
+        {
+          "cell": 2,
+          "features": [
+            158,
+            2,
+            64,
+            4
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "158,2,64,4"
+        },
+        {
+          "cell": 3,
+          "features": [
+            190,
+            35,
+            98,
+            39
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "190,35,98,39"
+        }
+      ],
+      "clusterSignature": "117,209,19,207|134,227,38,227|158,2,64,4|190,35,98,39",
+      "pass": 0,
+      "seed": 7303031,
+      "taskId": "v07-compact-p0-s7303031-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            56,
+            203,
+            200,
+            5
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "signature": "56,203,200,5"
+        },
+        {
+          "cell": 1,
+          "features": [
+            136,
+            50,
+            64,
+            136
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "signature": "136,50,64,136"
+        },
+        {
+          "cell": 2,
+          "features": [
+            85,
+            16,
+            47,
+            136
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "signature": "85,16,47,136"
+        },
+        {
+          "cell": 3,
+          "features": [
+            170,
+            118,
+            166,
+            22
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "signature": "170,118,166,22"
+        }
+      ],
+      "clusterSignature": "56,203,200,5|136,50,64,136|85,16,47,136|170,118,166,22",
+      "pass": 0,
+      "seed": 7303061,
+      "taskId": "v07-spread-p0-s7303061-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            10,
+            163,
+            132,
+            67
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "signature": "10,163,132,67"
+        },
+        {
+          "cell": 1,
+          "features": [
+            90,
+            10,
+            246,
+            198
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "signature": "90,10,246,198"
+        },
+        {
+          "cell": 2,
+          "features": [
+            39,
+            226,
+            229,
+            198
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "signature": "39,226,229,198"
+        },
+        {
+          "cell": 3,
+          "features": [
+            124,
+            78,
+            98,
+            84
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "signature": "124,78,98,84"
+        }
+      ],
+      "clusterSignature": "10,163,132,67|90,10,246,198|39,226,229,198|124,78,98,84",
+      "pass": 0,
+      "seed": 7303061,
+      "taskId": "v07-spread-p0-s7303061-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            76,
+            9,
+            104,
+            97
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "signature": "76,9,104,97"
+        },
+        {
+          "cell": 1,
+          "features": [
+            156,
+            106,
+            218,
+            228
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "signature": "156,106,218,228"
+        },
+        {
+          "cell": 2,
+          "features": [
+            105,
+            72,
+            201,
+            228
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "signature": "105,72,201,228"
+        },
+        {
+          "cell": 3,
+          "features": [
+            190,
+            174,
+            70,
+            114
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "signature": "190,174,70,114"
+        }
+      ],
+      "clusterSignature": "76,9,104,97|156,106,218,228|105,72,201,228|190,174,70,114",
+      "pass": 0,
+      "seed": 7303061,
+      "taskId": "v07-spread-p0-s7303061-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            160,
+            195,
+            102,
+            195
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "signature": "160,195,102,195"
+        },
+        {
+          "cell": 1,
+          "features": [
+            240,
+            42,
+            216,
+            76
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "signature": "240,42,216,76"
+        },
+        {
+          "cell": 2,
+          "features": [
+            189,
+            8,
+            199,
+            76
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "signature": "189,8,199,76"
+        },
+        {
+          "cell": 3,
+          "features": [
+            24,
+            110,
+            68,
+            212
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "signature": "24,110,68,212"
+        }
+      ],
+      "clusterSignature": "160,195,102,195|240,42,216,76|189,8,199,76|24,110,68,212",
+      "pass": 0,
+      "seed": 7303061,
+      "taskId": "v07-spread-p0-s7303061-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            78,
+            153,
+            238,
+            247
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "signature": "78,153,238,247"
+        },
+        {
+          "cell": 1,
+          "features": [
+            158,
+            250,
+            102,
+            128
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "signature": "158,250,102,128"
+        },
+        {
+          "cell": 2,
+          "features": [
+            107,
+            216,
+            85,
+            128
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "signature": "107,216,85,128"
+        },
+        {
+          "cell": 3,
+          "features": [
+            192,
+            68,
+            204,
+            14
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "signature": "192,68,204,14"
+        }
+      ],
+      "clusterSignature": "78,153,238,247|158,250,102,128|107,216,85,128|192,68,204,14",
+      "pass": 0,
+      "seed": 7303063,
+      "taskId": "v07-spread-p0-s7303063-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            2,
+            47,
+            14,
+            185
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "signature": "2,47,14,185"
+        },
+        {
+          "cell": 1,
+          "features": [
+            82,
+            144,
+            128,
+            66
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "signature": "82,144,128,66"
+        },
+        {
+          "cell": 2,
+          "features": [
+            31,
+            110,
+            111,
+            66
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "signature": "31,110,111,66"
+        },
+        {
+          "cell": 3,
+          "features": [
+            116,
+            212,
+            230,
+            202
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "signature": "116,212,230,202"
+        }
+      ],
+      "clusterSignature": "2,47,14,185|82,144,128,66|31,110,111,66|116,212,230,202",
+      "pass": 0,
+      "seed": 7303063,
+      "taskId": "v07-spread-p0-s7303063-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            108,
+            51,
+            186,
+            145
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "signature": "108,51,186,145"
+        },
+        {
+          "cell": 1,
+          "features": [
+            188,
+            148,
+            50,
+            26
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "signature": "188,148,50,26"
+        },
+        {
+          "cell": 2,
+          "features": [
+            137,
+            114,
+            33,
+            26
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "signature": "137,114,33,26"
+        },
+        {
+          "cell": 3,
+          "features": [
+            222,
+            216,
+            152,
+            162
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "signature": "222,216,152,162"
+        }
+      ],
+      "clusterSignature": "108,51,186,145|188,148,50,26|137,114,33,26|222,216,152,162",
+      "pass": 0,
+      "seed": 7303063,
+      "taskId": "v07-spread-p0-s7303063-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "features": [
+            232,
+            39,
+            188,
+            31
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "signature": "232,39,188,31"
+        },
+        {
+          "cell": 1,
+          "features": [
+            62,
+            136,
+            52,
+            162
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "signature": "62,136,52,162"
+        },
+        {
+          "cell": 2,
+          "features": [
+            11,
+            102,
+            35,
+            162
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "signature": "11,102,35,162"
+        },
+        {
+          "cell": 3,
+          "features": [
+            96,
+            204,
+            154,
+            48
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "signature": "96,204,154,48"
+        }
+      ],
+      "clusterSignature": "232,39,188,31|62,136,52,162|11,102,35,162|96,204,154,48",
+      "pass": 0,
+      "seed": 7303063,
+      "taskId": "v07-spread-p0-s7303063-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "spread"
+    }
+  ],
+  "total_ops_rule": "totalOps is vertexOps + faceOps + outcomeOps + localCommunicationOps + routeOps + featureCrossingOps + publishOps + parentReadOps + aggregationOps + probeOps + verifyOps + scpStubOps. Edge-node operations and the BarrierNode loop are zero. Feature crossings, publishes, parent reads, directed bond routes, and aggregations are the inter-level messages, and their operations sit inside totalOps. Probe retrieval and the witness compares sit inside totalOps. A cost channel is not left outside the total.",
+  "workload_grid": [
+    {
+      "factor": "V0.4 cell feature map. One pass. Vertex features stay in 1..250.",
+      "id": "compact",
+      "passes": 1,
+      "profile": "compact",
+      "seeds": [
+        7303003,
+        7303031
+      ]
+    },
+    {
+      "factor": "Spread feature map. One pass. The cost ledger does not depend on the feature values.",
+      "id": "spread",
+      "passes": 1,
+      "profile": "spread",
+      "seeds": [
+        7303061,
+        7303063
+      ]
+    }
+  ]
+}

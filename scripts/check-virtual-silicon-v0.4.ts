@@ -384,7 +384,7 @@ const v04Immutable = new Set([
   V04_FIXTURE_PATH,
   V04_PREREG_PATH,
 ]);
-const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.5(?:-prereg)?\.json|virtual-silicon-v0\.5-benchmark\.ts|check-virtual-silicon-v0\.5\.ts|edge-nodes-v05\.ts|suite-v05\.ts|benchmark-v05\.ts|virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts)$/;
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.5(?:-prereg)?\.json|virtual-silicon-v0\.5-benchmark\.ts|check-virtual-silicon-v0\.5\.ts|edge-nodes-v05\.ts|suite-v05\.ts|benchmark-v05\.ts|virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts|virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts)$/;
 const immutableTouched = [...changed].filter((rel) => v04Immutable.has(rel));
 check("V0.4 engine, benchmark, and fixtures stay untouched", immutableTouched.length === 0, immutableTouched.join(", "));
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
