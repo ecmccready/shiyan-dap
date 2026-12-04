@@ -490,6 +490,206 @@ const V03_BINS = [
   },
 ] as const;
 
+type V04Verdict = "MET" | "NOT MET" | "INSUFFICIENT_EVIDENCE";
+const V04_VERDICT: V04Verdict = "MET";
+
+const V04_CLUSTERS = [
+  {
+    id: "two-cell",
+    label: "2-cell",
+    topology: "Cell 0 edge k is bonded to cell 1 edge k for every edge k from 0 through 5. Six bonds. Each payload is one residue of that edge.",
+    tasks: "64",
+    misses: "16",
+    hits: "48",
+    leverageGvsB: "1.084051724138",
+    leverageGvsBaseline: "2.784482758621",
+    avoidedB: "23136",
+    avoidedG: "25440",
+    avoidedDelta: "2304",
+    integerTest: "1030144 > 950272",
+    verdict: "MET" as const,
+    arms: [
+      {
+        id: "baseline",
+        label: "Baseline",
+        totalOps: "41344",
+        per: "646",
+        verified: "64/64",
+        exact: "128/128",
+        probes: "128/128",
+        edges: "2304",
+        localEdges: "768",
+        inter: "1536",
+        comm: "8448",
+        share: "0.204334",
+        avoided: "0",
+        stub: "0",
+        recovery: "0",
+        barrier: "0",
+        faceOps: "9216",
+        cells: [
+          { cell: "0", totalOps: "20672", per: "323", edges: "1152", inter: "768", comm: "4224", share: "0.204334" },
+          { cell: "1", totalOps: "20672", per: "323", edges: "1152", inter: "768", comm: "4224", share: "0.204334" },
+        ],
+      },
+      {
+        id: "B",
+        label: "Arm B",
+        totalOps: "16096",
+        per: "251.5",
+        verified: "64/64",
+        exact: "128/128",
+        probes: "128/128",
+        edges: "576",
+        localEdges: "192",
+        inter: "384",
+        comm: "2112",
+        share: "0.131213",
+        avoided: "23136",
+        stub: "0",
+        recovery: "0",
+        barrier: "2944",
+        faceOps: "2304",
+        cells: [
+          { cell: "0", totalOps: "6576", per: "102.75", edges: "288", inter: "192", comm: "1056", share: "0.160584" },
+          { cell: "1", totalOps: "6576", per: "102.75", edges: "288", inter: "192", comm: "1056", share: "0.160584" },
+        ],
+      },
+      {
+        id: "G",
+        label: "Arm G",
+        totalOps: "14848",
+        per: "232",
+        verified: "64/64",
+        exact: "128/128",
+        probes: "128/128",
+        edges: "576",
+        localEdges: "192",
+        inter: "384",
+        comm: "2112",
+        share: "0.142241",
+        avoided: "25440",
+        stub: "384",
+        recovery: "672",
+        barrier: "2944",
+        faceOps: "0",
+        cells: [
+          { cell: "0", totalOps: "5952", per: "93", edges: "288", inter: "192", comm: "1056", share: "0.177419" },
+          { cell: "1", totalOps: "5952", per: "93", edges: "288", inter: "192", comm: "1056", share: "0.177419" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "four-cell",
+    label: "4-cell",
+    topology: "Six bonds, one for each edge of a tetrahedron of cells: 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3. Each cell bonds edges 0, 1, and 2. Edges 3, 4, and 5 stay inside the cell.",
+    tasks: "64",
+    misses: "16",
+    hits: "48",
+    leverageGvsB: "1.101298701299",
+    leverageGvsBaseline: "3.012987012987",
+    avoidedB: "45120",
+    avoidedG: "49728",
+    avoidedDelta: "4608",
+    integerTest: "1736704 > 1576960",
+    verdict: "MET" as const,
+    arms: [
+      {
+        id: "baseline",
+        label: "Baseline",
+        totalOps: "74240",
+        per: "1160",
+        verified: "64/64",
+        exact: "256/256",
+        probes: "256/256",
+        edges: "3072",
+        localEdges: "1536",
+        inter: "1536",
+        comm: "9984",
+        share: "0.134483",
+        avoided: "0",
+        stub: "0",
+        recovery: "0",
+        barrier: "0",
+        faceOps: "18432",
+        cells: [
+          { cell: "0", totalOps: "18560", per: "290", edges: "768", inter: "384", comm: "2496", share: "0.134483" },
+          { cell: "1", totalOps: "18560", per: "290", edges: "768", inter: "384", comm: "2496", share: "0.134483" },
+          { cell: "2", totalOps: "18560", per: "290", edges: "768", inter: "384", comm: "2496", share: "0.134483" },
+          { cell: "3", totalOps: "18560", per: "290", edges: "768", inter: "384", comm: "2496", share: "0.134483" },
+        ],
+      },
+      {
+        id: "B",
+        label: "Arm B",
+        totalOps: "27136",
+        per: "424",
+        verified: "64/64",
+        exact: "256/256",
+        probes: "256/256",
+        edges: "768",
+        localEdges: "384",
+        inter: "384",
+        comm: "2496",
+        share: "0.091981",
+        avoided: "45120",
+        stub: "0",
+        recovery: "0",
+        barrier: "2944",
+        faceOps: "4608",
+        cells: [
+          { cell: "0", totalOps: "6048", per: "94.5", edges: "192", inter: "96", comm: "624", share: "0.103175" },
+          { cell: "1", totalOps: "6048", per: "94.5", edges: "192", inter: "96", comm: "624", share: "0.103175" },
+          { cell: "2", totalOps: "6048", per: "94.5", edges: "192", inter: "96", comm: "624", share: "0.103175" },
+          { cell: "3", totalOps: "6048", per: "94.5", edges: "192", inter: "96", comm: "624", share: "0.103175" },
+        ],
+      },
+      {
+        id: "G",
+        label: "Arm G",
+        totalOps: "24640",
+        per: "385",
+        verified: "64/64",
+        exact: "256/256",
+        probes: "256/256",
+        edges: "768",
+        localEdges: "384",
+        inter: "384",
+        comm: "2496",
+        share: "0.101299",
+        avoided: "49728",
+        stub: "768",
+        recovery: "1344",
+        barrier: "2944",
+        faceOps: "0",
+        cells: [
+          { cell: "0", totalOps: "5424", per: "84.75", edges: "192", inter: "96", comm: "624", share: "0.115044" },
+          { cell: "1", totalOps: "5424", per: "84.75", edges: "192", inter: "96", comm: "624", share: "0.115044" },
+          { cell: "2", totalOps: "5424", per: "84.75", edges: "192", inter: "96", comm: "624", share: "0.115044" },
+          { cell: "3", totalOps: "5424", per: "84.75", edges: "192", inter: "96", comm: "624", share: "0.115044" },
+        ],
+      },
+    ],
+  },
+] as const;
+
+function V04VerdictBadge({ verdict }: { verdict: V04Verdict }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v04-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
+
 function V03VerdictBadge({ verdict }: { verdict: V03Verdict }) {
   const tone = verdict === "MET"
     ? "border-emerald-700 bg-emerald-950 text-emerald-100"
@@ -1248,6 +1448,145 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.3-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v04-multicell" className="scroll-mt-8 space-y-4" aria-labelledby="v04-heading" data-v04-multicell>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v04-heading" className="text-xl font-semibold">V0.4 — Multi-cell Edge Interaction</h2>
+          <Mark label="RECORDED — SOFTWARE MULTI-CELL TEST" />
+          <V04VerdictBadge verdict={V04_VERDICT} />
+        </div>
+        <p className="text-sm font-medium text-amber-200">This is a proposed architecture, not an established performance theorem.</p>
+        <p className="text-sm text-zinc-300">
+          Same face-sum skip-and-recovery rule as V0.2 and V0.3, applied inside each cell on a miss.
+          Cells interact only through declared edges of the V0 tetrahedron. Each cell has 4 vertices, 6 edges, and 4 faces, with V - E + F = 2.
+          A payload is one residue, (S_u + S_v) mod 65536, for the two endpoints of the bonded edge. The other two vertex words are not sent.
+          No all-to-all channel. No shared bus. Each cell keeps its own V0 causal verified memory and does not read another cell&apos;s memory.
+          The 2-cell schedule was evaluated first. It was MET, so the pre-registered 4-cell schedule was evaluated too.
+          Milestone V0 stays IMPLEMENTED. V0.1 stays NOT MET. V0.2 and V0.3 stay MET.
+          Milestones V1, V2, V3, and V4 stay PROPOSED and NOT YET IMPLEMENTED.
+          Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. No PHI. No clinical claims.
+        </p>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v04-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            On a cell miss the stub counts 12 operations and recovery counts 21 operations. Those operations are inside totalOps.
+            On a hit both stay zero. Exchange, barrier, memory, stub, and recovery costs are counted. Failing clusters: none.
+          </p>
+        </div>
+        {V04_CLUSTERS.map((cluster) => (
+          <div key={cluster.id} className="space-y-3" data-v04-cluster={cluster.id}>
+            <h3 className="text-lg font-semibold text-zinc-100">{cluster.label}</h3>
+            <p className="text-sm text-zinc-300">{cluster.topology}</p>
+            <p className="text-sm text-zinc-300">
+              {cluster.tasks} cluster tasks, {cluster.misses} misses, {cluster.hits} hits.
+              Aggregate leverage G vs B is {cluster.leverageGvsB}. Leverage G vs Baseline is {cluster.leverageGvsBaseline}.
+              computationsAvoided is {cluster.avoidedG} for Arm G and {cluster.avoidedB} for Arm B, a difference of {cluster.avoidedDelta}.
+              The integer test is {cluster.integerTest}. The cluster result is {cluster.verdict}.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-zinc-700">
+              <table className="w-full min-w-[72rem] text-left text-sm">
+                <caption className="sr-only">{cluster.label} aggregate totals for Baseline, Arm B, and Arm G</caption>
+                <thead className="text-xs uppercase tracking-wider text-zinc-500">
+                  <tr>
+                    <th className="px-3 py-2 font-medium">Arm</th>
+                    <th className="px-3 py-2 font-medium">totalOps</th>
+                    <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+                    <th className="px-3 py-2 font-medium">Verified</th>
+                    <th className="px-3 py-2 font-medium">Bit-exact</th>
+                    <th className="px-3 py-2 font-medium">Probes rejected</th>
+                    <th className="px-3 py-2 font-medium">Edge messages</th>
+                    <th className="px-3 py-2 font-medium">Inter-cell messages</th>
+                    <th className="px-3 py-2 font-medium">Comm ops</th>
+                    <th className="px-3 py-2 font-medium">Comm share</th>
+                    <th className="px-3 py-2 font-medium">Avoided</th>
+                    <th className="px-3 py-2 font-medium">Stub / recovery</th>
+                    <th className="px-3 py-2 font-medium">Barrier</th>
+                  </tr>
+                </thead>
+                <tbody className="text-zinc-200">
+                  {cluster.arms.map((arm) => (
+                    <tr
+                      key={arm.id}
+                      className="border-t border-zinc-800 align-top"
+                      data-v04-arm={`${cluster.id}-${arm.id}`}
+                      data-v04-summary={`${cluster.id}|${arm.id}|${arm.totalOps}|${arm.per}|${arm.edges}|${arm.inter}|${arm.comm}|${arm.share}|${arm.avoided}|${arm.stub}|${arm.recovery}|${arm.barrier}`}
+                    >
+                      <th className="px-3 py-3 font-medium text-zinc-100">{arm.label}</th>
+                      <td className="px-3 py-3 font-mono">{arm.totalOps}</td>
+                      <td className="px-3 py-3 font-mono">{arm.per}</td>
+                      <td className="px-3 py-3 font-mono">{arm.verified}</td>
+                      <td className="px-3 py-3 font-mono">{arm.exact}</td>
+                      <td className="px-3 py-3 font-mono">{arm.probes}</td>
+                      <td className="px-3 py-3 font-mono">{arm.edges} ({arm.localEdges} local)</td>
+                      <td className="px-3 py-3 font-mono">{arm.inter}</td>
+                      <td className="px-3 py-3 font-mono">{arm.comm}</td>
+                      <td className="px-3 py-3 font-mono">{arm.share}</td>
+                      <td className="px-3 py-3 font-mono">{arm.avoided}</td>
+                      <td className="px-3 py-3 font-mono">{arm.stub} / {arm.recovery}</td>
+                      <td className="px-3 py-3 font-mono">{arm.barrier}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-zinc-700">
+              <table className="w-full min-w-[64rem] text-left text-sm">
+                <caption className="sr-only">{cluster.label} per-cell totals</caption>
+                <thead className="text-xs uppercase tracking-wider text-zinc-500">
+                  <tr>
+                    <th className="px-3 py-2 font-medium">Cell</th>
+                    <th className="px-3 py-2 font-medium">Arm</th>
+                    <th className="px-3 py-2 font-medium">totalOps</th>
+                    <th className="px-3 py-2 font-medium">Ops / verified outcome</th>
+                    <th className="px-3 py-2 font-medium">Edge messages</th>
+                    <th className="px-3 py-2 font-medium">Inter-cell messages</th>
+                    <th className="px-3 py-2 font-medium">Comm ops</th>
+                    <th className="px-3 py-2 font-medium">Comm share</th>
+                  </tr>
+                </thead>
+                <tbody className="text-zinc-200">
+                  {cluster.arms.flatMap((arm) => arm.cells.map((cell) => (
+                    <tr
+                      key={`${arm.id}-${cell.cell}`}
+                      className="border-t border-zinc-800"
+                      data-v04-cell={`${cluster.id}-${arm.id}-${cell.cell}`}
+                      data-v04-cell-summary={`${cluster.id}|${arm.id}|${cell.cell}|${cell.totalOps}|${cell.per}|${cell.edges}|${cell.inter}|${cell.comm}|${cell.share}`}
+                    >
+                      <th className="px-3 py-3 font-medium text-zinc-100">{cell.cell}</th>
+                      <td className="px-3 py-3">{arm.label}</td>
+                      <td className="px-3 py-3 font-mono">{cell.totalOps}</td>
+                      <td className="px-3 py-3 font-mono">{cell.per}</td>
+                      <td className="px-3 py-3 font-mono">{cell.edges}</td>
+                      <td className="px-3 py-3 font-mono">{cell.inter}</td>
+                      <td className="px-3 py-3 font-mono">{cell.comm}</td>
+                      <td className="px-3 py-3 font-mono">{cell.share}</td>
+                    </tr>
+                  )))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+        <p className="text-sm text-zinc-300" data-v04-interpretation>
+          Per-cell totalOps omits the shared BarrierNode cost. Aggregate totalOps adds that cost once: 2944 on Arm B and on Arm G in each cluster, and 0 on Baseline.
+          On the 2-cell cluster, Arm B and Arm G each spend 2112 communication ops. The aggregate gap is 16096 − 14848 = 1248, which is 39 operations on each of 32 cell misses: 72 skipped face operations minus 12 stub operations minus 21 recovery operations.
+          On the 4-cell cluster, Arm B and Arm G each spend 2496 communication ops. The aggregate gap is 27136 − 24640 = 2496, again 39 operations on each of 64 cell misses.
+          Edge exchange is charged in full on every miss and does not erase the skip. Hit rows record 0 stub operations and 0 recovery operations.
+          Every cell row matches Baseline bit for bit. Every unverified probe is rejected. Failing clusters: none. The verdict is MET.
+          These ratios are counted software operations. They are not a device speedup.
+        </p>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v04-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">3611cdab209af8696fd2f710cdd2293172055b58898be45b3171970d4b9faafc</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8</dd></div>
+          <div><dt className="text-zinc-500">Canonical body SHA-256</dt><dd className="break-all">ed0e18b59c4a836d3cbdd640cef3d4d31c64d60f80ddab5c38a412e0a51784c1</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">2741111, 2741123, 2741147, 2741161, 2741177, 2741189, 2741207, 2741231</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.4-benchmark</code>
         </p>
       </section>
 

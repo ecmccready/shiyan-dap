@@ -1,0 +1,7976 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "all_to_all_rule": "All-to-all communication is a channel that is not one of the six cell edges, a payload that contains the four vertex words, a shared bus, or a read of another cell's memory. Bonding an edge to one neighbor is not that pattern. The exchange function iterates the frozen bond list and no other channel.",
+  "arms": [
+    {
+      "arm": "baseline",
+      "barrier": false,
+      "detail": "Full face updates and the full six-edge exchange on every cluster task. No BarrierNode reuse. No 4D-SCP stub. Bit-exact ground truth.",
+      "id": "baseline",
+      "label": "Multi-cell Baseline",
+      "skipRecovery": false
+    },
+    {
+      "arm": "B",
+      "barrier": true,
+      "detail": "BarrierNode reuse. No face-sum skip. Full six-edge exchange on a miss. Barrier cost counted once per cluster task.",
+      "id": "B",
+      "label": "Multi-cell Arm B",
+      "skipRecovery": false
+    },
+    {
+      "arm": "G",
+      "barrier": true,
+      "detail": "BarrierNode reuse plus the V0.2/V0.3 face-sum skip-and-recovery rule inside each cell on a miss. Full six-edge exchange. Stub, recovery, and barrier costs counted.",
+      "id": "G",
+      "label": "Multi-cell Arm G",
+      "skipRecovery": true
+    }
+  ],
+  "cell": {
+    "costs": {
+      "communicationOps": 12,
+      "computeOps": 229,
+      "edgeMessages": 6,
+      "faceOps": 72,
+      "outcomeOps": 21,
+      "vertexOps": 136
+    },
+    "euler": "V - E + F = 2",
+    "face_steps": 4,
+    "modulus": 65536,
+    "same_cell_as_v0": true,
+    "vertex_steps": 8
+  },
+  "clinical_claims": false,
+  "cluster_run_rule": "Both cluster topologies, bond lists, and schedules are sealed before either cluster runs. The runner evaluates the 2-cell cluster first. It evaluates the 4-cell cluster only when the 2-cell verdict is MET. A skipped 4-cell cluster is reported as not_run. The overall verdict is MET only when every cluster the rule evaluates is MET. If any evaluated cluster is NOT MET, the overall verdict is NOT MET and failing_clusters names it. If an evaluated cluster cannot be scored, the overall verdict is INSUFFICIENT_EVIDENCE.",
+  "clusters": [
+    {
+      "all_to_all": false,
+      "all_to_all_rule": "All-to-all communication is a channel that is not one of the six cell edges, a payload that contains the four vertex words, a shared bus, or a read of another cell's memory. Bonding an edge to one neighbor is not that pattern. The exchange function iterates the frozen bond list and no other channel.",
+      "bond_count": 6,
+      "bonds": [
+        {
+          "a": 0,
+          "aEdge": 0,
+          "aEndpoints": [
+            0,
+            1
+          ],
+          "b": 1,
+          "bEdge": 0,
+          "bEndpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 1,
+          "aEndpoints": [
+            0,
+            2
+          ],
+          "b": 1,
+          "bEdge": 1,
+          "bEndpoints": [
+            0,
+            2
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 2,
+          "aEndpoints": [
+            0,
+            3
+          ],
+          "b": 1,
+          "bEdge": 2,
+          "bEndpoints": [
+            0,
+            3
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 3,
+          "aEndpoints": [
+            1,
+            2
+          ],
+          "b": 1,
+          "bEdge": 3,
+          "bEndpoints": [
+            1,
+            2
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 4,
+          "aEndpoints": [
+            1,
+            3
+          ],
+          "b": 1,
+          "bEdge": 4,
+          "bEndpoints": [
+            1,
+            3
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 5,
+          "aEndpoints": [
+            2,
+            3
+          ],
+          "b": 1,
+          "bEdge": 5,
+          "bEndpoints": [
+            2,
+            3
+          ]
+        }
+      ],
+      "cells": 2,
+      "cross_cell_memory_read": false,
+      "edges_per_cell": 6,
+      "euler_per_cell": 2,
+      "exchange_order": "Bonds run in the frozen list order. Within a bond the lower cell index sends first and the higher cell index receives; then the higher cell index sends and the lower cell index receives. A received residue is not forwarded in the same task. Received residues are folded into the receiver's outcome after the local outcome fold, in the order received.",
+      "faces_per_cell": 4,
+      "id": "two-cell",
+      "passes": 4,
+      "payload_format": "One residue, (S_u + S_v) mod 65536, where (u, v) are the two endpoints of the sending cell's bonded edge. The other two vertex words are not in the payload. The receiver adds that residue into its outcome. It does not solve for the sender's vertex state.",
+      "payload_width": 1,
+      "per_cell": [
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cell": 0,
+          "degree": 6,
+          "exchange_ops_on_a_miss": 54,
+          "internal_edges": [],
+          "received_fold_ops_on_a_miss": 12
+        },
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cell": 1,
+          "degree": 6,
+          "exchange_ops_on_a_miss": 54,
+          "internal_edges": [],
+          "received_fold_ops_on_a_miss": 12
+        }
+      ],
+      "scheduled_cold_tasks": 16,
+      "scheduled_tasks": 64,
+      "seeds": [
+        2741111,
+        2741123,
+        2741147,
+        2741161
+      ],
+      "shared_bus": false,
+      "tasks": [
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                221,
+                141,
+                189,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                0
+              ],
+              "signature": "221,141,189,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                238,
+                159,
+                208,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                1
+              ],
+              "signature": "238,159,208,39"
+            }
+          ],
+          "clusterSignature": "221,141,189,19|238,159,208,39",
+          "pass": 0,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p0-s2741111-u0-i0",
+          "taskIndex": 0,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                195,
+                189,
+                23,
+                65
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                2
+              ],
+              "signature": "195,189,23,65"
+            },
+            {
+              "cell": 1,
+              "features": [
+                212,
+                207,
+                42,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                3
+              ],
+              "signature": "212,207,42,85"
+            }
+          ],
+          "clusterSignature": "195,189,23,65|212,207,42,85",
+          "pass": 0,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p0-s2741111-u1-i1",
+          "taskIndex": 1,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                207,
+                205,
+                21,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                4
+              ],
+              "signature": "207,205,21,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                224,
+                223,
+                40,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                5
+              ],
+              "signature": "224,223,40,79"
+            }
+          ],
+          "clusterSignature": "207,205,21,59|224,223,40,79",
+          "pass": 0,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p0-s2741111-u2-i2",
+          "taskIndex": 2,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                149,
+                221,
+                17,
+                119
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                6
+              ],
+              "signature": "149,221,17,119"
+            },
+            {
+              "cell": 1,
+              "features": [
+                166,
+                239,
+                36,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                7
+              ],
+              "signature": "166,239,36,139"
+            }
+          ],
+          "clusterSignature": "149,221,17,119|166,239,36,139",
+          "pass": 0,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p0-s2741111-u3-i3",
+          "taskIndex": 3,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                225,
+                129,
+                193,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                8
+              ],
+              "signature": "225,129,193,121"
+            },
+            {
+              "cell": 1,
+              "features": [
+                242,
+                147,
+                212,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                9
+              ],
+              "signature": "242,147,212,141"
+            }
+          ],
+          "clusterSignature": "225,129,193,121|242,147,212,141",
+          "pass": 0,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p0-s2741123-u0-i4",
+          "taskIndex": 4,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                1,
+                1,
+                145,
+                127
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                10
+              ],
+              "signature": "1,1,145,127"
+            },
+            {
+              "cell": 1,
+              "features": [
+                18,
+                19,
+                164,
+                147
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                11
+              ],
+              "signature": "18,19,164,147"
+            }
+          ],
+          "clusterSignature": "1,1,145,127|18,19,164,147",
+          "pass": 0,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p0-s2741123-u1-i5",
+          "taskIndex": 5,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                135,
+                85,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                12
+              ],
+              "signature": "233,135,85,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                153,
+                104,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                13
+              ],
+              "signature": "250,153,104,39"
+            }
+          ],
+          "clusterSignature": "233,135,85,19|250,153,104,39",
+          "pass": 0,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p0-s2741123-u2-i6",
+          "taskIndex": 6,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                53,
+                63,
+                231,
+                109
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                14
+              ],
+              "signature": "53,63,231,109"
+            },
+            {
+              "cell": 1,
+              "features": [
+                70,
+                81,
+                250,
+                129
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                15
+              ],
+              "signature": "70,81,250,129"
+            }
+          ],
+          "clusterSignature": "53,63,231,109|70,81,250,129",
+          "pass": 0,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p0-s2741123-u3-i7",
+          "taskIndex": 7,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                105,
+                155,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                16
+              ],
+              "signature": "233,105,155,75"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                123,
+                174,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                17
+              ],
+              "signature": "250,123,174,95"
+            }
+          ],
+          "clusterSignature": "233,105,155,75|250,123,174,95",
+          "pass": 0,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p0-s2741147-u0-i8",
+          "taskIndex": 8,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                113,
+                33,
+                93,
+                93
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                18
+              ],
+              "signature": "113,33,93,93"
+            },
+            {
+              "cell": 1,
+              "features": [
+                130,
+                51,
+                112,
+                113
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                19
+              ],
+              "signature": "130,51,112,113"
+            }
+          ],
+          "clusterSignature": "113,33,93,93|130,51,112,113",
+          "pass": 0,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p0-s2741147-u1-i9",
+          "taskIndex": 9,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                81,
+                87,
+                9,
+                97
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                20
+              ],
+              "signature": "81,87,9,97"
+            },
+            {
+              "cell": 1,
+              "features": [
+                98,
+                105,
+                28,
+                117
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                21
+              ],
+              "signature": "98,105,28,117"
+            }
+          ],
+          "clusterSignature": "81,87,9,97|98,105,28,117",
+          "pass": 0,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p0-s2741147-u2-i10",
+          "taskIndex": 10,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                157,
+                247,
+                205,
+                43
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                22
+              ],
+              "signature": "157,247,205,43"
+            },
+            {
+              "cell": 1,
+              "features": [
+                174,
+                15,
+                224,
+                63
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                23
+              ],
+              "signature": "174,15,224,63"
+            }
+          ],
+          "clusterSignature": "157,247,205,43|174,15,224,63",
+          "pass": 0,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p0-s2741147-u3-i11",
+          "taskIndex": 11,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                239,
+                27,
+                103
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                24
+              ],
+              "signature": "3,239,27,103"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                7,
+                46,
+                123
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                25
+              ],
+              "signature": "20,7,46,123"
+            }
+          ],
+          "clusterSignature": "3,239,27,103|20,7,46,123",
+          "pass": 0,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p0-s2741161-u0-i12",
+          "taskIndex": 12,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                95,
+                101,
+                61,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                26
+              ],
+              "signature": "95,101,61,105"
+            },
+            {
+              "cell": 1,
+              "features": [
+                112,
+                119,
+                80,
+                125
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                27
+              ],
+              "signature": "112,119,80,125"
+            }
+          ],
+          "clusterSignature": "95,101,61,105|112,119,80,125",
+          "pass": 0,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p0-s2741161-u1-i13",
+          "taskIndex": 13,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                153,
+                47,
+                19,
+                1
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                28
+              ],
+              "signature": "153,47,19,1"
+            },
+            {
+              "cell": 1,
+              "features": [
+                170,
+                65,
+                38,
+                21
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                29
+              ],
+              "signature": "170,65,38,21"
+            }
+          ],
+          "clusterSignature": "153,47,19,1|170,65,38,21",
+          "pass": 0,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p0-s2741161-u2-i14",
+          "taskIndex": 14,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                181,
+                21,
+                27,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                30
+              ],
+              "signature": "181,21,27,95"
+            },
+            {
+              "cell": 1,
+              "features": [
+                198,
+                39,
+                46,
+                115
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                31
+              ],
+              "signature": "198,39,46,115"
+            }
+          ],
+          "clusterSignature": "181,21,27,95|198,39,46,115",
+          "pass": 0,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p0-s2741161-u3-i15",
+          "taskIndex": 15,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                221,
+                141,
+                189,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                32
+              ],
+              "signature": "221,141,189,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                238,
+                159,
+                208,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                33
+              ],
+              "signature": "238,159,208,39"
+            }
+          ],
+          "clusterSignature": "221,141,189,19|238,159,208,39",
+          "pass": 1,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p1-s2741111-u0-i16",
+          "taskIndex": 16,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                195,
+                189,
+                23,
+                65
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                34
+              ],
+              "signature": "195,189,23,65"
+            },
+            {
+              "cell": 1,
+              "features": [
+                212,
+                207,
+                42,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                35
+              ],
+              "signature": "212,207,42,85"
+            }
+          ],
+          "clusterSignature": "195,189,23,65|212,207,42,85",
+          "pass": 1,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p1-s2741111-u1-i17",
+          "taskIndex": 17,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                207,
+                205,
+                21,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                36
+              ],
+              "signature": "207,205,21,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                224,
+                223,
+                40,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                37
+              ],
+              "signature": "224,223,40,79"
+            }
+          ],
+          "clusterSignature": "207,205,21,59|224,223,40,79",
+          "pass": 1,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p1-s2741111-u2-i18",
+          "taskIndex": 18,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                149,
+                221,
+                17,
+                119
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                38
+              ],
+              "signature": "149,221,17,119"
+            },
+            {
+              "cell": 1,
+              "features": [
+                166,
+                239,
+                36,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                39
+              ],
+              "signature": "166,239,36,139"
+            }
+          ],
+          "clusterSignature": "149,221,17,119|166,239,36,139",
+          "pass": 1,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p1-s2741111-u3-i19",
+          "taskIndex": 19,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                225,
+                129,
+                193,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                40
+              ],
+              "signature": "225,129,193,121"
+            },
+            {
+              "cell": 1,
+              "features": [
+                242,
+                147,
+                212,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                41
+              ],
+              "signature": "242,147,212,141"
+            }
+          ],
+          "clusterSignature": "225,129,193,121|242,147,212,141",
+          "pass": 1,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p1-s2741123-u0-i20",
+          "taskIndex": 20,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                1,
+                1,
+                145,
+                127
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                42
+              ],
+              "signature": "1,1,145,127"
+            },
+            {
+              "cell": 1,
+              "features": [
+                18,
+                19,
+                164,
+                147
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                43
+              ],
+              "signature": "18,19,164,147"
+            }
+          ],
+          "clusterSignature": "1,1,145,127|18,19,164,147",
+          "pass": 1,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p1-s2741123-u1-i21",
+          "taskIndex": 21,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                135,
+                85,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                44
+              ],
+              "signature": "233,135,85,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                153,
+                104,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                45
+              ],
+              "signature": "250,153,104,39"
+            }
+          ],
+          "clusterSignature": "233,135,85,19|250,153,104,39",
+          "pass": 1,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p1-s2741123-u2-i22",
+          "taskIndex": 22,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                53,
+                63,
+                231,
+                109
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                46
+              ],
+              "signature": "53,63,231,109"
+            },
+            {
+              "cell": 1,
+              "features": [
+                70,
+                81,
+                250,
+                129
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                47
+              ],
+              "signature": "70,81,250,129"
+            }
+          ],
+          "clusterSignature": "53,63,231,109|70,81,250,129",
+          "pass": 1,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p1-s2741123-u3-i23",
+          "taskIndex": 23,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                105,
+                155,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                48
+              ],
+              "signature": "233,105,155,75"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                123,
+                174,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                49
+              ],
+              "signature": "250,123,174,95"
+            }
+          ],
+          "clusterSignature": "233,105,155,75|250,123,174,95",
+          "pass": 1,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p1-s2741147-u0-i24",
+          "taskIndex": 24,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                113,
+                33,
+                93,
+                93
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                50
+              ],
+              "signature": "113,33,93,93"
+            },
+            {
+              "cell": 1,
+              "features": [
+                130,
+                51,
+                112,
+                113
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                51
+              ],
+              "signature": "130,51,112,113"
+            }
+          ],
+          "clusterSignature": "113,33,93,93|130,51,112,113",
+          "pass": 1,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p1-s2741147-u1-i25",
+          "taskIndex": 25,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                81,
+                87,
+                9,
+                97
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                52
+              ],
+              "signature": "81,87,9,97"
+            },
+            {
+              "cell": 1,
+              "features": [
+                98,
+                105,
+                28,
+                117
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                53
+              ],
+              "signature": "98,105,28,117"
+            }
+          ],
+          "clusterSignature": "81,87,9,97|98,105,28,117",
+          "pass": 1,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p1-s2741147-u2-i26",
+          "taskIndex": 26,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                157,
+                247,
+                205,
+                43
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                54
+              ],
+              "signature": "157,247,205,43"
+            },
+            {
+              "cell": 1,
+              "features": [
+                174,
+                15,
+                224,
+                63
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                55
+              ],
+              "signature": "174,15,224,63"
+            }
+          ],
+          "clusterSignature": "157,247,205,43|174,15,224,63",
+          "pass": 1,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p1-s2741147-u3-i27",
+          "taskIndex": 27,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                239,
+                27,
+                103
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                56
+              ],
+              "signature": "3,239,27,103"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                7,
+                46,
+                123
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                57
+              ],
+              "signature": "20,7,46,123"
+            }
+          ],
+          "clusterSignature": "3,239,27,103|20,7,46,123",
+          "pass": 1,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p1-s2741161-u0-i28",
+          "taskIndex": 28,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                95,
+                101,
+                61,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                58
+              ],
+              "signature": "95,101,61,105"
+            },
+            {
+              "cell": 1,
+              "features": [
+                112,
+                119,
+                80,
+                125
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                59
+              ],
+              "signature": "112,119,80,125"
+            }
+          ],
+          "clusterSignature": "95,101,61,105|112,119,80,125",
+          "pass": 1,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p1-s2741161-u1-i29",
+          "taskIndex": 29,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                153,
+                47,
+                19,
+                1
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                60
+              ],
+              "signature": "153,47,19,1"
+            },
+            {
+              "cell": 1,
+              "features": [
+                170,
+                65,
+                38,
+                21
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                61
+              ],
+              "signature": "170,65,38,21"
+            }
+          ],
+          "clusterSignature": "153,47,19,1|170,65,38,21",
+          "pass": 1,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p1-s2741161-u2-i30",
+          "taskIndex": 30,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                181,
+                21,
+                27,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                62
+              ],
+              "signature": "181,21,27,95"
+            },
+            {
+              "cell": 1,
+              "features": [
+                198,
+                39,
+                46,
+                115
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                63
+              ],
+              "signature": "198,39,46,115"
+            }
+          ],
+          "clusterSignature": "181,21,27,95|198,39,46,115",
+          "pass": 1,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p1-s2741161-u3-i31",
+          "taskIndex": 31,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                221,
+                141,
+                189,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                64
+              ],
+              "signature": "221,141,189,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                238,
+                159,
+                208,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                65
+              ],
+              "signature": "238,159,208,39"
+            }
+          ],
+          "clusterSignature": "221,141,189,19|238,159,208,39",
+          "pass": 2,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p2-s2741111-u0-i32",
+          "taskIndex": 32,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                195,
+                189,
+                23,
+                65
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                66
+              ],
+              "signature": "195,189,23,65"
+            },
+            {
+              "cell": 1,
+              "features": [
+                212,
+                207,
+                42,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                67
+              ],
+              "signature": "212,207,42,85"
+            }
+          ],
+          "clusterSignature": "195,189,23,65|212,207,42,85",
+          "pass": 2,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p2-s2741111-u1-i33",
+          "taskIndex": 33,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                207,
+                205,
+                21,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                68
+              ],
+              "signature": "207,205,21,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                224,
+                223,
+                40,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                69
+              ],
+              "signature": "224,223,40,79"
+            }
+          ],
+          "clusterSignature": "207,205,21,59|224,223,40,79",
+          "pass": 2,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p2-s2741111-u2-i34",
+          "taskIndex": 34,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                149,
+                221,
+                17,
+                119
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                70
+              ],
+              "signature": "149,221,17,119"
+            },
+            {
+              "cell": 1,
+              "features": [
+                166,
+                239,
+                36,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                71
+              ],
+              "signature": "166,239,36,139"
+            }
+          ],
+          "clusterSignature": "149,221,17,119|166,239,36,139",
+          "pass": 2,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p2-s2741111-u3-i35",
+          "taskIndex": 35,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                225,
+                129,
+                193,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                72
+              ],
+              "signature": "225,129,193,121"
+            },
+            {
+              "cell": 1,
+              "features": [
+                242,
+                147,
+                212,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                73
+              ],
+              "signature": "242,147,212,141"
+            }
+          ],
+          "clusterSignature": "225,129,193,121|242,147,212,141",
+          "pass": 2,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p2-s2741123-u0-i36",
+          "taskIndex": 36,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                1,
+                1,
+                145,
+                127
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                74
+              ],
+              "signature": "1,1,145,127"
+            },
+            {
+              "cell": 1,
+              "features": [
+                18,
+                19,
+                164,
+                147
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                75
+              ],
+              "signature": "18,19,164,147"
+            }
+          ],
+          "clusterSignature": "1,1,145,127|18,19,164,147",
+          "pass": 2,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p2-s2741123-u1-i37",
+          "taskIndex": 37,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                135,
+                85,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                76
+              ],
+              "signature": "233,135,85,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                153,
+                104,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                77
+              ],
+              "signature": "250,153,104,39"
+            }
+          ],
+          "clusterSignature": "233,135,85,19|250,153,104,39",
+          "pass": 2,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p2-s2741123-u2-i38",
+          "taskIndex": 38,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                53,
+                63,
+                231,
+                109
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                78
+              ],
+              "signature": "53,63,231,109"
+            },
+            {
+              "cell": 1,
+              "features": [
+                70,
+                81,
+                250,
+                129
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                79
+              ],
+              "signature": "70,81,250,129"
+            }
+          ],
+          "clusterSignature": "53,63,231,109|70,81,250,129",
+          "pass": 2,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p2-s2741123-u3-i39",
+          "taskIndex": 39,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                105,
+                155,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                80
+              ],
+              "signature": "233,105,155,75"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                123,
+                174,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                81
+              ],
+              "signature": "250,123,174,95"
+            }
+          ],
+          "clusterSignature": "233,105,155,75|250,123,174,95",
+          "pass": 2,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p2-s2741147-u0-i40",
+          "taskIndex": 40,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                113,
+                33,
+                93,
+                93
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                82
+              ],
+              "signature": "113,33,93,93"
+            },
+            {
+              "cell": 1,
+              "features": [
+                130,
+                51,
+                112,
+                113
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                83
+              ],
+              "signature": "130,51,112,113"
+            }
+          ],
+          "clusterSignature": "113,33,93,93|130,51,112,113",
+          "pass": 2,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p2-s2741147-u1-i41",
+          "taskIndex": 41,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                81,
+                87,
+                9,
+                97
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                84
+              ],
+              "signature": "81,87,9,97"
+            },
+            {
+              "cell": 1,
+              "features": [
+                98,
+                105,
+                28,
+                117
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                85
+              ],
+              "signature": "98,105,28,117"
+            }
+          ],
+          "clusterSignature": "81,87,9,97|98,105,28,117",
+          "pass": 2,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p2-s2741147-u2-i42",
+          "taskIndex": 42,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                157,
+                247,
+                205,
+                43
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                86
+              ],
+              "signature": "157,247,205,43"
+            },
+            {
+              "cell": 1,
+              "features": [
+                174,
+                15,
+                224,
+                63
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                87
+              ],
+              "signature": "174,15,224,63"
+            }
+          ],
+          "clusterSignature": "157,247,205,43|174,15,224,63",
+          "pass": 2,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p2-s2741147-u3-i43",
+          "taskIndex": 43,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                239,
+                27,
+                103
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                88
+              ],
+              "signature": "3,239,27,103"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                7,
+                46,
+                123
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                89
+              ],
+              "signature": "20,7,46,123"
+            }
+          ],
+          "clusterSignature": "3,239,27,103|20,7,46,123",
+          "pass": 2,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p2-s2741161-u0-i44",
+          "taskIndex": 44,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                95,
+                101,
+                61,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                90
+              ],
+              "signature": "95,101,61,105"
+            },
+            {
+              "cell": 1,
+              "features": [
+                112,
+                119,
+                80,
+                125
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                91
+              ],
+              "signature": "112,119,80,125"
+            }
+          ],
+          "clusterSignature": "95,101,61,105|112,119,80,125",
+          "pass": 2,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p2-s2741161-u1-i45",
+          "taskIndex": 45,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                153,
+                47,
+                19,
+                1
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                92
+              ],
+              "signature": "153,47,19,1"
+            },
+            {
+              "cell": 1,
+              "features": [
+                170,
+                65,
+                38,
+                21
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                93
+              ],
+              "signature": "170,65,38,21"
+            }
+          ],
+          "clusterSignature": "153,47,19,1|170,65,38,21",
+          "pass": 2,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p2-s2741161-u2-i46",
+          "taskIndex": 46,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                181,
+                21,
+                27,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                94
+              ],
+              "signature": "181,21,27,95"
+            },
+            {
+              "cell": 1,
+              "features": [
+                198,
+                39,
+                46,
+                115
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                95
+              ],
+              "signature": "198,39,46,115"
+            }
+          ],
+          "clusterSignature": "181,21,27,95|198,39,46,115",
+          "pass": 2,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p2-s2741161-u3-i47",
+          "taskIndex": 47,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                221,
+                141,
+                189,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                96
+              ],
+              "signature": "221,141,189,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                238,
+                159,
+                208,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                97
+              ],
+              "signature": "238,159,208,39"
+            }
+          ],
+          "clusterSignature": "221,141,189,19|238,159,208,39",
+          "pass": 3,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p3-s2741111-u0-i48",
+          "taskIndex": 48,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                195,
+                189,
+                23,
+                65
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                98
+              ],
+              "signature": "195,189,23,65"
+            },
+            {
+              "cell": 1,
+              "features": [
+                212,
+                207,
+                42,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                99
+              ],
+              "signature": "212,207,42,85"
+            }
+          ],
+          "clusterSignature": "195,189,23,65|212,207,42,85",
+          "pass": 3,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p3-s2741111-u1-i49",
+          "taskIndex": 49,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                207,
+                205,
+                21,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                100
+              ],
+              "signature": "207,205,21,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                224,
+                223,
+                40,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                101
+              ],
+              "signature": "224,223,40,79"
+            }
+          ],
+          "clusterSignature": "207,205,21,59|224,223,40,79",
+          "pass": 3,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p3-s2741111-u2-i50",
+          "taskIndex": 50,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                149,
+                221,
+                17,
+                119
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                102
+              ],
+              "signature": "149,221,17,119"
+            },
+            {
+              "cell": 1,
+              "features": [
+                166,
+                239,
+                36,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                103
+              ],
+              "signature": "166,239,36,139"
+            }
+          ],
+          "clusterSignature": "149,221,17,119|166,239,36,139",
+          "pass": 3,
+          "seed": 2741111,
+          "taskId": "v04-two-cell-p3-s2741111-u3-i51",
+          "taskIndex": 51,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                225,
+                129,
+                193,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                104
+              ],
+              "signature": "225,129,193,121"
+            },
+            {
+              "cell": 1,
+              "features": [
+                242,
+                147,
+                212,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                105
+              ],
+              "signature": "242,147,212,141"
+            }
+          ],
+          "clusterSignature": "225,129,193,121|242,147,212,141",
+          "pass": 3,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p3-s2741123-u0-i52",
+          "taskIndex": 52,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                1,
+                1,
+                145,
+                127
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                106
+              ],
+              "signature": "1,1,145,127"
+            },
+            {
+              "cell": 1,
+              "features": [
+                18,
+                19,
+                164,
+                147
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                107
+              ],
+              "signature": "18,19,164,147"
+            }
+          ],
+          "clusterSignature": "1,1,145,127|18,19,164,147",
+          "pass": 3,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p3-s2741123-u1-i53",
+          "taskIndex": 53,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                135,
+                85,
+                19
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                108
+              ],
+              "signature": "233,135,85,19"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                153,
+                104,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                109
+              ],
+              "signature": "250,153,104,39"
+            }
+          ],
+          "clusterSignature": "233,135,85,19|250,153,104,39",
+          "pass": 3,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p3-s2741123-u2-i54",
+          "taskIndex": 54,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                53,
+                63,
+                231,
+                109
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                110
+              ],
+              "signature": "53,63,231,109"
+            },
+            {
+              "cell": 1,
+              "features": [
+                70,
+                81,
+                250,
+                129
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                111
+              ],
+              "signature": "70,81,250,129"
+            }
+          ],
+          "clusterSignature": "53,63,231,109|70,81,250,129",
+          "pass": 3,
+          "seed": 2741123,
+          "taskId": "v04-two-cell-p3-s2741123-u3-i55",
+          "taskIndex": 55,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                233,
+                105,
+                155,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                112
+              ],
+              "signature": "233,105,155,75"
+            },
+            {
+              "cell": 1,
+              "features": [
+                250,
+                123,
+                174,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                113
+              ],
+              "signature": "250,123,174,95"
+            }
+          ],
+          "clusterSignature": "233,105,155,75|250,123,174,95",
+          "pass": 3,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p3-s2741147-u0-i56",
+          "taskIndex": 56,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                113,
+                33,
+                93,
+                93
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                114
+              ],
+              "signature": "113,33,93,93"
+            },
+            {
+              "cell": 1,
+              "features": [
+                130,
+                51,
+                112,
+                113
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                115
+              ],
+              "signature": "130,51,112,113"
+            }
+          ],
+          "clusterSignature": "113,33,93,93|130,51,112,113",
+          "pass": 3,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p3-s2741147-u1-i57",
+          "taskIndex": 57,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                81,
+                87,
+                9,
+                97
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                116
+              ],
+              "signature": "81,87,9,97"
+            },
+            {
+              "cell": 1,
+              "features": [
+                98,
+                105,
+                28,
+                117
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                117
+              ],
+              "signature": "98,105,28,117"
+            }
+          ],
+          "clusterSignature": "81,87,9,97|98,105,28,117",
+          "pass": 3,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p3-s2741147-u2-i58",
+          "taskIndex": 58,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                157,
+                247,
+                205,
+                43
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                118
+              ],
+              "signature": "157,247,205,43"
+            },
+            {
+              "cell": 1,
+              "features": [
+                174,
+                15,
+                224,
+                63
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                119
+              ],
+              "signature": "174,15,224,63"
+            }
+          ],
+          "clusterSignature": "157,247,205,43|174,15,224,63",
+          "pass": 3,
+          "seed": 2741147,
+          "taskId": "v04-two-cell-p3-s2741147-u3-i59",
+          "taskIndex": 59,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                239,
+                27,
+                103
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                120
+              ],
+              "signature": "3,239,27,103"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                7,
+                46,
+                123
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                121
+              ],
+              "signature": "20,7,46,123"
+            }
+          ],
+          "clusterSignature": "3,239,27,103|20,7,46,123",
+          "pass": 3,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p3-s2741161-u0-i60",
+          "taskIndex": 60,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                95,
+                101,
+                61,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                122
+              ],
+              "signature": "95,101,61,105"
+            },
+            {
+              "cell": 1,
+              "features": [
+                112,
+                119,
+                80,
+                125
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                123
+              ],
+              "signature": "112,119,80,125"
+            }
+          ],
+          "clusterSignature": "95,101,61,105|112,119,80,125",
+          "pass": 3,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p3-s2741161-u1-i61",
+          "taskIndex": 61,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                153,
+                47,
+                19,
+                1
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                124
+              ],
+              "signature": "153,47,19,1"
+            },
+            {
+              "cell": 1,
+              "features": [
+                170,
+                65,
+                38,
+                21
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                125
+              ],
+              "signature": "170,65,38,21"
+            }
+          ],
+          "clusterSignature": "153,47,19,1|170,65,38,21",
+          "pass": 3,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p3-s2741161-u2-i62",
+          "taskIndex": 62,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                181,
+                21,
+                27,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                126
+              ],
+              "signature": "181,21,27,95"
+            },
+            {
+              "cell": 1,
+              "features": [
+                198,
+                39,
+                46,
+                115
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                127
+              ],
+              "signature": "198,39,46,115"
+            }
+          ],
+          "clusterSignature": "181,21,27,95|198,39,46,115",
+          "pass": 3,
+          "seed": 2741161,
+          "taskId": "v04-two-cell-p3-s2741161-u3-i63",
+          "taskIndex": 63,
+          "unique": 3
+        }
+      ],
+      "uniques_per_seed": 4,
+      "vertices_per_cell": 4
+    },
+    {
+      "all_to_all": false,
+      "all_to_all_rule": "All-to-all communication is a channel that is not one of the six cell edges, a payload that contains the four vertex words, a shared bus, or a read of another cell's memory. Bonding an edge to one neighbor is not that pattern. The exchange function iterates the frozen bond list and no other channel.",
+      "bond_count": 6,
+      "bonds": [
+        {
+          "a": 0,
+          "aEdge": 0,
+          "aEndpoints": [
+            0,
+            1
+          ],
+          "b": 1,
+          "bEdge": 0,
+          "bEndpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 1,
+          "aEndpoints": [
+            0,
+            2
+          ],
+          "b": 2,
+          "bEdge": 0,
+          "bEndpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "a": 0,
+          "aEdge": 2,
+          "aEndpoints": [
+            0,
+            3
+          ],
+          "b": 3,
+          "bEdge": 0,
+          "bEndpoints": [
+            0,
+            1
+          ]
+        },
+        {
+          "a": 1,
+          "aEdge": 1,
+          "aEndpoints": [
+            0,
+            2
+          ],
+          "b": 2,
+          "bEdge": 1,
+          "bEndpoints": [
+            0,
+            2
+          ]
+        },
+        {
+          "a": 1,
+          "aEdge": 2,
+          "aEndpoints": [
+            0,
+            3
+          ],
+          "b": 3,
+          "bEdge": 1,
+          "bEndpoints": [
+            0,
+            2
+          ]
+        },
+        {
+          "a": 2,
+          "aEdge": 2,
+          "aEndpoints": [
+            0,
+            3
+          ],
+          "b": 3,
+          "bEdge": 2,
+          "bEndpoints": [
+            0,
+            3
+          ]
+        }
+      ],
+      "cells": 4,
+      "cross_cell_memory_read": false,
+      "edges_per_cell": 6,
+      "euler_per_cell": 2,
+      "exchange_order": "Bonds run in the frozen list order. Within a bond the lower cell index sends first and the higher cell index receives; then the higher cell index sends and the lower cell index receives. A received residue is not forwarded in the same task. Received residues are folded into the receiver's outcome after the local outcome fold, in the order received.",
+      "faces_per_cell": 4,
+      "id": "four-cell",
+      "passes": 4,
+      "payload_format": "One residue, (S_u + S_v) mod 65536, where (u, v) are the two endpoints of the sending cell's bonded edge. The other two vertex words are not in the payload. The receiver adds that residue into its outcome. It does not solve for the sender's vertex state.",
+      "payload_width": 1,
+      "per_cell": [
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2
+          ],
+          "cell": 0,
+          "degree": 3,
+          "exchange_ops_on_a_miss": 27,
+          "internal_edges": [
+            3,
+            4,
+            5
+          ],
+          "received_fold_ops_on_a_miss": 6
+        },
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2
+          ],
+          "cell": 1,
+          "degree": 3,
+          "exchange_ops_on_a_miss": 27,
+          "internal_edges": [
+            3,
+            4,
+            5
+          ],
+          "received_fold_ops_on_a_miss": 6
+        },
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2
+          ],
+          "cell": 2,
+          "degree": 3,
+          "exchange_ops_on_a_miss": 27,
+          "internal_edges": [
+            3,
+            4,
+            5
+          ],
+          "received_fold_ops_on_a_miss": 6
+        },
+        {
+          "bonded_edges": [
+            0,
+            1,
+            2
+          ],
+          "cell": 3,
+          "degree": 3,
+          "exchange_ops_on_a_miss": 27,
+          "internal_edges": [
+            3,
+            4,
+            5
+          ],
+          "received_fold_ops_on_a_miss": 6
+        }
+      ],
+      "scheduled_cold_tasks": 16,
+      "scheduled_tasks": 64,
+      "seeds": [
+        2741177,
+        2741189,
+        2741207,
+        2741231
+      ],
+      "shared_bus": false,
+      "tasks": [
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                243,
+                223,
+                17,
+                57
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                0
+              ],
+              "signature": "243,223,17,57"
+            },
+            {
+              "cell": 1,
+              "features": [
+                10,
+                241,
+                36,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                1
+              ],
+              "signature": "10,241,36,77"
+            },
+            {
+              "cell": 2,
+              "features": [
+                34,
+                16,
+                62,
+                104
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                2
+              ],
+              "signature": "34,16,62,104"
+            },
+            {
+              "cell": 3,
+              "features": [
+                66,
+                49,
+                96,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                3
+              ],
+              "signature": "66,49,96,139"
+            }
+          ],
+          "clusterSignature": "243,223,17,57|10,241,36,77|34,16,62,104|66,49,96,139",
+          "pass": 0,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p0-s2741177-u0-i0",
+          "taskIndex": 0,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                221,
+                79,
+                67
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                4
+              ],
+              "signature": "3,221,79,67"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                239,
+                98,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                5
+              ],
+              "signature": "20,239,98,87"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                14,
+                124,
+                114
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                6
+              ],
+              "signature": "44,14,124,114"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                47,
+                158,
+                149
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                7
+              ],
+              "signature": "76,47,158,149"
+            }
+          ],
+          "clusterSignature": "3,221,79,67|20,239,98,87|44,14,124,114|76,47,158,149",
+          "pass": 0,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p0-s2741177-u1-i1",
+          "taskIndex": 1,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                21,
+                83,
+                67,
+                53
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                8
+              ],
+              "signature": "21,83,67,53"
+            },
+            {
+              "cell": 1,
+              "features": [
+                38,
+                101,
+                86,
+                73
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                9
+              ],
+              "signature": "38,101,86,73"
+            },
+            {
+              "cell": 2,
+              "features": [
+                62,
+                126,
+                112,
+                100
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                10
+              ],
+              "signature": "62,126,112,100"
+            },
+            {
+              "cell": 3,
+              "features": [
+                94,
+                159,
+                146,
+                135
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                11
+              ],
+              "signature": "94,159,146,135"
+            }
+          ],
+          "clusterSignature": "21,83,67,53|38,101,86,73|62,126,112,100|94,159,146,135",
+          "pass": 0,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p0-s2741177-u2-i2",
+          "taskIndex": 2,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                167,
+                181,
+                161,
+                51
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                12
+              ],
+              "signature": "167,181,161,51"
+            },
+            {
+              "cell": 1,
+              "features": [
+                184,
+                199,
+                180,
+                71
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                13
+              ],
+              "signature": "184,199,180,71"
+            },
+            {
+              "cell": 2,
+              "features": [
+                208,
+                224,
+                206,
+                98
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                14
+              ],
+              "signature": "208,224,206,98"
+            },
+            {
+              "cell": 3,
+              "features": [
+                240,
+                7,
+                240,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                15
+              ],
+              "signature": "240,7,240,133"
+            }
+          ],
+          "clusterSignature": "167,181,161,51|184,199,180,71|208,224,206,98|240,7,240,133",
+          "pass": 0,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p0-s2741177-u3-i3",
+          "taskIndex": 3,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                247,
+                211,
+                21,
+                159
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                16
+              ],
+              "signature": "247,211,21,159"
+            },
+            {
+              "cell": 1,
+              "features": [
+                14,
+                229,
+                40,
+                179
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                17
+              ],
+              "signature": "14,229,40,179"
+            },
+            {
+              "cell": 2,
+              "features": [
+                38,
+                4,
+                66,
+                206
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                18
+              ],
+              "signature": "38,4,66,206"
+            },
+            {
+              "cell": 3,
+              "features": [
+                70,
+                37,
+                100,
+                241
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                19
+              ],
+              "signature": "70,37,100,241"
+            }
+          ],
+          "clusterSignature": "247,211,21,159|14,229,40,179|38,4,66,206|70,37,100,241",
+          "pass": 0,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p0-s2741189-u0-i4",
+          "taskIndex": 4,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                59,
+                33,
+                201,
+                175
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                20
+              ],
+              "signature": "59,33,201,175"
+            },
+            {
+              "cell": 1,
+              "features": [
+                76,
+                51,
+                220,
+                195
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                21
+              ],
+              "signature": "76,51,220,195"
+            },
+            {
+              "cell": 2,
+              "features": [
+                100,
+                76,
+                246,
+                222
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                22
+              ],
+              "signature": "100,76,246,222"
+            },
+            {
+              "cell": 3,
+              "features": [
+                132,
+                109,
+                30,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                23
+              ],
+              "signature": "132,109,30,7"
+            }
+          ],
+          "clusterSignature": "59,33,201,175|76,51,220,195|100,76,246,222|132,109,30,7",
+          "pass": 0,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p0-s2741189-u1-i5",
+          "taskIndex": 5,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                93,
+                59,
+                131,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                24
+              ],
+              "signature": "93,59,131,13"
+            },
+            {
+              "cell": 1,
+              "features": [
+                110,
+                77,
+                150,
+                33
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                25
+              ],
+              "signature": "110,77,150,33"
+            },
+            {
+              "cell": 2,
+              "features": [
+                134,
+                102,
+                176,
+                60
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                26
+              ],
+              "signature": "134,102,176,60"
+            },
+            {
+              "cell": 3,
+              "features": [
+                166,
+                135,
+                210,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                27
+              ],
+              "signature": "166,135,210,95"
+            }
+          ],
+          "clusterSignature": "93,59,131,13|110,77,150,33|134,102,176,60|166,135,210,95",
+          "pass": 0,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p0-s2741189-u2-i6",
+          "taskIndex": 6,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                71,
+                23,
+                125,
+                245
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                28
+              ],
+              "signature": "71,23,125,245"
+            },
+            {
+              "cell": 1,
+              "features": [
+                88,
+                41,
+                144,
+                15
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                29
+              ],
+              "signature": "88,41,144,15"
+            },
+            {
+              "cell": 2,
+              "features": [
+                112,
+                66,
+                170,
+                42
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                30
+              ],
+              "signature": "112,66,170,42"
+            },
+            {
+              "cell": 3,
+              "features": [
+                144,
+                99,
+                204,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                31
+              ],
+              "signature": "144,99,204,77"
+            }
+          ],
+          "clusterSignature": "71,23,125,245|88,41,144,15|112,66,170,42|144,99,204,77",
+          "pass": 0,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p0-s2741189-u3-i7",
+          "taskIndex": 7,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                91,
+                129,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                32
+              ],
+              "signature": "3,91,129,85"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                109,
+                148,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                33
+              ],
+              "signature": "20,109,148,105"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                134,
+                174,
+                132
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                34
+              ],
+              "signature": "44,134,174,132"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                167,
+                208,
+                167
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                35
+              ],
+              "signature": "76,167,208,167"
+            }
+          ],
+          "clusterSignature": "3,91,129,85|20,109,148,105|44,134,174,132|76,167,208,167",
+          "pass": 0,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p0-s2741207-u0-i8",
+          "taskIndex": 8,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                143,
+                205,
+                111,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                36
+              ],
+              "signature": "143,205,111,87"
+            },
+            {
+              "cell": 1,
+              "features": [
+                160,
+                223,
+                130,
+                107
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                37
+              ],
+              "signature": "160,223,130,107"
+            },
+            {
+              "cell": 2,
+              "features": [
+                184,
+                248,
+                156,
+                134
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                38
+              ],
+              "signature": "184,248,156,134"
+            },
+            {
+              "cell": 3,
+              "features": [
+                216,
+                31,
+                190,
+                169
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                39
+              ],
+              "signature": "216,31,190,169"
+            }
+          ],
+          "clusterSignature": "143,205,111,87|160,223,130,107|184,248,156,134|216,31,190,169",
+          "pass": 0,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p0-s2741207-u1-i9",
+          "taskIndex": 9,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                7,
+                79,
+                125,
+                9
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                40
+              ],
+              "signature": "7,79,125,9"
+            },
+            {
+              "cell": 1,
+              "features": [
+                24,
+                97,
+                144,
+                29
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                41
+              ],
+              "signature": "24,97,144,29"
+            },
+            {
+              "cell": 2,
+              "features": [
+                48,
+                122,
+                170,
+                56
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                42
+              ],
+              "signature": "48,122,170,56"
+            },
+            {
+              "cell": 3,
+              "features": [
+                80,
+                155,
+                204,
+                91
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                43
+              ],
+              "signature": "80,155,204,91"
+            }
+          ],
+          "clusterSignature": "7,79,125,9|24,97,144,29|48,122,170,56|80,155,204,91",
+          "pass": 0,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p0-s2741207-u2-i10",
+          "taskIndex": 10,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                177,
+                161,
+                117,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                44
+              ],
+              "signature": "177,161,117,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                194,
+                179,
+                136,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                45
+              ],
+              "signature": "194,179,136,79"
+            },
+            {
+              "cell": 2,
+              "features": [
+                218,
+                204,
+                162,
+                106
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                46
+              ],
+              "signature": "218,204,162,106"
+            },
+            {
+              "cell": 3,
+              "features": [
+                250,
+                237,
+                196,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                47
+              ],
+              "signature": "250,237,196,141"
+            }
+          ],
+          "clusterSignature": "177,161,117,59|194,179,136,79|218,204,162,106|250,237,196,141",
+          "pass": 0,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p0-s2741207-u3-i11",
+          "taskIndex": 11,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                11,
+                67,
+                137,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                48
+              ],
+              "signature": "11,67,137,39"
+            },
+            {
+              "cell": 1,
+              "features": [
+                28,
+                85,
+                156,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                49
+              ],
+              "signature": "28,85,156,59"
+            },
+            {
+              "cell": 2,
+              "features": [
+                52,
+                110,
+                182,
+                86
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                50
+              ],
+              "signature": "52,110,182,86"
+            },
+            {
+              "cell": 3,
+              "features": [
+                84,
+                143,
+                216,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                51
+              ],
+              "signature": "84,143,216,121"
+            }
+          ],
+          "clusterSignature": "11,67,137,39|28,85,156,59|52,110,182,86|84,143,216,121",
+          "pass": 0,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p0-s2741231-u0-i12",
+          "taskIndex": 12,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                209,
+                237,
+                59,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                52
+              ],
+              "signature": "209,237,59,7"
+            },
+            {
+              "cell": 1,
+              "features": [
+                226,
+                5,
+                78,
+                27
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                53
+              ],
+              "signature": "226,5,78,27"
+            },
+            {
+              "cell": 2,
+              "features": [
+                250,
+                30,
+                104,
+                54
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                54
+              ],
+              "signature": "250,30,104,54"
+            },
+            {
+              "cell": 3,
+              "features": [
+                32,
+                63,
+                138,
+                89
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                55
+              ],
+              "signature": "32,63,138,89"
+            }
+          ],
+          "clusterSignature": "209,237,59,7|226,5,78,27|250,30,104,54|32,63,138,89",
+          "pass": 0,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p0-s2741231-u1-i13",
+          "taskIndex": 13,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                105,
+                31,
+                3,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                56
+              ],
+              "signature": "105,31,3,133"
+            },
+            {
+              "cell": 1,
+              "features": [
+                122,
+                49,
+                22,
+                153
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                57
+              ],
+              "signature": "122,49,22,153"
+            },
+            {
+              "cell": 2,
+              "features": [
+                146,
+                74,
+                48,
+                180
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                58
+              ],
+              "signature": "146,74,48,180"
+            },
+            {
+              "cell": 3,
+              "features": [
+                178,
+                107,
+                82,
+                215
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                59
+              ],
+              "signature": "178,107,82,215"
+            }
+          ],
+          "clusterSignature": "105,31,3,133|122,49,22,153|146,74,48,180|178,107,82,215",
+          "pass": 0,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p0-s2741231-u2-i14",
+          "taskIndex": 14,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                31,
+                95,
+                91,
+                243
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                60
+              ],
+              "signature": "31,95,91,243"
+            },
+            {
+              "cell": 1,
+              "features": [
+                48,
+                113,
+                110,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                61
+              ],
+              "signature": "48,113,110,13"
+            },
+            {
+              "cell": 2,
+              "features": [
+                72,
+                138,
+                136,
+                40
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                62
+              ],
+              "signature": "72,138,136,40"
+            },
+            {
+              "cell": 3,
+              "features": [
+                104,
+                171,
+                170,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                63
+              ],
+              "signature": "104,171,170,75"
+            }
+          ],
+          "clusterSignature": "31,95,91,243|48,113,110,13|72,138,136,40|104,171,170,75",
+          "pass": 0,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p0-s2741231-u3-i15",
+          "taskIndex": 15,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                243,
+                223,
+                17,
+                57
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                64
+              ],
+              "signature": "243,223,17,57"
+            },
+            {
+              "cell": 1,
+              "features": [
+                10,
+                241,
+                36,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                65
+              ],
+              "signature": "10,241,36,77"
+            },
+            {
+              "cell": 2,
+              "features": [
+                34,
+                16,
+                62,
+                104
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                66
+              ],
+              "signature": "34,16,62,104"
+            },
+            {
+              "cell": 3,
+              "features": [
+                66,
+                49,
+                96,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                67
+              ],
+              "signature": "66,49,96,139"
+            }
+          ],
+          "clusterSignature": "243,223,17,57|10,241,36,77|34,16,62,104|66,49,96,139",
+          "pass": 1,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p1-s2741177-u0-i16",
+          "taskIndex": 16,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                221,
+                79,
+                67
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                68
+              ],
+              "signature": "3,221,79,67"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                239,
+                98,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                69
+              ],
+              "signature": "20,239,98,87"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                14,
+                124,
+                114
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                70
+              ],
+              "signature": "44,14,124,114"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                47,
+                158,
+                149
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                71
+              ],
+              "signature": "76,47,158,149"
+            }
+          ],
+          "clusterSignature": "3,221,79,67|20,239,98,87|44,14,124,114|76,47,158,149",
+          "pass": 1,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p1-s2741177-u1-i17",
+          "taskIndex": 17,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                21,
+                83,
+                67,
+                53
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                72
+              ],
+              "signature": "21,83,67,53"
+            },
+            {
+              "cell": 1,
+              "features": [
+                38,
+                101,
+                86,
+                73
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                73
+              ],
+              "signature": "38,101,86,73"
+            },
+            {
+              "cell": 2,
+              "features": [
+                62,
+                126,
+                112,
+                100
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                74
+              ],
+              "signature": "62,126,112,100"
+            },
+            {
+              "cell": 3,
+              "features": [
+                94,
+                159,
+                146,
+                135
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                75
+              ],
+              "signature": "94,159,146,135"
+            }
+          ],
+          "clusterSignature": "21,83,67,53|38,101,86,73|62,126,112,100|94,159,146,135",
+          "pass": 1,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p1-s2741177-u2-i18",
+          "taskIndex": 18,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                167,
+                181,
+                161,
+                51
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                76
+              ],
+              "signature": "167,181,161,51"
+            },
+            {
+              "cell": 1,
+              "features": [
+                184,
+                199,
+                180,
+                71
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                77
+              ],
+              "signature": "184,199,180,71"
+            },
+            {
+              "cell": 2,
+              "features": [
+                208,
+                224,
+                206,
+                98
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                78
+              ],
+              "signature": "208,224,206,98"
+            },
+            {
+              "cell": 3,
+              "features": [
+                240,
+                7,
+                240,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                79
+              ],
+              "signature": "240,7,240,133"
+            }
+          ],
+          "clusterSignature": "167,181,161,51|184,199,180,71|208,224,206,98|240,7,240,133",
+          "pass": 1,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p1-s2741177-u3-i19",
+          "taskIndex": 19,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                247,
+                211,
+                21,
+                159
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                80
+              ],
+              "signature": "247,211,21,159"
+            },
+            {
+              "cell": 1,
+              "features": [
+                14,
+                229,
+                40,
+                179
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                81
+              ],
+              "signature": "14,229,40,179"
+            },
+            {
+              "cell": 2,
+              "features": [
+                38,
+                4,
+                66,
+                206
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                82
+              ],
+              "signature": "38,4,66,206"
+            },
+            {
+              "cell": 3,
+              "features": [
+                70,
+                37,
+                100,
+                241
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                83
+              ],
+              "signature": "70,37,100,241"
+            }
+          ],
+          "clusterSignature": "247,211,21,159|14,229,40,179|38,4,66,206|70,37,100,241",
+          "pass": 1,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p1-s2741189-u0-i20",
+          "taskIndex": 20,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                59,
+                33,
+                201,
+                175
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                84
+              ],
+              "signature": "59,33,201,175"
+            },
+            {
+              "cell": 1,
+              "features": [
+                76,
+                51,
+                220,
+                195
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                85
+              ],
+              "signature": "76,51,220,195"
+            },
+            {
+              "cell": 2,
+              "features": [
+                100,
+                76,
+                246,
+                222
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                86
+              ],
+              "signature": "100,76,246,222"
+            },
+            {
+              "cell": 3,
+              "features": [
+                132,
+                109,
+                30,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                87
+              ],
+              "signature": "132,109,30,7"
+            }
+          ],
+          "clusterSignature": "59,33,201,175|76,51,220,195|100,76,246,222|132,109,30,7",
+          "pass": 1,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p1-s2741189-u1-i21",
+          "taskIndex": 21,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                93,
+                59,
+                131,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                88
+              ],
+              "signature": "93,59,131,13"
+            },
+            {
+              "cell": 1,
+              "features": [
+                110,
+                77,
+                150,
+                33
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                89
+              ],
+              "signature": "110,77,150,33"
+            },
+            {
+              "cell": 2,
+              "features": [
+                134,
+                102,
+                176,
+                60
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                90
+              ],
+              "signature": "134,102,176,60"
+            },
+            {
+              "cell": 3,
+              "features": [
+                166,
+                135,
+                210,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                91
+              ],
+              "signature": "166,135,210,95"
+            }
+          ],
+          "clusterSignature": "93,59,131,13|110,77,150,33|134,102,176,60|166,135,210,95",
+          "pass": 1,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p1-s2741189-u2-i22",
+          "taskIndex": 22,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                71,
+                23,
+                125,
+                245
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                92
+              ],
+              "signature": "71,23,125,245"
+            },
+            {
+              "cell": 1,
+              "features": [
+                88,
+                41,
+                144,
+                15
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                93
+              ],
+              "signature": "88,41,144,15"
+            },
+            {
+              "cell": 2,
+              "features": [
+                112,
+                66,
+                170,
+                42
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                94
+              ],
+              "signature": "112,66,170,42"
+            },
+            {
+              "cell": 3,
+              "features": [
+                144,
+                99,
+                204,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                95
+              ],
+              "signature": "144,99,204,77"
+            }
+          ],
+          "clusterSignature": "71,23,125,245|88,41,144,15|112,66,170,42|144,99,204,77",
+          "pass": 1,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p1-s2741189-u3-i23",
+          "taskIndex": 23,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                91,
+                129,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                96
+              ],
+              "signature": "3,91,129,85"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                109,
+                148,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                97
+              ],
+              "signature": "20,109,148,105"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                134,
+                174,
+                132
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                98
+              ],
+              "signature": "44,134,174,132"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                167,
+                208,
+                167
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                99
+              ],
+              "signature": "76,167,208,167"
+            }
+          ],
+          "clusterSignature": "3,91,129,85|20,109,148,105|44,134,174,132|76,167,208,167",
+          "pass": 1,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p1-s2741207-u0-i24",
+          "taskIndex": 24,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                143,
+                205,
+                111,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                100
+              ],
+              "signature": "143,205,111,87"
+            },
+            {
+              "cell": 1,
+              "features": [
+                160,
+                223,
+                130,
+                107
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                101
+              ],
+              "signature": "160,223,130,107"
+            },
+            {
+              "cell": 2,
+              "features": [
+                184,
+                248,
+                156,
+                134
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                102
+              ],
+              "signature": "184,248,156,134"
+            },
+            {
+              "cell": 3,
+              "features": [
+                216,
+                31,
+                190,
+                169
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                103
+              ],
+              "signature": "216,31,190,169"
+            }
+          ],
+          "clusterSignature": "143,205,111,87|160,223,130,107|184,248,156,134|216,31,190,169",
+          "pass": 1,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p1-s2741207-u1-i25",
+          "taskIndex": 25,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                7,
+                79,
+                125,
+                9
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                104
+              ],
+              "signature": "7,79,125,9"
+            },
+            {
+              "cell": 1,
+              "features": [
+                24,
+                97,
+                144,
+                29
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                105
+              ],
+              "signature": "24,97,144,29"
+            },
+            {
+              "cell": 2,
+              "features": [
+                48,
+                122,
+                170,
+                56
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                106
+              ],
+              "signature": "48,122,170,56"
+            },
+            {
+              "cell": 3,
+              "features": [
+                80,
+                155,
+                204,
+                91
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                107
+              ],
+              "signature": "80,155,204,91"
+            }
+          ],
+          "clusterSignature": "7,79,125,9|24,97,144,29|48,122,170,56|80,155,204,91",
+          "pass": 1,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p1-s2741207-u2-i26",
+          "taskIndex": 26,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                177,
+                161,
+                117,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                108
+              ],
+              "signature": "177,161,117,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                194,
+                179,
+                136,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                109
+              ],
+              "signature": "194,179,136,79"
+            },
+            {
+              "cell": 2,
+              "features": [
+                218,
+                204,
+                162,
+                106
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                110
+              ],
+              "signature": "218,204,162,106"
+            },
+            {
+              "cell": 3,
+              "features": [
+                250,
+                237,
+                196,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                111
+              ],
+              "signature": "250,237,196,141"
+            }
+          ],
+          "clusterSignature": "177,161,117,59|194,179,136,79|218,204,162,106|250,237,196,141",
+          "pass": 1,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p1-s2741207-u3-i27",
+          "taskIndex": 27,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                11,
+                67,
+                137,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                112
+              ],
+              "signature": "11,67,137,39"
+            },
+            {
+              "cell": 1,
+              "features": [
+                28,
+                85,
+                156,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                113
+              ],
+              "signature": "28,85,156,59"
+            },
+            {
+              "cell": 2,
+              "features": [
+                52,
+                110,
+                182,
+                86
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                114
+              ],
+              "signature": "52,110,182,86"
+            },
+            {
+              "cell": 3,
+              "features": [
+                84,
+                143,
+                216,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                115
+              ],
+              "signature": "84,143,216,121"
+            }
+          ],
+          "clusterSignature": "11,67,137,39|28,85,156,59|52,110,182,86|84,143,216,121",
+          "pass": 1,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p1-s2741231-u0-i28",
+          "taskIndex": 28,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                209,
+                237,
+                59,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                116
+              ],
+              "signature": "209,237,59,7"
+            },
+            {
+              "cell": 1,
+              "features": [
+                226,
+                5,
+                78,
+                27
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                117
+              ],
+              "signature": "226,5,78,27"
+            },
+            {
+              "cell": 2,
+              "features": [
+                250,
+                30,
+                104,
+                54
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                118
+              ],
+              "signature": "250,30,104,54"
+            },
+            {
+              "cell": 3,
+              "features": [
+                32,
+                63,
+                138,
+                89
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                119
+              ],
+              "signature": "32,63,138,89"
+            }
+          ],
+          "clusterSignature": "209,237,59,7|226,5,78,27|250,30,104,54|32,63,138,89",
+          "pass": 1,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p1-s2741231-u1-i29",
+          "taskIndex": 29,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                105,
+                31,
+                3,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                120
+              ],
+              "signature": "105,31,3,133"
+            },
+            {
+              "cell": 1,
+              "features": [
+                122,
+                49,
+                22,
+                153
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                121
+              ],
+              "signature": "122,49,22,153"
+            },
+            {
+              "cell": 2,
+              "features": [
+                146,
+                74,
+                48,
+                180
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                122
+              ],
+              "signature": "146,74,48,180"
+            },
+            {
+              "cell": 3,
+              "features": [
+                178,
+                107,
+                82,
+                215
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                123
+              ],
+              "signature": "178,107,82,215"
+            }
+          ],
+          "clusterSignature": "105,31,3,133|122,49,22,153|146,74,48,180|178,107,82,215",
+          "pass": 1,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p1-s2741231-u2-i30",
+          "taskIndex": 30,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                31,
+                95,
+                91,
+                243
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                124
+              ],
+              "signature": "31,95,91,243"
+            },
+            {
+              "cell": 1,
+              "features": [
+                48,
+                113,
+                110,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                125
+              ],
+              "signature": "48,113,110,13"
+            },
+            {
+              "cell": 2,
+              "features": [
+                72,
+                138,
+                136,
+                40
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                126
+              ],
+              "signature": "72,138,136,40"
+            },
+            {
+              "cell": 3,
+              "features": [
+                104,
+                171,
+                170,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                127
+              ],
+              "signature": "104,171,170,75"
+            }
+          ],
+          "clusterSignature": "31,95,91,243|48,113,110,13|72,138,136,40|104,171,170,75",
+          "pass": 1,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p1-s2741231-u3-i31",
+          "taskIndex": 31,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                243,
+                223,
+                17,
+                57
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                128
+              ],
+              "signature": "243,223,17,57"
+            },
+            {
+              "cell": 1,
+              "features": [
+                10,
+                241,
+                36,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                129
+              ],
+              "signature": "10,241,36,77"
+            },
+            {
+              "cell": 2,
+              "features": [
+                34,
+                16,
+                62,
+                104
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                130
+              ],
+              "signature": "34,16,62,104"
+            },
+            {
+              "cell": 3,
+              "features": [
+                66,
+                49,
+                96,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                131
+              ],
+              "signature": "66,49,96,139"
+            }
+          ],
+          "clusterSignature": "243,223,17,57|10,241,36,77|34,16,62,104|66,49,96,139",
+          "pass": 2,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p2-s2741177-u0-i32",
+          "taskIndex": 32,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                221,
+                79,
+                67
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                132
+              ],
+              "signature": "3,221,79,67"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                239,
+                98,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                133
+              ],
+              "signature": "20,239,98,87"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                14,
+                124,
+                114
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                134
+              ],
+              "signature": "44,14,124,114"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                47,
+                158,
+                149
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                135
+              ],
+              "signature": "76,47,158,149"
+            }
+          ],
+          "clusterSignature": "3,221,79,67|20,239,98,87|44,14,124,114|76,47,158,149",
+          "pass": 2,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p2-s2741177-u1-i33",
+          "taskIndex": 33,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                21,
+                83,
+                67,
+                53
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                136
+              ],
+              "signature": "21,83,67,53"
+            },
+            {
+              "cell": 1,
+              "features": [
+                38,
+                101,
+                86,
+                73
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                137
+              ],
+              "signature": "38,101,86,73"
+            },
+            {
+              "cell": 2,
+              "features": [
+                62,
+                126,
+                112,
+                100
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                138
+              ],
+              "signature": "62,126,112,100"
+            },
+            {
+              "cell": 3,
+              "features": [
+                94,
+                159,
+                146,
+                135
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                139
+              ],
+              "signature": "94,159,146,135"
+            }
+          ],
+          "clusterSignature": "21,83,67,53|38,101,86,73|62,126,112,100|94,159,146,135",
+          "pass": 2,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p2-s2741177-u2-i34",
+          "taskIndex": 34,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                167,
+                181,
+                161,
+                51
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                140
+              ],
+              "signature": "167,181,161,51"
+            },
+            {
+              "cell": 1,
+              "features": [
+                184,
+                199,
+                180,
+                71
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                141
+              ],
+              "signature": "184,199,180,71"
+            },
+            {
+              "cell": 2,
+              "features": [
+                208,
+                224,
+                206,
+                98
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                142
+              ],
+              "signature": "208,224,206,98"
+            },
+            {
+              "cell": 3,
+              "features": [
+                240,
+                7,
+                240,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                143
+              ],
+              "signature": "240,7,240,133"
+            }
+          ],
+          "clusterSignature": "167,181,161,51|184,199,180,71|208,224,206,98|240,7,240,133",
+          "pass": 2,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p2-s2741177-u3-i35",
+          "taskIndex": 35,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                247,
+                211,
+                21,
+                159
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                144
+              ],
+              "signature": "247,211,21,159"
+            },
+            {
+              "cell": 1,
+              "features": [
+                14,
+                229,
+                40,
+                179
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                145
+              ],
+              "signature": "14,229,40,179"
+            },
+            {
+              "cell": 2,
+              "features": [
+                38,
+                4,
+                66,
+                206
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                146
+              ],
+              "signature": "38,4,66,206"
+            },
+            {
+              "cell": 3,
+              "features": [
+                70,
+                37,
+                100,
+                241
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                147
+              ],
+              "signature": "70,37,100,241"
+            }
+          ],
+          "clusterSignature": "247,211,21,159|14,229,40,179|38,4,66,206|70,37,100,241",
+          "pass": 2,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p2-s2741189-u0-i36",
+          "taskIndex": 36,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                59,
+                33,
+                201,
+                175
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                148
+              ],
+              "signature": "59,33,201,175"
+            },
+            {
+              "cell": 1,
+              "features": [
+                76,
+                51,
+                220,
+                195
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                149
+              ],
+              "signature": "76,51,220,195"
+            },
+            {
+              "cell": 2,
+              "features": [
+                100,
+                76,
+                246,
+                222
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                150
+              ],
+              "signature": "100,76,246,222"
+            },
+            {
+              "cell": 3,
+              "features": [
+                132,
+                109,
+                30,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                151
+              ],
+              "signature": "132,109,30,7"
+            }
+          ],
+          "clusterSignature": "59,33,201,175|76,51,220,195|100,76,246,222|132,109,30,7",
+          "pass": 2,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p2-s2741189-u1-i37",
+          "taskIndex": 37,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                93,
+                59,
+                131,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                152
+              ],
+              "signature": "93,59,131,13"
+            },
+            {
+              "cell": 1,
+              "features": [
+                110,
+                77,
+                150,
+                33
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                153
+              ],
+              "signature": "110,77,150,33"
+            },
+            {
+              "cell": 2,
+              "features": [
+                134,
+                102,
+                176,
+                60
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                154
+              ],
+              "signature": "134,102,176,60"
+            },
+            {
+              "cell": 3,
+              "features": [
+                166,
+                135,
+                210,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                155
+              ],
+              "signature": "166,135,210,95"
+            }
+          ],
+          "clusterSignature": "93,59,131,13|110,77,150,33|134,102,176,60|166,135,210,95",
+          "pass": 2,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p2-s2741189-u2-i38",
+          "taskIndex": 38,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                71,
+                23,
+                125,
+                245
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                156
+              ],
+              "signature": "71,23,125,245"
+            },
+            {
+              "cell": 1,
+              "features": [
+                88,
+                41,
+                144,
+                15
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                157
+              ],
+              "signature": "88,41,144,15"
+            },
+            {
+              "cell": 2,
+              "features": [
+                112,
+                66,
+                170,
+                42
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                158
+              ],
+              "signature": "112,66,170,42"
+            },
+            {
+              "cell": 3,
+              "features": [
+                144,
+                99,
+                204,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                159
+              ],
+              "signature": "144,99,204,77"
+            }
+          ],
+          "clusterSignature": "71,23,125,245|88,41,144,15|112,66,170,42|144,99,204,77",
+          "pass": 2,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p2-s2741189-u3-i39",
+          "taskIndex": 39,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                91,
+                129,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                160
+              ],
+              "signature": "3,91,129,85"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                109,
+                148,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                161
+              ],
+              "signature": "20,109,148,105"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                134,
+                174,
+                132
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                162
+              ],
+              "signature": "44,134,174,132"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                167,
+                208,
+                167
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                163
+              ],
+              "signature": "76,167,208,167"
+            }
+          ],
+          "clusterSignature": "3,91,129,85|20,109,148,105|44,134,174,132|76,167,208,167",
+          "pass": 2,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p2-s2741207-u0-i40",
+          "taskIndex": 40,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                143,
+                205,
+                111,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                164
+              ],
+              "signature": "143,205,111,87"
+            },
+            {
+              "cell": 1,
+              "features": [
+                160,
+                223,
+                130,
+                107
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                165
+              ],
+              "signature": "160,223,130,107"
+            },
+            {
+              "cell": 2,
+              "features": [
+                184,
+                248,
+                156,
+                134
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                166
+              ],
+              "signature": "184,248,156,134"
+            },
+            {
+              "cell": 3,
+              "features": [
+                216,
+                31,
+                190,
+                169
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                167
+              ],
+              "signature": "216,31,190,169"
+            }
+          ],
+          "clusterSignature": "143,205,111,87|160,223,130,107|184,248,156,134|216,31,190,169",
+          "pass": 2,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p2-s2741207-u1-i41",
+          "taskIndex": 41,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                7,
+                79,
+                125,
+                9
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                168
+              ],
+              "signature": "7,79,125,9"
+            },
+            {
+              "cell": 1,
+              "features": [
+                24,
+                97,
+                144,
+                29
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                169
+              ],
+              "signature": "24,97,144,29"
+            },
+            {
+              "cell": 2,
+              "features": [
+                48,
+                122,
+                170,
+                56
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                170
+              ],
+              "signature": "48,122,170,56"
+            },
+            {
+              "cell": 3,
+              "features": [
+                80,
+                155,
+                204,
+                91
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                171
+              ],
+              "signature": "80,155,204,91"
+            }
+          ],
+          "clusterSignature": "7,79,125,9|24,97,144,29|48,122,170,56|80,155,204,91",
+          "pass": 2,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p2-s2741207-u2-i42",
+          "taskIndex": 42,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                177,
+                161,
+                117,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                172
+              ],
+              "signature": "177,161,117,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                194,
+                179,
+                136,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                173
+              ],
+              "signature": "194,179,136,79"
+            },
+            {
+              "cell": 2,
+              "features": [
+                218,
+                204,
+                162,
+                106
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                174
+              ],
+              "signature": "218,204,162,106"
+            },
+            {
+              "cell": 3,
+              "features": [
+                250,
+                237,
+                196,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                175
+              ],
+              "signature": "250,237,196,141"
+            }
+          ],
+          "clusterSignature": "177,161,117,59|194,179,136,79|218,204,162,106|250,237,196,141",
+          "pass": 2,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p2-s2741207-u3-i43",
+          "taskIndex": 43,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                11,
+                67,
+                137,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                176
+              ],
+              "signature": "11,67,137,39"
+            },
+            {
+              "cell": 1,
+              "features": [
+                28,
+                85,
+                156,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                177
+              ],
+              "signature": "28,85,156,59"
+            },
+            {
+              "cell": 2,
+              "features": [
+                52,
+                110,
+                182,
+                86
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                178
+              ],
+              "signature": "52,110,182,86"
+            },
+            {
+              "cell": 3,
+              "features": [
+                84,
+                143,
+                216,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                179
+              ],
+              "signature": "84,143,216,121"
+            }
+          ],
+          "clusterSignature": "11,67,137,39|28,85,156,59|52,110,182,86|84,143,216,121",
+          "pass": 2,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p2-s2741231-u0-i44",
+          "taskIndex": 44,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                209,
+                237,
+                59,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                180
+              ],
+              "signature": "209,237,59,7"
+            },
+            {
+              "cell": 1,
+              "features": [
+                226,
+                5,
+                78,
+                27
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                181
+              ],
+              "signature": "226,5,78,27"
+            },
+            {
+              "cell": 2,
+              "features": [
+                250,
+                30,
+                104,
+                54
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                182
+              ],
+              "signature": "250,30,104,54"
+            },
+            {
+              "cell": 3,
+              "features": [
+                32,
+                63,
+                138,
+                89
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                183
+              ],
+              "signature": "32,63,138,89"
+            }
+          ],
+          "clusterSignature": "209,237,59,7|226,5,78,27|250,30,104,54|32,63,138,89",
+          "pass": 2,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p2-s2741231-u1-i45",
+          "taskIndex": 45,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                105,
+                31,
+                3,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                184
+              ],
+              "signature": "105,31,3,133"
+            },
+            {
+              "cell": 1,
+              "features": [
+                122,
+                49,
+                22,
+                153
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                185
+              ],
+              "signature": "122,49,22,153"
+            },
+            {
+              "cell": 2,
+              "features": [
+                146,
+                74,
+                48,
+                180
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                186
+              ],
+              "signature": "146,74,48,180"
+            },
+            {
+              "cell": 3,
+              "features": [
+                178,
+                107,
+                82,
+                215
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                187
+              ],
+              "signature": "178,107,82,215"
+            }
+          ],
+          "clusterSignature": "105,31,3,133|122,49,22,153|146,74,48,180|178,107,82,215",
+          "pass": 2,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p2-s2741231-u2-i46",
+          "taskIndex": 46,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                31,
+                95,
+                91,
+                243
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                188
+              ],
+              "signature": "31,95,91,243"
+            },
+            {
+              "cell": 1,
+              "features": [
+                48,
+                113,
+                110,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                189
+              ],
+              "signature": "48,113,110,13"
+            },
+            {
+              "cell": 2,
+              "features": [
+                72,
+                138,
+                136,
+                40
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                190
+              ],
+              "signature": "72,138,136,40"
+            },
+            {
+              "cell": 3,
+              "features": [
+                104,
+                171,
+                170,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                191
+              ],
+              "signature": "104,171,170,75"
+            }
+          ],
+          "clusterSignature": "31,95,91,243|48,113,110,13|72,138,136,40|104,171,170,75",
+          "pass": 2,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p2-s2741231-u3-i47",
+          "taskIndex": 47,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                243,
+                223,
+                17,
+                57
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                192
+              ],
+              "signature": "243,223,17,57"
+            },
+            {
+              "cell": 1,
+              "features": [
+                10,
+                241,
+                36,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                193
+              ],
+              "signature": "10,241,36,77"
+            },
+            {
+              "cell": 2,
+              "features": [
+                34,
+                16,
+                62,
+                104
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                194
+              ],
+              "signature": "34,16,62,104"
+            },
+            {
+              "cell": 3,
+              "features": [
+                66,
+                49,
+                96,
+                139
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                195
+              ],
+              "signature": "66,49,96,139"
+            }
+          ],
+          "clusterSignature": "243,223,17,57|10,241,36,77|34,16,62,104|66,49,96,139",
+          "pass": 3,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p3-s2741177-u0-i48",
+          "taskIndex": 48,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                221,
+                79,
+                67
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                196
+              ],
+              "signature": "3,221,79,67"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                239,
+                98,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                197
+              ],
+              "signature": "20,239,98,87"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                14,
+                124,
+                114
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                198
+              ],
+              "signature": "44,14,124,114"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                47,
+                158,
+                149
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                199
+              ],
+              "signature": "76,47,158,149"
+            }
+          ],
+          "clusterSignature": "3,221,79,67|20,239,98,87|44,14,124,114|76,47,158,149",
+          "pass": 3,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p3-s2741177-u1-i49",
+          "taskIndex": 49,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                21,
+                83,
+                67,
+                53
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                200
+              ],
+              "signature": "21,83,67,53"
+            },
+            {
+              "cell": 1,
+              "features": [
+                38,
+                101,
+                86,
+                73
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                201
+              ],
+              "signature": "38,101,86,73"
+            },
+            {
+              "cell": 2,
+              "features": [
+                62,
+                126,
+                112,
+                100
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                202
+              ],
+              "signature": "62,126,112,100"
+            },
+            {
+              "cell": 3,
+              "features": [
+                94,
+                159,
+                146,
+                135
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                203
+              ],
+              "signature": "94,159,146,135"
+            }
+          ],
+          "clusterSignature": "21,83,67,53|38,101,86,73|62,126,112,100|94,159,146,135",
+          "pass": 3,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p3-s2741177-u2-i50",
+          "taskIndex": 50,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                167,
+                181,
+                161,
+                51
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                204
+              ],
+              "signature": "167,181,161,51"
+            },
+            {
+              "cell": 1,
+              "features": [
+                184,
+                199,
+                180,
+                71
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                205
+              ],
+              "signature": "184,199,180,71"
+            },
+            {
+              "cell": 2,
+              "features": [
+                208,
+                224,
+                206,
+                98
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                206
+              ],
+              "signature": "208,224,206,98"
+            },
+            {
+              "cell": 3,
+              "features": [
+                240,
+                7,
+                240,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                207
+              ],
+              "signature": "240,7,240,133"
+            }
+          ],
+          "clusterSignature": "167,181,161,51|184,199,180,71|208,224,206,98|240,7,240,133",
+          "pass": 3,
+          "seed": 2741177,
+          "taskId": "v04-four-cell-p3-s2741177-u3-i51",
+          "taskIndex": 51,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                247,
+                211,
+                21,
+                159
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                208
+              ],
+              "signature": "247,211,21,159"
+            },
+            {
+              "cell": 1,
+              "features": [
+                14,
+                229,
+                40,
+                179
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                209
+              ],
+              "signature": "14,229,40,179"
+            },
+            {
+              "cell": 2,
+              "features": [
+                38,
+                4,
+                66,
+                206
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                210
+              ],
+              "signature": "38,4,66,206"
+            },
+            {
+              "cell": 3,
+              "features": [
+                70,
+                37,
+                100,
+                241
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                211
+              ],
+              "signature": "70,37,100,241"
+            }
+          ],
+          "clusterSignature": "247,211,21,159|14,229,40,179|38,4,66,206|70,37,100,241",
+          "pass": 3,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p3-s2741189-u0-i52",
+          "taskIndex": 52,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                59,
+                33,
+                201,
+                175
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                212
+              ],
+              "signature": "59,33,201,175"
+            },
+            {
+              "cell": 1,
+              "features": [
+                76,
+                51,
+                220,
+                195
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                213
+              ],
+              "signature": "76,51,220,195"
+            },
+            {
+              "cell": 2,
+              "features": [
+                100,
+                76,
+                246,
+                222
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                214
+              ],
+              "signature": "100,76,246,222"
+            },
+            {
+              "cell": 3,
+              "features": [
+                132,
+                109,
+                30,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                215
+              ],
+              "signature": "132,109,30,7"
+            }
+          ],
+          "clusterSignature": "59,33,201,175|76,51,220,195|100,76,246,222|132,109,30,7",
+          "pass": 3,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p3-s2741189-u1-i53",
+          "taskIndex": 53,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                93,
+                59,
+                131,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                216
+              ],
+              "signature": "93,59,131,13"
+            },
+            {
+              "cell": 1,
+              "features": [
+                110,
+                77,
+                150,
+                33
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                217
+              ],
+              "signature": "110,77,150,33"
+            },
+            {
+              "cell": 2,
+              "features": [
+                134,
+                102,
+                176,
+                60
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                218
+              ],
+              "signature": "134,102,176,60"
+            },
+            {
+              "cell": 3,
+              "features": [
+                166,
+                135,
+                210,
+                95
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                219
+              ],
+              "signature": "166,135,210,95"
+            }
+          ],
+          "clusterSignature": "93,59,131,13|110,77,150,33|134,102,176,60|166,135,210,95",
+          "pass": 3,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p3-s2741189-u2-i54",
+          "taskIndex": 54,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                71,
+                23,
+                125,
+                245
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                220
+              ],
+              "signature": "71,23,125,245"
+            },
+            {
+              "cell": 1,
+              "features": [
+                88,
+                41,
+                144,
+                15
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                221
+              ],
+              "signature": "88,41,144,15"
+            },
+            {
+              "cell": 2,
+              "features": [
+                112,
+                66,
+                170,
+                42
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                222
+              ],
+              "signature": "112,66,170,42"
+            },
+            {
+              "cell": 3,
+              "features": [
+                144,
+                99,
+                204,
+                77
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                223
+              ],
+              "signature": "144,99,204,77"
+            }
+          ],
+          "clusterSignature": "71,23,125,245|88,41,144,15|112,66,170,42|144,99,204,77",
+          "pass": 3,
+          "seed": 2741189,
+          "taskId": "v04-four-cell-p3-s2741189-u3-i55",
+          "taskIndex": 55,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                3,
+                91,
+                129,
+                85
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                224
+              ],
+              "signature": "3,91,129,85"
+            },
+            {
+              "cell": 1,
+              "features": [
+                20,
+                109,
+                148,
+                105
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                225
+              ],
+              "signature": "20,109,148,105"
+            },
+            {
+              "cell": 2,
+              "features": [
+                44,
+                134,
+                174,
+                132
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                226
+              ],
+              "signature": "44,134,174,132"
+            },
+            {
+              "cell": 3,
+              "features": [
+                76,
+                167,
+                208,
+                167
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                227
+              ],
+              "signature": "76,167,208,167"
+            }
+          ],
+          "clusterSignature": "3,91,129,85|20,109,148,105|44,134,174,132|76,167,208,167",
+          "pass": 3,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p3-s2741207-u0-i56",
+          "taskIndex": 56,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                143,
+                205,
+                111,
+                87
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                228
+              ],
+              "signature": "143,205,111,87"
+            },
+            {
+              "cell": 1,
+              "features": [
+                160,
+                223,
+                130,
+                107
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                229
+              ],
+              "signature": "160,223,130,107"
+            },
+            {
+              "cell": 2,
+              "features": [
+                184,
+                248,
+                156,
+                134
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                230
+              ],
+              "signature": "184,248,156,134"
+            },
+            {
+              "cell": 3,
+              "features": [
+                216,
+                31,
+                190,
+                169
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                231
+              ],
+              "signature": "216,31,190,169"
+            }
+          ],
+          "clusterSignature": "143,205,111,87|160,223,130,107|184,248,156,134|216,31,190,169",
+          "pass": 3,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p3-s2741207-u1-i57",
+          "taskIndex": 57,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                7,
+                79,
+                125,
+                9
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                232
+              ],
+              "signature": "7,79,125,9"
+            },
+            {
+              "cell": 1,
+              "features": [
+                24,
+                97,
+                144,
+                29
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                233
+              ],
+              "signature": "24,97,144,29"
+            },
+            {
+              "cell": 2,
+              "features": [
+                48,
+                122,
+                170,
+                56
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                234
+              ],
+              "signature": "48,122,170,56"
+            },
+            {
+              "cell": 3,
+              "features": [
+                80,
+                155,
+                204,
+                91
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                235
+              ],
+              "signature": "80,155,204,91"
+            }
+          ],
+          "clusterSignature": "7,79,125,9|24,97,144,29|48,122,170,56|80,155,204,91",
+          "pass": 3,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p3-s2741207-u2-i58",
+          "taskIndex": 58,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                177,
+                161,
+                117,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                236
+              ],
+              "signature": "177,161,117,59"
+            },
+            {
+              "cell": 1,
+              "features": [
+                194,
+                179,
+                136,
+                79
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                237
+              ],
+              "signature": "194,179,136,79"
+            },
+            {
+              "cell": 2,
+              "features": [
+                218,
+                204,
+                162,
+                106
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                238
+              ],
+              "signature": "218,204,162,106"
+            },
+            {
+              "cell": 3,
+              "features": [
+                250,
+                237,
+                196,
+                141
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                239
+              ],
+              "signature": "250,237,196,141"
+            }
+          ],
+          "clusterSignature": "177,161,117,59|194,179,136,79|218,204,162,106|250,237,196,141",
+          "pass": 3,
+          "seed": 2741207,
+          "taskId": "v04-four-cell-p3-s2741207-u3-i59",
+          "taskIndex": 59,
+          "unique": 3
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                11,
+                67,
+                137,
+                39
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                240
+              ],
+              "signature": "11,67,137,39"
+            },
+            {
+              "cell": 1,
+              "features": [
+                28,
+                85,
+                156,
+                59
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                241
+              ],
+              "signature": "28,85,156,59"
+            },
+            {
+              "cell": 2,
+              "features": [
+                52,
+                110,
+                182,
+                86
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                242
+              ],
+              "signature": "52,110,182,86"
+            },
+            {
+              "cell": 3,
+              "features": [
+                84,
+                143,
+                216,
+                121
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                243
+              ],
+              "signature": "84,143,216,121"
+            }
+          ],
+          "clusterSignature": "11,67,137,39|28,85,156,59|52,110,182,86|84,143,216,121",
+          "pass": 3,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p3-s2741231-u0-i60",
+          "taskIndex": 60,
+          "unique": 0
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                209,
+                237,
+                59,
+                7
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                244
+              ],
+              "signature": "209,237,59,7"
+            },
+            {
+              "cell": 1,
+              "features": [
+                226,
+                5,
+                78,
+                27
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                245
+              ],
+              "signature": "226,5,78,27"
+            },
+            {
+              "cell": 2,
+              "features": [
+                250,
+                30,
+                104,
+                54
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                246
+              ],
+              "signature": "250,30,104,54"
+            },
+            {
+              "cell": 3,
+              "features": [
+                32,
+                63,
+                138,
+                89
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                247
+              ],
+              "signature": "32,63,138,89"
+            }
+          ],
+          "clusterSignature": "209,237,59,7|226,5,78,27|250,30,104,54|32,63,138,89",
+          "pass": 3,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p3-s2741231-u1-i61",
+          "taskIndex": 61,
+          "unique": 1
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                105,
+                31,
+                3,
+                133
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                248
+              ],
+              "signature": "105,31,3,133"
+            },
+            {
+              "cell": 1,
+              "features": [
+                122,
+                49,
+                22,
+                153
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                249
+              ],
+              "signature": "122,49,22,153"
+            },
+            {
+              "cell": 2,
+              "features": [
+                146,
+                74,
+                48,
+                180
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                250
+              ],
+              "signature": "146,74,48,180"
+            },
+            {
+              "cell": 3,
+              "features": [
+                178,
+                107,
+                82,
+                215
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                251
+              ],
+              "signature": "178,107,82,215"
+            }
+          ],
+          "clusterSignature": "105,31,3,133|122,49,22,153|146,74,48,180|178,107,82,215",
+          "pass": 3,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p3-s2741231-u2-i62",
+          "taskIndex": 62,
+          "unique": 2
+        },
+        {
+          "cells": [
+            {
+              "cell": 0,
+              "features": [
+                31,
+                95,
+                91,
+                243
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                252
+              ],
+              "signature": "31,95,91,243"
+            },
+            {
+              "cell": 1,
+              "features": [
+                48,
+                113,
+                110,
+                13
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                253
+              ],
+              "signature": "48,113,110,13"
+            },
+            {
+              "cell": 2,
+              "features": [
+                72,
+                138,
+                136,
+                40
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                254
+              ],
+              "signature": "72,138,136,40"
+            },
+            {
+              "cell": 3,
+              "features": [
+                104,
+                171,
+                170,
+                75
+              ],
+              "futureProbe": [
+                -1,
+                -1,
+                -1,
+                255
+              ],
+              "signature": "104,171,170,75"
+            }
+          ],
+          "clusterSignature": "31,95,91,243|48,113,110,13|72,138,136,40|104,171,170,75",
+          "pass": 3,
+          "seed": 2741231,
+          "taskId": "v04-four-cell-p3-s2741231-u3-i63",
+          "taskIndex": 63,
+          "unique": 3
+        }
+      ],
+      "uniques_per_seed": 4,
+      "vertices_per_cell": 4
+    }
+  ],
+  "communication_rule": "On a miss every cell emits its six local edge messages and then runs the frozen bond exchange. Each bonded edge contributes one send and one receive of a single residue. On a whole-cluster hit every cell exchanges nothing. There is no bus and no payload of four vertex words.",
+  "cost_rules": {
+    "avoided": "computationsAvoided counts cell compute operations the arm does not perform. On a verified whole-cluster memory hit it equals the full miss compute without face skipping: the V0 computeOps plus the received-residue fold. It does not include communication, memory, barrier, stub, or recovery. On an Arm G miss it equals the skipped face updates and does not include stub or recovery. On an Arm B miss and on every Baseline cell it is 0.",
+    "barrier_loop_ops_per_enabled_task": 46,
+    "bitexact_verify_ops": 5,
+    "hit_verify_ops": 7,
+    "leverage_g_vs_b": "leverageGvsB = armB.opsPerVerifiedOutcome / armG.opsPerVerifiedOutcome, with opsPerVerifiedOutcome = aggregate totalOps / verified cluster outcomes.",
+    "leverage_g_vs_baseline": "leverageGvsBaseline = baseline.opsPerVerifiedOutcome / armG.opsPerVerifiedOutcome, using the same aggregate totals.",
+    "payload_width": 1,
+    "probe_verify_ops": 2,
+    "produced_face_compare_ops": 4,
+    "receive_ledger": [
+      "read payload",
+      "mask residue",
+      "store received residue"
+    ],
+    "receive_ops_per_directed_message": 3,
+    "recovery_op_ledger": [
+      "read compressed total",
+      "F_012: subtract opposite vertex",
+      "F_012: mask residue",
+      "F_012: multiply residue by frozen FACE_STEPS",
+      "F_012: mask face",
+      "F_012: write face",
+      "F_013: subtract opposite vertex",
+      "F_013: mask residue",
+      "F_013: multiply residue by frozen FACE_STEPS",
+      "F_013: mask face",
+      "F_013: write face",
+      "F_023: subtract opposite vertex",
+      "F_023: mask residue",
+      "F_023: multiply residue by frozen FACE_STEPS",
+      "F_023: mask face",
+      "F_023: write face",
+      "F_123: subtract opposite vertex",
+      "F_123: mask residue",
+      "F_123: multiply residue by frozen FACE_STEPS",
+      "F_123: mask face",
+      "F_123: write face"
+    ],
+    "recovery_ops_per_memory_miss": 21,
+    "retrieve_ops": 5,
+    "scp_stub_ops_per_memory_miss": 12,
+    "send_ledger": [
+      "read endpoint 0",
+      "read endpoint 1",
+      "add endpoints",
+      "mask payload",
+      "confirm declared bond",
+      "write payload"
+    ],
+    "send_ops_per_directed_message": 6,
+    "skipped_face_ops_per_memory_miss": 72,
+    "store_ops": 11,
+    "stub_op_ledger": [
+      "read S0",
+      "read S1",
+      "read S2",
+      "read S3",
+      "emit header",
+      "add S0+S1",
+      "add S2+S3",
+      "add pair01+pair23",
+      "mask vertex-sum residue",
+      "write compressed total",
+      "read header",
+      "compare header to frozen face-sum code"
+    ],
+    "success_condition": "Multi-cell Arm G beats multi-cell Arm B on aggregate ops per verified cluster outcome, leverageGvsB = armB.opsPerVerifiedOutcome / armG.opsPerVerifiedOutcome > 1.0, in every cluster the run rule evaluates. Every cluster outcome is verified, recovery matches multi-cell Baseline bit for bit, every unverified probe is rejected, and every communication and recovery cost is inside totalOps. The displayed ratio is rounded to 12 decimal places. The comparison that decides the verdict is the integer test verified_G * totalOps_B > verified_B * totalOps_G.",
+    "total_ops": "A cell totalOps is vertexOps + faceOps + outcomeOps + localCommunicationOps + exchangeSendOps + exchangeReceiveOps + memoryStoreOps + memoryRetrieveOps + memoryVerifyOps + scpStubOps + recoveryOps. outcomeOps includes the local outcome fold and the received-residue fold. exchangeSendOps and exchangeReceiveOps are the bond ledgers. local edge messages stay in localCommunicationOps and are not added a second time. The BarrierNode cost is not inside the cell total. Aggregate totalOps is the sum of the cell totals plus barrierLoopOps counted once per cluster task. A hit adds no vertex, face, outcome, edge, exchange, stub, or recovery operations.",
+    "verdict_rule": "INSUFFICIENT_EVIDENCE when Baseline, Arm B, or Arm G is missing, a verified-outcome count is not positive, a totalOps value is not positive, or a ratio is not finite. Otherwise the cluster is MET when the integer leverage test is true and Baseline, Arm B, and Arm G each verify every cluster task, match Baseline bit for bit, and reject every unverified probe. A cluster is NOT MET when that test fails. The overall verdict follows CLUSTER_RUN_RULE."
+  },
+  "coupling_rule": "Arm B never calls the 4D-SCP stub and never skips a face update. Arm G calls the explicitly labeled 4D-SCP STUB only on a memory miss, once per cell, using that cell's vertex residues. The stub skips that cell's four face updates and recovery reconstructs those faces. Neighbor exchange does not feed the face update. On a hit, stub operations and recovery operations are zero.",
+  "energy_estimates": "not measured — needs real board",
+  "exchange_order": "Bonds run in the frozen list order. Within a bond the lower cell index sends first and the higher cell index receives; then the higher cell index sends and the lower cell index receives. A received residue is not forwarded in the same task. Received residues are folded into the receiver's outcome after the local outcome fold, in the order received.",
+  "feature_biases": [
+    0,
+    17,
+    41,
+    73
+  ],
+  "format": "virtual-silicon-v0.4-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    2741111,
+    2741123,
+    2741147,
+    2741161,
+    2741177,
+    2741189,
+    2741207,
+    2741231
+  ],
+  "hit_rule": "On a memory hit, Arm G performs zero 4D-SCP stub operations and zero recovery operations. It does not encode a compressed form and it does not reconstruct faces. It reuses the stored vertex state and the stored outcome through the same V0 causal verified memory as Arm B. Reused tasks perform zero vertex updates, zero face updates, zero edge messages, and zero outcome folds. The V0 record does not hold faces.",
+  "level4_writes": false,
+  "memory_rule": "Each cell has its own V0 causal verified memory. A cell does not read another cell's memory. The record holds that cell's four vertex integers and its outcome, including received residues folded into that outcome. It does not hold faces. A record is written only after the cell matches Baseline on vertex state and outcome and the unverified probe was rejected. Baseline does not store and does not reuse. Hits are taken only when every cell in the cluster task hits.",
+  "milestone": "V0.4",
+  "passes": 4,
+  "payload_format": "One residue, (S_u + S_v) mod 65536, where (u, v) are the two endpoints of the sending cell's bonded edge. The other two vertex words are not in the payload. The receiver adds that residue into its outcome. It does not solve for the sender's vertex state.",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "3611cdab209af8696fd2f710cdd2293172055b58898be45b3171970d4b9faafc",
+  "recovery_rule": "On a memory miss, after the four vertex updates and before the outcome fold, Arm G skips every face update. The skipped faces are face 0 on vertices (0, 1, 2) opposite vertex 3, face 1 on vertices (0, 1, 3) opposite vertex 2, face 2 on vertices (0, 2, 3) opposite vertex 1, and face 3 on vertices (1, 2, 3) opposite vertex 0. The reference face update sets an accumulator to 0 and, for FACE_STEPS = 4, replaces it with (accumulator + S_i + S_j + S_k) mod 65536. That result equals (4 * (S_i + S_j + S_k)) mod 65536. The 4D-SCP STUB reads S0, S1, S2, and S3, emits header 1, adds S0+S1, adds S2+S3, adds those pair sums, masks the sum with 65535, and writes that residue as T. It then reads the header and compares it to 1. The compressed form is (header, T). Recovery reads T once. For each skipped face, with opposite vertex v, it subtracts S_v from T, masks with 65535, multiplies by the frozen FACE_STEPS value 4, masks with 65535, and writes the face. Because S_i + S_j + S_k is congruent to T - S_v modulo 65536, the written face equals the skipped update bit for bit. Vertex updates, the six edge messages, and the outcome fold still run. Their operation counts are unchanged.",
+  "reserved_seed_rule": "A fresh seed is rejected when it is 9 or 13, when it appears as a seed field in an earlier fixture, or when its decimal digits occur anywhere under fixtures/ or scripts/ outside this pre-registration and its result fixture. Those earlier integers are not copied into this document.",
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "same_recovery_rule_as_v0_2_and_v0_3": true,
+  "scope": {
+    "all_to_all": false,
+    "horizontal_expansion": false,
+    "mechanism": "V0.2/V0.3 face-sum skip-and-recovery inside each cell, with messages only on declared edges",
+    "new_architectural_tiers": false,
+    "new_cell_types": false,
+    "new_memory_systems": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "applied_on": "per-cell memory misses only",
+    "compression_bytes_claimed": false,
+    "encoded_integers": 2,
+    "header": 1,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "memory_hit_recovery_ops": 0,
+    "memory_hit_stub_ops": 0,
+    "raw_face_integers": 4,
+    "wired_to_production": false
+  },
+  "skipped_face_updates": [
+    {
+      "face": 0,
+      "name": "F_012",
+      "opposite": 3,
+      "vertices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "face": 1,
+      "name": "F_013",
+      "opposite": 2,
+      "vertices": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "face": 2,
+      "name": "F_023",
+      "opposite": 1,
+      "vertices": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "face": 3,
+      "name": "F_123",
+      "opposite": 0,
+      "vertices": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "uniques_per_seed": 4
+}

@@ -1,0 +1,458 @@
+/**
+ * TEST ONLY. Virtual Silicon V0.4 multi-cell edge interaction.
+ * Run: npm run check:virtual-silicon-v0.4
+ */
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { reservedSeeds, FRESH_SEEDS as BARRIER_FRESH_SEEDS } from "../src/lib/capability/engine/barrier-node-suite";
+import { FRESH_SEEDS as SUPERLINEAR_FRESH_SEEDS } from "../src/lib/capability/engine/superlinear-leverage";
+import { sha256Text, stableJson } from "../src/lib/capability/engine/hash";
+import { FRESH_SEEDS as ADAPTIVE_V2_FRESH_SEEDS } from "../src/lib/capability/engine/tetrahedral/adaptive-v2";
+import { FRESH_SEEDS as ADAPTIVE_V4_FRESH_SEEDS } from "../src/lib/capability/engine/tetrahedral/adaptive-v4-suite";
+import { FRESH_SEEDS as REGIME_FRESH_SEEDS } from "../src/lib/capability/engine/tetrahedral/regime-suite";
+import { FRESH_SEEDS as V0_FRESH_SEEDS } from "../src/lib/capability/engine/virtual-silicon/suite";
+import { FRESH_SEEDS as V01_FRESH_SEEDS } from "../src/lib/capability/engine/virtual-silicon/suite-v01";
+import { FRESH_SEEDS as V02_FRESH_SEEDS } from "../src/lib/capability/engine/virtual-silicon/suite-v02";
+import { FRESH_SEEDS as V03_FRESH_SEEDS } from "../src/lib/capability/engine/virtual-silicon/suite-v03";
+import {
+  FOUR_CELL,
+  PAYLOAD_WIDTH,
+  TWO_CELL,
+  assertClusters,
+  degreeOf,
+  edgePayload,
+  internalEdges,
+} from "../src/lib/capability/engine/virtual-silicon/cluster-v04";
+import {
+  V04_CHECK_COMMAND,
+  V04_FIXTURE_PATH,
+  V04_PREREG_PATH,
+  V04_REPLAY_COMMAND,
+  buildVirtualSiliconV04Fixture,
+  preregistrationBody,
+} from "../src/lib/capability/engine/virtual-silicon/benchmark-v04";
+import { SCP_STUB_LABEL } from "../src/lib/capability/engine/virtual-silicon/skip-recovery";
+import { FRESH_SEEDS, buildVirtualSiliconV04Tasks } from "../src/lib/capability/engine/virtual-silicon/suite-v04";
+
+const BODY_SHA256 = "ed0e18b59c4a836d3cbdd640cef3d4d31c64d60f80ddab5c38a412e0a51784c1";
+const FILE_SHA256 = "bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5";
+const PREREGISTRATION_SHA256 = "3611cdab209af8696fd2f710cdd2293172055b58898be45b3171970d4b9faafc";
+const PREREGISTRATION_FILE_SHA256 = "74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8";
+
+const root = resolve(join(import.meta.dirname, ".."));
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+
+let n = 0;
+let failed = false;
+function check(name: string, cond: boolean, detail = ""): void {
+  n += 1;
+  console.log(`${cond ? "ok  " : "FAIL"} ${name}${!cond && detail ? `\n     ${detail}` : ""}`);
+  if (!cond) failed = true;
+}
+
+const built = buildVirtualSiliconV04Fixture();
+const again = buildVirtualSiliconV04Fixture();
+const fixtureText = read(V04_FIXTURE_PATH);
+const preregText = read(V04_PREREG_PATH);
+check("replay is deterministic", built.text === again.text && built.hash === again.hash && built.preregHash === again.preregHash);
+check("committed fixture and preregistration match the replay", fixtureText === built.text && preregText === built.preregText);
+check("body, file, and preregistration hashes are the committed values",
+  built.hash === BODY_SHA256
+  && sha(fixtureText) === FILE_SHA256
+  && built.fileSha256 === FILE_SHA256
+  && built.preregHash === PREREGISTRATION_SHA256
+  && sha(preregText) === PREREGISTRATION_FILE_SHA256
+  && sha256Text(preregText) === PREREGISTRATION_FILE_SHA256);
+
+const prereg = JSON.parse(preregText) as {
+  preregistrationHash: string;
+  results_forbidden_in_this_file: boolean;
+  fresh_seeds: number[];
+  all_to_all_rule: string;
+  clusters: Array<{ id: string; all_to_all: boolean; shared_bus: boolean; bond_count: number; tasks: Array<{ outcome?: number }> }>;
+};
+const preregBody = JSON.parse(preregText) as Record<string, unknown>;
+delete preregBody.preregistrationHash;
+check("preregistration hash was sealed before measured results",
+  sha256Text(stableJson(preregBody)) === PREREGISTRATION_SHA256
+  && prereg.preregistrationHash === PREREGISTRATION_SHA256
+  && stableJson(preregBody) === stableJson(preregistrationBody(buildVirtualSiliconV04Tasks()))
+  && prereg.results_forbidden_in_this_file === true
+  && !("totalOps" in prereg)
+  && !("leverageGvsB" in prereg)
+  && !("verdict" in prereg)
+  && prereg.clusters.every((cluster) => cluster.tasks.every((task) => task.outcome === undefined)));
+
+type Ops = {
+  totalOps: number;
+  opsPerVerifiedOutcome: number;
+  verifiedOutcomes: number;
+  verifiedRatio: string;
+  computeOps: number;
+  communicationOps: number;
+  localCommunicationOps: number;
+  exchangeSendOps: number;
+  exchangeReceiveOps: number;
+  memoryStoreOps: number;
+  memoryRetrieveOps: number;
+  memoryVerifyOps: number;
+  barrierLoopOps: number;
+  scpStubOps: number;
+  recoveryOps: number;
+  computationsAvoided: number;
+  edgeMessages: number;
+  interCellMessages: number;
+  communicationShareOfTotalOps: number;
+  bitExactMatches: number;
+  faceMismatches: number;
+  probesRejected: number;
+  totalCells: number;
+  faceOps: number;
+  cell?: number;
+};
+type Arm = { id: string; aggregate: Ops; perCell: Ops[] };
+type Cluster = {
+  id: string;
+  ran: boolean;
+  verdict: string;
+  tasks: number;
+  leverageGvsB: number;
+  g_beats_b: boolean;
+  arms: Arm[];
+};
+const fixture = JSON.parse(fixtureText) as {
+  verdict: string;
+  failing_clusters: string[];
+  insufficient_clusters: string[];
+  power: string;
+  preregistrationHash: string;
+  physical_chip_claim: boolean;
+  rtl_generated: boolean;
+  fresh_seeds: number[];
+  acquisition_gate: { line: string; met: number; of: number };
+  scp_stub: { label: string; is_rtl_hardware: boolean };
+  scope: { all_to_all: boolean; shared_bus: boolean; new_memory_systems: boolean; horizontal_expansion: boolean };
+  clusters: Cluster[];
+  rows: Record<string, { baseline: Row[]; B: Row[]; G: Row[] }>;
+  replay: { command: string; check: string };
+};
+type Row = { bitExact: boolean; probeRejected: boolean; reused: boolean; scpStubOps: number; recoveryOps: number; faceOps: number; faceMismatch: boolean };
+
+check("overall verdict follows the evaluated clusters",
+  fixture.verdict === "MET"
+  && fixture.failing_clusters.length === 0
+  && fixture.insufficient_clusters.length === 0
+  && fixture.clusters.length === 2
+  && fixture.clusters.every((cluster) => cluster.ran && cluster.verdict === "MET" && cluster.g_beats_b)
+  && fixture.preregistrationHash === PREREGISTRATION_SHA256
+  && fixture.power === "needs real board"
+  && fixture.physical_chip_claim === false
+  && fixture.rtl_generated === false
+  && fixture.acquisition_gate.line === "LOCKED, 0 of 5"
+  && fixture.acquisition_gate.met === 0
+  && fixture.acquisition_gate.of === 5
+  && fixture.scp_stub.label === SCP_STUB_LABEL
+  && fixture.scp_stub.is_rtl_hardware === false
+  && fixture.scope.all_to_all === false
+  && fixture.scope.shared_bus === false
+  && fixture.scope.new_memory_systems === false
+  && fixture.scope.horizontal_expansion === false
+  && fixture.replay.command === V04_REPLAY_COMMAND
+  && fixture.replay.check === V04_CHECK_COMMAND
+  && fixture.fresh_seeds.join(",") === [...FRESH_SEEDS].join(","));
+
+assertClusters();
+check("two-cell bonds each of the six edges and adds no seventh channel",
+  TWO_CELL.cells === 2
+  && TWO_CELL.bonds.length === 6
+  && TWO_CELL.bonds.every((bond, index) => bond.a === 0 && bond.b === 1 && bond.aEdge === index && bond.bEdge === index)
+  && degreeOf(TWO_CELL, 0) === 6
+  && degreeOf(TWO_CELL, 1) === 6
+  && internalEdges(TWO_CELL, 0).length === 0
+  && internalEdges(TWO_CELL, 1).length === 0);
+check("four-cell bonds are the six tetrahedron edges and each cell keeps three edges internal",
+  FOUR_CELL.cells === 4
+  && FOUR_CELL.bonds.length === 6
+  && FOUR_CELL.bonds.map((bond) => `${bond.a}-${bond.b}`).join(",") === "0-1,0-2,0-3,1-2,1-3,2-3"
+  && [0, 1, 2, 3].every((cell) => degreeOf(FOUR_CELL, cell) === 3 && internalEdges(FOUR_CELL, cell).join(",") === "3,4,5"));
+const edgeLocal = edgePayload([10, 20, 30, 40], 0);
+check("payload is one edge residue and ignores vertices outside that edge",
+  PAYLOAD_WIDTH === 1
+  && edgeLocal === ((10 + 20) & 65535)
+  && edgeLocal === edgePayload([10, 20, 99, 40], 0)
+  && edgeLocal !== edgePayload([11, 20, 30, 40], 0));
+check("preregistration records the same bond counts and rejects all-to-all",
+  prereg.clusters[0]?.id === "two-cell"
+  && prereg.clusters[0]?.bond_count === 6
+  && prereg.clusters[1]?.id === "four-cell"
+  && prereg.clusters[1]?.bond_count === 6
+  && prereg.clusters.every((cluster) => cluster.all_to_all === false && cluster.shared_bus === false));
+
+const clusterSource = read("src/lib/capability/engine/virtual-silicon/cluster-v04.ts");
+const benchmarkSource = read("src/lib/capability/engine/virtual-silicon/benchmark-v04.ts");
+check("exchange iterates the bond list and builds one memory per cell",
+  clusterSource.includes("for (const bond of bonds)")
+  && !clusterSource.includes("allToAll: true")
+  && benchmarkSource.includes("Array.from({ length: cluster.cells }, () => new CausalVerifiedMemory())")
+  && !benchmarkSource.includes("tetrahedral/cluster")
+  && !benchmarkSource.includes("lib/level4")
+  && !benchmarkSource.includes("hw/scp4d"));
+
+let exactOk = true;
+let accountedOk = true;
+const component = read("src/components/capability/VirtualSiliconProposal.tsx");
+for (const cluster of fixture.clusters) {
+  const baseline = cluster.arms.find((arm) => arm.id === "baseline");
+  const armB = cluster.arms.find((arm) => arm.id === "B");
+  const armG = cluster.arms.find((arm) => arm.id === "G");
+  if (!baseline || !armB || !armG) {
+    exactOk = false;
+    accountedOk = false;
+    continue;
+  }
+  const beats = armG.aggregate.verifiedOutcomes * armB.aggregate.totalOps > armB.aggregate.verifiedOutcomes * armG.aggregate.totalOps;
+  if (!beats || cluster.leverageGvsB <= 1 || !component.includes(`leverageGvsB: "${cluster.leverageGvsB}"`)) exactOk = false;
+  for (const arm of [baseline, armB, armG]) {
+    const parts = arm.aggregate.computeOps
+      + arm.aggregate.communicationOps
+      + arm.aggregate.memoryStoreOps
+      + arm.aggregate.memoryRetrieveOps
+      + arm.aggregate.memoryVerifyOps
+      + arm.aggregate.barrierLoopOps
+      + arm.aggregate.scpStubOps
+      + arm.aggregate.recoveryOps;
+    const commParts = arm.aggregate.localCommunicationOps + arm.aggregate.exchangeSendOps + arm.aggregate.exchangeReceiveOps;
+    const cellSum = arm.perCell.reduce((total, cell) => total + cell.totalOps, 0);
+    if (parts !== arm.aggregate.totalOps || commParts !== arm.aggregate.communicationOps || cellSum + arm.aggregate.barrierLoopOps !== arm.aggregate.totalOps) {
+      accountedOk = false;
+    }
+    if (
+      arm.aggregate.verifiedOutcomes !== cluster.tasks
+      || arm.aggregate.bitExactMatches !== arm.aggregate.totalCells
+      || arm.aggregate.probesRejected !== arm.aggregate.totalCells
+      || arm.aggregate.faceMismatches !== 0
+      || arm.aggregate.verifiedRatio !== `${cluster.tasks}/${cluster.tasks}`
+    ) {
+      exactOk = false;
+    }
+    const literals = [
+      `totalOps: "${arm.aggregate.totalOps}"`,
+      `per: "${arm.aggregate.opsPerVerifiedOutcome}"`,
+      `edges: "${arm.aggregate.edgeMessages}"`,
+      `inter: "${arm.aggregate.interCellMessages}"`,
+      `comm: "${arm.aggregate.communicationOps}"`,
+      `share: "${arm.aggregate.communicationShareOfTotalOps}"`,
+      `avoided: "${arm.aggregate.computationsAvoided}"`,
+      `stub: "${arm.aggregate.scpStubOps}"`,
+      `recovery: "${arm.aggregate.recoveryOps}"`,
+      `barrier: "${arm.aggregate.barrierLoopOps}"`,
+    ];
+    if (literals.some((literal) => !component.includes(literal))) exactOk = false;
+    for (const cell of arm.perCell) {
+      const cellLiterals = [
+        `totalOps: "${cell.totalOps}"`,
+        `per: "${cell.opsPerVerifiedOutcome}"`,
+        `edges: "${cell.edgeMessages}"`,
+        `inter: "${cell.interCellMessages}"`,
+        `comm: "${cell.communicationOps}"`,
+        `share: "${cell.communicationShareOfTotalOps}"`,
+      ];
+      const present = cellLiterals.every((literal) => component.includes(literal));
+      const repeated = component.split(`totalOps: "${cell.totalOps}"`).length - 1 >= cluster.arms[0]!.perCell.length;
+      if (!present || !repeated) exactOk = false;
+    }
+  }
+  if (armG.aggregate.faceOps !== 0 || armB.aggregate.scpStubOps !== 0 || armB.aggregate.recoveryOps !== 0 || baseline.aggregate.scpStubOps !== 0) {
+    exactOk = false;
+  }
+  const rows = fixture.rows[cluster.id];
+  if (!rows) exactOk = false;
+  else {
+    for (const row of [...rows.baseline, ...rows.B, ...rows.G]) {
+      if (!row.bitExact || !row.probeRejected || row.faceMismatch) exactOk = false;
+    }
+    if (rows.G.some((row) => row.reused && (row.scpStubOps !== 0 || row.recoveryOps !== 0 || row.faceOps !== 0))) exactOk = false;
+    if (rows.G.some((row) => !row.reused && row.faceOps !== 0)) exactOk = false;
+    if (rows.B.some((row) => row.scpStubOps !== 0 || row.recoveryOps !== 0)) exactOk = false;
+  }
+}
+check("every evaluated cluster is bit-exact, fully verified, and rejects every probe", exactOk);
+check("every communication, barrier, stub, and recovery cost is inside totalOps", accountedOk);
+
+const priorSeeds = new Set<number>([
+  ...reservedSeeds(),
+  ...V0_FRESH_SEEDS,
+  ...V01_FRESH_SEEDS,
+  ...V02_FRESH_SEEDS,
+  ...V03_FRESH_SEEDS,
+  ...BARRIER_FRESH_SEEDS,
+  ...ADAPTIVE_V2_FRESH_SEEDS,
+  ...ADAPTIVE_V4_FRESH_SEEDS,
+  ...REGIME_FRESH_SEEDS,
+  ...SUPERLINEAR_FRESH_SEEDS,
+  9,
+  13,
+]);
+function collectSeeds(value: unknown, key: string, into: Set<number>): void {
+  if (Array.isArray(value)) {
+    for (const item of value) collectSeeds(item, key, into);
+    return;
+  }
+  if (value !== null && typeof value === "object") {
+    for (const [childKey, child] of Object.entries(value as Record<string, unknown>)) {
+      collectSeeds(child, /seed/i.test(childKey) ? childKey : key, into);
+    }
+    return;
+  }
+  if (key && /seed/i.test(key) && Number.isInteger(value)) into.add(value as number);
+}
+const fixtureDir = join(root, "fixtures/capability");
+for (const name of readdirSync(fixtureDir)) {
+  if (!name.endsWith(".json") || name.startsWith("virtual-silicon-v0.4")) continue;
+  collectSeeds(JSON.parse(read(`fixtures/capability/${name}`)), "", priorSeeds);
+}
+check("fresh seeds are disjoint from reserved seeds and earlier fixture seed fields",
+  FRESH_SEEDS.length === 8
+  && new Set(FRESH_SEEDS).size === 8
+  && FRESH_SEEDS.every((seed) => !priorSeeds.has(seed)));
+
+function walk(rel: string): string[] {
+  const abs = join(root, rel);
+  if (!existsSync(abs) || !statSync(abs).isDirectory()) return existsSync(abs) ? [rel] : [];
+  const out: string[] = [];
+  for (const name of readdirSync(abs)) {
+    if (name === "node_modules" || name === ".git") continue;
+    const child = `${rel}/${name}`;
+    if (statSync(join(root, child)).isDirectory()) out.push(...walk(child));
+    else out.push(child);
+  }
+  return out;
+}
+const seedAllow = new Set([
+  "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+  "src/components/capability/VirtualSiliconProposal.tsx",
+  V04_FIXTURE_PATH,
+  V04_PREREG_PATH,
+]);
+const seedHits: string[] = [];
+for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src"), ...walk("hw")]) {
+  if (seedAllow.has(rel)) continue;
+  if (!/\.(ts|tsx|js|jsx|json|md|v|txt)$/.test(rel)) continue;
+  const text = read(rel);
+  for (const seed of FRESH_SEEDS) {
+    if (text.includes(String(seed))) seedHits.push(`${rel} contains ${seed}`);
+  }
+}
+check("fresh seeds have no prior occurrence outside the V0.4 schedule", seedHits.length === 0, seedHits.slice(0, 8).join(", "));
+
+const changed = new Set<string>();
+const diff = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: root, encoding: "utf8" });
+const untracked = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" });
+for (const line of `${diff}\n${untracked}`.split("\n")) {
+  const rel = line.trim();
+  if (rel) changed.add(rel);
+}
+const allow = new Set([
+  "package.json",
+  "README.md",
+  "src/app/workbench/virtual-silicon/page.tsx",
+  "src/components/capability/VirtualSiliconProposal.tsx",
+  "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+  "scripts/virtual-silicon-v0.4-benchmark.ts",
+  "scripts/check-virtual-silicon-v0.4.ts",
+  V04_FIXTURE_PATH,
+  V04_PREREG_PATH,
+]);
+const unexpected = [...changed].filter((rel) => !allow.has(rel));
+check("the diff stays inside the V0.4 files", unexpected.length === 0, unexpected.join(", "));
+const frozen = [...changed].filter((rel) => (
+  rel.startsWith("src/lib/level4/")
+  || rel.startsWith("hw/scp4d/")
+  || rel === "fixtures/capability/virtual-silicon-v0.json"
+  || rel === "fixtures/capability/virtual-silicon-v0-prereg.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.1.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.1-prereg.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.2.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.2-prereg.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.3.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.3-prereg.json"
+  || rel === "fixtures/capability/virtual-silicon-v0.3-rtl.json"
+  || rel === "src/lib/capability/engine/virtual-silicon/cell.ts"
+  || rel === "src/lib/capability/engine/virtual-silicon/memory.ts"
+  || rel === "src/lib/capability/engine/virtual-silicon/skip-recovery.ts"
+));
+check("Level 4, production RTL, and V0 through V0.3 fixtures are untouched", frozen.length === 0, frozen.join(", "));
+
+const importEngine = /from\s+["'][^"']*virtual-silicon|import\s*\(\s*["'][^"']*virtual-silicon|require\s*\(\s*["'][^"']*virtual-silicon/;
+const routeFile = /\/(page|route)\.(tsx|ts|jsx|js)$/;
+const importers: string[] = [];
+for (const rel of [...walk("src/app").filter((item) => routeFile.test(item)), ...walk("src/lib/level4")]) {
+  if (rel === "src/app/workbench/virtual-silicon/page.tsx") continue;
+  if (importEngine.test(read(rel))) importers.push(rel);
+}
+check("no production route or Level 4 file imports the virtual-silicon engine", importers.length === 0, importers.join(", "));
+
+const page = read("src/app/workbench/virtual-silicon/page.tsx");
+check("workbench shows the V0.4 comparison, hashes, and replay command",
+  component.includes("V0.4 — Multi-cell Edge Interaction")
+  && component.includes(`const V04_VERDICT: V04Verdict = "${fixture.verdict}"`)
+  && component.includes("data-v04-verdict={verdict}")
+  && component.includes("4D-SCP STUB")
+  && component.includes("not the RTL 4D-SCP hardware")
+  && component.includes("No all-to-all channel")
+  && component.includes("V - E + F = 2")
+  && component.includes("Failing clusters: none")
+  && component.includes(PREREGISTRATION_SHA256)
+  && component.includes(PREREGISTRATION_FILE_SHA256)
+  && component.includes(BODY_SHA256)
+  && component.includes(FILE_SHA256)
+  && component.includes(V04_REPLAY_COMMAND)
+  && component.includes([...FRESH_SEEDS].join(", "))
+  && component.includes("LOCKED, 0 of 5")
+  && component.includes("needs real board")
+  && page.includes('href="#v04-multicell"')
+  && page.includes("PROPOSED / NOT YET IMPLEMENTED")
+  && page.includes("IMPLEMENTED — SOFTWARE SIMULATION")
+  && ["V1", "V2", "V3", "V4"].every((id) => {
+    const start = component.indexOf(`id: "${id}"`);
+    const next = id === "V4" ? component.indexOf("const CONFIGURATIONS", start) : component.indexOf(`id: "V${Number(id.slice(1)) + 1}"`, start + 4);
+    const block = start >= 0 && next > start ? component.slice(start, next) : "";
+    return block.includes('status: "PROPOSED"') && !block.includes("IMPLEMENTED");
+  }));
+
+const tierWord = new RegExp(`\\b${String.fromCharCode(76, 97, 121, 101, 114)}\\b`, "i");
+const surfaces = [
+  "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+  "scripts/virtual-silicon-v0.4-benchmark.ts",
+  "scripts/check-virtual-silicon-v0.4.ts",
+  "src/components/capability/VirtualSiliconProposal.tsx",
+  "src/app/workbench/virtual-silicon/page.tsx",
+  "README.md",
+  V04_FIXTURE_PATH,
+  V04_PREREG_PATH,
+];
+const tierHits: string[] = [];
+for (const rel of surfaces) {
+  read(rel).split("\n").forEach((line, index) => {
+    if (tierWord.test(line)) tierHits.push(`${rel}:${index + 1}`);
+  });
+}
+check("forbidden tier word is absent from the V0.4 surfaces", tierHits.length === 0, tierHits.join(", "));
+
+const pkg = JSON.parse(read("package.json")) as { scripts?: Record<string, string> };
+check("package scripts are wired",
+  pkg.scripts?.[V04_REPLAY_COMMAND.replace("npm run ", "")] === "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/virtual-silicon-v0.4-benchmark.ts"
+  && pkg.scripts?.[V04_CHECK_COMMAND.replace("npm run ", "")] === "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-virtual-silicon-v0.4.ts");
+
+if (failed) {
+  console.log(`FAIL check-virtual-silicon-v0.4 (${n} checks)`);
+  process.exit(1);
+}
+console.log(`PASS check-virtual-silicon-v0.4 (${n} checks)`);
