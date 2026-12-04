@@ -18,6 +18,35 @@ V0.8 is an integration and conformance experiment. It is not a claim of a faster
 4. The existing Level 3 engine is related architectural work, but it is not automatically a V0.8 result. It has different types, workload allocation, evidence flow, and accounting. V0.8 must not relabel or silently reuse its results as proof of Virtual Silicon interface conformance.
 5. The existing V0.7 source, preregistration, fixture, benchmark, and checker are immutable baselines for this experiment. Do not edit them to make V0.8 pass.
 
+## Critical interface gap discovered during implementation review
+
+The existing V0.7 interface is **not yet recursively composable**. This is a hard implementation blocker:
+
+- `TetrahedralUnit.level` and `CommittedView.level` are restricted to `0 | 1`.
+- `Level1Cluster.fold()` intentionally throws because V0.7 has no Level 2 parent.
+- `Level1Cluster.accept()` collects external residues after commit, but no supported parent-fold lifecycle consumes them.
+- The separate `TetrahedralLevel3Cluster` is a geometry/message-routing assembly built from a distinct `TetrahedralCluster` type. It is not an adapter for the V0.7 Virtual Silicon unit contract.
+
+Do not instantiate four V0.7 `Level1Cluster` objects and claim that this alone produces a functioning recursive V0.8 parent. That would fail the lifecycle contract or bypass it.
+
+### Required V0.8 design decision
+
+Implement a **new, versioned recursive contract alongside V0.7**. It must explicitly define:
+
+1. A recursive committed view with a numeric hierarchy depth (or discriminated versioned level), rather than widening the V0.7 type in place.
+2. A parent-facing lifecycle in which a child accepts declared parent residues and produces a verified folded/committed result exactly once.
+3. A clear distinction between the child's internal bond fold and the fold of residues delivered by its parent. The lifecycle must not silently fold twice or erase the child's own outcome.
+4. A V0.7 Level 0 adapter, if reused, limited to its existing public interface and with no private-state reads.
+5. A V0.8 Level 1 implementation/adapter that genuinely supports the new parent-facing lifecycle. Do not use the V0.7 Level 1 class as a recursive child until that capability exists.
+6. A Level 2 parent that composes four V0.8 Level 1 children through the recursive contract, seals each child to that contract, and exposes only its own committed public view.
+7. Tests proving the old V0.7 Level 1 `fold()` remains unsupported and unchanged, while the new V0.8 child lifecycle works.
+
+Pure arithmetic and topology helpers may be shared, but the V0.7 benchmark accounting must not be duplicated or silently reinterpreted. Any shared helper must preserve the frozen V0.7 results.
+
+### Integration with the separate Level 3 engine
+
+Treat `src/lib/capability/engine/tetrahedral/level3.ts` as a separate geometry and nested-message-routing experiment. Its parent routes messages into child cluster inboxes; those messages are deliberately not forwarded to grandchildren. V0.8 may compare or document that topology, but must not claim it demonstrates recursive V0.7 computation. An adapter can be considered only after both engines have an explicit common contract and independent conformance tests.
+
 ## Proposed V0.8 architecture
 
 Compose four Level 1 Virtual Silicon units beneath one Level 2 parent:
