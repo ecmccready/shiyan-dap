@@ -301,6 +301,20 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.9.ts",
   "fixtures/capability/virtual-silicon-v0.9.json",
   "fixtures/capability/virtual-silicon-v0.9-prereg.json",
+  "fixtures/capability/virtual-silicon-v1.0.json",
+  "fixtures/capability/virtual-silicon-v1.0-prereg.json",
+  "scripts/virtual-silicon-v1.0-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.0.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/persistent-memory-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/hierarchy-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/closed-form-v10.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v10.ts",
+  "src/components/capability/VirtualSiliconV10Section.tsx",
+  "src/components/capability/VirtualSiliconEvidenceEntry.tsx",
+  "src/app/workbench/acceptance/page.tsx",
+  "src/app/workbench/compute-proof/page.tsx",
+  "src/app/workbench/pilot/page.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.8 files and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));

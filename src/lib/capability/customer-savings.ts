@@ -78,6 +78,23 @@ export type MeasuredComparison = {
   statement: string;
 };
 
+/** V1.0 measured comparison. Every number is a recorded fixture field read through the frozen V1.0 field map. */
+export type MeasuredComparisonV10 = {
+  milestone: "V1.0";
+  verdict: string;
+  fixturePath: string;
+  label: typeof PROXY_LABEL;
+  opsPerVerifiedOutcome: { flat: number; flatClosedForm: number; v09: number; v10: number };
+  proxyCostPerVerifiedOutcome: { flat: number; flatClosedForm: number; v09: number; v10: number };
+  opsReductionVsV09: number;
+  proxyReductionVsV09: number;
+  opsReductionVsFlat: number;
+  proxyReductionVsFlat: number;
+  savingBaselines: string[];
+  noSavingBaselines: string[];
+  statement: string;
+};
+
 export type HardwarePerformance = {
   label: typeof PNR_LABEL;
   disclosure: string;
@@ -97,6 +114,7 @@ export type CustomerSavingsReport = {
   omitted: OmittedMilestone[];
   unmapped: UnmappedMilestone[];
   measured: MeasuredComparison[];
+  measuredV10: MeasuredComparisonV10[];
   hardware: HardwarePerformance;
   power: "needs real board";
   proxyLabel: typeof PROXY_LABEL;
@@ -443,6 +461,71 @@ function readMeasured(): MeasuredComparison[] {
   }
 }
 
+const V10_PATH = "fixtures/capability/virtual-silicon-v1.0.json";
+const V10_BASELINES = new Set(["flat", "flat-closed-form", "hierarchical-v0.9"]);
+
+function baselineList(value: unknown): string[] | null {
+  if (!Array.isArray(value) || !value.every((item) => typeof item === "string" && V10_BASELINES.has(item))) return null;
+  return [...value] as string[];
+}
+
+/**
+ * Frozen V1.0 field map. Reads only recorded commercialization fields of the V1.0 fixture.
+ * Returns null when any field is missing or the proxy label differs. It does not throw.
+ * A baseline is listed as a saving only when the fixture records a strictly lower proxy cost against it.
+ */
+export function mapV10(fixture: Record<string, unknown>, fixturePath: string): MeasuredComparisonV10 | null {
+  try {
+    if (!isRecord(fixture) || fixture.milestone !== "V1.0") return null;
+    const verdict = str(fixture, "verdict");
+    const money = fixture.commercialization;
+    if (!isRecord(money) || money.label !== PROXY_LABEL) return null;
+    const ops = money.ops_per_verified_outcome;
+    if (!isRecord(ops)) return null;
+    const savingBaselines = baselineList(money.saving_baselines);
+    const noSavingBaselines = baselineList(money.no_saving_baselines);
+    if (!savingBaselines || !noSavingBaselines) return null;
+    const proxy = {
+      flat: num(money, "flat_cost_per_verified_outcome"),
+      flatClosedForm: num(money, "flat_closed_form_cost_per_verified_outcome"),
+      v09: num(money, "v09_cost_per_verified_outcome"),
+      v10: num(money, "v10_cost_per_verified_outcome"),
+    };
+    const baselineProxy: Record<string, number> = { flat: proxy.flat, "flat-closed-form": proxy.flatClosedForm, "hierarchical-v0.9": proxy.v09 };
+    // No saving is shown unless the recorded proxy is strictly lower than that baseline's.
+    if (savingBaselines.some((id) => !(proxy.v10 < baselineProxy[id]!))) return null;
+    if (noSavingBaselines.some((id) => proxy.v10 < baselineProxy[id]!)) return null;
+    if (savingBaselines.length + noSavingBaselines.length !== V10_BASELINES.size) return null;
+    return {
+      milestone: "V1.0",
+      verdict,
+      fixturePath,
+      label: PROXY_LABEL,
+      opsPerVerifiedOutcome: { flat: num(ops, "flat"), flatClosedForm: num(ops, "flat_closed_form"), v09: num(ops, "v09"), v10: num(ops, "v10") },
+      proxyCostPerVerifiedOutcome: proxy,
+      opsReductionVsV09: num(money, "ops_v10_vs_v09_reduction_fraction"),
+      proxyReductionVsV09: num(money, "v10_vs_v09_reduction_fraction"),
+      opsReductionVsFlat: num(money, "ops_v10_vs_flat_reduction_fraction"),
+      proxyReductionVsFlat: num(money, "v10_vs_flat_reduction_fraction"),
+      savingBaselines,
+      noSavingBaselines,
+      statement: str(money, "customer_benefit"),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function readMeasuredV10(): MeasuredComparisonV10[] {
+  try {
+    if (!existsSync(join(repoRoot(), V10_PATH))) return [];
+    const row = mapV10(readJson(V10_PATH), V10_PATH);
+    return row ? [row] : [];
+  } catch {
+    return [];
+  }
+}
+
 const MAPPED_FIXTURES = new Set([
   "virtual-silicon-v0.2.json",
   "virtual-silicon-v0.3.json",
@@ -528,6 +611,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
   if (v05.rows.length > 0) rows.push(...v05.rows);
   const unmapped = [...v05.unmapped, ...readUnmappedFixtures()];
   const measured = readMeasured();
+  const measuredV10 = readMeasuredV10();
   const stubLabel = rows[0]?.stubLabel;
   if (!stubLabel || rows.some((row) => row.stubLabel !== stubLabel)) {
     throw new Error("4D-SCP STUB label is not the same on every MET row");
@@ -540,6 +624,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
     omitted: v05.omitted,
     unmapped,
     measured,
+    measuredV10,
     hardware: readHardware(v03, v03rtl),
     power: "needs real board",
     proxyLabel: PROXY_LABEL,

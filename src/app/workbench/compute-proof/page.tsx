@@ -10,6 +10,7 @@ import { TetrahedralAdaptiveV4Section } from "@/components/capability/Tetrahedra
 import { TetrahedralLevel3Section } from "@/components/capability/TetrahedralLevel3Section";
 import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsSection";
 import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
+import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
 import { AdaptiveComputeV03Proof } from "@/components/AdaptiveComputeV03Proof";
@@ -507,6 +508,7 @@ npx tsx scripts/check-scp-all.ts   # hardware track (unwired)
         <p className="text-sm">
           <Link href="/workbench/virtual-silicon" className={linkClass}>Aethel Virtual Silicon</Link>
         </p>
+        <VirtualSiliconEvidenceEntry />
       </section>
 
       <LicensingNotice showTrajectory />
