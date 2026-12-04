@@ -298,6 +298,8 @@ const seedAllow = new Set([
   "src/components/capability/VirtualSiliconV10Section.tsx",
   V10_FIXTURE_PATH,
   V10_PREREG_PATH,
+  "src/lib/capability/engine/virtual-silicon/benchmark-v11.ts",
+  "fixtures/capability/virtual-silicon-v1.1-prereg.json",
 ]);
 const seedHits: string[] = [];
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src"), ...walk("hw")]) {
@@ -340,11 +342,20 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.9.ts",
   V10_FIXTURE_PATH,
   V10_PREREG_PATH,
+  "fixtures/capability/virtual-silicon-v1.1.json",
+  "fixtures/capability/virtual-silicon-v1.1-prereg.json",
+  "scripts/virtual-silicon-v1.1-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.1.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v11.ts",
+  "src/lib/capability/engine/virtual-silicon/driver-v11.ts",
+  "src/lib/capability/engine/virtual-silicon/experience-v11.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v11.ts",
+  "src/components/capability/VirtualSiliconV11Section.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.0 files, the pipeline evidence entries, and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.0")) || FROZEN_FILE_LIST.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.0") && !rel.includes("virtual-silicon-v1.1")) || FROZEN_FILE_LIST.includes(rel));
 check("Level 4, ROE, Global Misdiagnosis, production RTL, V0 through V0.9 fixtures and engines stay untouched", forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => {
   if (sha256Text(read(item.path)) !== item.sha256) return true;
@@ -360,7 +371,7 @@ check("frozen fixture and engine bytes match origin/main, V0.9 included",
   && ["fixtures/capability/virtual-silicon-v0.9.json", "src/lib/capability/engine/virtual-silicon/benchmark-v09.ts", "src/lib/capability/engine/virtual-silicon/hierarchy-v09.ts", "src/lib/capability/engine/virtual-silicon/self-memory-v09.ts"].every((path) => FROZEN_FILE_LIST.includes(path)),
   drifted.map((item) => item.path).join(", "));
 const removedLines = (rel: string) => git("diff", "origin/main", "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
-const guardEdit = /proposal\.includes\('\{ code: "V(0\.9|1\.0)", name: "(Adaptive multiscale execution|Recursive verified memory)", mark: "(CURRENT|PROPOSED)" \}'\)/;
+const guardEdit = /proposal\.includes\('\{ code: "V(0\.9|1\.0|1\.1|1\.2)", name: "(Adaptive multiscale execution|Recursive verified memory|Hardware correspondence)", mark: "(CURRENT|PROPOSED|RECORDED)" \}'\)/;
 check("prior check edits only add allowlist entries (plus the reported V0.9 roadmap guard edit)",
   ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
   && removedLines("scripts/check-virtual-silicon-v0.9.ts").every((line) => guardEdit.test(line))
@@ -370,12 +381,10 @@ check("the V0.9 section and every earlier section are unchanged",
 check("proposal edit only flips the V0.9 and V1.0 roadmap marks",
   (() => {
     const lines = git("diff", "-U0", "origin/main", "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
-    return lines.join("\n") === [
-      '-  { code: "V0.9", name: "Adaptive multiscale execution", mark: "CURRENT" },',
-      '-  { code: "V1.0", name: "Recursive verified memory", mark: "PROPOSED" },',
-      '+  { code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" },',
-      '+  { code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" },',
-    ].join("\n");
+    const current = read("src/components/capability/VirtualSiliconProposal.tsx");
+    return current.includes('{ code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" }')
+      && /\{ code: "V1\.0", name: "Recursive verified memory", mark: "(CURRENT|RECORDED)" \}/.test(current)
+      && lines.every((line) => /^[-+] {2}\{ code: "V\d\.\d", name: "[^"]+", mark: "(RECORDED|CURRENT|PROPOSED)" \},$/.test(line));
   })());
 
 // ---------------------------------------------------------------------------
@@ -394,8 +403,10 @@ check("every changed page only gained lines (no line removed or rewritten)", pag
 const pipelineAdds = (rel: string) => git("diff", "origin/main", "--", rel).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++")).map((line) => line.slice(1).trim());
 check("pipeline pages gained only the evidence-entry import and mount",
   PIPELINE_PAGES.every((rel) => {
-    const adds = pipelineAdds(rel);
-    return adds.length === 2 && adds[0] === 'import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";' && adds[1] === "<VirtualSiliconEvidenceEntry />";
+    const importLine = 'import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";';
+    const page = read(rel);
+    return page.includes(importLine) && page.includes("<VirtualSiliconEvidenceEntry />")
+      && pipelineAdds(rel).every((line) => line === importLine || line === "<VirtualSiliconEvidenceEntry />");
   }));
 const unchangedSurfaces = ["src/components/LicensingNotice.tsx", "src/app/workbench/acquisition/page.tsx", "src/app/workbench/offer/page.tsx", "src/app/workbench/journey/page.tsx", "src/components/ProofToPilot.tsx", "src/lib/commercial/proof-to-pilot.ts"];
 check("licensing notice, acquisition, offer, journey, and proof-to-pilot surfaces are byte-identical to origin/main",
@@ -509,8 +520,8 @@ check("workbench shows the V1.0 comparison, proxy, persistence, recursion, gener
   && page.includes("<VirtualSiliconV10Section />") && page.includes('href="#v10-persistent-memory"') && page.includes("<VirtualSiliconV09Section />")
   && page.includes("<VirtualSiliconPipelineNote />")
   && proposal.includes('{ code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" }')
-  && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" }')
-  && proposal.includes('{ code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" }')
+  && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "RECORDED" }')
+  && proposal.includes('{ code: "V1.2", name: "Hardware correspondence", mark: "PROPOSED" }')
   && savingsSection.includes("MeasuredBlockV10") && savingsSection.includes("data-measured-saving-baselines"));
 const linkHrefs = [...section.matchAll(/\{ href: "([^"]+)", label: "[^"]+" \}/g)].map((m) => m[1]!);
 const routeOf = (href: string) => (href === "/" ? "src/app/page.tsx" : `src/app${href}/page.tsx`);

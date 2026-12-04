@@ -4,6 +4,7 @@ import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsS
 import { VirtualSiliconProposal } from "@/components/capability/VirtualSiliconProposal";
 import { VirtualSiliconV09Section } from "@/components/capability/VirtualSiliconV09Section";
 import { VirtualSiliconPipelineNote, VirtualSiliconV10Section } from "@/components/capability/VirtualSiliconV10Section";
+import { VirtualSiliconV11Section } from "@/components/capability/VirtualSiliconV11Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
@@ -48,6 +49,7 @@ export default function VirtualSiliconPage() {
           <p className="text-sm text-zinc-400">V0.8 records a Level 2 supercluster: one parent, four Level 1 clusters, and 16 cells. Level 3 stays proposed. The earlier V1–V4 list remains as a superseded proposal.</p>
           <p className="text-sm text-zinc-400">V0.9 records adaptive multiscale execution on that same supercluster: one overhead reduction, a small bounded verified memory, and a parent that picks the next action from measured evidence. No level is added. V1.0 and V1.1 stay proposed.</p>
           <p className="text-sm text-zinc-400">V1.0 records persistent recursive verified memory on that same supercluster: Level 1 records and Level 2 composites that survive three pre-declared runs, reused only through exact gates. V0.9 is RECORDED, V1.0 is CURRENT, and V1.1 Hardware correspondence stays proposed.</p>
+          <p className="text-sm text-zinc-400">V1.1 records autonomous multiscale strategy selection on that same supercluster: per workload, the architecture calibrates three strategies, freezes the cheapest bit-exact one by proxy cost, runs it on held-out work, and writes back a verified experience record for the next workload. No level is added. V1.0 is RECORDED, V1.1 is CURRENT, and Hardware correspondence, renumbered from V1.1 to V1.2, stays proposed.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -119,6 +121,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v10-persistent-memory" className={linkClass}>V1.0 persistent memory</Link>
             {" · "}
+            <Link href="#v11-autonomous-selection" className={linkClass}>V1.1 autonomous selection</Link>
+            {" · "}
             <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
@@ -138,6 +142,8 @@ export default function VirtualSiliconPage() {
         <VirtualSiliconV09Section />
 
         <VirtualSiliconV10Section />
+
+        <VirtualSiliconV11Section />
 
         <WiringStatus />
         <LicensingNotice />

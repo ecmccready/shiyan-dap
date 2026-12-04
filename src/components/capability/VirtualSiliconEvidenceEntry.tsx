@@ -2,6 +2,7 @@
  * Compact Virtual Silicon V1.0 evidence entry for the existing proof and acceptance surfaces.
  * Every number is copied from fixtures/capability/virtual-silicon-v1.0.json; the V1.0 check compares them.
  * Additional evidence only. It does not replace any step of the customer journey.
+ * The V1.1 lines are copied from fixtures/capability/virtual-silicon-v1.1.json; the V1.1 check compares them.
  */
 import Link from "next/link";
 
@@ -16,6 +17,49 @@ const ENTRY = {
   proxyBelowFlat: false,
 } as const;
 
+const ENTRY_V11 = {
+  "verdict": "NOT MET",
+  "allFlat": true,
+  "workloads": [
+    {
+      "id": "repeat-cycle",
+      "choice": "flat-closed-form",
+      "proxy": "2812.833333333334",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "hot-cold",
+      "choice": "flat-closed-form",
+      "proxy": "2812.833333333334",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "no-repeat",
+      "choice": "flat-closed-form",
+      "proxy": "2812.833333333334",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "cross-run",
+      "choice": "flat-closed-form",
+      "proxy": "2812.833333333334",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "repeat-cycle-b",
+      "choice": "flat-closed-form",
+      "proxy": "2813.319444444445",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "no-repeat-b",
+      "choice": "flat-closed-form",
+      "proxy": "2813.319444444445",
+      "bestFixed": "2811"
+    }
+  ]
+} as const;
+
 export function VirtualSiliconEvidenceEntry() {
   return (
     <div className="space-y-1 rounded-lg border border-zinc-700 p-3 text-sm text-zinc-300" data-virtual-silicon-evidence="V1.0">
@@ -28,6 +72,12 @@ export function VirtualSiliconEvidenceEntry() {
       <p>
         Supporting evidence only. Power needs real board. No live customer billing is claimed.{" "}
         <Link href="/workbench/virtual-silicon#v10-persistent-memory" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.0 record</Link>
+      </p>
+      <p data-virtual-silicon-evidence-v11={ENTRY_V11.verdict}>
+        Additional evidence, Virtual Silicon V1.1 autonomous strategy selection (software simulation, verdict {ENTRY_V11.verdict}). Selected strategy and held-out proxy per verified outcome with every policy operation counted (proxy, not market price):{" "}
+        {ENTRY_V11.workloads.map((w) => `${w.id} ${w.choice} ${w.proxy} (best fixed ${w.bestFixed})`).join("; ")}.
+        {ENTRY_V11.allFlat ? " The cheapest verified path on every workload was flat + closed-form formulas; it did not use the hierarchy." : ""}{" "}
+        <Link href="/workbench/virtual-silicon#v11-autonomous-selection" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.1 record</Link>
       </p>
     </div>
   );
