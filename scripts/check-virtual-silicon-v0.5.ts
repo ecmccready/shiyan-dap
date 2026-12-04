@@ -457,7 +457,7 @@ const allow = new Set([
   "src/app/workbench/acquisition/page.tsx",
   "src/app/workbench/opportunity/page.tsx",
 ]);
-const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts|check-virtual-silicon-v0\.4\.ts|virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts)$/;
+const laterMilestone = /(?:^|\/)(?:virtual-silicon-v0\.6(?:-prereg)?\.json|virtual-silicon-v0\.6-benchmark\.ts|check-virtual-silicon-v0\.6\.ts|edge-nodes-v06\.ts|suite-v06\.ts|benchmark-v06\.ts|check-virtual-silicon-v0\.4\.ts|virtual-silicon-v0\.7(?:-prereg)?\.json|virtual-silicon-v0\.7-benchmark\.ts|check-virtual-silicon-v0\.7\.ts|tetrahedral-unit-v07\.ts|suite-v07\.ts|benchmark-v07\.ts|virtual-silicon-v0\.8(?:-prereg)?\.json|virtual-silicon-v0\.8-benchmark\.ts|check-virtual-silicon-v0\.8\.ts|hierarchy-v08\.ts|cluster-v08\.ts|routing-v08\.ts|accounting-v08\.ts|benchmark-v08\.ts|suite-v08\.ts)$/;
 const unexpected = [...changed].filter((rel) => !allow.has(rel) && !laterMilestone.test(rel));
 check("the diff stays inside the V0.5 files or a later recorded milestone", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (

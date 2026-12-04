@@ -906,7 +906,7 @@ const COMPOSITION = [
     scale: "V2",
     name: "V2 supercluster",
     mark: "PROPOSED",
-    detail: "A tetrahedron of Level 1 clusters. Not built.",
+    detail: "V0.8 runs one tetrahedron of four Level 1 clusters, 16 cells. That test does not finish a larger composition. This label stays PROPOSED.",
   },
   {
     scale: "V3",
@@ -964,6 +964,107 @@ const V07 = {
     hierarchical: { feature: "512", featureOps: "1024", publish: "816", publishOps: "1632", parent: "176", parentOps: "352", routes: "192", routeOps: "768", aggregations: "176", aggregationOps: "1008" },
   },
 } as const;
+
+const V08_SEQUENCE = [
+  { code: "V0.8", name: "Level 2 supercluster", mark: "CURRENT" },
+  { code: "V0.9", name: "Adaptive multiscale execution", mark: "PROPOSED" },
+  { code: "V1.0", name: "Recursive verified memory", mark: "PROPOSED" },
+  { code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" },
+] as const;
+
+const V08 = {
+  hash: "b7aac07820bdb6b5006d39da487238406a200f792eee2d8157c7152726217d4c",
+  hashFile: "399eaa3c5e92ca87bf939acc303ef79f99cb31160c653aedb249073a11aaeeda",
+  body: "8001930a82f5a805a22ac1774073000c09fcb9d1fe6a50561d10b59f6caf7730",
+  bodyFile: "3ce3fe85b9737dc0acbe28f45267f9c8fe57c6634ab77627539d6061340102a5",
+  seeds: "9408419, 9408433, 9408451, 9408467",
+  verdict: "MET",
+  bound: "51529/38416",
+  ratio: "1.101899827288",
+  test: "3529354752 <= 4296281904",
+  flatOps: "83376",
+  flatPer: "5211",
+  flatMessages: "5424",
+  flatMessageOps: "16048",
+  hierarchicalOps: "91872",
+  hierarchicalPer: "5742",
+  hierarchicalMessages: "9232",
+  hierarchicalMessageOps: "23664",
+  verified: "16/16",
+  exact: "256/256",
+  probes: "256/256",
+  speedup: "not claimed",
+  children: "4",
+  cells: "16",
+  workloads: [
+    { id: "compact", tasks: "8", flatOps: "41688", hierarchicalOps: "45936", flatMessages: "2712", hierarchicalMessages: "4616", flatMessageOps: "8024", hierarchicalMessageOps: "11832", test: "1764677376 <= 2148140952" },
+    { id: "spread", tasks: "8", flatOps: "41688", hierarchicalOps: "45936", flatMessages: "2712", hierarchicalMessages: "4616", flatMessageOps: "8024", hierarchicalMessageOps: "11832", test: "1764677376 <= 2148140952" },
+  ],
+  levels: [
+    { level: "0", flatOps: "74496", hierarchicalOps: "74496", flatInter: "7168", hierarchicalInter: "7168" },
+    { level: "1", flatOps: "7104", hierarchicalOps: "12672", flatInter: "7104", hierarchicalInter: "11968" },
+    { level: "2", flatOps: "1776", hierarchicalOps: "4704", flatInter: "1776", hierarchicalInter: "4528" },
+  ],
+  acceptance: [
+    { id: "1", name: "Hierarchy", detail: "4 Level 1 children" },
+    { id: "2", name: "Base units", detail: "16 cells per task" },
+    { id: "3", name: "Interface isolation", detail: "6 private reads rejected" },
+    { id: "4", name: "Correctness", detail: "bit-exact against the flat 16-cell reference" },
+    { id: "5", name: "Routing", detail: "undeclared route rejected; declared bonds delivered on both arms" },
+    { id: "6", name: "Accounting", detail: "level and message rows sum to totalOps" },
+    { id: "7", name: "Repeatability", detail: "two runs matched" },
+    { id: "8", name: "Regression", detail: "42 frozen files hashed" },
+    { id: "9", name: "Evidence", detail: "npm run virtual-silicon:v0.8-benchmark" },
+  ],
+  messages: {
+    flat: [
+      { level: "0", type: "cell-compute", count: "256", ops: "63232" },
+      { level: "0", type: "feature-crossing", count: "1024", ops: "2048" },
+      { level: "0", type: "publish", count: "2560", ops: "5120" },
+      { level: "0", type: "probe", count: "256", ops: "1792" },
+      { level: "0", type: "verify", count: "256", ops: "2304" },
+      { level: "1", type: "route", count: "768", ops: "3072" },
+      { level: "1", type: "aggregate", count: "704", ops: "4032" },
+      { level: "2", type: "route", count: "192", ops: "768" },
+      { level: "2", type: "aggregate", count: "176", ops: "1008" },
+    ],
+    hierarchical: [
+      { level: "0", type: "cell-compute", count: "256", ops: "63232" },
+      { level: "0", type: "feature-crossing", count: "1024", ops: "2048" },
+      { level: "0", type: "publish", count: "2560", ops: "5120" },
+      { level: "0", type: "probe", count: "256", ops: "1792" },
+      { level: "0", type: "verify", count: "256", ops: "2304" },
+      { level: "1", type: "feature-crossing", count: "1024", ops: "2048" },
+      { level: "1", type: "publish", count: "704", ops: "1408" },
+      { level: "1", type: "parent-read", count: "704", ops: "1408" },
+      { level: "1", type: "route", count: "768", ops: "3072" },
+      { level: "1", type: "aggregate", count: "704", ops: "4032" },
+      { level: "1", type: "verify", count: "64", ops: "704" },
+      { level: "2", type: "feature-crossing", count: "1024", ops: "2048" },
+      { level: "2", type: "publish", count: "176", ops: "352" },
+      { level: "2", type: "parent-read", count: "176", ops: "352" },
+      { level: "2", type: "route", count: "192", ops: "768" },
+      { level: "2", type: "aggregate", count: "176", ops: "1008" },
+      { level: "2", type: "verify", count: "16", ops: "176" },
+    ],
+  },
+} as const;
+
+function V08VerdictBadge({ verdict }: { verdict: string }) {
+  const tone = verdict === "MET"
+    ? "border-emerald-700 bg-emerald-950 text-emerald-100"
+    : verdict === "NOT MET"
+      ? "border-rose-700 bg-rose-950 text-rose-100"
+      : "border-amber-700 bg-amber-950 text-amber-100";
+  return (
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${tone}`}
+      data-v08-verdict={verdict}
+    >
+      {verdict}
+    </span>
+  );
+}
 
 /** Presentational page. Milestone V0 numbers are copied from the sealed software-simulation fixture. No engine import. */
 function V07VerdictBadge({ verdict }: { verdict: string }) {
@@ -1181,7 +1282,7 @@ export function VirtualSiliconProposal() {
           <p className="text-sm text-zinc-400">
             The same four-vertex, six-edge topology is the building block at every scale.
             This scale is separate from milestones V0–V4. V0.7 tests only the step from the V0 cell to the V1 cluster.
-            V2 supercluster and V3 virtual chip are PROPOSED and are not built.
+            V0.8 records one Level 2 parent over four Level 1 clusters. The composition labels V2 supercluster and V3 virtual chip stay PROPOSED. Level 3 is not built.
           </p>
         </div>
         <ol className="grid gap-3 sm:grid-cols-2">
@@ -1204,6 +1305,9 @@ export function VirtualSiliconProposal() {
         <p className="text-sm text-zinc-400">
           Milestone V0 is IMPLEMENTED — SOFTWARE SIMULATION of one tetrahedral cell.
           Milestones V1, V2, V3, and V4 are PROPOSED and NOT YET IMPLEMENTED.
+        </p>
+        <p className="text-sm text-zinc-400" data-earlier-roadmap>
+          This V0–V4 list is an earlier proposal. It is superseded by the sequence V0.8 Level 2 supercluster, V0.9 Adaptive multiscale execution, V1.0 Recursive verified memory, and V1.1 Hardware correspondence. The earlier rows stay on this page. Milestone V1 stays proposed.
         </p>
         <div className="overflow-x-auto rounded-xl border border-zinc-700">
           <table className="w-full min-w-[40rem] text-left text-sm">
@@ -2399,6 +2503,169 @@ export function VirtualSiliconProposal() {
         </dl>
         <p className="text-sm text-zinc-300">
           Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.7-benchmark</code>
+        </p>
+      </section>
+
+      <section id="v08-supercluster" className="scroll-mt-8 space-y-4" aria-labelledby="v08-heading" data-v08-supercluster>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="v08-heading" className="text-xl font-semibold">V0.8 — Level 2 supercluster</h2>
+          <Mark label="RECORDED — SOFTWARE LEVEL-2 SUPERCLUSTER TEST" />
+          <V08VerdictBadge verdict={V08.verdict} />
+        </div>
+        <p className="text-sm font-medium text-amber-200">{FRAMING}</p>
+        <p className="text-sm text-zinc-300">
+          One Level 2 parent addresses four Level 1 children. Each child is the V0.7 four-cell cluster, so the base is 16 cells.
+          The parent has four ports and six edges. It loads, steps, and commits through that interface.
+          Commit is the barrier: a route reads only a committed edge, and the parent does not read a private child register.
+          The six inter-cluster bonds are 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3. Each bond carries the two children&apos;s committed edges 0, 1, or 2.
+          Edges 3, 4, and 5 stay off those bonds. Level 3 stays proposed. V0.7 fold is unchanged, so a delivered inter-cluster residue is accepted and counted and is not folded into the child outcome.
+        </p>
+        <div className="space-y-2 rounded-xl border border-zinc-700 p-4" data-v08-structure>
+          <p className="text-sm font-semibold text-zinc-100">Level 2 parent</p>
+          <ol className="grid gap-2 text-sm text-zinc-300 sm:grid-cols-2">
+            {["0", "1", "2", "3"].map((child) => (
+              <li key={child} data-v08-child={child}>
+                Child {child}: Level 1 cluster, cells {Number(child) * 4}–{Number(child) * 4 + 3}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-zinc-400">16 cells. Bonds 0-1, 0-2, 0-3, 1-2, 1-3, 2-3.</p>
+        </div>
+        <div className="space-y-2 rounded-xl border border-sky-900/70 bg-sky-950/30 p-4" data-v08-scp-stub-disclosure>
+          <p className="text-sm font-semibold text-sky-100">4D-SCP STUB</p>
+          <p className="text-sm text-zinc-200">
+            Bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.
+            The stub is not called in V0.8, so its operation count is 0. The label stays.
+            Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5.
+            No PHI. No clinical claims.
+          </p>
+        </div>
+        <p className="text-sm text-zinc-300" data-v08-bound>
+          Bound {V08.bound}, the square of the V0.7 ratio 227/196. Ratio {V08.ratio}. Integer test {V08.test}. Verdict {V08.verdict}.
+          Flat totalOps {V08.flatOps}, {V08.flatPer} per verified outcome, {V08.flatMessages} inter-level messages, {V08.flatMessageOps} inter-level ops.
+          Hierarchical totalOps {V08.hierarchicalOps}, {V08.hierarchicalPer} per verified outcome, {V08.hierarchicalMessages} inter-level messages, {V08.hierarchicalMessageOps} inter-level ops.
+          Verified {V08.verified}. Bit-exact {V08.exact}. Probes rejected {V08.probes}. Speedup {V08.speedup}: hierarchical totalOps is above the flat total.
+          Children {V08.children}. Cells {V08.cells}.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">V0.8 acceptance criteria</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Criterion</th>
+                <th className="px-3 py-2 font-medium">Result</th>
+                <th className="px-3 py-2 font-medium">Evidence</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V08.acceptance.map((item) => (
+                <tr key={item.id} className="border-t border-zinc-800" data-v08-acceptance={item.id}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{item.id}. {item.name}</th>
+                  <td className="px-3 py-3">MET</td>
+                  <td className="px-3 py-3">{item.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[64rem] text-left text-sm">
+            <caption className="sr-only">V0.8 flat and hierarchical arms</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Workload</th>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">totalOps</th>
+                <th className="px-3 py-2 font-medium">Ops / outcome</th>
+                <th className="px-3 py-2 font-medium">Messages</th>
+                <th className="px-3 py-2 font-medium">Message ops</th>
+                <th className="px-3 py-2 font-medium">Integer test</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V08.workloads.flatMap((workload) => (["flat", "hierarchical"] as const).map((arm) => (
+                <tr key={`${workload.id}-${arm}`} className="border-t border-zinc-800" data-v08-arm={`${workload.id}-${arm}`}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{workload.id}</th>
+                  <td className="px-3 py-3">{arm}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatOps : workload.hierarchicalOps}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? V08.flatPer : V08.hierarchicalPer}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatMessages : workload.hierarchicalMessages}</td>
+                  <td className="px-3 py-3 font-mono">{arm === "flat" ? workload.flatMessageOps : workload.hierarchicalMessageOps}</td>
+                  <td className="px-3 py-3 font-mono">{workload.test}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <caption className="sr-only">V0.8 cost by level</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Level</th>
+                <th className="px-3 py-2 font-medium">Flat totalOps</th>
+                <th className="px-3 py-2 font-medium">Hierarchical totalOps</th>
+                <th className="px-3 py-2 font-medium">Flat inter-level ops</th>
+                <th className="px-3 py-2 font-medium">Hierarchical inter-level ops</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {V08.levels.map((level) => (
+                <tr key={level.level} className="border-t border-zinc-800" data-v08-level={level.level}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{level.level}</th>
+                  <td className="px-3 py-3 font-mono">{level.flatOps}</td>
+                  <td className="px-3 py-3 font-mono">{level.hierarchicalOps}</td>
+                  <td className="px-3 py-3 font-mono">{level.flatInter}</td>
+                  <td className="px-3 py-3 font-mono">{level.hierarchicalInter}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-zinc-700">
+          <table className="w-full min-w-[48rem] text-left text-sm">
+            <caption className="sr-only">V0.8 message costs by level and type</caption>
+            <thead className="text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Arm</th>
+                <th className="px-3 py-2 font-medium">Level</th>
+                <th className="px-3 py-2 font-medium">Type</th>
+                <th className="px-3 py-2 font-medium">Count</th>
+                <th className="px-3 py-2 font-medium">Ops</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-200">
+              {(["flat", "hierarchical"] as const).flatMap((arm) => V08.messages[arm].map((row) => (
+                <tr key={`${arm}-${row.level}-${row.type}`} className="border-t border-zinc-800" data-v08-message={`${arm}-${row.level}-${row.type}`}>
+                  <th className="px-3 py-3 font-medium text-zinc-100">{arm}</th>
+                  <td className="px-3 py-3 font-mono">{row.level}</td>
+                  <td className="px-3 py-3">{row.type}</td>
+                  <td className="px-3 py-3 font-mono">{row.count}</td>
+                  <td className="px-3 py-3 font-mono">{row.ops}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <div className="space-y-2" data-v08-sequence>
+          <p className="text-sm font-semibold text-zinc-100">Sequence</p>
+          <ul className="space-y-1 text-sm text-zinc-300">
+            {V08_SEQUENCE.map((item) => (
+              <li key={item.code} data-v08-sequence-item={item.code}>
+                {item.code} {item.name}. {item.mark}.
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl className="grid gap-2 font-mono text-xs text-zinc-300" data-v08-hashes>
+          <div><dt className="text-zinc-500">Preregistration hash</dt><dd className="break-all">{V08.hash}</dd></div>
+          <div><dt className="text-zinc-500">Preregistration file SHA-256</dt><dd className="break-all">{V08.hashFile}</dd></div>
+          <div><dt className="text-zinc-500">Fixture body SHA-256</dt><dd className="break-all">{V08.body}</dd></div>
+          <div><dt className="text-zinc-500">Fixture file SHA-256</dt><dd className="break-all">{V08.bodyFile}</dd></div>
+          <div><dt className="text-zinc-500">Fresh seeds</dt><dd className="break-all">{V08.seeds}</dd></div>
+        </dl>
+        <p className="text-sm text-zinc-300">
+          Replay command: <code className="font-mono text-zinc-100">npm run virtual-silicon:v0.8-benchmark</code>
         </p>
       </section>
 

@@ -1,0 +1,5237 @@
+{
+  "acceptance_definitions": [
+    {
+      "id": 1,
+      "name": "Hierarchy",
+      "rule": "The parent addresses 4 Level 1 children."
+    },
+    {
+      "id": 2,
+      "name": "Base units",
+      "rule": "Each task addresses 16 Level 0 cells."
+    },
+    {
+      "id": 3,
+      "name": "Interface isolation",
+      "rule": "A sealed child throws on a private read."
+    },
+    {
+      "id": 4,
+      "name": "Correctness",
+      "rule": "Bit-exact against the flat 16-cell reference."
+    },
+    {
+      "id": 5,
+      "name": "Routing",
+      "rule": "Only declared bonds are delivered. An undeclared route throws before accept."
+    },
+    {
+      "id": 6,
+      "name": "Accounting",
+      "rule": "Every inter-level operation is inside totalOps, split by level and message type."
+    },
+    {
+      "id": 7,
+      "name": "Repeatability",
+      "rule": "Two runs on the frozen inputs produce the same measurement hash."
+    },
+    {
+      "id": 8,
+      "name": "Regression",
+      "rule": "V0 through V0.7 fixtures and engines keep the bytes hashed in the report."
+    },
+    {
+      "id": 9,
+      "name": "Evidence",
+      "rule": "The preregistration hash is sealed before the arms, and the replay command reproduces the report."
+    }
+  ],
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "baseline_rule": "The flat arm is the baseline. It computes the same function as the hierarchical arm: the same 16 cells, the same six intra-cluster bonds inside each child, and the same six inter-cluster bonds. It is the V0.7 flat driver applied to each group of four cells, followed by the same aggregation and the same declared inter-cluster delivery. It is not a weaker driver that skips bonds or drops the Level 2 state.",
+  "bond_rule": "The four Level 1 children sit on the four vertices of one tetrahedron. The six Level 2 bonds are the same index pairs as the V0.4 four-cell bonds: 0-1, 0-2, 0-3, 1-2, 1-3, and 2-3. Bond (a, b) carries child a's committed edge aEdge and child b's committed edge bEdge. Those edge indices are 0, 1, and 2. Each child's committed edges 3, 4, and 5 stay off the Level 2 bonds, which is the same incidence the V0.4 cell uses when edges 3, 4, and 5 stay inside the cell. The payload is the committed edge residue already published by commit. The parent does not read a vertex register, a face register, or any field outside the child interface. V0.7 Level 1 fold throws, so the delivered residue is accepted and counted, and it is not folded into the child outcome. The Level 2 aggregate still uses the committed edges and the committed outcome.",
+  "bonds": [
+    {
+      "bond": "0-1",
+      "child_a_edge": 0,
+      "child_b_edge": 0,
+      "edge": 0,
+      "payload": "child 0 committed edge 0 and child 1 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "0-2",
+      "child_a_edge": 1,
+      "child_b_edge": 0,
+      "edge": 1,
+      "payload": "child 0 committed edge 1 and child 2 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "0-3",
+      "child_a_edge": 2,
+      "child_b_edge": 0,
+      "edge": 2,
+      "payload": "child 0 committed edge 2 and child 3 committed edge 0",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "1-2",
+      "child_a_edge": 1,
+      "child_b_edge": 1,
+      "edge": 3,
+      "payload": "child 1 committed edge 1 and child 2 committed edge 1",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "1-3",
+      "child_a_edge": 2,
+      "child_b_edge": 1,
+      "edge": 4,
+      "payload": "child 1 committed edge 2 and child 3 committed edge 1",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "bond": "2-3",
+      "child_a_edge": 2,
+      "child_b_edge": 2,
+      "edge": 5,
+      "payload": "child 2 committed edge 2 and child 3 committed edge 2",
+      "unused_child_edges": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "bound_denominator": 38416,
+  "bound_numerator": 51529,
+  "bound_rule": "The bound is the square of the V0.7 measured per-level ratio 227/196. V0.7 recorded hierarchical 1362 and flat 1176 operations per verified outcome, which reduce to 227/196. A Level 2 parent adds a second composition level, so the pre-declared cap is (227/196)^2 = 51529/38416. The integer test is hierarchicalTotal * 38416 <= flatTotal * 51529. The bound is not the reduced ratio of a V0.8 cost ledger, and it is not revised after the arms run. A larger hierarchical total is NOT MET. The test is an overhead cap. A speedup is claimed only when the measured hierarchical total is strictly smaller than the flat total.",
+  "bound_source": "V0.7 measured 227/196 per composition level. This bound squares that ratio. It is not derived from a V0.8 ledger.",
+  "clinical_claims": false,
+  "commit_rule": "Commit is the barrier. After each child commits, the only words that may cross to the parent are that child's committed ports, edges, and outcome. Inter-cluster routes read those committed edges and call accept on the destination child. Aggregation reads the committed views captured at commit, not a private register. A route before commit throws inside the child accept.",
+  "correctness_rule": "The flat arm is the reference. It addresses 16 Level 0 cells and routes every declared intra-cluster bond and every declared inter-cluster bond itself. The hierarchical arm addresses one Level 2 unit. A task is bit-exact when all 16 cell states, faces, and folded outcomes match, each of the four Level 1 committed views matches, and the Level 2 ports, edges, and outcome match. The flat cells are also checked against a pure reference that calls the V0 step and foldReceived directly and does not use the coordinator. A mismatch there stops the run as an invariant failure. Every unverified probe on both arms must be rejected.",
+  "decisions": [
+    "V0.8 adds a Level 2 parent over four unmodified V0.7 Level 1 clusters. That is 16 Level 0 cells. Level 3 is not built.",
+    "The parent implements four ports, six edges, and load, step, commit, accept, fold, and accounting. The frozen TetrahedralUnit level union cannot name 2, so the Level 2 commit view uses a V0.8 view type with level 2. A later Level 3 can hold four of these parents without a change to this class.",
+    "Each child is sealed. A read of witness, executionTrace, children, state, faces, or acceptedEdges through the seal throws. The parent calls only load, step, commit, and accept.",
+    "V0.7 Level 1 fold throws, and this milestone does not edit V0.7. Inter-cluster delivery calls accept on the committed child and counts the V0.7 route ledger. The residue is not folded into the child outcome. Both arms follow that rule. The Level 2 ports and edges are aggregated from committed outcomes and committed edges.",
+    "The six inter-cluster bonds copy the V0.4 four-cell bond table. Bond (a, b) carries child a committed edge aEdge and child b committed edge bEdge. Those indices are 0, 1, and 2. Child edges 3, 4, and 5 are not bonded. An undeclared route throws before accept.",
+    "The flat driver addresses the 16 cells directly. Inside each group of four it uses the V0.7 flat driver. It then aggregates each group, delivers the same six inter-cluster bonds, and aggregates the Level 2 state with the same function the parent uses.",
+    "The bound is (227/196)^2 from the V0.7 measurement. It is fixed before the arms run. It is not computed from the V0.8 ledger.",
+    "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB keeps its label and is not called. Probes use the existing V0 memory retrieve and the existing unverified-probe refusal. Nothing is stored.",
+    "The V0.4 through V0.7 check allowlists gain only the names of these new files, so those checks can see a later milestone. No V0 through V0.7 fixture, engine, benchmark, or verification result is edited.",
+    "Level 3 and above stay proposed. Customer savings does not gain a V0.8 row. Milestone V1 in the earlier roadmap stays proposed."
+  ],
+  "flat_order": [
+    "cluster-0-load-0",
+    "cluster-0-step-0",
+    "cluster-0-commit-0",
+    "cluster-0-load-1",
+    "cluster-0-step-1",
+    "cluster-0-commit-1",
+    "cluster-0-load-2",
+    "cluster-0-step-2",
+    "cluster-0-commit-2",
+    "cluster-0-load-3",
+    "cluster-0-step-3",
+    "cluster-0-commit-3",
+    "cluster-0-route-0-1-ab",
+    "cluster-0-route-0-1-ba",
+    "cluster-0-route-0-2-ab",
+    "cluster-0-route-0-2-ba",
+    "cluster-0-route-0-3-ab",
+    "cluster-0-route-0-3-ba",
+    "cluster-0-route-1-2-ab",
+    "cluster-0-route-1-2-ba",
+    "cluster-0-route-1-3-ab",
+    "cluster-0-route-1-3-ba",
+    "cluster-0-route-2-3-ab",
+    "cluster-0-route-2-3-ba",
+    "cluster-0-fold-0",
+    "cluster-0-fold-1",
+    "cluster-0-fold-2",
+    "cluster-0-fold-3",
+    "cluster-0-aggregate-port-0",
+    "cluster-0-aggregate-port-1",
+    "cluster-0-aggregate-port-2",
+    "cluster-0-aggregate-port-3",
+    "cluster-0-aggregate-edge-0",
+    "cluster-0-aggregate-edge-1",
+    "cluster-0-aggregate-edge-2",
+    "cluster-0-aggregate-edge-3",
+    "cluster-0-aggregate-edge-4",
+    "cluster-0-aggregate-edge-5",
+    "cluster-0-aggregate-outcome",
+    "cluster-1-load-0",
+    "cluster-1-step-0",
+    "cluster-1-commit-0",
+    "cluster-1-load-1",
+    "cluster-1-step-1",
+    "cluster-1-commit-1",
+    "cluster-1-load-2",
+    "cluster-1-step-2",
+    "cluster-1-commit-2",
+    "cluster-1-load-3",
+    "cluster-1-step-3",
+    "cluster-1-commit-3",
+    "cluster-1-route-0-1-ab",
+    "cluster-1-route-0-1-ba",
+    "cluster-1-route-0-2-ab",
+    "cluster-1-route-0-2-ba",
+    "cluster-1-route-0-3-ab",
+    "cluster-1-route-0-3-ba",
+    "cluster-1-route-1-2-ab",
+    "cluster-1-route-1-2-ba",
+    "cluster-1-route-1-3-ab",
+    "cluster-1-route-1-3-ba",
+    "cluster-1-route-2-3-ab",
+    "cluster-1-route-2-3-ba",
+    "cluster-1-fold-0",
+    "cluster-1-fold-1",
+    "cluster-1-fold-2",
+    "cluster-1-fold-3",
+    "cluster-1-aggregate-port-0",
+    "cluster-1-aggregate-port-1",
+    "cluster-1-aggregate-port-2",
+    "cluster-1-aggregate-port-3",
+    "cluster-1-aggregate-edge-0",
+    "cluster-1-aggregate-edge-1",
+    "cluster-1-aggregate-edge-2",
+    "cluster-1-aggregate-edge-3",
+    "cluster-1-aggregate-edge-4",
+    "cluster-1-aggregate-edge-5",
+    "cluster-1-aggregate-outcome",
+    "cluster-2-load-0",
+    "cluster-2-step-0",
+    "cluster-2-commit-0",
+    "cluster-2-load-1",
+    "cluster-2-step-1",
+    "cluster-2-commit-1",
+    "cluster-2-load-2",
+    "cluster-2-step-2",
+    "cluster-2-commit-2",
+    "cluster-2-load-3",
+    "cluster-2-step-3",
+    "cluster-2-commit-3",
+    "cluster-2-route-0-1-ab",
+    "cluster-2-route-0-1-ba",
+    "cluster-2-route-0-2-ab",
+    "cluster-2-route-0-2-ba",
+    "cluster-2-route-0-3-ab",
+    "cluster-2-route-0-3-ba",
+    "cluster-2-route-1-2-ab",
+    "cluster-2-route-1-2-ba",
+    "cluster-2-route-1-3-ab",
+    "cluster-2-route-1-3-ba",
+    "cluster-2-route-2-3-ab",
+    "cluster-2-route-2-3-ba",
+    "cluster-2-fold-0",
+    "cluster-2-fold-1",
+    "cluster-2-fold-2",
+    "cluster-2-fold-3",
+    "cluster-2-aggregate-port-0",
+    "cluster-2-aggregate-port-1",
+    "cluster-2-aggregate-port-2",
+    "cluster-2-aggregate-port-3",
+    "cluster-2-aggregate-edge-0",
+    "cluster-2-aggregate-edge-1",
+    "cluster-2-aggregate-edge-2",
+    "cluster-2-aggregate-edge-3",
+    "cluster-2-aggregate-edge-4",
+    "cluster-2-aggregate-edge-5",
+    "cluster-2-aggregate-outcome",
+    "cluster-3-load-0",
+    "cluster-3-step-0",
+    "cluster-3-commit-0",
+    "cluster-3-load-1",
+    "cluster-3-step-1",
+    "cluster-3-commit-1",
+    "cluster-3-load-2",
+    "cluster-3-step-2",
+    "cluster-3-commit-2",
+    "cluster-3-load-3",
+    "cluster-3-step-3",
+    "cluster-3-commit-3",
+    "cluster-3-route-0-1-ab",
+    "cluster-3-route-0-1-ba",
+    "cluster-3-route-0-2-ab",
+    "cluster-3-route-0-2-ba",
+    "cluster-3-route-0-3-ab",
+    "cluster-3-route-0-3-ba",
+    "cluster-3-route-1-2-ab",
+    "cluster-3-route-1-2-ba",
+    "cluster-3-route-1-3-ab",
+    "cluster-3-route-1-3-ba",
+    "cluster-3-route-2-3-ab",
+    "cluster-3-route-2-3-ba",
+    "cluster-3-fold-0",
+    "cluster-3-fold-1",
+    "cluster-3-fold-2",
+    "cluster-3-fold-3",
+    "cluster-3-aggregate-port-0",
+    "cluster-3-aggregate-port-1",
+    "cluster-3-aggregate-port-2",
+    "cluster-3-aggregate-port-3",
+    "cluster-3-aggregate-edge-0",
+    "cluster-3-aggregate-edge-1",
+    "cluster-3-aggregate-edge-2",
+    "cluster-3-aggregate-edge-3",
+    "cluster-3-aggregate-edge-4",
+    "cluster-3-aggregate-edge-5",
+    "cluster-3-aggregate-outcome",
+    "route-0-1-ab",
+    "route-0-1-ba",
+    "route-0-2-ab",
+    "route-0-2-ba",
+    "route-0-3-ab",
+    "route-0-3-ba",
+    "route-1-2-ab",
+    "route-1-2-ba",
+    "route-1-3-ab",
+    "route-1-3-ba",
+    "route-2-3-ab",
+    "route-2-3-ba",
+    "aggregate-port-0",
+    "aggregate-port-1",
+    "aggregate-port-2",
+    "aggregate-port-3",
+    "aggregate-edge-0",
+    "aggregate-edge-1",
+    "aggregate-edge-2",
+    "aggregate-edge-3",
+    "aggregate-edge-4",
+    "aggregate-edge-5",
+    "aggregate-outcome"
+  ],
+  "format": "virtual-silicon-v0.8-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    9408419,
+    9408433,
+    9408451,
+    9408467
+  ],
+  "hierarchy": {
+    "cells": 16,
+    "level2_children": 4,
+    "level3": "PROPOSED"
+  },
+  "interface_rule": "Level2Supercluster has four ports, six edges, and load, step, commit, accept, fold, and accounting. The frozen TetrahedralUnit level union is 0 or 1, and the frozen CommittedView level union is the same. This file does not edit that union. The Level 2 commit view uses level 2 on the V0.8 view type. A later Level 3 can hold four of these units and call the same methods. fold throws because Level 3 is not built.",
+  "level2_order": [
+    "load",
+    "forward-0",
+    "forward-1",
+    "forward-2",
+    "forward-3",
+    "step-0",
+    "step-1",
+    "step-2",
+    "step-3",
+    "commit-0",
+    "commit-1",
+    "commit-2",
+    "commit-3",
+    "route-0-1-ab",
+    "route-0-1-ba",
+    "route-0-2-ab",
+    "route-0-2-ba",
+    "route-0-3-ab",
+    "route-0-3-ba",
+    "route-1-2-ab",
+    "route-1-2-ba",
+    "route-1-3-ab",
+    "route-1-3-ba",
+    "route-2-3-ab",
+    "route-2-3-ba",
+    "aggregate-port-0",
+    "aggregate-port-1",
+    "aggregate-port-2",
+    "aggregate-port-3",
+    "aggregate-edge-0",
+    "aggregate-edge-1",
+    "aggregate-edge-2",
+    "aggregate-edge-3",
+    "aggregate-edge-4",
+    "aggregate-edge-5",
+    "aggregate-outcome",
+    "commit"
+  ],
+  "level4_writes": false,
+  "milestone": "V0.8",
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "b7aac07820bdb6b5006d39da487238406a200f792eee2d8157c7152726217d4c",
+  "prior_level_denominator": 196,
+  "prior_level_numerator": 227,
+  "questions": [
+    {
+      "id": "Q1",
+      "prompt": "Does the Level 2 supercluster match the flat 16-cell reference inside the compounded overhead bound?",
+      "tests": [
+        "four Level 1 children and 16 cells",
+        "sealed children reject private reads",
+        "undeclared routes are rejected",
+        "cell state, faces, outcomes, Level 1 views, and the Level 2 view match the flat arm",
+        "every unverified probe is rejected",
+        "every level and message cost is inside the total",
+        "the same inputs produce the same measurement hash twice",
+        "hierarchical ops per verified outcome are at most flat times 51529/38416"
+      ]
+    }
+  ],
+  "reserved_seed_rule": "A fresh seed is rejected when it is 9 or 13, when it appears as a seed field in an earlier capability fixture, or when its decimal digits occur anywhere under fixtures, scripts, src, or hw outside this pre-registration, its result fixture, its schedule module, and the workbench copy that quotes the recorded run.",
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "scope": {
+    "all_to_all": false,
+    "cells": 16,
+    "children": 4,
+    "edge_nodes": 0,
+    "level2": true,
+    "level3": false,
+    "new_memory_systems": false,
+    "recursive_optimizer": false,
+    "shared_bus": false
+  },
+  "scp_stub": {
+    "called": false,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "tasks": [
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            113,
+            181,
+            23,
+            187
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "index": 0,
+          "signature": "113,181,23,187"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            130,
+            199,
+            42,
+            207
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "index": 1,
+          "signature": "130,199,42,207"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            154,
+            224,
+            68,
+            234
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "index": 2,
+          "signature": "154,224,68,234"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            186,
+            7,
+            102,
+            19
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "index": 3,
+          "signature": "186,7,102,19"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            142,
+            214,
+            60,
+            228
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "index": 4,
+          "signature": "142,214,60,228"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            159,
+            232,
+            79,
+            248
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "index": 5,
+          "signature": "159,232,79,248"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            183,
+            7,
+            105,
+            25
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "index": 6,
+          "signature": "183,7,105,25"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            215,
+            40,
+            139,
+            60
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "index": 7,
+          "signature": "215,40,139,60"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            171,
+            244,
+            91,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "index": 8,
+          "signature": "171,244,91,10"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            188,
+            12,
+            110,
+            30
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "index": 9,
+          "signature": "188,12,110,30"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            212,
+            37,
+            136,
+            57
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "index": 10,
+          "signature": "212,37,136,57"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            244,
+            70,
+            170,
+            92
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "index": 11,
+          "signature": "244,70,170,92"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            200,
+            24,
+            122,
+            42
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "index": 12,
+          "signature": "200,24,122,42"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            217,
+            42,
+            141,
+            62
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "index": 13,
+          "signature": "217,42,141,62"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            241,
+            67,
+            167,
+            89
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "index": 14,
+          "signature": "241,67,167,89"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            23,
+            100,
+            201,
+            124
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "index": 15,
+          "signature": "23,100,201,124"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408419,
+      "signature": "113,181,23,187|130,199,42,207|154,224,68,234|186,7,102,19|142,214,60,228|159,232,79,248|183,7,105,25|215,40,139,60|171,244,91,10|188,12,110,30|212,37,136,57|244,70,170,92|200,24,122,42|217,42,141,62|241,67,167,89|23,100,201,124",
+      "taskId": "v08-compact-p0-s9408419-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            173,
+            205,
+            3,
+            165
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "index": 0,
+          "signature": "173,205,3,165"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            190,
+            223,
+            22,
+            185
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "index": 1,
+          "signature": "190,223,22,185"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            214,
+            248,
+            48,
+            212
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "index": 2,
+          "signature": "214,248,48,212"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            246,
+            31,
+            82,
+            247
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "index": 3,
+          "signature": "246,31,82,247"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            202,
+            238,
+            40,
+            206
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "index": 4,
+          "signature": "202,238,40,206"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            219,
+            6,
+            59,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "index": 5,
+          "signature": "219,6,59,226"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            243,
+            31,
+            85,
+            3
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "index": 6,
+          "signature": "243,31,85,3"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            25,
+            64,
+            119,
+            38
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "index": 7,
+          "signature": "25,64,119,38"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            231,
+            18,
+            71,
+            238
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "index": 8,
+          "signature": "231,18,71,238"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            248,
+            36,
+            90,
+            8
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "index": 9,
+          "signature": "248,36,90,8"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            22,
+            61,
+            116,
+            35
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "index": 10,
+          "signature": "22,61,116,35"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            54,
+            94,
+            150,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "index": 11,
+          "signature": "54,94,150,70"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            10,
+            48,
+            102,
+            20
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "index": 12,
+          "signature": "10,48,102,20"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            27,
+            66,
+            121,
+            40
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "index": 13,
+          "signature": "27,66,121,40"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            51,
+            91,
+            147,
+            67
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "index": 14,
+          "signature": "51,91,147,67"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            83,
+            124,
+            181,
+            102
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "index": 15,
+          "signature": "83,124,181,102"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408419,
+      "signature": "173,205,3,165|190,223,22,185|214,248,48,212|246,31,82,247|202,238,40,206|219,6,59,226|243,31,85,3|25,64,119,38|231,18,71,238|248,36,90,8|22,61,116,35|54,94,150,70|10,48,102,20|27,66,121,40|51,91,147,67|83,124,181,102",
+      "taskId": "v08-compact-p0-s9408419-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            99,
+            187,
+            89,
+            169
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "index": 0,
+          "signature": "99,187,89,169"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            116,
+            205,
+            108,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "index": 1,
+          "signature": "116,205,108,189"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            140,
+            230,
+            134,
+            216
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "index": 2,
+          "signature": "140,230,134,216"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            172,
+            13,
+            168,
+            1
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "index": 3,
+          "signature": "172,13,168,1"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            128,
+            220,
+            126,
+            210
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "index": 4,
+          "signature": "128,220,126,210"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            145,
+            238,
+            145,
+            230
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "index": 5,
+          "signature": "145,238,145,230"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            169,
+            13,
+            171,
+            7
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "index": 6,
+          "signature": "169,13,171,7"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            201,
+            46,
+            205,
+            42
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "index": 7,
+          "signature": "201,46,205,42"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            157,
+            250,
+            157,
+            242
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "index": 8,
+          "signature": "157,250,157,242"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            174,
+            18,
+            176,
+            12
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "index": 9,
+          "signature": "174,18,176,12"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            198,
+            43,
+            202,
+            39
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "index": 10,
+          "signature": "198,43,202,39"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            230,
+            76,
+            236,
+            74
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "index": 11,
+          "signature": "230,76,236,74"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            186,
+            30,
+            188,
+            24
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "index": 12,
+          "signature": "186,30,188,24"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            203,
+            48,
+            207,
+            44
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "index": 13,
+          "signature": "203,48,207,44"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            227,
+            73,
+            233,
+            71
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "index": 14,
+          "signature": "227,73,233,71"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            9,
+            106,
+            17,
+            106
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "index": 15,
+          "signature": "9,106,17,106"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408419,
+      "signature": "99,187,89,169|116,205,108,189|140,230,134,216|172,13,168,1|128,220,126,210|145,238,145,230|169,13,171,7|201,46,205,42|157,250,157,242|174,18,176,12|198,43,202,39|230,76,236,74|186,30,188,24|203,48,207,44|227,73,233,71|9,106,17,106",
+      "taskId": "v08-compact-p0-s9408419-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            167,
+            129,
+            11,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "index": 0,
+          "signature": "167,129,11,179"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            184,
+            147,
+            30,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "index": 1,
+          "signature": "184,147,30,199"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            208,
+            172,
+            56,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "index": 2,
+          "signature": "208,172,56,226"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            240,
+            205,
+            90,
+            11
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "index": 3,
+          "signature": "240,205,90,11"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            196,
+            162,
+            48,
+            220
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "index": 4,
+          "signature": "196,162,48,220"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            213,
+            180,
+            67,
+            240
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "index": 5,
+          "signature": "213,180,67,240"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            237,
+            205,
+            93,
+            17
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "index": 6,
+          "signature": "237,205,93,17"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            19,
+            238,
+            127,
+            52
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "index": 7,
+          "signature": "19,238,127,52"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            225,
+            192,
+            79,
+            2
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "index": 8,
+          "signature": "225,192,79,2"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            242,
+            210,
+            98,
+            22
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "index": 9,
+          "signature": "242,210,98,22"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            16,
+            235,
+            124,
+            49
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "index": 10,
+          "signature": "16,235,124,49"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            48,
+            18,
+            158,
+            84
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "index": 11,
+          "signature": "48,18,158,84"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            4,
+            222,
+            110,
+            34
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "index": 12,
+          "signature": "4,222,110,34"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            21,
+            240,
+            129,
+            54
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "index": 13,
+          "signature": "21,240,129,54"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            45,
+            15,
+            155,
+            81
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "index": 14,
+          "signature": "45,15,155,81"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            77,
+            48,
+            189,
+            116
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "index": 15,
+          "signature": "77,48,189,116"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408419,
+      "signature": "167,129,11,179|184,147,30,199|208,172,56,226|240,205,90,11|196,162,48,220|213,180,67,240|237,205,93,17|19,238,127,52|225,192,79,2|242,210,98,22|16,235,124,49|48,18,158,84|4,222,110,34|21,240,129,54|45,15,155,81|77,48,189,116",
+      "taskId": "v08-compact-p0-s9408419-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            133,
+            19,
+            145,
+            215
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            64
+          ],
+          "index": 0,
+          "signature": "133,19,145,215"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            150,
+            37,
+            164,
+            235
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            65
+          ],
+          "index": 1,
+          "signature": "150,37,164,235"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            174,
+            62,
+            190,
+            12
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            66
+          ],
+          "index": 2,
+          "signature": "174,62,190,12"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            206,
+            95,
+            224,
+            47
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            67
+          ],
+          "index": 3,
+          "signature": "206,95,224,47"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            162,
+            52,
+            182,
+            6
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            68
+          ],
+          "index": 4,
+          "signature": "162,52,182,6"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            179,
+            70,
+            201,
+            26
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            69
+          ],
+          "index": 5,
+          "signature": "179,70,201,26"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            203,
+            95,
+            227,
+            53
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            70
+          ],
+          "index": 6,
+          "signature": "203,95,227,53"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            235,
+            128,
+            11,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            71
+          ],
+          "index": 7,
+          "signature": "235,128,11,88"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            191,
+            82,
+            213,
+            38
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            72
+          ],
+          "index": 8,
+          "signature": "191,82,213,38"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            208,
+            100,
+            232,
+            58
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            73
+          ],
+          "index": 9,
+          "signature": "208,100,232,58"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            232,
+            125,
+            8,
+            85
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            74
+          ],
+          "index": 10,
+          "signature": "232,125,8,85"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            14,
+            158,
+            42,
+            120
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            75
+          ],
+          "index": 11,
+          "signature": "14,158,42,120"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            220,
+            112,
+            244,
+            70
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            76
+          ],
+          "index": 12,
+          "signature": "220,112,244,70"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            237,
+            130,
+            13,
+            90
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            77
+          ],
+          "index": 13,
+          "signature": "237,130,13,90"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            11,
+            155,
+            39,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            78
+          ],
+          "index": 14,
+          "signature": "11,155,39,117"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            43,
+            188,
+            73,
+            152
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            79
+          ],
+          "index": 15,
+          "signature": "43,188,73,152"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408433,
+      "signature": "133,19,145,215|150,37,164,235|174,62,190,12|206,95,224,47|162,52,182,6|179,70,201,26|203,95,227,53|235,128,11,88|191,82,213,38|208,100,232,58|232,125,8,85|14,158,42,120|220,112,244,70|237,130,13,90|11,155,39,117|43,188,73,152",
+      "taskId": "v08-compact-p0-s9408433-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            155,
+            69,
+            175,
+            177
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            80
+          ],
+          "index": 0,
+          "signature": "155,69,175,177"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            172,
+            87,
+            194,
+            197
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            81
+          ],
+          "index": 1,
+          "signature": "172,87,194,197"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            196,
+            112,
+            220,
+            224
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            82
+          ],
+          "index": 2,
+          "signature": "196,112,220,224"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            228,
+            145,
+            4,
+            9
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            83
+          ],
+          "index": 3,
+          "signature": "228,145,4,9"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            184,
+            102,
+            212,
+            218
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            84
+          ],
+          "index": 4,
+          "signature": "184,102,212,218"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            201,
+            120,
+            231,
+            238
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            85
+          ],
+          "index": 5,
+          "signature": "201,120,231,238"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            225,
+            145,
+            7,
+            15
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            86
+          ],
+          "index": 6,
+          "signature": "225,145,7,15"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            7,
+            178,
+            41,
+            50
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            87
+          ],
+          "index": 7,
+          "signature": "7,178,41,50"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            213,
+            132,
+            243,
+            250
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            88
+          ],
+          "index": 8,
+          "signature": "213,132,243,250"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            230,
+            150,
+            12,
+            20
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            89
+          ],
+          "index": 9,
+          "signature": "230,150,12,20"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            4,
+            175,
+            38,
+            47
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            90
+          ],
+          "index": 10,
+          "signature": "4,175,38,47"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            36,
+            208,
+            72,
+            82
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            91
+          ],
+          "index": 11,
+          "signature": "36,208,72,82"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            242,
+            162,
+            24,
+            32
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            92
+          ],
+          "index": 12,
+          "signature": "242,162,24,32"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            9,
+            180,
+            43,
+            52
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            93
+          ],
+          "index": 13,
+          "signature": "9,180,43,52"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            33,
+            205,
+            69,
+            79
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            94
+          ],
+          "index": 14,
+          "signature": "33,205,69,79"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            65,
+            238,
+            103,
+            114
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            95
+          ],
+          "index": 15,
+          "signature": "65,238,103,114"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408433,
+      "signature": "155,69,175,177|172,87,194,197|196,112,220,224|228,145,4,9|184,102,212,218|201,120,231,238|225,145,7,15|7,178,41,50|213,132,243,250|230,150,12,20|4,175,38,47|36,208,72,82|242,162,24,32|9,180,43,52|33,205,69,79|65,238,103,114",
+      "taskId": "v08-compact-p0-s9408433-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            171,
+            147,
+            145,
+            27
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            96
+          ],
+          "index": 0,
+          "signature": "171,147,145,27"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            188,
+            165,
+            164,
+            47
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            97
+          ],
+          "index": 1,
+          "signature": "188,165,164,47"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            212,
+            190,
+            190,
+            74
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            98
+          ],
+          "index": 2,
+          "signature": "212,190,190,74"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            244,
+            223,
+            224,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            99
+          ],
+          "index": 3,
+          "signature": "244,223,224,109"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            200,
+            180,
+            182,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            100
+          ],
+          "index": 4,
+          "signature": "200,180,182,68"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            217,
+            198,
+            201,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            101
+          ],
+          "index": 5,
+          "signature": "217,198,201,88"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            241,
+            223,
+            227,
+            115
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            102
+          ],
+          "index": 6,
+          "signature": "241,223,227,115"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            23,
+            6,
+            11,
+            150
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            103
+          ],
+          "index": 7,
+          "signature": "23,6,11,150"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            229,
+            210,
+            213,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            104
+          ],
+          "index": 8,
+          "signature": "229,210,213,100"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            246,
+            228,
+            232,
+            120
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            105
+          ],
+          "index": 9,
+          "signature": "246,228,232,120"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            20,
+            3,
+            8,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            106
+          ],
+          "index": 10,
+          "signature": "20,3,8,147"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            52,
+            36,
+            42,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            107
+          ],
+          "index": 11,
+          "signature": "52,36,42,182"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            8,
+            240,
+            244,
+            132
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            108
+          ],
+          "index": 12,
+          "signature": "8,240,244,132"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            25,
+            8,
+            13,
+            152
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            109
+          ],
+          "index": 13,
+          "signature": "25,8,13,152"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            49,
+            33,
+            39,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            110
+          ],
+          "index": 14,
+          "signature": "49,33,39,179"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            81,
+            66,
+            73,
+            214
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            111
+          ],
+          "index": 15,
+          "signature": "81,66,73,214"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408433,
+      "signature": "171,147,145,27|188,165,164,47|212,190,190,74|244,223,224,109|200,180,182,68|217,198,201,88|241,223,227,115|23,6,11,150|229,210,213,100|246,228,232,120|20,3,8,147|52,36,42,182|8,240,244,132|25,8,13,152|49,33,39,179|81,66,73,214",
+      "taskId": "v08-compact-p0-s9408433-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            237,
+            153,
+            83,
+            27
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            112
+          ],
+          "index": 0,
+          "signature": "237,153,83,27"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            4,
+            171,
+            102,
+            47
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            113
+          ],
+          "index": 1,
+          "signature": "4,171,102,47"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            28,
+            196,
+            128,
+            74
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            114
+          ],
+          "index": 2,
+          "signature": "28,196,128,74"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            60,
+            229,
+            162,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            115
+          ],
+          "index": 3,
+          "signature": "60,229,162,109"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            16,
+            186,
+            120,
+            68
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            116
+          ],
+          "index": 4,
+          "signature": "16,186,120,68"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            33,
+            204,
+            139,
+            88
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            117
+          ],
+          "index": 5,
+          "signature": "33,204,139,88"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            57,
+            229,
+            165,
+            115
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            118
+          ],
+          "index": 6,
+          "signature": "57,229,165,115"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            89,
+            12,
+            199,
+            150
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            119
+          ],
+          "index": 7,
+          "signature": "89,12,199,150"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            45,
+            216,
+            151,
+            100
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            120
+          ],
+          "index": 8,
+          "signature": "45,216,151,100"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            62,
+            234,
+            170,
+            120
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            121
+          ],
+          "index": 9,
+          "signature": "62,234,170,120"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            86,
+            9,
+            196,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            122
+          ],
+          "index": 10,
+          "signature": "86,9,196,147"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            118,
+            42,
+            230,
+            182
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            123
+          ],
+          "index": 11,
+          "signature": "118,42,230,182"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            74,
+            246,
+            182,
+            132
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            124
+          ],
+          "index": 12,
+          "signature": "74,246,182,132"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            91,
+            14,
+            201,
+            152
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            125
+          ],
+          "index": 13,
+          "signature": "91,14,201,152"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            115,
+            39,
+            227,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            126
+          ],
+          "index": 14,
+          "signature": "115,39,227,179"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            147,
+            72,
+            11,
+            214
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            127
+          ],
+          "index": 15,
+          "signature": "147,72,11,214"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408433,
+      "signature": "237,153,83,27|4,171,102,47|28,196,128,74|60,229,162,109|16,186,120,68|33,204,139,88|57,229,165,115|89,12,199,150|45,216,151,100|62,234,170,120|86,9,196,147|118,42,230,182|74,246,182,132|91,14,201,152|115,39,227,179|147,72,11,214",
+      "taskId": "v08-compact-p0-s9408433-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "compact"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            156,
+            169,
+            26,
+            167
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "index": 0,
+          "signature": "156,169,26,167"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            173,
+            187,
+            45,
+            187
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "index": 1,
+          "signature": "173,187,45,187"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            197,
+            212,
+            71,
+            214
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            2
+          ],
+          "index": 2,
+          "signature": "197,212,71,214"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            229,
+            245,
+            105,
+            249
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            3
+          ],
+          "index": 3,
+          "signature": "229,245,105,249"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            185,
+            199,
+            57,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            4
+          ],
+          "index": 4,
+          "signature": "185,199,57,199"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            202,
+            217,
+            76,
+            219
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            5
+          ],
+          "index": 5,
+          "signature": "202,217,76,219"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            226,
+            242,
+            102,
+            246
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            6
+          ],
+          "index": 6,
+          "signature": "226,242,102,246"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            8,
+            25,
+            136,
+            31
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            7
+          ],
+          "index": 7,
+          "signature": "8,25,136,31"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            214,
+            229,
+            88,
+            231
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            8
+          ],
+          "index": 8,
+          "signature": "214,229,88,231"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            231,
+            247,
+            107,
+            1
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            9
+          ],
+          "index": 9,
+          "signature": "231,247,107,1"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            5,
+            22,
+            133,
+            28
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            10
+          ],
+          "index": 10,
+          "signature": "5,22,133,28"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            37,
+            55,
+            167,
+            63
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            11
+          ],
+          "index": 11,
+          "signature": "37,55,167,63"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            243,
+            9,
+            119,
+            13
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            12
+          ],
+          "index": 12,
+          "signature": "243,9,119,13"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            10,
+            27,
+            138,
+            33
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            13
+          ],
+          "index": 13,
+          "signature": "10,27,138,33"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            34,
+            52,
+            164,
+            60
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            14
+          ],
+          "index": 14,
+          "signature": "34,52,164,60"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            66,
+            85,
+            198,
+            95
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            15
+          ],
+          "index": 15,
+          "signature": "66,85,198,95"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408451,
+      "signature": "156,169,26,167|173,187,45,187|197,212,71,214|229,245,105,249|185,199,57,199|202,217,76,219|226,242,102,246|8,25,136,31|214,229,88,231|231,247,107,1|5,22,133,28|37,55,167,63|243,9,119,13|10,27,138,33|34,52,164,60|66,85,198,95",
+      "taskId": "v08-spread-p0-s9408451-u0-i0",
+      "taskIndex": 0,
+      "unique": 0,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            6,
+            11,
+            108,
+            115
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            16
+          ],
+          "index": 0,
+          "signature": "6,11,108,115"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            23,
+            29,
+            127,
+            135
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            17
+          ],
+          "index": 1,
+          "signature": "23,29,127,135"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            47,
+            54,
+            153,
+            162
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            18
+          ],
+          "index": 2,
+          "signature": "47,54,153,162"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            79,
+            87,
+            187,
+            197
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            19
+          ],
+          "index": 3,
+          "signature": "79,87,187,197"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            35,
+            41,
+            139,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            20
+          ],
+          "index": 4,
+          "signature": "35,41,139,147"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            52,
+            59,
+            158,
+            167
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            21
+          ],
+          "index": 5,
+          "signature": "52,59,158,167"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            76,
+            84,
+            184,
+            194
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            22
+          ],
+          "index": 6,
+          "signature": "76,84,184,194"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            108,
+            117,
+            218,
+            229
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            23
+          ],
+          "index": 7,
+          "signature": "108,117,218,229"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            64,
+            71,
+            170,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            24
+          ],
+          "index": 8,
+          "signature": "64,71,170,179"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            81,
+            89,
+            189,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            25
+          ],
+          "index": 9,
+          "signature": "81,89,189,199"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            105,
+            114,
+            215,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            26
+          ],
+          "index": 10,
+          "signature": "105,114,215,226"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            137,
+            147,
+            249,
+            11
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            27
+          ],
+          "index": 11,
+          "signature": "137,147,249,11"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            93,
+            101,
+            201,
+            211
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            28
+          ],
+          "index": 12,
+          "signature": "93,101,201,211"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            110,
+            119,
+            220,
+            231
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            29
+          ],
+          "index": 13,
+          "signature": "110,119,220,231"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            134,
+            144,
+            246,
+            8
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            30
+          ],
+          "index": 14,
+          "signature": "134,144,246,8"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            166,
+            177,
+            30,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            31
+          ],
+          "index": 15,
+          "signature": "166,177,30,43"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408451,
+      "signature": "6,11,108,115|23,29,127,135|47,54,153,162|79,87,187,197|35,41,139,147|52,59,158,167|76,84,184,194|108,117,218,229|64,71,170,179|81,89,189,199|105,114,215,226|137,147,249,11|93,101,201,211|110,119,220,231|134,144,246,8|166,177,30,43",
+      "taskId": "v08-spread-p0-s9408451-u1-i1",
+      "taskIndex": 1,
+      "unique": 1,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            148,
+            233,
+            162,
+            95
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            32
+          ],
+          "index": 0,
+          "signature": "148,233,162,95"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            165,
+            1,
+            181,
+            115
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            33
+          ],
+          "index": 1,
+          "signature": "165,1,181,115"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            189,
+            26,
+            207,
+            142
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            34
+          ],
+          "index": 2,
+          "signature": "189,26,207,142"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            221,
+            59,
+            241,
+            177
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            35
+          ],
+          "index": 3,
+          "signature": "221,59,241,177"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            177,
+            13,
+            193,
+            127
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            36
+          ],
+          "index": 4,
+          "signature": "177,13,193,127"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            194,
+            31,
+            212,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            37
+          ],
+          "index": 5,
+          "signature": "194,31,212,147"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            218,
+            56,
+            238,
+            174
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            38
+          ],
+          "index": 6,
+          "signature": "218,56,238,174"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            250,
+            89,
+            22,
+            209
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            39
+          ],
+          "index": 7,
+          "signature": "250,89,22,209"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            206,
+            43,
+            224,
+            159
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            40
+          ],
+          "index": 8,
+          "signature": "206,43,224,159"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            223,
+            61,
+            243,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            41
+          ],
+          "index": 9,
+          "signature": "223,61,243,179"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            247,
+            86,
+            19,
+            206
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            42
+          ],
+          "index": 10,
+          "signature": "247,86,19,206"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            29,
+            119,
+            53,
+            241
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            43
+          ],
+          "index": 11,
+          "signature": "29,119,53,241"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            235,
+            73,
+            5,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            44
+          ],
+          "index": 12,
+          "signature": "235,73,5,191"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            2,
+            91,
+            24,
+            211
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            45
+          ],
+          "index": 13,
+          "signature": "2,91,24,211"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            26,
+            116,
+            50,
+            238
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            46
+          ],
+          "index": 14,
+          "signature": "26,116,50,238"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            58,
+            149,
+            84,
+            23
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            47
+          ],
+          "index": 15,
+          "signature": "58,149,84,23"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408451,
+      "signature": "148,233,162,95|165,1,181,115|189,26,207,142|221,59,241,177|177,13,193,127|194,31,212,147|218,56,238,174|250,89,22,209|206,43,224,159|223,61,243,179|247,86,19,206|29,119,53,241|235,73,5,191|2,91,24,211|26,116,50,238|58,149,84,23",
+      "taskId": "v08-spread-p0-s9408451-u2-i2",
+      "taskIndex": 2,
+      "unique": 2,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            110,
+            61,
+            52,
+            117
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            48
+          ],
+          "index": 0,
+          "signature": "110,61,52,117"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            127,
+            79,
+            71,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            49
+          ],
+          "index": 1,
+          "signature": "127,79,71,137"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            151,
+            104,
+            97,
+            164
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            50
+          ],
+          "index": 2,
+          "signature": "151,104,97,164"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            183,
+            137,
+            131,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            51
+          ],
+          "index": 3,
+          "signature": "183,137,131,199"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            139,
+            91,
+            83,
+            149
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            52
+          ],
+          "index": 4,
+          "signature": "139,91,83,149"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            156,
+            109,
+            102,
+            169
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            53
+          ],
+          "index": 5,
+          "signature": "156,109,102,169"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            180,
+            134,
+            128,
+            196
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            54
+          ],
+          "index": 6,
+          "signature": "180,134,128,196"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            212,
+            167,
+            162,
+            231
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            55
+          ],
+          "index": 7,
+          "signature": "212,167,162,231"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            168,
+            121,
+            114,
+            181
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            56
+          ],
+          "index": 8,
+          "signature": "168,121,114,181"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            185,
+            139,
+            133,
+            201
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            57
+          ],
+          "index": 9,
+          "signature": "185,139,133,201"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            209,
+            164,
+            159,
+            228
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            58
+          ],
+          "index": 10,
+          "signature": "209,164,159,228"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            241,
+            197,
+            193,
+            13
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            59
+          ],
+          "index": 11,
+          "signature": "241,197,193,13"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            197,
+            151,
+            145,
+            213
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            60
+          ],
+          "index": 12,
+          "signature": "197,151,145,213"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            214,
+            169,
+            164,
+            233
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            61
+          ],
+          "index": 13,
+          "signature": "214,169,164,233"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            238,
+            194,
+            190,
+            10
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            62
+          ],
+          "index": 14,
+          "signature": "238,194,190,10"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            20,
+            227,
+            224,
+            45
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            63
+          ],
+          "index": 15,
+          "signature": "20,227,224,45"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408451,
+      "signature": "110,61,52,117|127,79,71,137|151,104,97,164|183,137,131,199|139,91,83,149|156,109,102,169|180,134,128,196|212,167,162,231|168,121,114,181|185,139,133,201|209,164,159,228|241,197,193,13|197,151,145,213|214,169,164,233|238,194,190,10|20,227,224,45",
+      "taskId": "v08-spread-p0-s9408451-u3-i3",
+      "taskIndex": 3,
+      "unique": 3,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            146,
+            153,
+            16,
+            121
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            64
+          ],
+          "index": 0,
+          "signature": "146,153,16,121"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            163,
+            171,
+            35,
+            141
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            65
+          ],
+          "index": 1,
+          "signature": "163,171,35,141"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            187,
+            196,
+            61,
+            168
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            66
+          ],
+          "index": 2,
+          "signature": "187,196,61,168"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            219,
+            229,
+            95,
+            203
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            67
+          ],
+          "index": 3,
+          "signature": "219,229,95,203"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            175,
+            183,
+            47,
+            153
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            68
+          ],
+          "index": 4,
+          "signature": "175,183,47,153"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            192,
+            201,
+            66,
+            173
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            69
+          ],
+          "index": 5,
+          "signature": "192,201,66,173"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            216,
+            226,
+            92,
+            200
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            70
+          ],
+          "index": 6,
+          "signature": "216,226,92,200"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            248,
+            9,
+            126,
+            235
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            71
+          ],
+          "index": 7,
+          "signature": "248,9,126,235"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            204,
+            213,
+            78,
+            185
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            72
+          ],
+          "index": 8,
+          "signature": "204,213,78,185"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            221,
+            231,
+            97,
+            205
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            73
+          ],
+          "index": 9,
+          "signature": "221,231,97,205"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            245,
+            6,
+            123,
+            232
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            74
+          ],
+          "index": 10,
+          "signature": "245,6,123,232"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            27,
+            39,
+            157,
+            17
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            75
+          ],
+          "index": 11,
+          "signature": "27,39,157,17"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            233,
+            243,
+            109,
+            217
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            76
+          ],
+          "index": 12,
+          "signature": "233,243,109,217"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            250,
+            11,
+            128,
+            237
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            77
+          ],
+          "index": 13,
+          "signature": "250,11,128,237"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            24,
+            36,
+            154,
+            14
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            78
+          ],
+          "index": 14,
+          "signature": "24,36,154,14"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            56,
+            69,
+            188,
+            49
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            79
+          ],
+          "index": 15,
+          "signature": "56,69,188,49"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408467,
+      "signature": "146,153,16,121|163,171,35,141|187,196,61,168|219,229,95,203|175,183,47,153|192,201,66,173|216,226,92,200|248,9,126,235|204,213,78,185|221,231,97,205|245,6,123,232|27,39,157,17|233,243,109,217|250,11,128,237|24,36,154,14|56,69,188,49",
+      "taskId": "v08-spread-p0-s9408467-u0-i4",
+      "taskIndex": 4,
+      "unique": 0,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            118,
+            131,
+            172,
+            77
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            80
+          ],
+          "index": 0,
+          "signature": "118,131,172,77"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            135,
+            149,
+            191,
+            97
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            81
+          ],
+          "index": 1,
+          "signature": "135,149,191,97"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            159,
+            174,
+            217,
+            124
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            82
+          ],
+          "index": 2,
+          "signature": "159,174,217,124"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            191,
+            207,
+            1,
+            159
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            83
+          ],
+          "index": 3,
+          "signature": "191,207,1,159"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            147,
+            161,
+            203,
+            109
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            84
+          ],
+          "index": 4,
+          "signature": "147,161,203,109"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            164,
+            179,
+            222,
+            129
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            85
+          ],
+          "index": 5,
+          "signature": "164,179,222,129"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            188,
+            204,
+            248,
+            156
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            86
+          ],
+          "index": 6,
+          "signature": "188,204,248,156"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            220,
+            237,
+            32,
+            191
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            87
+          ],
+          "index": 7,
+          "signature": "220,237,32,191"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            176,
+            191,
+            234,
+            141
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            88
+          ],
+          "index": 8,
+          "signature": "176,191,234,141"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            193,
+            209,
+            3,
+            161
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            89
+          ],
+          "index": 9,
+          "signature": "193,209,3,161"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            217,
+            234,
+            29,
+            188
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            90
+          ],
+          "index": 10,
+          "signature": "217,234,29,188"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            249,
+            17,
+            63,
+            223
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            91
+          ],
+          "index": 11,
+          "signature": "249,17,63,223"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            205,
+            221,
+            15,
+            173
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            92
+          ],
+          "index": 12,
+          "signature": "205,221,15,173"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            222,
+            239,
+            34,
+            193
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            93
+          ],
+          "index": 13,
+          "signature": "222,239,34,193"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            246,
+            14,
+            60,
+            220
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            94
+          ],
+          "index": 14,
+          "signature": "246,14,60,220"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            28,
+            47,
+            94,
+            5
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            95
+          ],
+          "index": 15,
+          "signature": "28,47,94,5"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408467,
+      "signature": "118,131,172,77|135,149,191,97|159,174,217,124|191,207,1,159|147,161,203,109|164,179,222,129|188,204,248,156|220,237,32,191|176,191,234,141|193,209,3,161|217,234,29,188|249,17,63,223|205,221,15,173|222,239,34,193|246,14,60,220|28,47,94,5",
+      "taskId": "v08-spread-p0-s9408467-u1-i5",
+      "taskIndex": 5,
+      "unique": 1,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            16,
+            19,
+            164,
+            147
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            96
+          ],
+          "index": 0,
+          "signature": "16,19,164,147"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            33,
+            37,
+            183,
+            167
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            97
+          ],
+          "index": 1,
+          "signature": "33,37,183,167"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            57,
+            62,
+            209,
+            194
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            98
+          ],
+          "index": 2,
+          "signature": "57,62,209,194"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            89,
+            95,
+            243,
+            229
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            99
+          ],
+          "index": 3,
+          "signature": "89,95,243,229"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            45,
+            49,
+            195,
+            179
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            100
+          ],
+          "index": 4,
+          "signature": "45,49,195,179"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            62,
+            67,
+            214,
+            199
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            101
+          ],
+          "index": 5,
+          "signature": "62,67,214,199"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            86,
+            92,
+            240,
+            226
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            102
+          ],
+          "index": 6,
+          "signature": "86,92,240,226"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            118,
+            125,
+            24,
+            11
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            103
+          ],
+          "index": 7,
+          "signature": "118,125,24,11"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            74,
+            79,
+            226,
+            211
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            104
+          ],
+          "index": 8,
+          "signature": "74,79,226,211"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            91,
+            97,
+            245,
+            231
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            105
+          ],
+          "index": 9,
+          "signature": "91,97,245,231"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            115,
+            122,
+            21,
+            8
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            106
+          ],
+          "index": 10,
+          "signature": "115,122,21,8"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            147,
+            155,
+            55,
+            43
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            107
+          ],
+          "index": 11,
+          "signature": "147,155,55,43"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            103,
+            109,
+            7,
+            243
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            108
+          ],
+          "index": 12,
+          "signature": "103,109,7,243"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            120,
+            127,
+            26,
+            13
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            109
+          ],
+          "index": 13,
+          "signature": "120,127,26,13"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            144,
+            152,
+            52,
+            40
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            110
+          ],
+          "index": 14,
+          "signature": "144,152,52,40"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            176,
+            185,
+            86,
+            75
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            111
+          ],
+          "index": 15,
+          "signature": "176,185,86,75"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408467,
+      "signature": "16,19,164,147|33,37,183,167|57,62,209,194|89,95,243,229|45,49,195,179|62,67,214,199|86,92,240,226|118,125,24,11|74,79,226,211|91,97,245,231|115,122,21,8|147,155,55,43|103,109,7,243|120,127,26,13|144,152,52,40|176,185,86,75",
+      "taskId": "v08-spread-p0-s9408467-u2-i6",
+      "taskIndex": 6,
+      "unique": 2,
+      "workload": "spread"
+    },
+    {
+      "cells": [
+        {
+          "cell": 0,
+          "cluster": 0,
+          "features": [
+            50,
+            17,
+            186,
+            73
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            112
+          ],
+          "index": 0,
+          "signature": "50,17,186,73"
+        },
+        {
+          "cell": 1,
+          "cluster": 0,
+          "features": [
+            67,
+            35,
+            205,
+            93
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            113
+          ],
+          "index": 1,
+          "signature": "67,35,205,93"
+        },
+        {
+          "cell": 2,
+          "cluster": 0,
+          "features": [
+            91,
+            60,
+            231,
+            120
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            114
+          ],
+          "index": 2,
+          "signature": "91,60,231,120"
+        },
+        {
+          "cell": 3,
+          "cluster": 0,
+          "features": [
+            123,
+            93,
+            15,
+            155
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            115
+          ],
+          "index": 3,
+          "signature": "123,93,15,155"
+        },
+        {
+          "cell": 0,
+          "cluster": 1,
+          "features": [
+            79,
+            47,
+            217,
+            105
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            116
+          ],
+          "index": 4,
+          "signature": "79,47,217,105"
+        },
+        {
+          "cell": 1,
+          "cluster": 1,
+          "features": [
+            96,
+            65,
+            236,
+            125
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            117
+          ],
+          "index": 5,
+          "signature": "96,65,236,125"
+        },
+        {
+          "cell": 2,
+          "cluster": 1,
+          "features": [
+            120,
+            90,
+            12,
+            152
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            118
+          ],
+          "index": 6,
+          "signature": "120,90,12,152"
+        },
+        {
+          "cell": 3,
+          "cluster": 1,
+          "features": [
+            152,
+            123,
+            46,
+            187
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            119
+          ],
+          "index": 7,
+          "signature": "152,123,46,187"
+        },
+        {
+          "cell": 0,
+          "cluster": 2,
+          "features": [
+            108,
+            77,
+            248,
+            137
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            120
+          ],
+          "index": 8,
+          "signature": "108,77,248,137"
+        },
+        {
+          "cell": 1,
+          "cluster": 2,
+          "features": [
+            125,
+            95,
+            17,
+            157
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            121
+          ],
+          "index": 9,
+          "signature": "125,95,17,157"
+        },
+        {
+          "cell": 2,
+          "cluster": 2,
+          "features": [
+            149,
+            120,
+            43,
+            184
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            122
+          ],
+          "index": 10,
+          "signature": "149,120,43,184"
+        },
+        {
+          "cell": 3,
+          "cluster": 2,
+          "features": [
+            181,
+            153,
+            77,
+            219
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            123
+          ],
+          "index": 11,
+          "signature": "181,153,77,219"
+        },
+        {
+          "cell": 0,
+          "cluster": 3,
+          "features": [
+            137,
+            107,
+            29,
+            169
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            124
+          ],
+          "index": 12,
+          "signature": "137,107,29,169"
+        },
+        {
+          "cell": 1,
+          "cluster": 3,
+          "features": [
+            154,
+            125,
+            48,
+            189
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            125
+          ],
+          "index": 13,
+          "signature": "154,125,48,189"
+        },
+        {
+          "cell": 2,
+          "cluster": 3,
+          "features": [
+            178,
+            150,
+            74,
+            216
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            126
+          ],
+          "index": 14,
+          "signature": "178,150,74,216"
+        },
+        {
+          "cell": 3,
+          "cluster": 3,
+          "features": [
+            210,
+            183,
+            108,
+            1
+          ],
+          "futureProbe": [
+            -1,
+            -1,
+            -1,
+            127
+          ],
+          "index": 15,
+          "signature": "210,183,108,1"
+        }
+      ],
+      "pass": 0,
+      "seed": 9408467,
+      "signature": "50,17,186,73|67,35,205,93|91,60,231,120|123,93,15,155|79,47,217,105|96,65,236,125|120,90,12,152|152,123,46,187|108,77,248,137|125,95,17,157|149,120,43,184|181,153,77,219|137,107,29,169|154,125,48,189|178,150,74,216|210,183,108,1",
+      "taskId": "v08-spread-p0-s9408467-u3-i7",
+      "taskIndex": 7,
+      "unique": 3,
+      "workload": "spread"
+    }
+  ],
+  "total_ops_rule": "totalOps is the sum of the level 0, level 1, and level 2 ledgers. Each ledger is vertexOps + faceOps + outcomeOps + localCommunicationOps + routeOps + featureCrossingOps + publishOps + parentReadOps + aggregationOps + probeOps + verifyOps + scpStubOps. Probe checks, witness compares, scale-crossing aggregations, inter-cluster routes, and the Level 2 publish and parent read sit inside that sum. The 4D-SCP stub is not called. Edge-node operations and the BarrierNode loop are zero.",
+  "workload_grid": [
+    {
+      "factor": "V0.4 cell feature map on child 0, shifted maps on the other three children. One pass. No repeated supercluster signature.",
+      "id": "compact",
+      "passes": 1,
+      "profile": "compact",
+      "seeds": [
+        9408419,
+        9408433
+      ]
+    },
+    {
+      "factor": "Spread feature map on every child. One pass. The cost ledger does not depend on the feature values.",
+      "id": "spread",
+      "passes": 1,
+      "profile": "spread",
+      "seeds": [
+        9408451,
+        9408467
+      ]
+    }
+  ]
+}
