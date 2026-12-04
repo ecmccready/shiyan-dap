@@ -447,6 +447,7 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.6.ts",
   "scripts/check-virtual-silicon-v0.5.ts",
   "scripts/check-virtual-silicon-v0.4.ts",
+  "scripts/check-customer-savings.ts",
   V06_FIXTURE_PATH,
   V06_PREREG_PATH,
 ]);

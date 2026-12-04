@@ -364,7 +364,19 @@ const newCopy = [
 ].map(read).join("\n") + html + pointerHtml + auditHtml;
 const withoutDisclaimer = newCopy.replaceAll("No PHI. No clinical claims.", "");
 check("no clinical claim and no PHI payload", !/clinical/i.test(withoutDisclaimer) && !/\bPHI\b/.test(withoutDisclaimer));
-check("no V0.6 result is displayed", !surfaces.some((rel) => read(rel).includes("V0.6")) && !html.includes("V0.6"));
+const savingsSectionSources = [
+  "src/lib/capability/customer-savings.ts",
+  "src/components/capability/CustomerSavingsSection.tsx",
+];
+const v06Unmapped = report.unmapped.find((item) => item.milestone === "V0.6");
+check("no V0.6 result is displayed",
+  !savingsSectionSources.some((rel) => read(rel).includes("V0.6"))
+  && !html.includes('data-savings-row="V0.6')
+  && !html.includes('data-not-savings-milestone="V0.6"')
+  && v06Unmapped?.verdict === "INSUFFICIENT_EVIDENCE"
+  && html.includes('data-unmapped-milestone="V0.6"')
+  && html.includes("V0.6 is INSUFFICIENT_EVIDENCE")
+  && html.includes("No savings numbers are shown."));
 check("no live billing or physical-chip claim is made",
   html.includes("No live customer billing is claimed.")
   && html.includes("Not a physical chip claim.")
