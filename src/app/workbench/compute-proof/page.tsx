@@ -8,6 +8,7 @@ import { TetrahedralAdaptiveV3Section } from "@/components/capability/Tetrahedra
 import { BarrierNodeV1Section } from "@/components/capability/BarrierNodeV1Section";
 import { TetrahedralAdaptiveV4Section } from "@/components/capability/TetrahedralAdaptiveV4Section";
 import { TetrahedralLevel3Section } from "@/components/capability/TetrahedralLevel3Section";
+import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsSection";
 import { VerifiedComputeWin } from "@/components/capability/VerifiedComputeWin";
 import { AdaptiveComputeProof } from "@/components/AdaptiveComputeProof";
 import { TetrahedralCellSection } from "@/components/TetrahedralCellSection";
@@ -65,9 +66,12 @@ export default function ComputeProofPage() {
           <Link href="/workbench/reference-ledger" className={linkClass}>Reference Data Ledger</Link>
           {" · "}
           <Link href="/" className={linkClass}>Reference card</Link>
+          {" · "}
+          <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
         </p>
       </header>
 
+      <CustomerSavingsSection />
       <VerifiedComputeWin />
       <MultiscaleComputeHierarchy />
       <TetrahedralClusterSection />
