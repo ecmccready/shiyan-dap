@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CustomerSavingsSection } from "@/components/capability/CustomerSavingsSection";
 import { VirtualSiliconProposal } from "@/components/capability/VirtualSiliconProposal";
+import { VirtualSiliconV09Section } from "@/components/capability/VirtualSiliconV09Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
@@ -44,6 +45,7 @@ export default function VirtualSiliconPage() {
           <p className="text-sm text-zinc-400">V0.6 records where computation runs on that same cluster: inside the cell, on an existing bond, or from verified memory. It leaves milestones V1–V4 proposed.</p>
           <p className="text-sm text-zinc-400">V0.7 records a small-scale Level 1 test: four V0 cells behind one shared interface. Milestone V1 stays proposed. V2 supercluster and V3 virtual chip stay proposed.</p>
           <p className="text-sm text-zinc-400">V0.8 records a Level 2 supercluster: one parent, four Level 1 clusters, and 16 cells. Level 3 stays proposed. The earlier V1–V4 list remains as a superseded proposal.</p>
+          <p className="text-sm text-zinc-400">V0.9 records adaptive multiscale execution on that same supercluster: one overhead reduction, a small bounded verified memory, and a parent that picks the next action from measured evidence. No level is added. V1.0 and V1.1 stay proposed.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -111,6 +113,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v08-supercluster" className={linkClass}>V0.8 supercluster</Link>
             {" · "}
+            <Link href="#v09-adaptive" className={linkClass}>V0.9 adaptive execution</Link>
+            {" · "}
             <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
@@ -124,6 +128,8 @@ export default function VirtualSiliconPage() {
         <CustomerSavingsSection />
 
         <VirtualSiliconProposal />
+
+        <VirtualSiliconV09Section />
 
         <WiringStatus />
         <LicensingNotice />

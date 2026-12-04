@@ -1,0 +1,938 @@
+{
+  "ablation_rule": "Ablations run on the same tasks and are reported, not used for the verdict. reduction-only: commit in place, no memory, no autonomy. memory-only: the V0.8 publish and parent-read ledger with the same bounded memory and the same autonomy. no-autonomy: commit in place and memory with REUSE_AND_RECORD fixed for every epoch. v0.8-parity: the V0.9 unit code with the V0.8 ledger, no memory, and no autonomy; it must reproduce the V0.8 hierarchical totals exactly, which checks that the V0.9 units changed nothing but the declared mechanisms.",
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "arms": {
+    "ablations": [
+      {
+        "config": {
+          "autonomy": false,
+          "commitInPlace": true,
+          "memory": false
+        },
+        "id": "reduction-only"
+      },
+      {
+        "config": {
+          "autonomy": true,
+          "commitInPlace": false,
+          "memory": true
+        },
+        "id": "memory-only"
+      },
+      {
+        "config": {
+          "autonomy": false,
+          "commitInPlace": true,
+          "memory": true
+        },
+        "id": "no-autonomy"
+      },
+      {
+        "config": {
+          "autonomy": false,
+          "commitInPlace": false,
+          "memory": false
+        },
+        "id": "v0.8-parity"
+      }
+    ],
+    "primary": [
+      {
+        "id": "flat",
+        "rule": "The V0.8 flat 16-cell reference driver, unchanged. No memory."
+      },
+      {
+        "id": "hierarchical-v0.8",
+        "rule": "The V0.8 Level2Supercluster over four V0.7 Level1Cluster units, unchanged. No memory."
+      },
+      {
+        "id": "hierarchical-v0.9",
+        "rule": "V0.9 units: commit in place, bounded verified `.self()` reuse in each Level 1 child, and Level 2 autonomy."
+      }
+    ]
+  },
+  "autonomy": {
+    "reprobe_after_epochs": 2,
+    "rule": "State S_t is (action A_t, epochs spent in that action, the four bounded child records). Actions are REUSE_AND_RECORD (each child looks up its `.self()` record, reuses only a verified entry, and records fresh commits) and COMPUTE_ONLY (no lookup and no write). Evidence E_t is measured on epoch t: eligible lookups L_t and verified hits H_t summed over the four child slots. F: epochs 0 and 1 are warm-up and use REUSE_AND_RECORD. After epoch t >= 1, if A_t is REUSE_AND_RECORD and L_t > 0 and 4 * H_t < L_t (verified hit rate below 1/4), A_{t+1} is COMPUTE_ONLY; otherwise A_{t+1} stays REUSE_AND_RECORD. If A_t is COMPUTE_ONLY and it has run 2 epochs, A_{t+1} is REUSE_AND_RECORD for one re-probe epoch, then the same test applies. Each decision reads 8 evidence words (16 operations) and runs 6 decision operations. Each lookup and each verified hit adds 1 counter operation. The control word to each child costs 2 operations per task. The threshold 1/4 is fixed before the run and is not revised after it.",
+    "threshold": "1/4",
+    "update": "S_{t+1} = F(S_t, A_t, E_t)",
+    "warmup_epochs": 2
+  },
+  "clinical_claims": false,
+  "commit_in_place_rule": "Overhead reduction (one mechanism): commit in place. In V0.8 every Level 1 and Level 2 commit copied its 11 aggregated words into a published register (2 operations per word) and the parent then read each published word back and checked its residue range (2 operations per word). The aggregation step already wrote those 11 words with a mask by 65535, so the copy duplicates a write and the range check duplicates the mask. In V0.9 the aggregation registers are the committed registers. Commit writes one commit flag (1 operation, 1 crossing) and the parent reads the aggregation registers directly inside its own counted aggregation. Words, order, and values are unchanged, so every arm computes the same function. Level 0 publish is unchanged because the V0.7 cell is frozen.",
+  "control_rule": "The Level 2 parent sends one control word to each Level 1 child before load: 0 = COMPUTE_ONLY, 1 = REUSE_AND_RECORD. The write and the child read cost 2 operations per child. The child never chooses its own action.",
+  "correctness_rule": "The flat arm is the reference. It is the V0.8 flat 16-cell driver. Its cells are checked against a pure reference that calls the V0 step and foldReceived directly. Every other arm is compared to the flat arm on all 16 cell states, faces, and folded outcomes, on the four Level 1 committed views, and on the Level 2 view. On a verified reuse the cell words come from the record and the faces from the face-sum identity applied to the checked port words; they are compared to the flat cells like any computed task. A task is a verified outcome when every word matches and all 16 V0 probes are rejected.",
+  "decisions": [
+    "V0.9 adds no architectural level. Level 0 is the frozen V0.7 cell, Level 1 and Level 2 keep the V0.8 shape: four ports, six edges, load, step, commit, accept, fold, accounting. The V0.9 units are new classes in new files; V0 through V0.8 files are imported and never edited.",
+    "One overhead reduction: commit in place. The duplicated 11-word publish copy and the 11-word parent range read at Level 1 and Level 2 are removed; a 1-operation commit flag replaces them. The function computed is unchanged, so no new reference function is needed.",
+    "Memory: each of the four Level 1 child slots owns a bounded `.self()` record store, capacity 8, least recently used eviction. Records persist across tasks within a workload. They are cleared between workloads.",
+    "Reuse requires identity, conditions, generation, and an independent witness chain recomputed from the inbound features. The record never certifies itself. The chain cost is counted on every lookup that finds a candidate.",
+    "Autonomy: the Level 2 parent picks REUSE_AND_RECORD or COMPUTE_ONLY for the next epoch from measured verified hits and lookups, with a 2-epoch warm-up, a fixed 1/4 threshold, and a re-probe after 2 compute-only epochs.",
+    "Adversarial memory probes run once per memory arm per workload, at the end of epoch 1: poisoned output word, poisoned but internally consistent record, stale generation, mismatched condition key, and mismatched identity. All must be rejected. One unmodified control entry must be accepted, so the gate is shown not to reject everything. Their costs are charged to the arm.",
+    "Workloads: K = 6 epochs of 4 tasks. repeat-cycle is the demonstration task. hot-cold mixes 2 repeating and 2 new tasks per epoch. no-repeat never repeats. The verdict uses the pooled aggregate. Each workload is reported.",
+    "Fresh seeds: 11 seeds that are not 9 or 13 and do not appear in any earlier capability fixture. The check script reads every fixture and asserts disjointness.",
+    "Economic proxy: the frozen V0.3 weights 1 per software operation and 2 per memory operation, labeled proxy, not market price. Memory operations are the V0 probe retrieve and verify plus every V0.9 memory lookup, verification, write, eviction, touch, and probe-harness operation. No revenue is claimed.",
+    "BarrierNode is off. Skip-and-recovery is off. Edge nodes are off. The 4D-SCP STUB keeps its label and is not called; the face-sum identity in the witness chain is recomputed in software.",
+    "V1.0 Recursive verified memory and V1.1 Hardware correspondence stay PROPOSED. V0.9 includes a small bounded memory; V1.0 would extend it."
+  ],
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memoryOpUnitCost": 2,
+    "softwareOpUnitCost": 1
+  },
+  "epochs": 6,
+  "flat_memory_note": "Flat has no memory. A V0.9 win over flat on a repeat workload is a reuse advantage that the hierarchy enables (each Level 1 child owns a bounded record and the Level 2 parent decides when to use it). It is not an advantage of the hierarchy alone. Level 0 work is identical on every computed task, so the overhead reduction alone cannot beat flat.",
+  "format": "virtual-silicon-v0.9-preregistration",
+  "framing": "This is a proposed architecture, not an established performance theorem.",
+  "fresh_seeds": [
+    10593203,
+    10593209,
+    10593217,
+    10593241,
+    10593253,
+    10593259,
+    10593271,
+    10593283,
+    10593301,
+    10593311,
+    10593323
+  ],
+  "level4_writes": false,
+  "memory": {
+    "capacity_per_child": 8,
+    "capacity_rule": "Each Level 1 child slot owns one bounded record store with capacity 8 entries. When a write would exceed 8 entries, the least recently used entry is evicted first. Use means a verified hit or a write. Eviction costs 1 counted operation (the index delete).",
+    "child_slots": 4,
+    "condition_key": [
+      7,
+      1,
+      16,
+      1
+    ],
+    "entry_rule": "An entry holds the workload identity key (the 16 inbound feature words of the child, compared word for word, not a hash), the execution-condition key (4 words), the generation word, the committed outputs (for each of the 4 cells: the 4 committed port words S, the 6 committed edge residues, the local outcome, and the folded outcome; then the 11-word Level 1 committed view), and the verification witness (for each cell the face-sum residue T = S0 + S1 + S2 + S3 mod 65536). A write first derives T for each cell (3 adds and 1 mask, 16 operations for 4 cells), then costs 1 operation per stored word plus 1 index insert: 16 + 16 + 4 + 1 + 4 x 13 + 11 + 1 = 101.",
+    "generation": 1,
+    "lookup_ops": 17,
+    "reuse_rule": "Reuse is allowed only when all of these pass on the same lookup: (1) identity: the 16 stored identity words equal the 16 inbound words; (2) conditions: the 4 stored condition words equal the current condition key; (3) generation: the stored generation equals the current generation, otherwise the entry is stale; (4) correctness: an independent witness chain recomputed from the inbound feature words and the stored port words matches every stored committed word. The chain has no early exit, so its cost is the same on every verified lookup. A failed lookup falls back to full computation through the cells, and the fresh commit overwrites the rejected entry.",
+    "soundness_rule": "Why the witness chain is sound. (a) Vertex binding: the V0 vertex update starts at f and applies VERTEX_STEPS = 8 rounds of x -> c*x + f + k modulo 65536 with c = v + 3. Every round is affine in f over the ring of integers modulo 65536, so S_v = (A_v * f_v + K_v) mod 65536 for constants A_v and K_v computed from the frozen recurrence. The check script proves the identity for every legal feature 1..250 on all four vertices. A stored port word that does not belong to the inbound features fails this check, even when every other stored word was forged to agree with it. (b) Edge residues: each committed edge must equal (S_u + S_v) mod 65536 on its declared edge, which is the V0 edge payload. (c) Face sum: the V0 face loop adds S_i + S_j + S_k four times, so each face equals 4 * (T - S_opposite) mod 65536 with T = S0 + S1 + S2 + S3. That is the frozen V0.2 face-sum identity used by the 4D-SCP STUB recovery rule; this chain recomputes it in software and does not call the stub. (d) Local outcome: the sum of the four faces and six edges modulo 65536, as in the V0 step. (e) Fold: each cell's folded outcome is its local outcome plus the residues its bonded neighbours send on the V0.4 bonds, taken from the neighbours' already checked edges. (f) The Level 1 view is re-aggregated from the checked cell words with the V0.8 aggregation and compared word for word. Together (a) through (f) recompute every stored committed word from the inbound features, so a stored word that differs from what the V0 cell would compute is rejected. The chain is cheaper than recomputation because (a) and (c) are closed forms of the V0 loops. Those closed forms could also shorten fresh computation in every arm, flat included; V0.9 does not use them for fresh computation, so every computed task runs the frozen V0 step.",
+    "verify_ops": 431,
+    "write_ops": 101
+  },
+  "milestone": "V0.9",
+  "new_architectural_levels": 0,
+  "performance_theorem": false,
+  "phi": false,
+  "physical_asic": false,
+  "physical_fpga": false,
+  "power": "needs real board",
+  "preregistrationHash": "0a1f8cf7bf62d12e9654de131844321280041aa11b0c333b7de798caba86c528",
+  "primary_rule": "PRIMARY success. Pooled over the three pre-declared workloads, hierarchical V0.9 operations per verified outcome are STRICTLY less than flat and STRICTLY less than hierarchical V0.8. The integer tests are v09Ops * flatVerified < flatOps * v09Verified and v09Ops * v08Verified < v08Ops * v09Verified. In addition every task on every arm is bit-exact against the flat reference (the flat reference itself matches a pure V0 recomputation), 100% of probes are rejected (every V0 unverified probe and every adversarial memory probe), every level, message, memory, control, and decision cost is inside totalOps, and every reuse passed identity, conditions, generation, and the witness chain. If all hold, the verdict is MET. If the counts are finite and any part fails, the verdict is NOT MET. If an arm has no verified outcome or the repeat run disagrees, the verdict is INSUFFICIENT_EVIDENCE. The verdict is not revised after the arms run.",
+  "replay": {
+    "check": "npm run check:virtual-silicon-v0.9",
+    "command": "npm run virtual-silicon:v0.9-benchmark"
+  },
+  "reserved_seed_rule": "A fresh seed is rejected when it is 9 or 13, when it appears as a seed field in any earlier capability fixture, or when its decimal digits occur anywhere under fixtures, scripts, src, or hw outside this pre-registration, its result fixture, its schedule module, and the workbench copy that quotes the recorded run. The check script reads every earlier fixture and asserts disjointness; earlier seeds are not copied into this file.",
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "schedule": [
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e0-k0-s10593203-u0-i0",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e0-k1-s10593203-u1-i1",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e0-k2-s10593203-u2-i2",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e0-k3-s10593203-u3-i3",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e1-k0-s10593203-u0-i4",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e1-k1-s10593203-u1-i5",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e1-k2-s10593203-u2-i6",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e1-k3-s10593203-u3-i7",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e2-k0-s10593203-u0-i8",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e2-k1-s10593203-u1-i9",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e2-k2-s10593203-u2-i10",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e2-k3-s10593203-u3-i11",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e3-k0-s10593203-u0-i12",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e3-k1-s10593203-u1-i13",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e3-k2-s10593203-u2-i14",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e3-k3-s10593203-u3-i15",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e4-k0-s10593203-u0-i16",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e4-k1-s10593203-u1-i17",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e4-k2-s10593203-u2-i18",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e4-k3-s10593203-u3-i19",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5278945ea34ee2782f8e2d079982143db6098973fd9dbd81e09d997ed152dd7e",
+      "slot": 0,
+      "taskId": "v09-repeat-cycle-e5-k0-s10593203-u0-i20",
+      "unique": 0,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "112d797a4ca44c68b312e06450cf546f9d02ab76d03c2b56329f9453a2ae4cb5",
+      "slot": 1,
+      "taskId": "v09-repeat-cycle-e5-k1-s10593203-u1-i21",
+      "unique": 1,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "1d52cc7c6e1f318557ded3355a307582dba66a8e3fd82347f6e819640b83dd35",
+      "slot": 2,
+      "taskId": "v09-repeat-cycle-e5-k2-s10593203-u2-i22",
+      "unique": 2,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593203,
+      "signature_sha256": "5b1c5d73b8a26012c5dca47a7061a86eadd3fe674706a952975d1723f926e053",
+      "slot": 3,
+      "taskId": "v09-repeat-cycle-e5-k3-s10593203-u3-i23",
+      "unique": 3,
+      "workload": "repeat-cycle"
+    },
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e0-k0-s10593209-u0-i0",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 0,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e0-k1-s10593209-u1-i1",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593217,
+      "signature_sha256": "e126faa6e902634adcbb2598aca503464d3d09ebbf71088079a729382c5cb3af",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e0-k2-s10593217-u0-i2",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593217,
+      "signature_sha256": "e357ca289e2d7d2e21c8f2295632897ed3afa4c5a104e9b6b5853728763cb1bd",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e0-k3-s10593217-u1-i3",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e1-k0-s10593209-u0-i4",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 1,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e1-k1-s10593209-u1-i5",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593217,
+      "signature_sha256": "a36dc2e9c62457da28ca31819fb1c2aa8ea89963c180899dca1c33bb9eb08233",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e1-k2-s10593217-u2-i6",
+      "unique": 2,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593217,
+      "signature_sha256": "384c176b5f6aff81bbeb8444c4d1b9334c843848ea132e6c9309de9147b1ac82",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e1-k3-s10593217-u3-i7",
+      "unique": 3,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e2-k0-s10593209-u0-i8",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 2,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e2-k1-s10593209-u1-i9",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593241,
+      "signature_sha256": "e96a65c328d914007c1193cbd40750cf78d51abab2770b28d25522e56d9ff0cb",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e2-k2-s10593241-u0-i10",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593241,
+      "signature_sha256": "b396af2d41f41c8307697b50997e3adcc231a869d5da9e573b29e6c7f2af4929",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e2-k3-s10593241-u1-i11",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e3-k0-s10593209-u0-i12",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 3,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e3-k1-s10593209-u1-i13",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593241,
+      "signature_sha256": "c807ebb811219e725ddaf77c6bfbc59fe48c9c376c97697feaac3da8ca60d677",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e3-k2-s10593241-u2-i14",
+      "unique": 2,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593241,
+      "signature_sha256": "c7ddf33a048f60d638b8b5943cdca8f625c9ff0ddd2c864fe655c01810eeb19d",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e3-k3-s10593241-u3-i15",
+      "unique": 3,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e4-k0-s10593209-u0-i16",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 4,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e4-k1-s10593209-u1-i17",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593253,
+      "signature_sha256": "e36db382d41eeb36f86d6f38fd7c631610aa1d7d661fd2f437c8cacf3bda262d",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e4-k2-s10593253-u0-i18",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593253,
+      "signature_sha256": "ce63b056b389e26f3274ace4b76eb05d4b2f8c1f595661c766d3184549646f70",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e4-k3-s10593253-u1-i19",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "78acb82b8cf56217adb1563ef20b6e37c92c5279454e7635f1abd01a0bc91928",
+      "slot": 0,
+      "taskId": "v09-hot-cold-e5-k0-s10593209-u0-i20",
+      "unique": 0,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 5,
+      "role": "hot",
+      "seed": 10593209,
+      "signature_sha256": "94cba0d4a76c55eca4cb83526e73ba7a2dfdb24d02f1ef390ee36f9585ab0bfb",
+      "slot": 1,
+      "taskId": "v09-hot-cold-e5-k1-s10593209-u1-i21",
+      "unique": 1,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593253,
+      "signature_sha256": "16cbdb23e3e22d263086507471c8bc0d34605672b94e86028bf8895007f7281c",
+      "slot": 2,
+      "taskId": "v09-hot-cold-e5-k2-s10593253-u2-i22",
+      "unique": 2,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593253,
+      "signature_sha256": "b234d2f96efac010e586105772693f93bacd2576b331d213a3cc47425d52670f",
+      "slot": 3,
+      "taskId": "v09-hot-cold-e5-k3-s10593253-u3-i23",
+      "unique": 3,
+      "workload": "hot-cold"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593259,
+      "signature_sha256": "f995d7f8683f5205f80c82977ceaf3350c878e08ce90191c8358f639055a8dab",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e0-k0-s10593259-u0-i0",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593259,
+      "signature_sha256": "7872a08c471c7e51d60994773717bd8ef6945efb866149b35879d4867af5a0ae",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e0-k1-s10593259-u1-i1",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593259,
+      "signature_sha256": "057170578c4896105100f5a1f5a5a49d8e0b57f0aaa583a40b28273d8cdbf728",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e0-k2-s10593259-u2-i2",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 0,
+      "role": "cold",
+      "seed": 10593259,
+      "signature_sha256": "8efbea18b24d158ee5a6f1d0c09df61753d8cd27978b39655e611ab3095523a4",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e0-k3-s10593259-u3-i3",
+      "unique": 3,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593271,
+      "signature_sha256": "9cad3c3d2367771f4e7397e9f1654dfd2dc6f5efa35b11d065ef82dd6a05a602",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e1-k0-s10593271-u0-i4",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593271,
+      "signature_sha256": "d4a22878dd0135ec62a0754201defb33670f323276f07b12e4a4c2c570f53dd7",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e1-k1-s10593271-u1-i5",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593271,
+      "signature_sha256": "7639ebd9eba377c16f86e5ed410b76249d7a3ec6b69dc76db96b1b574d909994",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e1-k2-s10593271-u2-i6",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 1,
+      "role": "cold",
+      "seed": 10593271,
+      "signature_sha256": "da634b47b7d57084d7d72d71423d683a53c1a8cfa3bca6285d875c50e385e2bf",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e1-k3-s10593271-u3-i7",
+      "unique": 3,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593283,
+      "signature_sha256": "a02a63f8a120b05136e0f79735f467728bdb1df60165ee51e3c15806050aa281",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e2-k0-s10593283-u0-i8",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593283,
+      "signature_sha256": "a1c3fc0a94f278ec66f48a005a3d46a5f4655493cd23a912da9c36219f04a5ba",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e2-k1-s10593283-u1-i9",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593283,
+      "signature_sha256": "70b61a063869f951e757d9ba4f3d2847a48b50a6083c7e7c9db6f7f52527473c",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e2-k2-s10593283-u2-i10",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 2,
+      "role": "cold",
+      "seed": 10593283,
+      "signature_sha256": "a090da564c89edfafdd98424ea4ce8a4af8db0c0ae7f63f1e851f5ef9ac4e2f1",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e2-k3-s10593283-u3-i11",
+      "unique": 3,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593301,
+      "signature_sha256": "33f629198d770ee18631a955713e4e119adb091c59623e769bee586331e98b75",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e3-k0-s10593301-u0-i12",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593301,
+      "signature_sha256": "d4fe66ed47ff516a5902cd1e38d7cac249640ff85b5b254123906e3d59c45b15",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e3-k1-s10593301-u1-i13",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593301,
+      "signature_sha256": "2b771c2cdbeb778630c53cae164e53d5ae8c2b487a0b667b700f59014bb7bf4e",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e3-k2-s10593301-u2-i14",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 3,
+      "role": "cold",
+      "seed": 10593301,
+      "signature_sha256": "6b662d7dd3bbd4a5bd8037c209cbe6f055766e52e3039011b8a16335f1a53bbc",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e3-k3-s10593301-u3-i15",
+      "unique": 3,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593311,
+      "signature_sha256": "9aabb6fcb4b17b70b7d18ffdd0d00ab9bea136494b9855cff56993937fb6d6bf",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e4-k0-s10593311-u0-i16",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593311,
+      "signature_sha256": "4b2be5f26c40c84772cf8fa7d068800e12eb8f90fba5a74081e4271180f1731c",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e4-k1-s10593311-u1-i17",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593311,
+      "signature_sha256": "42c9a77f04a34419a0f06ab280cab8e0f071e3997e29717d52f5fc977b0beb39",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e4-k2-s10593311-u2-i18",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 4,
+      "role": "cold",
+      "seed": 10593311,
+      "signature_sha256": "26bcc6b851493aef9da869b2b885831d6b865dba7f7d9a8c0a4d0e0d995229aa",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e4-k3-s10593311-u3-i19",
+      "unique": 3,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593323,
+      "signature_sha256": "12d508e3ea734c6bac98992ff98e5a0131bb2d29a9c3d2a4ddd4032c795390f1",
+      "slot": 0,
+      "taskId": "v09-no-repeat-e5-k0-s10593323-u0-i20",
+      "unique": 0,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593323,
+      "signature_sha256": "9438e64f1a89aff838acb71fe06264d6c5a5259ebd9db7a17f8fc506fefd3391",
+      "slot": 1,
+      "taskId": "v09-no-repeat-e5-k1-s10593323-u1-i21",
+      "unique": 1,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593323,
+      "signature_sha256": "5b526f5762a4c416e1df062156f3fa113d0c8e63201da48af1d8fcb57e85b9c7",
+      "slot": 2,
+      "taskId": "v09-no-repeat-e5-k2-s10593323-u2-i22",
+      "unique": 2,
+      "workload": "no-repeat"
+    },
+    {
+      "epoch": 5,
+      "role": "cold",
+      "seed": 10593323,
+      "signature_sha256": "3ea184d51d18416c8c84155ac8835ce5bdc33014c9ed166fb22f4e99cccc08f9",
+      "slot": 3,
+      "taskId": "v09-no-repeat-e5-k3-s10593323-u3-i23",
+      "unique": 3,
+      "workload": "no-repeat"
+    }
+  ],
+  "schedule_sha256": "d80df2194afe1d8b4eab6faf8612dca5fafb8b3e9c39cb2d376015f2201cdf01",
+  "scp_stub": {
+    "called": false,
+    "is_rtl_hardware": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "secondary_reporting": [
+    "ablation: reduction-only, memory-only, no-autonomy",
+    "whether reduction-only beats flat, stated plainly",
+    "overhead reduction achieved against V0.8 (coordination overhead over flat, before and after)",
+    "reuse rate: verified hits / eligible lookups, and live and probe rejections",
+    "per-scale costs for levels 0, 1, and 2",
+    "per-workload results including the no-repeat workload",
+    "epoch curve: operations per verified outcome per epoch on every arm",
+    "economic proxy, labeled proxy, not market price"
+  ],
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED",
+  "tasks_per_epoch": 4,
+  "title": "Adaptive multiscale execution",
+  "total_ops_rule": "totalOps is the sum of the level 0, level 1, and level 2 ledgers. Each ledger is the V0.8 sum (vertex, face, outcome, local communication, route, feature crossing, publish, parent read, aggregation, probe, verify, 4D-SCP stub) plus the V0.9 terms: memory lookup, memory verification (the witness chain), memory write, eviction, LRU touch, adversarial probe harness, control words, evidence reads, evidence counters, and decision operations. Memory and probe-harness costs sit at level 1, where the records live. Control, evidence reads, evidence counters, and decisions sit at level 2. The 4D-SCP stub is not called. BarrierNode and edge nodes are off.",
+  "workload_grid": [
+    {
+      "cold_per_epoch": 0,
+      "cold_seeds": [],
+      "factor": "Demonstration task. The same four Level 2 tasks run in every epoch. Epoch 0 meets them for the first time. Epochs 1 through 5 repeat them.",
+      "hot_per_epoch": 4,
+      "hot_seeds": [
+        10593203
+      ],
+      "hot_uniques": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "id": "repeat-cycle",
+      "kind": "repeat-heavy",
+      "profile": "compact"
+    },
+    {
+      "cold_per_epoch": 2,
+      "cold_seeds": [
+        10593217,
+        10593241,
+        10593253
+      ],
+      "factor": "Two hot tasks repeat in every epoch. Two cold tasks per epoch are new and never repeat. After epoch 0 at most half of the tasks can repeat.",
+      "hot_per_epoch": 2,
+      "hot_seeds": [
+        10593209
+      ],
+      "hot_uniques": [
+        0,
+        1
+      ],
+      "id": "hot-cold",
+      "kind": "mixed",
+      "profile": "spread"
+    },
+    {
+      "cold_per_epoch": 4,
+      "cold_seeds": [
+        10593259,
+        10593271,
+        10593283,
+        10593301,
+        10593311,
+        10593323
+      ],
+      "factor": "Every one of the 24 tasks is new. No Level 2 task and no Level 1 child input repeats, so verified reuse has nothing to hit. This workload measures what memory and autonomy cost when they cannot help.",
+      "hot_per_epoch": 0,
+      "hot_seeds": [],
+      "hot_uniques": [],
+      "id": "no-repeat",
+      "kind": "no-repeat",
+      "profile": "compact"
+    }
+  ]
+}

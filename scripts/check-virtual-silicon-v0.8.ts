@@ -288,13 +288,26 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v0.7.ts",
   V08_FIXTURE_PATH,
   V08_PREREG_PATH,
+  "src/lib/capability/engine/virtual-silicon/suite-v09.ts",
+  "src/lib/capability/engine/virtual-silicon/self-memory-v09.ts",
+  "src/lib/capability/engine/virtual-silicon/hierarchy-v09.ts",
+  "src/lib/capability/engine/virtual-silicon/autonomy-v09.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v09.ts",
+  "src/components/capability/VirtualSiliconV09Section.tsx",
+  "src/components/capability/CustomerSavingsSection.tsx",
+  "src/lib/capability/customer-savings.ts",
+  "scripts/virtual-silicon-v0.9-benchmark.ts",
+  "scripts/check-virtual-silicon-v0.8.ts",
+  "scripts/check-virtual-silicon-v0.9.ts",
+  "fixtures/capability/virtual-silicon-v0.9.json",
+  "fixtures/capability/virtual-silicon-v0.9-prereg.json",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.8 files and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (
   rel.startsWith("src/lib/level4/")
   || rel.startsWith("hw/scp4d/")
-  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.8"))
+  || (rel.startsWith("fixtures/capability/virtual-silicon-v0") && !rel.includes("v0.8") && !rel.includes("v0.9"))
   || rel === "src/lib/capability/engine/virtual-silicon/cell.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/memory.ts"
   || rel === "src/lib/capability/engine/virtual-silicon/skip-recovery.ts"
