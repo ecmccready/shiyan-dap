@@ -179,6 +179,11 @@ export function CustomerSavingsSection() {
             {item.reason}
           </p>
         ))}
+        {report.unmapped.map((item) => (
+          <p key={item.milestone} className="text-sm text-zinc-300" data-unmapped-milestone={item.milestone} data-unmapped-verdict={item.verdict}>
+            {item.milestone} is {item.verdict}. {item.reason}
+          </p>
+        ))}
       </div>
       <AcquisitionGateAudit />
     </section>

@@ -2,7 +2,7 @@
  * Read-only view of measured Virtual Silicon savings.
  * Numbers come from the frozen fixtures. This module does not write them.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CUSTOMER_SAVINGS_TITLE } from "@/lib/capability/acquisition-gate-audit";
@@ -57,6 +57,13 @@ export type OmittedMilestone = {
   reason: string;
 };
 
+export type UnmappedMilestone = {
+  milestone: string;
+  verdict: "INSUFFICIENT_EVIDENCE";
+  reason: string;
+  fixturePath: string;
+};
+
 export type HardwarePerformance = {
   label: typeof PNR_LABEL;
   disclosure: string;
@@ -74,6 +81,7 @@ export type CustomerSavingsReport = {
   rows: SavingsRow[];
   notSavings: NotSavingsNote[];
   omitted: OmittedMilestone[];
+  unmapped: UnmappedMilestone[];
   hardware: HardwarePerformance;
   power: "needs real board";
   proxyLabel: typeof PROXY_LABEL;
@@ -287,47 +295,122 @@ function readNotMet(rel: string, milestone: string, leverageName: string): NotSa
   };
 }
 
-function readV05(): { rows: SavingsRow[]; notSavings: NotSavingsNote[]; omitted: OmittedMilestone[] } {
+function insufficient(milestone: string, fixturePath: string): UnmappedMilestone {
+  return {
+    milestone,
+    verdict: "INSUFFICIENT_EVIDENCE",
+    reason: `${milestone} has no frozen field map. No savings numbers are shown.`,
+    fixturePath,
+  };
+}
+
+/** V0.5 field map. Reads only recorded comparison fields. Returns null when the shape is incomplete. */
+function mapV05(fixture: Record<string, unknown>, fixturePath: string): SavingsRow | null {
+  if (str(fixture, "milestone") !== "V0.5" || str(fixture, "verdict") !== "MET") return null;
+  const row = readSavingsGroup(fixture, "V0.5", str(fixture, "topology_id"), fixturePath);
+  if (row.proxy !== null) return null;
+  const armB = aggregateOf(findArm(fixture.arms, "B"));
+  const armG = aggregateOf(findArm(fixture.arms, "G"));
+  if (typeof armB.edgeNodeOps === "number" || typeof armG.edgeNodeOps === "number") {
+    const edgeB = num(armB, "edgeNodeOps");
+    const edgeG = num(armG, "edgeNodeOps");
+    const count = Array.isArray(fixture.edge_nodes) ? fixture.edge_nodes.length : 0;
+    if (count === 0 || edgeB !== edgeG) return null;
+    row.edgeNodeNote = `The ${count} edge nodes add the same fixed cost to both arms: edgeNodeOps ${formatFixtureNumber(edgeB)} on Arm B and edgeNodeOps ${formatFixtureNumber(edgeG)} on Arm G.`;
+  }
+  return row;
+}
+
+/**
+ * Known milestones use a frozen field map. Any other milestone, including a later one
+ * with no map, is INSUFFICIENT_EVIDENCE. This function does not throw.
+ */
+export function readVirtualSiliconMilestone(
+  milestone: string,
+  fixture: Record<string, unknown>,
+  fixturePath: string,
+): { kind: "savings"; row: SavingsRow } | { kind: "insufficient"; item: UnmappedMilestone } {
+  if (milestone !== "V0.5") return { kind: "insufficient", item: insufficient(milestone, fixturePath) };
+  try {
+    const row = mapV05(fixture, fixturePath);
+    if (!row) return { kind: "insufficient", item: insufficient(milestone, fixturePath) };
+    return { kind: "savings", row };
+  } catch {
+    return { kind: "insufficient", item: insufficient(milestone, fixturePath) };
+  }
+}
+
+function readV05(): { rows: SavingsRow[]; notSavings: NotSavingsNote[]; omitted: OmittedMilestone[]; unmapped: UnmappedMilestone[] } {
   if (!existsSync(join(repoRoot(), V05_PATH))) {
     return {
       rows: [],
       notSavings: [],
       omitted: [{ milestone: "V0.5", reason: "No V0.5 fixture is on this tree, so V0.5 is not shown." }],
+      unmapped: [],
     };
   }
-  const fixture = readJson(V05_PATH);
-  const verdict = str(fixture, "verdict");
-  if (verdict !== "MET") {
-    if (typeof fixture.leverageGvsB !== "number") {
+  try {
+    const fixture = readJson(V05_PATH);
+    const verdict = typeof fixture.verdict === "string" ? fixture.verdict : "";
+    if (verdict !== "MET") {
+      if (typeof fixture.leverageGvsB !== "number") {
+        return {
+          rows: [],
+          notSavings: [],
+          omitted: [{ milestone: "V0.5", reason: `V0.5 verdict is ${verdict}, so it is not shown as savings.` }],
+          unmapped: [],
+        };
+      }
       return {
         rows: [],
-        notSavings: [],
-        omitted: [{ milestone: "V0.5", reason: `V0.5 verdict is ${verdict}, so it is not shown as savings.` }],
+        notSavings: [{
+          milestone: "V0.5",
+          verdict,
+          leverageName: "leverageGvsB",
+          leverage: fixture.leverageGvsB,
+          fixturePath: V05_PATH,
+        }],
+        omitted: [],
+        unmapped: [],
       };
     }
-    return {
-      rows: [],
-      notSavings: [{
-        milestone: "V0.5",
-        verdict,
-        leverageName: "leverageGvsB",
-        leverage: fixture.leverageGvsB,
-        fixturePath: V05_PATH,
-      }],
-      omitted: [],
-    };
+    const mapped = readVirtualSiliconMilestone("V0.5", fixture, V05_PATH);
+    if (mapped.kind === "savings") return { rows: [mapped.row], notSavings: [], omitted: [], unmapped: [] };
+    return { rows: [], notSavings: [], omitted: [], unmapped: [mapped.item] };
+  } catch {
+    return { rows: [], notSavings: [], omitted: [], unmapped: [insufficient("V0.5", V05_PATH)] };
   }
-  if (str(fixture, "milestone") !== "V0.5") throw new Error("V0.5 milestone field drifted");
-  const row = readSavingsGroup(fixture, "V0.5", str(fixture, "topology_id"), V05_PATH);
-  if (row.proxy !== null) throw new Error("V0.5 fixture gained an economic proxy this reader does not know");
-  if (!Array.isArray(fixture.edge_nodes) || fixture.edge_nodes.length === 0) {
-    throw new Error("V0.5 edge nodes are missing");
+}
+
+const MAPPED_FIXTURES = new Set([
+  "virtual-silicon-v0.2.json",
+  "virtual-silicon-v0.3.json",
+  "virtual-silicon-v0.4.json",
+  "virtual-silicon-v0.5.json",
+]);
+
+function readUnmappedFixtures(): UnmappedMilestone[] {
+  let names: string[] = [];
+  try {
+    names = readdirSync(join(repoRoot(), "fixtures/capability"));
+  } catch {
+    return [];
   }
-  const edgeB = num(aggregateOf(findArm(fixture.arms, "B")), "edgeNodeOps");
-  const edgeG = num(aggregateOf(findArm(fixture.arms, "G")), "edgeNodeOps");
-  if (edgeB !== edgeG) throw new Error("V0.5 edge-node cost is not the same on both arms");
-  row.edgeNodeNote = `The ${fixture.edge_nodes.length} edge nodes add the same fixed cost to both arms: edgeNodeOps ${formatFixtureNumber(edgeB)} on Arm B and edgeNodeOps ${formatFixtureNumber(edgeG)} on Arm G.`;
-  return { rows: [row], notSavings: [], omitted: [] };
+  const out: UnmappedMilestone[] = [];
+  for (const name of names) {
+    if (!/^virtual-silicon-v0\.\d+\.json$/.test(name) || MAPPED_FIXTURES.has(name)) continue;
+    const fixturePath = `fixtures/capability/${name}`;
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(join(repoRoot(), fixturePath), "utf8"));
+      const fixture = isRecord(parsed) ? parsed : {};
+      const milestone = typeof fixture.milestone === "string" && fixture.milestone.length > 0 ? fixture.milestone : name;
+      const mapped = readVirtualSiliconMilestone(milestone, fixture, fixturePath);
+      out.push(mapped.kind === "insufficient" ? mapped.item : insufficient(milestone, fixturePath));
+    } catch {
+      out.push(insufficient(name, fixturePath));
+    }
+  }
+  return out;
 }
 
 export function formatFixtureNumber(value: number): string {
@@ -381,6 +464,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
 
   const v05 = readV05();
   if (v05.rows.length > 0) rows.push(...v05.rows);
+  const unmapped = [...v05.unmapped, ...readUnmappedFixtures()];
   const stubLabel = rows[0]?.stubLabel;
   if (!stubLabel || rows.some((row) => row.stubLabel !== stubLabel)) {
     throw new Error("4D-SCP STUB label is not the same on every MET row");
@@ -391,6 +475,7 @@ export function buildCustomerSavings(): CustomerSavingsReport {
     rows,
     notSavings: [readNotMet(V01_PATH, "V0.1", "leverageFvsB"), ...v05.notSavings],
     omitted: v05.omitted,
+    unmapped,
     hardware: readHardware(v03, v03rtl),
     power: "needs real board",
     proxyLabel: PROXY_LABEL,

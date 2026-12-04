@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AcquisitionGateAudit, CustomerSavingsPointer } from "../src/components/capability/AcquisitionGateAudit";
 import { CustomerSavingsSection } from "../src/components/capability/CustomerSavingsSection";
 import { auditAcquisitionGate, CUSTOMER_SAVINGS_HREF, CUSTOMER_SAVINGS_SUMMARY, CUSTOMER_SAVINGS_TITLE } from "../src/lib/capability/acquisition-gate-audit";
-import { buildCustomerSavings, formatFixtureNumber, PNR_LABEL, PROXY_LABEL } from "../src/lib/capability/customer-savings";
+import { buildCustomerSavings, formatFixtureNumber, PNR_LABEL, PROXY_LABEL, readVirtualSiliconMilestone } from "../src/lib/capability/customer-savings";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -175,6 +175,32 @@ check("V0.2, V0.4, and V0.5 have no economic proxy column",
   && v05.economic_proxy === undefined);
 const v05EdgeB = arm(v05, "B").aggregate?.edgeNodeOps;
 const v05EdgeG = arm(v05, "G").aggregate?.edgeNodeOps;
+const mappedV05 = readVirtualSiliconMilestone("V0.5", v05 as unknown as Record<string, unknown>, "fixtures/capability/virtual-silicon-v0.5.json");
+check("V0.5 frozen field map reads the committed fixture",
+  mappedV05.kind === "savings"
+  && mappedV05.row.operationsSaved === 4608
+  && mappedV05.row.opsPerVerifiedOutcomeB === 437.5
+  && mappedV05.row.opsPerVerifiedOutcomeG === 398.5
+  && mappedV05.row.leverageGvsB === 1.097867001255
+  && mappedV05.row.edgeNodeNote?.includes("edgeNodeOps 864") === true);
+const unknownMilestone = readVirtualSiliconMilestone("V0.6", {
+  verdict: "MET",
+  leverageGvsB: 99,
+  computationsAvoided_delta_G_minus_B: 12345,
+  arms: [],
+}, "fixtures/capability/virtual-silicon-v0.6.json");
+const unknownText = unknownMilestone.kind === "insufficient"
+  ? `${unknownMilestone.item.milestone} is ${unknownMilestone.item.verdict}. ${unknownMilestone.item.reason}`
+  : "";
+check("a milestone with no field map is INSUFFICIENT_EVIDENCE and does not throw",
+  unknownMilestone.kind === "insufficient"
+  && unknownMilestone.item.verdict === "INSUFFICIENT_EVIDENCE"
+  && unknownText.includes("INSUFFICIENT_EVIDENCE")
+  && unknownText.includes("no frozen field map")
+  && !unknownText.includes("99")
+  && !unknownText.includes("12345")
+  && report.rows.every((row) => row.milestone !== "V0.6")
+  && report.unmapped.every((item) => item.verdict === "INSUFFICIENT_EVIDENCE"));
 check("V0.5 edge nodes add the same cost to both arms",
   Array.isArray(v05.edge_nodes)
   && v05.edge_nodes.length === 4
