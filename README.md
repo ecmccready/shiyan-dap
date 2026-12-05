@@ -14,7 +14,7 @@ The commercial focus is **measurable computational improvement**. A customer bri
 **Live product:** https://shiyan-dap.vercel.app  
 **Repository:** https://github.com/ecmccready/shiyan-dap
 
-## Recent prognosis: bounded experience reuse
+## Research thesis: bounded experience reuse
 
 *Updated 2026-12-02 from merge commit [`be5061e`](https://github.com/ecmccready/shiyan-dap/commit/be5061e3d634a3a53ca394aa49f0aa202c70878d), “Merge pull request #69 from ecmccready/docs/readme-commercial-focus.”*
 
@@ -51,7 +51,7 @@ State representation · specialized execution · hardware verification
 
 ### What changed on 2026-12-02
 
-The current merge records the isolated **BarrierNode v1** result: a finite 1-to-0 contracting-barrier comparison between Arm C (untouched Adaptive v4) and Arm E (Adaptive v4 plus the barrier) on fresh seeds. The pre-registered run was **MET** at a leverage ratio of **2.749997738927528**. Every barrier-loop cost remained inside Arm E’s sequential total.
+The 2026-12-02 merge records the isolated **BarrierNode v1** result: a finite 1-to-0 contracting-barrier comparison between Arm C (untouched Adaptive v4) and Arm E (Adaptive v4 plus the barrier) on fresh seeds. The pre-registered run was **MET** at a leverage ratio of **2.749997738927528**. Every barrier-loop cost remained inside Arm E’s sequential total.
 
 This moves the project from a general verified-memory proposition toward an experimentally bounded mechanism for reducing repeated computation. It is promising evidence of a reuse mechanism, but it does not establish broad or universal compounding. The claims remain constrained to the specified workload, fixture, correctness criteria, and run protocol.
 
@@ -67,7 +67,7 @@ This moves the project from a general verified-memory proposition toward an expe
 - **4D state compression (M1–M5):** a software capability used by the production experience and proof pipeline for configured tenants.
 - **4D-SCP:** an isolated research track exploring compressed-state computation in software models and Verilog RTL. It is not connected to production routes.
 
-The customer journey is available through [assessment](/assess), [characterization](/journey/characterize), [optimization](/journey/optimize), [proof](/journey/prove), and [deployment or handoff](/journey/deploy). The [Computational Improvement Proof](/workbench/compute-proof) presents evidence and its limits.
+The customer journey is available through [assessment](https://shiyan-dap.vercel.app/assess), [characterization](https://shiyan-dap.vercel.app/journey/characterize), [optimization](https://shiyan-dap.vercel.app/journey/optimize), [proof](https://shiyan-dap.vercel.app/journey/prove), and [deployment or handoff](https://shiyan-dap.vercel.app/journey/deploy). The [Computational Improvement Proof](https://shiyan-dap.vercel.app/workbench/compute-proof) presents evidence and its limits.
 
 Any pricing shown in the product is a **proposed test hypothesis**, not an established rate. Paid pilots or commercial licenses require a separate agreement; see [LICENSE](LICENSE).
 
