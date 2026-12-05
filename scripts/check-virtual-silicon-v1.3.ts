@@ -157,6 +157,8 @@ const V13_FILES = [
   "src/lib/capability/engine/virtual-silicon/hierarchy-v13.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v13.ts", "src/components/capability/VirtualSiliconV13Section.tsx",
   // V1.3 amendment A files (measured L1-vs-L2 separation), checked by check:virtual-silicon-v1.3a
   "fixtures/capability/virtual-silicon-v1.3-amendment-a.json", "fixtures/capability/virtual-silicon-v1.3-amendment-a-prereg.json", "scripts/virtual-silicon-v1.3a-benchmark.ts", "scripts/check-virtual-silicon-v1.3a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v13a.ts",
+  // V1.4 files (scaled L1 advantage and genuine L2 test), checked by check:virtual-silicon-v1.4
+  "fixtures/capability/virtual-silicon-v1.4.json", "fixtures/capability/virtual-silicon-v1.4-prereg.json", "scripts/virtual-silicon-v1.4-benchmark.ts", "scripts/check-virtual-silicon-v1.4.ts", "src/lib/capability/engine/virtual-silicon/suite-v14.ts", "src/lib/capability/engine/virtual-silicon/estimator-v14.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts", "src/components/capability/VirtualSiliconV14Section.tsx",
 ];
 const EARLIER_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "v1.1", "v1.1a", "v1.2", "v1.2a"].map((v) => `scripts/check-virtual-silicon-${v}.ts`);
 const SHARED = ["package.json", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"];
@@ -167,7 +169,7 @@ const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.3 files, the page, roadmap, evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || protectedModule.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.3")) || FROZEN_FILE_LIST_V13.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.3") && !rel.includes("virtual-silicon-v1.4")) || FROZEN_FILE_LIST_V13.includes(rel));
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, frozen fixtures, and frozen V0 through V1.2a files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || git("show", `${V13_BASE}:${item.path}`) !== read(item.path));
 check("frozen file bytes match the V1.3 base commit (V0 through V1.2 amendment A)", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V13.length, drifted.map((item) => item.path).join(", "));
@@ -206,7 +208,9 @@ const REPORTED_CHECK_EDITS: Record<string, string[]> = {
 check("earlier checks only gained V1.3 allowlist entries plus the reported roadmap renumbering and V1.2a diff-base pin",
   ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
   && Object.entries(REPORTED_CHECK_EDITS).every(([rel, lines]) => removedLines(rel).join("\n") === lines.join("\n")));
-const proposalLines = git("diff", "-U0", V13_BASE, "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
+/** V1.3's own commit: the roadmap renumbering is checked on the V1.3 range, since V1.4 renumbers it again. */
+const V13_HEAD = "7975707c69ed877925041cbc4e5b63b67a398520";
+const proposalLines = git("diff", "-U0", V13_BASE, V13_HEAD, "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
 check("proposal edit only renumbers the roadmap: V1.2 RECORDED, V1.3 CURRENT, Hardware correspondence V1.4 PROPOSED",
   proposalLines.join("\n") === [
     '-  { code: "V1.2", name: "Probabilistic multiscale autonomy", mark: "CURRENT" },',

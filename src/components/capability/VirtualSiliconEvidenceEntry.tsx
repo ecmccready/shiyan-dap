@@ -8,8 +8,17 @@
  * The V1.2 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.2-amendment-a.json; the amendment check compares them.
  * The V1.3 lines are copied from fixtures/capability/virtual-silicon-v1.3.json; the V1.3 check compares them.
  * The V1.3 amendment A line is copied from fixtures/capability/virtual-silicon-v1.3-amendment-a.json; the amendment check compares it.
+ * The V1.4 line is copied from fixtures/capability/virtual-silicon-v1.4.json; the V1.4 check compares it.
  */
 import Link from "next/link";
+
+const ENTRY_V14 = {
+  "verdict": "MET",
+  "a": "shared-clusters-scaled: L1-reuse 1020740 vs optimized L0 2158848",
+  "b": "met on recurring-superclusters-long-runs, recurring-superclusters-interleaved",
+  "l2": "recurring-superclusters-long-runs: L2 696130 vs L1 705322 vs optimized L0 1079424; recurring-superclusters-interleaved: L2 550120 vs L1 565216 vs optimized L0 1079424",
+  "c": "met on every other family"
+} as const;
 
 const ENTRY_V13A = {
   "verdict": "MET",
@@ -174,6 +183,7 @@ export function VirtualSiliconEvidenceEntry() {
       </p>
       <p data-virtual-silicon-evidence-v13={ENTRY_V13.verdict}>Additional evidence, V1.3 hierarchy advantage test (verdict {ENTRY_V13.verdict}): hard requirement (a) {ENTRY_V13.a} ({ENTRY_V13.win}); condition (b) {ENTRY_V13.b}. Proxy numerators, proxy, not market price.</p>
       <p data-virtual-silicon-evidence-amendment-v13a={ENTRY_V13A.verdict}>Additional evidence, V1.3 amendment A measured L1-vs-L2 separation (verdict {ENTRY_V13A.verdict}; the original V1.3 result stays {ENTRY_V13A.originalVerdict}): requirement (a) {ENTRY_V13A.a}; condition (b) {ENTRY_V13A.b}; {ENTRY_V13A.separation}. Constants measured in the original V1.3 run, fresh seeds; proxy, not market price.</p>
+      <p data-virtual-silicon-evidence-v14={ENTRY_V14.verdict}>Additional evidence, V1.4 scaled L1 advantage and genuine L2 test (verdict {ENTRY_V14.verdict}): (a) {ENTRY_V14.a}; (b) {ENTRY_V14.b} ({ENTRY_V14.l2}); (c) {ENTRY_V14.c}. Fresh seeds, frozen expected-cost choice; proxy numerators, proxy, not market price. <Link href="/workbench/virtual-silicon#v14-scaled-l1-genuine-l2" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.4 record</Link></p>
     </div>
   );
 }

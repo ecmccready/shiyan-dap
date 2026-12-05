@@ -971,8 +971,9 @@ const V08_SEQUENCE = [
   { code: "V1.0", name: "Recursive verified memory", mark: "RECORDED" },
   { code: "V1.1", name: "Autonomous multiscale strategy selection", mark: "RECORDED" },
   { code: "V1.2", name: "Probabilistic multiscale autonomy", mark: "RECORDED" },
-  { code: "V1.3", name: "Hierarchy advantage test", mark: "CURRENT" },
-  { code: "V1.4", name: "Hardware correspondence", mark: "PROPOSED" },
+  { code: "V1.3", name: "Hierarchy advantage test", mark: "RECORDED" },
+  { code: "V1.4", name: "Scaled L1 advantage and genuine L2 test", mark: "CURRENT" },
+  { code: "V1.5", name: "Hardware correspondence", mark: "PROPOSED" },
 ] as const;
 
 const V08 = {
