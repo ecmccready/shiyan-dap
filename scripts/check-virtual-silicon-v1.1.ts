@@ -314,6 +314,11 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v1.0.ts",
   V11_FIXTURE_PATH,
   V11_PREREG_PATH,
+  "fixtures/capability/virtual-silicon-v1.1-amendment-a.json",
+  "fixtures/capability/virtual-silicon-v1.1-amendment-a-prereg.json",
+  "scripts/virtual-silicon-v1.1a-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.1a.ts",
+  "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
