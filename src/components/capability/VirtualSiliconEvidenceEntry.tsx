@@ -7,8 +7,17 @@
  * The V1.2 lines are copied from fixtures/capability/virtual-silicon-v1.2.json; the V1.2 check compares them.
  * The V1.2 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.2-amendment-a.json; the amendment check compares them.
  * The V1.3 lines are copied from fixtures/capability/virtual-silicon-v1.3.json; the V1.3 check compares them.
+ * The V1.3 amendment A line is copied from fixtures/capability/virtual-silicon-v1.3-amendment-a.json; the amendment check compares it.
  */
 import Link from "next/link";
+
+const ENTRY_V13A = {
+  "verdict": "MET",
+  "originalVerdict": "NOT MET",
+  "a": "met on shared-clusters",
+  "b": "met on every family",
+  "separation": "recurring-superclusters confirmed (D_f 600, fresh-seed D_actual 600, tau 0)"
+} as const;
 
 const ENTRY_V13 = {
   "verdict": "NOT MET",
@@ -164,6 +173,7 @@ export function VirtualSiliconEvidenceEntry() {
         {" "}Learning cost {ENTRY_V12A.amortized}, amortized, not part of the per-workload success condition.
       </p>
       <p data-virtual-silicon-evidence-v13={ENTRY_V13.verdict}>Additional evidence, V1.3 hierarchy advantage test (verdict {ENTRY_V13.verdict}): hard requirement (a) {ENTRY_V13.a} ({ENTRY_V13.win}); condition (b) {ENTRY_V13.b}. Proxy numerators, proxy, not market price.</p>
+      <p data-virtual-silicon-evidence-amendment-v13a={ENTRY_V13A.verdict}>Additional evidence, V1.3 amendment A measured L1-vs-L2 separation (verdict {ENTRY_V13A.verdict}; the original V1.3 result stays {ENTRY_V13A.originalVerdict}): requirement (a) {ENTRY_V13A.a}; condition (b) {ENTRY_V13A.b}; {ENTRY_V13A.separation}. Constants measured in the original V1.3 run, fresh seeds; proxy, not market price.</p>
     </div>
   );
 }
