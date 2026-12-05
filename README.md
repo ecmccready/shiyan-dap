@@ -85,7 +85,7 @@ The project distinguishes implemented production capabilities from research prot
 
 **Architecture status:** The integrated Aethel Virtual Silicon stack remains a proposal; it has not been built as hardware. The repository records software-simulation milestones through V1.1. V1.1 is the current software milestone, and V1.2 hardware correspondence remains proposed.
 
-[Aethel Virtual Silicon](/workbench/virtual-silicon) is a proposed tetrahedral multiscale computational architecture for Shiyan DAP. The live page is [https://shiyan-dap.vercel.app/workbench/virtual-silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
+Live page: [Aethel Virtual Silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
 
 ### Scope
 
