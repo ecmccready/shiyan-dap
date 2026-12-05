@@ -5,8 +5,16 @@
  * The V1.1 lines are copied from fixtures/capability/virtual-silicon-v1.1.json; the V1.1 check compares them.
  * The V1.1 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.1-amendment-a.json; the amendment check compares them.
  * The V1.2 lines are copied from fixtures/capability/virtual-silicon-v1.2.json; the V1.2 check compares them.
+ * The V1.2 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.2-amendment-a.json; the amendment check compares them.
  */
 import Link from "next/link";
+
+const ENTRY_V12A = {
+  "verdict": "MET",
+  "originalVerdict": "NOT MET",
+  "amortized": "909869",
+  "choices": "repeat-cycle: L0-execute 202392 (best fixed 202392); repeat-spread: L0-execute 202392 (best fixed 202392); hot-cold: L0-execute 202392 (best fixed 202392); hot-cold-replay: L0-execute 202392 (best fixed 202392); no-repeat: L0-execute 202392 (best fixed 202392); cross-run: L0-execute 202392 (best fixed 202392)"
+} as const;
 
 const ENTRY_V12 = {
   "verdict": "NOT MET",
@@ -142,6 +150,10 @@ export function VirtualSiliconEvidenceEntry() {
         Additional evidence, Virtual Silicon V1.2 probabilistic multiscale autonomy (software simulation, verdict {ENTRY_V12.verdict}). Expected-cost choice per workload: {ENTRY_V12.choices}.
         {" "}Aggregate proxy numerator with all learning and policy operations counted (proxy, not market price): adaptive {ENTRY_V12.adaptive}, of which one-time learning {ENTRY_V12.learning}; best fixed arm {ENTRY_V12.bestFixed}.{" "}
         <Link href="/workbench/virtual-silicon#v12-probabilistic-autonomy" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.2 record</Link>
+      </p>
+      <p data-virtual-silicon-evidence-v12a={ENTRY_V12A.verdict}>
+        Additional evidence, V1.2 amendment A offline frozen choice (verdict {ENTRY_V12A.verdict}; the original sealed V1.2 result stays {ENTRY_V12A.originalVerdict}). Frozen choice and held-out proxy numerator, zero policy operations charged per workload (proxy, not market price): {ENTRY_V12A.choices}.
+        {" "}Learning cost {ENTRY_V12A.amortized}, amortized, not part of the per-workload success condition.
       </p>
     </div>
   );
