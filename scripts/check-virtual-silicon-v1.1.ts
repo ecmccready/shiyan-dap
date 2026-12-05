@@ -314,6 +314,11 @@ const allow = new Set([
   "scripts/check-virtual-silicon-v1.0.ts",
   V11_FIXTURE_PATH,
   V11_PREREG_PATH,
+  "fixtures/capability/virtual-silicon-v1.1-amendment-a.json",
+  "fixtures/capability/virtual-silicon-v1.1-amendment-a-prereg.json",
+  "scripts/virtual-silicon-v1.1a-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.1a.ts",
+  "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
@@ -339,6 +344,8 @@ check("earlier sections are unchanged",
   ["VirtualSiliconV09Section.tsx", "VirtualSiliconV10Section.tsx", "CustomerSavingsSection.tsx"].every((name) => git("diff", "--name-only", "origin/main", "--", `src/components/capability/${name}`).trim() === "")
   && git("diff", "--name-only", "origin/main", "--", "src/lib/capability/customer-savings.ts").trim() === "");
 const removedLines = (rel: string) => git("diff", "origin/main", "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
+const V10_MAIN = "304a55f7dd803c4b18f8b31739cf031650317d18";
+const removedSinceV10 = (rel: string) => git("diff", V10_MAIN, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
 const V10_GUARD_REMOVALS = [
   `-  && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" }')`,
   `-  && proposal.includes('{ code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" }')`,
@@ -354,14 +361,14 @@ const V10_GUARD_REMOVALS = [
   `-    return adds.length === 2 && adds[0] === 'import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";' && adds[1] === "<VirtualSiliconEvidenceEntry />";`,
 ];
 check("prior check edits only add allowlist entries, plus the reported roadmap-string and diff-to-state guard edits",
-  ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
-  && removedLines("scripts/check-virtual-silicon-v0.8.ts").length === 0
-  && removedLines("scripts/check-virtual-silicon-v0.9.ts").join("\n") === V10_GUARD_REMOVALS.slice(0, 2).join("\n")
-  && removedLines("scripts/check-virtual-silicon-v1.0.ts").every((line) => V10_GUARD_REMOVALS.includes(line)),
-  removedLines("scripts/check-virtual-silicon-v1.0.ts").filter((line) => !V10_GUARD_REMOVALS.includes(line)).slice(0, 3).join(" | "));
+  ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedSinceV10(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
+  && removedSinceV10("scripts/check-virtual-silicon-v0.8.ts").length === 0
+  && removedSinceV10("scripts/check-virtual-silicon-v0.9.ts").join("\n") === V10_GUARD_REMOVALS.slice(0, 2).join("\n")
+  && removedSinceV10("scripts/check-virtual-silicon-v1.0.ts").every((line) => V10_GUARD_REMOVALS.includes(line)),
+  removedSinceV10("scripts/check-virtual-silicon-v1.0.ts").filter((line) => !V10_GUARD_REMOVALS.includes(line)).slice(0, 3).join(" | "));
 check("proposal edit only renumbers the roadmap: V1.0 RECORDED, V1.1 CURRENT, Hardware correspondence V1.2 PROPOSED",
   (() => {
-    const lines = git("diff", "-U0", "origin/main", "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
+    const lines = git("diff", "-U0", V10_MAIN, "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
     return lines.join("\n") === [
       '-  { code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" },',
       '-  { code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" },',

@@ -3,6 +3,7 @@
  * Every number is copied from fixtures/capability/virtual-silicon-v1.0.json; the V1.0 check compares them.
  * Additional evidence only. It does not replace any step of the customer journey.
  * The V1.1 lines are copied from fixtures/capability/virtual-silicon-v1.1.json; the V1.1 check compares them.
+ * The V1.1 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.1-amendment-a.json; the amendment check compares them.
  */
 import Link from "next/link";
 
@@ -60,6 +61,50 @@ const ENTRY_V11 = {
   ]
 } as const;
 
+const ENTRY_V11A = {
+  "verdict": "MET",
+  "originalVerdict": "NOT MET",
+  "oneTime": "4325979",
+  "workloads": [
+    {
+      "id": "repeat-cycle",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "hot-cold",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "no-repeat",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "cross-run",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "repeat-cycle-b",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    },
+    {
+      "id": "no-repeat-b",
+      "choice": "flat-closed-form",
+      "proxy": "2811",
+      "bestFixed": "2811"
+    }
+  ]
+} as const;
+
 export function VirtualSiliconEvidenceEntry() {
   return (
     <div className="space-y-1 rounded-lg border border-zinc-700 p-3 text-sm text-zinc-300" data-virtual-silicon-evidence="V1.0">
@@ -78,6 +123,11 @@ export function VirtualSiliconEvidenceEntry() {
         {ENTRY_V11.workloads.map((w) => `${w.id} ${w.choice} ${w.proxy} (best fixed ${w.bestFixed})`).join("; ")}.
         {ENTRY_V11.allFlat ? " The cheapest verified path on every workload was flat + closed-form formulas; it did not use the hierarchy." : ""}{" "}
         <Link href="/workbench/virtual-silicon#v11-autonomous-selection" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.1 record</Link>
+      </p>
+      <p data-virtual-silicon-evidence-v11a={ENTRY_V11A.verdict}>
+        Additional evidence, V1.1 amendment A offline policy (verdict {ENTRY_V11A.verdict}; the original sealed V1.1 result stays {ENTRY_V11A.originalVerdict}). Frozen choice and held-out proxy per verified outcome, zero policy operations charged per workload (proxy, not market price):{" "}
+        {ENTRY_V11A.workloads.map((w) => `${w.id} ${w.choice} ${w.proxy} (best fixed ${w.bestFixed})`).join("; ")}.
+        {" "}The decision cost is a one-time calibration, proxy numerator {ENTRY_V11A.oneTime}, amortized and not charged per workload.
       </p>
     </div>
   );

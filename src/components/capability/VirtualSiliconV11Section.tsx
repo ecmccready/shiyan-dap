@@ -548,6 +548,114 @@ const V11 = {
   "probeTotals": "11/11 adversarial rejected, control accepted, 593 memory ops (View B of the first workload)"
 } as const;
 
+const V11A = {
+  "hash": "e20b658f6f2ac6e750542648d21094fad72971d79b4656317c91ececdfa0f6c2",
+  "body": "5120181afb861fc37c0dc1cf222db38e548b8d3bc05703f9091a5cccd33a6175",
+  "verdict": "MET",
+  "amends": "3814fc8f8cdfb452f890debb2204029f896db8436ba4b4870fc1307153e611ad (NOT MET, unchanged)",
+  "seeds": "13521011 to 13522067, step 12 (89 seeds; 35 calibration, 54 held out)",
+  "statement": "Amendment A verdict MET. The original sealed V1.1 verdict stays NOT MET. The offline policy froze flat + V1.0 closed-form formulas for every family; the cheapest verified path did not use the hierarchy. The frozen choice equals the best fixed arm on fresh held-out seeds on 6 of 6 workloads. Held-out policy charges: zero. One-time ledger: proxy numerator 4325979, reported separately and not part of the per-workload test. Proxy, not market price. No revenue and no live customer billing are claimed.",
+  "frozen": "cross-run: flat-closed-form; hot-cold: flat-closed-form; no-repeat: flat-closed-form; repeat-cycle: flat-closed-form",
+  "calibration": [
+    {
+      "family": "repeat-cycle",
+      "choice": "flat-closed-form",
+      "cost": "824254",
+      "arms": "flat-closed-form 202392; hierarchical-no-memory 414648; hierarchical-v1.0 207214"
+    },
+    {
+      "family": "hot-cold",
+      "choice": "flat-closed-form",
+      "cost": "1087196",
+      "arms": "flat-closed-form 202392; hierarchical-no-memory 414648; hierarchical-v1.0 470156"
+    },
+    {
+      "family": "no-repeat",
+      "choice": "flat-closed-form",
+      "cost": "1209150",
+      "arms": "flat-closed-form 202392; hierarchical-no-memory 414648; hierarchical-v1.0 592110"
+    },
+    {
+      "family": "cross-run",
+      "choice": "flat-closed-form",
+      "cost": "1202706",
+      "arms": "flat-closed-form 202392; hierarchical-no-memory 414648; hierarchical-v1.0 585666"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "repeat-cycle",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 207214 / 2877.972222222222 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    },
+    {
+      "id": "hot-cold",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 470156 / 6529.944444444444 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    },
+    {
+      "id": "no-repeat",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 592110 / 8223.75 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    },
+    {
+      "id": "cross-run",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 585666 / 8134.25 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    },
+    {
+      "id": "repeat-cycle-b",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 207214 / 2877.972222222222 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    },
+    {
+      "id": "no-repeat-b",
+      "chosen": "flat-closed-form",
+      "fixed": "flat 391320 / 5435 (72/72); flat-closed-form 202392 / 2811 (72/72); hierarchical-no-memory 414648 / 5759 (72/72); hierarchical-v1.0 592110 / 8223.75 (72/72)",
+      "auto": "202392 / 2811",
+      "best": "flat-closed-form",
+      "choiceIsBest": true,
+      "test": "14572224 <= 14572224 passed",
+      "verdict": "MET"
+    }
+  ],
+  "oneTime": "calibration 4323306; decision 60; freeze 12; probeHarness 1779; total 4325979; verification 300; writeBack 522",
+  "oneTimeTotal": "4325979",
+  "totals": "autonomous held-out 1214352; with one-time ledger 5540331; fixed arms held-out flat 2347920, flat-closed-form 1214352, hierarchical-no-memory 2487888, hierarchical-v1.0 2654470 (432 verified outcomes)",
+  "breakEven": [
+    "flat: 4 passes of the six-workload mix (per workload repeat-cycle 23, hot-cold 23, no-repeat 23, cross-run 23, repeat-cycle-b 23, no-repeat-b 23)",
+    "flat-closed-form: never (per workload repeat-cycle never, hot-cold never, no-repeat never, cross-run never, repeat-cycle-b never, no-repeat-b never)",
+    "hierarchical-no-memory: 4 passes of the six-workload mix (per workload repeat-cycle 21, hot-cold 21, no-repeat 21, cross-run 21, repeat-cycle-b 21, no-repeat-b 21)",
+    "hierarchical-v1.0: 4 passes of the six-workload mix (per workload repeat-cycle 898, hot-cold 17, no-repeat 12, cross-run 12, repeat-cycle-b 898, no-repeat-b 12)"
+  ],
+  "probes": "11/11 experience probes rejected (wrong-signature: identity; wrong-condition: condition; stale-generation: generation; wrong-generation: generation; untagged: admission; unverified: verification:outcomes; not-bit-exact: verification:bit-exact; probes-not-rejected: verification:probes; inconsistent-proxy: verification:proxy; self-certified-choice: verification:choice; mutate-admitted: frozen); control accepted; offline verification consults accepted 4/4"
+} as const;
+
 const V11_ROADMAP = [
   { code: "V1.0", name: "Recursive verified memory", mark: "RECORDED", note: "Recorded. Its fixture, engine, and section are unchanged." },
   { code: "V1.1", name: "Autonomous multiscale strategy selection", mark: "CURRENT", note: "Calibrate, freeze the cheapest bit-exact strategy by proxy cost, execute on held-out, write back verified experience." },
@@ -589,6 +697,64 @@ export function VirtualSiliconV11Section() {
       </div>
       <p className="text-sm font-semibold text-zinc-100" data-v11-statement>{V11.statement}</p>
       {V11.allFlat ? <p className="text-sm text-amber-100" data-v11-all-flat>The cheapest verified path did not use the hierarchy on any held-out workload.</p> : null}
+      <div className="space-y-4 rounded-lg border border-emerald-700 p-4" data-v11a-section>
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-lg font-semibold text-zinc-100">Amendment A — offline policy</h3>
+          <p className="rounded bg-emerald-900 px-2 py-1 text-xs font-semibold text-emerald-100" data-v11a-badge={V11A.verdict}>Amendment A: {V11A.verdict}</p>
+          <p className="rounded bg-zinc-800 px-2 py-1 text-xs font-semibold text-zinc-100" data-v11a-original>Original sealed V1.1: {verdict} (kept as history)</p>
+        </div>
+        <p className="text-sm text-zinc-300">
+          A separately sealed amendment, not an edit: the original V1.1 preregistration, fixture, hash, and verdict above are unchanged. The decision is made once, offline, on its own calibration seeds and frozen per workload family before any held-out task runs.
+          On held-out workloads the autonomous arm runs only the frozen path. The decision cost is a one-time amortized calibration and is not charged per workload: zero decision, consult, dispatch, or write-back operations are charged to any held-out workload. Experience is written back offline, after held-out, and booked to the one-time ledger.
+        </p>
+        <p className="text-sm text-amber-100" data-v11a-construction>With zero held-out decision cost and a correct choice, the autonomous arm equals the chosen fixed arm by construction. What amendment A shows is that the offline policy selects the cheapest verified path and that the choice transfers to fresh held-out seeds.</p>
+        <dl className="grid gap-2 text-sm sm:grid-cols-2">
+          <div><dt className="text-zinc-500">Amendment preregistration hash</dt><dd className="break-all font-mono text-xs">{V11A.hash}</dd></div>
+          <div><dt className="text-zinc-500">Amendment fixture SHA-256</dt><dd className="break-all font-mono text-xs">{V11A.body}</dd></div>
+          <div className="sm:col-span-2"><dt className="text-zinc-500">Amends</dt><dd className="break-all font-mono text-xs">{V11A.amends}</dd></div>
+          <div className="sm:col-span-2"><dt className="text-zinc-500">Fresh seeds</dt><dd className="font-mono text-xs">{V11A.seeds}</dd></div>
+        </dl>
+        <p className="text-sm font-semibold text-zinc-100" data-v11a-statement>{V11A.statement}</p>
+        <div className="space-y-1 text-sm text-zinc-300" data-v11a-calibration>
+          <p>Frozen choices: <span className="font-mono">{V11A.frozen}</span></p>
+          {V11A.calibration.map((c) => (
+            <p key={c.family} data-v11a-calibration-row={c.family}>Calibration {c.family}: <span className="font-mono">{c.arms}</span>; chose {c.choice}; cost {c.cost}.</p>
+          ))}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[880px] text-left text-sm" data-v11a-held-out>
+            <thead className="text-zinc-400">
+              <tr>
+                <th className={cell}>Held-out workload</th>
+                <th className={cell}>Fixed arms: numerator / per verified outcome (proxy, not market price)</th>
+                <th className={cell}>Autonomous (frozen choice, zero policy ops)</th>
+                <th className={cell}>Test vs best fixed</th>
+                <th className={cell}>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {V11A.workloads.map((w) => (
+                <tr key={w.id} className="border-t border-zinc-800" data-v11a-workload={w.id}>
+                  <td className={cell}>{w.id} ({w.chosen}{w.choiceIsBest ? ", equals best fixed" : `, best fixed was ${w.best}`})</td>
+                  <td className={num}>{w.fixed}</td>
+                  <td className={num}>{w.auto}</td>
+                  <td className={num}>{w.test}</td>
+                  <td className={cell}>{w.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="space-y-1 text-sm text-zinc-300" data-v11a-one-time>
+          <p>One-time ledger (reported separately, not part of the per-workload test), proxy numerator {V11A.oneTimeTotal}: <span className="font-mono">{V11A.oneTime}</span>.</p>
+          <p>Total cost: <span className="font-mono">{V11A.totals}</span>.</p>
+          {V11A.breakEven.map((line) => (
+            <p key={line} data-v11a-break-even>Break-even against {line}.</p>
+          ))}
+          <p data-v11a-probes>{V11A.probes}</p>
+        </div>
+        <p className="font-mono text-xs text-zinc-500">npm run virtual-silicon:v1.1a-benchmark · npm run check:virtual-silicon-v1.1a</p>
+      </div>
       <div className="space-y-2" data-v11-choices>
         <h3 className="text-base font-semibold text-zinc-100">Per workload: consult, calibration, choice, and verdict</h3>
         <div className="overflow-x-auto">
