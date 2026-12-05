@@ -6,8 +6,16 @@
  * The V1.1 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.1-amendment-a.json; the amendment check compares them.
  * The V1.2 lines are copied from fixtures/capability/virtual-silicon-v1.2.json; the V1.2 check compares them.
  * The V1.2 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.2-amendment-a.json; the amendment check compares them.
+ * The V1.3 lines are copied from fixtures/capability/virtual-silicon-v1.3.json; the V1.3 check compares them.
  */
 import Link from "next/link";
+
+const ENTRY_V13 = {
+  "verdict": "NOT MET",
+  "a": "met on shared-clusters",
+  "b": "failed on recurring-superclusters",
+  "win": "shared-clusters: L1-reuse 355338 vs optimized L0 539712"
+} as const;
 
 const ENTRY_V12A = {
   "verdict": "MET",
@@ -155,6 +163,7 @@ export function VirtualSiliconEvidenceEntry() {
         Additional evidence, V1.2 amendment A offline frozen choice (verdict {ENTRY_V12A.verdict}; the original sealed V1.2 result stays {ENTRY_V12A.originalVerdict}). Frozen choice and held-out proxy numerator, zero policy operations charged per workload (proxy, not market price): {ENTRY_V12A.choices}.
         {" "}Learning cost {ENTRY_V12A.amortized}, amortized, not part of the per-workload success condition.
       </p>
+      <p data-virtual-silicon-evidence-v13={ENTRY_V13.verdict}>Additional evidence, V1.3 hierarchy advantage test (verdict {ENTRY_V13.verdict}): hard requirement (a) {ENTRY_V13.a} ({ENTRY_V13.win}); condition (b) {ENTRY_V13.b}. Proxy numerators, proxy, not market price.</p>
     </div>
   );
 }

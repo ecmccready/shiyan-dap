@@ -245,12 +245,13 @@ const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", "origin/main")}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
 const V12A_FILES = [V12A_FIXTURE_PATH, V12A_PREREG_PATH, "scripts/virtual-silicon-v1.2a-benchmark.ts", "scripts/check-virtual-silicon-v1.2a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts"];
 const EARLIER_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "v1.1", "v1.1a", "v1.2"].map((v) => `scripts/check-virtual-silicon-${v}.ts`);
-const allow = new Set([...V12A_FILES, ...EARLIER_CHECKS, "package.json", "src/components/capability/VirtualSiliconV12Section.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"]);
+const V13_FILES = ["fixtures/capability/virtual-silicon-v1.3.json", "fixtures/capability/virtual-silicon-v1.3-prereg.json", "scripts/virtual-silicon-v1.3-benchmark.ts", "scripts/check-virtual-silicon-v1.3.ts", "src/lib/capability/engine/virtual-silicon/suite-v13.ts", "src/lib/capability/engine/virtual-silicon/estimator-v13.ts", "src/lib/capability/engine/virtual-silicon/driver-v13.ts", "src/lib/capability/engine/virtual-silicon/hierarchy-v13.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v13.ts", "src/components/capability/VirtualSiliconV13Section.tsx", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx"];
+const allow = new Set([...V12A_FILES, ...EARLIER_CHECKS, "package.json", "src/components/capability/VirtualSiliconV12Section.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", ...V13_FILES]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the amendment files, the V1.2 section, the evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || protectedModule.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.2-amendment-a")) || FROZEN_FILE_LIST_V12A.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.2-amendment-a") && !rel.includes("virtual-silicon-v1.3")) || FROZEN_FILE_LIST_V12A.includes(rel));
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, and frozen V0 through V1.2 files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || !onMain(item.path) || git("show", `origin/main:${item.path}`) !== read(item.path));
 check("frozen file bytes match origin/main, V1.1 amendment A and the original V1.2 included", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V12A.length
@@ -261,12 +262,16 @@ const V12_CHECK_PIN_REMOVALS = [
   "-const guardIssues = Object.entries(REPORTED_GUARD_REMOVALS).filter(([rel, lines]) => removedLines(rel).filter((line) => !(/const laterMilestone = /.test(line) && /check-virtual-silicon-v0\\.[4-7]\\.ts$/.test(rel))).join(\"\\n\") !== lines.join(\"\\n\")).map(([rel]) => rel);",
   "-const proposalLines = git(\"diff\", \"-U0\", \"origin/main\", \"--\", \"src/components/capability/VirtualSiliconProposal.tsx\").split(\"\\n\").filter((line) => /^[-+](?![-+])/.test(line));"
 ];
+const V12A_BASE = "37364e474f41268cd1dfe6f0f482cb0e9d76629a";
+const V12A_HEAD = "c9708afc34962a4a62405e41d5b154cfa4bf0392";
+const removedInV12A = (rel: string) => git("diff", V12A_BASE, V12A_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
 check("earlier checks only gained amendment allowlist entries (plus the reported V1.2 diff-base pin)",
-  ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
-  && ["v0.8", "v0.9", "v1.0", "v1.1", "v1.1a"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).length === 0)
-  && removedLines("scripts/check-virtual-silicon-v1.2.ts").join("\n") === V12_CHECK_PIN_REMOVALS.join("\n"));
-check("page, proposal, and earlier sections are byte-identical to origin/main",
-  git("diff", "--name-only", "origin/main", "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/capability/VirtualSiliconV09Section.tsx",
+  ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedInV12A(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
+  && ["v0.8", "v0.9", "v1.0", "v1.1", "v1.1a"].every((v) => removedInV12A(`scripts/check-virtual-silicon-${v}.ts`).length === 0)
+  && removedInV12A("scripts/check-virtual-silicon-v1.2.ts").join("\n") === V12_CHECK_PIN_REMOVALS.join("\n"));
+check("page and proposal unchanged by the amendment (pinned V1.2a range); earlier sections and licensing byte-identical to origin/main",
+  git("diff", "--name-only", V12A_BASE, V12A_HEAD, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === ""
+  && git("diff", "--name-only", "origin/main", "--", "src/components/capability/VirtualSiliconV09Section.tsx",
     "src/components/capability/VirtualSiliconV10Section.tsx", "src/components/capability/VirtualSiliconV11Section.tsx", "src/components/LicensingNotice.tsx").trim() === "");
 const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
 check("route diff: no route deleted, renamed, or added", routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app")).join(",") === routes(walk("src/app").join("\n")).join(","));

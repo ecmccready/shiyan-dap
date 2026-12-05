@@ -1,0 +1,3988 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "aggregate": {
+    "adaptiveExecution": 3449680,
+    "adaptiveWithCalibration": 4230948,
+    "calibrationLedger": 781268,
+    "fixed": {
+      "flat": 7304640,
+      "flat-closed-form": 3777984,
+      "hierarchical-no-memory": 7740096,
+      "hierarchical-v1.0": 6742140,
+      "hierarchical-v1.3": 4838268,
+      "hierarchical-v1.3-l1": 4706928,
+      "hierarchical-v1.3-no-memory": 4041408
+    },
+    "heldOutTasks": 1344
+  },
+  "calibration": [
+    {
+      "entries": [
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "arm": "flat-closed-form",
+          "bitExact": true,
+          "buckets": [
+            11244,
+            11244,
+            11244,
+            11244
+          ],
+          "numerator": 44976
+        },
+        {
+          "action": "L0-recompute-loops",
+          "admitted": true,
+          "arm": "flat",
+          "bitExact": true,
+          "buckets": [
+            21740,
+            21740,
+            21740,
+            21740
+          ],
+          "numerator": 86960
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "admitted": true,
+          "arm": "hierarchical-v1.3-no-memory",
+          "bitExact": true,
+          "buckets": [
+            12028,
+            12028,
+            12028,
+            12028
+          ],
+          "numerator": 48112
+        },
+        {
+          "action": "L1-reuse",
+          "admitted": true,
+          "arm": "hierarchical-v1.3-l1",
+          "bitExact": true,
+          "buckets": [
+            21666,
+            45432,
+            29986,
+            4332
+          ],
+          "numerator": 101416
+        },
+        {
+          "action": "L2-reuse",
+          "admitted": true,
+          "arm": "hierarchical-v1.3",
+          "bitExact": true,
+          "buckets": [
+            22086,
+            45492,
+            30934,
+            4128
+          ],
+          "numerator": 102640
+        }
+      ],
+      "instance": "calibrate-compact",
+      "profile": "compact"
+    },
+    {
+      "entries": [
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "arm": "flat-closed-form",
+          "bitExact": true,
+          "buckets": [
+            11244,
+            11244,
+            11244,
+            11244
+          ],
+          "numerator": 44976
+        },
+        {
+          "action": "L0-recompute-loops",
+          "admitted": true,
+          "arm": "flat",
+          "bitExact": true,
+          "buckets": [
+            21740,
+            21740,
+            21740,
+            21740
+          ],
+          "numerator": 86960
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "admitted": true,
+          "arm": "hierarchical-v1.3-no-memory",
+          "bitExact": true,
+          "buckets": [
+            12028,
+            12028,
+            12028,
+            12028
+          ],
+          "numerator": 48112
+        },
+        {
+          "action": "L1-reuse",
+          "admitted": true,
+          "arm": "hierarchical-v1.3-l1",
+          "bitExact": true,
+          "buckets": [
+            21666,
+            45432,
+            29986,
+            4332
+          ],
+          "numerator": 101416
+        },
+        {
+          "action": "L2-reuse",
+          "admitted": true,
+          "arm": "hierarchical-v1.3",
+          "bitExact": true,
+          "buckets": [
+            22086,
+            45492,
+            30934,
+            4128
+          ],
+          "numerator": 102640
+        }
+      ],
+      "instance": "calibrate-spread",
+      "profile": "spread"
+    }
+  ],
+  "calibrationLedger": {
+    "calibrationRuns": {
+      "memoryOps": 126008,
+      "numerator": 768208,
+      "totalOps": 516192
+    },
+    "consult": {
+      "memoryOps": 140,
+      "numerator": 455,
+      "totalOps": 175
+    },
+    "estimator": {
+      "memoryOps": 0,
+      "numerator": 329,
+      "totalOps": 329
+    },
+    "freeze": {
+      "memoryOps": 7,
+      "numerator": 21,
+      "totalOps": 7
+    },
+    "planning": {
+      "memoryOps": 0,
+      "numerator": 12255,
+      "totalOps": 12255
+    },
+    "total": {
+      "memoryOps": 126155,
+      "numerator": 781268,
+      "totalOps": 528958
+    }
+  },
+  "calibrationLedgerLine": "Calibration and planning ledger (one-time): 781268 proxy numerator = calibration runs 768208 + signature planning 12255 + estimator 329 + consult 455 + freeze 21; amortized evenly as 781268/7 per held-out family.",
+  "calibration_seeds": [
+    13741001,
+    13741013
+  ],
+  "clinical_claims": false,
+  "conditionB": {
+    "amortizedViewMet": false,
+    "met": false
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "families": [
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": true,
+          "test": "627577728 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "68224896 < 103624704"
+        },
+        "hierarchicalChoice": true,
+        "witness": true
+      },
+      "actualChosen": 355338,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "hierarchical-v1.3-l1",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 355338,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 744,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 23712,
+              "featureCrossingOps": 768,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 75552
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 1152,
+              "totalOps": 99260
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 61862
+            }
+          ],
+          "memoryOps": 93940,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 424554,
+          "proxyCostPerVerifiedOutcome": 2211.21875,
+          "tasks": 192,
+          "totalOps": 236674,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 744,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 7968,
+              "featureCrossingOps": 768,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 59808
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 1152,
+              "totalOps": 99260
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 37286
+            }
+          ],
+          "memoryOps": 93940,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 384234,
+          "proxyCostPerVerifiedOutcome": 2001.21875,
+          "tasks": 192,
+          "totalOps": 196354,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 744,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 7968,
+              "featureCrossingOps": 768,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 59808
+            },
+            {
+              "aggregationOps": 1512,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 1152,
+              "totalOps": 99260
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 27654
+            }
+          ],
+          "memoryOps": 84308,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 355338,
+          "proxyCostPerVerifiedOutcome": 1850.71875,
+          "tasks": 192,
+          "totalOps": 186722,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "627577728 <= 477574272"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "68224896 <= 68224896"
+        }
+      },
+      "bestFixed": "hierarchical-v1.3-l1",
+      "bestFixedNumerator": 355338,
+      "cheapestAction": "L1-reuse",
+      "chosen": "L1-reuse",
+      "chosenArm": "hierarchical-v1.3-l1",
+      "chosenLevel": "L1",
+      "estimatedChosen": 351999,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 355338,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 351999,
+          "estimateTimes16": 5631984,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 384234,
+          "arm": "hierarchical-v1.3",
+          "estimate": 372423,
+          "estimateTimes16": 5958768,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": true,
+      "id": "shared-clusters",
+      "optimizedL0": 539712,
+      "profile": "compact",
+      "rationale": "Compositional inputs: each of the four cluster positions draws its whole 4-cell input from a recurring pool of 6, and the 192 whole tasks are distinct combinations (the affine schedule is a permutation of 0..1295). Engine cost model: a flat task always pays 16 cell computations, 24 intra-cluster bond deliveries, and 4 cluster folds and aggregations, because flat has no unit boundary at which a verified record could be keyed. A Level 1 child keys its record on exactly its 16 inbound feature words and, on a verified hit, returns its committed 11-word view for the exact gates (lookup 17, gate 6, touch 1 operations) and skips its four cells, its 12 bond deliveries, its fold, and its aggregation. Level 2 still recomputes the inter-cluster routing and aggregation, which is cheap. Whole tasks never recur, so Level 2 composites cannot help; Level 1 reuse is the predicted winner.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 15744,
+          "r2": 24576,
+          "total": 40320
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 48,
+        "childFirst": 24,
+        "childWithin": 696,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "shared-clusters",
+        "planningOps": 1288,
+        "profile": "compact",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "suited-L1"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "739433472 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "84204288 < 103624704"
+        },
+        "hierarchicalChoice": true,
+        "witness": false
+      },
+      "actualChosen": 438564,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "hierarchical-v1.3-l1",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 438564,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 720,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 47424,
+              "featureCrossingOps": 1536,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 101952
+            },
+            {
+              "aggregationOps": 3024,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 2304,
+              "totalOps": 125234
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 61838
+            }
+          ],
+          "memoryOps": 117250,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 523524,
+          "proxyCostPerVerifiedOutcome": 2726.6875,
+          "tasks": 192,
+          "totalOps": 289024,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 720,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 15936,
+              "featureCrossingOps": 1536,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 70464
+            },
+            {
+              "aggregationOps": 3024,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 2304,
+              "totalOps": 125234
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 37262
+            }
+          ],
+          "memoryOps": 117250,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 467460,
+          "proxyCostPerVerifiedOutcome": 2434.6875,
+          "tasks": 192,
+          "totalOps": 232960,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 720,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 15936,
+              "featureCrossingOps": 1536,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 70464
+            },
+            {
+              "aggregationOps": 3024,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 2304,
+              "totalOps": 125234
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 27630
+            }
+          ],
+          "memoryOps": 107618,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 438564,
+          "proxyCostPerVerifiedOutcome": 2284.1875,
+          "tasks": 192,
+          "totalOps": 223328,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "739433472 <= 589430016"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "84204288 <= 84204288"
+        }
+      },
+      "bestFixed": "hierarchical-v1.3-l1",
+      "bestFixedNumerator": 438564,
+      "cheapestAction": "L1-reuse",
+      "chosen": "L1-reuse",
+      "chosenArm": "hierarchical-v1.3-l1",
+      "chosenLevel": "L1",
+      "estimatedChosen": 427704.625,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 438564,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 427704.625,
+          "estimateTimes16": 6843274,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 467460,
+          "arm": "hierarchical-v1.3",
+          "estimate": 448128.625,
+          "estimateTimes16": 7170058,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": true,
+      "id": "shared-clusters-wide",
+      "optimizedL0": 539712,
+      "profile": "spread",
+      "rationale": "The same compositional structure with a pool of 12 per position (still under the 32-record Level 1 capacity) on the spread residue profile, so more first sights and cross-run admissions are paid. Same cost-model reason as shared-clusters: cluster-scale recurrence is only capturable at a cluster boundary.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 31488,
+          "r2": 24576,
+          "total": 56064
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 79,
+        "childFirst": 48,
+        "childWithin": 641,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "shared-clusters-wide",
+        "planningOps": 1355,
+        "profile": "spread",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "suited-L1"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "817877376 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "95410560 < 103624704"
+        },
+        "hierarchicalChoice": true,
+        "witness": false
+      },
+      "actualChosen": 496930,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "hierarchical-v1.3",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 496930,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 656,
+          "compositeReuses": 164,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 110656,
+              "featureCrossingOps": 3584,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 172352
+            },
+            {
+              "aggregationOps": 7056,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 5376,
+              "totalOps": 139796
+            },
+            {
+              "aggregationOps": 1764,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 1344,
+              "totalOps": 40142
+            }
+          ],
+          "memoryOps": 121344,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 594978,
+          "proxyCostPerVerifiedOutcome": 3098.84375,
+          "tasks": 192,
+          "totalOps": 352290,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 656,
+          "compositeReuses": 164,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 37184,
+              "featureCrossingOps": 3584,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 98880
+            },
+            {
+              "aggregationOps": 7056,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 5376,
+              "totalOps": 139796
+            },
+            {
+              "aggregationOps": 1764,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 1344,
+              "totalOps": 15566
+            }
+          ],
+          "memoryOps": 121344,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 496930,
+          "proxyCostPerVerifiedOutcome": 2588.177083333334,
+          "tasks": 192,
+          "totalOps": 254242,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 656,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 37184,
+              "featureCrossingOps": 3584,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 98880
+            },
+            {
+              "aggregationOps": 7056,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 5376,
+              "totalOps": 139796
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 27502
+            }
+          ],
+          "memoryOps": 115076,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 496330,
+          "proxyCostPerVerifiedOutcome": 2585.052083333334,
+          "tasks": 192,
+          "totalOps": 266178,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "817877376 <= 667067520"
+        },
+        "execution": {
+          "finite": true,
+          "passed": false,
+          "test": "95410560 <= 95295360"
+        }
+      },
+      "bestFixed": "hierarchical-v1.3-l1",
+      "bestFixedNumerator": 496330,
+      "cheapestAction": "L1-reuse",
+      "chosen": "L2-reuse",
+      "chosenArm": "hierarchical-v1.3",
+      "chosenLevel": "L2",
+      "estimatedChosen": 454218,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 496330,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 454962,
+          "estimateTimes16": 7279392,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 496930,
+          "arm": "hierarchical-v1.3",
+          "estimate": 454218,
+          "estimateTimes16": 7267488,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": true,
+      "id": "recurring-superclusters",
+      "optimizedL0": 539712,
+      "profile": "compact",
+      "rationale": "Twelve whole supercluster tasks recur with period 12 tasks (3 epochs), across runs. Engine cost model: on top of the Level 1 savings, a Level 2 composite keyed by the four child record handles returns the 11-word Level 2 view and skips the 8 inter-cluster bond deliveries and the Level 2 aggregation. Twelve composites fit the 32-slot composite store, so Level 2 reuse is the predicted winner. Unlike the V1.1 and V1.2 repeat families (4 tasks repeating inside every epoch), the period spans epochs and the pool is three times larger.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 73472,
+          "r2": 24576,
+          "total": 98048
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 96,
+        "childFirst": 48,
+        "childWithin": 624,
+        "compositeCross": 24,
+        "compositeFirst": 12,
+        "compositeWithin": 156,
+        "epochsPerRun": 16,
+        "family": "recurring-superclusters",
+        "planningOps": 1140,
+        "profile": "compact",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "suited-L2"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": false,
+          "test": "103624704 < 103624704"
+        },
+        "hierarchicalChoice": false,
+        "witness": false
+      },
+      "actualChosen": 539712,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "flat-closed-form",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 539712,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 376,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 387296,
+              "featureCrossingOps": 12544,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 480352
+            },
+            {
+              "aggregationOps": 24696,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 18816,
+              "totalOps": 206956
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 61494
+            }
+          ],
+          "memoryOps": 160788,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 1070378,
+          "proxyCostPerVerifiedOutcome": 5574.885416666667,
+          "tasks": 192,
+          "totalOps": 748802,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 376,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 130144,
+              "featureCrossingOps": 12544,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 223200
+            },
+            {
+              "aggregationOps": 24696,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 18816,
+              "totalOps": 206956
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 36918
+            }
+          ],
+          "memoryOps": 160788,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 788650,
+          "proxyCostPerVerifiedOutcome": 4107.552083333333,
+          "tasks": 192,
+          "totalOps": 467074,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 376,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 130144,
+              "featureCrossingOps": 12544,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 223200
+            },
+            {
+              "aggregationOps": 24696,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 18816,
+              "totalOps": 206956
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 27286
+            }
+          ],
+          "memoryOps": 151156,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 759754,
+          "proxyCostPerVerifiedOutcome": 3957.052083333334,
+          "tasks": 192,
+          "totalOps": 457442,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 <= 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "103624704 <= 103624704"
+        }
+      },
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 539712,
+      "cheapestAction": "L0-recompute",
+      "chosen": "L0-recompute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "estimatedChosen": 539712,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 759754,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 699373,
+          "estimateTimes16": 11189968,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 788650,
+          "arm": "hierarchical-v1.3",
+          "estimate": 719797,
+          "estimateTimes16": 11516752,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": false,
+      "id": "half-shared",
+      "optimizedL0": 539712,
+      "profile": "spread",
+      "rationale": "Two cluster positions draw from a pool of 4; the other two are new on every task. About half of all child lookups can hit, near the break-even point implied by the V1.2 measurements (a miss costs a record write and lookup on top of compute). Declared borderline: the estimator decides, and no direction is claimed.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 257152,
+          "r2": 24576,
+          "total": 281728
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 16,
+        "childFirst": 392,
+        "childWithin": 360,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "half-shared",
+        "planningOps": 1752,
+        "profile": "spread",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "borderline"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": false,
+          "test": "103624704 < 103624704"
+        },
+        "hierarchicalChoice": false,
+        "witness": false
+      },
+      "actualChosen": 539712,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "flat-closed-form",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 539712,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 240,
+          "compositeReuses": 60,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 521664,
+              "featureCrossingOps": 16896,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 629952
+            },
+            {
+              "aggregationOps": 33264,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 25344,
+              "totalOps": 242148
+            },
+            {
+              "aggregationOps": 8316,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 6336,
+              "totalOps": 52242
+            }
+          ],
+          "memoryOps": 178748,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 1281838,
+          "proxyCostPerVerifiedOutcome": 6676.239583333333,
+          "tasks": 192,
+          "totalOps": 924342,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 240,
+          "compositeReuses": 60,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 175296,
+              "featureCrossingOps": 16896,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 283584
+            },
+            {
+              "aggregationOps": 33264,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 25344,
+              "totalOps": 242148
+            },
+            {
+              "aggregationOps": 8316,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 6336,
+              "totalOps": 27666
+            }
+          ],
+          "memoryOps": 178748,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 910894,
+          "proxyCostPerVerifiedOutcome": 4744.239583333333,
+          "tasks": 192,
+          "totalOps": 553398,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 240,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 175296,
+              "featureCrossingOps": 16896,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 283584
+            },
+            {
+              "aggregationOps": 33264,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 25344,
+              "totalOps": 242148
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 26830
+            }
+          ],
+          "memoryOps": 171252,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 895066,
+          "proxyCostPerVerifiedOutcome": 4661.802083333333,
+          "tasks": 192,
+          "totalOps": 552562,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 <= 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "103624704 <= 103624704"
+        }
+      },
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 539712,
+      "cheapestAction": "L0-recompute",
+      "chosen": "L0-recompute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "estimatedChosen": 539712,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 895066,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 1081068,
+          "estimateTimes16": 17297088,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 910894,
+          "arm": "hierarchical-v1.3",
+          "estimate": 1101492,
+          "estimateTimes16": 17623872,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": false,
+      "id": "capacity-thrash",
+      "optimizedL0": 539712,
+      "profile": "compact",
+      "rationale": "Each position cycles through 40 inputs in a fixed order. The Level 1 store holds 32 records per child slot with least-recently-used eviction, so every input is evicted before it returns and every lookup misses (and the 40 whole-task composites overflow the 32-slot composite store the same way). Hierarchy should not help: memory pays lookups and writes for nothing.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 346368,
+          "r2": 24576,
+          "total": 370944
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 0,
+        "childFirst": 768,
+        "childWithin": 0,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "capacity-thrash",
+        "planningOps": 2240,
+        "profile": "compact",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "not-suited"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": false,
+          "test": "103624704 < 103624704"
+        },
+        "hierarchicalChoice": false,
+        "witness": false
+      },
+      "actualChosen": 539712,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "flat-closed-form",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 539712,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 55710
+            }
+          ],
+          "memoryOps": 126980,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 1423434,
+          "proxyCostPerVerifiedOutcome": 7413.71875,
+          "tasks": 192,
+          "totalOps": 1169474,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 31134
+            }
+          ],
+          "memoryOps": 126980,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 895050,
+          "proxyCostPerVerifiedOutcome": 4661.71875,
+          "tasks": 192,
+          "totalOps": 641090,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 26430
+            }
+          ],
+          "memoryOps": 122276,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 880938,
+          "proxyCostPerVerifiedOutcome": 4588.21875,
+          "tasks": 192,
+          "totalOps": 636386,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 <= 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "103624704 <= 103624704"
+        }
+      },
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 539712,
+      "cheapestAction": "L0-recompute",
+      "chosen": "L0-recompute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "estimatedChosen": 539712,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 880938,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 1081068,
+          "estimateTimes16": 17297088,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 895050,
+          "arm": "hierarchical-v1.3",
+          "estimate": 1101492,
+          "estimateTimes16": 17623872,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": false,
+      "id": "local-repeat",
+      "optimizedL0": 539712,
+      "profile": "spread",
+      "rationale": "Purely local recurrence: individual cells recur (each cell slot draws from a pool of 4 inputs), but the 4-cell combination inside a cluster never repeats (each cluster position's schedule is a permutation of 0..255). A Level 1 record is keyed on all 16 inbound words of its cluster, so no Level 1 or Level 2 lookup can hit. Hierarchy should not help.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 0,
+        "childFirst": 768,
+        "childWithin": 0,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "local-repeat",
+        "planningOps": 2240,
+        "profile": "spread",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "not-suited"
+    },
+    {
+      "a": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 < 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": false,
+          "test": "103624704 < 103624704"
+        },
+        "hierarchicalChoice": false,
+        "witness": false
+      },
+      "actualChosen": 539712,
+      "adaptive": {
+        "amortizedShare": "781268/7",
+        "arm": "flat-closed-form",
+        "bitExact": true,
+        "identicalToFixedRun": true,
+        "numerator": 539712,
+        "verifiedOutcomes": 192
+      },
+      "allBitExact": true,
+      "arms": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 539712,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 192,
+          "totalOps": 496704,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "flat",
+          "label": "plain flat",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 85248
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 21312
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1043520,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 192,
+          "totalOps": 1000512,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.0",
+          "label": "hierarchical V1.0 (memory, persistence, composites)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 55710
+            }
+          ],
+          "memoryOps": 126980,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 1423434,
+          "proxyCostPerVerifiedOutcome": 7413.71875,
+          "tasks": 192,
+          "totalOps": 1169474,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-no-memory",
+          "label": "hierarchical without memory (V1.1)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 758784,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 893952
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 49728
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 1105728,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 192,
+          "totalOps": 1062720,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3",
+          "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 31134
+            }
+          ],
+          "memoryOps": 126980,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 895050,
+          "proxyCostPerVerifiedOutcome": 4661.71875,
+          "tasks": 192,
+          "totalOps": 641090,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-l1",
+          "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 219812
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 26430
+            }
+          ],
+          "memoryOps": 122276,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 880938,
+          "proxyCostPerVerifiedOutcome": 4588.21875,
+          "tasks": 192,
+          "totalOps": 636386,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 3072,
+          "cells": 3072,
+          "channelsSumToTotal": true,
+          "childComputationsAvoided": 0,
+          "compositeReuses": 0,
+          "id": "hierarchical-v1.3-no-memory",
+          "label": "improved hierarchical V1.3 without memory (+ R1 + R2)",
+          "levels": [
+            {
+              "aggregationOps": 0,
+              "cellComputeOps": 254976,
+              "featureCrossingOps": 24576,
+              "level": 0,
+              "routeOps": 0,
+              "totalOps": 390144
+            },
+            {
+              "aggregationOps": 48384,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 24576,
+              "level": 1,
+              "routeOps": 36864,
+              "totalOps": 119040
+            },
+            {
+              "aggregationOps": 12096,
+              "cellComputeOps": 0,
+              "featureCrossingOps": 0,
+              "level": 2,
+              "routeOps": 9216,
+              "totalOps": 25152
+            }
+          ],
+          "memoryOps": 21504,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 577344,
+          "proxyCostPerVerifiedOutcome": 3007,
+          "tasks": 192,
+          "totalOps": 534336,
+          "v0ProbesRejected": 3072,
+          "verifiedOutcomes": 192
+        }
+      ],
+      "b": {
+        "amortized": {
+          "finite": true,
+          "passed": false,
+          "test": "875376384 <= 725372928"
+        },
+        "execution": {
+          "finite": true,
+          "passed": true,
+          "test": "103624704 <= 103624704"
+        }
+      },
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 539712,
+      "cheapestAction": "L0-recompute",
+      "chosen": "L0-recompute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "estimatedChosen": 539712,
+      "estimates": [
+        {
+          "action": "L0-recompute",
+          "actual": 539712,
+          "arm": "flat-closed-form",
+          "estimate": 539712,
+          "estimateTimes16": 8635392,
+          "level": "L0"
+        },
+        {
+          "action": "L0-recompute-loops",
+          "actual": 1043520,
+          "arm": "flat",
+          "estimate": 1043520,
+          "estimateTimes16": 16696320,
+          "level": "L0"
+        },
+        {
+          "action": "L2-delegate-recompute",
+          "actual": 577344,
+          "arm": "hierarchical-v1.3-no-memory",
+          "estimate": 577344,
+          "estimateTimes16": 9237504,
+          "level": "L1+L2"
+        },
+        {
+          "action": "L1-reuse",
+          "actual": 880938,
+          "arm": "hierarchical-v1.3-l1",
+          "estimate": 1081068,
+          "estimateTimes16": 17297088,
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "actual": 895050,
+          "arm": "hierarchical-v1.3",
+          "estimate": 1101492,
+          "estimateTimes16": 17623872,
+          "level": "L2"
+        }
+      ],
+      "hierarchical": false,
+      "id": "no-repeat",
+      "optimizedL0": 539712,
+      "profile": "compact",
+      "rationale": "All 192 tasks and all 768 cluster inputs are new. Memory has nothing to hit; hierarchy should not help.",
+      "reductions": {
+        "memory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        },
+        "noMemory": {
+          "accounted": true,
+          "r1": 503808,
+          "r2": 24576,
+          "total": 528384
+        }
+      },
+      "signature": {
+        "childCross": 0,
+        "childFirst": 768,
+        "childWithin": 0,
+        "compositeCross": 0,
+        "compositeFirst": 192,
+        "compositeWithin": 0,
+        "epochsPerRun": 16,
+        "family": "no-repeat",
+        "planningOps": 2240,
+        "profile": "compact",
+        "runs": 3,
+        "tasks": 192
+      },
+      "suitability": "not-suited"
+    }
+  ],
+  "fixture_sha256": "87d57e0e577dd56e69a4efc0f510946ed42d7313ad74d7cf6fdf9ab75c9ff2d2",
+  "format": "virtual-silicon-v1.3",
+  "fresh_seeds": [
+    13741001,
+    13741013,
+    13741025,
+    13741037,
+    13741049,
+    13741061,
+    13741073,
+    13741085,
+    13741097,
+    13741109,
+    13741121,
+    13741133,
+    13741145,
+    13741157,
+    13741169,
+    13741181,
+    13741193,
+    13741205,
+    13741217,
+    13741229,
+    13741241,
+    13741253,
+    13741265,
+    13741277,
+    13741289,
+    13741301,
+    13741313,
+    13741325,
+    13741337,
+    13741349,
+    13741361,
+    13741373,
+    13741385,
+    13741397,
+    13741409,
+    13741421,
+    13741433,
+    13741445,
+    13741457,
+    13741469,
+    13741481,
+    13741493,
+    13741505,
+    13741517,
+    13741529,
+    13741541,
+    13741553,
+    13741565,
+    13741577,
+    13741589,
+    13741601,
+    13741613,
+    13741625,
+    13741637,
+    13741649,
+    13741661,
+    13741673,
+    13741685,
+    13741697,
+    13741709,
+    13741721,
+    13741733,
+    13741745,
+    13741757,
+    13741769,
+    13741781,
+    13741793,
+    13741805,
+    13741817,
+    13741829,
+    13741841,
+    13741853,
+    13741865,
+    13741877,
+    13741889,
+    13741901,
+    13741913,
+    13741925,
+    13741937,
+    13741949,
+    13741961,
+    13741973,
+    13741985,
+    13741997,
+    13742009,
+    13742021,
+    13742033,
+    13742045,
+    13742057,
+    13742069,
+    13742081,
+    13742093,
+    13742105,
+    13742117,
+    13742129,
+    13742141,
+    13742153,
+    13742165,
+    13742177,
+    13742189,
+    13742201,
+    13742213,
+    13742225,
+    13742237,
+    13742249,
+    13742261,
+    13742273,
+    13742285,
+    13742297,
+    13742309,
+    13742321,
+    13742333,
+    13742345,
+    13742357,
+    13742369,
+    13742381,
+    13742393,
+    13742405
+  ],
+  "frozenChoices": [
+    {
+      "action": "L1-reuse",
+      "arm": "hierarchical-v1.3-l1",
+      "family": "shared-clusters"
+    },
+    {
+      "action": "L1-reuse",
+      "arm": "hierarchical-v1.3-l1",
+      "family": "shared-clusters-wide"
+    },
+    {
+      "action": "L2-reuse",
+      "arm": "hierarchical-v1.3",
+      "family": "recurring-superclusters"
+    },
+    {
+      "action": "L0-recompute",
+      "arm": "flat-closed-form",
+      "family": "half-shared"
+    },
+    {
+      "action": "L0-recompute",
+      "arm": "flat-closed-form",
+      "family": "capacity-thrash"
+    },
+    {
+      "action": "L0-recompute",
+      "arm": "flat-closed-form",
+      "family": "local-repeat"
+    },
+    {
+      "action": "L0-recompute",
+      "arm": "flat-closed-form",
+      "family": "no-repeat"
+    }
+  ],
+  "frozenChoicesSha256": "9f2ae70d5ca437e0f5ecae8a555e57b603809913b0bd1489d8319ef5eca8fd52",
+  "frozen_files": [
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.json",
+      "sha256": "bf6fdca11b2e418d3bb7701548a72e3620f6d331cd19854b5041250ef3ec7fb2"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0-prereg.json",
+      "sha256": "20dd0ee48eadce8199178082a308c657376e8758f5df0d287a174f638e371981"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1.json",
+      "sha256": "7bf570f4b885d851b1bdfff89e6dc89350b8d5f38501c54c36e7d1c3678b6e4c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1-prereg.json",
+      "sha256": "18720498ba0cbb740f25a660caece7738a42e32f044f925ec4ef838ddc736c04"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2.json",
+      "sha256": "8538beb97802c2323de3dea37e73127f94b8e19430ac0540bf86ab42a17c17cb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2-prereg.json",
+      "sha256": "601fc771bda7d3a563f41d8fc5f01b73603ea6fcace937e498b131da72568f0e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3.json",
+      "sha256": "93d2bcbdd19aa9b53d628637e244cde613110bca3bc4b69332ba8e2fadc1d2c1"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-prereg.json",
+      "sha256": "b8345537d0ac6feb3c7a466be5507b2c6687dadbbd13a4087f08d7a2ba45d1fd"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-rtl.json",
+      "sha256": "ec72ae5bc14fadf0d07c00e96b19c9e5255e5e53ff835a0ebdfa9e67be6c31e0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4.json",
+      "sha256": "bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4-prereg.json",
+      "sha256": "74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5.json",
+      "sha256": "5f08697840c040991c15e130b9e763d64eacbf7304d357ce7abb3998e3479165"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5-prereg.json",
+      "sha256": "612048ab29807f1d966de6624e0848d83d8b84c6bc17cd9db443b20beeef577e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6.json",
+      "sha256": "ef093d8bee14381a1a9fe3ceab4d1f8bb853116a268af7e91311aeb0865c26da"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6-prereg.json",
+      "sha256": "f0e33f4bb3a97a62b6e0ed079ef195ac41e5ba0816f4a6413f66d12ffef3588a"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7.json",
+      "sha256": "28da749b6019b93913cc43f2cdb4ae3f10cce900b9b76dd38c8522aa43b4ee7e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7-prereg.json",
+      "sha256": "d7daba23832935c06068a22c1ae2eb7421510ccacf9c3c1661709c036a451fa3"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8.json",
+      "sha256": "3ce3fe85b9737dc0acbe28f45267f9c8fe57c6634ab77627539d6061340102a5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8-prereg.json",
+      "sha256": "399eaa3c5e92ca87bf939acc303ef79f99cb31160c653aedb249073a11aaeeda"
+    },
+    {
+      "path": "src/lib/capability/engine/barrier-node.ts",
+      "sha256": "a44a256346bcae025691beffbe4cb77656b0d747e5e42e87c441c9b7c8b7294a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/accounting-v08.ts",
+      "sha256": "75ef395c724d32615fefb81d25f2572b369c1de848b1724feaaa9a57f5e3c776"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v01.ts",
+      "sha256": "5fe97d0c564b50742761179aac047a319fb26cde0970573c52d36fb7d0fe35ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v02.ts",
+      "sha256": "67d152995c7f3ab3fdd26162099ca4f2848c0174c8d248981df142baba16817c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v03.ts",
+      "sha256": "ff20701ea6b43dc957bcb046de6dfe47528ec88649820b65ad5bdc34f8a44e76"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+      "sha256": "ad20c9c416efcc5fc8ef050c4404078afff0849a8d5d9c4c076cb9c2551f6502"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v05.ts",
+      "sha256": "5471bf206c64f590da43614b20c370c54bf186fab7e7c748fae78b1572de55b1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v06.ts",
+      "sha256": "4d91be42e581bb8b6c786fcd0d19f8d60d23d8bfaa9b55f21950a15a8e368ec8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v07.ts",
+      "sha256": "523042e74346386a34dc576ca6f09b4d15334b554940cddf6810cf6db7eabb8b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v08.ts",
+      "sha256": "6d86560834eb4b027303cecc1d5fa3e32cd4039cb4a878d5f65af4df6ef5996f"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark.ts",
+      "sha256": "e790d6cd983f0740e714b515090cbeb030c8bc322b64cc3e1e9441caee69db50"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cell.ts",
+      "sha256": "b58a1eeff03b08b688ba91f30f208414f40610a4d147e1c2672f1748fca2e37a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+      "sha256": "6b4003da1657a834d910db102a62668e6a8f96fcb887c519a10c5dc8171e8927"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v08.ts",
+      "sha256": "9dfb6d3702e903dd926ee889668746a8b1178b3aa8a533842a12913774130d44"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v05.ts",
+      "sha256": "5bc759b8857481cf20eb10d9e458642ba199dafb61a8299afcd7f1ea5d9dbbaa"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v06.ts",
+      "sha256": "cbc5b4aa3e332f61ae262bead1046c3d585189f7e27e594559f35566a6a52263"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v08.ts",
+      "sha256": "58641832b43721afacf3a730d5b1a09b02362958cd656c91fa58bc8b7d2d667a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/memory.ts",
+      "sha256": "55f1099ff48357a71b9d27449ed935c0d1ee27a883364a5cb10ea9d5001600f6"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/routing-v08.ts",
+      "sha256": "42a8412b02beeacff2c9e0f5ce08aa8c734f492ac3def147d3f0b2ec49958179"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/scp-stub.ts",
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/skip-recovery.ts",
+      "sha256": "27ae2023cdc09163285150876bd13b42253ebd79fa121fd71e17fa8ca1320dbb"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v01.ts",
+      "sha256": "da12bc2538ec253ff8fff00e87e7b5e504283440ab98a02e2a2a5b94c145e9d4"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v02.ts",
+      "sha256": "1f32cdd59d90f510cb27287226cdbe1dafeabd6304c2786bf18df296721ef29a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v03.ts",
+      "sha256": "c72363ed4eae06549d2f70c09bbf546bf46e0397e0601b07e3a9ad7b28bf18dc"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+      "sha256": "9be1d2dcc6fd405abd55a536217e465c51a5aac99abd142a1c410e09682fdac3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v05.ts",
+      "sha256": "a3dd0abf6c16c8395a271a1846b320dd000c76c5a129af916a34ff2856b33857"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v06.ts",
+      "sha256": "8c78c642b8f67f0c2fc6212e1c11b58d5d5c25268f605974a3e50615967ea3a1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v07.ts",
+      "sha256": "be2c6b410dfb589d07fc068d3ba71cd647d890a587e0d48b2f33d2bd122b3a17"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v08.ts",
+      "sha256": "46a9c802fe0d9c4cbe553c07a01e329593c4fd2adf2505bfacd86c3081be7edf"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite.ts",
+      "sha256": "4fc49e08a02c6ff04ce4f6a7765b1eef14658087a626a28123accdfb1548ff15"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/tetrahedral-unit-v07.ts",
+      "sha256": "d1280dbcea29bafd16169db45371e6f0d9694e1ea048b21d5a95c0a952e2906f"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.9.json",
+      "sha256": "2268b0d852c009c807f9694531e10794f004b39d16c01d6bbaa1c04082b16413"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.9-prereg.json",
+      "sha256": "86ff5fdddaec376c3aa0556019e065e5ba47e0c894f0a75f6997cd770a26f01f"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/autonomy-v09.ts",
+      "sha256": "739497ecdda1ca3f69fe5dd5e1443bf45ba312eea18d2fe85271e1268f971cf0"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v09.ts",
+      "sha256": "b3f9c7c66c70cd6c85b5c8ac5242340668c32bdbc6bb7b85be047d282f0e6c90"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v09.ts",
+      "sha256": "3ecb11c6a37987403008d191797e11f819bb4f38f769ca2e89fe52a3b51f5ac8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/self-memory-v09.ts",
+      "sha256": "d0bb4171fa0745a9e6a3c0fedb3ea078b1a90ad1c68eec1d5436be31ba730159"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v09.ts",
+      "sha256": "e87e6d713e6e3acae15787262eb64cba723310bb419eb53b9bc4ac351971d47c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.0.json",
+      "sha256": "014c4027c85c8db3bc15814abf3a0b509447bd025ed33355aeb3fd26d57a7a95"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.0-prereg.json",
+      "sha256": "67f2e44bba95dfa2b2c08783aef0b46625d47f200d6034a3b500a085330d292d"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v10.ts",
+      "sha256": "3dc399b1fe10908bddc35356c8c1591c2fc59e7f30da9b8cffed4e610f62a47c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/closed-form-v10.ts",
+      "sha256": "e1c13350fc240bdefa698cc7dfcb84b572b96ebf155ccf0d95a75acdd2c80a5b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v10.ts",
+      "sha256": "5dc3d56337537420664f6fd295742de6ee8a2fa203166c8a9cd8f2109258dab3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/persistent-memory-v10.ts",
+      "sha256": "843b1bb3bc46f3a0cc078541212f054646a07bb9e868f973892a16ea30451bf8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v10.ts",
+      "sha256": "499efac25a3ab8f14480d16b93806443ff03b1730b9a4b070fe96adf8c66f4c0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1.json",
+      "sha256": "39396de0bcff17e75402a7b21ae15cb67dd72750d7b507688c55da36e89e3b53"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-prereg.json",
+      "sha256": "86aae8d4665b4516567877af3a104bd3c3d3d605449766f1d1d3809ea39daddd"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v11.ts",
+      "sha256": "d9e62455f06989cea00953a1e95a8b2f7449e0aebb69c96a4a1f55e8db7cfdae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/driver-v11.ts",
+      "sha256": "edbf1c6ee0e509f93676378561e9e7716613c4bbbc89c4b595c823d4ef457633"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/experience-v11.ts",
+      "sha256": "0ea6d2a21596e193785ec8c2f507275e76e009c30cce8dce9409715dcf2a5107"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v11.ts",
+      "sha256": "6d852b1ce1acef9e4bb072111cbd8bbbf736896d579e0c35be59c0e5dde72d2b"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-amendment-a.json",
+      "sha256": "86f4a09fd6fffb72b0ac18301ddbb99685126e21d2222c5cb79b1de7e942bbfb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-amendment-a-prereg.json",
+      "sha256": "66e1431a70153321ddc8562a7379e356f1bbcf79c35b81c0498912bf8aef19ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts",
+      "sha256": "d8b5f935e6464f76c9b7403865d41abb699dc900110174fdd1ef31013ec4f78e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.2.json",
+      "sha256": "007bba18ee62dd4a23a564a1a0ab6ee1e88fa5c2f02ec6fb35dfc1972f4fe186"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.2-prereg.json",
+      "sha256": "f1bec3757aff6ebdad6756a1dc5b1815279cac44972eb4795d4f2aca653699e8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v12.ts",
+      "sha256": "e4f3bb77c4753a4155b9a91415ebf51bb36630fe328edf25eff385c31bf5119d"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/estimator-v12.ts",
+      "sha256": "7d649ab678c7b8b0ccc190299b80b4c7c11e5988a1740c5dea5730dcd6211ba9"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v12.ts",
+      "sha256": "a95d536e43dc6c932303db485b961e55637886471c33d41764d1db0e091c8bf2"
+    },
+    {
+      "path": "scripts/virtual-silicon-v1.2-benchmark.ts",
+      "sha256": "0f1be5ed2c7398a8ac7736be32c7ff38e9da764b33b44b1c7490378d15beb6a0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.2-amendment-a.json",
+      "sha256": "2abab5a79c7511f6c23d92e7fd46082a86bf315500753b99d5605931fa150d57"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.2-amendment-a-prereg.json",
+      "sha256": "b46d6b15a2f97af237ace87be039951ead746b740e3da9dc2407cd45ee002708"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts",
+      "sha256": "6ce1bca34e29b1f50e525ff8a9c1a4d3076fa94eccfd1a5d7c9489fa2823f476"
+    },
+    {
+      "path": "scripts/virtual-silicon-v1.2a-benchmark.ts",
+      "sha256": "48fc823b89632959251fd6c1c63d41eb8edc4c63d8cd9164f89114f0a75b5662"
+    }
+  ],
+  "gates": {
+    "adaptiveIdenticalToFixedRun": true,
+    "bitExactEveryArm": true,
+    "calibrationCounted": true,
+    "everyFamilyAdmitted": true,
+    "noPrivateChildReads": true,
+    "probesRejected100": true,
+    "reductionsAccounted": true,
+    "repeatRunsIdentical": true,
+    "v10Parity": true
+  },
+  "hardRequirementA": {
+    "executionViewWitnesses": [
+      "shared-clusters",
+      "shared-clusters-wide",
+      "recurring-superclusters"
+    ],
+    "met": true,
+    "witnesses": [
+      "shared-clusters"
+    ]
+  },
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any calibration or held-out run.",
+  "held_out_seeds": [
+    13741025,
+    13741037,
+    13741049,
+    13741061,
+    13741073,
+    13741085,
+    13741097,
+    13741109,
+    13741121,
+    13741133,
+    13741145,
+    13741157,
+    13741169,
+    13741181,
+    13741193,
+    13741205,
+    13741217,
+    13741229,
+    13741241,
+    13741253,
+    13741265,
+    13741277,
+    13741289,
+    13741301,
+    13741313,
+    13741325,
+    13741337,
+    13741349,
+    13741361,
+    13741373,
+    13741385,
+    13741397,
+    13741409,
+    13741421,
+    13741433,
+    13741445,
+    13741457,
+    13741469,
+    13741481,
+    13741493,
+    13741505,
+    13741517,
+    13741529,
+    13741541,
+    13741553,
+    13741565,
+    13741577,
+    13741589,
+    13741601,
+    13741613,
+    13741625,
+    13741637,
+    13741649,
+    13741661,
+    13741673,
+    13741685,
+    13741697,
+    13741709,
+    13741721,
+    13741733,
+    13741745,
+    13741757,
+    13741769,
+    13741781,
+    13741793,
+    13741805,
+    13741817,
+    13741829,
+    13741841,
+    13741853,
+    13741865,
+    13741877,
+    13741889,
+    13741901,
+    13741913,
+    13741925,
+    13741937,
+    13741949,
+    13741961,
+    13741973,
+    13741985,
+    13741997,
+    13742009,
+    13742021,
+    13742033,
+    13742045,
+    13742057,
+    13742069,
+    13742081,
+    13742093,
+    13742105,
+    13742117,
+    13742129,
+    13742141,
+    13742153,
+    13742165,
+    13742177,
+    13742189,
+    13742201,
+    13742213,
+    13742225,
+    13742237,
+    13742249,
+    13742261,
+    13742273,
+    13742285,
+    13742297,
+    13742309,
+    13742321,
+    13742333,
+    13742345,
+    13742357,
+    13742369,
+    13742381,
+    13742393,
+    13742405
+  ],
+  "level4_writes": false,
+  "milestone": "V1.3",
+  "new_architectural_levels": 0,
+  "new_geometry": false,
+  "phi": false,
+  "physical_chip_claim": false,
+  "power": "needs real board",
+  "preregistrationHash": "a799b9e69ed96b18ad57bc3ddb9686804a6f0c8dfe76a3da68ab8ca099b3ed12",
+  "preregistration_file_sha256": "e62db17cc92ad09930ce4600084a64104f2d4bc43f62097b791ee109a13f83c6",
+  "privateReads": {
+    "passed": true,
+    "v10Attempts": 8,
+    "v13Attempts": 32,
+    "v13Refused": 32
+  },
+  "repeatability": {
+    "match": true,
+    "sha256": "10ffbfdf81a411d12e0490ec325a9e02ff1a4382b00943181c734060aa0d8e8c"
+  },
+  "replay": {
+    "check": "npm run check:virtual-silicon-v1.3",
+    "command": "npm run virtual-silicon:v1.3-benchmark"
+  },
+  "rtl_generated": false,
+  "rules": {
+    "calibration": "Calibration charging, declared up front: every calibration run of every action on both calibration instances (full proxy numerator), the signature planning operations for every family, the estimator operations, the consult reads and gates, and the freeze writes form one one-time ledger line L. Two views are reported for every family and every comparison: (i) execution view, C_adaptive = the frozen arm's held-out numerator (zero held-out policy charges, because the choice is frozen offline before any held-out run); (ii) amortized view, C_adaptive + L / F with L spread evenly over the F = 7 held-out families (compared by integer cross-multiplication: F * C + L against F * C_other).",
+    "cost": "C counts communication (inter-level messages and routes), memory (store, load, persist, lookups, writes, evictions), computation (cell updates and closed forms), verification (audits, admission, gates, probes, probe harness), and control (control words, evidence, decisions), as booked by the V1.3 driver ledgers (a copy of the V1.1 driver). Proxy numerator = software ops * 1 + memory ops * 2 (proxy, not market price); a memory op counts once in total ops and once in memory ops.",
+    "costReductions": [
+      {
+        "applied_to_flat": "Yes, already: the optimized L0 baseline (flat-closed-form) uses the same closed forms on every cell. Plain flat stays as the no-formula reference. Flat therefore gets no further gain from R1 in V1.3; its numbers are the V1.0 construction unchanged.",
+        "id": "R1",
+        "inherently_hierarchical": false,
+        "name": "closed-form compute on the hierarchical compute path",
+        "rule": "Every Level 0 cell that a Level 1 child actually computes (a miss, a rejected record, or COMPUTE_ONLY) is charged the V1.0 closed forms for its vertex loop (20 operations instead of 136) and face loop (24 instead of 72), exactly as the flat + closed-form arm is. Outcome, edge messages, fold, routes and aggregation are unchanged because the words they consume are identical. The closed-form words must equal the loop words (harness assertion) and are audited bit-exact against the pure V0 reference.",
+        "soundness": "Unchanged. The closed forms are the ones V1.0 already uses to admit loaded records and to derive stored faces, proved over the whole legal feature domain 1..250; every computed cell is still audited bit-exact, and the memory gates, admission chain and probe harness are untouched."
+      },
+      {
+        "applied_to_flat": "Not applicable: flat has no forwarding hop. Its single feature crossing per word into the cells is kept unchanged.",
+        "id": "R2",
+        "inherently_hierarchical": true,
+        "name": "direct port delivery at Level 2",
+        "rule": "The Level 2 parent no longer reads and rewrites each of the 64 raw feature words before forwarding (128 operations per task in V1.0). Each 16-word port slice is handed unchanged to the one child it addresses; the child's own load still reads and writes each word, so every input word still crosses once into the unit that uses it. The Level 2 composite key is the four child record handles, so the parent never needed the raw words.",
+        "soundness": "Unchanged. No check, gate or probe reads the parent's forwarding pass. Children stay sealed behind the frozen V1.0 seal, so the parent still sees only ports, committed views, and record handles."
+      }
+    ],
+    "decision": "Per family, before any held-out run: consult the admitted entries for the family's profile, compute 16E for every action, choose the minimum, and break ties by the fixed action order L0-recompute, L0-recompute-loops, L2-delegate-recompute, L1-reuse, L2-reuse (simplest first, so a tie never selects the hierarchy). The choice is frozen and hashed before the first held-out run. The rule is proposed, not a performance theorem.",
+    "estimator": "Calibration table: for each residue profile p and action a, the four epoch-bucket proxy numerators B00, B01, B10, B11 (run 0 epoch 0, run 0 epoch 1, run 1 epoch 0, run 1 epoch 1) of the calibration instance (4 distinct tasks, 2 runs x 2 epochs). B00 is first sight, B01 is a within-run repeat plus the one-time memory probe harness, B10 is the first cross-run proposal (load and admission), B11 is a within-run repeat. An entry is admitted only if its calibration run is bit-exact, fully verified, and passes every probe. Estimates are kept as integers times 16. Memoryless actions: 16E = T * (B00 + B01 + B10 + B11). L1-reuse: 16E = m_first * B00 + m_cross * B10 + m_within * B11 + 16 * (B01 - B11), with Level 1 child-event counts m from the signature (each child lookup costs one sixteenth of a bucket of 4 tasks x 4 children). L2-reuse: 16E = the L1-reuse formula with the L1-reuse buckets, plus 4 * (n_first * dB00 + n_cross * dB10 + n_within * dB11) + 16 * (dB01 - dB11), where dBxy = Bxy(L2-reuse) - Bxy(L1-reuse) and n are composite-event counts. Each formula reproduces the calibration instance exactly when given its own counts. Each multiply and each add is 1 estimator operation.",
+    "notReduced": "Considered and deliberately not reduced, because each one carries verification soundness: the memory probe harness (planted tampered records, once per arm instance), the 431-operation admission chain for records loaded from an untrusted image, the exact identity, condition, generation and admission-tag gates, the V0 future-probe refusals, the bit-exact witness audit, and the frozen V0.9 controller.",
+    "signature": "Workload signature X (read from the declared rule before any held-out run): the symbolic input plan of each family is replayed through a model of the V1.0 store, one Level 1 store per cluster position with 32 slots and one composite store with 32 slots, least-recently-used eviction, and persistence of the live set at the end of each run. A proposal is \"within\" if its key is live and was already proposed in this run, \"cross\" if it is live only because it was loaded from the previous run's image, and \"first\" otherwise (a new key or one that was evicted). A composite key is the four child keys plus the version each child record had when it was last written, so a composite over a rewritten child record is a new key. The model ignores the V0.9 controller (it assumes every task looks up and records). Planning cost: 1 operation per simulated proposal, 1 per eviction, and 1 per persisted key, charged to the one-time calibration and planning ledger.",
+    "success": "(a) Hard requirement: at least one held-out family where the frozen choice is a hierarchical action (L1-reuse, L2-reuse, or L2-delegate-recompute) AND C_adaptive < C_optimized_L0 (flat + V1.0 formulas) strictly in the amortized view (the family must also repay its even share of the calibration ledger). (b) On every other family (each family that is not an (a) witness), C_adaptive <= the best fixed arm (minimum over all seven measured arms) in the execution view; a calibration share is reported but not added for (b), because when the choice is already the cheapest arm any positive share would fail (b) by construction regardless of policy quality. Both conditions are also reported in the other view. Comparisons use integer cross-multiplication of proxy numerator and verified outcomes.",
+    "verdict": "INSUFFICIENT_EVIDENCE if any correctness or integrity gate fails: any calibration, held-out or adaptive run of any arm is not bit-exact or not fully verified on every cell, any V0 probe or memory probe is not rejected or a probe control is not accepted, a ledger's channels do not sum to its total, the adaptive execution differs from the same arm's fixed run, the V1.0 parity replay through the V1.3 driver fails, the two repeat runs differ, the private-read seal does not refuse every attempt, the R1 + R2 decomposition does not account for the whole V1.0 to V1.3 difference, or no action is admitted for a family. If the run cannot complete, no fixture is written. Otherwise MET iff (a) and (b) hold, else NOT MET. If the hierarchy wins nowhere, the verdict is NOT MET, which is an acceptable result. No tuning after results; a bug found after sealing becomes a separately sealed, disclosed amendment."
+  },
+  "scale": {
+    "calibrationTasks": 32,
+    "families": 7,
+    "heldOutTasks": 1344,
+    "rule": "Scale: 7 held-out families x 192 supercluster tasks (3 runs x 16 epochs x 4 tasks) = 1344 held-out tasks (21504 cell evaluations per arm), plus 2 calibration instances x 16 tasks. Why this size: it is the smallest batch in which every pool member of every family recurs several times inside a run and again across runs (the largest pool, 40 inputs, is visited 4.8 times), the 16-epoch runs let the V0.9 controller pass its 2 warm-up epochs and act at least 4 times per run, and fixed per-instance costs (the memory probe harness, run-boundary loads and persists) are spread over a realistic batch instead of dominating it, as they did at the 72-task V1.0 to V1.2 shape. It is a software simulation size, not a production workload claim.",
+    "tasksPerFamily": 192
+  },
+  "scp_stub": {
+    "called": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "NOT MET",
+  "summary": {
+    "statement": "Hard requirement (a) met on shared-clusters: the frozen choice was hierarchical and beat the optimized L0 baseline strictly, even after its even share of the calibration ledger. Condition (b) failed on recurring-superclusters. Verdict: NOT MET."
+  },
+  "title": "Virtual Silicon V1.3 — hierarchy advantage test",
+  "v10_parity": {
+    "detail": "24 of 24 V1.0 arm records reproduced exactly by the V1.3 driver on the V1.0 schedule.",
+    "matches": true
+  },
+  "verdict": "NOT MET"
+}
