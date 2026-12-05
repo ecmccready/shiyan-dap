@@ -83,17 +83,34 @@ The project distinguishes implemented production capabilities from research prot
 
 ## Aethel Virtual Silicon
 
-**Status: proposed architecture, not yet implemented.** Milestone V0 is a software simulation of one tetrahedral cell. The 4D-SCP path in that simulation is an explicitly labeled stub, not the RTL 4D-SCP hardware. Milestones V1 through V4 are not yet implemented.
+**Architecture status:** The integrated Aethel Virtual Silicon stack remains a proposal; it has not been built as hardware. The repository records software-simulation milestones through V1.1. V1.1 is the current software milestone, and V1.2 hardware correspondence remains proposed.
 
 [Aethel Virtual Silicon](/workbench/virtual-silicon) is a proposed tetrahedral multiscale computational architecture for Shiyan DAP. The live page is [https://shiyan-dap.vercel.app/workbench/virtual-silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
 
-The proposal combines Aethel Node orchestration, BarrierNode v1 bounded execution, 4D-SCP specialized state processing, and a four-vertex, six-edge tetrahedral topology. The integrated stack has not been built. No benchmark of that stack has been run. Milestone V0 is a separate software simulation of one cell (`npm run virtual-silicon:v0-benchmark`). V0.1 is a separate pre-registered coupling test on that same cell (`npm run virtual-silicon:v0.1-benchmark`). It compares BarrierNode alone with the 4D-SCP stub applied on every task and with the stub applied only on memory misses. V0.2 is a separate pre-registered skip-and-recovery test on that same cell (`npm run virtual-silicon:v0.2-benchmark`). On a memory miss its 4D-SCP stub skips the pre-declared face updates and reconstructs them bit-exactly. On a memory hit it adds no stub or recovery operations. V0.3 repeats that rule on three pre-registered miss-rate bins (`npm run virtual-silicon:v0.3-benchmark`) and reports an estimated cost per verified outcome. That cost is a proxy, not a market price. Its experimental Verilog place-and-route figure is a software simulation plus a place-and-route estimate only. Power stays needs real board. It is not a physical chip claim. V0.4 is a separate pre-registered multi-cell test on that same cell (`npm run virtual-silicon:v0.4-benchmark`). Cells interact only through declared edges. The face-sum skip-and-recovery rule is unchanged. V0.5 adds exactly four constrained nodes on those existing bonds (`npm run virtual-silicon:v0.5-benchmark`). It does not add a link. It is a software simulation, not a physical chip claim. It is a software simulation, not a physical chip claim. It is not a benchmark of the integrated stack. It is an experimental software architecture proposal, not a physical chip. Power stays needs real board. The acquisition gate stays LOCKED, 0 of 5. 4D-SCP stays unwired. No PHI. No clinical claims. Proposed Level 4 on that page is Aethel Node orchestration. It does not replace the Level 4 plant.
+### Scope
+
+- **Topology:** Each simulated cell has four vertices and six declared edges.
+- **Execution:** The software experiments combine bounded computation, multiscale state processing, and verified-memory policies. Aethel Node provides the proposed orchestration.
+- **Hardware boundary:** The 4D-SCP path remains a labeled stub in these experiments. The repository has not built or benchmarked the integrated hardware stack, and it has not measured board power.
+- **System boundary:** The proposed Level 4 on this page is Aethel Node orchestration. It does not replace or write to the Level 4 plant.
+
+### Build and evidence record
+
+| Milestone | Engineering scope | Status |
+| --- | --- | --- |
+| V0-V0.6 | Simulate one cell, then test coupling, skip-and-recovery, miss-rate bins, declared-edge multi-cell work, edge nodes, and adaptive execution. | Recorded software experiments. |
+| V0.7-V0.8 | Test cell composition and a two-level supercluster with 16 cells. | Recorded software composition experiments. |
+| V0.9-V1.0 | Test adaptive execution and persistent, recursively verified memory on the simulated supercluster. | Recorded software experiments; V1.0 is recorded. |
+| V1.1 | Calibrate candidate strategies, select by verified proxy cost, run held-out workloads, and retain verified experience. | Current software-simulation milestone. |
+| V1.2 | Establish hardware correspondence. | Proposed; not implemented. |
+
+**Latest evidence:** V1.1 Amendment A tested six held-out workloads and verified all 432 outcomes. Its offline policy selected flat execution with V1.0 closed-form formulas for all six workloads, matching the best fixed strategy in each case. The amendment verdict is **MET**; its one-time calibration and verification cost of 4,325,979 software operations is reported separately as a proxy, not a market price. The original, separately sealed V1.1 result remains **NOT MET**. Neither result demonstrates a hardware speedup or customer savings.
 
 > This is a proposed architecture, not an established performance theorem.
 
 NVIDIA Blackwell is an architectural reference for organizational principles only: dual-die coordination, specialized engines, high-speed interconnect, and reliability. This proposal is not a copy of the physical layout. It is not a physical chip. It does not compete with or replace NVIDIA Blackwell or Google's TPU.
 
-Existing Adaptive v4, BarrierNode v1, and 4D-SCP RTL simulation results remain separate software-simulation evidence. They are not results of this proposed virtual-silicon stack.
+The acquisition gate remains LOCKED, 0 of 5. The experiments make no clinical claims and handle no PHI. Existing Adaptive v4, BarrierNode v1, and 4D-SCP RTL simulation results remain separate software-simulation evidence; they are not results of this proposed Virtual Silicon stack.
 
 ## 4D-SCP: readable research summary
 
