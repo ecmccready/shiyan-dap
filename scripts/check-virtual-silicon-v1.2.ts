@@ -254,7 +254,8 @@ const EDITED = [
   "package.json", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx",
   ...["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "v1.1", "v1.1a"].map((v) => `scripts/check-virtual-silicon-${v}.ts`),
 ];
-const allow = new Set([...V12_FILES, ...EDITED]);
+const V12A_FILES = ["fixtures/capability/virtual-silicon-v1.2-amendment-a.json", "fixtures/capability/virtual-silicon-v1.2-amendment-a-prereg.json", "scripts/virtual-silicon-v1.2a-benchmark.ts", "scripts/check-virtual-silicon-v1.2a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts"];
+const allow = new Set([...V12_FILES, ...EDITED, ...V12A_FILES]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.2 files, the page, roadmap, evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
@@ -290,9 +291,12 @@ const REPORTED_GUARD_REMOVALS: Record<string, string[]> = {
   ]
 };
 const removedLines = (rel: string) => git("diff", "origin/main", "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
-const guardIssues = Object.entries(REPORTED_GUARD_REMOVALS).filter(([rel, lines]) => removedLines(rel).filter((line) => !(/const laterMilestone = /.test(line) && /check-virtual-silicon-v0\.[4-7]\.ts$/.test(rel))).join("\n") !== lines.join("\n")).map(([rel]) => rel);
+const V12_BASE = "b61fdca4cdc5c115721ab8add1677ed49e8d1ba0";
+const V12_HEAD = "85ccd5588ad8b911ceed20522daa61a0bf56e1de";
+const removedInV12 = (rel: string) => git("diff", V12_BASE, V12_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
+const guardIssues = Object.entries(REPORTED_GUARD_REMOVALS).filter(([rel, lines]) => removedInV12(rel).filter((line) => !(/const laterMilestone = /.test(line) && /check-virtual-silicon-v0\.[4-7]\.ts$/.test(rel))).join("\n") !== lines.join("\n")).map(([rel]) => rel);
 check("earlier checks only gained V1.2 allowlist entries plus the reported roadmap and diff-pin guard edits", guardIssues.length === 0, guardIssues.join(", "));
-const proposalLines = git("diff", "-U0", "origin/main", "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
+const proposalLines = git("diff", "-U0", V12_BASE, V12_HEAD, "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
 check("proposal edit only renumbers the roadmap: V1.1 RECORDED, V1.2 CURRENT, Hardware correspondence V1.3 PROPOSED",
   proposalLines.join("\n") === [
     '-  { code: "V1.1", name: "Autonomous multiscale strategy selection", mark: "CURRENT" },',
