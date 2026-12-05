@@ -1,3 +1,10 @@
+
+## Superintelligence
+
+Aethel Node is the capacity of an autonomous computational system to accumulate verified experience, recognize when previous computation is no longer necessary, reuse proven knowledge across appropriate scales, and continuously improve its ability to achieve measurable outcomes while preserving correctness.
+
+Aethel Node is not simply computing faster or knowing more. It is knowing when computation is unnecessary because the system has already established sufficient evidence to resolve the problem.
+
 # Aethel Node / Shiyan DAP
 
 Aethel Node is a persistent optimization and evidence system: it turns a declared goal into a bounded run, measures the result against a baseline, and retains verified experience for possible reuse. Shiyan DAP is the product and demonstration environment in this repository.
