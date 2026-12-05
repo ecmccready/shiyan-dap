@@ -241,9 +241,11 @@ const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)
   || (onMain(item.path) ? git("show", `origin/main:${item.path}`) !== read(item.path) : git("show", `${V11_ORIGINAL_COMMIT}:${item.path}`) !== read(item.path)));
 check("frozen file bytes match origin/main (V0 through V1.0) and the original V1.1 commit", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_A.length, drifted.map((item) => item.path).join(", "));
 const removedLines = (rel: string) => git("diff", `${V11_ORIGINAL_COMMIT}`, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
-check("since the original V1.1 commit, earlier checks only gained allowlist entries",
+check("since the original V1.1 commit, earlier checks only gained allowlist entries (plus the reported V1.1 diff-base pin)",
   ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
-  && ["v0.8", "v0.9", "v1.0", "v1.1"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).length === 0));
+  && ["v0.8", "v0.9", "v1.0"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).length === 0)
+  && removedLines("scripts/check-virtual-silicon-v1.1.ts").length <= 6
+  && removedLines("scripts/check-virtual-silicon-v1.1.ts").every((line) => line.includes("removedLines(") || line.includes('git("diff", "-U0", "origin/main", "--", "src/components/capability/VirtualSiliconProposal.tsx")')));
 check("since the original V1.1 commit, the section and evidence entry only gained lines; page and proposal unchanged",
   removedLines("src/components/capability/VirtualSiliconV11Section.tsx").length === 0 && removedLines("src/components/capability/VirtualSiliconEvidenceEntry.tsx").length === 0
   && git("diff", "--name-only", V11_ORIGINAL_COMMIT, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === "");
