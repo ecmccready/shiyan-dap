@@ -255,12 +255,13 @@ const EDITED = [
   ...["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "v1.1", "v1.1a"].map((v) => `scripts/check-virtual-silicon-${v}.ts`),
 ];
 const V12A_FILES = ["fixtures/capability/virtual-silicon-v1.2-amendment-a.json", "fixtures/capability/virtual-silicon-v1.2-amendment-a-prereg.json", "scripts/virtual-silicon-v1.2a-benchmark.ts", "scripts/check-virtual-silicon-v1.2a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts"];
-const allow = new Set([...V12_FILES, ...EDITED, ...V12A_FILES]);
+const V13_FILES = ["fixtures/capability/virtual-silicon-v1.3.json", "fixtures/capability/virtual-silicon-v1.3-prereg.json", "scripts/virtual-silicon-v1.3-benchmark.ts", "scripts/check-virtual-silicon-v1.3.ts", "src/lib/capability/engine/virtual-silicon/suite-v13.ts", "src/lib/capability/engine/virtual-silicon/estimator-v13.ts", "src/lib/capability/engine/virtual-silicon/driver-v13.ts", "src/lib/capability/engine/virtual-silicon/hierarchy-v13.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v13.ts", "src/components/capability/VirtualSiliconV13Section.tsx"];
+const allow = new Set([...V12_FILES, ...EDITED, ...V12A_FILES, ...V13_FILES]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.2 files, the page, roadmap, evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || protectedModule.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.2")) || FROZEN_FILE_LIST_V12.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.2") && !rel.includes("virtual-silicon-v1.3")) || FROZEN_FILE_LIST_V12.includes(rel));
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, and frozen V0 through V1.1 and amendment A files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || !onMain(item.path) || git("show", `origin/main:${item.path}`) !== read(item.path));
 check("frozen file bytes match origin/main, amendment A included", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V12.length

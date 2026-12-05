@@ -332,11 +332,21 @@ const allow = new Set([
   "scripts/virtual-silicon-v1.2a-benchmark.ts",
   "scripts/check-virtual-silicon-v1.2a.ts",
   "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts",
+  "fixtures/capability/virtual-silicon-v1.3.json",
+  "fixtures/capability/virtual-silicon-v1.3-prereg.json",
+  "scripts/virtual-silicon-v1.3-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.3.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v13.ts",
+  "src/lib/capability/engine/virtual-silicon/estimator-v13.ts",
+  "src/lib/capability/engine/virtual-silicon/driver-v13.ts",
+  "src/lib/capability/engine/virtual-silicon/hierarchy-v13.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v13.ts",
+  "src/components/capability/VirtualSiliconV13Section.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2")) || FROZEN_FILE_LIST.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2") && !rel.includes("virtual-silicon-v1.3")) || FROZEN_FILE_LIST.includes(rel));
 check("Level 4, ROE, Global Misdiagnosis, production RTL, V0 through V1.0 fixtures, engines, and benchmarks stay untouched", forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => {
   if (sha256Text(read(item.path)) !== item.sha256) return true;
