@@ -384,11 +384,19 @@ const allow = new Set([
   "scripts/virtual-silicon-v1.3a-benchmark.ts",
   "scripts/check-virtual-silicon-v1.3a.ts",
   "src/lib/capability/engine/virtual-silicon/amendment-v13a.ts",
+  "fixtures/capability/virtual-silicon-v1.4.json",
+  "fixtures/capability/virtual-silicon-v1.4-prereg.json",
+  "scripts/virtual-silicon-v1.4-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.4.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v14.ts",
+  "src/lib/capability/engine/virtual-silicon/estimator-v14.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts",
+  "src/components/capability/VirtualSiliconV14Section.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.0 files, the pipeline evidence entries, and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.0") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2") && !rel.includes("virtual-silicon-v1.3")) || FROZEN_FILE_LIST.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.0") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2") && !rel.includes("virtual-silicon-v1.3") && !rel.includes("virtual-silicon-v1.4")) || FROZEN_FILE_LIST.includes(rel));
 check("Level 4, ROE, Global Misdiagnosis, production RTL, V0 through V0.9 fixtures and engines stay untouched", forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => {
   if (sha256Text(read(item.path)) !== item.sha256) return true;
@@ -404,7 +412,7 @@ check("frozen fixture and engine bytes match origin/main, V0.9 included",
   && ["fixtures/capability/virtual-silicon-v0.9.json", "src/lib/capability/engine/virtual-silicon/benchmark-v09.ts", "src/lib/capability/engine/virtual-silicon/hierarchy-v09.ts", "src/lib/capability/engine/virtual-silicon/self-memory-v09.ts"].every((path) => FROZEN_FILE_LIST.includes(path)),
   drifted.map((item) => item.path).join(", "));
 const removedLines = (rel: string) => git("diff", "origin/main", "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
-const guardEdit = /proposal\.includes\('\{ code: "V(0\.9|1\.0|1\.1|1\.2|1\.3|1\.4)", name: "(Adaptive multiscale execution|Recursive verified memory|Hardware correspondence)", mark: "(CURRENT|PROPOSED|RECORDED)" \}'\)/;
+const guardEdit = /proposal\.includes\('\{ code: "V(0\.9|1\.0|1\.1|1\.2|1\.3|1\.4|1\.5)", name: "(Adaptive multiscale execution|Recursive verified memory|Hardware correspondence)", mark: "(CURRENT|PROPOSED|RECORDED)" \}'\)/;
 check("prior check edits only add allowlist entries (plus the reported V0.9 roadmap guard edit)",
   ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
   && removedLines("scripts/check-virtual-silicon-v0.9.ts").every((line) => guardEdit.test(line))
@@ -554,7 +562,7 @@ check("workbench shows the V1.0 comparison, proxy, persistence, recursion, gener
   && page.includes("<VirtualSiliconPipelineNote />")
   && proposal.includes('{ code: "V0.9", name: "Adaptive multiscale execution", mark: "RECORDED" }')
   && proposal.includes('{ code: "V1.0", name: "Recursive verified memory", mark: "RECORDED" }')
-  && proposal.includes('{ code: "V1.4", name: "Hardware correspondence", mark: "PROPOSED" }')
+  && proposal.includes('{ code: "V1.5", name: "Hardware correspondence", mark: "PROPOSED" }')
   && savingsSection.includes("MeasuredBlockV10") && savingsSection.includes("data-measured-saving-baselines"));
 const linkHrefs = [...section.matchAll(/\{ href: "([^"]+)", label: "[^"]+" \}/g)].map((m) => m[1]!);
 const routeOf = (href: string) => (href === "/" ? "src/app/page.tsx" : `src/app${href}/page.tsx`);

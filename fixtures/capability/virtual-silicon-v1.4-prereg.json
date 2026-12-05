@@ -1,0 +1,1137 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "actions": [
+    {
+      "arm": "flat-closed-form",
+      "id": "L0-recompute",
+      "level": "L0",
+      "meaning": "execute at Level 0: flat + V1.0 closed-form formulas (the optimized L0 baseline)"
+    },
+    {
+      "arm": "flat",
+      "id": "L0-recompute-loops",
+      "level": "L0",
+      "meaning": "execute at Level 0 with the original vertex and face loops (plain flat)"
+    },
+    {
+      "arm": "hierarchical-v1.3-no-memory",
+      "id": "L2-delegate-recompute",
+      "level": "L1+L2",
+      "meaning": "delegate through Level 2 and Level 1 and recompute every cell (no memory), with R1 and R2"
+    },
+    {
+      "arm": "hierarchical-v1.3-l1",
+      "id": "L1-reuse",
+      "level": "L1",
+      "meaning": "reuse verified Level 1 records (persistent memory, no composites), with R1 and R2"
+    },
+    {
+      "arm": "hierarchical-v1.3",
+      "id": "L2-reuse",
+      "level": "L2",
+      "meaning": "reuse verified Level 1 records and Level 2 composites (persistent memory, recursion), with R1 and R2"
+    }
+  ],
+  "analytic_expectations": {
+    "families": [
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 2158848
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 4174080
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 2309376
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 1020740
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 1114916
+          }
+        ],
+        "expected_L1_minus_optimized_L0": -1138108,
+        "expected_L2_minus_L1": 94176,
+        "expected_L2_minus_optimized_L0": -1043932,
+        "expected_choice": "L1-reuse",
+        "family": "shared-clusters-scaled"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 1079424
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 2087040
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 1154688
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 705322
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 696130
+          }
+        ],
+        "expected_L1_minus_optimized_L0": -374102,
+        "expected_L2_minus_L1": -9192,
+        "expected_L2_minus_optimized_L0": -383294,
+        "expected_choice": "L2-reuse",
+        "family": "recurring-superclusters-long-runs"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 1079424
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 2087040
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 1154688
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 565216
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 550120
+          }
+        ],
+        "expected_L1_minus_optimized_L0": -514208,
+        "expected_L2_minus_L1": -15096,
+        "expected_L2_minus_optimized_L0": -529304,
+        "expected_choice": "L2-reuse",
+        "family": "recurring-superclusters-interleaved"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 539712
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 1043520
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 577344
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 701172
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 711720
+          }
+        ],
+        "expected_L1_minus_optimized_L0": 161460,
+        "expected_L2_minus_L1": 10548,
+        "expected_L2_minus_optimized_L0": 172008,
+        "expected_choice": "L0-recompute",
+        "family": "recurring-superclusters-short-runs"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 539712
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 1043520
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 577344
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 435498
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 449130
+          }
+        ],
+        "expected_L1_minus_optimized_L0": -104214,
+        "expected_L2_minus_L1": 13632,
+        "expected_L2_minus_optimized_L0": -90582,
+        "expected_choice": "L1-reuse",
+        "family": "sliding-window"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 539712
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 1043520
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 577344
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 562138
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 591034
+          }
+        ],
+        "expected_L1_minus_optimized_L0": 22426,
+        "expected_L2_minus_L1": 28896,
+        "expected_L2_minus_optimized_L0": 51322,
+        "expected_choice": "L0-recompute",
+        "family": "mixed-recurrence"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 539712
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 1043520
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 577344
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 914522
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 930350
+          }
+        ],
+        "expected_L1_minus_optimized_L0": 374810,
+        "expected_L2_minus_L1": 15828,
+        "expected_L2_minus_optimized_L0": 390638,
+        "expected_choice": "L0-recompute",
+        "family": "capacity-thrash-48"
+      },
+      {
+        "expected": [
+          {
+            "action": "L0-recompute",
+            "arm": "flat-closed-form",
+            "expected": 539712
+          },
+          {
+            "action": "L0-recompute-loops",
+            "arm": "flat",
+            "expected": 1043520
+          },
+          {
+            "action": "L2-delegate-recompute",
+            "arm": "hierarchical-v1.3-no-memory",
+            "expected": 577344
+          },
+          {
+            "action": "L1-reuse",
+            "arm": "hierarchical-v1.3-l1",
+            "expected": 869152
+          },
+          {
+            "action": "L2-reuse",
+            "arm": "hierarchical-v1.3",
+            "expected": 882016
+          }
+        ],
+        "expected_L1_minus_optimized_L0": 329440,
+        "expected_L2_minus_L1": 12864,
+        "expected_L2_minus_optimized_L0": 342304,
+        "expected_choice": "L0-recompute",
+        "family": "no-repeat-long"
+      }
+    ],
+    "source": "estimator-v14 with V1.3's recorded calibration (fixtures/capability/virtual-silicon-v1.3.json); the run re-derives prices from this milestone's own fresh calibration"
+  },
+  "arms": [
+    {
+      "id": "flat-closed-form",
+      "label": "optimized L0 (flat + V1.0 formulas)"
+    },
+    {
+      "id": "flat",
+      "label": "plain flat"
+    },
+    {
+      "id": "hierarchical-v1.0",
+      "label": "hierarchical V1.0 (memory, persistence, composites)"
+    },
+    {
+      "id": "hierarchical-no-memory",
+      "label": "hierarchical without memory (V1.1)"
+    },
+    {
+      "id": "hierarchical-v1.3",
+      "label": "improved hierarchical V1.3 (V1.0 memory + R1 + R2)"
+    },
+    {
+      "id": "hierarchical-v1.3-l1",
+      "label": "improved hierarchical V1.3, Level 1 reuse only (+ R1 + R2)"
+    },
+    {
+      "id": "hierarchical-v1.3-no-memory",
+      "label": "improved hierarchical V1.3 without memory (+ R1 + R2)"
+    }
+  ],
+  "calibration": [
+    {
+      "epochs_per_run": 2,
+      "id": "calibrate-compact",
+      "profile": "compact",
+      "runs": 2,
+      "seeds": [
+        14071001
+      ],
+      "tasks_per_epoch": 4
+    },
+    {
+      "epochs_per_run": 2,
+      "id": "calibrate-spread",
+      "profile": "spread",
+      "runs": 2,
+      "seeds": [
+        14071013
+      ],
+      "tasks_per_epoch": 4
+    }
+  ],
+  "calibration_rule": "Calibration charging, exactly as in V1.3: every calibration run of every action on both calibration instances, the plan replays (planning), the price derivation, the estimator operations, the consult reads and gates, and the freeze writes form one one-time ledger line L. Execution view: C_adaptive = the frozen arm's held-out numerator. Amortized view: F x C_adaptive + L against F x C_other with F = 8 families. Both views are reported for every condition and family.",
+  "clinical_claims": false,
+  "cost_reductions": [
+    {
+      "applied_to_flat": "Yes, already: the optimized L0 baseline (flat-closed-form) uses the same closed forms on every cell. Plain flat stays as the no-formula reference. Flat therefore gets no further gain from R1 in V1.3; its numbers are the V1.0 construction unchanged.",
+      "id": "R1",
+      "inherently_hierarchical": false,
+      "name": "closed-form compute on the hierarchical compute path",
+      "rule": "Every Level 0 cell that a Level 1 child actually computes (a miss, a rejected record, or COMPUTE_ONLY) is charged the V1.0 closed forms for its vertex loop (20 operations instead of 136) and face loop (24 instead of 72), exactly as the flat + closed-form arm is. Outcome, edge messages, fold, routes and aggregation are unchanged because the words they consume are identical. The closed-form words must equal the loop words (harness assertion) and are audited bit-exact against the pure V0 reference.",
+      "soundness": "Unchanged. The closed forms are the ones V1.0 already uses to admit loaded records and to derive stored faces, proved over the whole legal feature domain 1..250; every computed cell is still audited bit-exact, and the memory gates, admission chain and probe harness are untouched."
+    },
+    {
+      "applied_to_flat": "Not applicable: flat has no forwarding hop. Its single feature crossing per word into the cells is kept unchanged.",
+      "id": "R2",
+      "inherently_hierarchical": true,
+      "name": "direct port delivery at Level 2",
+      "rule": "The Level 2 parent no longer reads and rewrites each of the 64 raw feature words before forwarding (128 operations per task in V1.0). Each 16-word port slice is handed unchanged to the one child it addresses; the child's own load still reads and writes each word, so every input word still crosses once into the unit that uses it. The Level 2 composite key is the four child record handles, so the parent never needed the raw words.",
+      "soundness": "Unchanged. No check, gate or probe reads the parent's forwarding pass. Children stay sealed behind the frozen V1.0 seal, so the parent still sees only ports, committed views, and record handles."
+    }
+  ],
+  "cost_rule": "C counts communication (inter-level messages and routes), memory (store, load, persist, lookups, writes, evictions), computation (cell updates and closed forms), verification (audits, admission, gates, probes, probe harness), and control (control words, evidence, decisions), as booked by the V1.3 driver ledgers (a copy of the V1.1 driver). Proxy numerator = software ops * 1 + memory ops * 2 (proxy, not market price); a memory op counts once in total ops and once in memory ops.",
+  "decision_rule": {
+    "label": "proposed, not a performance theorem",
+    "rule": "Per family: compute the expected numerator for every admitted action, choose the minimum, break exact ties by the fixed order L0-recompute, L0-recompute-loops, L2-delegate-recompute, L1-reuse, L2-reuse (simplest first). No forced selection: if the minimum is L1-reuse or L2-reuse and |E[L2-reuse] - E[L1-reuse]| <= tau, the family is marked unseparated, L1-reuse (the simpler hierarchical action) is executed, and that family cannot count as a Level 2 witness. Choices are frozen and hashed before the first held-out run. The rule is proposed, not a performance theorem."
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "engine_ledger_prices": {
+    "compositeCrossMemory": 318,
+    "compositeEvict": 3,
+    "compositeHitMemory": 60,
+    "compositeMissMemory": 105,
+    "decision": 22,
+    "l1Evict": 3,
+    "l1Load": 21,
+    "l1Persist": 306,
+    "l2Load": 30,
+    "l2Persist": 66,
+    "source": "persistent-memory-v10 and autonomy-v09 constants, asserted by assertPersistentLedger",
+    "tombstone": 3
+  },
+  "estimator_rule": "Expected-cost estimator (estimator-v14), frozen before any held-out run. For each family, the declared symbolic plan (the four cluster-position keys of every task; no seeds, no features) is replayed through a mirror of the frozen V1.0 stores (same capacities, slot order, least-recently-used eviction, versions, handles, dirty bits, persistence images, load-time handle gates) and of the frozen V0.9 controller, once without composites (L1-reuse) and once with composites (L2-reuse). The resulting event counts are priced: per-task path costs from this milestone's calibration instances (fresh V1.4 calibration seeds; L1 within-run task, child first sight, child cross-run admission, probe harness, compute-only task; composite skip value), and record-proportional memory work from the frozen engine ledger constants (asserted against the engine ledger). Memoryless actions: tasks x per-task calibration cost. A calibration entry is admitted only if its run is bit-exact, fully verified, passes every probe, and (for L1 and L2) its prices are integral and reproduce all eight calibration buckets exactly. Held-out results are never read by the estimator.",
+  "families": [
+    {
+      "id": "shared-clusters-scaled",
+      "positions": [
+        {
+          "digit": 0,
+          "digits": 4,
+          "kind": "digit",
+          "pool": 6
+        },
+        {
+          "digit": 1,
+          "digits": 4,
+          "kind": "digit",
+          "pool": 6
+        },
+        {
+          "digit": 2,
+          "digits": 4,
+          "kind": "digit",
+          "pool": 6
+        },
+        {
+          "digit": 3,
+          "digits": 4,
+          "kind": "digit",
+          "pool": 6
+        }
+      ],
+      "profile": "compact",
+      "rationale": "V1.3's shared-clusters, scaled: 768 tasks instead of 192 (4 runs instead of 3, 48 epochs per run instead of 16), same pool of 6 whole 4-cell inputs per cluster position, same affine schedule (a permutation of 0..1295, so all 768 whole tasks are distinct). What scales is the number of verified Level 1 hits per first sight: each of the 24 cluster inputs is computed once and then reused by up to 127 later tasks per run, and the one-time costs (probe harness, first sights, persistence, cross-run admissions) are spread over 4x the work. Level 2 cannot help: whole tasks never recur, so every composite is a miss that costs a handle read, lookup and write. Prediction: L1-reuse < flat-closed-form.",
+      "role": "scaled Level 1 family (success condition a)",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071025,
+          14071037
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 4,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "suited-L1",
+      "tasks": 768
+    },
+    {
+      "id": "recurring-superclusters-long-runs",
+      "positions": [
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 12,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 12,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 12,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 12,
+          "shift": 0
+        }
+      ],
+      "profile": "compact",
+      "rationale": "The same twelve whole tasks with the same period (12 tasks, 3 epochs) as V1.3's recurring-superclusters, but each run is 32 epochs instead of 16. Structural reason from the engine cost model: the inter-cluster bond deliveries (48 operations) and the Level 2 aggregation (63) depend jointly on all four cluster views, so Level 1 reuse must redo them on every task; a composite hit skips them at a memory price of 60, a net saving of 51 per hit. Against that, each composite pays per run: a miss (105) or a cross-run admission (207, worse than a miss), plus persistence (66) and load (30). V1.3 ran 16 epochs per run, so each composite earned only about 4 within-run hits per run, not enough. Doubling the run length doubles the within-run hits while the per-run composite costs stay fixed.",
+      "role": "Level 2 family 1: the V1.3 composite pool with twice the run length",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071049,
+          14071061,
+          14071073
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 32,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "suited-L2",
+      "tasks": 384
+    },
+    {
+      "id": "recurring-superclusters-interleaved",
+      "positions": [
+        {
+          "kind": "affine",
+          "mult": 5,
+          "pool": 8,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 5,
+          "pool": 8,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 5,
+          "pool": 8,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 5,
+          "pool": 8,
+          "shift": 0
+        }
+      ],
+      "profile": "spread",
+      "rationale": "Eight whole tasks visited in the stride-5 order 0, 5, 2, 7, 4, 1, 6, 3 (period 8 tasks, 2 epochs), on the spread profile, in 2 runs of 48 epochs. Same structural reason as long-runs: a whole-task pool small enough to fit the composite store, recurring within the controller's two-epoch warm-up so Level 1 stays in reuse mode, with many within-run composite hits per composite (about 23 per run) against fixed per-run composite costs, and only one cross-run admission per composite.",
+      "role": "Level 2 family 2: a new order, fewer and longer runs",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071085,
+          14071097
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 2,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "suited-L2",
+      "tasks": 384
+    },
+    {
+      "id": "recurring-superclusters-short-runs",
+      "positions": [
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 6,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 6,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 6,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 6,
+          "shift": 0
+        }
+      ],
+      "profile": "spread",
+      "rationale": "Six whole tasks recur (period 6), but in 12 short runs of 4 epochs. The same cost model predicts the opposite of the long-run families: each composite earns about 1 to 2 within-run hits per run but pays a cross-run admission, a load, and a persistence share on every one of the 11 later runs, so Level 2 should lose to Level 1. Every run also pays a fresh Level 1 load and controller warm-up, and the memory arms pay the probe harness, so on 192 tasks optimized Level 0 is predicted cheapest overall. Declared before running as the control that Level 2 must lose when its structural condition is absent.",
+      "role": "Level 2 control: same structure, run shape against it",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071109,
+          14071121
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 4,
+        "runs": 12,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "not-suited",
+      "tasks": 192
+    },
+    {
+      "id": "sliding-window",
+      "positions": [
+        {
+          "advance": 8,
+          "kind": "sliding",
+          "phase": 0,
+          "window": 4
+        },
+        {
+          "advance": 8,
+          "kind": "sliding",
+          "phase": 1,
+          "window": 4
+        },
+        {
+          "advance": 8,
+          "kind": "sliding",
+          "phase": 2,
+          "window": 4
+        },
+        {
+          "advance": 8,
+          "kind": "sliding",
+          "phase": 3,
+          "window": 4
+        }
+      ],
+      "profile": "compact",
+      "rationale": "Each cluster position draws from a window of 4 inputs that slides forward by one input every 8 tasks, retiring the oldest; positions are phase-shifted so whole tasks rarely recur. Level 1 sees moderate reuse with a steady stream of first sights; Level 2 composites mostly miss. Declared borderline: the estimator decides.",
+      "role": "new shape: drifting cluster inputs",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071133,
+          14071145,
+          14071157,
+          14071169,
+          14071181,
+          14071193,
+          14071205
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "borderline",
+      "tasks": 192
+    },
+    {
+      "id": "mixed-recurrence",
+      "positions": [
+        {
+          "digit": 0,
+          "digits": 2,
+          "kind": "digit",
+          "pool": 6
+        },
+        {
+          "digit": 1,
+          "digits": 2,
+          "kind": "digit",
+          "pool": 6
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 5,
+          "shift": 0
+        },
+        {
+          "kind": "fresh"
+        }
+      ],
+      "profile": "spread",
+      "rationale": "Positions 0 and 1 draw compositionally from pools of 6 (affine schedule over 36 pairs), position 2 cycles through 5 inputs, position 3 is new on every task. Three of four child lookups can hit, one always misses, and whole tasks never recur. Declared borderline: near the Level 1 break-even, the estimator decides between Level 0 and Level 1.",
+      "role": "new shape: three kinds of recurrence in one task",
+      "seeds": {
+        "fresh": [
+          14071241,
+          14071253,
+          14071265,
+          14071277,
+          14071289,
+          14071301,
+          14071313,
+          14071325,
+          14071337,
+          14071349,
+          14071361,
+          14071373,
+          14071385,
+          14071397,
+          14071409,
+          14071421,
+          14071433,
+          14071445,
+          14071457,
+          14071469,
+          14071481,
+          14071493,
+          14071505,
+          14071517,
+          14071529,
+          14071541,
+          14071553,
+          14071565,
+          14071577,
+          14071589,
+          14071601,
+          14071613,
+          14071625,
+          14071637,
+          14071649,
+          14071661,
+          14071673,
+          14071685,
+          14071697,
+          14071709,
+          14071721,
+          14071733,
+          14071745,
+          14071757,
+          14071769,
+          14071781,
+          14071793,
+          14071805
+        ],
+        "pool": [
+          14071217,
+          14071229
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "borderline",
+      "tasks": 192
+    },
+    {
+      "id": "capacity-thrash-48",
+      "positions": [
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 48,
+          "shift": 0
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 48,
+          "shift": 12
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 48,
+          "shift": 24
+        },
+        {
+          "kind": "affine",
+          "mult": 1,
+          "pool": 48,
+          "shift": 36
+        }
+      ],
+      "profile": "compact",
+      "rationale": "Each position cycles through 48 inputs (phase-shifted by 12 per position). The Level 1 store holds 32 records per position with least-recently-used eviction, so every input is evicted before it returns; 48 whole-task composites overflow the 32-slot composite store the same way. Memory pays for nothing; Level 0 is predicted cheapest.",
+      "role": "new shape: cyclic thrash beyond capacity",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          14071817,
+          14071829,
+          14071841,
+          14071853,
+          14071865,
+          14071877,
+          14071889,
+          14071901,
+          14071913,
+          14071925,
+          14071937,
+          14071949
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "not-suited",
+      "tasks": 192
+    },
+    {
+      "id": "no-repeat-long",
+      "positions": [
+        {
+          "kind": "fresh"
+        },
+        {
+          "kind": "fresh"
+        },
+        {
+          "kind": "fresh"
+        },
+        {
+          "kind": "fresh"
+        }
+      ],
+      "profile": "spread",
+      "rationale": "All 192 tasks and all 768 cluster inputs are new, in 2 runs of 24 epochs. Nothing can hit at any level; Level 0 is predicted cheapest.",
+      "role": "new shape: no recurrence, two long runs",
+      "seeds": {
+        "fresh": [
+          14071961,
+          14071973,
+          14071985,
+          14071997,
+          14072009,
+          14072021,
+          14072033,
+          14072045,
+          14072057,
+          14072069,
+          14072081,
+          14072093,
+          14072105,
+          14072117,
+          14072129,
+          14072141,
+          14072153,
+          14072165,
+          14072177,
+          14072189,
+          14072201,
+          14072213,
+          14072225,
+          14072237,
+          14072249,
+          14072261,
+          14072273,
+          14072285,
+          14072297,
+          14072309,
+          14072321,
+          14072333,
+          14072345,
+          14072357,
+          14072369,
+          14072381,
+          14072393,
+          14072405,
+          14072417,
+          14072429,
+          14072441,
+          14072453,
+          14072465,
+          14072477,
+          14072489,
+          14072501,
+          14072513,
+          14072525
+        ],
+        "pool": []
+      },
+      "shape": {
+        "epochsPerRun": 24,
+        "runs": 2,
+        "tasksPerEpoch": 4
+      },
+      "suitability": "not-suited",
+      "tasks": 192
+    }
+  ],
+  "format": "virtual-silicon-v1.4-preregistration",
+  "fresh_seeds": [
+    14071001,
+    14071013,
+    14071025,
+    14071037,
+    14071049,
+    14071061,
+    14071073,
+    14071085,
+    14071097,
+    14071109,
+    14071121,
+    14071133,
+    14071145,
+    14071157,
+    14071169,
+    14071181,
+    14071193,
+    14071205,
+    14071217,
+    14071229,
+    14071241,
+    14071253,
+    14071265,
+    14071277,
+    14071289,
+    14071301,
+    14071313,
+    14071325,
+    14071337,
+    14071349,
+    14071361,
+    14071373,
+    14071385,
+    14071397,
+    14071409,
+    14071421,
+    14071433,
+    14071445,
+    14071457,
+    14071469,
+    14071481,
+    14071493,
+    14071505,
+    14071517,
+    14071529,
+    14071541,
+    14071553,
+    14071565,
+    14071577,
+    14071589,
+    14071601,
+    14071613,
+    14071625,
+    14071637,
+    14071649,
+    14071661,
+    14071673,
+    14071685,
+    14071697,
+    14071709,
+    14071721,
+    14071733,
+    14071745,
+    14071757,
+    14071769,
+    14071781,
+    14071793,
+    14071805,
+    14071817,
+    14071829,
+    14071841,
+    14071853,
+    14071865,
+    14071877,
+    14071889,
+    14071901,
+    14071913,
+    14071925,
+    14071937,
+    14071949,
+    14071961,
+    14071973,
+    14071985,
+    14071997,
+    14072009,
+    14072021,
+    14072033,
+    14072045,
+    14072057,
+    14072069,
+    14072081,
+    14072093,
+    14072105,
+    14072117,
+    14072129,
+    14072141,
+    14072153,
+    14072165,
+    14072177,
+    14072189,
+    14072201,
+    14072213,
+    14072225,
+    14072237,
+    14072249,
+    14072261,
+    14072273,
+    14072285,
+    14072297,
+    14072309,
+    14072321,
+    14072333,
+    14072345,
+    14072357,
+    14072369,
+    14072381,
+    14072393,
+    14072405,
+    14072417,
+    14072429,
+    14072441,
+    14072453,
+    14072465,
+    14072477,
+    14072489,
+    14072501,
+    14072513,
+    14072525
+  ],
+  "l2_rationale": "Structural reason for Level 2, from the engine cost model as written: the inter-cluster bond deliveries (8 bonds, 48 operations) and the Level 2 aggregation (63 operations) read all four cluster views jointly, so Level 1 reuse must recompute them on every task even when every child hits. A Level 2 composite is keyed by the four child record handles and, on a verified within-run hit, returns the Level 2 view for 60 proxy units (handles, lookup, gate, touch) instead of 111 operations: a net saving of 51 per hit. Its costs: a first sight 105 (handles, lookup, write), a cross-run admission 207 (body load and admission on top of the hit path), persistence 66 per dirty composite per run, load 30 per stored composite per later run, 3 per eviction or tombstone. Child lookups happen in both memory arms, so Level 1 costs cancel exactly between L1-reuse and L2-reuse. Therefore L2 beats L1 when (within-run composite hits) x 51 exceeds (first sights x 105 + cross-run admissions x 207 + persistence x 66 + loads x 30 + evictions/tombstones x 3): a small whole-task pool that fits the 32-slot composite store, recurring within the controller's warm-up, in few runs that are long. Many short runs reverse the sign.",
+  "level4_writes": false,
+  "milestone": "V1.4",
+  "new_architectural_levels": 0,
+  "new_cost_reductions": 0,
+  "new_geometry": false,
+  "not_reduced": "Considered and deliberately not reduced, because each one carries verification soundness: the memory probe harness (planted tampered records, once per arm instance), the 431-operation admission chain for records loaded from an untrusted image, the exact identity, condition, generation and admission-tag gates, the V0 future-probe refusals, the bit-exact witness audit, and the frozen V0.9 controller.",
+  "phi": false,
+  "physical_asic": false,
+  "policy_charges": {
+    "consult_gate_per_admitted_action": 1,
+    "consult_price_words": {
+      "l1": 10,
+      "l2": 17,
+      "memoryless": 1
+    },
+    "derivation_arith_per_profile": 73,
+    "derivation_reads_per_profile": 20,
+    "freeze_memory_ops_per_family": 1,
+    "held_out_policy_ops": 0,
+    "planning": "store and controller mirror operations of both plan replays"
+  },
+  "power": "needs real board",
+  "pre_seal_smoke_test": "Pre-seal smoke tests, disclosed: (1) the estimator was replayed on the seven V1.3 families with V1.3's recorded calibration and compared with V1.3's recorded held-out numerators (the tolerance source; no V1.4 seed involved). (2) The estimator was evaluated analytically (no engine run, no seeds) on candidate run shapes with V1.3's recorded calibration while choosing the families; that grid is what the structural rationale states (long few runs favor Level 2, many short runs reverse it). (3) The V1.4 task builder was executed on the V1.4 seeds only to assert structure (task counts, seed disjointness, input-signature uniqueness); no arm touched a V1.4 seed before sealing. (4) The full V1.4 run loop was executed once on existing V1.3 and V1.3a seeds as a crash test, and only its gate booleans and the largest estimate error were read. Nothing in the rules was changed after these tests.",
+  "preregistrationHash": "b1d68088766d8903ce1d4230843e1552a62ec9f353675a198c3e567887a5f419",
+  "replay": {
+    "check": "npm run check:virtual-silicon-v1.4",
+    "command": "npm run virtual-silicon:v1.4-benchmark"
+  },
+  "replication_note": "Stated before the run: proxy costs are operation counts of the declared schedule, and V1.3a showed they do not depend on seed values. The analytic expectations below therefore predict the fresh-seed held-out numbers; if they match, the evidence is that the cost model's structural prediction holds on new data and new shapes, not a discovery that depends on the seeds.",
+  "results_note": "The tolerance rows and the V1.3 loss decomposition are recorded results of the V1.3 run; the analytic expectations are model predictions. No result of a V1.4 run is in this file.",
+  "results_of_this_milestone_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "scale": {
+    "calibration_tasks": 32,
+    "families": 8,
+    "held_out_tasks": 2496
+  },
+  "scale_rule": "Scaled Level 1 family: V1.3's shared-clusters (pool of 6 whole 4-cell inputs per cluster position, affine schedule, whole tasks distinct) scaled from 3 runs x 16 epochs (192 tasks) to 4 runs x 48 epochs (768 tasks). What scales: the number of verified Level 1 hits per first sight and per cross-run admission, and the work over which the one-time probe harness and persistence are spread. Pool size, capacity, prices, and arms are unchanged. Prediction: L1-reuse < flat-closed-form, and the frozen policy selects L1-reuse.",
+  "schedule_sha256": "da85397bd651c10ca355280c1221a9b0ef7577dacc079f0fdbe5b87ea738fb43",
+  "scp_stub": {
+    "called": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "seed_rule": "128 seeds, 14071001 + 12k for k = 0..127: 2 calibration, 126 held out, disjoint. Never used anywhere: seeds 9 and 13, every V1.3 and V1.3a seed, and every number in every earlier capability fixture are excluded; the check asserts it, including calibration against held-out.",
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED BEFORE ANY CALIBRATION OR HELD-OUT RUN",
+  "success_rule": "(a) shared-clusters-scaled: the frozen choice is L1-reuse and C_adaptive < C_flat-closed-form strictly, amortized view (F x C_adaptive + L < F x C_flat-closed-form). (b) At least one family declared suited-L2 where the frozen choice is L2-reuse (not unseparated), C_L2-reuse < C_L1-reuse strictly (execution view; both fixed arms measured on the same tasks), and C_adaptive < C_flat-closed-form strictly in the amortized view, so C_L2 < min(C_flat-closed-form, C_L1) holds in both views. (c) Every family that is not counted as an (a) or (b) witness: C_adaptive <= the best of the seven fixed arms, execution view (amortized view reported). Plus bit-exact correctness on every arm and cell, 100% probe rejection, no private child-state reads, every cost counted. All comparisons by integer cross-multiplication of proxy numerator and verified outcomes.",
+  "title": "Virtual Silicon V1.4 — scaled L1 advantage and genuine L2 test",
+  "tolerance": {
+    "rows": [
+      {
+        "family": "shared-clusters",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "shared-clusters-wide",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "recurring-superclusters",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "half-shared",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "capacity-thrash",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "local-repeat",
+        "gapError": 0,
+        "maxActionError": 0
+      },
+      {
+        "family": "no-repeat",
+        "gapError": 0,
+        "maxActionError": 0
+      }
+    ],
+    "rule": "tau = the largest absolute error of the estimated L2-minus-L1 gap when the V1.4 estimator is replayed on all 7 V1.3 families with V1.3's recorded calibration and compared with V1.3's recorded held-out numerators (source: fixtures/capability/virtual-silicon-v1.3.json). Measured: 0. The largest error on any single action over those families is 0.",
+    "tau_proxy_units": 0
+  },
+  "v13_loss_explained": {
+    "compute_only_tasks": 16,
+    "source": "fixtures/capability/virtual-silicon-v1.3.json (recorded calibration) and the V1.3 declared schedule",
+    "terms": [
+      {
+        "count": 12,
+        "event": "composite first sights (miss)",
+        "price": 105
+      },
+      {
+        "count": 24,
+        "event": "cross-run composite admissions",
+        "price": 207
+      },
+      {
+        "count": 12,
+        "event": "composite persistence writes",
+        "price": 66
+      },
+      {
+        "count": 24,
+        "event": "composite image loads",
+        "price": 30
+      },
+      {
+        "count": 0,
+        "event": "composite evictions and tombstones",
+        "price": 3
+      },
+      {
+        "count": 140,
+        "event": "within-run composite hits",
+        "price": -51
+      }
+    ],
+    "text": "V1.3 recurring-superclusters (12 whole tasks, period 3 epochs, 3 runs x 16 epochs): L2 minus L1 = 12 x 105 + 24 x 207 + 12 x 66 + 24 x 30 + 140 x -51 = 600 (composite first sights (miss), cross-run composite admissions, composite persistence writes, composite image loads, within-run composite hits). The two arms pay identical Level 1 costs (children are looked up either way). A cross-run admission (207) costs more than a first sight (105), so with only 16 epochs per run each composite earned 3.9 within-run hits per paid sight, at 51 saved per hit, which did not cover the per-run costs. Separately, 16 tasks ran in compute-only mode in both arms because a 12-task period across 3 epochs puts the first-epoch hit rate below the controller's one-quarter threshold.",
+    "total": 600
+  },
+  "verdict_rule": "INSUFFICIENT_EVIDENCE if any integrity gate fails (bit-exactness, probes, ledger channel sums, adaptive identical to the fixed run, V1.0 parity, repeat runs identical, private-read seal, R1 + R2 decomposition, every action admitted) or if (b) fails while any suited-L2 family was marked unseparated. Otherwise MET iff (a), (b), and (c) all hold; else NOT MET. If (b) fails, the verdict is not MET. No tuning after results; a bug found after sealing becomes a separately sealed, disclosed amendment."
+}

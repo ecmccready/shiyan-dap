@@ -227,12 +227,14 @@ const EDITED_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "
 const SHARED = ["package.json", "src/components/capability/VirtualSiliconV13Section.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"];
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", V13A_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
-const allow = new Set([...V13A_FILES, ...EDITED_CHECKS, ...SHARED]);
+/** V1.4 files plus the page and roadmap V1.4 edits; checked by check:virtual-silicon-v1.4. */
+const V14_FILES = ["fixtures/capability/virtual-silicon-v1.4.json", "fixtures/capability/virtual-silicon-v1.4-prereg.json", "scripts/virtual-silicon-v1.4-benchmark.ts", "scripts/check-virtual-silicon-v1.4.ts", "src/lib/capability/engine/virtual-silicon/suite-v14.ts", "src/lib/capability/engine/virtual-silicon/estimator-v14.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts", "src/components/capability/VirtualSiliconV14Section.tsx", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx"];
+const allow = new Set([...V13A_FILES, ...EDITED_CHECKS, ...SHARED, ...V14_FILES]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the amendment files, the V1.3 section, the evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || protectedModule.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.3-amendment-a")) || FROZEN_FILE_LIST_V13A.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.3-amendment-a") && !rel.includes("virtual-silicon-v1.4")) || FROZEN_FILE_LIST_V13A.includes(rel));
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, frozen fixtures, and frozen V0 through V1.3 files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const frozenDrift = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || git("show", `${V13A_BASE}:${item.path}`) !== read(item.path));
 check("frozen file bytes match the amendment base commit (V0 through V1.3, amendments included)", frozenDrift.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V13A.length, frozenDrift.map((item) => item.path).join(", "));
@@ -244,9 +246,12 @@ const REPORTED_CHECK_EDITS_V13A: Record<string, number> = {
   "scripts/check-virtual-silicon-v1.1a.ts": 1, "scripts/check-virtual-silicon-v1.2.ts": 1, "scripts/check-virtual-silicon-v1.2a.ts": 1, "scripts/check-virtual-silicon-v1.3.ts": 0,
 };
 const amendmentNames = ["virtual-silicon-v1\\.3-amendment-a", "virtual-silicon-v1.3-amendment-a", "v1\\.3a", "v1.3a", "amendment-v13a"];
+/** The amendment's own commit: its earlier-check edits are checked on the amendment range, since V1.4 extends the same allowlists. */
+const V13A_HEAD = "1cd31e84dab5beaa9ade06359aa36b5b0cdb2ca0";
+const removedInV13A = (rel: string) => git("diff", V13A_BASE, V13A_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
 const editOk = Object.entries(REPORTED_CHECK_EDITS_V13A).every(([rel, count]) => {
-  const removed = removedLines(rel);
-  const added = git("diff", V13A_BASE, "--", rel).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++"));
+  const removed = removedInV13A(rel);
+  const added = git("diff", V13A_BASE, V13A_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++"));
   if (removed.length !== count) return false;
   // Each removed line reappears unchanged as a prefix of an added line that only appends the amendment file names.
   return removed.every((line) => added.some((plus) => plus.slice(1).startsWith(line.slice(1).replace(/\)\$\/;$/, "").replace(/\];$/, "").replace(/,$/, "")) && amendmentNames.some((name) => plus.includes(name))))
@@ -279,10 +284,10 @@ function walk(rel: string): string[] {
 const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
 check("route diff: no route deleted, renamed, or added; page, proposal, and licensing byte-identical",
   routes(git("ls-tree", "-r", "--name-only", V13A_BASE, "src/app")).join(",") === routes(walk("src/app").join("\n")).join(",")
-  && git("diff", "--name-only", V13A_BASE, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/LicensingNotice.tsx", "src/components/capability/CustomerSavingsSection.tsx").trim() === "");
+  && git("diff", "--name-only", V13A_BASE, V13A_HEAD, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === "" && git("diff", "--name-only", V13A_BASE, "--", "src/components/LicensingNotice.tsx", "src/components/capability/CustomerSavingsSection.tsx").trim() === "");
 const protectedStrings = ["LOCKED, 0 of 5", "LOCKED (0 of 5)", "needs real board", "Power needs real board", "Licens"];
 const lost: string[] = [];
-for (const rel of [...changed].filter((item) => item.startsWith("src/") && !V13A_FILES.includes(item))) {
+for (const rel of [...changed].filter((item) => item.startsWith("src/") && !V13A_FILES.includes(item) && !V14_FILES.includes(item))) {
   const after = read(rel);
   for (const line of git("show", `${V13A_BASE}:${rel}`).split("\n")) if (protectedStrings.some((text) => line.includes(text)) && !after.includes(line)) lost.push(`${rel}: ${line.trim().slice(0, 60)}`);
 }

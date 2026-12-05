@@ -7,6 +7,7 @@ import { VirtualSiliconPipelineNote, VirtualSiliconV10Section } from "@/componen
 import { VirtualSiliconV11Section } from "@/components/capability/VirtualSiliconV11Section";
 import { VirtualSiliconV12Section } from "@/components/capability/VirtualSiliconV12Section";
 import { VirtualSiliconV13Section } from "@/components/capability/VirtualSiliconV13Section";
+import { VirtualSiliconV14Section } from "@/components/capability/VirtualSiliconV14Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
@@ -54,6 +55,7 @@ export default function VirtualSiliconPage() {
           <p className="text-sm text-zinc-400">V1.1 records autonomous multiscale strategy selection on that same supercluster: per workload, the architecture calibrates three strategies, freezes the cheapest bit-exact one by proxy cost, runs it on held-out work, and writes back a verified experience record for the next workload. No level is added. V1.0 is RECORDED, V1.1 is CURRENT, and Hardware correspondence, renumbered from V1.1 to V1.2, stays proposed.</p>
           <p className="text-sm text-zinc-400">V1.2 records probabilistic multiscale autonomy on that same supercluster: each level consults a learned, verification-gated cost table and picks the action with the lowest expected cost, with every learning and policy operation charged. No geometry or level is added. V1.1 and its amendment A are RECORDED, V1.2 is CURRENT, and Hardware correspondence, renumbered from V1.2 to V1.3, stays proposed.</p>
           <p className="text-sm text-zinc-400">V1.3 records a hierarchy advantage test on that same supercluster: two declared cost reductions inside the hierarchy, a frozen scale-selection policy, and seven pre-declared workload families against the optimized Level 0 baseline. No geometry or level is added. V1.2 is RECORDED, V1.3 is CURRENT, and Hardware correspondence, renumbered from V1.3 to V1.4, stays proposed.</p>
+          <p className="text-sm text-zinc-400">V1.4 records a scaled Level 1 advantage and a structural Level 2 test on that same supercluster: shared-clusters scaled to 768 tasks, two pre-declared whole-task families whose run shape lets Level 2 composites pay for themselves, a Level 2 control and four other new shapes, chosen by a frozen expected-cost estimator. No geometry, level, or cost reduction is added. V1.3 is RECORDED, V1.4 is CURRENT, and Hardware correspondence, renumbered from V1.4 to V1.5, stays proposed.</p>
           <div className="space-y-2">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">AETHEL VIRTUAL SILICON</h1>
             <p className="text-lg text-zinc-200">Tetrahedral Multiscale Computational Architecture</p>
@@ -131,6 +133,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v13-hierarchy-advantage" className={linkClass}>V1.3 hierarchy advantage</Link>
             {" · "}
+            <Link href="#v14-scaled-l1-genuine-l2" className={linkClass}>V1.4 scaled L1 and genuine L2</Link>
+            {" · "}
             <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>
@@ -156,6 +160,8 @@ export default function VirtualSiliconPage() {
         <VirtualSiliconV12Section />
 
         <VirtualSiliconV13Section />
+
+        <VirtualSiliconV14Section />
 
         <WiringStatus />
         <LicensingNotice />
