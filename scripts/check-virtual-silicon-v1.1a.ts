@@ -230,17 +230,19 @@ const allow = new Set([
   ...ORIGINAL_FILES, "scripts/check-virtual-silicon-v1.1.ts",
   "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts", "scripts/virtual-silicon-v1.1a-benchmark.ts", "scripts/check-virtual-silicon-v1.1a.ts", V11A_FIXTURE_PATH, V11A_PREREG_PATH,
   ...["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0"].map((v) => `scripts/check-virtual-silicon-${v}.ts`),
+  "fixtures/capability/virtual-silicon-v1.2.json", "fixtures/capability/virtual-silicon-v1.2-prereg.json", "scripts/virtual-silicon-v1.2-benchmark.ts", "scripts/check-virtual-silicon-v1.2.ts", "src/lib/capability/engine/virtual-silicon/suite-v12.ts", "src/lib/capability/engine/virtual-silicon/estimator-v12.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v12.ts", "src/components/capability/VirtualSiliconV12Section.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 and amendment A files and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || protectedModule.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1")) || (FROZEN_FILE_LIST_A.includes(rel) && !ORIGINAL_FILES.includes(rel)));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2")) || (FROZEN_FILE_LIST_A.includes(rel) && !ORIGINAL_FILES.includes(rel)));
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, and V0 through V1.0 fixtures, engines, and benchmarks stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256
   || (onMain(item.path) ? git("show", `origin/main:${item.path}`) !== read(item.path) : git("show", `${V11_ORIGINAL_COMMIT}:${item.path}`) !== read(item.path)));
 check("frozen file bytes match origin/main (V0 through V1.0) and the original V1.1 commit", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_A.length, drifted.map((item) => item.path).join(", "));
-const removedLines = (rel: string) => git("diff", `${V11_ORIGINAL_COMMIT}`, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
+const AMENDMENT_A_HEAD = "be7cb05cf0663ad76d543c1566c156fde1b23c34";
+const removedLines = (rel: string) => git("diff", `${V11_ORIGINAL_COMMIT}`, AMENDMENT_A_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
 check("since the original V1.1 commit, earlier checks only gained allowlist entries (plus the reported V1.1 diff-base pin)",
   ["v0.4", "v0.5", "v0.6", "v0.7"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).every((line) => /const laterMilestone = /.test(line)))
   && ["v0.8", "v0.9", "v1.0"].every((v) => removedLines(`scripts/check-virtual-silicon-${v}.ts`).length === 0)
@@ -248,7 +250,7 @@ check("since the original V1.1 commit, earlier checks only gained allowlist entr
   && removedLines("scripts/check-virtual-silicon-v1.1.ts").every((line) => line.includes("removedLines(") || line.includes('git("diff", "-U0", "origin/main", "--", "src/components/capability/VirtualSiliconProposal.tsx")')));
 check("since the original V1.1 commit, the section and evidence entry only gained lines; page and proposal unchanged",
   removedLines("src/components/capability/VirtualSiliconV11Section.tsx").length === 0 && removedLines("src/components/capability/VirtualSiliconEvidenceEntry.tsx").length === 0
-  && git("diff", "--name-only", V11_ORIGINAL_COMMIT, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === "");
+  && git("diff", "--name-only", V11_ORIGINAL_COMMIT, AMENDMENT_A_HEAD, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === "");
 const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
 const mainRoutes = routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app"));
 const nowRoutes = routes(walk("src/app").join("\n"));

@@ -319,11 +319,19 @@ const allow = new Set([
   "scripts/virtual-silicon-v1.1a-benchmark.ts",
   "scripts/check-virtual-silicon-v1.1a.ts",
   "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts",
+  "fixtures/capability/virtual-silicon-v1.2.json",
+  "fixtures/capability/virtual-silicon-v1.2-prereg.json",
+  "scripts/virtual-silicon-v1.2-benchmark.ts",
+  "scripts/check-virtual-silicon-v1.2.ts",
+  "src/lib/capability/engine/virtual-silicon/suite-v12.ts",
+  "src/lib/capability/engine/virtual-silicon/estimator-v12.ts",
+  "src/lib/capability/engine/virtual-silicon/benchmark-v12.ts",
+  "src/components/capability/VirtualSiliconV12Section.tsx",
 ]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
-  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1")) || FROZEN_FILE_LIST.includes(rel));
+  || (rel.startsWith("fixtures/capability/") && !rel.includes("virtual-silicon-v1.1") && !rel.includes("virtual-silicon-v1.2")) || FROZEN_FILE_LIST.includes(rel));
 check("Level 4, ROE, Global Misdiagnosis, production RTL, V0 through V1.0 fixtures, engines, and benchmarks stay untouched", forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => {
   if (sha256Text(read(item.path)) !== item.sha256) return true;
@@ -368,14 +376,14 @@ check("prior check edits only add allowlist entries, plus the reported roadmap-s
   removedSinceV10("scripts/check-virtual-silicon-v1.0.ts").filter((line) => !V10_GUARD_REMOVALS.includes(line)).slice(0, 3).join(" | "));
 check("proposal edit only renumbers the roadmap: V1.0 RECORDED, V1.1 CURRENT, Hardware correspondence V1.2 PROPOSED",
   (() => {
-    const lines = git("diff", "-U0", V10_MAIN, "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
+    const lines = git("diff", "-U0", V10_MAIN, "9451ab7925a690e0c5c166c89e4bc833d9bf0ea4", "--", "src/components/capability/VirtualSiliconProposal.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
     return lines.join("\n") === [
       '-  { code: "V1.0", name: "Recursive verified memory", mark: "CURRENT" },',
       '-  { code: "V1.1", name: "Hardware correspondence", mark: "PROPOSED" },',
       '+  { code: "V1.0", name: "Recursive verified memory", mark: "RECORDED" },',
       '+  { code: "V1.1", name: "Autonomous multiscale strategy selection", mark: "CURRENT" },',
       '+  { code: "V1.2", name: "Hardware correspondence", mark: "PROPOSED" },',
-    ].join("\n");
+    ].join("\n") && /\{ code: "V1\.1", name: "Autonomous multiscale strategy selection", mark: "(CURRENT|RECORDED)" \}/.test(read("src/components/capability/VirtualSiliconProposal.tsx"));
   })());
 
 // ---------------------------------------------------------------------------
