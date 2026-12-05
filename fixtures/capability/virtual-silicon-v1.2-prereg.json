@@ -1,0 +1,4156 @@
+{
+  "acquisition_gate": "LOCKED, 0 of 5",
+  "actions": [
+    {
+      "arm": "flat-closed-form",
+      "available": true,
+      "id": "L0-execute",
+      "level": "L0",
+      "meaning": "Execute locally at Level 0 with the V1.0 closed-form formulas."
+    },
+    {
+      "arm": "flat",
+      "available": true,
+      "id": "L0-recompute",
+      "level": "L0",
+      "meaning": "Recompute every cell at Level 0 with the full update, no formulas and no memory."
+    },
+    {
+      "arm": "hierarchical-no-memory",
+      "available": true,
+      "id": "delegate-L1-L2",
+      "level": "L1+L2",
+      "meaning": "Delegate to Level 1 clusters composed at Level 2, without memory."
+    },
+    {
+      "arm": "no-recursion",
+      "available": true,
+      "id": "reuse-L1",
+      "level": "L1",
+      "meaning": "Reuse verified Level 1 experience (persistent child records with the cheap check), no Level 2 composites."
+    },
+    {
+      "arm": "hierarchical-v1.0",
+      "available": true,
+      "id": "reuse-L1-L2",
+      "level": "L1+L2",
+      "meaning": "Reuse verified Level 1 and Level 2 experience (V1.0 recursive verified memory)."
+    },
+    {
+      "arm": null,
+      "available": false,
+      "id": "allocate-resources",
+      "level": "none",
+      "meaning": "Allocate more resources. The existing engine has no path for this without new geometry or a new level, so it is declared unavailable, is never estimated, and is never chosen."
+    }
+  ],
+  "clinical_claims": false,
+  "closed_form_rule": "Fairness arm (flat + same formulas): the flat protocol with every cell's two inner loops replaced by the closed forms that V1.0 uses to admit loaded records and to derive stored faces. Vertex loop: 20 operations per cell instead of 136. Face loop: 24 instead of 72. Outcome, edge messages, fold, feature crossings, publish, routes, and aggregation are the flat ledger unchanged, because the words they consume are identical (checked bit-exact on every cell against the pure V0 reference).",
+  "cost_rule": "C counts communication (inter-level messages), memory (store, load, persist, lookups), computation (cell updates and closed forms), verification (checks and probes), and recovery (rejections and recomputes), as booked by the V1.1 driver ledgers. Proxy numerator = software ops * 1 + memory ops * 2 (proxy, not market price).",
+  "decision_rule": {
+    "label": "proposed, not a performance theorem",
+    "rule": "A* = argmin over available actions a of E[C(a) | X, E]. X is the declared workload signature (residue profile, runs, epochs, tasks per epoch, hot and cold widths, cold replay). E is prior verified experience only: entries of the learned table that pass every gate. Proposed, not a performance theorem. Ties break by the fixed action order."
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "estimator_rule": "For action a and profile p, the learned entry holds four epoch proxy numerators B00, B01, B10, B11 measured on the learning instance (2 runs of 2 epochs of the same four tasks): B00 = four first-sight tasks, B01 = four within-run repeats plus the one-time memory probe harness, B10 = four repeats first met in a later run, B11 = four clean within-run repeats. From X: n_first = hot + cold * K * (R if cold is fresh, else 1); n_cross = (hot + (cold * K if cold is replayed, else 0)) * (R - 1); n_within = R * K * T - n_first - n_cross. Then 4 * E[C(a) | X, E] = n_first * B00 + n_cross * B10 + n_within * B11 + 4 * (B01 - B11). Integer arithmetic throughout; the estimate is that value divided by 4.",
+  "fixed_arms": [
+    "flat-closed-form",
+    "flat",
+    "hierarchical-v1.0",
+    "hierarchical-no-memory"
+  ],
+  "fixed_arms_rule": "Fixed arms, each run on every held-out workload with no policy: (1) flat + V1.0 closed-form formulas (flat-closed-form), the strongest flat baseline; (2) plain flat (flat, no formulas); (3) hierarchical V1.0 with persistent memory (hierarchical-v1.0); (4) hierarchical without memory (hierarchical-no-memory). 'Best fixed arm' means the minimum aggregate over all four.",
+  "format": "virtual-silicon-v1.2-preregistration",
+  "fresh_seeds": [
+    13627019,
+    13627031,
+    13627043,
+    13627055,
+    13627067,
+    13627079,
+    13627091,
+    13627103,
+    13627115,
+    13627127,
+    13627139,
+    13627151,
+    13627163,
+    13627175,
+    13627187,
+    13627199,
+    13627211,
+    13627223,
+    13627235,
+    13627247,
+    13627259,
+    13627271,
+    13627283,
+    13627295,
+    13627307,
+    13627319,
+    13627331,
+    13627343,
+    13627355,
+    13627367,
+    13627379,
+    13627391,
+    13627403,
+    13627415,
+    13627427,
+    13627439,
+    13627451,
+    13627463,
+    13627475,
+    13627487,
+    13627499,
+    13627511
+  ],
+  "held_out": [
+    {
+      "coldAcrossRuns": "fresh",
+      "coldPerEpoch": 0,
+      "coldSeedCount": 0,
+      "counts": {
+        "cross": 8,
+        "first": 4,
+        "within": 60
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 4,
+      "hotSeedCount": 1,
+      "hotUniques": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "id": "repeat-cycle",
+      "kind": "repeat-heavy",
+      "profile": "compact",
+      "runs": 3,
+      "seeds": {
+        "cold": [],
+        "hot": [
+          13627043
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 0,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 4,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "Four tasks repeat in every epoch of every run. Most reuse in the suite, so Level 1 and Level 2 reuse is plausibly cheaper here."
+    },
+    {
+      "coldAcrossRuns": "fresh",
+      "coldPerEpoch": 0,
+      "coldSeedCount": 0,
+      "counts": {
+        "cross": 8,
+        "first": 4,
+        "within": 60
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 4,
+      "hotSeedCount": 1,
+      "hotUniques": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "id": "repeat-spread",
+      "kind": "repeat-heavy",
+      "profile": "spread",
+      "runs": 3,
+      "seeds": {
+        "cold": [],
+        "hot": [
+          13627055
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 0,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 4,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "The same repeat shape on the other residue profile, so a profile effect is visible."
+    },
+    {
+      "coldAcrossRuns": "fresh",
+      "coldPerEpoch": 2,
+      "coldSeedCount": 9,
+      "counts": {
+        "cross": 4,
+        "first": 38,
+        "within": 30
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 2,
+      "hotSeedCount": 1,
+      "hotUniques": [
+        0,
+        1
+      ],
+      "id": "hot-cold",
+      "kind": "mixed",
+      "profile": "spread",
+      "runs": 3,
+      "seeds": {
+        "cold": [
+          13627079,
+          13627091,
+          13627103,
+          13627115,
+          13627127,
+          13627139,
+          13627151,
+          13627163,
+          13627175
+        ],
+        "hot": [
+          13627067
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 2,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 2,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "Two hot tasks repeat everywhere. Two cold tasks per epoch never repeat."
+    },
+    {
+      "coldAcrossRuns": "replay",
+      "coldPerEpoch": 2,
+      "coldSeedCount": 3,
+      "counts": {
+        "cross": 28,
+        "first": 14,
+        "within": 30
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 2,
+      "hotSeedCount": 1,
+      "hotUniques": [
+        0,
+        1
+      ],
+      "id": "hot-cold-replay",
+      "kind": "mixed-cross-run",
+      "profile": "compact",
+      "runs": 3,
+      "seeds": {
+        "cold": [
+          13627199,
+          13627211,
+          13627223
+        ],
+        "hot": [
+          13627187
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "replay",
+        "coldPerEpoch": 2,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 2,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "Two hot tasks repeat everywhere. Cold tasks are new in run 0 and replayed in runs 1 and 2."
+    },
+    {
+      "coldAcrossRuns": "fresh",
+      "coldPerEpoch": 4,
+      "coldSeedCount": 18,
+      "counts": {
+        "cross": 0,
+        "first": 72,
+        "within": 0
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 0,
+      "hotSeedCount": 0,
+      "hotUniques": [],
+      "id": "no-repeat",
+      "kind": "no-repeat",
+      "profile": "compact",
+      "runs": 3,
+      "seeds": {
+        "cold": [
+          13627235,
+          13627247,
+          13627259,
+          13627271,
+          13627283,
+          13627295,
+          13627307,
+          13627319,
+          13627331,
+          13627343,
+          13627355,
+          13627367,
+          13627379,
+          13627391,
+          13627403,
+          13627415,
+          13627427,
+          13627439
+        ],
+        "hot": []
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 4,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 0,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "All 72 tasks are new. Memory has nothing to hit."
+    },
+    {
+      "coldAcrossRuns": "replay",
+      "coldPerEpoch": 4,
+      "coldSeedCount": 6,
+      "counts": {
+        "cross": 48,
+        "first": 24,
+        "within": 0
+      },
+      "epochs_per_run": 6,
+      "hotPerEpoch": 0,
+      "hotSeedCount": 0,
+      "hotUniques": [],
+      "id": "cross-run",
+      "kind": "cross-run",
+      "profile": "spread",
+      "runs": 3,
+      "seeds": {
+        "cold": [
+          13627451,
+          13627463,
+          13627475,
+          13627487,
+          13627499,
+          13627511
+        ],
+        "hot": []
+      },
+      "signature": {
+        "coldAcrossRuns": "replay",
+        "coldPerEpoch": 4,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 0,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks_per_epoch": 4,
+      "why": "No repeat inside a run. Runs 1 and 2 replay run 0's 24 tasks."
+    }
+  ],
+  "held_out_note": "The held-out set was declared before any run and was not chosen so the adaptive arm wins. repeat-cycle and repeat-spread are the workloads where Level 1 and Level 2 reuse is most plausibly cheaper; no-repeat and cross-run are included where it is not.",
+  "held_out_rule": "Held-out, per workload: consult the learned table for the workload's profile and every available action (charged), compute the estimate for each admitted entry (charged as decision ops), choose the argmin, freeze it (charged), execute only that action (charged), then write the verified result back (charged). No held-out result is read by any later held-out decision: all choices depend on learning only. The fixed arms and every available action are also measured on the same tasks for reporting and to check the executed action is identical to its fixed-arm run.",
+  "hierarchy": "Level 0 cell, Level 1 four-cell cluster, Level 2 sixteen-cell supercluster (V0.7 to V1.1, unchanged)",
+  "learning": [
+    {
+      "epochs_per_run": 2,
+      "id": "learn-compact",
+      "profile": "compact",
+      "runs": 2,
+      "seeds": [
+        13627019
+      ],
+      "tasks_per_epoch": 4
+    },
+    {
+      "epochs_per_run": 2,
+      "id": "learn-spread",
+      "profile": "spread",
+      "runs": 2,
+      "seeds": [
+        13627031
+      ],
+      "tasks_per_epoch": 4
+    }
+  ],
+  "learning_rule": "Learning, once, before any held-out run: each available action runs on each learning instance (one per residue profile, 2 runs x 2 epochs x 4 tasks, fresh seeds). Each result is written to the learned table with its four epoch numerators and its verification record. The full proxy numerator of every learning run, every table write, and the experience probe harness is the learning cost, booked to the adaptive arm.",
+  "level4_writes": false,
+  "milestone": "V1.2",
+  "new_architectural_levels": 0,
+  "new_geometry": false,
+  "phi": false,
+  "physical_asic": false,
+  "policy_charges": {
+    "consult_per_entry": {
+      "gate_ops": 10,
+      "memory_read_ops": 14
+    },
+    "decision_ops_per_workload": 52,
+    "entry_generation": 1,
+    "freeze_memory_ops_per_workload": 1,
+    "learn_write_memory_ops_per_entry": 15,
+    "memory_op_booking": "a memory op counts once in total ops and once in memory ops, as in the V1.1 driver",
+    "write_back_memory_ops_per_workload": 6
+  },
+  "power": "needs real board",
+  "pre_seal_smoke_test": "Before sealing, the learning shape (2 runs x 2 epochs x 4 tasks) was run once for crashes only on 16 existing V1.0 repeat-cycle tasks. No fresh V1.2 seed was run before this file was sealed, and nothing in this file was changed after that smoke test except this note.",
+  "preregistrationHash": "37bffe93588382802390344bc6f11d1eb8610bad00ee2b3403a41bec216d2f0a",
+  "replay": {
+    "check": "npm run check:virtual-silicon-v1.2",
+    "command": "npm run virtual-silicon:v1.2-benchmark"
+  },
+  "results_forbidden_in_this_file": true,
+  "rtl_generated": false,
+  "schedule": [
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "ff7f298658f6b8c04589f824a26913da5df013b4f46e39db488724178b93f151",
+      "taskId": "v12-learn-compact-r0-e0-k0-s13627019-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "87aa5bb0319ea0834c8189c369eec69682490f712fe8c06bd4629bcd59021c5a",
+      "taskId": "v12-learn-compact-r0-e0-k1-s13627019-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "874ae812ec0f929cf2e339420737c0b66718dab4b82b4f893cb3726cc25afc19",
+      "taskId": "v12-learn-compact-r0-e0-k2-s13627019-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "5a44de0c31848bcdf977df1d047f73fd84389a8aae0a3857eea148516b6c914c",
+      "taskId": "v12-learn-compact-r0-e0-k3-s13627019-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "ff7f298658f6b8c04589f824a26913da5df013b4f46e39db488724178b93f151",
+      "taskId": "v12-learn-compact-r0-e1-k0-s13627019-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "87aa5bb0319ea0834c8189c369eec69682490f712fe8c06bd4629bcd59021c5a",
+      "taskId": "v12-learn-compact-r0-e1-k1-s13627019-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "874ae812ec0f929cf2e339420737c0b66718dab4b82b4f893cb3726cc25afc19",
+      "taskId": "v12-learn-compact-r0-e1-k2-s13627019-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "5a44de0c31848bcdf977df1d047f73fd84389a8aae0a3857eea148516b6c914c",
+      "taskId": "v12-learn-compact-r0-e1-k3-s13627019-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "ff7f298658f6b8c04589f824a26913da5df013b4f46e39db488724178b93f151",
+      "taskId": "v12-learn-compact-r1-e0-k0-s13627019-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "87aa5bb0319ea0834c8189c369eec69682490f712fe8c06bd4629bcd59021c5a",
+      "taskId": "v12-learn-compact-r1-e0-k1-s13627019-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "874ae812ec0f929cf2e339420737c0b66718dab4b82b4f893cb3726cc25afc19",
+      "taskId": "v12-learn-compact-r1-e0-k2-s13627019-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "5a44de0c31848bcdf977df1d047f73fd84389a8aae0a3857eea148516b6c914c",
+      "taskId": "v12-learn-compact-r1-e0-k3-s13627019-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "ff7f298658f6b8c04589f824a26913da5df013b4f46e39db488724178b93f151",
+      "taskId": "v12-learn-compact-r1-e1-k0-s13627019-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "87aa5bb0319ea0834c8189c369eec69682490f712fe8c06bd4629bcd59021c5a",
+      "taskId": "v12-learn-compact-r1-e1-k1-s13627019-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "874ae812ec0f929cf2e339420737c0b66718dab4b82b4f893cb3726cc25afc19",
+      "taskId": "v12-learn-compact-r1-e1-k2-s13627019-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "learn-compact",
+      "phase": "learning",
+      "seed": 13627019,
+      "signature_sha256": "5a44de0c31848bcdf977df1d047f73fd84389a8aae0a3857eea148516b6c914c",
+      "taskId": "v12-learn-compact-r1-e1-k3-s13627019-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "614c960ae3da17070faeea997a708131bd2ba766b0f3a8e0e32719636ae70583",
+      "taskId": "v12-learn-spread-r0-e0-k0-s13627031-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c0f26c37811b78c33a601b88f33bfdda6934e8b91bafbbcc048de7e6079b83b5",
+      "taskId": "v12-learn-spread-r0-e0-k1-s13627031-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "4396aa6eec4c7990d4a7839ec5e3ce47da6680a527709dbf5f3c2840e89e7461",
+      "taskId": "v12-learn-spread-r0-e0-k2-s13627031-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c28527d62a0f1465fa967fc91969de04ff67b0f7a033d51e39aeb38f46541d46",
+      "taskId": "v12-learn-spread-r0-e0-k3-s13627031-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "614c960ae3da17070faeea997a708131bd2ba766b0f3a8e0e32719636ae70583",
+      "taskId": "v12-learn-spread-r0-e1-k0-s13627031-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c0f26c37811b78c33a601b88f33bfdda6934e8b91bafbbcc048de7e6079b83b5",
+      "taskId": "v12-learn-spread-r0-e1-k1-s13627031-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "4396aa6eec4c7990d4a7839ec5e3ce47da6680a527709dbf5f3c2840e89e7461",
+      "taskId": "v12-learn-spread-r0-e1-k2-s13627031-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c28527d62a0f1465fa967fc91969de04ff67b0f7a033d51e39aeb38f46541d46",
+      "taskId": "v12-learn-spread-r0-e1-k3-s13627031-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "614c960ae3da17070faeea997a708131bd2ba766b0f3a8e0e32719636ae70583",
+      "taskId": "v12-learn-spread-r1-e0-k0-s13627031-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c0f26c37811b78c33a601b88f33bfdda6934e8b91bafbbcc048de7e6079b83b5",
+      "taskId": "v12-learn-spread-r1-e0-k1-s13627031-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "4396aa6eec4c7990d4a7839ec5e3ce47da6680a527709dbf5f3c2840e89e7461",
+      "taskId": "v12-learn-spread-r1-e0-k2-s13627031-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c28527d62a0f1465fa967fc91969de04ff67b0f7a033d51e39aeb38f46541d46",
+      "taskId": "v12-learn-spread-r1-e0-k3-s13627031-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "614c960ae3da17070faeea997a708131bd2ba766b0f3a8e0e32719636ae70583",
+      "taskId": "v12-learn-spread-r1-e1-k0-s13627031-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c0f26c37811b78c33a601b88f33bfdda6934e8b91bafbbcc048de7e6079b83b5",
+      "taskId": "v12-learn-spread-r1-e1-k1-s13627031-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "4396aa6eec4c7990d4a7839ec5e3ce47da6680a527709dbf5f3c2840e89e7461",
+      "taskId": "v12-learn-spread-r1-e1-k2-s13627031-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "learn-spread",
+      "phase": "learning",
+      "seed": 13627031,
+      "signature_sha256": "c28527d62a0f1465fa967fc91969de04ff67b0f7a033d51e39aeb38f46541d46",
+      "taskId": "v12-learn-spread-r1-e1-k3-s13627031-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e0-k0-s13627043-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e0-k1-s13627043-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e0-k2-s13627043-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e0-k3-s13627043-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e1-k0-s13627043-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e1-k1-s13627043-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e1-k2-s13627043-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e1-k3-s13627043-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e2-k0-s13627043-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e2-k1-s13627043-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e2-k2-s13627043-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e2-k3-s13627043-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e3-k0-s13627043-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e3-k1-s13627043-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e3-k2-s13627043-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e3-k3-s13627043-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e4-k0-s13627043-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e4-k1-s13627043-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e4-k2-s13627043-u2-i18",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e4-k3-s13627043-u3-i19",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r0-e5-k0-s13627043-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r0-e5-k1-s13627043-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r0-e5-k2-s13627043-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r0-e5-k3-s13627043-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e0-k0-s13627043-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e0-k1-s13627043-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e0-k2-s13627043-u2-i26",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e0-k3-s13627043-u3-i27",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e1-k0-s13627043-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e1-k1-s13627043-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e1-k2-s13627043-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e1-k3-s13627043-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e2-k0-s13627043-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e2-k1-s13627043-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e2-k2-s13627043-u2-i34",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e2-k3-s13627043-u3-i35",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e3-k0-s13627043-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e3-k1-s13627043-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e3-k2-s13627043-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e3-k3-s13627043-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e4-k0-s13627043-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e4-k1-s13627043-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e4-k2-s13627043-u2-i42",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e4-k3-s13627043-u3-i43",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r1-e5-k0-s13627043-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r1-e5-k1-s13627043-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r1-e5-k2-s13627043-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r1-e5-k3-s13627043-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e0-k0-s13627043-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e0-k1-s13627043-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e0-k2-s13627043-u2-i50",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e0-k3-s13627043-u3-i51",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e1-k0-s13627043-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e1-k1-s13627043-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e1-k2-s13627043-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e1-k3-s13627043-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e2-k0-s13627043-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e2-k1-s13627043-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e2-k2-s13627043-u2-i58",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e2-k3-s13627043-u3-i59",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e3-k0-s13627043-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e3-k1-s13627043-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e3-k2-s13627043-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e3-k3-s13627043-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e4-k0-s13627043-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e4-k1-s13627043-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e4-k2-s13627043-u2-i66",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e4-k3-s13627043-u3-i67",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f937738a7b0239da63adfb68593a32bc2073e5425dad93258dba153c122489f2",
+      "taskId": "v12-repeat-cycle-r2-e5-k0-s13627043-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "7a2b873d7dba9d8d7bdc71107e4bd16c574e5d93dd214de5c7d3a310255aa32d",
+      "taskId": "v12-repeat-cycle-r2-e5-k1-s13627043-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "f799a26ab4910c9a38848584033cd664ae29f9466af5d4f5a3cc01618a9554fc",
+      "taskId": "v12-repeat-cycle-r2-e5-k2-s13627043-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-cycle",
+      "phase": "held-out",
+      "seed": 13627043,
+      "signature_sha256": "0c901dbfb3d1f4ea803937da9f6d9304f166fc3f81a429001974c4439c86dea9",
+      "taskId": "v12-repeat-cycle-r2-e5-k3-s13627043-u3-i71",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e0-k0-s13627055-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e0-k1-s13627055-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e0-k2-s13627055-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e0-k3-s13627055-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e1-k0-s13627055-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e1-k1-s13627055-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e1-k2-s13627055-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e1-k3-s13627055-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e2-k0-s13627055-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e2-k1-s13627055-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e2-k2-s13627055-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e2-k3-s13627055-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e3-k0-s13627055-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e3-k1-s13627055-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e3-k2-s13627055-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e3-k3-s13627055-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e4-k0-s13627055-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e4-k1-s13627055-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e4-k2-s13627055-u2-i18",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e4-k3-s13627055-u3-i19",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r0-e5-k0-s13627055-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r0-e5-k1-s13627055-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r0-e5-k2-s13627055-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r0-e5-k3-s13627055-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e0-k0-s13627055-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e0-k1-s13627055-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e0-k2-s13627055-u2-i26",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e0-k3-s13627055-u3-i27",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e1-k0-s13627055-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e1-k1-s13627055-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e1-k2-s13627055-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e1-k3-s13627055-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e2-k0-s13627055-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e2-k1-s13627055-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e2-k2-s13627055-u2-i34",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e2-k3-s13627055-u3-i35",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e3-k0-s13627055-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e3-k1-s13627055-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e3-k2-s13627055-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e3-k3-s13627055-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e4-k0-s13627055-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e4-k1-s13627055-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e4-k2-s13627055-u2-i42",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e4-k3-s13627055-u3-i43",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r1-e5-k0-s13627055-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r1-e5-k1-s13627055-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r1-e5-k2-s13627055-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r1-e5-k3-s13627055-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e0-k0-s13627055-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e0-k1-s13627055-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e0-k2-s13627055-u2-i50",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e0-k3-s13627055-u3-i51",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e1-k0-s13627055-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e1-k1-s13627055-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e1-k2-s13627055-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e1-k3-s13627055-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e2-k0-s13627055-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e2-k1-s13627055-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e2-k2-s13627055-u2-i58",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e2-k3-s13627055-u3-i59",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e3-k0-s13627055-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e3-k1-s13627055-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e3-k2-s13627055-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e3-k3-s13627055-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e4-k0-s13627055-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e4-k1-s13627055-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e4-k2-s13627055-u2-i66",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e4-k3-s13627055-u3-i67",
+      "unique": 3
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "d153d43285806124a566124afb0112106f8135cf1b8b41fd515e6d7bb4426d6b",
+      "taskId": "v12-repeat-spread-r2-e5-k0-s13627055-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "691cf111210e2ef0aee35a831357740211eacdab02fbf5def2e3284815f41184",
+      "taskId": "v12-repeat-spread-r2-e5-k1-s13627055-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "14b30748ae6354ae0242a2d1db60584a8cc95fd773dc1fbb89d7f8c079ef9685",
+      "taskId": "v12-repeat-spread-r2-e5-k2-s13627055-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "repeat-spread",
+      "phase": "held-out",
+      "seed": 13627055,
+      "signature_sha256": "48b6dc3434650e2ccec47617b910a344bbf1eda287ab909aa43ad92ba9b8ff15",
+      "taskId": "v12-repeat-spread-r2-e5-k3-s13627055-u3-i71",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e0-k0-s13627067-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e0-k1-s13627067-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627079,
+      "signature_sha256": "cbb2aed5a6ea0831485f585fa5cb74ba4fdac4c85c20b35140367f25b779bbf7",
+      "taskId": "v12-hot-cold-r0-e0-k2-s13627079-u0-i2",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627079,
+      "signature_sha256": "9acccab2367a37c8a26fc04a83e50fd7bc54ed7d9fa1f696ac2e494133ac31e3",
+      "taskId": "v12-hot-cold-r0-e0-k3-s13627079-u1-i3",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e1-k0-s13627067-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e1-k1-s13627067-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627079,
+      "signature_sha256": "ac1f59531422276849bf4508cbd4cc86c803d8cdcbf955d5ee96979d8da62113",
+      "taskId": "v12-hot-cold-r0-e1-k2-s13627079-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627079,
+      "signature_sha256": "451c272182387b46b39d092a2422371d4e7a794b1690b81d5f78f23b2d3c2c8d",
+      "taskId": "v12-hot-cold-r0-e1-k3-s13627079-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e2-k0-s13627067-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e2-k1-s13627067-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627091,
+      "signature_sha256": "f8b6dc22fe5b6aa6c29ee5eaf412f317e76abe5d25504f4d14e13fa02a4e528d",
+      "taskId": "v12-hot-cold-r0-e2-k2-s13627091-u0-i10",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627091,
+      "signature_sha256": "5c58a6c105949d44f1c0fb7714e794e55928938f8ba6266520af2845ab835de4",
+      "taskId": "v12-hot-cold-r0-e2-k3-s13627091-u1-i11",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e3-k0-s13627067-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e3-k1-s13627067-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627091,
+      "signature_sha256": "b97a6c0a77201b86e12fd86d0b864759785b87d1e0119e16a4bbca2711d627bd",
+      "taskId": "v12-hot-cold-r0-e3-k2-s13627091-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627091,
+      "signature_sha256": "ead50a0e7e4972e3abe3627c11d61ff38fcbb07ef89c05e7b0767a8e28ffc98c",
+      "taskId": "v12-hot-cold-r0-e3-k3-s13627091-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e4-k0-s13627067-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e4-k1-s13627067-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627103,
+      "signature_sha256": "41337a094739c7933bd2bb19e4a2ab3ed4f26c24a4f3dcfe1305f035e74e7387",
+      "taskId": "v12-hot-cold-r0-e4-k2-s13627103-u0-i18",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627103,
+      "signature_sha256": "6eb9e08e7084e2c7874b5e55db4e4685aec9cdd118d5f5d9a9c278d849977698",
+      "taskId": "v12-hot-cold-r0-e4-k3-s13627103-u1-i19",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r0-e5-k0-s13627067-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r0-e5-k1-s13627067-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627103,
+      "signature_sha256": "fd370f2e9eff7e8757ce16fcc0250c47211a9fcec6d0a9dd317c4ee559fd47af",
+      "taskId": "v12-hot-cold-r0-e5-k2-s13627103-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627103,
+      "signature_sha256": "6c3090e2ee7aed6b2adb66040a09a9cab06238cec7b02be782bd3c36bdb965ce",
+      "taskId": "v12-hot-cold-r0-e5-k3-s13627103-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e0-k0-s13627067-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e0-k1-s13627067-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627115,
+      "signature_sha256": "803d743f0b1d0ef85f08b2f6463f25f38999ecb23c55d0f5c1e6713b36fd7b75",
+      "taskId": "v12-hot-cold-r1-e0-k2-s13627115-u0-i26",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627115,
+      "signature_sha256": "6306831804970d24b820b810c630fe86f059fcc909dcd3871c7f30e7edceeecf",
+      "taskId": "v12-hot-cold-r1-e0-k3-s13627115-u1-i27",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e1-k0-s13627067-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e1-k1-s13627067-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627115,
+      "signature_sha256": "673d2069b3c382d8ffdd08466d1bc1f34c7d4bee9bcb98793c59a9f590537186",
+      "taskId": "v12-hot-cold-r1-e1-k2-s13627115-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627115,
+      "signature_sha256": "95d6cd9314e4caa7a20769c14cc3a44da96faff1ef1baf1adff2f3446c46b9ee",
+      "taskId": "v12-hot-cold-r1-e1-k3-s13627115-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e2-k0-s13627067-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e2-k1-s13627067-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627127,
+      "signature_sha256": "e58537b923f4be049f9fbd2ef78d3af6465d6e983cf0a86df6401af33a02d0cb",
+      "taskId": "v12-hot-cold-r1-e2-k2-s13627127-u0-i34",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627127,
+      "signature_sha256": "8e567d68215537c5cb69fa54d610752bcc1825d694f8668b09c65f96b667fba8",
+      "taskId": "v12-hot-cold-r1-e2-k3-s13627127-u1-i35",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e3-k0-s13627067-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e3-k1-s13627067-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627127,
+      "signature_sha256": "7e130520583a06fc1b5713faf918a10e8b14cd8c7a9538a11a1bc6a1b0d605ef",
+      "taskId": "v12-hot-cold-r1-e3-k2-s13627127-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627127,
+      "signature_sha256": "8e001357ea0ee4f4494be5d0acb35ea85d41d3bc859a1b73645f16d473202c8b",
+      "taskId": "v12-hot-cold-r1-e3-k3-s13627127-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e4-k0-s13627067-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e4-k1-s13627067-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627139,
+      "signature_sha256": "7b85ed4b2a30b22862915327906de1d9cba16885b78ce9149cd6b8c58ec7cdcc",
+      "taskId": "v12-hot-cold-r1-e4-k2-s13627139-u0-i42",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627139,
+      "signature_sha256": "c941735c218319713d2d87f3677ccde1ecffb02c5d7e3be43d83437f204e5eaa",
+      "taskId": "v12-hot-cold-r1-e4-k3-s13627139-u1-i43",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r1-e5-k0-s13627067-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r1-e5-k1-s13627067-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627139,
+      "signature_sha256": "afc98717c6239d5145b9ce12a9704ea6aa6257c5b1e9db2ed968e469dec48306",
+      "taskId": "v12-hot-cold-r1-e5-k2-s13627139-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627139,
+      "signature_sha256": "03124f14caf6d61557e521687bb2f4d3308c6d77c565da602bd5c0f793ac5153",
+      "taskId": "v12-hot-cold-r1-e5-k3-s13627139-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e0-k0-s13627067-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e0-k1-s13627067-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627151,
+      "signature_sha256": "b719e58956a866646f16eaeff4339222063749330978f26942226c0013c3bcc6",
+      "taskId": "v12-hot-cold-r2-e0-k2-s13627151-u0-i50",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627151,
+      "signature_sha256": "354ad5161d0dd35470e0d77970f475769d26473706fbef4d7e3455c7e0291937",
+      "taskId": "v12-hot-cold-r2-e0-k3-s13627151-u1-i51",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e1-k0-s13627067-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e1-k1-s13627067-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627151,
+      "signature_sha256": "0a0d5dd0cb8fc8366929a64e5d5bae7cfdffd89177e0f1c8a25ddfc47f7a4706",
+      "taskId": "v12-hot-cold-r2-e1-k2-s13627151-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627151,
+      "signature_sha256": "6a939453b32a9f8a32955a3d5e2e9b78891cb588decb903d92599c4e049bbaa2",
+      "taskId": "v12-hot-cold-r2-e1-k3-s13627151-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e2-k0-s13627067-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e2-k1-s13627067-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627163,
+      "signature_sha256": "636e751e8a5b00b0168ae3487a46c7da07721073025aab69a35ef89524490dea",
+      "taskId": "v12-hot-cold-r2-e2-k2-s13627163-u0-i58",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627163,
+      "signature_sha256": "9e2ff78acb81b596e00e71473af250cb97030aa0a717836ecceae024b222a4e2",
+      "taskId": "v12-hot-cold-r2-e2-k3-s13627163-u1-i59",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e3-k0-s13627067-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e3-k1-s13627067-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627163,
+      "signature_sha256": "3f748b6496f7c7e72bf3783d035673e8c691d247f0ffd976b921bd2041c36725",
+      "taskId": "v12-hot-cold-r2-e3-k2-s13627163-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627163,
+      "signature_sha256": "7b6a7e219c6faf4db06c27c38876676e8b42b2792015f9e7379bf7e3dee4df6e",
+      "taskId": "v12-hot-cold-r2-e3-k3-s13627163-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e4-k0-s13627067-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e4-k1-s13627067-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627175,
+      "signature_sha256": "199134b30ca63a8ea64baac6496c72f6c60dc4e8455b8e3171907ee68a672d75",
+      "taskId": "v12-hot-cold-r2-e4-k2-s13627175-u0-i66",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627175,
+      "signature_sha256": "5d4178bc71a00d36a79ff5d2d9be9be23c447978cb6def5b2d48c8537db44c00",
+      "taskId": "v12-hot-cold-r2-e4-k3-s13627175-u1-i67",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "e31d3ad444d17088b101bfc6763fe51bcddff657a3db487c9eefd32c1fa1dc7d",
+      "taskId": "v12-hot-cold-r2-e5-k0-s13627067-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627067,
+      "signature_sha256": "975c98d457cfbda3675f9f5563a755b2d0ca8ed571f3f05d70f29f7615c24028",
+      "taskId": "v12-hot-cold-r2-e5-k1-s13627067-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627175,
+      "signature_sha256": "930849459a91d7d5d3fe0309e674cbb60ba20f03b23c412c1c9121cc46acba2b",
+      "taskId": "v12-hot-cold-r2-e5-k2-s13627175-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold",
+      "phase": "held-out",
+      "seed": 13627175,
+      "signature_sha256": "3790d26ca38d600ce168454c3a6ee3b62340653dad54335c9ad2814666c6d2c0",
+      "taskId": "v12-hot-cold-r2-e5-k3-s13627175-u3-i71",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e0-k0-s13627187-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e0-k1-s13627187-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "2748946323d3642d3a56468c1f985e1e9d2012e54ef8bccdcf86cc1ae4747043",
+      "taskId": "v12-hot-cold-replay-r0-e0-k2-s13627199-u0-i2",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "67e74897d54f7cc7f528b78d761acc8cd2baad53bc46d9b02e5f1cc4b76b23b0",
+      "taskId": "v12-hot-cold-replay-r0-e0-k3-s13627199-u1-i3",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e1-k0-s13627187-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e1-k1-s13627187-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "c34eb6e1cc8d02238d8f4567833cffb34df7f54481b965dd6763a1c7e39a45e1",
+      "taskId": "v12-hot-cold-replay-r0-e1-k2-s13627199-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "951bc2861583ab20e88abdd8c0dece8109966f9aeb83d701cf6ae054b368f617",
+      "taskId": "v12-hot-cold-replay-r0-e1-k3-s13627199-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e2-k0-s13627187-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e2-k1-s13627187-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "55e30970c694fd8cbafcb29f403cbf34b615032f5e662e8a618f58e4cff03868",
+      "taskId": "v12-hot-cold-replay-r0-e2-k2-s13627211-u0-i10",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "73beec45668e8e6588ece08deac84eb13eddcec67a01419614b093e3a554e510",
+      "taskId": "v12-hot-cold-replay-r0-e2-k3-s13627211-u1-i11",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e3-k0-s13627187-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e3-k1-s13627187-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "5965d4eba417f9d339daaa746e3ef7cb250c72b463ded5d8fa52701d02a812cc",
+      "taskId": "v12-hot-cold-replay-r0-e3-k2-s13627211-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "854c4e1dbaabcc109b03876ed8f27e09c8e181497ddd62c195606620d2c699c3",
+      "taskId": "v12-hot-cold-replay-r0-e3-k3-s13627211-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e4-k0-s13627187-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e4-k1-s13627187-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "b19655df2514c642b3f4df5e75579f5efc6246651cde79193e04170fd981a837",
+      "taskId": "v12-hot-cold-replay-r0-e4-k2-s13627223-u0-i18",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "aa0400b063a66e7e5a485468543a9c11fc213403c763d51c891d5da5fb6a3e25",
+      "taskId": "v12-hot-cold-replay-r0-e4-k3-s13627223-u1-i19",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r0-e5-k0-s13627187-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r0-e5-k1-s13627187-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "ed9975e2a1123b144b00cf16b06cd95d7a17d097f3bdca3b0d1ecc2b41a6809b",
+      "taskId": "v12-hot-cold-replay-r0-e5-k2-s13627223-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "cc855ebd009598218c54579566c72df1b546e7b4e1f91478cb22b1b99bbd1b94",
+      "taskId": "v12-hot-cold-replay-r0-e5-k3-s13627223-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e0-k0-s13627187-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e0-k1-s13627187-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "2748946323d3642d3a56468c1f985e1e9d2012e54ef8bccdcf86cc1ae4747043",
+      "taskId": "v12-hot-cold-replay-r1-e0-k2-s13627199-u0-i26",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "67e74897d54f7cc7f528b78d761acc8cd2baad53bc46d9b02e5f1cc4b76b23b0",
+      "taskId": "v12-hot-cold-replay-r1-e0-k3-s13627199-u1-i27",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e1-k0-s13627187-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e1-k1-s13627187-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "c34eb6e1cc8d02238d8f4567833cffb34df7f54481b965dd6763a1c7e39a45e1",
+      "taskId": "v12-hot-cold-replay-r1-e1-k2-s13627199-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "951bc2861583ab20e88abdd8c0dece8109966f9aeb83d701cf6ae054b368f617",
+      "taskId": "v12-hot-cold-replay-r1-e1-k3-s13627199-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e2-k0-s13627187-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e2-k1-s13627187-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "55e30970c694fd8cbafcb29f403cbf34b615032f5e662e8a618f58e4cff03868",
+      "taskId": "v12-hot-cold-replay-r1-e2-k2-s13627211-u0-i34",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "73beec45668e8e6588ece08deac84eb13eddcec67a01419614b093e3a554e510",
+      "taskId": "v12-hot-cold-replay-r1-e2-k3-s13627211-u1-i35",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e3-k0-s13627187-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e3-k1-s13627187-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "5965d4eba417f9d339daaa746e3ef7cb250c72b463ded5d8fa52701d02a812cc",
+      "taskId": "v12-hot-cold-replay-r1-e3-k2-s13627211-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "854c4e1dbaabcc109b03876ed8f27e09c8e181497ddd62c195606620d2c699c3",
+      "taskId": "v12-hot-cold-replay-r1-e3-k3-s13627211-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e4-k0-s13627187-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e4-k1-s13627187-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "b19655df2514c642b3f4df5e75579f5efc6246651cde79193e04170fd981a837",
+      "taskId": "v12-hot-cold-replay-r1-e4-k2-s13627223-u0-i42",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "aa0400b063a66e7e5a485468543a9c11fc213403c763d51c891d5da5fb6a3e25",
+      "taskId": "v12-hot-cold-replay-r1-e4-k3-s13627223-u1-i43",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r1-e5-k0-s13627187-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r1-e5-k1-s13627187-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "ed9975e2a1123b144b00cf16b06cd95d7a17d097f3bdca3b0d1ecc2b41a6809b",
+      "taskId": "v12-hot-cold-replay-r1-e5-k2-s13627223-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "cc855ebd009598218c54579566c72df1b546e7b4e1f91478cb22b1b99bbd1b94",
+      "taskId": "v12-hot-cold-replay-r1-e5-k3-s13627223-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e0-k0-s13627187-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e0-k1-s13627187-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "2748946323d3642d3a56468c1f985e1e9d2012e54ef8bccdcf86cc1ae4747043",
+      "taskId": "v12-hot-cold-replay-r2-e0-k2-s13627199-u0-i50",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "67e74897d54f7cc7f528b78d761acc8cd2baad53bc46d9b02e5f1cc4b76b23b0",
+      "taskId": "v12-hot-cold-replay-r2-e0-k3-s13627199-u1-i51",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e1-k0-s13627187-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e1-k1-s13627187-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "c34eb6e1cc8d02238d8f4567833cffb34df7f54481b965dd6763a1c7e39a45e1",
+      "taskId": "v12-hot-cold-replay-r2-e1-k2-s13627199-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627199,
+      "signature_sha256": "951bc2861583ab20e88abdd8c0dece8109966f9aeb83d701cf6ae054b368f617",
+      "taskId": "v12-hot-cold-replay-r2-e1-k3-s13627199-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e2-k0-s13627187-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e2-k1-s13627187-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "55e30970c694fd8cbafcb29f403cbf34b615032f5e662e8a618f58e4cff03868",
+      "taskId": "v12-hot-cold-replay-r2-e2-k2-s13627211-u0-i58",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "73beec45668e8e6588ece08deac84eb13eddcec67a01419614b093e3a554e510",
+      "taskId": "v12-hot-cold-replay-r2-e2-k3-s13627211-u1-i59",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e3-k0-s13627187-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e3-k1-s13627187-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "5965d4eba417f9d339daaa746e3ef7cb250c72b463ded5d8fa52701d02a812cc",
+      "taskId": "v12-hot-cold-replay-r2-e3-k2-s13627211-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627211,
+      "signature_sha256": "854c4e1dbaabcc109b03876ed8f27e09c8e181497ddd62c195606620d2c699c3",
+      "taskId": "v12-hot-cold-replay-r2-e3-k3-s13627211-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e4-k0-s13627187-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e4-k1-s13627187-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "b19655df2514c642b3f4df5e75579f5efc6246651cde79193e04170fd981a837",
+      "taskId": "v12-hot-cold-replay-r2-e4-k2-s13627223-u0-i66",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "aa0400b063a66e7e5a485468543a9c11fc213403c763d51c891d5da5fb6a3e25",
+      "taskId": "v12-hot-cold-replay-r2-e4-k3-s13627223-u1-i67",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "fdfa0e403e7d2642c7c5ad413a8367bf67fbaba971c2350aca3fa38663bd25dd",
+      "taskId": "v12-hot-cold-replay-r2-e5-k0-s13627187-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627187,
+      "signature_sha256": "f4c573132937d064115d46ea43e705f72e2ea6049ca02bd79dd041451776fafc",
+      "taskId": "v12-hot-cold-replay-r2-e5-k1-s13627187-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "ed9975e2a1123b144b00cf16b06cd95d7a17d097f3bdca3b0d1ecc2b41a6809b",
+      "taskId": "v12-hot-cold-replay-r2-e5-k2-s13627223-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "hot-cold-replay",
+      "phase": "held-out",
+      "seed": 13627223,
+      "signature_sha256": "cc855ebd009598218c54579566c72df1b546e7b4e1f91478cb22b1b99bbd1b94",
+      "taskId": "v12-hot-cold-replay-r2-e5-k3-s13627223-u3-i71",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627235,
+      "signature_sha256": "c6245aa441355fec58a0adfbf44951b377b341f5da069c4c912a533168bea40c",
+      "taskId": "v12-no-repeat-r0-e0-k0-s13627235-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627235,
+      "signature_sha256": "f4be76f584c5e37ed2f818f6ccc916c4605ba262dfb8c3c02f4cf6bdb95f16a6",
+      "taskId": "v12-no-repeat-r0-e0-k1-s13627235-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627235,
+      "signature_sha256": "1b1b170217b98a8a185a2b9125cc1e0988bd6e382bbb301039aa22ca6b7e120e",
+      "taskId": "v12-no-repeat-r0-e0-k2-s13627235-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627235,
+      "signature_sha256": "8683ac5bbf849f4a1df2f94134b784d7765c28533e050631ce05246ad64b517b",
+      "taskId": "v12-no-repeat-r0-e0-k3-s13627235-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627247,
+      "signature_sha256": "b78ce2e1c89a27b885daf2d5736bbe9393e64532f9132994162a0aed32447693",
+      "taskId": "v12-no-repeat-r0-e1-k0-s13627247-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627247,
+      "signature_sha256": "64a0c32dc70aadd54bf657b8b8d5656859ee30a41d73a70cd60598bc18f2f98f",
+      "taskId": "v12-no-repeat-r0-e1-k1-s13627247-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627247,
+      "signature_sha256": "6da801d449fc8d3797144ab4c6d02b5cf1e89327f95be011d26eaebba7ac0731",
+      "taskId": "v12-no-repeat-r0-e1-k2-s13627247-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627247,
+      "signature_sha256": "5c37fac5db449c913e8d77a13eb8f18c78f6b5506b877a959ad5c6e3c0d4ce99",
+      "taskId": "v12-no-repeat-r0-e1-k3-s13627247-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627259,
+      "signature_sha256": "9c135af83fe58d1255d7e72adfb7921d483c63271156e97cedb0f0bc575680d2",
+      "taskId": "v12-no-repeat-r0-e2-k0-s13627259-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627259,
+      "signature_sha256": "6ca26251c9284085bfc2bfc2ac3a920b7e7459730002cd0cc9b3758746723c2c",
+      "taskId": "v12-no-repeat-r0-e2-k1-s13627259-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627259,
+      "signature_sha256": "903d8978471c002e0474ebf28c13743d00468b95d79b209ecd27b6a7fc720621",
+      "taskId": "v12-no-repeat-r0-e2-k2-s13627259-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627259,
+      "signature_sha256": "399977d5582d450d20ce7cf7a9e9a318e454508e68a68f359bed872e4ae272dc",
+      "taskId": "v12-no-repeat-r0-e2-k3-s13627259-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627271,
+      "signature_sha256": "284bdd72f728b8dc2c7bc28913a4ce424d83aab89ef72faf16e616d7432f4e0f",
+      "taskId": "v12-no-repeat-r0-e3-k0-s13627271-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627271,
+      "signature_sha256": "915100ce2491ef4f5b533f144b727a44741e4a281c5f4f890ebfe64bc4eede63",
+      "taskId": "v12-no-repeat-r0-e3-k1-s13627271-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627271,
+      "signature_sha256": "77c506afa9f7500644cf5046e6483418822d6b8fd5191bd4a2dd65af3fca6d23",
+      "taskId": "v12-no-repeat-r0-e3-k2-s13627271-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627271,
+      "signature_sha256": "fce31e4238abc32db60e436ea20e2442bf909fb848740c40e38b895ef0ec6904",
+      "taskId": "v12-no-repeat-r0-e3-k3-s13627271-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627283,
+      "signature_sha256": "661c1c0ed8d98628b048630b2212a52099c3e426e649d31f6fe0d03b27ed0fb6",
+      "taskId": "v12-no-repeat-r0-e4-k0-s13627283-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627283,
+      "signature_sha256": "2ad90b9c261dcf4db6b436bbf973f39265efee57d7d906a6163c274803217460",
+      "taskId": "v12-no-repeat-r0-e4-k1-s13627283-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627283,
+      "signature_sha256": "ece031617f5a4539375f26f52254feddef14bed9c50103c0276be0e83a109028",
+      "taskId": "v12-no-repeat-r0-e4-k2-s13627283-u2-i18",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627283,
+      "signature_sha256": "d3efbc2ba9c6071c72d92b0d47ea1fd58473f4eb2d5d468b18282ef5637bbb7f",
+      "taskId": "v12-no-repeat-r0-e4-k3-s13627283-u3-i19",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627295,
+      "signature_sha256": "2bf400072528eca37e85e110747703fad6d9e8e50caf4c77a08c0ecbd2b27326",
+      "taskId": "v12-no-repeat-r0-e5-k0-s13627295-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627295,
+      "signature_sha256": "a6158dd873b5623691a351dfbc4057418e5f96f0cdbef6a3da36bba4e6d61344",
+      "taskId": "v12-no-repeat-r0-e5-k1-s13627295-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627295,
+      "signature_sha256": "28ff0f7aa791ea66475c239cc263110ce8c85ef34ead9189b6b1f3dc606616b6",
+      "taskId": "v12-no-repeat-r0-e5-k2-s13627295-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627295,
+      "signature_sha256": "4607be4f5bab1391989b83f940c4f8a78e65be2df0b990107bab35b8b49e59fb",
+      "taskId": "v12-no-repeat-r0-e5-k3-s13627295-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627307,
+      "signature_sha256": "d13be677433abfe65a4b82b088e605ed88350591a58774fad333ec1ee589333b",
+      "taskId": "v12-no-repeat-r1-e0-k0-s13627307-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627307,
+      "signature_sha256": "2f79443d4280946ea7d737f81f83221e946678f2d1cc7276f88e8896beecbf06",
+      "taskId": "v12-no-repeat-r1-e0-k1-s13627307-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627307,
+      "signature_sha256": "2dd43fefe56445b3d32b2d8c86ac6599d6294e29297b6548e5acf02663c38973",
+      "taskId": "v12-no-repeat-r1-e0-k2-s13627307-u2-i26",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627307,
+      "signature_sha256": "7affcb28364dc14be14f51ad89c50bb628e65fb3fa975550a35527251864eac8",
+      "taskId": "v12-no-repeat-r1-e0-k3-s13627307-u3-i27",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627319,
+      "signature_sha256": "6d4750792d9d0094f8f90806e99e8c32278feaf843bc3ba8b8a2bddf0d0d3773",
+      "taskId": "v12-no-repeat-r1-e1-k0-s13627319-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627319,
+      "signature_sha256": "c301bc2bbe79230e6bc05388cc46b5b436ffbbee311126df6ff99d744d8982a8",
+      "taskId": "v12-no-repeat-r1-e1-k1-s13627319-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627319,
+      "signature_sha256": "db10b56bdc27f3c6558b174e66d21a190ff7a5d9871b62c2dc9306a2872536d1",
+      "taskId": "v12-no-repeat-r1-e1-k2-s13627319-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627319,
+      "signature_sha256": "791be0483c4e0965109948f2f5de6b0571eea5d56afc1961088e8255e688442b",
+      "taskId": "v12-no-repeat-r1-e1-k3-s13627319-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627331,
+      "signature_sha256": "6fd4553c5e48a2d4447c791fd82d91856b08d95d610861f7ceba55f679d16e98",
+      "taskId": "v12-no-repeat-r1-e2-k0-s13627331-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627331,
+      "signature_sha256": "b60ffcbab981f58a5bdafcbf2be63de5b6c7375813695b1044e2f8a2103fb80c",
+      "taskId": "v12-no-repeat-r1-e2-k1-s13627331-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627331,
+      "signature_sha256": "b70002f28f4c2bd41ac5e5bff34b805857dd8b24a21b6570908fe8955056ae45",
+      "taskId": "v12-no-repeat-r1-e2-k2-s13627331-u2-i34",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627331,
+      "signature_sha256": "d701580b564d02a1c3c890c7023a4de8868fffe8c3e77a39293e906150d790aa",
+      "taskId": "v12-no-repeat-r1-e2-k3-s13627331-u3-i35",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627343,
+      "signature_sha256": "a74bc3573b146aa6fed7c34cf8e93b4133ce18f644d85c1abdc52ba3d5b861f9",
+      "taskId": "v12-no-repeat-r1-e3-k0-s13627343-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627343,
+      "signature_sha256": "8ac79813f96ad3b6418c6f4c56b251e2c7c61a1a8d071f7e41783406df61635b",
+      "taskId": "v12-no-repeat-r1-e3-k1-s13627343-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627343,
+      "signature_sha256": "1a1d384f3e191662963a52d0321807519b41bf27cd2d65fc409c58a02612f53e",
+      "taskId": "v12-no-repeat-r1-e3-k2-s13627343-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627343,
+      "signature_sha256": "eb39e4fdc6e16ab16a6cbbef23d022cfdc6e5f1c0409b0970d09891acba6a998",
+      "taskId": "v12-no-repeat-r1-e3-k3-s13627343-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627355,
+      "signature_sha256": "9e86d6b57e369d786af63f8f9523d3f3e4f7d30f3031f96580c5b785a6220072",
+      "taskId": "v12-no-repeat-r1-e4-k0-s13627355-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627355,
+      "signature_sha256": "5f563fdf934bc3714ba21831fae4c3e5a6c48b0834a00e4403928aadaa1ef428",
+      "taskId": "v12-no-repeat-r1-e4-k1-s13627355-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627355,
+      "signature_sha256": "d82a518582268de329355246f15dfc0ef4f5c08a3e46760ccab3805721192bdb",
+      "taskId": "v12-no-repeat-r1-e4-k2-s13627355-u2-i42",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627355,
+      "signature_sha256": "774c72976b4b5115d2a04f19401170dde48b9107d37b367054419986bd1b9896",
+      "taskId": "v12-no-repeat-r1-e4-k3-s13627355-u3-i43",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627367,
+      "signature_sha256": "296f7b8c6eb161580b30ef57c33a3122111d3342fb4215ad411763ca60c101ad",
+      "taskId": "v12-no-repeat-r1-e5-k0-s13627367-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627367,
+      "signature_sha256": "e757ec61081183a3940ced1620b42d2f06bbaa00c4c2c909c6d5b89e67e459e1",
+      "taskId": "v12-no-repeat-r1-e5-k1-s13627367-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627367,
+      "signature_sha256": "254cf9a8c0c2cc748d5bbac33b283bb597c630c2328118199864030840afb4db",
+      "taskId": "v12-no-repeat-r1-e5-k2-s13627367-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627367,
+      "signature_sha256": "bfd0d580f3180d19a979f2c8cc4dc23df3df1e316de0b1fc776406c91ef1f85f",
+      "taskId": "v12-no-repeat-r1-e5-k3-s13627367-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627379,
+      "signature_sha256": "3e57c6a0818f9c1e0979a71978c3e821b42ad35b3a3b91ee5b29fee35dbb3907",
+      "taskId": "v12-no-repeat-r2-e0-k0-s13627379-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627379,
+      "signature_sha256": "4415c172f9a2b2d640ae1315075d1f9d7b4e343b77c90b07530596235d8fe90d",
+      "taskId": "v12-no-repeat-r2-e0-k1-s13627379-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627379,
+      "signature_sha256": "0f7700b2da324eea85b512cff503733f7bf82b04313b11ca73bd49c2a92542d3",
+      "taskId": "v12-no-repeat-r2-e0-k2-s13627379-u2-i50",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627379,
+      "signature_sha256": "7c2c16d01f52e1db62e266018a7ab238de054165831d6af5282119bd05dae58d",
+      "taskId": "v12-no-repeat-r2-e0-k3-s13627379-u3-i51",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627391,
+      "signature_sha256": "651e7bd1bf0a9026132cc8f3acae9c4f248789e491e98f5ef97c1557927f23cc",
+      "taskId": "v12-no-repeat-r2-e1-k0-s13627391-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627391,
+      "signature_sha256": "c47ed66d6c889ffca1dc98d4c0b9490b2869eb1f93c71c70041b166f1589d76f",
+      "taskId": "v12-no-repeat-r2-e1-k1-s13627391-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627391,
+      "signature_sha256": "8e27f70cc6223ca927e99fb39c819862996723a81840e3bc7e08426ffed55d73",
+      "taskId": "v12-no-repeat-r2-e1-k2-s13627391-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627391,
+      "signature_sha256": "d97e4dc04f6b7a4bf2bf4eb24ce62293577e1efddfe5ae98687cc1859e1d4e7b",
+      "taskId": "v12-no-repeat-r2-e1-k3-s13627391-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627403,
+      "signature_sha256": "0af71c92d891e59bb82b213c702e7364c1a8b5312f7e85f2ebe2478eee17e8ee",
+      "taskId": "v12-no-repeat-r2-e2-k0-s13627403-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627403,
+      "signature_sha256": "e820ad6100c5df29ca1c084a954a04ca0626e7110c741fcd71520c4d166ab4b7",
+      "taskId": "v12-no-repeat-r2-e2-k1-s13627403-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627403,
+      "signature_sha256": "52de8e359f5a9b30d39b2abd04bdd9384e2a7f944e1c5a599ce746adda291877",
+      "taskId": "v12-no-repeat-r2-e2-k2-s13627403-u2-i58",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627403,
+      "signature_sha256": "2285b4a4256c05467a5b4e88b2b6e8f8c9bb5ab9dc055bc242d35882f4b6044e",
+      "taskId": "v12-no-repeat-r2-e2-k3-s13627403-u3-i59",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627415,
+      "signature_sha256": "01511c1dd74860d3a4135be3b2c0cafc26ab10e9fcf0819470a114ac53f8287e",
+      "taskId": "v12-no-repeat-r2-e3-k0-s13627415-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627415,
+      "signature_sha256": "289beea2510baf8265be0eef4ea89086c1f72731bdf005bb27d4afd5b859cfe0",
+      "taskId": "v12-no-repeat-r2-e3-k1-s13627415-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627415,
+      "signature_sha256": "334f624a82a1dd2683d2d8d12e419ef9c395f92b6350b7fe0c1403d03cb4baef",
+      "taskId": "v12-no-repeat-r2-e3-k2-s13627415-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627415,
+      "signature_sha256": "52d00c1fef7c8aaa2325801dcd18d5ab0f61f0e172a8b8684f7e952c04176254",
+      "taskId": "v12-no-repeat-r2-e3-k3-s13627415-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627427,
+      "signature_sha256": "ddd76e985862e2bf188854bf565a3cde04881e8ccb138020ca8c8b0d5e08a1b9",
+      "taskId": "v12-no-repeat-r2-e4-k0-s13627427-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627427,
+      "signature_sha256": "553d698573e463b1488842e2abe0725b3c4a2bae8c88512a9751840a68c8f964",
+      "taskId": "v12-no-repeat-r2-e4-k1-s13627427-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627427,
+      "signature_sha256": "87d70bc82f433d21e1a93fda83d04324f95193c43a0c4259fe0f72a42912086a",
+      "taskId": "v12-no-repeat-r2-e4-k2-s13627427-u2-i66",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627427,
+      "signature_sha256": "49fc8f629790194f0f6250334c321006be3f3c008e3bfbe2657781cb1db03b2b",
+      "taskId": "v12-no-repeat-r2-e4-k3-s13627427-u3-i67",
+      "unique": 3
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627439,
+      "signature_sha256": "f4c3d3956cdfd7799e152f36ebf6dfcc005e1ae9eadf70d2beb90d722a89c1bd",
+      "taskId": "v12-no-repeat-r2-e5-k0-s13627439-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627439,
+      "signature_sha256": "b147cbdd8ffa3f64fc0dcf4e7cd991916e698d253cab96d00279e13f36572f85",
+      "taskId": "v12-no-repeat-r2-e5-k1-s13627439-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627439,
+      "signature_sha256": "9774c77d75aa7dfb4d31ddd422912815d843cf27472c402b5653fb3803247308",
+      "taskId": "v12-no-repeat-r2-e5-k2-s13627439-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "no-repeat",
+      "phase": "held-out",
+      "seed": 13627439,
+      "signature_sha256": "adc43f903401e7260c6f14426070d37a62b187df4a7e4ee7fb653e6a1ab2ee4d",
+      "taskId": "v12-no-repeat-r2-e5-k3-s13627439-u3-i71",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "7bf3bd9c2d940b812457993015eb68def93aad83d6963b6cd06316e3e80c2d9d",
+      "taskId": "v12-cross-run-r0-e0-k0-s13627451-u0-i0",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "f842515a70440fc8e64e8180fdf90368143d0e10b876531c13aee1d1c4ab22b7",
+      "taskId": "v12-cross-run-r0-e0-k1-s13627451-u1-i1",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "6d0a18a32c6f5bc0de7847e7d4eccdbe342ba49661b8fbd72e37d0aa9c122434",
+      "taskId": "v12-cross-run-r0-e0-k2-s13627451-u2-i2",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "0f5e4c80b5d924c46163af02f217f9d99893fe61faa28faefaa88ed6510343e8",
+      "taskId": "v12-cross-run-r0-e0-k3-s13627451-u3-i3",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "30341844ec7c5767fc26b7035c122ed0fac39e88034a25f9471365f0a2cc8d29",
+      "taskId": "v12-cross-run-r0-e1-k0-s13627463-u0-i4",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "4e6c5d08e1e2af7e8387aecb8eba6fb6fe7b2a10f4434f93763d4f553a105eb5",
+      "taskId": "v12-cross-run-r0-e1-k1-s13627463-u1-i5",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "544e041344eb56a305909b0c0e9503404c2ecd58902f953f7a137e947a917375",
+      "taskId": "v12-cross-run-r0-e1-k2-s13627463-u2-i6",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "ebb24941282945817158fe9d0745b9e28e22c64e55585a6cab4559d5f8f592dc",
+      "taskId": "v12-cross-run-r0-e1-k3-s13627463-u3-i7",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "5a597bccb01bd144196a54182f5208c495caad994037acc37f1e371f770ed182",
+      "taskId": "v12-cross-run-r0-e2-k0-s13627475-u0-i8",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "a767a2b8618423f49174bf5ea5523ef487e7292370eebf4a7d2150374317eba5",
+      "taskId": "v12-cross-run-r0-e2-k1-s13627475-u1-i9",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "68d74890b4f3b481fd1da23561f4652c8549a9ec0a60f1c80ca0520d20079681",
+      "taskId": "v12-cross-run-r0-e2-k2-s13627475-u2-i10",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "fcab90229c0d8b779b34c070096c358cb344152dc1e49899227dfac46a7bd7fe",
+      "taskId": "v12-cross-run-r0-e2-k3-s13627475-u3-i11",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "39757545699ac865dc67717a344b52e31c0034a28701b91105f520251fe5e00a",
+      "taskId": "v12-cross-run-r0-e3-k0-s13627487-u0-i12",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "536d33943b702fd46c45237d5325bef79131bf505567b8b5eed6739107364c6e",
+      "taskId": "v12-cross-run-r0-e3-k1-s13627487-u1-i13",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "0a9364eafe924ac42785cae5dafd792d5f15306ae847872fbf0c8e04de834996",
+      "taskId": "v12-cross-run-r0-e3-k2-s13627487-u2-i14",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "25089f35f6c85ef9907670c7adfd9b3b4c633ca0a0766bd010f2ebf79da57993",
+      "taskId": "v12-cross-run-r0-e3-k3-s13627487-u3-i15",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "f1bd18d7458e3175beec02259ed3e61b77976f2352844478efa587de5dae35ba",
+      "taskId": "v12-cross-run-r0-e4-k0-s13627499-u0-i16",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "c3ee48a5273cbb829456cfa086b6e96c36f2576c15d218fcb3efcf9056b736dd",
+      "taskId": "v12-cross-run-r0-e4-k1-s13627499-u1-i17",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "d95a8a37717dd8f8f5bf14f18471d615a516cf1ae96ba97fd0c7469e3487ec52",
+      "taskId": "v12-cross-run-r0-e4-k2-s13627499-u2-i18",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "1f4213895bae5a57b3c3a314def73f517f4667fa191eb4c842d2f49c207168b3",
+      "taskId": "v12-cross-run-r0-e4-k3-s13627499-u3-i19",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "b4f774805a948bb1b81e154ee7b0d4817d2099e9c3d1c5f7be976a8e21462bee",
+      "taskId": "v12-cross-run-r0-e5-k0-s13627511-u0-i20",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "2d0254c4e64ba526db80425a3882f1f1bc9eadb556f7198a3b61edb55e9f3cd0",
+      "taskId": "v12-cross-run-r0-e5-k1-s13627511-u1-i21",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "8db0826e773eb82a6ad0d0e23ba8fc85dd80f1d7204af2e919748190e257a567",
+      "taskId": "v12-cross-run-r0-e5-k2-s13627511-u2-i22",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "648c21c5d8f5305df28a624a690a6df5d7177fb3e7d8629bcdb2a436a8abefda",
+      "taskId": "v12-cross-run-r0-e5-k3-s13627511-u3-i23",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "7bf3bd9c2d940b812457993015eb68def93aad83d6963b6cd06316e3e80c2d9d",
+      "taskId": "v12-cross-run-r1-e0-k0-s13627451-u0-i24",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "f842515a70440fc8e64e8180fdf90368143d0e10b876531c13aee1d1c4ab22b7",
+      "taskId": "v12-cross-run-r1-e0-k1-s13627451-u1-i25",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "6d0a18a32c6f5bc0de7847e7d4eccdbe342ba49661b8fbd72e37d0aa9c122434",
+      "taskId": "v12-cross-run-r1-e0-k2-s13627451-u2-i26",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "0f5e4c80b5d924c46163af02f217f9d99893fe61faa28faefaa88ed6510343e8",
+      "taskId": "v12-cross-run-r1-e0-k3-s13627451-u3-i27",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "30341844ec7c5767fc26b7035c122ed0fac39e88034a25f9471365f0a2cc8d29",
+      "taskId": "v12-cross-run-r1-e1-k0-s13627463-u0-i28",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "4e6c5d08e1e2af7e8387aecb8eba6fb6fe7b2a10f4434f93763d4f553a105eb5",
+      "taskId": "v12-cross-run-r1-e1-k1-s13627463-u1-i29",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "544e041344eb56a305909b0c0e9503404c2ecd58902f953f7a137e947a917375",
+      "taskId": "v12-cross-run-r1-e1-k2-s13627463-u2-i30",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "ebb24941282945817158fe9d0745b9e28e22c64e55585a6cab4559d5f8f592dc",
+      "taskId": "v12-cross-run-r1-e1-k3-s13627463-u3-i31",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "5a597bccb01bd144196a54182f5208c495caad994037acc37f1e371f770ed182",
+      "taskId": "v12-cross-run-r1-e2-k0-s13627475-u0-i32",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "a767a2b8618423f49174bf5ea5523ef487e7292370eebf4a7d2150374317eba5",
+      "taskId": "v12-cross-run-r1-e2-k1-s13627475-u1-i33",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "68d74890b4f3b481fd1da23561f4652c8549a9ec0a60f1c80ca0520d20079681",
+      "taskId": "v12-cross-run-r1-e2-k2-s13627475-u2-i34",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "fcab90229c0d8b779b34c070096c358cb344152dc1e49899227dfac46a7bd7fe",
+      "taskId": "v12-cross-run-r1-e2-k3-s13627475-u3-i35",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "39757545699ac865dc67717a344b52e31c0034a28701b91105f520251fe5e00a",
+      "taskId": "v12-cross-run-r1-e3-k0-s13627487-u0-i36",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "536d33943b702fd46c45237d5325bef79131bf505567b8b5eed6739107364c6e",
+      "taskId": "v12-cross-run-r1-e3-k1-s13627487-u1-i37",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "0a9364eafe924ac42785cae5dafd792d5f15306ae847872fbf0c8e04de834996",
+      "taskId": "v12-cross-run-r1-e3-k2-s13627487-u2-i38",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "25089f35f6c85ef9907670c7adfd9b3b4c633ca0a0766bd010f2ebf79da57993",
+      "taskId": "v12-cross-run-r1-e3-k3-s13627487-u3-i39",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "f1bd18d7458e3175beec02259ed3e61b77976f2352844478efa587de5dae35ba",
+      "taskId": "v12-cross-run-r1-e4-k0-s13627499-u0-i40",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "c3ee48a5273cbb829456cfa086b6e96c36f2576c15d218fcb3efcf9056b736dd",
+      "taskId": "v12-cross-run-r1-e4-k1-s13627499-u1-i41",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "d95a8a37717dd8f8f5bf14f18471d615a516cf1ae96ba97fd0c7469e3487ec52",
+      "taskId": "v12-cross-run-r1-e4-k2-s13627499-u2-i42",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "1f4213895bae5a57b3c3a314def73f517f4667fa191eb4c842d2f49c207168b3",
+      "taskId": "v12-cross-run-r1-e4-k3-s13627499-u3-i43",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "b4f774805a948bb1b81e154ee7b0d4817d2099e9c3d1c5f7be976a8e21462bee",
+      "taskId": "v12-cross-run-r1-e5-k0-s13627511-u0-i44",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "2d0254c4e64ba526db80425a3882f1f1bc9eadb556f7198a3b61edb55e9f3cd0",
+      "taskId": "v12-cross-run-r1-e5-k1-s13627511-u1-i45",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "8db0826e773eb82a6ad0d0e23ba8fc85dd80f1d7204af2e919748190e257a567",
+      "taskId": "v12-cross-run-r1-e5-k2-s13627511-u2-i46",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "648c21c5d8f5305df28a624a690a6df5d7177fb3e7d8629bcdb2a436a8abefda",
+      "taskId": "v12-cross-run-r1-e5-k3-s13627511-u3-i47",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "7bf3bd9c2d940b812457993015eb68def93aad83d6963b6cd06316e3e80c2d9d",
+      "taskId": "v12-cross-run-r2-e0-k0-s13627451-u0-i48",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "f842515a70440fc8e64e8180fdf90368143d0e10b876531c13aee1d1c4ab22b7",
+      "taskId": "v12-cross-run-r2-e0-k1-s13627451-u1-i49",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "6d0a18a32c6f5bc0de7847e7d4eccdbe342ba49661b8fbd72e37d0aa9c122434",
+      "taskId": "v12-cross-run-r2-e0-k2-s13627451-u2-i50",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627451,
+      "signature_sha256": "0f5e4c80b5d924c46163af02f217f9d99893fe61faa28faefaa88ed6510343e8",
+      "taskId": "v12-cross-run-r2-e0-k3-s13627451-u3-i51",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "30341844ec7c5767fc26b7035c122ed0fac39e88034a25f9471365f0a2cc8d29",
+      "taskId": "v12-cross-run-r2-e1-k0-s13627463-u0-i52",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "4e6c5d08e1e2af7e8387aecb8eba6fb6fe7b2a10f4434f93763d4f553a105eb5",
+      "taskId": "v12-cross-run-r2-e1-k1-s13627463-u1-i53",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "544e041344eb56a305909b0c0e9503404c2ecd58902f953f7a137e947a917375",
+      "taskId": "v12-cross-run-r2-e1-k2-s13627463-u2-i54",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627463,
+      "signature_sha256": "ebb24941282945817158fe9d0745b9e28e22c64e55585a6cab4559d5f8f592dc",
+      "taskId": "v12-cross-run-r2-e1-k3-s13627463-u3-i55",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "5a597bccb01bd144196a54182f5208c495caad994037acc37f1e371f770ed182",
+      "taskId": "v12-cross-run-r2-e2-k0-s13627475-u0-i56",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "a767a2b8618423f49174bf5ea5523ef487e7292370eebf4a7d2150374317eba5",
+      "taskId": "v12-cross-run-r2-e2-k1-s13627475-u1-i57",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "68d74890b4f3b481fd1da23561f4652c8549a9ec0a60f1c80ca0520d20079681",
+      "taskId": "v12-cross-run-r2-e2-k2-s13627475-u2-i58",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627475,
+      "signature_sha256": "fcab90229c0d8b779b34c070096c358cb344152dc1e49899227dfac46a7bd7fe",
+      "taskId": "v12-cross-run-r2-e2-k3-s13627475-u3-i59",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "39757545699ac865dc67717a344b52e31c0034a28701b91105f520251fe5e00a",
+      "taskId": "v12-cross-run-r2-e3-k0-s13627487-u0-i60",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "536d33943b702fd46c45237d5325bef79131bf505567b8b5eed6739107364c6e",
+      "taskId": "v12-cross-run-r2-e3-k1-s13627487-u1-i61",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "0a9364eafe924ac42785cae5dafd792d5f15306ae847872fbf0c8e04de834996",
+      "taskId": "v12-cross-run-r2-e3-k2-s13627487-u2-i62",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627487,
+      "signature_sha256": "25089f35f6c85ef9907670c7adfd9b3b4c633ca0a0766bd010f2ebf79da57993",
+      "taskId": "v12-cross-run-r2-e3-k3-s13627487-u3-i63",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "f1bd18d7458e3175beec02259ed3e61b77976f2352844478efa587de5dae35ba",
+      "taskId": "v12-cross-run-r2-e4-k0-s13627499-u0-i64",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "c3ee48a5273cbb829456cfa086b6e96c36f2576c15d218fcb3efcf9056b736dd",
+      "taskId": "v12-cross-run-r2-e4-k1-s13627499-u1-i65",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "d95a8a37717dd8f8f5bf14f18471d615a516cf1ae96ba97fd0c7469e3487ec52",
+      "taskId": "v12-cross-run-r2-e4-k2-s13627499-u2-i66",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627499,
+      "signature_sha256": "1f4213895bae5a57b3c3a314def73f517f4667fa191eb4c842d2f49c207168b3",
+      "taskId": "v12-cross-run-r2-e4-k3-s13627499-u3-i67",
+      "unique": 3
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "b4f774805a948bb1b81e154ee7b0d4817d2099e9c3d1c5f7be976a8e21462bee",
+      "taskId": "v12-cross-run-r2-e5-k0-s13627511-u0-i68",
+      "unique": 0
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "2d0254c4e64ba526db80425a3882f1f1bc9eadb556f7198a3b61edb55e9f3cd0",
+      "taskId": "v12-cross-run-r2-e5-k1-s13627511-u1-i69",
+      "unique": 1
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "8db0826e773eb82a6ad0d0e23ba8fc85dd80f1d7204af2e919748190e257a567",
+      "taskId": "v12-cross-run-r2-e5-k2-s13627511-u2-i70",
+      "unique": 2
+    },
+    {
+      "instance": "cross-run",
+      "phase": "held-out",
+      "seed": 13627511,
+      "signature_sha256": "648c21c5d8f5305df28a624a690a6df5d7177fb3e7d8629bcdb2a436a8abefda",
+      "taskId": "v12-cross-run-r2-e5-k3-s13627511-u3-i71",
+      "unique": 3
+    }
+  ],
+  "schedule_sha256": "ddb8b67a13e1aaa77072cca24df81b628e32ca174c270cc14ab16db1c34a5862",
+  "scp_stub": {
+    "called": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "wired_to_production": false
+  },
+  "seed_rule": "42 seeds, 13627019 + 12k for k = 0..41: 2 learning, 40 held out. Seeds 9 and 13 and every seed in any earlier capability fixture (V0 through V1.1 and amendment A) are excluded. The check script asserts disjointness.",
+  "software_simulation_only": true,
+  "status": "PRE-REGISTERED BEFORE ANY LEARNING OR HELD-OUT RUN",
+  "success_rule": "Success (MET) iff every correctness gate holds AND aggregate C_adaptive < min over the four fixed arms of aggregate C, strictly, compared by integer cross-multiplication of numerator and verified outcomes. C_adaptive = learning cost + the sum over held-out workloads of (consult + decision + freeze + executed action + write-back). Per-workload wins are reported only and are not part of the headline condition.",
+  "title": "Virtual Silicon V1.2 — probabilistic multiscale autonomy",
+  "verdict_rule": "INSUFFICIENT_EVIDENCE if any correctness gate fails: any learning or held-out run of an available action or fixed arm is not bit-exact or not fully verified, any memory probe or experience probe is not rejected, the experience control is not accepted, the executed action differs from its fixed-arm run, V1.0 parity fails, the two repeat runs differ, or no available action is admitted for a workload. If the run cannot complete, no fixture is written and the milestone stays INSUFFICIENT_EVIDENCE. Otherwise MET iff the strict aggregate inequality holds, else NOT MET. No tuning after results. A bug found after sealing is recorded as a separately sealed amendment, never a silent edit."
+}

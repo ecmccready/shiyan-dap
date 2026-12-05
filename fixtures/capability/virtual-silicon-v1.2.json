@@ -1,0 +1,2797 @@
+{
+  "acquisition_gate": {
+    "line": "LOCKED, 0 of 5",
+    "met": 0,
+    "of": 5
+  },
+  "aggregate": {
+    "adaptive": {
+      "executed": {
+        "memoryOps": 48384,
+        "numerator": 1214352,
+        "totalOps": 1117584
+      },
+      "learning": {
+        "memoryOps": 126449,
+        "numerator": 907871,
+        "totalOps": 654973
+      },
+      "policy": {
+        "memoryOps": 462,
+        "numerator": 1998,
+        "totalOps": 1074
+      },
+      "total": {
+        "memoryOps": 175295,
+        "numerator": 2124221,
+        "totalOps": 1773631
+      },
+      "verifiedOutcomes": 432
+    },
+    "adaptiveWithoutLearning": {
+      "memoryOps": 48846,
+      "numerator": 1216350,
+      "totalOps": 1118658
+    },
+    "bestFixed": "flat-closed-form",
+    "bestFixedNumerator": 1214352,
+    "fixed": [
+      {
+        "arm": "flat-closed-form",
+        "memoryOps": 48384,
+        "numerator": 1214352,
+        "totalOps": 1117584,
+        "verifiedOutcomes": 432
+      },
+      {
+        "arm": "flat",
+        "memoryOps": 48384,
+        "numerator": 2347920,
+        "totalOps": 2251152,
+        "verifiedOutcomes": 432
+      },
+      {
+        "arm": "hierarchical-v1.0",
+        "memoryOps": 456378,
+        "numerator": 2487474,
+        "totalOps": 1574718,
+        "verifiedOutcomes": 432
+      },
+      {
+        "arm": "hierarchical-no-memory",
+        "memoryOps": 48384,
+        "numerator": 2487888,
+        "totalOps": 2391120,
+        "verifiedOutcomes": 432
+      }
+    ],
+    "margin": 909869,
+    "strictlyLower": false,
+    "test": "C_adaptive * V_best < C_best * V_adaptive: 2124221 * 432 = 917663472 vs 1214352 * 432 = 524600064",
+    "workloadsBeatingBestFixed": 0
+  },
+  "clinical_claims": false,
+  "decision_rule": {
+    "label": "proposed, not a performance theorem",
+    "rule": "A* = argmin over available actions a of E[C(a) | X, E]. X is the declared workload signature (residue profile, runs, epochs, tasks per epoch, hot and cold widths, cold replay). E is prior verified experience only: entries of the learned table that pass every gate. Proposed, not a performance theorem. Ties break by the fixed action order."
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "experienceProbes": {
+    "adversarial": 9,
+    "cases": [
+      {
+        "expect": "rejected",
+        "id": "wrong-profile",
+        "passed": true,
+        "reasons": [
+          "identity"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "wrong-action",
+        "passed": true,
+        "reasons": [
+          "identity"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "stale-generation",
+        "passed": true,
+        "reasons": [
+          "generation"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "untagged",
+        "passed": true,
+        "reasons": [
+          "admission"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "unverified",
+        "passed": true,
+        "reasons": [
+          "verification:outcomes"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "not-bit-exact",
+        "passed": true,
+        "reasons": [
+          "verification:bit-exact"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "probes-not-rejected",
+        "passed": true,
+        "reasons": [
+          "verification:probes"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "inconsistent-total",
+        "passed": true,
+        "reasons": [
+          "verification:total"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "rejected",
+        "id": "mutate-admitted",
+        "passed": true,
+        "reasons": [
+          "frozen"
+        ],
+        "result": "rejected"
+      },
+      {
+        "expect": "accepted",
+        "id": "valid-control",
+        "passed": true,
+        "reasons": [],
+        "result": "accepted"
+      }
+    ],
+    "controlAccepted": true,
+    "rejected": 9
+  },
+  "fixture_sha256": "66f64570f59fb5c192eafa1066264889f313ed90d0d5064a798bf019e5b8e16f",
+  "format": "virtual-silicon-v1.2",
+  "fresh_seeds": [
+    13627019,
+    13627031,
+    13627043,
+    13627055,
+    13627067,
+    13627079,
+    13627091,
+    13627103,
+    13627115,
+    13627127,
+    13627139,
+    13627151,
+    13627163,
+    13627175,
+    13627187,
+    13627199,
+    13627211,
+    13627223,
+    13627235,
+    13627247,
+    13627259,
+    13627271,
+    13627283,
+    13627295,
+    13627307,
+    13627319,
+    13627331,
+    13627343,
+    13627355,
+    13627367,
+    13627379,
+    13627391,
+    13627403,
+    13627415,
+    13627427,
+    13627439,
+    13627451,
+    13627463,
+    13627475,
+    13627487,
+    13627499,
+    13627511
+  ],
+  "frozen_files": [
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.json",
+      "sha256": "bf6fdca11b2e418d3bb7701548a72e3620f6d331cd19854b5041250ef3ec7fb2"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0-prereg.json",
+      "sha256": "20dd0ee48eadce8199178082a308c657376e8758f5df0d287a174f638e371981"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1.json",
+      "sha256": "7bf570f4b885d851b1bdfff89e6dc89350b8d5f38501c54c36e7d1c3678b6e4c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.1-prereg.json",
+      "sha256": "18720498ba0cbb740f25a660caece7738a42e32f044f925ec4ef838ddc736c04"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2.json",
+      "sha256": "8538beb97802c2323de3dea37e73127f94b8e19430ac0540bf86ab42a17c17cb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.2-prereg.json",
+      "sha256": "601fc771bda7d3a563f41d8fc5f01b73603ea6fcace937e498b131da72568f0e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3.json",
+      "sha256": "93d2bcbdd19aa9b53d628637e244cde613110bca3bc4b69332ba8e2fadc1d2c1"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-prereg.json",
+      "sha256": "b8345537d0ac6feb3c7a466be5507b2c6687dadbbd13a4087f08d7a2ba45d1fd"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.3-rtl.json",
+      "sha256": "ec72ae5bc14fadf0d07c00e96b19c9e5255e5e53ff835a0ebdfa9e67be6c31e0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4.json",
+      "sha256": "bf6d8deb0fd24783ad0c7898e7c5fe0b004450cc1b26691d7a1740d6c6e66be5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.4-prereg.json",
+      "sha256": "74637047e0e0dbf990088afdf35f3ed461eb517a85b8c05da87fe137a4eefcc8"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5.json",
+      "sha256": "5f08697840c040991c15e130b9e763d64eacbf7304d357ce7abb3998e3479165"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.5-prereg.json",
+      "sha256": "612048ab29807f1d966de6624e0848d83d8b84c6bc17cd9db443b20beeef577e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6.json",
+      "sha256": "ef093d8bee14381a1a9fe3ceab4d1f8bb853116a268af7e91311aeb0865c26da"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.6-prereg.json",
+      "sha256": "f0e33f4bb3a97a62b6e0ed079ef195ac41e5ba0816f4a6413f66d12ffef3588a"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7.json",
+      "sha256": "28da749b6019b93913cc43f2cdb4ae3f10cce900b9b76dd38c8522aa43b4ee7e"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.7-prereg.json",
+      "sha256": "d7daba23832935c06068a22c1ae2eb7421510ccacf9c3c1661709c036a451fa3"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8.json",
+      "sha256": "3ce3fe85b9737dc0acbe28f45267f9c8fe57c6634ab77627539d6061340102a5"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.8-prereg.json",
+      "sha256": "399eaa3c5e92ca87bf939acc303ef79f99cb31160c653aedb249073a11aaeeda"
+    },
+    {
+      "path": "src/lib/capability/engine/barrier-node.ts",
+      "sha256": "a44a256346bcae025691beffbe4cb77656b0d747e5e42e87c441c9b7c8b7294a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/accounting-v08.ts",
+      "sha256": "75ef395c724d32615fefb81d25f2572b369c1de848b1724feaaa9a57f5e3c776"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v01.ts",
+      "sha256": "5fe97d0c564b50742761179aac047a319fb26cde0970573c52d36fb7d0fe35ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v02.ts",
+      "sha256": "67d152995c7f3ab3fdd26162099ca4f2848c0174c8d248981df142baba16817c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v03.ts",
+      "sha256": "ff20701ea6b43dc957bcb046de6dfe47528ec88649820b65ad5bdc34f8a44e76"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v04.ts",
+      "sha256": "ad20c9c416efcc5fc8ef050c4404078afff0849a8d5d9c4c076cb9c2551f6502"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v05.ts",
+      "sha256": "5471bf206c64f590da43614b20c370c54bf186fab7e7c748fae78b1572de55b1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v06.ts",
+      "sha256": "4d91be42e581bb8b6c786fcd0d19f8d60d23d8bfaa9b55f21950a15a8e368ec8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v07.ts",
+      "sha256": "523042e74346386a34dc576ca6f09b4d15334b554940cddf6810cf6db7eabb8b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v08.ts",
+      "sha256": "6d86560834eb4b027303cecc1d5fa3e32cd4039cb4a878d5f65af4df6ef5996f"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark.ts",
+      "sha256": "e790d6cd983f0740e714b515090cbeb030c8bc322b64cc3e1e9441caee69db50"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cell.ts",
+      "sha256": "b58a1eeff03b08b688ba91f30f208414f40610a4d147e1c2672f1748fca2e37a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v04.ts",
+      "sha256": "6b4003da1657a834d910db102a62668e6a8f96fcb887c519a10c5dc8171e8927"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/cluster-v08.ts",
+      "sha256": "9dfb6d3702e903dd926ee889668746a8b1178b3aa8a533842a12913774130d44"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v05.ts",
+      "sha256": "5bc759b8857481cf20eb10d9e458642ba199dafb61a8299afcd7f1ea5d9dbbaa"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/edge-nodes-v06.ts",
+      "sha256": "cbc5b4aa3e332f61ae262bead1046c3d585189f7e27e594559f35566a6a52263"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v08.ts",
+      "sha256": "58641832b43721afacf3a730d5b1a09b02362958cd656c91fa58bc8b7d2d667a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/memory.ts",
+      "sha256": "55f1099ff48357a71b9d27449ed935c0d1ee27a883364a5cb10ea9d5001600f6"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/routing-v08.ts",
+      "sha256": "42a8412b02beeacff2c9e0f5ce08aa8c734f492ac3def147d3f0b2ec49958179"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/scp-stub.ts",
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/skip-recovery.ts",
+      "sha256": "27ae2023cdc09163285150876bd13b42253ebd79fa121fd71e17fa8ca1320dbb"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v01.ts",
+      "sha256": "da12bc2538ec253ff8fff00e87e7b5e504283440ab98a02e2a2a5b94c145e9d4"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v02.ts",
+      "sha256": "1f32cdd59d90f510cb27287226cdbe1dafeabd6304c2786bf18df296721ef29a"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v03.ts",
+      "sha256": "c72363ed4eae06549d2f70c09bbf546bf46e0397e0601b07e3a9ad7b28bf18dc"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v04.ts",
+      "sha256": "9be1d2dcc6fd405abd55a536217e465c51a5aac99abd142a1c410e09682fdac3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v05.ts",
+      "sha256": "a3dd0abf6c16c8395a271a1846b320dd000c76c5a129af916a34ff2856b33857"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v06.ts",
+      "sha256": "8c78c642b8f67f0c2fc6212e1c11b58d5d5c25268f605974a3e50615967ea3a1"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v07.ts",
+      "sha256": "be2c6b410dfb589d07fc068d3ba71cd647d890a587e0d48b2f33d2bd122b3a17"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v08.ts",
+      "sha256": "46a9c802fe0d9c4cbe553c07a01e329593c4fd2adf2505bfacd86c3081be7edf"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite.ts",
+      "sha256": "4fc49e08a02c6ff04ce4f6a7765b1eef14658087a626a28123accdfb1548ff15"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/tetrahedral-unit-v07.ts",
+      "sha256": "d1280dbcea29bafd16169db45371e6f0d9694e1ea048b21d5a95c0a952e2906f"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.9.json",
+      "sha256": "2268b0d852c009c807f9694531e10794f004b39d16c01d6bbaa1c04082b16413"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v0.9-prereg.json",
+      "sha256": "86ff5fdddaec376c3aa0556019e065e5ba47e0c894f0a75f6997cd770a26f01f"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/autonomy-v09.ts",
+      "sha256": "739497ecdda1ca3f69fe5dd5e1443bf45ba312eea18d2fe85271e1268f971cf0"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v09.ts",
+      "sha256": "b3f9c7c66c70cd6c85b5c8ac5242340668c32bdbc6bb7b85be047d282f0e6c90"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v09.ts",
+      "sha256": "3ecb11c6a37987403008d191797e11f819bb4f38f769ca2e89fe52a3b51f5ac8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/self-memory-v09.ts",
+      "sha256": "d0bb4171fa0745a9e6a3c0fedb3ea078b1a90ad1c68eec1d5436be31ba730159"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v09.ts",
+      "sha256": "e87e6d713e6e3acae15787262eb64cba723310bb419eb53b9bc4ac351971d47c"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.0.json",
+      "sha256": "014c4027c85c8db3bc15814abf3a0b509447bd025ed33355aeb3fd26d57a7a95"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.0-prereg.json",
+      "sha256": "67f2e44bba95dfa2b2c08783aef0b46625d47f200d6034a3b500a085330d292d"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v10.ts",
+      "sha256": "3dc399b1fe10908bddc35356c8c1591c2fc59e7f30da9b8cffed4e610f62a47c"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/closed-form-v10.ts",
+      "sha256": "e1c13350fc240bdefa698cc7dfcb84b572b96ebf155ccf0d95a75acdd2c80a5b"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/hierarchy-v10.ts",
+      "sha256": "5dc3d56337537420664f6fd295742de6ee8a2fa203166c8a9cd8f2109258dab3"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/persistent-memory-v10.ts",
+      "sha256": "843b1bb3bc46f3a0cc078541212f054646a07bb9e868f973892a16ea30451bf8"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v10.ts",
+      "sha256": "499efac25a3ab8f14480d16b93806443ff03b1730b9a4b070fe96adf8c66f4c0"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1.json",
+      "sha256": "39396de0bcff17e75402a7b21ae15cb67dd72750d7b507688c55da36e89e3b53"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-prereg.json",
+      "sha256": "86aae8d4665b4516567877af3a104bd3c3d3d605449766f1d1d3809ea39daddd"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/benchmark-v11.ts",
+      "sha256": "d9e62455f06989cea00953a1e95a8b2f7449e0aebb69c96a4a1f55e8db7cfdae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/driver-v11.ts",
+      "sha256": "edbf1c6ee0e509f93676378561e9e7716613c4bbbc89c4b595c823d4ef457633"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/experience-v11.ts",
+      "sha256": "0ea6d2a21596e193785ec8c2f507275e76e009c30cce8dce9409715dcf2a5107"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/suite-v11.ts",
+      "sha256": "6d852b1ce1acef9e4bb072111cbd8bbbf736896d579e0c35be59c0e5dde72d2b"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-amendment-a.json",
+      "sha256": "86f4a09fd6fffb72b0ac18301ddbb99685126e21d2222c5cb79b1de7e942bbfb"
+    },
+    {
+      "path": "fixtures/capability/virtual-silicon-v1.1-amendment-a-prereg.json",
+      "sha256": "66e1431a70153321ddc8562a7379e356f1bbcf79c35b81c0498912bf8aef19ae"
+    },
+    {
+      "path": "src/lib/capability/engine/virtual-silicon/amendment-v11a.ts",
+      "sha256": "d8b5f935e6464f76c9b7403865d41abb699dc900110174fdd1ef31013ec4f78e"
+    }
+  ],
+  "gates": {
+    "everyWorkloadDecided": true,
+    "executedIdentical": true,
+    "experienceControlAccepted": true,
+    "experienceProbesRejected": true,
+    "heldOutBitExact": true,
+    "learningBitExact": true,
+    "learningEpochsSumToTotal": true,
+    "memoryProbesRejected": true,
+    "verifiedOutcomesEqual": true
+  },
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any learning or held-out run.",
+  "learning": [
+    {
+      "actions": [
+        {
+          "action": "L0-execute",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "flat-closed-form",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 44976,
+            "proxyCostPerVerifiedOutcome": 2811,
+            "tasks": 16,
+            "totalOps": 41392,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            11244,
+            11244,
+            11244,
+            11244
+          ]
+        },
+        {
+          "action": "L0-recompute",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "flat",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 86960,
+            "proxyCostPerVerifiedOutcome": 5435,
+            "tasks": 16,
+            "totalOps": 83376,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            21740,
+            21740,
+            21740,
+            21740
+          ]
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "hierarchical-no-memory",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 92144,
+            "proxyCostPerVerifiedOutcome": 5759,
+            "tasks": 16,
+            "totalOps": 88560,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            23036,
+            23036,
+            23036,
+            23036
+          ]
+        },
+        {
+          "action": "reuse-L1",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "no-recursion",
+            "memoryOps": 28388,
+            "memoryProbesAdversarial": 11,
+            "memoryProbesRejected": 11,
+            "numerator": 113960,
+            "proxyCostPerVerifiedOutcome": 7122.5,
+            "tasks": 16,
+            "totalOps": 57184,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            32674,
+            45944,
+            30498,
+            4844
+          ]
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "hierarchical-v1.0",
+            "memoryOps": 29240,
+            "memoryProbesAdversarial": 11,
+            "memoryProbesRejected": 11,
+            "numerator": 115184,
+            "proxyCostPerVerifiedOutcome": 7199,
+            "tasks": 16,
+            "totalOps": 56704,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            33094,
+            46004,
+            31446,
+            4640
+          ]
+        }
+      ],
+      "instance": "learn-compact",
+      "profile": "compact",
+      "seeds": [
+        13627019
+      ]
+    },
+    {
+      "actions": [
+        {
+          "action": "L0-execute",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "flat-closed-form",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 44976,
+            "proxyCostPerVerifiedOutcome": 2811,
+            "tasks": 16,
+            "totalOps": 41392,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            11244,
+            11244,
+            11244,
+            11244
+          ]
+        },
+        {
+          "action": "L0-recompute",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "flat",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 86960,
+            "proxyCostPerVerifiedOutcome": 5435,
+            "tasks": 16,
+            "totalOps": 83376,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            21740,
+            21740,
+            21740,
+            21740
+          ]
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "hierarchical-no-memory",
+            "memoryOps": 1792,
+            "memoryProbesAdversarial": 0,
+            "memoryProbesRejected": 0,
+            "numerator": 92144,
+            "proxyCostPerVerifiedOutcome": 5759,
+            "tasks": 16,
+            "totalOps": 88560,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            23036,
+            23036,
+            23036,
+            23036
+          ]
+        },
+        {
+          "action": "reuse-L1",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "no-recursion",
+            "memoryOps": 28388,
+            "memoryProbesAdversarial": 11,
+            "memoryProbesRejected": 11,
+            "numerator": 113960,
+            "proxyCostPerVerifiedOutcome": 7122.5,
+            "tasks": 16,
+            "totalOps": 57184,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            32674,
+            45944,
+            30498,
+            4844
+          ]
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": {
+            "bitExact": true,
+            "bitExactMatches": 256,
+            "cells": 256,
+            "channelsSumToTotal": true,
+            "id": "hierarchical-v1.0",
+            "memoryOps": 29240,
+            "memoryProbesAdversarial": 11,
+            "memoryProbesRejected": 11,
+            "numerator": 115184,
+            "proxyCostPerVerifiedOutcome": 7199,
+            "tasks": 16,
+            "totalOps": 56704,
+            "v0ProbesRejected": 256,
+            "verifiedOutcomes": 16
+          },
+          "epochNumerators": [
+            33094,
+            46004,
+            31446,
+            4640
+          ]
+        }
+      ],
+      "instance": "learn-spread",
+      "profile": "spread",
+      "seeds": [
+        13627031
+      ]
+    }
+  ],
+  "learningCost": {
+    "probeHarness": {
+      "memoryOps": 291,
+      "numerator": 973,
+      "totalOps": 391
+    },
+    "runs": {
+      "memoryOps": 126008,
+      "numerator": 906448,
+      "totalOps": 654432
+    },
+    "tableWrites": {
+      "memoryOps": 150,
+      "numerator": 450,
+      "totalOps": 150
+    },
+    "total": {
+      "memoryOps": 126449,
+      "numerator": 907871,
+      "totalOps": 654973
+    }
+  },
+  "learningCostLine": "Learning cost (one-time, booked to the adaptive arm): proxy numerator 907871 (654973 ops, 126449 memory ops).",
+  "level4_writes": false,
+  "milestone": "V1.2",
+  "new_architectural_levels": 0,
+  "new_geometry": false,
+  "phi": false,
+  "physical_chip_claim": false,
+  "power": "needs real board",
+  "preregistrationHash": "37bffe93588382802390344bc6f11d1eb8610bad00ee2b3403a41bec216d2f0a",
+  "preregistration_file_sha256": "f1bec3757aff6ebdad6756a1dc5b1815279cac44972eb4795d4f2aca653699e8",
+  "repeatability": {
+    "hash": "104b17540c3cbe62f46e3d078eea9d19646f287eedea7b7ebec46a96e45de92a",
+    "match": true,
+    "runs": 2
+  },
+  "replay": {
+    "check": "npm run check:virtual-silicon-v1.2",
+    "command": "npm run virtual-silicon:v1.2-benchmark"
+  },
+  "rtl_generated": false,
+  "rules": {
+    "cost": "C counts communication (inter-level messages), memory (store, load, persist, lookups), computation (cell updates and closed forms), verification (checks and probes), and recovery (rejections and recomputes), as booked by the V1.1 driver ledgers. Proxy numerator = software ops * 1 + memory ops * 2 (proxy, not market price).",
+    "estimator": "For action a and profile p, the learned entry holds four epoch proxy numerators B00, B01, B10, B11 measured on the learning instance (2 runs of 2 epochs of the same four tasks): B00 = four first-sight tasks, B01 = four within-run repeats plus the one-time memory probe harness, B10 = four repeats first met in a later run, B11 = four clean within-run repeats. From X: n_first = hot + cold * K * (R if cold is fresh, else 1); n_cross = (hot + (cold * K if cold is replayed, else 0)) * (R - 1); n_within = R * K * T - n_first - n_cross. Then 4 * E[C(a) | X, E] = n_first * B00 + n_cross * B10 + n_within * B11 + 4 * (B01 - B11). Integer arithmetic throughout; the estimate is that value divided by 4.",
+    "fixed_arms": "Fixed arms, each run on every held-out workload with no policy: (1) flat + V1.0 closed-form formulas (flat-closed-form), the strongest flat baseline; (2) plain flat (flat, no formulas); (3) hierarchical V1.0 with persistent memory (hierarchical-v1.0); (4) hierarchical without memory (hierarchical-no-memory). 'Best fixed arm' means the minimum aggregate over all four.",
+    "held_out": "Held-out, per workload: consult the learned table for the workload's profile and every available action (charged), compute the estimate for each admitted entry (charged as decision ops), choose the argmin, freeze it (charged), execute only that action (charged), then write the verified result back (charged). No held-out result is read by any later held-out decision: all choices depend on learning only. The fixed arms and every available action are also measured on the same tasks for reporting and to check the executed action is identical to its fixed-arm run.",
+    "learning": "Learning, once, before any held-out run: each available action runs on each learning instance (one per residue profile, 2 runs x 2 epochs x 4 tasks, fresh seeds). Each result is written to the learned table with its four epoch numerators and its verification record. The full proxy numerator of every learning run, every table write, and the experience probe harness is the learning cost, booked to the adaptive arm.",
+    "success": "Success (MET) iff every correctness gate holds AND aggregate C_adaptive < min over the four fixed arms of aggregate C, strictly, compared by integer cross-multiplication of numerator and verified outcomes. C_adaptive = learning cost + the sum over held-out workloads of (consult + decision + freeze + executed action + write-back). Per-workload wins are reported only and are not part of the headline condition.",
+    "verdict": "INSUFFICIENT_EVIDENCE if any correctness gate fails: any learning or held-out run of an available action or fixed arm is not bit-exact or not fully verified, any memory probe or experience probe is not rejected, the experience control is not accepted, the executed action differs from its fixed-arm run, V1.0 parity fails, the two repeat runs differ, or no available action is admitted for a workload. If the run cannot complete, no fixture is written and the milestone stays INSUFFICIENT_EVIDENCE. Otherwise MET iff the strict aggregate inequality holds, else NOT MET. No tuning after results. A bug found after sealing is recorded as a separately sealed amendment, never a silent edit."
+  },
+  "scp_stub": {
+    "called": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware.",
+    "ops": 0,
+    "wired_to_production": false
+  },
+  "software_simulation_only": true,
+  "status": "RECORDED — SOFTWARE ADAPTIVE-SELECTION TEST",
+  "summary": {
+    "statement": "V1.2 verdict NOT MET. Adaptive aggregate proxy numerator 2124221 (learning 907871, policy 1998, executed 1214352) against the best fixed arm, flat-closed-form, at 1214352; difference +909869. Without the one-time learning cost the adaptive arm totals 1216350. Per workload, the adaptive arm beat the best fixed arm on 0 of 6 (reported only). Proxy, not market price. No revenue and no live customer billing are claimed."
+  },
+  "title": "Virtual Silicon V1.2 — probabilistic multiscale autonomy",
+  "v10_parity": {
+    "detail": "24 of 24 V1.0 arm records (4 workloads x flat, flat-closed-form, hierarchical-v1.0, and three ablations) reproduced exactly by the V1.1 driver on the V1.0 schedule.",
+    "matches": true
+  },
+  "verdict": "NOT MET",
+  "workloads": [
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 207694
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 207214
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 48580,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207694,
+          "proxyCostPerVerifiedOutcome": 2884.638888888889,
+          "tasks": 72,
+          "totalOps": 110534,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 50936,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207214,
+          "proxyCostPerVerifiedOutcome": 2877.972222222222,
+          "tasks": 72,
+          "totalOps": 105342,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 8,
+        "first": 4,
+        "within": 60
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 207430,
+          "reasons": [],
+          "times4": 829720
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 206950,
+          "reasons": [],
+          "times4": 827800
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 50936,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207214,
+          "proxyCostPerVerifiedOutcome": 2877.972222222222,
+          "tasks": 72,
+          "totalOps": 105342,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "repeat-cycle",
+      "kind": "repeat-heavy",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "compact",
+      "seeds": {
+        "cold": [],
+        "hot": [
+          13627043
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 0,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 4,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 207430, reuse-L1-L2 206950; allocate-resources unavailable."
+    },
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 207694
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 207214
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 48580,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207694,
+          "proxyCostPerVerifiedOutcome": 2884.638888888889,
+          "tasks": 72,
+          "totalOps": 110534,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 50936,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207214,
+          "proxyCostPerVerifiedOutcome": 2877.972222222222,
+          "tasks": 72,
+          "totalOps": 105342,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 8,
+        "first": 4,
+        "within": 60
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 207430,
+          "reasons": [],
+          "times4": 829720
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 206950,
+          "reasons": [],
+          "times4": 827800
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 50936,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 207214,
+          "proxyCostPerVerifiedOutcome": 2877.972222222222,
+          "tasks": 72,
+          "totalOps": 105342,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "repeat-spread",
+      "kind": "repeat-heavy",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "spread",
+      "seeds": {
+        "cold": [],
+        "hot": [
+          13627055
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 0,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 4,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 207430, reuse-L1-L2 206950; allocate-resources unavailable."
+    },
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 463142
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 470156
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 78876,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 463142,
+          "proxyCostPerVerifiedOutcome": 6432.527777777777,
+          "tasks": 72,
+          "totalOps": 305390,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 82472,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 470156,
+          "proxyCostPerVerifiedOutcome": 6529.944444444444,
+          "tasks": 72,
+          "totalOps": 305212,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 4,
+        "first": 38,
+        "within": 30
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 418331,
+          "reasons": [],
+          "times4": 1673324
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 422003,
+          "reasons": [],
+          "times4": 1688012
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 82472,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 470156,
+          "proxyCostPerVerifiedOutcome": 6529.944444444444,
+          "tasks": 72,
+          "totalOps": 305212,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "hot-cold",
+      "kind": "mixed",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "spread",
+      "seeds": {
+        "cold": [
+          13627079,
+          13627091,
+          13627103,
+          13627115,
+          13627127,
+          13627139,
+          13627151,
+          13627163,
+          13627175
+        ],
+        "hot": [
+          13627067
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 2,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 2,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 418331, reuse-L1-L2 422003; allocate-resources unavailable."
+    },
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 417614
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 425114
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 102420,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 417614,
+          "proxyCostPerVerifiedOutcome": 5800.194444444444,
+          "tasks": 72,
+          "totalOps": 212774,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 107066,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 425114,
+          "proxyCostPerVerifiedOutcome": 5904.361111111111,
+          "tasks": 72,
+          "totalOps": 210982,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 28,
+        "first": 14,
+        "within": 30
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 405275,
+          "reasons": [],
+          "times4": 1621100
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 412115,
+          "reasons": [],
+          "times4": 1648460
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 107066,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 425114,
+          "proxyCostPerVerifiedOutcome": 5904.361111111111,
+          "tasks": 72,
+          "totalOps": 210982,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "hot-cold-replay",
+      "kind": "mixed-cross-run",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "compact",
+      "seeds": {
+        "cold": [
+          13627199,
+          13627211,
+          13627223
+        ],
+        "hot": [
+          13627187
+        ]
+      },
+      "signature": {
+        "coldAcrossRuns": "replay",
+        "coldPerEpoch": 2,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 2,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 405275, reuse-L1-L2 412115; allocate-resources unavailable."
+    },
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 584862
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 592110
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 64644,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 584862,
+          "proxyCostPerVerifiedOutcome": 8123.083333333333,
+          "tasks": 72,
+          "totalOps": 455574,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 67060,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 592110,
+          "proxyCostPerVerifiedOutcome": 8223.75,
+          "tasks": 72,
+          "totalOps": 457990,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 0,
+        "first": 72,
+        "within": 0
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 629232,
+          "reasons": [],
+          "times4": 2516928
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 637056,
+          "reasons": [],
+          "times4": 2548224
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 67060,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 592110,
+          "proxyCostPerVerifiedOutcome": 8223.75,
+          "tasks": 72,
+          "totalOps": 457990,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "no-repeat",
+      "kind": "no-repeat",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "compact",
+      "seeds": {
+        "cold": [
+          13627235,
+          13627247,
+          13627259,
+          13627271,
+          13627283,
+          13627295,
+          13627307,
+          13627319,
+          13627331,
+          13627343,
+          13627355,
+          13627367,
+          13627379,
+          13627391,
+          13627403,
+          13627415,
+          13627427,
+          13627439
+        ],
+        "hot": []
+      },
+      "signature": {
+        "coldAcrossRuns": "fresh",
+        "coldPerEpoch": 4,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 0,
+        "profile": "compact",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 629232, reuse-L1-L2 637056; allocate-resources unavailable."
+    },
+    {
+      "actual": [
+        {
+          "action": "L0-execute",
+          "arm": "flat-closed-form",
+          "level": "L0",
+          "numerator": 202392
+        },
+        {
+          "action": "L0-recompute",
+          "arm": "flat",
+          "level": "L0",
+          "numerator": 391320
+        },
+        {
+          "action": "delegate-L1-L2",
+          "arm": "hierarchical-no-memory",
+          "level": "L1+L2",
+          "numerator": 414648
+        },
+        {
+          "action": "reuse-L1",
+          "arm": "no-recursion",
+          "level": "L1",
+          "numerator": 576462
+        },
+        {
+          "action": "reuse-L1-L2",
+          "arm": "hierarchical-v1.0",
+          "level": "L1+L2",
+          "numerator": 585666
+        }
+      ],
+      "actualChosen": 202392,
+      "adaptive": {
+        "memoryOps": 8141,
+        "numerator": 202725,
+        "tasks": 72,
+        "totalOps": 186443,
+        "verifiedOutcomes": 72
+      },
+      "adaptiveBeatBestFixed": false,
+      "all": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "no-recursion",
+          "memoryOps": 94100,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 576462,
+          "proxyCostPerVerifiedOutcome": 8006.416666666667,
+          "tasks": 72,
+          "totalOps": 388262,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 97908,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 585666,
+          "proxyCostPerVerifiedOutcome": 8134.25,
+          "tasks": 72,
+          "totalOps": 389850,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "allBitExact": true,
+      "bestFixed": "flat-closed-form",
+      "bestFixedNumerator": 202392,
+      "charges": {
+        "consult": {
+          "memoryOps": 70,
+          "numerator": 260,
+          "totalOps": 120
+        },
+        "decision": {
+          "memoryOps": 0,
+          "numerator": 52,
+          "totalOps": 52
+        },
+        "freeze": {
+          "memoryOps": 1,
+          "numerator": 3,
+          "totalOps": 1
+        },
+        "writeBack": {
+          "memoryOps": 6,
+          "numerator": 18,
+          "totalOps": 6
+        }
+      },
+      "cheapestActualAction": "L0-execute",
+      "choiceWasCheapestAction": true,
+      "chosen": "L0-execute",
+      "chosenArm": "flat-closed-form",
+      "chosenLevel": "L0",
+      "counts": {
+        "cross": 48,
+        "first": 24,
+        "within": 0
+      },
+      "estimateError": 0,
+      "estimatedChosen": 202392,
+      "estimates": [
+        {
+          "action": "L0-execute",
+          "admitted": true,
+          "estimate": 202392,
+          "reasons": [],
+          "times4": 809568
+        },
+        {
+          "action": "L0-recompute",
+          "admitted": true,
+          "estimate": 391320,
+          "reasons": [],
+          "times4": 1565280
+        },
+        {
+          "action": "delegate-L1-L2",
+          "admitted": true,
+          "estimate": 414648,
+          "reasons": [],
+          "times4": 1658592
+        },
+        {
+          "action": "reuse-L1",
+          "admitted": true,
+          "estimate": 603120,
+          "reasons": [],
+          "times4": 2412480
+        },
+        {
+          "action": "reuse-L1-L2",
+          "admitted": true,
+          "estimate": 617280,
+          "reasons": [],
+          "times4": 2469120
+        },
+        {
+          "action": "allocate-resources",
+          "admitted": false,
+          "estimate": null,
+          "reasons": [
+            "unavailable"
+          ],
+          "times4": null
+        }
+      ],
+      "executed": {
+        "bitExact": true,
+        "bitExactMatches": 1152,
+        "cells": 1152,
+        "channelsSumToTotal": true,
+        "id": "flat-closed-form",
+        "identicalToFixedRun": true,
+        "memoryOps": 8064,
+        "memoryProbesAdversarial": 0,
+        "memoryProbesRejected": 0,
+        "numerator": 202392,
+        "proxyCostPerVerifiedOutcome": 2811,
+        "tasks": 72,
+        "totalOps": 186264,
+        "v0ProbesRejected": 1152,
+        "verifiedOutcomes": 72
+      },
+      "fixed": [
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat-closed-form",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 202392,
+          "proxyCostPerVerifiedOutcome": 2811,
+          "tasks": 72,
+          "totalOps": 186264,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "flat",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 391320,
+          "proxyCostPerVerifiedOutcome": 5435,
+          "tasks": 72,
+          "totalOps": 375192,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-v1.0",
+          "memoryOps": 97908,
+          "memoryProbesAdversarial": 11,
+          "memoryProbesRejected": 11,
+          "numerator": 585666,
+          "proxyCostPerVerifiedOutcome": 8134.25,
+          "tasks": 72,
+          "totalOps": 389850,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        },
+        {
+          "bitExact": true,
+          "bitExactMatches": 1152,
+          "cells": 1152,
+          "channelsSumToTotal": true,
+          "id": "hierarchical-no-memory",
+          "memoryOps": 8064,
+          "memoryProbesAdversarial": 0,
+          "memoryProbesRejected": 0,
+          "numerator": 414648,
+          "proxyCostPerVerifiedOutcome": 5759,
+          "tasks": 72,
+          "totalOps": 398520,
+          "v0ProbesRejected": 1152,
+          "verifiedOutcomes": 72
+        }
+      ],
+      "id": "cross-run",
+      "kind": "cross-run",
+      "policy": {
+        "memoryOps": 77,
+        "numerator": 333,
+        "totalOps": 179
+      },
+      "profile": "spread",
+      "seeds": {
+        "cold": [
+          13627451,
+          13627463,
+          13627475,
+          13627487,
+          13627499,
+          13627511
+        ],
+        "hot": []
+      },
+      "signature": {
+        "coldAcrossRuns": "replay",
+        "coldPerEpoch": 4,
+        "epochsPerRun": 6,
+        "hotPerEpoch": 0,
+        "profile": "spread",
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "why": "Chose L0-execute (flat-closed-form) because its estimate 202392 was the lowest: L0-execute 202392, L0-recompute 391320, delegate-L1-L2 414648, reuse-L1 603120, reuse-L1-L2 617280; allocate-resources unavailable."
+    }
+  ]
+}

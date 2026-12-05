@@ -64,6 +64,8 @@
     "check:virtual-silicon-v1.1": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-virtual-silicon-v1.1.ts",
     "virtual-silicon:v1.1a-benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/virtual-silicon-v1.1a-benchmark.ts",
     "check:virtual-silicon-v1.1a": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-virtual-silicon-v1.1a.ts",
+    "virtual-silicon:v1.2-benchmark": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/virtual-silicon-v1.2-benchmark.ts",
+    "check:virtual-silicon-v1.2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-virtual-silicon-v1.2.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "engine:run": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-engine-run.ts",

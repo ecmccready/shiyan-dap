@@ -4,8 +4,17 @@
  * Additional evidence only. It does not replace any step of the customer journey.
  * The V1.1 lines are copied from fixtures/capability/virtual-silicon-v1.1.json; the V1.1 check compares them.
  * The V1.1 amendment A lines are copied from fixtures/capability/virtual-silicon-v1.1-amendment-a.json; the amendment check compares them.
+ * The V1.2 lines are copied from fixtures/capability/virtual-silicon-v1.2.json; the V1.2 check compares them.
  */
 import Link from "next/link";
+
+const ENTRY_V12 = {
+  "verdict": "NOT MET",
+  "adaptive": "2124221",
+  "learning": "907871",
+  "bestFixed": "flat-closed-form 1214352",
+  "choices": "repeat-cycle: L0-execute; repeat-spread: L0-execute; hot-cold: L0-execute; hot-cold-replay: L0-execute; no-repeat: L0-execute; cross-run: L0-execute"
+} as const;
 
 const ENTRY = {
   verdict: "MET",
@@ -128,6 +137,11 @@ export function VirtualSiliconEvidenceEntry() {
         Additional evidence, V1.1 amendment A offline policy (verdict {ENTRY_V11A.verdict}; the original sealed V1.1 result stays {ENTRY_V11A.originalVerdict}). Frozen choice and held-out proxy per verified outcome, zero policy operations charged per workload (proxy, not market price):{" "}
         {ENTRY_V11A.workloads.map((w) => `${w.id} ${w.choice} ${w.proxy} (best fixed ${w.bestFixed})`).join("; ")}.
         {" "}The decision cost is a one-time calibration, proxy numerator {ENTRY_V11A.oneTime}, amortized and not charged per workload.
+      </p>
+      <p data-virtual-silicon-evidence-v12={ENTRY_V12.verdict}>
+        Additional evidence, Virtual Silicon V1.2 probabilistic multiscale autonomy (software simulation, verdict {ENTRY_V12.verdict}). Expected-cost choice per workload: {ENTRY_V12.choices}.
+        {" "}Aggregate proxy numerator with all learning and policy operations counted (proxy, not market price): adaptive {ENTRY_V12.adaptive}, of which one-time learning {ENTRY_V12.learning}; best fixed arm {ENTRY_V12.bestFixed}.{" "}
+        <Link href="/workbench/virtual-silicon#v12-probabilistic-autonomy" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.2 record</Link>
       </p>
     </div>
   );
