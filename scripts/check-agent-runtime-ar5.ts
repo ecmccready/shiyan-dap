@@ -185,7 +185,11 @@ const AR4_CHECK = "scripts/check-agent-runtime-ar4.ts";
 const historyUntouched = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS].filter((rel) => rel !== PAGE && rel !== "scripts/check-agent-runtime.ts" && rel !== AR4_CHECK).filter((rel) => git("diff", AR5_BASE, "--", rel) !== "");
 check("AR-4 (fixture, preregistration, engines, section, data), AR-3a, AR-3, AR-2, and AR-1 files are byte-identical to main", historyUntouched.length === 0, historyUntouched.join(", "));
 const EARLIER = [...readdirSync(join(root, "scripts")).filter((name) => /^check-virtual-silicon(-v[0-9.]+a?)?\.ts$/.test(name)).map((name) => `scripts/${name}`), "scripts/check-agent-runtime.ts"];
-const editedEarlier = EARLIER.filter((rel) => git("diff", AR5_BASE, "--", rel) !== "");
+const V01_CHECK = "scripts/check-virtual-silicon-v0.1.ts";
+const v01Added = diffLines(V01_CHECK, "+");
+check("the V0.1 check only gained one seed-scan allowlist entry for the AR-5 fixture (one measured float happens to contain a V0.1 seed's digits)",
+  diffLines(V01_CHECK, "-").length === 0 && v01Added.length === 1 && v01Added[0]!.includes('"fixtures/capability/ar-5.json"'));
+const editedEarlier = EARLIER.filter((rel) => rel !== V01_CHECK && git("diff", AR5_BASE, "--", rel) !== "");
 const badEarlier = editedEarlier.filter((rel) => diffLines(rel, "-").length !== 0 || diffLines(rel, "+").length !== 2 || !diffLines(rel, "+").every((line) => line.includes("agent-runtime AR-5") && line.includes("AR5_PATHS")));
 check(`earlier checks only gained the AR-5 import and one AR5_PATHS line each (${editedEarlier.length} files, 0 lines removed)`, badEarlier.length === 0 && editedEarlier.length === 15, badEarlier.join(", "));
 const ar4Removed = diffLines(AR4_CHECK, "-");
