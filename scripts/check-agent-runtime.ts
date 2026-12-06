@@ -22,6 +22,8 @@ import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths";
 const root = join(import.meta.dirname, "..");
 /** The main commit AR-1 was built on (V1.4 #95 merged, .vercel ignore). Every diff-relative guard compares against it. */
 const AR1_BASE = "1636a6f5697adf59b10eff5676cfef6aec986ade";
+// main after the README status fix (#96), merged into the AR-1 branch; earlier-check edits are measured from here so #96's own lines are not counted as AR-1 edits.
+const AR1_MAIN_SYNC = "1ea4e51532947e0fb1a26f2c701a4c9273004651";
 
 let passed = 0;
 let failed = 0;
@@ -205,7 +207,7 @@ const EDITED_CHECKS = readdirSync(join(root, "scripts")).filter((name) => /^chec
 const allow = new Set([...AR1_FILES, ...SHARED, ...EDITED_CHECKS]);
 // README.md is never edited by AR-1: it must equal the base or current origin/main (where the README status fix may land), so it is not a diff-scope failure.
 const readmeNow = read("README.md");
-const readmeUntouched = readmeNow === git("show", `${AR1_BASE}:README.md`) || readmeNow === git("show", "origin/main:README.md");
+const readmeUntouched = readmeNow === git("show", `${AR1_BASE}:README.md`) || readmeNow === git("show", `${AR1_MAIN_SYNC}:README.md`) || readmeNow === git("show", "origin/main:README.md");
 if (readmeUntouched) allow.add("README.md");
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the AR-1 files, the two additive surfaces, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
@@ -215,7 +217,7 @@ const REPORTED_CHECK_EDITS_AR1: Record<string, number> = {
   "scripts/check-virtual-silicon-v1.0.ts": 0, "scripts/check-virtual-silicon-v1.1.ts": 1, "scripts/check-virtual-silicon-v1.1a.ts": 2, "scripts/check-virtual-silicon-v1.2.ts": 2,
   "scripts/check-virtual-silicon-v1.2a.ts": 1, "scripts/check-virtual-silicon-v1.3.ts": 2, "scripts/check-virtual-silicon-v1.3a.ts": 1, "scripts/check-virtual-silicon-v1.4.ts": 3,
 };
-const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR1_BASE, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
+const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR1_MAIN_SYNC, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
 const badEdits = EDITED_CHECKS.filter((rel) => diffLines(rel, "-").length !== (REPORTED_CHECK_EDITS_AR1[rel] ?? 0)
   || !diffLines(rel, "+").every((line) => /AR1|AR-1|agent-runtime|V14_HEAD = "a446398ce2329d4af0fa890d860adbd1f5d44dc0"/.test(line)));
 check("earlier checks only gained the AR-1 import and allow line, the AR-1 route exclusion, and V1.3 / V1.4 range pins (counts listed in the report)", badEdits.length === 0, badEdits.join(", "));
