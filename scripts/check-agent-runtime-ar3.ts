@@ -26,6 +26,8 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
 /** Current main when AR-3 branched: the AR-2 merge (#99). */
 const AR3_BASE = "77fc5797b08fb3a4ce1ee164c08e06beb945a13f";
+/** AR-3 complete on main (merge of #100). AR-3 scope and line-count rules cover AR3_BASE..AR3_END; agent-runtime AR-3a is checked by check:agent-runtime-ar3a. */
+const AR3_END = "50483c706c9e40ce7b33b321fdf4921528ea2389";
 const PAGE = AR1_ROUTE;
 const SECTION = "src/components/capability/AgentRuntimeAR3Section.tsx";
 let failures = 0;
@@ -35,7 +37,7 @@ function check(name: string, ok: boolean, detail = "") {
   if (!ok) failures += 1;
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
 }
-const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR3_BASE, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
+const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR3_BASE, AR3_END, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
 
 type Sum = { totalOps: number; memoryOps: number; numerator: number };
 type Ledger = { byComponent: (Sum & { component: string })[]; byActor: (Sum & { actor: string })[]; byTag: (Sum & { tag: string })[]; byRepeat: (Sum & { repeat: number })[]; unscoped: Sum; total: Sum; tally: Sum; entries: number };
@@ -210,10 +212,10 @@ check("no tier wording, patient, or diagnosis wording in AR-3 files or the page"
 // ---------------------------------------------------------------------------
 // 6. Immutability, scope, routes
 
-const ar1ar2Untouched = [...AR1_PATHS, ...AR2_PATHS].filter((rel) => rel !== PAGE && rel !== "scripts/check-agent-runtime.ts" && rel !== "scripts/check-agent-runtime-ar2.ts").filter((rel) => git("diff", AR3_BASE, "--", rel) !== "");
+const ar1ar2Untouched = [...AR1_PATHS, ...AR2_PATHS].filter((rel) => rel !== PAGE && rel !== "scripts/check-agent-runtime.ts" && rel !== "scripts/check-agent-runtime-ar2.ts").filter((rel) => git("diff", AR3_BASE, AR3_END, "--", rel) !== "");
 check("AR-1 and AR-2 files (engines, fixtures, sections, data, demos, paths, replay) are byte-identical to main", ar1ar2Untouched.length === 0, ar1ar2Untouched.join(", "));
 const EARLIER = [...readdirSync(join(root, "scripts")).filter((name) => /^check-virtual-silicon(-v[0-9.]+a?)?\.ts$/.test(name)).map((name) => `scripts/${name}`), "scripts/check-agent-runtime.ts"];
-const editedEarlier = EARLIER.filter((rel) => git("diff", AR3_BASE, "--", rel) !== "");
+const editedEarlier = EARLIER.filter((rel) => git("diff", AR3_BASE, AR3_END, "--", rel) !== "");
 const badEarlier = editedEarlier.filter((rel) => diffLines(rel, "-").length !== 0 || diffLines(rel, "+").length !== 2 || !diffLines(rel, "+").every((line) => line.includes("agent-runtime AR-3") && line.includes("AR3_PATHS")));
 check(`earlier checks only gained the AR-3 import and one AR3_PATHS line each (${editedEarlier.length} files, 0 lines removed)`, badEarlier.length === 0 && editedEarlier.length === 15, badEarlier.join(", "));
 const ar2Removed = diffLines("scripts/check-agent-runtime-ar2.ts", "-");
@@ -224,7 +226,7 @@ check("the AR-2 check only gained the AR2_END pin (2 added lines) and pinned 5 r
 const pkgAdded = diffLines("package.json", "+");
 check("package.json only gained the three AR-3 scripts", diffLines("package.json", "-").length === 0 && pkgAdded.length === 3 && pkgAdded.every((line) => /"(check:)?agent-runtime(-|:)ar3(:view)?"/.test(line)), pkgAdded.join(" | "));
 const changed = new Set<string>();
-for (const line of `${git("diff", "--name-only", AR3_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const line of git("diff", "--name-only", AR3_BASE, AR3_END).split("\n")) if (line.trim()) changed.add(line.trim());
 const allow = new Set([...AR3_PATHS, PAGE, "package.json", "scripts/check-agent-runtime-ar2.ts", ...EARLIER]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the AR-3 files, the agent-runtime page, package scripts, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
@@ -235,7 +237,7 @@ const walk = (dir: string): string[] => readdirSync(join(root, dir)).flatMap((na
 const routes = (list: string[]) => list.filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort().join(",");
 const appChanged = [...changed].filter((rel) => rel.startsWith("src/app/"));
 check("routes: none added, deleted, or renamed; the only src/app change is the agent-runtime page (pipeline pages byte-identical)",
-  routes(git("ls-tree", "-r", "--name-only", AR3_BASE, "src/app").split("\n")) === routes(walk("src/app")) && appChanged.join(",") === PAGE && !git("diff", "--name-status", "-M", AR3_BASE, "--", "src/app").split("\n").some((line) => /^(R|D|A)/.test(line)));
+  routes(git("ls-tree", "-r", "--name-only", AR3_BASE, "src/app").split("\n")) === routes(walk("src/app")) && appChanged.join(",") === PAGE && !git("diff", "--name-status", "-M", AR3_BASE, AR3_END, "--", "src/app").split("\n").some((line) => /^(R|D|A)/.test(line)));
 
 console.log(`${failures === 0 ? "PASS" : "FAIL"} check-agent-runtime-ar3 (${count} checks)`);
 if (failures > 0) process.exit(1);
