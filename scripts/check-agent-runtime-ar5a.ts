@@ -210,8 +210,13 @@ const EARLIER = [...readdirSync(join(root, "scripts")).filter((name) => /^check-
 const v01Added = diffLines(V01_CHECK, "+");
 check("the V0.1 check only gained one seed-scan allowlist entry for the AR-5a fixture (measured floats happen to contain a V0.1 seed's digits)",
   diffLines(V01_CHECK, "-").length === 0 && (v01Added.length === 0 || (v01Added.length === 1 && v01Added[0]!.includes('"fixtures/capability/ar-5a.json"') && v01Added[0]!.includes("agent-runtime AR-5a"))));
-const editedEarlier = EARLIER.filter((rel) => rel !== V01_CHECK && git("diff", AR5A_BASE, "--", rel) !== "");
-const badEarlier = editedEarlier.filter((rel) => diffLines(rel, "-").length !== 0 || diffLines(rel, "+").length !== 2 || !diffLines(rel, "+").every((line) => line.includes("agent-runtime AR-5a") && line.includes("AR5A_PATHS")));
+/** Seed text scans that the 5.7 MB AR-5a fixture trips by coincidence (measured floats contain the seeds' digits): one allowlist line each. */
+const SCAN_CHECKS = ["scripts/check-virtual-silicon-v0.2.ts", "scripts/check-virtual-silicon-v1.1.ts", "scripts/check-virtual-silicon-v1.1a.ts", "scripts/check-virtual-silicon-v1.2a.ts"];
+const isScanLine = (line: string) => line.includes('seedAllow.add("fixtures/capability/ar-5a.json")') && line.includes("agent-runtime AR-5a");
+const badScan = SCAN_CHECKS.filter((rel) => diffLines(rel, "-").length !== 0 || diffLines(rel, "+").filter(isScanLine).length !== 1);
+check("the V0.2, V1.1, V1.1a, and V1.2a seed text scans only gained one allowlist line each for the AR-5a fixture (its measured floats happen to contain their seeds' digits)", badScan.length === 0, badScan.join(", "));
+const editedEarlier = EARLIER.filter((rel) => rel !== V01_CHECK && rel !== SCAN_CHECKS[0] && git("diff", AR5A_BASE, "--", rel) !== "");
+const badEarlier = editedEarlier.filter((rel) => { const added = diffLines(rel, "+").filter((line) => !(SCAN_CHECKS.includes(rel) && isScanLine(line))); return diffLines(rel, "-").length !== 0 || added.length !== 2 || !added.every((line) => line.includes("agent-runtime AR-5a") && line.includes("AR5A_PATHS")); });
 check(`earlier checks only gained the AR-5a import and one AR5A_PATHS line each (${editedEarlier.length} files, 0 lines removed)`, badEarlier.length === 0 && editedEarlier.length === 15, badEarlier.join(", "));
 const ar5Removed = diffLines(AR5_CHECK, "-");
 const ar5Added = diffLines(AR5_CHECK, "+");

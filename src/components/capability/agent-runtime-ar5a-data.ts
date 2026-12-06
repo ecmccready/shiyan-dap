@@ -1215,6 +1215,11 @@ export const AR5A_VIEW = {
       "id": "N6",
       "found": "after the run",
       "note": "Preparing fresh inputs and references took 338.76 s over the 58 rounds, uncharged and the same for every arm, as in AR-5. The run took 21.0 min (well inside the 2700 s budget; the cap of 177 rounds did not bind). Load average ranged 1.34-3.81 (it includes this run's own threads)."
+    },
+    {
+      "id": "N7",
+      "found": "after the run, while running every check against main",
+      "note": "The 5.7 MB AR-5a fixture made four older seed text scans fail by coincidence (V0.2, V1.1, V1.1a, V1.2a): some measured floating-point values contain those milestones' seed digits as substrings (for example one V0.2 seed and two V1.1 seeds). Each of the four checks gained one allowlist line for fixtures/capability/ar-5a.json; the V0.2 check is listed in AR5A_PATHS so later diff-scope checks ignore it. No fixture, seed, or sealed file changed."
     }
   ]
 } as const;

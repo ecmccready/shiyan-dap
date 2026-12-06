@@ -571,6 +571,7 @@ const seedAllow = new Set([
   V02_PREREG_PATH,
 ]);
 const seedHits: string[] = [];
+seedAllow.add("fixtures/capability/ar-5a.json"); // agent-runtime AR-5a: its measured floats happen to contain these seeds' digits; they are not seeds
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src")]) {
   if (seedAllow.has(rel)) continue;
   if (!/\.(ts|tsx|js|jsx|json|md|v|py|txt)$/.test(rel)) continue;

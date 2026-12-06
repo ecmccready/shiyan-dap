@@ -18,4 +18,6 @@ export const AR5A_PATHS: readonly string[] = [
   "fixtures/capability/ar-5a.json",
   "src/components/capability/agent-runtime-ar5a-data.ts",
   "src/components/capability/AgentRuntimeAR5aSection.tsx",
+  // Not a new file: one seed-scan allowlist entry for the AR-5a fixture in the V0.2 check (checked line-by-line by check:agent-runtime-ar5a).
+  "scripts/check-virtual-silicon-v0.2.ts",
 ];

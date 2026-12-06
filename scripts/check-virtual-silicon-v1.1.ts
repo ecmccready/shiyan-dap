@@ -284,6 +284,7 @@ const seedAllow = new Set([
   V11_PREREG_PATH,
 ]);
 const seedHits: string[] = [];
+seedAllow.add("fixtures/capability/ar-5a.json"); // agent-runtime AR-5a: its measured floats happen to contain these seeds' digits; they are not seeds
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src"), ...walk("hw")]) {
   if (seedAllow.has(rel) || !/\.(ts|tsx|js|jsx|json|md|v|txt)$/.test(rel)) continue;
   const text = read(rel);
