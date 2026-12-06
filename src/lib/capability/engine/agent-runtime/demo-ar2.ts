@@ -100,7 +100,7 @@ export function smokeWorkloadsV14(): { workloads: WorkloadAR2[]; fault: Executio
 }
 
 export function preregistrationBodyAR2(root = repoRoot()) {
-  if (SMOKE_DISCLOSURE_AR2 === "TBD") throw new Error("the smoke-test disclosure must be written before sealing");
+  if ((SMOKE_DISCLOSURE_AR2 as string) === "TBD") throw new Error("the smoke-test disclosure must be written before sealing");
   return {
     format: "ar-2-preregistration",
     milestone: "AR-2",

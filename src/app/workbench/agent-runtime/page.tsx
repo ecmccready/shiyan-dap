@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AgentRuntimeSection } from "@/components/capability/AgentRuntimeSection";
+import { AgentRuntimeAR2Section } from "@/components/capability/AgentRuntimeAR2Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -29,6 +30,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm font-medium text-amber-200" data-ar1-not-product>
             Customer acquisition is not claimed. This is not yet a customer-facing agent product. V1.5 Hardware correspondence stays PROPOSED.
           </p>
+          <p className="text-sm text-sky-200" data-ar2-header-link>
+            Next milestone on this page: <Link href="#ar2" className={linkClass}>AR-2 — Autonomous Agent Intelligence</Link> (pre-registered comparison with fixed execution on unseen workloads). AR-1 below is unchanged history.
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -43,6 +47,8 @@ export default function AgentRuntimePage() {
         </header>
 
         <AgentRuntimeSection />
+
+        <AgentRuntimeAR2Section />
 
         <LicensingNotice />
 
