@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AgentRuntimeSection } from "@/components/capability/AgentRuntimeSection";
+import LicensingNotice from "@/components/LicensingNotice";
+import SiteHeader from "@/components/SiteHeader";
+
+export const metadata: Metadata = {
+  title: "Agent Runtime and Multiscale Dispatch Interface (AR-1) | Shiyan DAP",
+  description:
+    "Agent Runtime milestone (AR-1), the software milestone after V1.4: typed dispatch with permissions, scale choice from the frozen V1.4 policy, coordination through the tetrahedral interface, and verified outcomes returned to memory. Software simulation only. Not a customer-facing agent product.",
+};
+
+const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
+
+export default function AgentRuntimePage() {
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <SiteHeader brand="Shiyan DAP" section="Agent Runtime" />
+      <main className="mx-auto max-w-5xl min-w-0 space-y-10 px-6 py-8" data-agent-runtime>
+        <header className="space-y-4">
+          <p className="inline-flex rounded-full border border-sky-600 bg-sky-950 px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] text-sky-100" data-ar1-status-badge>
+            AR-1: CURRENT — SOFTWARE SIMULATION
+          </p>
+          <h1 className="text-4xl font-bold tracking-tight">Agent Runtime and Multiscale Dispatch Interface</h1>
+          <p className="text-lg text-zinc-200">Agent Runtime milestone (AR-1), the software milestone after V1.4.</p>
+          <p className="max-w-3xl text-zinc-300">
+            This milestone makes multiscale selection an operational step of the agent runtime: a Workspace A plan dispatches tasks to agents with explicit permissions, each agent picks its computational scale from the frozen V1.4 policy, executes within those permissions, and returns a verifiable outcome whose cost is fully counted. Verified outcomes go back to the existing memory, and the next agent action reads them.
+          </p>
+          <p className="text-sm font-medium text-amber-200" data-ar1-not-product>
+            Customer acquisition is not claimed. This is not yet a customer-facing agent product. V1.5 Hardware correspondence stays PROPOSED.
+          </p>
+          <p className="text-sm text-zinc-400">
+            <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
+            <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
+            <Link href="#dispatch" className={linkClass}>Dispatch</Link>{" · "}
+            <Link href="#outcomes" className={linkClass}>Outcomes</Link>{" · "}
+            <Link href="#coordination" className={linkClass}>Coordination</Link>{" · "}
+            <Link href="#memory" className={linkClass}>Memory</Link>{" · "}
+            <Link href="#ledger" className={linkClass}>Ledger</Link>{" · "}
+            <Link href="#criteria" className={linkClass}>Success condition</Link>{" · "}
+            <Link href="/workbench/virtual-silicon" className={linkClass}>Aethel Virtual Silicon</Link>
+          </p>
+        </header>
+
+        <AgentRuntimeSection />
+
+        <LicensingNotice />
+
+        <footer className="text-xs text-zinc-500">
+          Boundaries: software simulation only · not a physical chip · power needs real board · acquisition gate LOCKED (0 of 5) · 4D-SCP STUB, not called · no PHI · no clinical claims · Level 4 plant unmodified · not a customer-facing agent product.
+        </footer>
+      </main>
+    </div>
+  );
+}

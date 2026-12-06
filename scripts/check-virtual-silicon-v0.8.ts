@@ -2,6 +2,7 @@
  * TEST ONLY. Virtual Silicon V0.8 Level 2 supercluster.
  * Run: npm run check:virtual-silicon-v0.8
  */
+import { AR1_PATHS } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -366,6 +367,7 @@ const allow = new Set([
   "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts",
   "src/components/capability/VirtualSiliconV14Section.tsx",
 ]);
+for (const rel of AR1_PATHS) allow.add(rel); // AR-1 files (Agent Runtime milestone, after V1.4)
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.8 files and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
 const frozen = [...changed].filter((rel) => (

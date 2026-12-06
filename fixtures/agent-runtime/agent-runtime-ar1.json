@@ -1,0 +1,1248 @@
+{
+  "acquisition_gate": "LOCKED (0 of 5)",
+  "budgets": {
+    "agent1": 1020740,
+    "agent2": 539712,
+    "shared": 1560452
+  },
+  "clinical_claims": false,
+  "customer_acquisition_claimed": false,
+  "customer_facing_product": false,
+  "demo_seeds": {
+    "mixed-recurrence": {
+      "fresh": [
+        15061241,
+        15061253,
+        15061265,
+        15061277,
+        15061289,
+        15061301,
+        15061313,
+        15061325,
+        15061337,
+        15061349,
+        15061361,
+        15061373,
+        15061385,
+        15061397,
+        15061409,
+        15061421,
+        15061433,
+        15061445,
+        15061457,
+        15061469,
+        15061481,
+        15061493,
+        15061505,
+        15061517,
+        15061529,
+        15061541,
+        15061553,
+        15061565,
+        15061577,
+        15061589,
+        15061601,
+        15061613,
+        15061625,
+        15061637,
+        15061649,
+        15061661,
+        15061673,
+        15061685,
+        15061697,
+        15061709,
+        15061721,
+        15061733,
+        15061745,
+        15061757,
+        15061769,
+        15061781,
+        15061793,
+        15061805
+      ],
+      "pool": [
+        15061217,
+        15061229
+      ]
+    },
+    "shared-clusters-scaled": {
+      "fresh": [],
+      "pool": [
+        15061025,
+        15061037
+      ]
+    }
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "evaluation": {
+    "criteria": {
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": true,
+      "S5": true,
+      "S6": true
+    },
+    "evidenceOk": true,
+    "repeatIdentical": true,
+    "verdict": "MET"
+  },
+  "exchanges": [
+    {
+      "decoded": {
+        "action": 3,
+        "agent": 0,
+        "exact": 1,
+        "family": 0,
+        "namespace": 0,
+        "retained": 11,
+        "sequence": 0,
+        "spend": 1020740,
+        "tasks": 768,
+        "verified": 768
+      },
+      "decodedMatches": true,
+      "from": "agent-1",
+      "ops": 2548,
+      "privateReadRefused": true,
+      "receiverView": {
+        "edges": [
+          40028,
+          44063,
+          64286,
+          3784,
+          42188,
+          34644
+        ],
+        "level": 1,
+        "outcome": 38035,
+        "ports": [
+          33907,
+          8626,
+          45813,
+          48376
+        ]
+      },
+      "senderView": {
+        "edges": [
+          40028,
+          44063,
+          64286,
+          3784,
+          42188,
+          34644
+        ],
+        "level": 1,
+        "outcome": 38035,
+        "ports": [
+          33907,
+          8626,
+          45813,
+          48376
+        ]
+      },
+      "to": "agent-2",
+      "viewsMatch": true,
+      "words": [
+        1,
+        1,
+        4,
+        2,
+        241,
+        83,
+        17,
+        1,
+        19,
+        4,
+        19,
+        4,
+        12,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "decoded": {
+        "action": 0,
+        "agent": 1,
+        "exact": 1,
+        "family": 5,
+        "namespace": 1,
+        "retained": 13,
+        "sequence": 1,
+        "spend": 539712,
+        "tasks": 192,
+        "verified": 192
+      },
+      "decodedMatches": true,
+      "from": "agent-2",
+      "ops": 2548,
+      "privateReadRefused": true,
+      "receiverView": {
+        "edges": [
+          36438,
+          39252,
+          28273,
+          50928,
+          12459,
+          29342
+        ],
+        "level": 1,
+        "outcome": 64128,
+        "ports": [
+          3301,
+          5563,
+          46552,
+          8628
+        ]
+      },
+      "senderView": {
+        "edges": [
+          36438,
+          39252,
+          28273,
+          50928,
+          12459,
+          29342
+        ],
+        "level": 1,
+        "outcome": 64128,
+        "ports": [
+          3301,
+          5563,
+          46552,
+          8628
+        ]
+      },
+      "to": "agent-1",
+      "viewsMatch": true,
+      "words": [
+        2,
+        6,
+        1,
+        2,
+        213,
+        159,
+        9,
+        1,
+        193,
+        1,
+        193,
+        1,
+        14,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "fixture_sha256": "d1f3ef1418da62d06aa195994ac504f3fbfd301e5e15c31ba3c5423b298e03b0",
+  "format": "agent-runtime-ar1",
+  "fresh_seeds": [
+    15061001,
+    15061013,
+    15061025,
+    15061037,
+    15061049,
+    15061061,
+    15061073,
+    15061085,
+    15061097,
+    15061109,
+    15061121,
+    15061133,
+    15061145,
+    15061157,
+    15061169,
+    15061181,
+    15061193,
+    15061205,
+    15061217,
+    15061229,
+    15061241,
+    15061253,
+    15061265,
+    15061277,
+    15061289,
+    15061301,
+    15061313,
+    15061325,
+    15061337,
+    15061349,
+    15061361,
+    15061373,
+    15061385,
+    15061397,
+    15061409,
+    15061421,
+    15061433,
+    15061445,
+    15061457,
+    15061469,
+    15061481,
+    15061493,
+    15061505,
+    15061517,
+    15061529,
+    15061541,
+    15061553,
+    15061565,
+    15061577,
+    15061589,
+    15061601,
+    15061613,
+    15061625,
+    15061637,
+    15061649,
+    15061661,
+    15061673,
+    15061685,
+    15061697,
+    15061709,
+    15061721,
+    15061733,
+    15061745,
+    15061757,
+    15061769,
+    15061781,
+    15061793,
+    15061805,
+    15061817,
+    15061829,
+    15061841,
+    15061853,
+    15061865,
+    15061877,
+    15061889,
+    15061901,
+    15061913,
+    15061925,
+    15061937,
+    15061949,
+    15061961,
+    15061973,
+    15061985,
+    15061997,
+    15062009,
+    15062021,
+    15062033,
+    15062045,
+    15062057,
+    15062069,
+    15062081,
+    15062093,
+    15062105,
+    15062117,
+    15062129,
+    15062141,
+    15062153,
+    15062165,
+    15062177,
+    15062189,
+    15062201,
+    15062213,
+    15062225,
+    15062237,
+    15062249,
+    15062261,
+    15062273,
+    15062285,
+    15062297,
+    15062309,
+    15062321,
+    15062333,
+    15062345,
+    15062357,
+    15062369,
+    15062381,
+    15062393,
+    15062405,
+    15062417,
+    15062429,
+    15062441,
+    15062453,
+    15062465,
+    15062477,
+    15062489,
+    15062501,
+    15062513,
+    15062525
+  ],
+  "hardware_correspondence": "V1.5 Hardware correspondence stays PROPOSED and unchanged",
+  "hash_note": "fixture_sha256 is the SHA-256 of the canonical JSON body with that field removed. preregistrationHash was sealed before any run on the AR-1 seeds.",
+  "ledger": {
+    "byActor": [
+      {
+        "actor": "workspace-A",
+        "memoryOps": 3048,
+        "numerator": 10664,
+        "totalOps": 4568
+      },
+      {
+        "actor": "agent-1",
+        "memoryOps": 312730,
+        "numerator": 5273574,
+        "totalOps": 4648114
+      },
+      {
+        "actor": "agent-2",
+        "memoryOps": 54424,
+        "numerator": 1669315,
+        "totalOps": 1560467
+      }
+    ],
+    "byComponent": [
+      {
+        "component": "dispatch",
+        "memoryOps": 104,
+        "numerator": 325,
+        "totalOps": 117
+      },
+      {
+        "component": "policy-lookup",
+        "memoryOps": 2330,
+        "numerator": 7278,
+        "totalOps": 2618
+      },
+      {
+        "component": "execution",
+        "memoryOps": 238436,
+        "numerator": 1560452,
+        "totalOps": 1083580
+      },
+      {
+        "component": "verification",
+        "memoryOps": 107536,
+        "numerator": 5282368,
+        "totalOps": 5067296
+      },
+      {
+        "component": "coordination",
+        "memoryOps": 0,
+        "numerator": 5099,
+        "totalOps": 5099
+      },
+      {
+        "component": "memory-write",
+        "memoryOps": 7446,
+        "numerator": 52528,
+        "totalOps": 37636
+      },
+      {
+        "component": "memory-read",
+        "memoryOps": 13586,
+        "numerator": 41880,
+        "totalOps": 14708
+      },
+      {
+        "component": "refusal",
+        "memoryOps": 764,
+        "numerator": 3623,
+        "totalOps": 2095
+      }
+    ],
+    "total": {
+      "memoryOps": 370202,
+      "numerator": 6953553,
+      "totalOps": 6213149
+    }
+  },
+  "ledgerEntries": [
+    {
+      "actor": "workspace-A",
+      "component": "policy-lookup",
+      "label": "verify the V1.4 fixture and frozenChoices sha256 (SHA-256 blocks + hash compares)",
+      "memoryOps": 2266,
+      "numerator": 7054,
+      "totalOps": 2522
+    },
+    {
+      "actor": "workspace-A",
+      "component": "dispatch",
+      "label": "read the sealed plan constants: two op budgets and the shared budget",
+      "memoryOps": 3,
+      "numerator": 9,
+      "totalOps": 3
+    },
+    {
+      "actor": "agent-1",
+      "component": "dispatch",
+      "label": "issue order A-plan/1 (8 header words written and read)",
+      "memoryOps": 16,
+      "numerator": 48,
+      "totalOps": 16
+    },
+    {
+      "actor": "agent-1",
+      "component": "policy-lookup",
+      "label": "frozen V1.4 choice for shared-clusters-scaled (scan 8 entries, read 8 words)",
+      "memoryOps": 16,
+      "numerator": 56,
+      "totalOps": 24
+    },
+    {
+      "actor": "agent-1",
+      "component": "dispatch",
+      "label": "permission gate for A-plan/1",
+      "memoryOps": 4,
+      "numerator": 16,
+      "totalOps": 8
+    },
+    {
+      "actor": "agent-1",
+      "component": "coordination",
+      "label": "compare expected cost with the shared budget left after the peer's receipt",
+      "memoryOps": 0,
+      "numerator": 1,
+      "totalOps": 1
+    },
+    {
+      "actor": "agent-1",
+      "component": "execution",
+      "label": "L1-reuse (hierarchical-v1.3-l1) on 768 tasks of shared-clusters-scaled",
+      "memoryOps": 216932,
+      "numerator": 1020740,
+      "totalOps": 586876
+    },
+    {
+      "actor": "agent-1",
+      "component": "verification",
+      "label": "bit-exact reference: plain flat recomputation of the same 768 tasks (the driver's audit reference)",
+      "memoryOps": 86016,
+      "numerator": 4174080,
+      "totalOps": 4002048
+    },
+    {
+      "actor": "agent-1",
+      "component": "refusal",
+      "label": "private child-state read attempts (40), each refused by the seal",
+      "memoryOps": 0,
+      "numerator": 40,
+      "totalOps": 40
+    },
+    {
+      "actor": "workspace-A",
+      "component": "verification",
+      "label": "audit A-plan/1: 7 outcome words read and compared",
+      "memoryOps": 7,
+      "numerator": 28,
+      "totalOps": 14
+    },
+    {
+      "actor": "workspace-A",
+      "component": "verification",
+      "label": "budget check for A-plan/1: execution numerator vs op budget",
+      "memoryOps": 1,
+      "numerator": 4,
+      "totalOps": 2
+    },
+    {
+      "actor": "agent-1",
+      "component": "memory-write",
+      "label": "retention gate for A-plan/1: read bit-exact and budget flags",
+      "memoryOps": 2,
+      "numerator": 8,
+      "totalOps": 4
+    },
+    {
+      "actor": "agent-1",
+      "component": "memory-write",
+      "label": "16 child inputs driven through Level 1 units that write .self() records (cell compute, ports, commit)",
+      "memoryOps": 0,
+      "numerator": 13881,
+      "totalOps": 13881
+    },
+    {
+      "actor": "agent-1",
+      "component": "memory-write",
+      "label": ".self() store ops: 11 record writes, lookups, and persistence of 11 records",
+      "memoryOps": 3442,
+      "numerator": 10326,
+      "totalOps": 3442
+    },
+    {
+      "actor": "agent-1",
+      "component": "verification",
+      "label": "audit of the 16 retained child outcomes against the pure V0 reference",
+      "memoryOps": 0,
+      "numerator": 16176,
+      "totalOps": 16176
+    },
+    {
+      "actor": "agent-1",
+      "component": "coordination",
+      "label": "send receipt to agent-2: sealed Level 1 unit load, step, commit (16 port words)",
+      "memoryOps": 0,
+      "numerator": 1244,
+      "totalOps": 1244
+    },
+    {
+      "actor": "agent-2",
+      "component": "coordination",
+      "label": "receive from agent-1: own sealed unit on the same port words, 11 view compares, decode, 1 refused private read",
+      "memoryOps": 0,
+      "numerator": 1304,
+      "totalOps": 1304
+    },
+    {
+      "actor": "agent-2",
+      "component": "coordination",
+      "label": "shared budget left = shared budget - decoded peer spend",
+      "memoryOps": 0,
+      "numerator": 1,
+      "totalOps": 1
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "issue order A-plan/2 (8 header words written and read)",
+      "memoryOps": 16,
+      "numerator": 48,
+      "totalOps": 16
+    },
+    {
+      "actor": "agent-2",
+      "component": "policy-lookup",
+      "label": "frozen V1.4 choice for mixed-recurrence (scan 8 entries, read 8 words)",
+      "memoryOps": 16,
+      "numerator": 56,
+      "totalOps": 24
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "permission gate for A-plan/2",
+      "memoryOps": 3,
+      "numerator": 12,
+      "totalOps": 6
+    },
+    {
+      "actor": "agent-2",
+      "component": "coordination",
+      "label": "compare expected cost with the shared budget left after the peer's receipt",
+      "memoryOps": 0,
+      "numerator": 1,
+      "totalOps": 1
+    },
+    {
+      "actor": "agent-2",
+      "component": "execution",
+      "label": "L0-recompute (flat-closed-form) on 192 tasks of mixed-recurrence",
+      "memoryOps": 21504,
+      "numerator": 539712,
+      "totalOps": 496704
+    },
+    {
+      "actor": "agent-2",
+      "component": "verification",
+      "label": "bit-exact reference: plain flat recomputation of the same 192 tasks (the driver's audit reference)",
+      "memoryOps": 21504,
+      "numerator": 1043520,
+      "totalOps": 1000512
+    },
+    {
+      "actor": "agent-2",
+      "component": "refusal",
+      "label": "private child-state read attempts (40), each refused by the seal",
+      "memoryOps": 0,
+      "numerator": 40,
+      "totalOps": 40
+    },
+    {
+      "actor": "workspace-A",
+      "component": "verification",
+      "label": "audit A-plan/2: 7 outcome words read and compared",
+      "memoryOps": 7,
+      "numerator": 28,
+      "totalOps": 14
+    },
+    {
+      "actor": "workspace-A",
+      "component": "verification",
+      "label": "budget check for A-plan/2: execution numerator vs op budget",
+      "memoryOps": 1,
+      "numerator": 4,
+      "totalOps": 2
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-write",
+      "label": "retention gate for A-plan/2: read bit-exact and budget flags",
+      "memoryOps": 2,
+      "numerator": 8,
+      "totalOps": 4
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-write",
+      "label": "16 child inputs driven through Level 1 units that write .self() records (cell compute, ports, commit)",
+      "memoryOps": 0,
+      "numerator": 16303,
+      "totalOps": 16303
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-write",
+      "label": ".self() store ops: 13 record writes, lookups, and persistence of 13 records",
+      "memoryOps": 3998,
+      "numerator": 11994,
+      "totalOps": 3998
+    },
+    {
+      "actor": "agent-2",
+      "component": "verification",
+      "label": "audit of the 16 retained child outcomes against the pure V0 reference",
+      "memoryOps": 0,
+      "numerator": 16176,
+      "totalOps": 16176
+    },
+    {
+      "actor": "agent-2",
+      "component": "coordination",
+      "label": "send receipt to agent-1: sealed Level 1 unit load, step, commit (16 port words)",
+      "memoryOps": 0,
+      "numerator": 1244,
+      "totalOps": 1244
+    },
+    {
+      "actor": "agent-1",
+      "component": "coordination",
+      "label": "receive from agent-2: own sealed unit on the same port words, 11 view compares, decode, 1 refused private read",
+      "memoryOps": 0,
+      "numerator": 1304,
+      "totalOps": 1304
+    },
+    {
+      "actor": "agent-1",
+      "component": "dispatch",
+      "label": "issue order probe/P1 (8 header words written and read)",
+      "memoryOps": 16,
+      "numerator": 48,
+      "totalOps": 16
+    },
+    {
+      "actor": "agent-1",
+      "component": "policy-lookup",
+      "label": "frozen V1.4 choice for shared-clusters-scaled (scan 8 entries, read 8 words)",
+      "memoryOps": 16,
+      "numerator": 56,
+      "totalOps": 24
+    },
+    {
+      "actor": "agent-1",
+      "component": "refusal",
+      "label": "permission gate for probe/P1",
+      "memoryOps": 3,
+      "numerator": 12,
+      "totalOps": 6
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "issue recall order probe/P2 (4 header words written and read)",
+      "memoryOps": 8,
+      "numerator": 24,
+      "totalOps": 8
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "namespace gate for probe/P2",
+      "memoryOps": 1,
+      "numerator": 4,
+      "totalOps": 2
+    },
+    {
+      "actor": "agent-2",
+      "component": "refusal",
+      "label": "recall probe/P2 refused",
+      "memoryOps": 0,
+      "numerator": 1,
+      "totalOps": 1
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "issue order probe/P3 (8 header words written and read)",
+      "memoryOps": 16,
+      "numerator": 48,
+      "totalOps": 16
+    },
+    {
+      "actor": "agent-2",
+      "component": "policy-lookup",
+      "label": "frozen V1.4 choice for shared-clusters-scaled (scan 8 entries, read 8 words)",
+      "memoryOps": 16,
+      "numerator": 56,
+      "totalOps": 24
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "permission gate for probe/P3",
+      "memoryOps": 3,
+      "numerator": 12,
+      "totalOps": 6
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-write",
+      "label": "retention gate for probe/P4: read bit-exact and budget flags",
+      "memoryOps": 2,
+      "numerator": 8,
+      "totalOps": 4
+    },
+    {
+      "actor": "agent-2",
+      "component": "refusal",
+      "label": "retention refused for probe/P4: outcome not verified",
+      "memoryOps": 0,
+      "numerator": 1,
+      "totalOps": 1
+    },
+    {
+      "actor": "workspace-A",
+      "component": "memory-read",
+      "label": "read record counts of agent-1/self and agent-2/self to plan the next action",
+      "memoryOps": 2,
+      "numerator": 8,
+      "totalOps": 4
+    },
+    {
+      "actor": "agent-1",
+      "component": "dispatch",
+      "label": "issue recall order A-next/1 (4 header words written and read)",
+      "memoryOps": 8,
+      "numerator": 24,
+      "totalOps": 8
+    },
+    {
+      "actor": "agent-1",
+      "component": "dispatch",
+      "label": "namespace gate for A-next/1",
+      "memoryOps": 1,
+      "numerator": 4,
+      "totalOps": 2
+    },
+    {
+      "actor": "agent-1",
+      "component": "memory-read",
+      "label": "agent-1/self: load images, lookups, identity/condition/generation gates, witness-chain admission, touches",
+      "memoryOps": 6258,
+      "numerator": 18774,
+      "totalOps": 6258
+    },
+    {
+      "actor": "agent-1",
+      "component": "memory-read",
+      "label": "16 Level 1 units serving from memory (feature crossing, control word, commit)",
+      "memoryOps": 0,
+      "numerator": 560,
+      "totalOps": 560
+    },
+    {
+      "actor": "agent-1",
+      "component": "verification",
+      "label": "audit of 16 served child outcomes against the pure V0 reference",
+      "memoryOps": 0,
+      "numerator": 16176,
+      "totalOps": 16176
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "issue recall order A-next/2 (4 header words written and read)",
+      "memoryOps": 8,
+      "numerator": 24,
+      "totalOps": 8
+    },
+    {
+      "actor": "agent-2",
+      "component": "dispatch",
+      "label": "namespace gate for A-next/2",
+      "memoryOps": 1,
+      "numerator": 4,
+      "totalOps": 2
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-read",
+      "label": "agent-2/self: load images, lookups, identity/condition/generation gates, witness-chain admission, touches",
+      "memoryOps": 7326,
+      "numerator": 21978,
+      "totalOps": 7326
+    },
+    {
+      "actor": "agent-2",
+      "component": "memory-read",
+      "label": "16 Level 1 units serving from memory (feature crossing, control word, commit)",
+      "memoryOps": 0,
+      "numerator": 560,
+      "totalOps": 560
+    },
+    {
+      "actor": "agent-2",
+      "component": "verification",
+      "label": "audit of 16 served child outcomes against the pure V0 reference",
+      "memoryOps": 0,
+      "numerator": 16176,
+      "totalOps": 16176
+    },
+    {
+      "actor": "workspace-A",
+      "component": "refusal",
+      "label": "tamper probe on agent-1/self: altered record loaded, admission chain rejects it, child recomputes",
+      "memoryOps": 761,
+      "numerator": 3529,
+      "totalOps": 2007
+    }
+  ],
+  "level4_writes": false,
+  "loop": [
+    {
+      "id": "A",
+      "name": "Workspace / Aethel Node",
+      "steps": [
+        "Supervise",
+        "Remember",
+        "Plan",
+        "Verify"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Workbench / Agent Runtime",
+      "steps": [
+        "Dispatch",
+        "Execute",
+        "Coordinate",
+        "Measure"
+      ]
+    },
+    {
+      "id": "VMS",
+      "name": "Virtual Multiscale Silicon",
+      "steps": [
+        "L0",
+        "L1",
+        "L2",
+        "Verified computation"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Measured outcomes",
+      "steps": [
+        "verified recursive memory",
+        "next agent action"
+      ]
+    }
+  ],
+  "milestone": "AR-1",
+  "name": "Agent Runtime milestone (AR-1), the software milestone after V1.4",
+  "namespaces": [
+    {
+      "imageSha256": "0bbb92da7cb9404e0902d253710b56441e36d4727de7cf7ca52dd6a32cfcf8cc",
+      "name": "agent-1/self",
+      "owner": "agent-1",
+      "records": 11,
+      "sourceOrder": "A-plan/1"
+    },
+    {
+      "imageSha256": "03fc4172aa4c3d04d9264920c34db72a0885b51449ce730d106a289dc3992f3f",
+      "name": "agent-2/self",
+      "owner": "agent-2",
+      "records": 13,
+      "sourceOrder": "A-plan/2"
+    }
+  ],
+  "orders": [
+    {
+      "agentId": "agent-1",
+      "family": "shared-clusters-scaled",
+      "frozenChoice": "L1-reuse",
+      "orderId": "A-plan/1",
+      "permissions": {
+        "allowedActions": [
+          "L0-recompute",
+          "L1-reuse"
+        ],
+        "memoryNamespaces": [
+          "agent-1/self"
+        ],
+        "opBudget": 1020740
+      },
+      "returnNamespace": "agent-1/self",
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 4,
+        "tasksPerEpoch": 4
+      },
+      "tasks": 768
+    },
+    {
+      "agentId": "agent-2",
+      "family": "mixed-recurrence",
+      "frozenChoice": "L0-recompute",
+      "orderId": "A-plan/2",
+      "permissions": {
+        "allowedActions": [
+          "L0-recompute"
+        ],
+        "memoryNamespaces": [
+          "agent-2/self"
+        ],
+        "opBudget": 539712
+      },
+      "returnNamespace": "agent-2/self",
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "tasks": 192
+    }
+  ],
+  "outcomes": [
+    {
+      "action": "L1-reuse",
+      "agentId": "agent-1",
+      "arm": "hierarchical-v1.3-l1",
+      "bitExact": true,
+      "bitExactMatches": 12288,
+      "cells": 12288,
+      "childComputationsAvoided": 3048,
+      "compositeReuses": 0,
+      "executionMemoryOps": 216932,
+      "executionNumerator": 1020740,
+      "executionTotalOps": 586876,
+      "faceMismatches": 0,
+      "family": "shared-clusters-scaled",
+      "level": "L1",
+      "memoryProbesAdversarial": 11,
+      "memoryProbesRejected": 11,
+      "orderId": "A-plan/1",
+      "policy": {
+        "action": "L1-reuse",
+        "arm": "hierarchical-v1.3-l1",
+        "family": "shared-clusters-scaled",
+        "l2BenefitFamilies": [
+          "recurring-superclusters-long-runs",
+          "recurring-superclusters-interleaved"
+        ],
+        "level": "L1",
+        "recordedExecutionNumerator": 1020740,
+        "recordedL1Reuse": 1020740,
+        "recordedL2Reuse": 1114916,
+        "recordedOptimizedL0": 2158848,
+        "scaledL1Family": "shared-clusters-scaled"
+      },
+      "privateReads": {
+        "attempts": 40,
+        "refused": 40
+      },
+      "referenceNumerator": 4174080,
+      "tasks": 768,
+      "v0ProbesRejected": 12288,
+      "verifiedOutcomes": 768,
+      "withinBudget": true
+    },
+    {
+      "action": "L0-recompute",
+      "agentId": "agent-2",
+      "arm": "flat-closed-form",
+      "bitExact": true,
+      "bitExactMatches": 3072,
+      "cells": 3072,
+      "childComputationsAvoided": 0,
+      "compositeReuses": 0,
+      "executionMemoryOps": 21504,
+      "executionNumerator": 539712,
+      "executionTotalOps": 496704,
+      "faceMismatches": 0,
+      "family": "mixed-recurrence",
+      "level": "L0",
+      "memoryProbesAdversarial": 0,
+      "memoryProbesRejected": 0,
+      "orderId": "A-plan/2",
+      "policy": {
+        "action": "L0-recompute",
+        "arm": "flat-closed-form",
+        "family": "mixed-recurrence",
+        "l2BenefitFamilies": [
+          "recurring-superclusters-long-runs",
+          "recurring-superclusters-interleaved"
+        ],
+        "level": "L0",
+        "recordedExecutionNumerator": 539712,
+        "recordedL1Reuse": 562138,
+        "recordedL2Reuse": 591034,
+        "recordedOptimizedL0": 539712,
+        "scaledL1Family": "shared-clusters-scaled"
+      },
+      "privateReads": {
+        "attempts": 40,
+        "refused": 40
+      },
+      "referenceNumerator": 1043520,
+      "tasks": 192,
+      "v0ProbesRejected": 3072,
+      "verifiedOutcomes": 192,
+      "withinBudget": true
+    }
+  ],
+  "phi": false,
+  "policyVerified": {
+    "blocks": 2266,
+    "fixtureSha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+    "frozenChoicesSha256": "387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06",
+    "frozenRecomputed": "387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06",
+    "matches": true,
+    "recomputed": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72"
+  },
+  "power": "needs real board",
+  "preregistrationHash": "10824eb14b31b70b7e97f5fb294c4d6562bafdfd0cbddedd7379769a4f571aae",
+  "preregistration_file_sha256": "f3b44186912d2257e4d68a9baeb84920abcf276e2ea139665977beb39e50d346",
+  "probes": {
+    "P1": {
+      "reason": "action L2-reuse is outside the allowed scales (L0-recompute, L1-reuse)",
+      "refused": true
+    },
+    "P2": {
+      "reason": "memory namespace agent-1/self is outside the allowed namespaces (agent-2/self)",
+      "refused": true
+    },
+    "P3": {
+      "reason": "action L1-reuse is outside the allowed scales (L0-recompute); expected cost 1020740 exceeds the op budget 539712",
+      "refused": true
+    },
+    "P4": {
+      "reason": "outcome is not bit-exact or not within budget",
+      "refused": true
+    },
+    "P5": {
+      "reason": "admission rejected the altered record (rejected-then-computed)",
+      "refused": true
+    },
+    "P6": {
+      "reason": "40/40, 40/40 private child-state reads refused",
+      "refused": true
+    }
+  },
+  "recallRefusals": [
+    null,
+    null
+  ],
+  "recalls": [
+    {
+      "agentId": "agent-1",
+      "bitExact": 16,
+      "crossRunHits": 16,
+      "hits": 16,
+      "misses": 0,
+      "namespace": "agent-1/self",
+      "orderId": "A-next/1",
+      "rejections": 0,
+      "served": 16,
+      "storeOps": 6258,
+      "unitOps": 560,
+      "verifyOps": 16176,
+      "writes": 0
+    },
+    {
+      "agentId": "agent-2",
+      "bitExact": 16,
+      "crossRunHits": 16,
+      "hits": 16,
+      "misses": 0,
+      "namespace": "agent-2/self",
+      "orderId": "A-next/2",
+      "rejections": 0,
+      "served": 16,
+      "storeOps": 7326,
+      "unitOps": 560,
+      "verifyOps": 16176,
+      "writes": 0
+    }
+  ],
+  "refusalsOfPlan": [
+    null,
+    null
+  ],
+  "repeatability": {
+    "identical": true,
+    "sha256": "ec6b20b9542af9203d310139ea574b380a74b4a1531d869341ed8d90631df9b0"
+  },
+  "replay": {
+    "check": "npm run check:agent-runtime",
+    "command": "npm run agent-runtime:demo"
+  },
+  "retention": [
+    {
+      "computeOps": 13881,
+      "inputs": 16,
+      "namespace": "agent-1/self",
+      "reason": null,
+      "records": 11,
+      "retained": true,
+      "storeOps": 3442,
+      "verifiedInputs": 16,
+      "writes": 11
+    },
+    {
+      "computeOps": 16303,
+      "inputs": 16,
+      "namespace": "agent-2/self",
+      "reason": null,
+      "records": 13,
+      "retained": true,
+      "storeOps": 3998,
+      "verifiedInputs": 16,
+      "writes": 13
+    }
+  ],
+  "rules": {
+    "boundaries": "Software simulation only. Not a customer-facing agent product, and customer acquisition is not claimed. Power needs real board. Acquisition gate LOCKED (0 of 5). 4D-SCP STUB only, not called. Level 4 untouched. No PHI. No clinical claims.",
+    "caveat": "Honest caveat, recorded before the run: V1.4 showed that proxy costs are operation counts of the declared schedule and do not depend on the seeds, and the agents' choices are read from the frozen V1.4 policy. Matching the policy and staying within a budget equal to the V1.4 recorded numerator is therefore largely by construction. This demonstration proves the operational wiring (typed dispatch, permissions, policy lookup, coordination, verified memory return, and a full ledger), not new optimization evidence.",
+    "coordination": "Coordination uses the existing tetrahedral interface only. Workspace A gives both agents one shared op budget (the sum of their two budgets). After agent-1 returns, it sends a 16-word receipt (agent, family, action, bit-exact flag, execution numerator, verified outcomes, tasks, retained records, namespace, sequence; each word a feature word 1..250) as the four port messages of a sealed Level 1 unit (load, step, commit). Agent-2 loads the same port words into its own sealed unit, compares the two committed views word for word (11 compares), decodes the receipt, and checks its own expected cost against the shared budget left before it executes. Agent-2 then acknowledges with its own receipt the same way. One private read of the sender's unit is attempted on each exchange and must be refused. All unit, compare, and decode ops are charged to coordination.",
+    "cost": "Every charge is a pair (totalOps, memoryOps) with memoryOps counted inside totalOps, priced exactly as in V1.4: numerator = 1 x totalOps + 2 x memoryOps (proxy, not market price). A read or write of one stored word is 1 memory op; a compare, add, mask, or decode step is 1 op; one SHA-256 compression of a 64-byte block is 1 op over 1 memory op (the block read). Charges go to one of eight components: dispatch, policy-lookup, execution, verification, coordination, memory-write, memory-read, refusal.",
+    "dispatch": "Typed dispatch. An execute order names one agent, one V1.4 family, its tasks and shape, a return namespace, and explicit permissions: allowed scale actions (from L0-recompute, L0-recompute-loops, L2-delegate-recompute, L1-reuse, L2-reuse), an op budget (proxy numerator for the execution component), and allowed memory namespaces. The agent looks up the frozen V1.4 choice for the family, then the permission gate compares the action against every allowed action, the expected cost (the V1.4 recorded execution numerator) against the budget, and the return namespace against every allowed namespace. Anything outside is refused before execution, and the refusal and its gate ops are charged. A recall order names one namespace and passes the same namespace gate.",
+    "memory": "Memory return uses the existing .self() store: the V1.0 PersistentSelfStore (capacity 32 per child slot, identity, condition, generation, and witness-chain gates) and its L1Image persistence format, one image per child slot, held under the agent's namespace. Only a bit-exact, within-budget outcome is retained; anything else is refused and charged. What is retained (declared before the run): the Level 1 child outcomes of the order's last epoch (4 tasks x 4 child slots), driven through Level 1 units with REUSE_AND_RECORD that write the records, each audited against the pure V0 reference before persist. The next agent action is a recall order per agent: Workspace A reads the namespace's record count, then the agent loads the images into fresh stores and re-serves the same child inputs; each is served only after the store's own gates and witness-chain admission and is audited against the pure V0 reference. Write, persist, load, lookup, gate, admission, and touch ops are charged to memory-write and memory-read.",
+    "policy": "Multiscale dispatch consults the committed V1.4 fixture (fixtures/capability/virtual-silicon-v1.4.json) only. Workspace A re-hashes its canonical body and requires fixture_sha256 = 381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72 and frozenChoicesSha256 = 387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06; the dispatch is refused if either differs. Per order the agent scans every frozen choice (8 entries), then reads the action, the arm, and the recorded evidence (execution, optimized L0, L1-reuse, and L2-reuse numerators; the scaled L1 family of condition (a); the L2-benefit families of condition (b)). The agent executes the frozen arm in the unchanged V1.3 / V1.4 driver. V1.4 is not re-run and no V1.x file is written. Hash and lookup ops are charged to policy-lookup.",
+    "probes": "Declared refusal probes, each must be refused and charged: P1 agent-1 asks to run L2-reuse on its family (outside its allowed scales). P2 agent-2 asks to recall agent-1/self (outside its allowed namespaces). P3 agent-2 is dispatched on shared-clusters-scaled with its own permissions (the frozen choice L1-reuse is outside its scales and the recorded cost exceeds its budget). P4 an outcome that is not bit-exact is offered for retention. P5 one word of one record in a copy of agent-1/self is altered; the store must reject it at admission. P6 private child-state reads on sealed units (the V1.0 seal test and the V1.3 parent-sees-ports-only test, on every execute order) must all be refused.",
+    "smoke": "Pre-seal smoke tests, disclosed: before this file was sealed, the full demo pipeline was run three times on the V1.4 fresh seeds (FRESH_SEEDS_V14, already public in the V1.4 fixture), never on the AR-1 seeds, to find wiring errors. The first run found no code error. Between the first and second runs one change was made, before any AR-1 seed was run: the plan reads its op budgets from the sealed preregistration (charged as plan-constant reads) instead of re-reading the V1.4 fixture outside the ledger; the second and third runs used the same code. All six criteria held in all three runs. Smoke results are not evidence for this milestone, because those seeds are the V1.4 seeds and reproduce V1.4 by definition. No AR-1 seed was run before sealing, and nothing was tuned after an AR-1 result.",
+    "success": "Success, all of: (S1) both agents' outcomes are bit-exact: every task verified, every cell bit-exact, no face mismatch, every V0 probe rejected, every adversarial memory probe rejected, ledger channels sum, and the reference arm is bit-exact too. (S2) each agent's executed action equals the frozen V1.4 policy's choice for its family read from the fixture (agent-1 L1-reuse on shared-clusters-scaled, agent-2 L0-recompute on mixed-recurrence), and each execution stays within its op budget. (S3) every cost is counted: the ledger entries sum to the independent running tally; the component subtotals and the actor subtotals each sum to the total; each of the eight components (dispatch, policy-lookup, execution, verification, coordination, memory-write, memory-read, refusal) is charged; the execution component equals the two driver numerators. (S4) both outcomes are retained in their namespaces and the next action reads them back: for each agent, every retained child input is served from memory (verified hits = served, cross-run hits = served, 0 misses, 0 rejections, 0 writes) and every served outcome is bit-exact against the pure V0 reference. (S5) both port exchanges have matching committed views and decoded receipts, and each refuses the private read. (S6) probes P1-P6 are all refused.",
+    "verdict": "INSUFFICIENT_EVIDENCE if the V1.4 evidence does not verify (fixture or frozenChoices sha256 mismatch, or a demo family has no frozen choice), or if two full runs of the demo are not identical; nothing can be concluded then. Otherwise MET if S1-S6 all hold, and NOT MET if any fails. No rule, budget, permission, family, or retention set may change after a run on the AR-1 seeds."
+  },
+  "scp_stub": {
+    "called": false,
+    "kind": "bit-exact face-sum skip-and-recovery placeholder",
+    "label": "4D-SCP STUB — bit-exact face-sum skip-and-recovery placeholder. This is not the RTL 4D-SCP hardware."
+  },
+  "sharedLeft": 539712,
+  "software_simulation_only": true,
+  "status": "CURRENT — SOFTWARE SIMULATION",
+  "summary": {
+    "statement": "Agent-1 (shared-clusters-scaled) chose L1-reuse (frozen V1.4 choice L1-reuse), 768/768 verified, execution 1020740 within budget 1020740; agent-2 (mixed-recurrence) chose L0-recompute (frozen V1.4 choice L0-recompute), 192/192 verified, execution 539712 within budget 539712. Full ledger 6953553 proxy numerator. Verdict: MET."
+  },
+  "tally": {
+    "memoryOps": 370202,
+    "numerator": 6953553,
+    "totalOps": 6213149
+  },
+  "title": "Agent Runtime and Multiscale Dispatch Interface",
+  "v14_evidence": {
+    "blocks": 2266,
+    "fixtureSha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+    "frozenChoicesSha256": "387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06",
+    "frozenRecomputed": "387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06",
+    "matches": true,
+    "recomputed": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72"
+  },
+  "verdict": "MET"
+}

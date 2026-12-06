@@ -1,0 +1,329 @@
+{
+  "agents": [
+    {
+      "expected_action": "L1-reuse",
+      "family": "shared-clusters-scaled",
+      "id": "agent-1",
+      "op_budget_source": "the V1.4 recorded execution numerator of the frozen choice for this family",
+      "permissions": {
+        "allowed_actions": [
+          "L0-recompute",
+          "L1-reuse"
+        ],
+        "memory_namespaces": [
+          "agent-1/self"
+        ],
+        "op_budget": 1020740
+      },
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          15061025,
+          15061037
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 4,
+        "tasksPerEpoch": 4
+      }
+    },
+    {
+      "expected_action": "L0-recompute",
+      "family": "mixed-recurrence",
+      "id": "agent-2",
+      "op_budget_source": "the V1.4 recorded execution numerator of the frozen choice for this family",
+      "permissions": {
+        "allowed_actions": [
+          "L0-recompute"
+        ],
+        "memory_namespaces": [
+          "agent-2/self"
+        ],
+        "op_budget": 539712
+      },
+      "seeds": {
+        "fresh": [
+          15061241,
+          15061253,
+          15061265,
+          15061277,
+          15061289,
+          15061301,
+          15061313,
+          15061325,
+          15061337,
+          15061349,
+          15061361,
+          15061373,
+          15061385,
+          15061397,
+          15061409,
+          15061421,
+          15061433,
+          15061445,
+          15061457,
+          15061469,
+          15061481,
+          15061493,
+          15061505,
+          15061517,
+          15061529,
+          15061541,
+          15061553,
+          15061565,
+          15061577,
+          15061589,
+          15061601,
+          15061613,
+          15061625,
+          15061637,
+          15061649,
+          15061661,
+          15061673,
+          15061685,
+          15061697,
+          15061709,
+          15061721,
+          15061733,
+          15061745,
+          15061757,
+          15061769,
+          15061781,
+          15061793,
+          15061805
+        ],
+        "pool": [
+          15061217,
+          15061229
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      }
+    }
+  ],
+  "boundaries": "Software simulation only. Not a customer-facing agent product, and customer acquisition is not claimed. Power needs real board. Acquisition gate LOCKED (0 of 5). 4D-SCP STUB only, not called. Level 4 untouched. No PHI. No clinical claims.",
+  "caveat": "Honest caveat, recorded before the run: V1.4 showed that proxy costs are operation counts of the declared schedule and do not depend on the seeds, and the agents' choices are read from the frozen V1.4 policy. Matching the policy and staying within a budget equal to the V1.4 recorded numerator is therefore largely by construction. This demonstration proves the operational wiring (typed dispatch, permissions, policy lookup, coordination, verified memory return, and a full ledger), not new optimization evidence.",
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "format": "agent-runtime-ar1-preregistration",
+  "fresh_seeds": [
+    15061001,
+    15061013,
+    15061025,
+    15061037,
+    15061049,
+    15061061,
+    15061073,
+    15061085,
+    15061097,
+    15061109,
+    15061121,
+    15061133,
+    15061145,
+    15061157,
+    15061169,
+    15061181,
+    15061193,
+    15061205,
+    15061217,
+    15061229,
+    15061241,
+    15061253,
+    15061265,
+    15061277,
+    15061289,
+    15061301,
+    15061313,
+    15061325,
+    15061337,
+    15061349,
+    15061361,
+    15061373,
+    15061385,
+    15061397,
+    15061409,
+    15061421,
+    15061433,
+    15061445,
+    15061457,
+    15061469,
+    15061481,
+    15061493,
+    15061505,
+    15061517,
+    15061529,
+    15061541,
+    15061553,
+    15061565,
+    15061577,
+    15061589,
+    15061601,
+    15061613,
+    15061625,
+    15061637,
+    15061649,
+    15061661,
+    15061673,
+    15061685,
+    15061697,
+    15061709,
+    15061721,
+    15061733,
+    15061745,
+    15061757,
+    15061769,
+    15061781,
+    15061793,
+    15061805,
+    15061817,
+    15061829,
+    15061841,
+    15061853,
+    15061865,
+    15061877,
+    15061889,
+    15061901,
+    15061913,
+    15061925,
+    15061937,
+    15061949,
+    15061961,
+    15061973,
+    15061985,
+    15061997,
+    15062009,
+    15062021,
+    15062033,
+    15062045,
+    15062057,
+    15062069,
+    15062081,
+    15062093,
+    15062105,
+    15062117,
+    15062129,
+    15062141,
+    15062153,
+    15062165,
+    15062177,
+    15062189,
+    15062201,
+    15062213,
+    15062225,
+    15062237,
+    15062249,
+    15062261,
+    15062273,
+    15062285,
+    15062297,
+    15062309,
+    15062321,
+    15062333,
+    15062345,
+    15062357,
+    15062369,
+    15062381,
+    15062393,
+    15062405,
+    15062417,
+    15062429,
+    15062441,
+    15062453,
+    15062465,
+    15062477,
+    15062489,
+    15062501,
+    15062513,
+    15062525
+  ],
+  "hardware_correspondence": "V1.5 Hardware correspondence stays PROPOSED and unchanged",
+  "ledger_components": [
+    "dispatch",
+    "policy-lookup",
+    "execution",
+    "verification",
+    "coordination",
+    "memory-write",
+    "memory-read",
+    "refusal"
+  ],
+  "loop": [
+    {
+      "id": "A",
+      "name": "Workspace / Aethel Node",
+      "steps": [
+        "Supervise",
+        "Remember",
+        "Plan",
+        "Verify"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Workbench / Agent Runtime",
+      "steps": [
+        "Dispatch",
+        "Execute",
+        "Coordinate",
+        "Measure"
+      ]
+    },
+    {
+      "id": "VMS",
+      "name": "Virtual Multiscale Silicon",
+      "steps": [
+        "L0",
+        "L1",
+        "L2",
+        "Verified computation"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Measured outcomes",
+      "steps": [
+        "verified recursive memory",
+        "next agent action"
+      ]
+    }
+  ],
+  "milestone": "AR-1",
+  "name": "Agent Runtime milestone (AR-1), the software milestone after V1.4",
+  "pre_seal_smoke_test": "Pre-seal smoke tests, disclosed: before this file was sealed, the full demo pipeline was run three times on the V1.4 fresh seeds (FRESH_SEEDS_V14, already public in the V1.4 fixture), never on the AR-1 seeds, to find wiring errors. The first run found no code error. Between the first and second runs one change was made, before any AR-1 seed was run: the plan reads its op budgets from the sealed preregistration (charged as plan-constant reads) instead of re-reading the V1.4 fixture outside the ledger; the second and third runs used the same code. All six criteria held in all three runs. Smoke results are not evidence for this milestone, because those seeds are the V1.4 seeds and reproduce V1.4 by definition. No AR-1 seed was run before sealing, and nothing was tuned after an AR-1 result.",
+  "preregistrationHash": "10824eb14b31b70b7e97f5fb294c4d6562bafdfd0cbddedd7379769a4f571aae",
+  "replay": {
+    "check": "npm run check:agent-runtime",
+    "command": "npm run agent-runtime:demo"
+  },
+  "results_of_this_milestone_forbidden_in_this_file": true,
+  "rules": {
+    "coordination": "Coordination uses the existing tetrahedral interface only. Workspace A gives both agents one shared op budget (the sum of their two budgets). After agent-1 returns, it sends a 16-word receipt (agent, family, action, bit-exact flag, execution numerator, verified outcomes, tasks, retained records, namespace, sequence; each word a feature word 1..250) as the four port messages of a sealed Level 1 unit (load, step, commit). Agent-2 loads the same port words into its own sealed unit, compares the two committed views word for word (11 compares), decodes the receipt, and checks its own expected cost against the shared budget left before it executes. Agent-2 then acknowledges with its own receipt the same way. One private read of the sender's unit is attempted on each exchange and must be refused. All unit, compare, and decode ops are charged to coordination.",
+    "cost": "Every charge is a pair (totalOps, memoryOps) with memoryOps counted inside totalOps, priced exactly as in V1.4: numerator = 1 x totalOps + 2 x memoryOps (proxy, not market price). A read or write of one stored word is 1 memory op; a compare, add, mask, or decode step is 1 op; one SHA-256 compression of a 64-byte block is 1 op over 1 memory op (the block read). Charges go to one of eight components: dispatch, policy-lookup, execution, verification, coordination, memory-write, memory-read, refusal.",
+    "dispatch": "Typed dispatch. An execute order names one agent, one V1.4 family, its tasks and shape, a return namespace, and explicit permissions: allowed scale actions (from L0-recompute, L0-recompute-loops, L2-delegate-recompute, L1-reuse, L2-reuse), an op budget (proxy numerator for the execution component), and allowed memory namespaces. The agent looks up the frozen V1.4 choice for the family, then the permission gate compares the action against every allowed action, the expected cost (the V1.4 recorded execution numerator) against the budget, and the return namespace against every allowed namespace. Anything outside is refused before execution, and the refusal and its gate ops are charged. A recall order names one namespace and passes the same namespace gate.",
+    "memory": "Memory return uses the existing .self() store: the V1.0 PersistentSelfStore (capacity 32 per child slot, identity, condition, generation, and witness-chain gates) and its L1Image persistence format, one image per child slot, held under the agent's namespace. Only a bit-exact, within-budget outcome is retained; anything else is refused and charged. What is retained (declared before the run): the Level 1 child outcomes of the order's last epoch (4 tasks x 4 child slots), driven through Level 1 units with REUSE_AND_RECORD that write the records, each audited against the pure V0 reference before persist. The next agent action is a recall order per agent: Workspace A reads the namespace's record count, then the agent loads the images into fresh stores and re-serves the same child inputs; each is served only after the store's own gates and witness-chain admission and is audited against the pure V0 reference. Write, persist, load, lookup, gate, admission, and touch ops are charged to memory-write and memory-read.",
+    "policy": "Multiscale dispatch consults the committed V1.4 fixture (fixtures/capability/virtual-silicon-v1.4.json) only. Workspace A re-hashes its canonical body and requires fixture_sha256 = 381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72 and frozenChoicesSha256 = 387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06; the dispatch is refused if either differs. Per order the agent scans every frozen choice (8 entries), then reads the action, the arm, and the recorded evidence (execution, optimized L0, L1-reuse, and L2-reuse numerators; the scaled L1 family of condition (a); the L2-benefit families of condition (b)). The agent executes the frozen arm in the unchanged V1.3 / V1.4 driver. V1.4 is not re-run and no V1.x file is written. Hash and lookup ops are charged to policy-lookup.",
+    "probes": "Declared refusal probes, each must be refused and charged: P1 agent-1 asks to run L2-reuse on its family (outside its allowed scales). P2 agent-2 asks to recall agent-1/self (outside its allowed namespaces). P3 agent-2 is dispatched on shared-clusters-scaled with its own permissions (the frozen choice L1-reuse is outside its scales and the recorded cost exceeds its budget). P4 an outcome that is not bit-exact is offered for retention. P5 one word of one record in a copy of agent-1/self is altered; the store must reject it at admission. P6 private child-state reads on sealed units (the V1.0 seal test and the V1.3 parent-sees-ports-only test, on every execute order) must all be refused.",
+    "success": "Success, all of: (S1) both agents' outcomes are bit-exact: every task verified, every cell bit-exact, no face mismatch, every V0 probe rejected, every adversarial memory probe rejected, ledger channels sum, and the reference arm is bit-exact too. (S2) each agent's executed action equals the frozen V1.4 policy's choice for its family read from the fixture (agent-1 L1-reuse on shared-clusters-scaled, agent-2 L0-recompute on mixed-recurrence), and each execution stays within its op budget. (S3) every cost is counted: the ledger entries sum to the independent running tally; the component subtotals and the actor subtotals each sum to the total; each of the eight components (dispatch, policy-lookup, execution, verification, coordination, memory-write, memory-read, refusal) is charged; the execution component equals the two driver numerators. (S4) both outcomes are retained in their namespaces and the next action reads them back: for each agent, every retained child input is served from memory (verified hits = served, cross-run hits = served, 0 misses, 0 rejections, 0 writes) and every served outcome is bit-exact against the pure V0 reference. (S5) both port exchanges have matching committed views and decoded receipts, and each refuses the private read. (S6) probes P1-P6 are all refused.",
+    "verdict": "INSUFFICIENT_EVIDENCE if the V1.4 evidence does not verify (fixture or frozenChoices sha256 mismatch, or a demo family has no frozen choice), or if two full runs of the demo are not identical; nothing can be concluded then. Otherwise MET if S1-S6 all hold, and NOT MET if any fails. No rule, budget, permission, family, or retention set may change after a run on the AR-1 seeds."
+  },
+  "seed_rule": "128 seeds, 15061001 + 12k for k = 0..127, passed to the unchanged V1.4 task builder; only the two demo families are run. Never used: seeds 9 and 13 and every number in every fixture and script of V0-V1.4; the check asserts it.",
+  "shared_budget": 1560452,
+  "status": "PREREGISTERED — SOFTWARE SIMULATION",
+  "title": "Agent Runtime and Multiscale Dispatch Interface",
+  "v14_evidence": {
+    "fixture_sha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+    "frozenChoicesSha256": "387943a7af732abf3cfeb3b770e0b0944e53b969fa4db84889cbbb03915f9e06",
+    "frozen_choices_for_demo": {
+      "mixed-recurrence": "L0-recompute",
+      "shared-clusters-scaled": "L1-reuse"
+    },
+    "path": "fixtures/capability/virtual-silicon-v1.4.json"
+  }
+}

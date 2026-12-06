@@ -6,6 +6,7 @@
  * verdict, and pins every diff-relative guard to the main commit the amendment was built on.
  * Run: npm run check:virtual-silicon-v1.3a
  */
+import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -227,6 +228,7 @@ const EDITED_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "
 const SHARED = ["package.json", "src/components/capability/VirtualSiliconV13Section.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"];
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", V13A_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const rel of AR1_PATHS) changed.delete(rel); // AR-1 files (Agent Runtime milestone, after V1.4) are checked by check:agent-runtime
 /** V1.4 files plus the page and roadmap V1.4 edits; checked by check:virtual-silicon-v1.4. */
 const V14_FILES = ["fixtures/capability/virtual-silicon-v1.4.json", "fixtures/capability/virtual-silicon-v1.4-prereg.json", "scripts/virtual-silicon-v1.4-benchmark.ts", "scripts/check-virtual-silicon-v1.4.ts", "src/lib/capability/engine/virtual-silicon/suite-v14.ts", "src/lib/capability/engine/virtual-silicon/estimator-v14.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts", "src/components/capability/VirtualSiliconV14Section.tsx", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx"];
 const allow = new Set([...V13A_FILES, ...EDITED_CHECKS, ...SHARED, ...V14_FILES]);
@@ -282,7 +284,7 @@ function walk(rel: string): string[] {
   }
   return out;
 }
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
 check("route diff: no route deleted, renamed, or added; page, proposal, and licensing byte-identical",
   routes(git("ls-tree", "-r", "--name-only", V13A_BASE, "src/app")).join(",") === routes(walk("src/app").join("\n")).join(",")
   && git("diff", "--name-only", V13A_BASE, V13A_HEAD, "--", "src/app", "src/components/capability/VirtualSiliconProposal.tsx").trim() === "" && git("diff", "--name-only", V13A_BASE, "--", "src/components/LicensingNotice.tsx", "src/components/capability/CustomerSavingsSection.tsx").trim() === "");

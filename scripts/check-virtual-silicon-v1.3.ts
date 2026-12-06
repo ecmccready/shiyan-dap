@@ -5,6 +5,7 @@
  * boundary rules, and pins every diff-relative guard to the commit V1.3 was built on.
  * Run: npm run check:virtual-silicon-v1.3
  */
+import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -164,6 +165,7 @@ const EARLIER_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", 
 const SHARED = ["package.json", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"];
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", V13_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const rel of AR1_PATHS) changed.delete(rel); // AR-1 files (Agent Runtime milestone, after V1.4) are checked by check:agent-runtime
 const allow = new Set([...V13_FILES, ...EARLIER_CHECKS, ...SHARED]);
 allow.add("README.md"); allow.add(".gitignore"); // repository docs and config edited on main after V1.4 (README status, .vercel ignore); not milestone surfaces
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
@@ -174,7 +176,7 @@ const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/")
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, frozen fixtures, and frozen V0 through V1.2a files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const drifted = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || git("show", `${V13_BASE}:${item.path}`) !== read(item.path));
 check("frozen file bytes match the V1.3 base commit (V0 through V1.2 amendment A)", drifted.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V13.length, drifted.map((item) => item.path).join(", "));
-const removedLines = (rel: string) => git("diff", V13_BASE, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
+const removedLines = (rel: string) => git("diff", V13_BASE, "7975707c69ed877925041cbc4e5b63b67a398520", "--", rel) /* V1.3 range (V13_HEAD), pinned when AR-1 after V1.4 edited the earlier checks */.split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
 /** Every line V1.3 removed from an earlier check, listed so the edit stays reviewable (each is a one-line allowlist or roadmap renumbering, or the V1.2a diff-base pin). */
 const REPORTED_CHECK_EDITS: Record<string, string[]> = {
   "scripts/check-virtual-silicon-v0.8.ts": [],
@@ -233,7 +235,7 @@ function walk(rel: string): string[] {
   }
   return out;
 }
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
 check("route diff: no route deleted, renamed, or added", routes(git("ls-tree", "-r", "--name-only", V13_BASE, "src/app")).join(",") === routes(walk("src/app").join("\n")).join(","));
 check("the page only gained lines: V1.3 import, header line, link, and mount",
   removedLines("src/app/workbench/virtual-silicon/page.tsx").length === 0

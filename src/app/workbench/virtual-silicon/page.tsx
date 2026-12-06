@@ -135,6 +135,8 @@ export default function VirtualSiliconPage() {
             {" · "}
             <Link href="#v14-scaled-l1-genuine-l2" className={linkClass}>V1.4 scaled L1 and genuine L2</Link>
             {" · "}
+            <Link href="/workbench/agent-runtime" className={linkClass}>AR-1 Agent Runtime (after V1.4)</Link>
+            {" · "}
             <Link href="#customer-savings" className={linkClass}>Customer savings & hardware performance</Link>
             {" · "}
             <Link href="#first-benchmark-plan" className={linkClass}>Benchmark plan</Link>

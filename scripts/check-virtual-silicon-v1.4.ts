@@ -5,6 +5,7 @@
  * boundary rules, and pins every diff-relative guard to the main commit V1.4 was built on.
  * Run: npm run check:virtual-silicon-v1.4
  */
+import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -40,6 +41,8 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 /** The main commit V1.4 was built on (#94 merged). Every diff-relative guard compares against it. */
 const V14_BASE = "047809b8";
+/** The V1.4 head commit (#95). Line-count rules below compare the V1.4 range only, pinned when AR-1 (after V1.4) edited the earlier checks and the page. */
+const V14_HEAD = "a446398ce2329d4af0fa890d860adbd1f5d44dc0";
 
 let n = 0;
 let failed = false;
@@ -220,6 +223,7 @@ const EDITED_CHECKS = ["v0.4", "v0.5", "v0.6", "v0.7", "v0.8", "v0.9", "v1.0", "
 const SHARED = ["package.json", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx"];
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", V14_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const rel of AR1_PATHS) changed.delete(rel); // AR-1 files (Agent Runtime milestone, after V1.4) are checked by check:agent-runtime
 const allow = new Set([...V14_FILES, ...EDITED_CHECKS, ...SHARED]);
 allow.add("README.md"); allow.add(".gitignore"); // repository docs and config edited on main after V1.4 (README status, .vercel ignore); not milestone surfaces
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
@@ -230,8 +234,8 @@ const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/")
 check(`Level 4, ROE, Global Mis${"diag"}nosis, production RTL, frozen fixtures, and frozen V0 through V1.3a files stay untouched`, forbidden.length === 0, forbidden.join(", "));
 const frozenDrift = fixture.frozen_files.filter((item) => sha256Text(read(item.path)) !== item.sha256 || git("show", `${V14_BASE}:${item.path}`) !== read(item.path));
 check("frozen file bytes match the V1.4 base commit (V0 through V1.3, amendments included)", frozenDrift.length === 0 && fixture.frozen_files.length === FROZEN_FILE_LIST_V14.length, frozenDrift.map((item) => item.path).join(", "));
-const removedLines = (rel: string) => git("diff", V14_BASE, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---"));
-const addedLines = (rel: string) => git("diff", V14_BASE, "--", rel).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++"));
+const removedLines = (rel: string) => git("diff", V14_BASE, V14_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("-") && !line.startsWith("---")); // V1.4 range, pinned for AR-1
+const addedLines = (rel: string) => git("diff", V14_BASE, V14_HEAD, "--", rel).split("\n").filter((line) => line.startsWith("+") && !line.startsWith("+++")); // V1.4 range, pinned for AR-1
 /** Number of lines V1.4 removed from each earlier check (each replaced by an allowlist extension, the roadmap renumbering, or a diff-range pin). Pure additions are not counted. */
 const REPORTED_CHECK_EDITS_V14: Record<string, number> = {
   "scripts/check-virtual-silicon-v0.4.ts": 1, "scripts/check-virtual-silicon-v0.5.ts": 1, "scripts/check-virtual-silicon-v0.6.ts": 1, "scripts/check-virtual-silicon-v0.7.ts": 1,
@@ -270,7 +274,7 @@ function walk(rel: string): string[] {
   }
   return out;
 }
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
 check("route diff: no route deleted, renamed, or added", routes(git("ls-tree", "-r", "--name-only", V14_BASE, "src/app")).join(",") === routes(walk("src/app").join("\n")).join(","));
 const protectedStrings = ["LOCKED, 0 of 5", "LOCKED (0 of 5)", "needs real board", "Power needs real board", "Licens"];
 const lost: string[] = [];

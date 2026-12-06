@@ -9,8 +9,10 @@
  * The V1.3 lines are copied from fixtures/capability/virtual-silicon-v1.3.json; the V1.3 check compares them.
  * The V1.3 amendment A line is copied from fixtures/capability/virtual-silicon-v1.3-amendment-a.json; the amendment check compares it.
  * The V1.4 line is copied from fixtures/capability/virtual-silicon-v1.4.json; the V1.4 check compares it.
+ * The AR-1 line (Agent Runtime milestone, after V1.4) reads the generated AR-1 page data; npm run check:agent-runtime compares it.
  */
 import Link from "next/link";
+import { AR1_VIEW } from "./agent-runtime-ar1-data";
 
 const ENTRY_V14 = {
   "verdict": "MET",
@@ -184,6 +186,7 @@ export function VirtualSiliconEvidenceEntry() {
       <p data-virtual-silicon-evidence-v13={ENTRY_V13.verdict}>Additional evidence, V1.3 hierarchy advantage test (verdict {ENTRY_V13.verdict}): hard requirement (a) {ENTRY_V13.a} ({ENTRY_V13.win}); condition (b) {ENTRY_V13.b}. Proxy numerators, proxy, not market price.</p>
       <p data-virtual-silicon-evidence-amendment-v13a={ENTRY_V13A.verdict}>Additional evidence, V1.3 amendment A measured L1-vs-L2 separation (verdict {ENTRY_V13A.verdict}; the original V1.3 result stays {ENTRY_V13A.originalVerdict}): requirement (a) {ENTRY_V13A.a}; condition (b) {ENTRY_V13A.b}; {ENTRY_V13A.separation}. Constants measured in the original V1.3 run, fresh seeds; proxy, not market price.</p>
       <p data-virtual-silicon-evidence-v14={ENTRY_V14.verdict}>Additional evidence, V1.4 scaled L1 advantage and genuine L2 test (verdict {ENTRY_V14.verdict}): (a) {ENTRY_V14.a}; (b) {ENTRY_V14.b} ({ENTRY_V14.l2}); (c) {ENTRY_V14.c}. Fresh seeds, frozen expected-cost choice; proxy numerators, proxy, not market price. <Link href="/workbench/virtual-silicon#v14-scaled-l1-genuine-l2" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">V1.4 record</Link></p>
+      <p data-agent-runtime-evidence-ar1={AR1_VIEW.verdict}>Additional evidence, Agent Runtime milestone (AR-1), after V1.4 (verdict {AR1_VIEW.verdict}): two agents dispatched with explicit permissions chose {AR1_VIEW.agents.map((agent) => `${agent.family} ${agent.action} (frozen V1.4 choice ${agent.frozenChoice}, ${agent.verified} verified)`).join("; ")}; full ledger {AR1_VIEW.ledgerTotal.numerator} proxy numerator; verified outcomes retained and read back by the next action. Operational wiring, not new optimization evidence; not a customer-facing agent product. <Link href="/workbench/agent-runtime" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">AR-1 record</Link></p>
     </div>
   );
 }
