@@ -230,6 +230,7 @@ for (const line of `${git("diff", "--name-only", V13A_BASE)}\n${git("ls-files", 
 /** V1.4 files plus the page and roadmap V1.4 edits; checked by check:virtual-silicon-v1.4. */
 const V14_FILES = ["fixtures/capability/virtual-silicon-v1.4.json", "fixtures/capability/virtual-silicon-v1.4-prereg.json", "scripts/virtual-silicon-v1.4-benchmark.ts", "scripts/check-virtual-silicon-v1.4.ts", "src/lib/capability/engine/virtual-silicon/suite-v14.ts", "src/lib/capability/engine/virtual-silicon/estimator-v14.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts", "src/components/capability/VirtualSiliconV14Section.tsx", "src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconProposal.tsx"];
 const allow = new Set([...V13A_FILES, ...EDITED_CHECKS, ...SHARED, ...V14_FILES]);
+allow.add("README.md"); allow.add(".gitignore"); // repository docs and config edited on main after V1.4 (README status, .vercel ignore); not milestone surfaces
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the amendment files, the V1.3 section, the evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");

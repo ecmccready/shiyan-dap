@@ -83,9 +83,19 @@ The project distinguishes implemented production capabilities from research prot
 
 ## Aethel Virtual Silicon
 
-**Architecture status:** The integrated Aethel Virtual Silicon stack remains a proposal; it has not been built as hardware. The repository records software-simulation milestones through V1.1. V1.1 is the current software milestone, and V1.2 hardware correspondence remains proposed.
+**Architecture status:** The integrated Aethel Virtual Silicon stack remains a proposed architecture, not yet implemented as hardware. The repository records software-simulation milestones through V1.4. V1.4 is the current software milestone, and V1.5 hardware correspondence remains proposed.
 
-Live page: [Aethel Virtual Silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon).
+Live page: [Aethel Virtual Silicon](https://shiyan-dap.vercel.app/workbench/virtual-silicon) (route [/workbench/virtual-silicon](/workbench/virtual-silicon)).
+
+| Component | Correct current status |
+|-----------|------------------------|
+| V1.0 | Recorded |
+| V1.1–V1.3 | Recorded, including amendments |
+| V1.4 | Current software milestone |
+| V1.5 | Hardware correspondence proposed |
+| 4D-SCP | Research prototype |
+| Physical board power | Unmeasured |
+| Acquisition gate | Locked, 0 of 5 |
 
 ### Scope
 
@@ -101,10 +111,11 @@ Live page: [Aethel Virtual Silicon](https://shiyan-dap.vercel.app/workbench/virt
 | V0-V0.6 | Simulate one cell, then test coupling, skip-and-recovery, miss-rate bins, declared-edge multi-cell work, edge nodes, and adaptive execution. | Recorded software experiments. |
 | V0.7-V0.8 | Test cell composition and a two-level supercluster with 16 cells. | Recorded software composition experiments. |
 | V0.9-V1.0 | Test adaptive execution and persistent, recursively verified memory on the simulated supercluster. | Recorded software experiments; V1.0 is recorded. |
-| V1.1 | Calibrate candidate strategies, select by verified proxy cost, run held-out workloads, and retain verified experience. | Current software-simulation milestone. |
-| V1.2 | Establish hardware correspondence. | Proposed; not implemented. |
+| V1.1-V1.3 | Calibrate candidate strategies and select by verified proxy cost (V1.1), choose actions from a learned, verification-gated cost table (V1.2), and test the hierarchy against the optimized Level 0 baseline (V1.3). | Recorded, including amendments. The original V1.1, V1.2, and V1.3 results remain NOT MET; each amendment is recorded separately. |
+| V1.4 | Scale the Level 1 advantage and test Level 2 composites on pre-declared workloads, chosen by a frozen expected-cost policy. | Current software-simulation milestone. |
+| V1.5 | Establish hardware correspondence. | Proposed; not implemented. |
 
-**Latest evidence:** V1.1 Amendment A tested six held-out workloads and verified all 432 outcomes. Its offline policy selected flat execution with V1.0 closed-form formulas for all six workloads, matching the best fixed strategy in each case. The amendment verdict is **MET**; its one-time calibration and verification cost of 4,325,979 software operations is reported separately as a proxy, not a market price. The original, separately sealed V1.1 result remains **NOT MET**. Neither result demonstrates a hardware speedup or customer savings.
+**Latest evidence:** V1.4, the current software milestone, is recorded on the live page with its sealed preregistration, fixture, and replay command. The original V1.1, V1.2, and V1.3 results remain **NOT MET** as history, and their amendments are recorded separately. Costs are proxy operation counts, not market prices. None of these software results demonstrates a hardware speedup or customer savings.
 
 > This is a proposed architecture, not an established performance theorem.
 
