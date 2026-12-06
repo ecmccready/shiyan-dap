@@ -165,6 +165,7 @@ const SHARED = ["package.json", "src/app/workbench/virtual-silicon/page.tsx", "s
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", V13_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
 const allow = new Set([...V13_FILES, ...EARLIER_CHECKS, ...SHARED]);
+allow.add("README.md"); allow.add(".gitignore"); // repository docs and config edited on main after V1.4 (README status, .vercel ignore); not milestone surfaces
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.3 files, the page, roadmap, evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
