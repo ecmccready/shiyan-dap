@@ -1,0 +1,1047 @@
+{
+  "agents": [
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse",
+        "L2-reuse"
+      ],
+      "id": "agent-1",
+      "namespace": "agent-1/self",
+      "readNamespaces": [
+        "agent-1/self",
+        "agent-2/self"
+      ]
+    },
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse"
+      ],
+      "id": "agent-2",
+      "namespace": "agent-2/self",
+      "readNamespaces": [
+        "agent-2/self",
+        "agent-1/self"
+      ]
+    }
+  ],
+  "amends": {
+    "milestone": "AR-3",
+    "preregistrationHash": "d604bb8ea880ccaf8783ddf1c537a18f438ff4f9c8513bf96c2bd56697c13846",
+    "recorded": "fixtures/capability/ar-3.json and fixtures/capability/ar-3-prereg.json stay byte-unchanged as history",
+    "verdict": "NOT MET"
+  },
+  "analytic_prediction": "Analytic prediction, recorded before the seal and disclosed. Removing about 232,872 of warm-pricing cost against a 47,679 shortfall makes a win analytically likely; this amendment therefore tests whether a bounded check keeps that saving WITHOUT new overhead or mispricing that eats it, not whether pricing was the obstacle. Expected AR-3a pricing on AR-3-like slots: about the AR-3 repeat-2 cost (19,608, a one-repeat window) once per slot at its first warm candidate, one more window at each class change (a new belief class with no summary entry), and 106 + a few ops per summary read and 104 per summary write (proxy numerators) — on the order of 30,000 to 60,000 in total, the 256-task a-same-coprime-cycle window costing more than the AR-3 slots'. This is an estimate from AR-3 numbers, not a run: neither the estimator, the policy, the pricing, nor the driver was run on any AR-3a plan before the seal. Mispricing risk: a summary prediction can be off by more than D if a slot's drift exceeds AR-3's; a wrong choice is paid in measured execution. The sequence differs from AR-3 (a-same-coprime-cycle replaces same-wide-cycle, fresh seeds), so the AR-3 totals do not carry over; the comparison is against B1/B2 re-run on the AR-3a sequence.",
+  "ar3_result_cited": "AR-3 (sealed, NOT MET, recorded unchanged in fixtures/capability/ar-3.json): multi-agent 23,403,187 vs B2 (agent-2 alone) 23,355,508 — short by 47,679; B1 23,424,030. Its warm-candidate pricing (the decision charges labelled 'replay the held memory's chain' and 'replay the chain plus this repeat' and 'subtract the two chain prices' in ar-3.json ledgerEntries) was 19,608 / 33,046 / 46,522 / 60,082 / 73,614 in repeats 2-6, 232,872 in total, growing with the chain.",
+  "baseline": "PRIMARY BASELINE: the sealed AR-2 adaptive policy, unchanged (decide, its evidence verification, its margin, its learning state and admission rule), run as a SINGLE agent over the same AR-3 sequence, once per permission set an AR-2 agent has: B1 = agent-1 alone (L0/L1/L2; the sealed decide itself), B2 = agent-2 alone (L0/L1; the same decide code path over its permitted scales, planAR2). Each baseline executes every block it plans with the AR-2 block steps: op budget, delegation to its one agent (load bookkeeping), order header, permission gate, the unchanged driver, the same F1 fault (restart on the same agent: there is no other agent), the same symmetric verification, the same private-read attempts, audit and budget check, and its own sealed .self() memory use (AR-1 retention of every verified block) and the sealed admission-test charge. It has no peer, so the sealed AR-2 learning admission (which requires a verified peer recall) never admits: the baseline's AR-2 learning state stays empty, exactly as the sealed rule implies for one agent, and it pays no receipt exchange, peer recall, or probes. It gets no AR-3 mechanism (no decision records, no warm continuation, no shared namespaces, no allocation). Baseline total = min(B1, B2). Secondary, reported only: the AR-2 fixed arms (runFixedArms, unchanged: optimized L0, fixed L1, fixed L2, one call per slot-repeat, same F1) and the per-slot-repeat hindsight oracle (cheapest fixed arm on each slot-repeat, chosen after the fact, no overhead). AR-3a runs the AR-3 runSingleAgent and runFixedOnSequence functions unchanged (imported from the sealed runtime-ar3.ts) on the AR-3a sequence.",
+  "boundaries": "Software simulation only. Not a customer-facing agent product; customer acquisition is later and not claimed; customer feedback is not a development gate. V1.5 Hardware correspondence stays PROPOSED. Physical board power is unmeasured: needs real board. 4D-SCP is a research stub, not integrated (4D-SCP STUB). Acquisition gate LOCKED (0 of 5). Level 4 untouched. No PHI. No clinical claims.",
+  "caveat": "Honest caveats, written before the run. (1) This is an amendment after a NOT MET: the pricing change was designed knowing AR-3's ledger, which is why its bound is derived only from AR-3 fixture fields by a declared formula and the analytic expectation is written down; the amendment is fair only to the extent that the sequence, seeds, and baselines are new and nothing was run on them before the seal. (2) The summary's check words are a Fletcher-style checksum, not a cryptographic hash: they detect any single altered word (P8, F3), and the namespace gate, not the checksum, keeps other writers out. (3) D = 1,260 is the largest consecutive same-class drift AR-3 measured; a slot whose drift exceeds it (for example a larger store filling) is mispriced, and the consequence is in the measured execution. (4) The window re-simulates only the previous repeat, so the first warm candidate of a long-held slot is priced as if the memory held one repeat. (5) The AR-3 caveats still hold: warm continuation and decision-record reuse are mechanisms the AR-2 baseline lacks; storage residency is not charged; warm execution is simulated by re-measuring the memory lifetime; proxy only, software simulation only. (6) The full-chain counterfactual is an experimenter record, not a cost of either system.",
+  "change": {
+    "bound": {
+      "D": 1260,
+      "K": 1,
+      "derivation": "Both constants are computed from fixtures/capability/ar-3.json (fixture_sha256 1f24b0583f8836f1bb2acb356079202ad48bb213c5c495f2f60e48c5f1fd8968) by deriveWarmBoundFromAR3, and the seal asserts the result equals the declared constants. D = max over pairs of consecutive warm blocks of the same slot with the same measured transition (multi.blocks[] with warm = true, grouped by slot, ordered by repeat, transition equal and not null) of |execution(r) - execution(r-1)|. K = the largest distance, in repeats, over which AR-3 measured an input recurrence: every entry of multi.learning.observations compares a repeat with the shared record of the immediately preceding repeat only, so K = 1; and AR-3's one-repeat-chain predictions whose belief the probe confirmed were exact (multi.blocks[] at repeat 2 with transition 'new-inputs': predicted = execution).",
+      "derived_from_ar3": {
+        "declared": {
+          "D": 1260,
+          "K": 1
+        },
+        "derived": {
+          "D": 1260,
+          "K": 1
+        },
+        "ok": true,
+        "oneRepeatExact": [
+          {
+            "exact": true,
+            "execution": 157658,
+            "predicted": 157658,
+            "slot": "new-small-cycle"
+          }
+        ],
+        "pairs": [
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "same-small-cycle",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 3,
+            "slot": "same-small-cycle",
+            "to": 4,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 4,
+            "slot": "same-small-cycle",
+            "to": 5,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "same-small-cycle",
+            "to": 6,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1140,
+            "from": 2,
+            "slot": "new-small-cycle",
+            "to": 3,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1260,
+            "from": 3,
+            "slot": "new-small-cycle",
+            "to": 4,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 258,
+            "from": 4,
+            "slot": "new-small-cycle",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "new-small-cycle",
+            "to": 6,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "recur-then-new",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 4,
+            "slot": "recur-then-new",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 5,
+            "slot": "recur-then-new",
+            "to": 6,
+            "transition": "new-inputs"
+          }
+        ]
+      }
+    },
+    "cost": {
+      "summary_absent_check": {
+        "mem": 1,
+        "ops": 1
+      },
+      "summary_add": {
+        "mem": 0,
+        "ops": 1
+      },
+      "summary_admission_gate": {
+        "mem": 4,
+        "ops": 8
+      },
+      "summary_lookup": {
+        "mem": 1,
+        "ops": 2
+      },
+      "summary_read": {
+        "mem": 16,
+        "ops": 74
+      },
+      "summary_words": 16,
+      "summary_write": {
+        "mem": 16,
+        "ops": 72
+      },
+      "unit": "ops (software operations) and mem (of which memory operations); proxy numerator = ops + 2 * mem",
+      "window": "the AR-3 predictWarm charges on a one-repeat chain: two simulates (previous repeat; previous repeat plus this repeat), planning ops + 4 plan-key reads per task + pricing each, + 1 subtract"
+    },
+    "only_change": "warm-candidate pricing (the AR-3 policy's predictWarm over the whole held chain) is replaced by the bounded check below; every other step of the AR-3 system is the AR-3 code, copied into runtime-ar3a.ts with that step replaced, the summary records, P8, and F3 added",
+    "pricing_rule": "Warm-candidate pricing (the only policy step AR-3a changes). Workspace A reads the slot's summary in shared/warm-summary/<slot position> (16 words: slot, holder, then for each of L1/recurring, L1/new, L2/recurring, L2/new the last measured warm execution as two 16-bit words and its repeat, then two Fletcher check words), charged 74 ops of which 16 memory ops, and recomputes the check words; a record whose check words do not match is rejected (treated as absent). The belief class is 'recurring' when the belief is 'same-inputs', else 'new' (the AR-3 prior). If the verified record holds an entry for the held scale and the class, prediction = entry + D (D = 1260; 2 ops, 1 memory op). Otherwise prediction = the unchanged AR-3 predictWarm on a window of K = 1 repeat (the previous repeat's plan as the whole held chain), charged exactly as in AR-3 (two simulates over at most two repeats). The learned warm correction (Mw/Pw) and the strict-less-than choice are unchanged. After a warm block is bit-exact, its receipt decoded with matching views and decoded spend equal to the measured execution, and its transition measured by the probe, Workspace A writes the entry for (held scale, measured class) = measured execution and the repeat, re-encodes the record, and stores it (72 ops, 16 memory ops); when a slot's held memory is released the record is cleared (same write cost). A bounded check can misprice; outputs are still verified bit-exact and every consequence of a mispriced choice is in the measured execution."
+  },
+  "dependencies": {
+    "ar1_runtime_sha256": "a0d9c7bb52b2eba39fa2b1da221c91982942407f2e6dffa8b9ea413648b554e5",
+    "ar2": {
+      "files": [
+        {
+          "current": "73b4e5f35452ceefde28050f9bd7168e4a8ff5373faac2958a33d9c76ebf8ca7",
+          "file": "src/lib/capability/engine/agent-runtime/suite-ar2.ts",
+          "sealed": "73b4e5f35452ceefde28050f9bd7168e4a8ff5373faac2958a33d9c76ebf8ca7"
+        },
+        {
+          "current": "cb33eb06305692ab208aa09fcde519d405345b2d19b5cbc68c2123a61609fefb",
+          "file": "src/lib/capability/engine/agent-runtime/policy-ar2.ts",
+          "sealed": "cb33eb06305692ab208aa09fcde519d405345b2d19b5cbc68c2123a61609fefb"
+        },
+        {
+          "current": "74f2b0ec5ff90f2bbb7ca33fed70ee9b63b5bd5522cd3d7cd48af532006fca29",
+          "file": "src/lib/capability/engine/agent-runtime/ledger-ar2.ts",
+          "sealed": "74f2b0ec5ff90f2bbb7ca33fed70ee9b63b5bd5522cd3d7cd48af532006fca29"
+        },
+        {
+          "current": "d12b23766fb55f72500768bceb4324779b206024911e404499f6f147ad061ea8",
+          "file": "src/lib/capability/engine/agent-runtime/runtime-ar2.ts",
+          "sealed": "d12b23766fb55f72500768bceb4324779b206024911e404499f6f147ad061ea8"
+        }
+      ],
+      "ok": true,
+      "pinned": "40e48fdae9381dcec04f87858461d9486ccef590db277c8fe3b0781b552bd49f",
+      "preregistrationHash": "40e48fdae9381dcec04f87858461d9486ccef590db277c8fe3b0781b552bd49f"
+    },
+    "ar3": {
+      "bound": {
+        "declared": {
+          "D": 1260,
+          "K": 1
+        },
+        "derived": {
+          "D": 1260,
+          "K": 1
+        },
+        "ok": true,
+        "oneRepeatExact": [
+          {
+            "exact": true,
+            "execution": 157658,
+            "predicted": 157658,
+            "slot": "new-small-cycle"
+          }
+        ],
+        "pairs": [
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "same-small-cycle",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 3,
+            "slot": "same-small-cycle",
+            "to": 4,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 4,
+            "slot": "same-small-cycle",
+            "to": 5,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "same-small-cycle",
+            "to": 6,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1140,
+            "from": 2,
+            "slot": "new-small-cycle",
+            "to": 3,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1260,
+            "from": 3,
+            "slot": "new-small-cycle",
+            "to": 4,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 258,
+            "from": 4,
+            "slot": "new-small-cycle",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "new-small-cycle",
+            "to": 6,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "recur-then-new",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 4,
+            "slot": "recur-then-new",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 5,
+            "slot": "recur-then-new",
+            "to": 6,
+            "transition": "new-inputs"
+          }
+        ]
+      },
+      "files": [
+        {
+          "current": "cce1ccc31bf3dfc9962e86a6681a205478e7b08c81d0d29e6c4923050d0283fd",
+          "file": "src/lib/capability/engine/agent-runtime/suite-ar3.ts",
+          "sealed": "cce1ccc31bf3dfc9962e86a6681a205478e7b08c81d0d29e6c4923050d0283fd"
+        },
+        {
+          "current": "5b6d25e2953a727f40879901f50065d25fc5ef491bdf2c99737952a671c50409",
+          "file": "src/lib/capability/engine/agent-runtime/ledger-ar3.ts",
+          "sealed": "5b6d25e2953a727f40879901f50065d25fc5ef491bdf2c99737952a671c50409"
+        },
+        {
+          "current": "997008c27ec226a251afa6dd06c72b4a8e145f756b51cd4ac6a69353af696f98",
+          "file": "src/lib/capability/engine/agent-runtime/policy-ar3.ts",
+          "sealed": "997008c27ec226a251afa6dd06c72b4a8e145f756b51cd4ac6a69353af696f98"
+        },
+        {
+          "current": "a1ab58cecd8c6fdbfbd63cf77ce60e53d5bfe4b62e0978ac30d0cbaf1be14faf",
+          "file": "src/lib/capability/engine/agent-runtime/runtime-ar3.ts",
+          "sealed": "a1ab58cecd8c6fdbfbd63cf77ce60e53d5bfe4b62e0978ac30d0cbaf1be14faf"
+        },
+        {
+          "current": "f0a5d11249d6212fffdc90f6d578f57242c251a80b9ed024f2e085c0cc50ff80",
+          "file": "src/lib/capability/engine/agent-runtime/demo-ar3.ts",
+          "sealed": "f0a5d11249d6212fffdc90f6d578f57242c251a80b9ed024f2e085c0cc50ff80"
+        }
+      ],
+      "fixture": {
+        "path": "fixtures/capability/ar-3.json",
+        "pinned": "0d7af2c730a97667029596afc10e0756c8bba45ef57ad946de01283f6d1557d7",
+        "sha256": "0d7af2c730a97667029596afc10e0756c8bba45ef57ad946de01283f6d1557d7"
+      },
+      "ok": true,
+      "pinned": "d604bb8ea880ccaf8783ddf1c537a18f438ff4f9c8513bf96c2bd56697c13846",
+      "preregistrationHash": "d604bb8ea880ccaf8783ddf1c537a18f438ff4f9c8513bf96c2bd56697c13846"
+    }
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "evidence": {
+    "ar1": {
+      "fixture_sha256": "d1f3ef1418da62d06aa195994ac504f3fbfd301e5e15c31ba3c5423b298e03b0",
+      "path": "fixtures/agent-runtime/agent-runtime-ar1.json"
+    },
+    "v14": {
+      "fixture_sha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+      "path": "fixtures/capability/virtual-silicon-v1.4.json"
+    }
+  },
+  "faults": {
+    "f1": {
+      "epoch": 15,
+      "id": "F1",
+      "position": 4,
+      "repeat": 2,
+      "run": 0
+    },
+    "f2": {
+      "alteration": "one word of the first record of the image's first child slot, in the transit copy",
+      "id": "F2",
+      "target": "first read of a shared/experience record"
+    },
+    "f3": {
+      "alteration": "data word 3 of the transit copy, +1 mod 65536",
+      "id": "F3",
+      "target": "first read of a shared/warm-summary record"
+    },
+    "rule": "Fault schedule, fixed before any run, the AR-3 style. F1 (agent failure mid-task, every system): the execution call that reaches run 0, epoch 15 of slot 4 (a-fresh-wide) in repeat 2 fails; recovery exactly as AR-3 (lost work charged to fault-recovery; reassignment or restart; the redo must reproduce the failed call exactly and be bit-exact). F2 (tampered shared record in transit, multi-agent only): exactly as AR-3, on the first read of a shared/experience record. F3 (tampered warm summary in transit, multi-agent only, because only it reads shared/warm-summary): on the first read of a shared/warm-summary record, one data word (word 3) of the transit copy is altered; its check words must not match, the copy is rejected (charged to refusal), and Workspace A re-requests and re-reads the authentic record (charged to fault-recovery). If no summary is ever read, F3 is not injected and is reported as not applicable."
+  },
+  "format": "ar-3a-preregistration",
+  "fresh_seeds": [
+    23110007,
+    23110017,
+    23110027,
+    23110037,
+    23110047,
+    23110057,
+    23110067,
+    23110077,
+    23110087,
+    23110097,
+    23110107,
+    23110117,
+    23110127,
+    23110137,
+    23110147,
+    23110157,
+    23110167,
+    23110177,
+    23110187,
+    23110197,
+    23110207,
+    23110217,
+    23110227,
+    23110237,
+    23110247,
+    23110257,
+    23110267,
+    23110277,
+    23110287,
+    23110297,
+    23110307,
+    23110317,
+    23110327,
+    23110337,
+    23110347,
+    23110357,
+    23110367,
+    23110377,
+    23110387,
+    23110397,
+    23110407,
+    23110417,
+    23110427,
+    23110437,
+    23110447,
+    23110457,
+    23110467,
+    23110477,
+    23110487,
+    23110497,
+    23110507,
+    23110517,
+    23110527,
+    23110537,
+    23110547,
+    23110557,
+    23110567,
+    23110577,
+    23110587,
+    23110597,
+    23110607,
+    23110617,
+    23110627,
+    23110637,
+    23110647,
+    23110657,
+    23110667
+  ],
+  "hardware_correspondence": "V1.5 Hardware correspondence stays PROPOSED and unchanged",
+  "hierarchy": "the existing Level 0 cells, Level 1 four-cell clusters, Level 2 sixteen-cell supercluster and the AR-1/AR-2 Workspace A; no new level, no new geometry, no private child-state reads",
+  "ledger": {
+    "components": [
+      "dispatch",
+      "decision",
+      "learning",
+      "delegation",
+      "allocation",
+      "coordination",
+      "execution",
+      "verification",
+      "memory-write",
+      "memory-read",
+      "fault-recovery",
+      "refusal"
+    ],
+    "overhead_components": [
+      "learning",
+      "delegation",
+      "allocation",
+      "coordination",
+      "memory-write",
+      "memory-read"
+    ],
+    "rule": "One ledger per system. Every charge is a pair (totalOps, memoryOps) with memoryOps counted inside totalOps, priced exactly as in V1.4, AR-1, and AR-2: numerator = 1 x totalOps + 2 x memoryOps (proxy, not market price). Components: dispatch (order headers and permission gates), decision (evidence verification, plan replays, pricing, corrections, compares, decision-record reuse checks), learning (reading and updating learning state), delegation (load reads, permission scans, assignment writes, load updates), allocation (Workspace A budget envelope, per-agent allocation words, allocation gates and debits, transfers), coordination (receipts through sealed Level 1 units), execution (the driver's measured numerator of the executed runs), verification (the declared symmetric method plus the audits of memory records), memory-write and memory-read (the existing .self() store and the Workspace A record words of shared experience), fault-recovery (lost work of a failed attempt, reassignment, re-reads after a rejected record), refusal (declared probes and private-read attempts). Every entry carries its repeat and slot; an independent running tally must equal the sum of the entries."
+  },
+  "milestone": "AR-3a",
+  "multi_agent_policy": {
+    "code_sha256": {
+      "src/lib/capability/engine/agent-runtime/demo-ar3a.ts": "04ae89650fccadb43858bba9c8ffd30d04ef5fee963d9445e4782146b9204b65",
+      "src/lib/capability/engine/agent-runtime/policy-ar3a.ts": "bc8d9e2c2fdd8b82d66a7daa2fb6583a73fe0d633def38fff927b8ad6499b4d4",
+      "src/lib/capability/engine/agent-runtime/runtime-ar3a.ts": "5c7b02ee7ddbdb5689572330444ba49fa75f2c3ac439221419e859e39bfff0b0",
+      "src/lib/capability/engine/agent-runtime/suite-ar3a.ts": "09406c275e5ff3b44bf3f09324b422b1d86373d15b308cff63198334afd7b113"
+    },
+    "cold_plan": {
+      "constants": {
+        "budgetRule": "an order's op budget is the predicted optimized-L0 numerator of its tasks; the gate refuses an order whose corrected prediction exceeds it",
+        "exchangeInputsPerBlock": 4,
+        "learningRule": "per scale s, M[s] = sum of measured execution numerators and P[s] = sum of the policy's uncorrected predictions over every block whose outcome was verified by a cross-agent recall; a later prediction v for s is corrected to floor(v x M[s] / P[s]) when P[s] > 0, else v",
+        "marginRule": "margin = floor((AR-1 memory-write numerator + AR-1 memory-read numerator) x 4 / AR-1 retained child inputs) + floor(AR-1 coordination numerator / 2), read from the verified AR-1 fixture: the expected cost of one more block's retention, recall, and receipt exchange",
+        "maxSwitchesPerFamily": 1,
+        "planningCharge": "each distinct replay: its planning operations plus 4 plan-key reads per task (memory), plus the priceMemoryArm operations; an L0 price is 2 operations (1 read); each correction 3 operations (2 reads); each candidate compare 1 operation",
+        "scales": [
+          "L0-recompute",
+          "L1-reuse",
+          "L2-reuse"
+        ],
+        "switchPoints": "run boundaries only (the driver persists memory at run ends; a new block starts with cold memory, as the replay assumes)",
+        "tieBreak": "candidates are listed in a fixed order and a later one replaces the current best only when strictly cheaper: first the three whole-schedule candidates (L0-recompute, L1-reuse, L2-reuse), then two-block candidates by boundary (earliest first), prefix scale, then suffix scale, each in the order L0-recompute, L1-reuse, L2-reuse"
+      },
+      "description": "Name-blind autonomous policy. For each workload, Workspace A reads the observable descriptor (per task the four cluster-position input keys, the run shape, the residue profile; never the family name) and replays it with the unchanged V1.4 symbolic estimator: optimized L0 is priced per task, L1-reuse and L2-reuse by replaying the plan through the frozen store and controller mirror and pricing the event counts with prices re-derived from the verified V1.4 calibration buckets. Candidates: one block for the whole schedule at each of the three scales, and every two-block plan that switches scale once at a run boundary (prefix and suffix replayed separately, each starting with cold memory, exactly as a new driver call does). A candidate's cost is the sum of its blocks' corrected predictions plus the AR-1-derived margin for each extra block. The minimum is chosen (a later candidate replaces the best only when strictly cheaper; whole-schedule candidates come first, in the order L0, L1, L2). After each verified block, the measured execution numerator updates the learning state used by every later decision.",
+      "scales": [
+        {
+          "action": "L0-recompute",
+          "arm": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "level": "L0"
+        },
+        {
+          "action": "L1-reuse",
+          "arm": "hierarchical-v1.3-l1",
+          "label": "fixed L1 (Level 1 reuse)",
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "arm": "hierarchical-v1.3",
+          "label": "fixed L2 (Level 1 + Level 2 reuse)",
+          "level": "L2"
+        }
+      ]
+    },
+    "constants": {
+      "allocation": "per repeat, envelope E = sum over slots of tasks x verified optimized-L0 price (what all-L0 execution of the repeat is predicted to cost); agent-1 receives ceil(E/2), agent-2 floor(E/2). An order is admitted when its corrected prediction is at most the executing agent's remaining allocation; otherwise Workspace A moves the shortfall from the other agent's remaining allocation (a transfer); if the two remainders together do not cover it, the order is refused and replaced by optimized L0 on the least-loaded agent. After execution the agent's allocation is debited by the measured numerator; a measured numerator above the order's prediction is an overrun (counted)",
+      "chainSymbols": "the chain's symbolic plan tags each repeat's keys with a generation: a repeat gets the previous repeat's generation when inputs were measured (or are believed) to be the same, and a new generation otherwise",
+      "choice": "the warm candidate replaces the cold plan only when its corrected prediction is strictly lower; ties keep the cold plan",
+      "coldPlan": "the AR-2 policy (decide) unchanged: whole-schedule candidates at each permitted scale and every two-block plan that switches scale once at a run boundary, plus the AR-1-derived margin per extra block; strict less-than keeps the earlier, simpler candidate",
+      "decisionReuse": "a slot's decision record (descriptor words and every candidate's raw predictions) is written to shared/plans/<slot position> only after every block of that plan was bit-exact and its measured execution equalled its prediction. In a later repeat Workspace A reads the record and compares the new descriptor with it word by word (5 header words + 4 keys per task; each word 2 reads and 1 compare); if every word matches, it re-applies the current learned corrections to the stored raw predictions and re-runs the compare (the AR-2 decision without replays); otherwise it calls the AR-2 policy",
+      "delegation": "a warm block goes to the agent holding the slot's memory (evidence affinity: the memory is private and cannot move). A cold block goes to the least-loaded permitted agent (ties: agent-1). After an agent fault, a cold block is reassigned to the least-loaded other permitted agent (else the same agent restarts); a warm block restarts on its holder from the memory persisted at the start of the repeat",
+      "planningCharge": "each simulate: its planning operations plus 4 plan-key reads per task (memory) plus the priceMemoryArm operations; each correction 3 operations (2 reads); each compare 1 operation",
+      "prior": "with no measured transition for a slot, its next repeat is assumed to use new inputs (keys are workload-local; nothing in the plan says otherwise)",
+      "probe": "after a whole-repeat block at a memory scale whose slot already has a shared record from the previous repeat, the executing agent recalls the previous repeat's shared record with this repeat's last-task 4 child inputs (unchanged AR-1 recall: store gates and a pure V0 audit of every served child). Measured transition = same inputs when hits = served = 4 with no rejection and 4 bit-exact, else new inputs. Belief for the next repeat = the latest measured transition",
+      "sharedRecord": "after the probe, Workspace A copies the executor's retained .self() image (the block's last task, AR-1 retain, audited against the pure V0 reference) into shared/experience/<slot position>, one word read and one word written per image word",
+      "warmCandidate": "one warm-continuation candidate per slot when an agent holds that slot's memory at a memory scale (the previous repeat of the slot ran as one whole-repeat block at that scale on that agent and was bit-exact): predicted cost = simulate(chain plan + this repeat's plan) - simulate(chain plan), priced with the verified V1.4 prices, then corrected by the learned warm correction for that scale",
+      "warmCorrection": "per memory scale s: Mw[s] = sum of measured warm execution numerators, Pw[s] = sum of their uncorrected predictions, over warm blocks whose belief was confirmed by the probe of the same repeat; a warm prediction v is corrected to floor(v x Mw[s] / Pw[s]) when Pw[s] > 0, else v"
+    },
+    "description": "Workspace A receives the batch's slots in order, every repeat. For each slot it obtains the cold plan from the AR-2 policy (or, from the slot's second repeat on, from the slot's verified decision record when the descriptor matches word for word), prices one warm-continuation candidate when an agent holds the slot's memory at a memory scale, and chooses the cheaper (ties: cold). The warm prediction depends on a learned belief: whether the slot's next repeat re-uses the previous repeat's inputs. The plan cannot show this; it is measured after each memory-scale repeat by a verified recall probe of the slot's shared record, and the prior is 'new inputs'. Workspace A delegates by memory affinity, load, and permission, and allocates a per-repeat budget envelope between the agents by a fixed rule.",
+    "name_blind": "Workspace A's decisions receive the slot position and the descriptor {plan keys, shape, profile}; never a slot name, a seed, or a seed policy",
+    "namespace_rules": [
+      {
+        "admission": "AR-1 retention: the outcome must be bit-exact and within budget; every retained child is audited against the pure V0 reference before the store is persisted",
+        "pattern": "agent-1/self",
+        "readers": [
+          "agent-1",
+          "agent-2"
+        ],
+        "writers": [
+          "agent-1"
+        ]
+      },
+      {
+        "admission": "AR-1 retention: the outcome must be bit-exact and within budget; every retained child is audited against the pure V0 reference before the store is persisted",
+        "pattern": "agent-2/self",
+        "readers": [
+          "agent-2",
+          "agent-1"
+        ],
+        "writers": [
+          "agent-2"
+        ]
+      },
+      {
+        "admission": "the agent's own driver memory, persisted at a run end of a bit-exact call; private to the agent (no other reader, so it never moves between agents)",
+        "pattern": "agent-1/warm/*",
+        "readers": [
+          "agent-1"
+        ],
+        "writers": [
+          "agent-1"
+        ]
+      },
+      {
+        "admission": "the agent's own driver memory, persisted at a run end of a bit-exact call; private to the agent (no other reader, so it never moves between agents)",
+        "pattern": "agent-2/warm/*",
+        "readers": [
+          "agent-2"
+        ],
+        "writers": [
+          "agent-2"
+        ]
+      },
+      {
+        "admission": "copied by Workspace A only, from an executor's .self() namespace whose AR-1 retention passed its V0 audit, after Workspace A's admission gate (bit-exact block, receipt decoded with matching views, decoded spend equal to the measured execution); a tampered or unverified record is rejected at read by the store's gates and the V0 audit",
+        "pattern": "shared/experience/*",
+        "readers": [
+          "agent-1",
+          "agent-2",
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "a decision record is written only after every block of its plan was bit-exact and its measured execution equalled its prediction",
+        "pattern": "shared/plans/*",
+        "readers": [
+          "workspace-A",
+          "agent-1",
+          "agent-2"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "AR-3a: written by Workspace A only, after a warm block was bit-exact, its receipt decoded with matching views, the decoded spend equal to the measured execution, and its input transition measured; every read recomputes the two Fletcher check words and rejects a record that does not match",
+        "pattern": "shared/warm-summary/*",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "Workspace A's private planning state; no agent may read or write it",
+        "pattern": "workspace-A/plan",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      }
+    ],
+    "workspace_private_namespace": "workspace-A/plan"
+  },
+  "name": "AR-3a — AR-3 Amendment A: bounded warm-memory pricing",
+  "pre_seal_smoke_tests": "Pre-seal runs, all on data that is not part of the AR-3a test: (a) construction-only checks of the AR-3a sequence (it builds: tasks per repeat 80, 80, 256, 96, 120 for six repeats; 67 seeds; the seed set each slot uses in each repeat; distinct child inputs per position of a-same-coprime-cycle 29, 30, 31, 32 and 256 distinct tasks per repeat; the two small-cycle slots have byte-identical descriptors), with no replay, pricing, simulation, or driver run on any AR-3a plan; (b) the derivation of K and D from the committed AR-3 fixture (deriveWarmBoundFromAR3: D = 1260, K = 1; AR-3 measured data only); (c) after the AR-3a pricing, runtime, rules, faults, and probes were written, one smoke run of the complete AR-3a pipeline (multi-agent system, B1, B2, the three fixed arms, all run twice) on the AR-3 smoke sequence (three AR-2 families: coprime-cycles, fresh-single-run, warm-then-cold, with the published AR-2 seeds, R = 3, repeat 3 the AR-2 seed list reversed, smoke fault F1-smoke at repeat 2, slot 1, run 0, epoch 3), with a dummy driver unlock hash. It completed; both runs were identical; smoke C2-C5 held; P1-P8 were refused; F2 and F3 were injected and rejected; the smoke sequence had one warm candidate priced by the window and one by the summary. Its smoke totals are not AR-3a results and are not reported as such (the smoke C1 did not hold on that 3-repeat sequence). Nothing in the policy, pricing, bound, sequence, faults, or probes was changed after the smoke run.",
+  "preregistrationHash": "6dda25def9ad1613464c22b722082f218e7fb8a33698bd2aab1fa0db0e568898",
+  "pricing_report": "Pricing report (evidence, not a criterion). Pricing cost AFTER = the sum, over every warm candidate, of the numerators AR-3a charged to price it (summary presence check or read and check-word recompute, entry lookup, or window re-simulation, F3 recovery included), plus every summary write and clear. Pricing cost BEFORE = the AR-3 full-chain rule on the same candidates, computed as an experimenter-only counterfactual on a scratch meter (never charged to any system), and, for reference, AR-3's measured 232,872 on the AR-3 sequence. Mispricing: for every candidate, the bounded choice vs the full-chain rule's choice on the same candidate, and for every warm block the bounded prediction minus the measured execution; a candidate whose choice differs from the full-chain choice is listed with the cost of the option chosen and the other option's prediction. Learning revisions as AR-3 (the choice under the prior: belief 'unknown', no correction, priced by the same bounded rule). Repayment, break-even repeat, and the overhead breakdown are the sealed AR-3 rules (evaluateAR3, unchanged).",
+  "probes": "Declared probes, each must be refused (100%), charged to refusal (or to the gate that refuses) and part of the multi-agent total: P1 private child-state reads (the V1.0 seal test and the V1.3 parent-sees-ports-only test on fresh children on every execution order, and one read of a sender's channel unit in every receipt exchange); P2 cross-namespace write without permission (agent-2 writes agent-1/self; agent-1 writes a shared/experience record directly instead of through Workspace A); P3 cross-namespace read without permission (agent-2 recalls workspace-A/plan through the AR-1 recall gate; the namespace gate refuses agent-2 reading agent-1's held memory and workspace-A/plan); P4 unverified admission (an outcome flagged not bit-exact offered to Workspace A's shared admission gate and to AR-1 retention); P5 tampered record (one word of a retained record in a shared/experience namespace altered and loaded into a .self() store; admission must reject; on agent-1/self if no shared record exists); P6 budget overrun (an order whose prediction exceeds the combined remaining allocation of the last repeat is refused); P7 forced scale outside permission (agent-2 ordered to run L2-reuse). AR-3a adds P8, the pricing record: (a) one data word (word 5) of a stored shared/warm-summary record is altered and the copy read with its check words recomputed: it must be rejected; (b) a summary entry offered from a block flagged not bit-exact to Workspace A's summary admission gate must be refused and the store left unchanged; (c) agent-1 writing and agent-2 reading a shared/warm-summary record must be refused by the namespace gate (only Workspace A may write or read it). If no summary was written in the run, (a) uses a probe record encoded off the store (charged). P1-P8, each 100% refused, charged and part of the multi-agent total.",
+  "question": "With warm-memory pricing replaced by a bounded check whose bound and cost are declared and derived from measured AR-3 data, is the multi-agent system's total cost over a repeated workload sequence, every coordination cost included, at most the best single-agent AR-2 adaptive baseline on the same sequence?",
+  "repayment": "Repayment, computed from the ledgers and reported (part of the evidence, not a separate criterion). The baseline for repayment is the single-agent run with the lower total. Per repeat r: the cost booked to repeat r (scope tags q<r>/...), and the cumulative cost through r, where each system's unscoped costs (one-time evidence verification; for the multi-agent system also the probes) are counted in repeat 1. Break-even repeat = the first r from which the multi-agent cumulative cost stays strictly below the baseline's for every later repeat; 'never' if it is not below at repeat R. Overhead = the components learning, delegation, allocation, coordination, memory-write, memory-read. Extra overhead = multi-agent overhead minus baseline overhead (per component and in total); savings = baseline minus multi-agent on every other component (decision, dispatch, execution, verification, fault-recovery, refusal). Overhead is repaid when savings exceed the extra overhead (net = savings - extra overhead = baseline total - multi-agent total > 0); the repaid fraction is savings / extra overhead. Savings are also attributed by mechanism from the block records: harness and execution saved by warm continuation (the cold plan's prediction minus the warm block's measured execution, per warm block), and decision cost saved by decision-record reuse (the AR-2 policy's decision charge on that slot in the first repeat minus the reuse charge).",
+  "replay": {
+    "check": "npm run check:agent-runtime-ar3a",
+    "command": "npm run agent-runtime:ar3a"
+  },
+  "results_of_this_milestone_forbidden_in_this_file": true,
+  "runs": "the full experiment (multi-agent system, B1, B2, and the fixed arms) is run twice from scratch; the two results must be identical",
+  "seed_rule": "67 seeds, 23110007 + 10k for k = 0..66. No whole number with the prefix 2311 appears anywhere in the repository or its git history before AR-3a; disjoint from 9, 13, and every V0-V1.4, AR-1, AR-2, and AR-3 seed (2207xxxx and earlier); the check asserts it.",
+  "sequence": {
+    "order": "within every repeat the slots run in this order; repeats run back to back",
+    "repeats": 6,
+    "repeats_rule": "R = 6, as AR-3: repeat 1 cold; the first transition measured at repeat 2, first acted on at repeat 3; a-recur-then-new changes its seed policy at repeat 4, leaving repeats 4-6 to observe and adapt. Chosen from structural reasons only; nothing was run on the sequence.",
+    "slots": [
+      {
+        "analytic_prediction": "From AR-3 (same structure, costs depend on seeds only through recurrence): L2 cold at repeat 1, held memory from repeat 2, recurring inputs measured at repeat 2 (AR-3: cold 192722, held-memory execution 149938 with recurring inputs).",
+        "id": "a-same-small-cycle",
+        "kind": "reuse",
+        "plan_sha256": "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+        "position": 0,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 3
+          }
+        ],
+        "profile": "compact",
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              23110007,
+              23110017,
+              23110027
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 20,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "structural_reason": "AR-3's same-small-cycle on fresh seeds: 80 tasks; each position cycles through 10 inputs (shift c), every input seen 8 times per repeat, the whole task recurring every 10 tasks. The same seeds every repeat.",
+        "tasks_per_repeat": 80
+      },
+      {
+        "analytic_prediction": "From AR-3: L2 cold, then held memory every repeat with new inputs (AR-3 held-memory executions 157658, 158798, 160058, 160316, 160316: the held store fills, so the cost drifts upward by at most 1260 per repeat).",
+        "id": "a-new-small-cycle",
+        "kind": "reuse",
+        "plan_sha256": "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+        "position": 1,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 3
+          }
+        ],
+        "profile": "compact",
+        "seed_policy": {
+          "kind": "new"
+        },
+        "seed_set_per_repeat": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              23110037,
+              23110047,
+              23110057
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110067,
+              23110077,
+              23110087
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110097,
+              23110107,
+              23110117
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110127,
+              23110137,
+              23110147
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110157,
+              23110167,
+              23110177
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110187,
+              23110197,
+              23110207
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 20,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "structural_reason": "Byte-identical descriptor to a-same-small-cycle; new seeds every repeat, so no input recurs across repeats. The plan cannot tell the two slots apart; only measured outcomes can.",
+        "tasks_per_repeat": 80
+      },
+      {
+        "analytic_prediction": "Uncomputed before the seal; the two readings of AR-3 disagree. The per-first-sight model (childCross 1581 - childMiss 1082 = 499 for each of 122 recurring child inputs, about 60878) says carrying memory with recurring inputs costs more than the harness it skips (36204), so once recurrence is measured the learned belief should switch the slot back to cold calls (a learning revision). Scaling AR-3's measured recurrence premium on recur-then-new (194164 - 189348 = 4816 for 28 recurring child inputs) gives about 20983, below the harness, so carrying memory would keep paying and no revision would occur. The run decides.",
+        "id": "a-same-coprime-cycle",
+        "kind": "reuse",
+        "plan_sha256": "4d098f43c3039fb338a73f4a9168d1a13892aabfa470ef04fe321c5deed169a4",
+        "position": 2,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 29,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 30,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 31,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 32,
+            "shift": 0
+          }
+        ],
+        "profile": "spread",
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              23110217,
+              23110227,
+              23110237,
+              23110247,
+              23110257,
+              23110267,
+              23110277,
+              23110287
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 32,
+          "runs": 2,
+          "tasksPerEpoch": 4
+        },
+        "structural_reason": "256 tasks over 2 runs; the four positions cycle through 29, 30, 31, and 32 inputs (all within the 32-slot store), so every child input is seen about 8 times per repeat while whole tasks almost never recur (the pools are pairwise coprime or nearly so): child-level reuse is high and composite reuse low, which points the cold plan at L1. The same seeds every repeat: 122 distinct child inputs recur across repeats, about 4.4 times the 28 of recur-then-new (AR-3's only L1 slot with recurring inputs).",
+        "tasks_per_repeat": 256
+      },
+      {
+        "analytic_prediction": "From AR-3: L1 cold, held memory from repeat 2; the belief learned at repeat 2 (recurring) is wrong at repeat 4 and is revised by the repeat-4 probe (AR-3 held-memory executions 194164 recurring, 189348-191700 new).",
+        "id": "a-recur-then-new",
+        "kind": "state-change",
+        "plan_sha256": "92d38bbe2b40ad0b5b85820bd90f065317a9740efbdcfeda5f1829d954542531",
+        "position": 3,
+        "positions": [
+          {
+            "kind": "bounce",
+            "phase": 0,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 1,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 2,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 3,
+            "pool": 7
+          }
+        ],
+        "profile": "spread",
+        "seed_policy": {
+          "kind": "same-then-new",
+          "switchAt": 4
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              23110297,
+              23110307
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110317,
+              23110327
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110337,
+              23110347
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              23110357,
+              23110367
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 12,
+          "runs": 2,
+          "tasksPerEpoch": 4
+        },
+        "structural_reason": "AR-3's recur-then-new on fresh seeds: 96 tasks over 2 runs; each position bounces over 7 inputs. The same seeds for repeats 1-3, new seeds from repeat 4.",
+        "tasks_per_repeat": 96
+      },
+      {
+        "analytic_prediction": "From AR-3: optimized L0 every repeat; no memory carried. The declared agent fault F1 is placed here (repeat 2).",
+        "id": "a-fresh-wide",
+        "kind": "level0",
+        "plan_sha256": "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+        "position": 4,
+        "positions": [
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          }
+        ],
+        "profile": "compact",
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [
+              23110377,
+              23110387,
+              23110397,
+              23110407,
+              23110417,
+              23110427,
+              23110437,
+              23110447,
+              23110457,
+              23110467,
+              23110477,
+              23110487,
+              23110497,
+              23110507,
+              23110517,
+              23110527,
+              23110537,
+              23110547,
+              23110557,
+              23110567,
+              23110577,
+              23110587,
+              23110597,
+              23110607,
+              23110617,
+              23110627,
+              23110637,
+              23110647,
+              23110657,
+              23110667
+            ],
+            "pool": []
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 30,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "structural_reason": "AR-3's fresh-wide on fresh seeds: 120 tasks, a new input on every task (more than the 32-slot store holds), the same seeds every repeat.",
+        "tasks_per_repeat": 120
+      }
+    ],
+    "why_new": "A new sequence so learning has something to discover: AR-3's same-wide-cycle was planned at L0 by the AR-2 policy and never carried memory, so its learned belief could not change a choice; a-same-coprime-cycle is built so that a memory scale is the cold choice and its inputs recur heavily across repeats, which gives the learned belief a choice it could reverse. The four other slots keep the AR-3 structures on fresh seeds. Every input rule is an AR-2 rule and every task the V1.0 16-cell task. Written from structural reasons only; not run, simulated, or priced before the seal."
+  },
+  "status": "PREREGISTERED — SOFTWARE SIMULATION",
+  "strategic_constraints": [
+    "Customer acquisition: later (not claimed).",
+    "Customer feedback: not a development gate.",
+    "Hardware correspondence: V1.5 remains PROPOSED.",
+    "Physical board power: unmeasured — needs real board.",
+    "4D-SCP: research stub, not integrated — 4D-SCP STUB.",
+    "Acquisition gate: LOCKED (0 of 5)."
+  ],
+  "success": "PRIMARY (all must hold for MET). C1: the multi-agent system's TOTAL proxy numerator over the whole sequence (every ledger component, including the one-time evidence verification, the summary reads and writes, any window re-simulation, F3 recovery, and the probes) is LESS THAN OR EQUAL TO the baseline total min(B1, B2), both baselines re-run on the AR-3a sequence (the verdict uses '<='; whether strict '<' also holds is reported separately and is not part of the verdict). C2: bit-exact on 100% of tasks for every system (as AR-3). C3: 100% probe rejection (P1-P8). C4: every ledger reconciles exactly (as AR-3). C5: faults handled: F1 and F2 as AR-3; F3 (if injected) rejected by its check words, with the authentic record re-read and verified.",
+  "verdict": "MET if C1-C5 all hold. NOT MET if C1 fails or any of C2-C5 fails. INSUFFICIENT_EVIDENCE only when: the V1.4 or AR-1 evidence does not verify against its pinned sha256; an AR-2 engine file does not match its AR-2 sealed sha256; an AR-3 engine file AR-3a runs does not match its AR-3 sealed sha256; the committed AR-3 fixture does not match its pinned sha256 or the bound derived from it differs from the declared constants; the run is incomplete; or the two full runs are not identical. If NOT MET, NOT MET is recorded. No policy, workload, fault, bound, or constant may change after the seal; a bug found after the run is reported, not silently fixed, and the committed fixture must be reproduced from the seal commit.",
+  "verification": "Symmetric verification, identical for every system and unchanged from AR-2: every task an arm delivers is recomputed on the plain flat V0 path (the driver's `flat` arm) and every cell word, face, and outcome is compared with the delivered output; the charge is the flat arm's measured numerator for those tasks, so it depends only on the tasks, not on the system. Each block also pays a Workspace A audit of 7 outcome words and a budget check. No result is re-used without this recomputation: a warm continuation still executes every task and is verified exactly like a cold call. Records read from `.self()` memory (retention, recall probes) are audited against the pure V0 reference by the unchanged AR-1 functions, charged to verification. Work lost to a fault is discarded, not verified.",
+  "verification_symmetry": "The verification method is the one AR-2 declared, identical for every system: flat V0 recomputation of every delivered task with every word compared, plus a 7-word audit and a budget check per block, plus the AR-1 V0 audits of every .self() record read or retained. No verification is re-used by any system: a verification-reuse rule (for example accepting a result whose hash matches a verified record) was considered and rejected before the seal, because at honest SHA-256 cost (about 2,168 operations per 64-byte compression) hashing a task's words costs more than recomputing a cell step, so any such rule would only pay under a 1-operation hash convention and would favour the multi-agent system. The sealed AR-2 behaviour has no verification reuse either, so the baseline is not denied one."
+}
