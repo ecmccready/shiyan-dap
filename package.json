@@ -78,6 +78,7 @@
     "check:agent-runtime": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-agent-runtime.ts",
     "agent-runtime:ar2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/agent-runtime-ar2.ts",
     "check:agent-runtime-ar2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-agent-runtime-ar2.ts",
+    "agent-runtime:ar3": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/agent-runtime-ar3.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "engine:run": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-engine-run.ts",
