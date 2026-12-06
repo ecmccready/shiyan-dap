@@ -3,6 +3,7 @@
  * Run: npm run check:virtual-silicon-v0.9
  */
 import { AR1_PATHS } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
+import { AR2_PATHS } from "./agent-runtime-ar2-paths"; // agent-runtime AR-2 (after AR-1)
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -346,6 +347,7 @@ const allow = new Set([
   "src/components/capability/VirtualSiliconV14Section.tsx",
 ]);
 for (const rel of AR1_PATHS) allow.add(rel); // AR-1 files (Agent Runtime milestone, after V1.4)
+for (const rel of AR2_PATHS) changed.delete(rel); // agent-runtime AR-2 files are checked by check:agent-runtime-ar2
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V0.9 files and the earlier allowlists", unexpected.length === 0, unexpected.join(", "));
 const frozenTouched = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/")

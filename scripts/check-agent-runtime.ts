@@ -18,6 +18,7 @@ import {
   ar1ViewFile, buildAR1Fixture, preregistrationBodyAR1,
 } from "../src/lib/capability/engine/agent-runtime/demo-ar1";
 import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths";
+import { AR2_PATHS } from "./agent-runtime-ar2-paths"; // agent-runtime AR-2 (after AR-1)
 
 const root = join(import.meta.dirname, "..");
 /** The main commit AR-1 was built on (V1.4 #95 merged, .vercel ignore). Every diff-relative guard compares against it. */
@@ -200,6 +201,7 @@ check("the evidence entry on the proof and acceptance surfaces only gained the A
 
 const changed = new Set<string>();
 for (const line of `${git("diff", "--name-only", AR1_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const rel of AR2_PATHS) changed.delete(rel); // agent-runtime AR-2 files are checked by check:agent-runtime-ar2
 const AR1_FILES = [...AR1_PATHS];
 const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", "package.json"];
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */
