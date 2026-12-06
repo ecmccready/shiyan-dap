@@ -203,6 +203,10 @@ const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/ca
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */
 const EDITED_CHECKS = readdirSync(join(root, "scripts")).filter((name) => /^check-virtual-silicon(-v[0-9.]+a?)?\.ts$/.test(name)).map((name) => `scripts/${name}`);
 const allow = new Set([...AR1_FILES, ...SHARED, ...EDITED_CHECKS]);
+// README.md is never edited by AR-1: it must equal the base or current origin/main (where the README status fix may land), so it is not a diff-scope failure.
+const readmeNow = read("README.md");
+const readmeUntouched = readmeNow === git("show", `${AR1_BASE}:README.md`) || readmeNow === git("show", "origin/main:README.md");
+if (readmeUntouched) allow.add("README.md");
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the AR-1 files, the two additive surfaces, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 check("the AR-1 path list names every AR-1 file and the one route", AR1_FILES.includes(PAGE) && AR1_ROUTE === PAGE && AR1_FILES.every((rel) => existsSync(join(root, rel))));
@@ -215,9 +219,9 @@ const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR1_BASE, "--", 
 const badEdits = EDITED_CHECKS.filter((rel) => diffLines(rel, "-").length !== (REPORTED_CHECK_EDITS_AR1[rel] ?? 0)
   || !diffLines(rel, "+").every((line) => /AR1|AR-1|agent-runtime|V14_HEAD = "a446398ce2329d4af0fa890d860adbd1f5d44dc0"/.test(line)));
 check("earlier checks only gained the AR-1 import and allow line, the AR-1 route exclusion, and V1.3 / V1.4 range pins (counts listed in the report)", badEdits.length === 0, badEdits.join(", "));
-const protectedHits = [...changed].filter((rel) => /^src\/lib\/level4\//.test(rel) || /^hw\/scp4d\/rtl\//.test(rel) || /roe|misdiagnos|global-snapshot|\/global\//i.test(rel) || /^fixtures\/capability\//.test(rel) || rel === "README.md"
+const protectedHits = [...changed].filter((rel) => /^src\/lib\/level4\//.test(rel) || /^hw\/scp4d\/rtl\//.test(rel) || /roe|misdiagnos|global-snapshot|\/global\//i.test(rel) || /^fixtures\/capability\//.test(rel)
   || /^src\/components\/capability\/VirtualSilicon(V\d+Section|Proposal)\.tsx$/.test(rel) || rel === "src/components/LicensingNotice.tsx" || rel === "src/components/ProofToPilot.tsx");
-check("protected paths untouched: Level 4, ROE, Global Misdiagnosis, 4D-SCP RTL, every V0-V1.4 fixture and section, the roadmap, licensing, gate wiring, README", protectedHits.length === 0, protectedHits.join(", "));
+check("protected paths untouched: Level 4, ROE, Global Misdiagnosis, 4D-SCP RTL, every V0-V1.4 fixture and section, the roadmap, licensing, gate wiring; README not edited by AR-1", protectedHits.length === 0 && readmeUntouched, protectedHits.join(", "));
 const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
 const before = routes(git("ls-tree", "-r", "--name-only", AR1_BASE, "src/app"));
 const after = routes(git("ls-files", "src/app") + "\n" + git("ls-files", "--others", "--exclude-standard", "src/app"));
