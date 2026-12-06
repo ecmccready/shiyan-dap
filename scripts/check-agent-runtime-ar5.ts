@@ -38,6 +38,8 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
 /** Current main when AR-5 branched: the AR-4 merge (#102). */
 const AR5_BASE = AR5_BASE_COMMIT;
+/** Pinned at AR-5a: the AR-5 merge (#103); AR-5's own diff is AR5_BASE..AR5_END so later milestones do not disturb it. */
+const AR5_END = "438038fd43f30badc5ef1a311c31fd3919402b6e";
 const PAGE = AR1_ROUTE;
 const SECTION = "src/components/capability/AgentRuntimeAR5Section.tsx";
 let failures = 0;
@@ -47,7 +49,7 @@ function check(name: string, ok: boolean, detail = "") {
   if (!ok) failures += 1;
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
 }
-const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR5_BASE, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
+const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR5_BASE, AR5_END, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
 const addedBy = (rel: string) => git("log", "--diff-filter=A", "--format=%H", "--", rel).trim().split("\n").filter(Boolean);
 const isAncestor = (a: string, b: string) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch { return false; } };
 const reseal = (text: string, field: string) => { const body = JSON.parse(text) as Record<string, unknown>; const hash = body[field]; delete body[field]; const s = seal(body, field); return s.text === text && s.hash === hash; };
@@ -182,14 +184,14 @@ check("no tier wording, patient, or diagnosis wording in AR-5 files or the page"
 
 // 10. Immutability, scope, routes
 const AR4_CHECK = "scripts/check-agent-runtime-ar4.ts";
-const historyUntouched = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS].filter((rel) => rel !== PAGE && rel !== "scripts/check-agent-runtime.ts" && rel !== AR4_CHECK).filter((rel) => git("diff", AR5_BASE, "--", rel) !== "");
+const historyUntouched = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS].filter((rel) => rel !== PAGE && rel !== "scripts/check-agent-runtime.ts" && rel !== AR4_CHECK).filter((rel) => git("diff", AR5_BASE, AR5_END, "--", rel) !== "");
 check("AR-4 (fixture, preregistration, engines, section, data), AR-3a, AR-3, AR-2, and AR-1 files are byte-identical to main", historyUntouched.length === 0, historyUntouched.join(", "));
 const EARLIER = [...readdirSync(join(root, "scripts")).filter((name) => /^check-virtual-silicon(-v[0-9.]+a?)?\.ts$/.test(name)).map((name) => `scripts/${name}`), "scripts/check-agent-runtime.ts"];
 const V01_CHECK = "scripts/check-virtual-silicon-v0.1.ts";
 const v01Added = diffLines(V01_CHECK, "+");
 check("the V0.1 check only gained one seed-scan allowlist entry for the AR-5 fixture (one measured float happens to contain a V0.1 seed's digits)",
   diffLines(V01_CHECK, "-").length === 0 && v01Added.length === 1 && v01Added[0]!.includes('"fixtures/capability/ar-5.json"'));
-const editedEarlier = EARLIER.filter((rel) => rel !== V01_CHECK && git("diff", AR5_BASE, "--", rel) !== "");
+const editedEarlier = EARLIER.filter((rel) => rel !== V01_CHECK && git("diff", AR5_BASE, AR5_END, "--", rel) !== "");
 const badEarlier = editedEarlier.filter((rel) => diffLines(rel, "-").length !== 0 || diffLines(rel, "+").length !== 2 || !diffLines(rel, "+").every((line) => line.includes("agent-runtime AR-5") && line.includes("AR5_PATHS")));
 check(`earlier checks only gained the AR-5 import and one AR5_PATHS line each (${editedEarlier.length} files, 0 lines removed)`, badEarlier.length === 0 && editedEarlier.length === 15, badEarlier.join(", "));
 const ar4Removed = diffLines(AR4_CHECK, "-");
@@ -200,7 +202,7 @@ check("the AR-4 check only gained the AR4_END pin (2 added lines) and pinned 5 r
 const pkgAdded = diffLines("package.json", "+");
 check("package.json only gained the three AR-5 scripts", diffLines("package.json", "-").length === 0 && pkgAdded.length === 3 && pkgAdded.every((line) => /"(check:)?agent-runtime(-|:)ar5(:view)?"/.test(line)), pkgAdded.join(" | "));
 const changed = new Set<string>();
-for (const line of `${git("diff", "--name-only", AR5_BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const line of git("diff", "--name-only", AR5_BASE, AR5_END).split("\n")) if (line.trim()) changed.add(line.trim());
 const allow = new Set([...AR5_PATHS, PAGE, "package.json", AR4_CHECK, ...EARLIER]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the AR-5 files, the agent-runtime page, package scripts, the AR-4 check pin, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
@@ -211,7 +213,7 @@ const walk = (dir: string): string[] => readdirSync(join(root, dir)).flatMap((na
 const routes = (list: string[]) => list.filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort().join(",");
 const appChanged = [...changed].filter((rel) => rel.startsWith("src/app/"));
 check("routes: none added, deleted, or renamed; the only src/app change is the agent-runtime page",
-  routes(git("ls-tree", "-r", "--name-only", AR5_BASE, "src/app").split("\n")) === routes(walk("src/app")) && appChanged.join(",") === PAGE && !git("diff", "--name-status", "-M", AR5_BASE, "--", "src/app").split("\n").some((line) => /^(R|D|A)/.test(line)));
+  routes(git("ls-tree", "-r", "--name-only", AR5_BASE, "src/app").split("\n")) === routes(walk("src/app")) && appChanged.join(",") === PAGE && !git("diff", "--name-status", "-M", AR5_BASE, AR5_END, "--", "src/app").split("\n").some((line) => /^(R|D|A)/.test(line)));
 
 console.log(`${failures === 0 ? "PASS" : "FAIL"} check-agent-runtime-ar5 (${count} checks)`);
 if (failures > 0) process.exit(1);

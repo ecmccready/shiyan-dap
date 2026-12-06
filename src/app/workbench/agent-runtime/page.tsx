@@ -6,6 +6,7 @@ import { AgentRuntimeAR3Section } from "@/components/capability/AgentRuntimeAR3S
 import { AgentRuntimeAR3aSection } from "@/components/capability/AgentRuntimeAR3aSection";
 import { AgentRuntimeAR4Section } from "@/components/capability/AgentRuntimeAR4Section";
 import { AgentRuntimeAR5Section } from "@/components/capability/AgentRuntimeAR5Section";
+import { AgentRuntimeAR5aSection } from "@/components/capability/AgentRuntimeAR5aSection";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -49,6 +50,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm text-sky-200" data-ar5-header-link>
             Latest milestone below AR-4: <Link href="#ar5" className={linkClass}>AR-5 — Real Resource Dispatch</Link> (pre-registered; real bounded jobs on this machine&apos;s CPU, adaptive selection vs every fixed allocation; no GPU present; hardware correspondence is a separate proposed track).
           </p>
+          <p className="text-sm text-sky-200" data-ar5a-header-link>
+            Amendment below AR-5 (which stays NOT MET): <Link href="#ar5a" className={linkClass}>AR-5 Amendment A — calibration repayment over a longer deployment</Link> (separately pre-registered; round count derived from the AR-5 rounds; fresh calibration charged in full; CPU only, no GPU).
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -73,6 +77,8 @@ export default function AgentRuntimePage() {
         <AgentRuntimeAR4Section />
 
         <AgentRuntimeAR5Section />
+
+        <AgentRuntimeAR5aSection />
 
         <LicensingNotice />
 
