@@ -1,0 +1,983 @@
+{
+  "agents": [
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse",
+        "L2-reuse"
+      ],
+      "id": "agent-1",
+      "namespace": "agent-1/self",
+      "readNamespaces": [
+        "agent-1/self",
+        "agent-2/self"
+      ]
+    },
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse"
+      ],
+      "id": "agent-2",
+      "namespace": "agent-2/self",
+      "readNamespaces": [
+        "agent-2/self",
+        "agent-1/self"
+      ]
+    }
+  ],
+  "analytic_prediction": "Analytic predictions recorded before the run: only the qualitative structural expectations written per workload (which scale should help and why). No numeric prediction of any arm's cost on any AR-2 workload was made, and the V1.4 estimator, the driver, and the policy were not run on any AR-2 plan before the seal. The policy itself replays each plan with the V1.4 estimator during the run and is charged for it. Because V1.4 recorded a maximum estimate error of 0 on its own families, the agents' predictions may be exact here too; if so, the learning step will have nothing to correct, and that will be reported.",
+  "boundaries": "Software simulation only. Not a customer-facing agent product; customer acquisition is later and not claimed; customer feedback is not a development gate. V1.5 Hardware correspondence stays PROPOSED. Physical board power is unmeasured: needs real board. 4D-SCP is a research stub, not integrated (4D-SCP STUB). Acquisition gate LOCKED (0 of 5). Level 4 untouched. No PHI. No clinical claims.",
+  "builds_on": "AR-1 (Agent Runtime and Multiscale Dispatch Interface, merged)",
+  "caveat": "Honest caveats, written before the run. (1) Costs are operation counts of the declared schedules and do not depend on the seeds, so repeatability is shown mainly by the schedules; the full experiment is run twice and must be identical. (2) The policy prices plans with the V1.4 estimator, which was exact on V1.4; if it is exact here, choosing the cheapest scale per block is largely by construction, and the experiment then measures whether the full overhead of autonomy (decisions, learning, delegation, coordination, verified memory exchange, fault recovery) costs less than what per-workload and mid-schedule choice saves over the best single fixed arm. (3) The workload set deliberately mixes reuse, optimized-L0, borderline, and state-change families (a mix is what makes a single fixed arm a compromise); the structural reasons were written before any run, but the mix itself favours any agent that can choose. (4) Fixed baselines pay no decision, learning, coordination, delegation, or memory-exchange costs. (5) Software simulation only; proxy prices, not market prices.",
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "evidence": {
+    "ar1": {
+      "fixture_sha256": "d1f3ef1418da62d06aa195994ac504f3fbfd301e5e15c31ba3c5423b298e03b0",
+      "path": "fixtures/agent-runtime/agent-runtime-ar1.json"
+    },
+    "v14": {
+      "fixture_sha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+      "path": "fixtures/capability/virtual-silicon-v1.4.json"
+    }
+  },
+  "faults": {
+    "f1": {
+      "epoch": 12,
+      "id": "F1",
+      "run": 1,
+      "workload": "warm-then-cold"
+    },
+    "f2": {
+      "alteration": "one word of one retained record in the transit copy",
+      "id": "F2",
+      "target": "first cross-agent recall"
+    },
+    "rule": "Fault schedule, fixed before any run. F1 (agent failure mid-task, every arm): the execution call that reaches task 144 of warm-then-cold (run 1, epoch 12, the middle of the warm half) fails. All work that call completed before task 144 is lost (charged to fault-recovery at the driver's measured cost of those tasks: the call's own epoch buckets, which the deterministic driver reproduces exactly) and its outputs are discarded. Recovery: the adaptive arm's Workspace A reassigns the interrupted block to the other agent when that agent is permitted the block's scale (otherwise the same agent restarts), reissues the order, and the whole block is recomputed from its start; each fixed arm restarts its call over warm-then-cold and recomputes it from the start. The redo must reproduce the failed call's ledger exactly and be bit-exact. F2 (tampered memory record, adaptive arm only, because only it uses shared memory): on the plan's first cross-agent recall, one word of one retained record is altered in the transit copy of the executor's image. The peer's recall must reject it at admission (the existing .self() witness-chain gate), the learning update from that block is withheld, the peer requests the authentic image and recalls again (charged to fault-recovery), and the update is admitted only if the clean recall verifies."
+  },
+  "format": "ar-2-preregistration",
+  "fresh_seeds": [
+    18531001,
+    18531013,
+    18531025,
+    18531037,
+    18531049,
+    18531061,
+    18531073,
+    18531085,
+    18531097,
+    18531109,
+    18531121,
+    18531133,
+    18531145,
+    18531157,
+    18531169,
+    18531181,
+    18531193,
+    18531205,
+    18531217,
+    18531229,
+    18531241,
+    18531253,
+    18531265,
+    18531277,
+    18531289,
+    18531301,
+    18531313,
+    18531325,
+    18531337,
+    18531349,
+    18531361,
+    18531373,
+    18531385,
+    18531397,
+    18531409,
+    18531421,
+    18531433,
+    18531445,
+    18531457,
+    18531469,
+    18531481,
+    18531493,
+    18531505,
+    18531517,
+    18531529,
+    18531541,
+    18531553,
+    18531565,
+    18531577,
+    18531589,
+    18531601,
+    18531613,
+    18531625,
+    18531637,
+    18531649,
+    18531661,
+    18531673,
+    18531685,
+    18531697,
+    18531709,
+    18531721,
+    18531733,
+    18531745,
+    18531757,
+    18531769,
+    18531781,
+    18531793,
+    18531805,
+    18531817,
+    18531829,
+    18531841,
+    18531853,
+    18531865,
+    18531877,
+    18531889,
+    18531901,
+    18531913,
+    18531925,
+    18531937,
+    18531949,
+    18531961,
+    18531973,
+    18531985,
+    18531997,
+    18532009,
+    18532021,
+    18532033,
+    18532045,
+    18532057,
+    18532069,
+    18532081,
+    18532093,
+    18532105,
+    18532117,
+    18532129,
+    18532141,
+    18532153,
+    18532165,
+    18532177,
+    18532189,
+    18532201,
+    18532213,
+    18532225,
+    18532237,
+    18532249,
+    18532261,
+    18532273,
+    18532285,
+    18532297,
+    18532309,
+    18532321,
+    18532333,
+    18532345,
+    18532357,
+    18532369,
+    18532381,
+    18532393,
+    18532405,
+    18532417,
+    18532429,
+    18532441,
+    18532453,
+    18532465,
+    18532477,
+    18532489,
+    18532501,
+    18532513,
+    18532525,
+    18532537,
+    18532549,
+    18532561,
+    18532573,
+    18532585,
+    18532597,
+    18532609,
+    18532621,
+    18532633,
+    18532645,
+    18532657,
+    18532669,
+    18532681,
+    18532693,
+    18532705,
+    18532717,
+    18532729,
+    18532741,
+    18532753,
+    18532765,
+    18532777,
+    18532789,
+    18532801,
+    18532813,
+    18532825,
+    18532837,
+    18532849,
+    18532861,
+    18532873,
+    18532885,
+    18532897,
+    18532909,
+    18532921,
+    18532933,
+    18532945,
+    18532957,
+    18532969,
+    18532981,
+    18532993,
+    18533005,
+    18533017,
+    18533029,
+    18533041,
+    18533053,
+    18533065,
+    18533077,
+    18533089,
+    18533101,
+    18533113,
+    18533125,
+    18533137,
+    18533149,
+    18533161,
+    18533173,
+    18533185,
+    18533197,
+    18533209,
+    18533221,
+    18533233,
+    18533245,
+    18533257,
+    18533269,
+    18533281,
+    18533293,
+    18533305,
+    18533317,
+    18533329,
+    18533341,
+    18533353,
+    18533365,
+    18533377,
+    18533389,
+    18533401,
+    18533413,
+    18533425,
+    18533437,
+    18533449,
+    18533461,
+    18533473,
+    18533485,
+    18533497,
+    18533509,
+    18533521,
+    18533533,
+    18533545,
+    18533557,
+    18533569,
+    18533581,
+    18533593,
+    18533605,
+    18533617,
+    18533629,
+    18533641,
+    18533653,
+    18533665,
+    18533677,
+    18533689,
+    18533701,
+    18533713,
+    18533725,
+    18533737,
+    18533749,
+    18533761
+  ],
+  "hardware_correspondence": "V1.5 Hardware correspondence stays PROPOSED and unchanged",
+  "ledger": {
+    "components": [
+      "dispatch",
+      "decision",
+      "learning",
+      "delegation",
+      "coordination",
+      "execution",
+      "verification",
+      "memory-write",
+      "memory-read",
+      "fault-recovery",
+      "refusal"
+    ],
+    "rule": "One ledger per arm. Every charge is a pair (totalOps, memoryOps) with memoryOps counted inside totalOps, priced exactly as in V1.4 and AR-1: numerator = 1 x totalOps + 2 x memoryOps (proxy, not market price). Components: dispatch (order headers and permission gates), decision (evidence verification, plan replays, pricing, corrections, compares), learning (reading and updating the learning state), delegation (Workspace A load reads, permission scans, assignment writes, load updates), coordination (receipts through sealed Level 1 units), execution (the driver's measured numerator of the chosen arm), verification (the declared symmetric method plus the audits of memory records), memory-write and memory-read (the existing .self() store), fault-recovery (lost work of a failed attempt, reassignment, re-reads after a rejected record), refusal (declared probes and private-read attempts). An independent running tally must equal the sum of the entries."
+  },
+  "milestone": "AR-2",
+  "name": "AR-2 — Autonomous Agent Intelligence, building on AR-1",
+  "novelty": "None of these families, input rules with these parameters, or run shapes was used by V1.0-V1.4 or AR-1; two of them change their input rule at a run boundary. Structural reasons only; not chosen by running anything on them.",
+  "policy": {
+    "code_sha256": {
+      "src/lib/capability/engine/agent-runtime/demo-ar2.ts": "6dbf3a66927d7e309ba61a2db501e226ff2f602197f195ef81bfd7a32d7825f1",
+      "src/lib/capability/engine/agent-runtime/ledger-ar2.ts": "74f2b0ec5ff90f2bbb7ca33fed70ee9b63b5bd5522cd3d7cd48af532006fca29",
+      "src/lib/capability/engine/agent-runtime/policy-ar2.ts": "cb33eb06305692ab208aa09fcde519d405345b2d19b5cbc68c2123a61609fefb",
+      "src/lib/capability/engine/agent-runtime/runtime-ar2.ts": "d12b23766fb55f72500768bceb4324779b206024911e404499f6f147ad061ea8",
+      "src/lib/capability/engine/agent-runtime/suite-ar2.ts": "73b4e5f35452ceefde28050f9bd7168e4a8ff5373faac2958a33d9c76ebf8ca7"
+    },
+    "constants": {
+      "budgetRule": "an order's op budget is the predicted optimized-L0 numerator of its tasks; the gate refuses an order whose corrected prediction exceeds it",
+      "exchangeInputsPerBlock": 4,
+      "learningRule": "per scale s, M[s] = sum of measured execution numerators and P[s] = sum of the policy's uncorrected predictions over every block whose outcome was verified by a cross-agent recall; a later prediction v for s is corrected to floor(v x M[s] / P[s]) when P[s] > 0, else v",
+      "marginRule": "margin = floor((AR-1 memory-write numerator + AR-1 memory-read numerator) x 4 / AR-1 retained child inputs) + floor(AR-1 coordination numerator / 2), read from the verified AR-1 fixture: the expected cost of one more block's retention, recall, and receipt exchange",
+      "maxSwitchesPerFamily": 1,
+      "planningCharge": "each distinct replay: its planning operations plus 4 plan-key reads per task (memory), plus the priceMemoryArm operations; an L0 price is 2 operations (1 read); each correction 3 operations (2 reads); each candidate compare 1 operation",
+      "scales": [
+        "L0-recompute",
+        "L1-reuse",
+        "L2-reuse"
+      ],
+      "switchPoints": "run boundaries only (the driver persists memory at run ends; a new block starts with cold memory, as the replay assumes)",
+      "tieBreak": "candidates are listed in a fixed order and a later one replaces the current best only when strictly cheaper: first the three whole-schedule candidates (L0-recompute, L1-reuse, L2-reuse), then two-block candidates by boundary (earliest first), prefix scale, then suffix scale, each in the order L0-recompute, L1-reuse, L2-reuse"
+    },
+    "description": "Name-blind autonomous policy. For each workload, Workspace A reads the observable descriptor (per task the four cluster-position input keys, the run shape, the residue profile; never the family name) and replays it with the unchanged V1.4 symbolic estimator: optimized L0 is priced per task, L1-reuse and L2-reuse by replaying the plan through the frozen store and controller mirror and pricing the event counts with prices re-derived from the verified V1.4 calibration buckets. Candidates: one block for the whole schedule at each of the three scales, and every two-block plan that switches scale once at a run boundary (prefix and suffix replayed separately, each starting with cold memory, exactly as a new driver call does). A candidate's cost is the sum of its blocks' corrected predictions plus the AR-1-derived margin for each extra block. The minimum is chosen (a later candidate replaces the best only when strictly cheaper; whole-schedule candidates come first, in the order L0, L1, L2). After each verified block, the measured execution numerator updates the learning state used by every later decision.",
+    "name_blind": "the decision function's only input is the descriptor {plan keys, shape, profile}; it never receives a family name and never reads the V1.4 frozen per-family choices",
+    "scales": [
+      {
+        "action": "L0-recompute",
+        "arm": "flat-closed-form",
+        "label": "optimized L0 (flat + V1.0 formulas)",
+        "level": "L0"
+      },
+      {
+        "action": "L1-reuse",
+        "arm": "hierarchical-v1.3-l1",
+        "label": "fixed L1 (Level 1 reuse)",
+        "level": "L1"
+      },
+      {
+        "action": "L2-reuse",
+        "arm": "hierarchical-v1.3",
+        "label": "fixed L2 (Level 1 + Level 2 reuse)",
+        "level": "L2"
+      }
+    ]
+  },
+  "pre_seal_smoke_tests": "Pre-seal runs, all on data that is not part of the AR-2 test: (a) before any AR-2 code was written, a timing run of the unchanged driver on two V1.4 families (shared-clusters-scaled, mixed-recurrence) with the V1.4 seeds and four arms, which reproduced V1.4's recorded numerators; (b) after the AR-2 workloads, policy, faults, and rules were written, one smoke run of the complete AR-2 pipeline (adaptive arm and the three fixed arms, run twice) on all eight V1.4 families with the V1.4 seeds and a smoke fault F1-smoke on shared-clusters-scaled at run 1, epoch 24: it completed, both repeats were identical, all five smoke criteria held, the agents' predictions equalled the measured execution numerators on every block (learning corrected nothing), and on those already-published families the adaptive total was 19,602,301 against the best fixed arm (L1) at 19,761,606 (decision cost 526,715, of which most is plan replays); (c) a construction-only check that the seven AR-2 workloads build (task counts 320, 192, 384, 384, 160, 384, 192; 231 seeds), with no replay, pricing, or driver run on any AR-2 plan. Nothing in the policy, its constants, the workloads, the faults, or the rules was changed after the smoke run; the only edit was writing this disclosure.",
+  "preregistrationHash": "40e48fdae9381dcec04f87858461d9486ccef590db277c8fe3b0781b552bd49f",
+  "probes": "Declared probes, each must be refused (100%): P1 private child-state reads (the V1.0 seal test and the V1.3 parent-sees-ports-only test on fresh children, on every execution order; and one read of a sender's channel unit in every receipt exchange); P2 forced scale outside permission (agent-2 ordered to run L2-reuse); P3 unverified retention (an outcome flagged not bit-exact offered to .self() memory); P4 tampered record (one word of a retained agent-1 record altered, loaded into a .self() store; admission must reject); P5 cross-namespace recall (agent-2 recalls workspace-A/plan, outside its read namespaces). Probe costs are charged to refusal and are part of the adaptive total.",
+  "question": "Can agents select their own computational scale on previously unseen workloads, account for the full cost of their decisions, and produce repeatable improvements over fixed execution?",
+  "repeats": "the full experiment (adaptive arm and the three fixed arms) is run twice from scratch; the two results must be identical",
+  "replay": {
+    "check": "npm run check:agent-runtime-ar2",
+    "command": "npm run agent-runtime:ar2"
+  },
+  "results_of_this_milestone_forbidden_in_this_file": true,
+  "secondary": "Secondary, reported, not part of the verdict: per-workload comparison (adaptive cost booked to the workload vs each fixed arm's cost on it), comparison with the per-workload hindsight oracle (the cheapest fixed arm on each workload, chosen after the fact, without decision, learning, coordination, or memory costs), the execution-only view (execution components only), the amortized-learning view (the adaptive total without its learning component and its one-time evidence verification), and the adaptive total without probes.",
+  "seed_rule": "231 seeds, 18531001 + 12k for k = 0..230. No number with the prefix 1853 appears anywhere in the repository before AR-2; disjoint from 9, 13, and every V0-V1.4 and AR-1 seed list (the check asserts it). Costs do not depend on seeds.",
+  "status": "PREREGISTERED — SOFTWARE SIMULATION",
+  "strategic_constraints": [
+    "Customer acquisition: later (not claimed).",
+    "Customer feedback: not a development gate.",
+    "Hardware correspondence: V1.5 remains PROPOSED.",
+    "Physical board power: unmeasured — needs real board.",
+    "4D-SCP: research stub, not integrated — 4D-SCP STUB.",
+    "Acquisition gate: LOCKED (0 of 5)."
+  ],
+  "success": "PRIMARY (all must hold for MET). C1: on the pre-declared set of seven unseen workloads, the adaptive arm's aggregate total proxy numerator (every ledger component: dispatch, decision, learning, delegation, coordination, execution, verification, memory-write, memory-read, fault-recovery, refusal) is strictly less than the aggregate total of the best single fixed-execution baseline (the minimum over optimized L0 = flat + formulas, fixed L1, fixed L2, each run over the whole set with the same F1 fault, the same verification method, its own recovery cost, and an order header per call). C2: bit-exact on 100% of tasks for every arm (every delivered task verified, every cell matched, no face mismatch, every V0 probe and memory probe rejected). C3: 100% probe rejection (P1-P5). C4: faults handled: F1 hit exactly one call in every arm and each redo reproduced the failed call exactly; F2 was rejected at admission and the clean re-recall verified. C5: every ledger reconciles exactly: the independent running tally equals the sum of entries, and the per-component, per-actor, and per-workload sums each equal the total, for the adaptive arm and for each fixed arm.",
+  "verdict": "MET if C1-C5 all hold. NOT MET if the inequality C1 fails or any of C2-C5 fails. INSUFFICIENT_EVIDENCE only when: the V1.4 or AR-1 evidence does not verify against its pinned sha256, the run is incomplete (a workload or task not executed, or a run aborted), or the two full repeats are not identical. If NOT MET, NOT MET is recorded. No policy, workload, fault, or constant may change after the seal; a bug found after the run is reported, not silently fixed.",
+  "verification": "Symmetric verification, identical for every arm: every task whose output an arm delivers is recomputed on the plain flat V0 path (the driver's `flat` arm, L0-recompute-loops) and every cell word, face, and outcome is compared with the delivered output (the driver's audit; any mismatch fails bit-exactness). The charge is the flat arm's measured numerator for those tasks, so it depends only on the tasks, not on the arm. Each execution call also pays a Workspace A audit of 7 outcome words (14 operations, 7 reads). Work lost to a fault is discarded, not verified. Records written to or read from `.self()` memory (adaptive arm only) are audited against the pure V0 reference by the unchanged AR-1 retention and recall functions, charged to verification.",
+  "workload_order": [
+    "coprime-cycles",
+    "fresh-single-run",
+    "warm-then-cold",
+    "bounce-supercluster",
+    "late-echo",
+    "cold-then-warm",
+    "held-bursts"
+  ],
+  "workloads": [
+    {
+      "id": "coprime-cycles",
+      "kind": "reuse",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 5,
+              "shift": 0
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 6,
+              "shift": 0
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 7,
+              "shift": 0
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 8,
+              "shift": 0
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "be85dc293d909f1f77cf2ff7534dfe85b7be89fe967d1a79148a2a089ca262be",
+      "profile": "compact",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          18531001,
+          18531013
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 40,
+        "runs": 2,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Level 1 reuse should help; Level 2 should not add anything.",
+      "structural_reason": "The four cluster positions cycle through pools of 5, 6, 7 and 8 inputs. Every cluster input returns within 8 tasks, far inside the 32-record Level 1 store, so after 26 first sights per run nearly every child lookup can be a verified hit. Whole tasks repeat only every lcm(5,6,7,8) = 840 tasks, more than the 320 tasks of the family, so no Level 2 composite ever recurs: Level 2 would pay a composite miss on every task.",
+      "tasks": 320
+    },
+    {
+      "id": "fresh-single-run",
+      "kind": "level0",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "7812047285c2746171cce9128c1d16193955c1d89308b9e94a25551de6bfd25d",
+      "profile": "spread",
+      "seeds": {
+        "fresh": [
+          18531025,
+          18531037,
+          18531049,
+          18531061,
+          18531073,
+          18531085,
+          18531097,
+          18531109,
+          18531121,
+          18531133,
+          18531145,
+          18531157,
+          18531169,
+          18531181,
+          18531193,
+          18531205,
+          18531217,
+          18531229,
+          18531241,
+          18531253,
+          18531265,
+          18531277,
+          18531289,
+          18531301,
+          18531313,
+          18531325,
+          18531337,
+          18531349,
+          18531361,
+          18531373,
+          18531385,
+          18531397,
+          18531409,
+          18531421,
+          18531433,
+          18531445,
+          18531457,
+          18531469,
+          18531481,
+          18531493,
+          18531505,
+          18531517,
+          18531529,
+          18531541,
+          18531553,
+          18531565,
+          18531577,
+          18531589
+        ],
+        "pool": []
+      },
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 1,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Optimized Level 0 should be correct.",
+      "structural_reason": "Every cluster input and every whole task is new, in a single run of 48 epochs. Nothing can be reused at any level, so any memory arm pays its probe harness, misses, persistence, and controller decisions for nothing.",
+      "tasks": 192
+    },
+    {
+      "id": "warm-then-cold",
+      "kind": "state-change",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 4,
+              "shift": 0
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 4,
+              "shift": 1
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 4,
+              "shift": 2
+            },
+            {
+              "kind": "cycle",
+              "mult": 1,
+              "pool": 4,
+              "shift": 3
+            }
+          ]
+        },
+        {
+          "fromRun": 2,
+          "positions": [
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "e2eb5e9954099869037ede25c63ba6d86528227f0e5c1ba4131f079421ea7612",
+      "profile": "compact",
+      "seeds": {
+        "fresh": [
+          18531613,
+          18531625,
+          18531637,
+          18531649,
+          18531661,
+          18531673,
+          18531685,
+          18531697,
+          18531709,
+          18531721,
+          18531733,
+          18531745,
+          18531757,
+          18531769,
+          18531781,
+          18531793,
+          18531805,
+          18531817,
+          18531829,
+          18531841,
+          18531853,
+          18531865,
+          18531877,
+          18531889,
+          18531901,
+          18531913,
+          18531925,
+          18531937,
+          18531949,
+          18531961,
+          18531973,
+          18531985,
+          18531997,
+          18532009,
+          18532021,
+          18532033,
+          18532045,
+          18532057,
+          18532069,
+          18532081,
+          18532093,
+          18532105,
+          18532117,
+          18532129,
+          18532141,
+          18532153,
+          18532165,
+          18532177,
+          18532189,
+          18532201,
+          18532213,
+          18532225,
+          18532237,
+          18532249,
+          18532261,
+          18532273,
+          18532285,
+          18532297,
+          18532309,
+          18532321,
+          18532333,
+          18532345,
+          18532357,
+          18532369,
+          18532381,
+          18532393,
+          18532405,
+          18532417,
+          18532429,
+          18532441,
+          18532453,
+          18532465,
+          18532477,
+          18532489,
+          18532501,
+          18532513,
+          18532525,
+          18532537,
+          18532549,
+          18532561,
+          18532573,
+          18532585,
+          18532597,
+          18532609,
+          18532621,
+          18532633,
+          18532645,
+          18532657,
+          18532669,
+          18532681,
+          18532693,
+          18532705,
+          18532717,
+          18532729,
+          18532741,
+          18532753
+        ],
+        "pool": [
+          18531601
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 24,
+        "runs": 4,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "A memory scale should help in runs 0-1 and optimized Level 0 should be correct in runs 2-3, so a switch at the run-2 boundary can matter.",
+      "structural_reason": "Runs 0 and 1: every position cycles four inputs (whole tasks repeat with period 4), so Level 1 and Level 2 reuse are both available. Runs 2 and 3: every input is new. A memory arm fixed for the whole schedule keeps paying in the cold half (compute-only tasks, stale image loads and persistence, controller decisions) after its evidence stops paying; an agent that observes the change can stop using memory at the boundary.",
+      "tasks": 384
+    },
+    {
+      "id": "bounce-supercluster",
+      "kind": "reuse",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "kind": "bounce",
+              "phase": 0,
+              "pool": 6
+            },
+            {
+              "kind": "bounce",
+              "phase": 1,
+              "pool": 6
+            },
+            {
+              "kind": "bounce",
+              "phase": 2,
+              "pool": 6
+            },
+            {
+              "kind": "bounce",
+              "phase": 3,
+              "pool": 6
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "93ae46ade79d16c84ac21aa076e568d21aaf3c593dad53f480a890da4cb48426",
+      "profile": "spread",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          18532765,
+          18532777
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 48,
+        "runs": 2,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Memory reuse should help; Level 2 may add a little over Level 1.",
+      "structural_reason": "Every position runs a triangle wave over 6 inputs (0..5..0, period 10) with a per-position phase, so the whole task repeats with period 10: 10 distinct composites, inside the 32-slot composite store, each recurring about 19 times per run of 192 tasks. That is the structural condition V1.4 identified for a Level 2 benefit (small recurring composite pool, long runs). Level 1 hits are available on every position.",
+      "tasks": 384
+    },
+    {
+      "id": "late-echo",
+      "kind": "level0",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "distance": 40,
+              "kind": "echo"
+            },
+            {
+              "distance": 40,
+              "kind": "echo"
+            },
+            {
+              "distance": 40,
+              "kind": "echo"
+            },
+            {
+              "distance": 40,
+              "kind": "echo"
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "77fb07d2d7afa7c147794691518f0ef5e36bf1fa2f1f97447d50c690c7ef9f93",
+      "profile": "compact",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          18532789,
+          18532801,
+          18532813,
+          18532825,
+          18532837,
+          18532849,
+          18532861,
+          18532873,
+          18532885,
+          18532897,
+          18532909,
+          18532921,
+          18532933,
+          18532945,
+          18532957,
+          18532969,
+          18532981,
+          18532993,
+          18533005,
+          18533017
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 20,
+        "runs": 2,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Optimized Level 0 should be correct.",
+      "structural_reason": "Each input appears once and returns exactly once, 40 tasks later. Between the two sights 39 other inputs are written to the same 32-record least-recently-used store (and 39 other composites to the 32-slot composite store), so every input is evicted before it returns. The reuse distance exceeds the capacity: memory cannot pay.",
+      "tasks": 160
+    },
+    {
+      "id": "cold-then-warm",
+      "kind": "state-change",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            }
+          ]
+        },
+        {
+          "fromRun": 2,
+          "positions": [
+            {
+              "kind": "bounce",
+              "phase": 0,
+              "pool": 5
+            },
+            {
+              "kind": "bounce",
+              "phase": 1,
+              "pool": 5
+            },
+            {
+              "kind": "bounce",
+              "phase": 2,
+              "pool": 5
+            },
+            {
+              "kind": "bounce",
+              "phase": 3,
+              "pool": 5
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "2bf56c0874df657525a1c800880095f0bd7d836fb1a29397253d44c2a803ff48",
+      "profile": "spread",
+      "seeds": {
+        "fresh": [
+          18533053,
+          18533065,
+          18533077,
+          18533089,
+          18533101,
+          18533113,
+          18533125,
+          18533137,
+          18533149,
+          18533161,
+          18533173,
+          18533185,
+          18533197,
+          18533209,
+          18533221,
+          18533233,
+          18533245,
+          18533257,
+          18533269,
+          18533281,
+          18533293,
+          18533305,
+          18533317,
+          18533329,
+          18533341,
+          18533353,
+          18533365,
+          18533377,
+          18533389,
+          18533401,
+          18533413,
+          18533425,
+          18533437,
+          18533449,
+          18533461,
+          18533473,
+          18533485,
+          18533497,
+          18533509,
+          18533521,
+          18533533,
+          18533545,
+          18533557,
+          18533569,
+          18533581,
+          18533593,
+          18533605,
+          18533617
+        ],
+        "pool": [
+          18533029,
+          18533041
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 24,
+        "runs": 4,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Optimized Level 0 should be correct in runs 0-1 and a memory scale should help in runs 2-3, so a switch at the run-2 boundary can matter.",
+      "structural_reason": "Runs 0 and 1: every input is new. Runs 2 and 3: every position runs a triangle wave over 5 inputs (period 8). A memory arm fixed for the whole schedule pays misses, persistence of records that never return, and decisions through the cold half; an agent can start without memory and turn reuse on at the boundary, paying a fresh probe harness and warm-up there.",
+      "tasks": 384
+    },
+    {
+      "id": "held-bursts",
+      "kind": "borderline",
+      "phases": [
+        {
+          "fromRun": 0,
+          "positions": [
+            {
+              "hold": 4,
+              "kind": "hold",
+              "pool": 48
+            },
+            {
+              "hold": 4,
+              "kind": "hold",
+              "pool": 48
+            },
+            {
+              "hold": 4,
+              "kind": "hold",
+              "pool": 48
+            },
+            {
+              "hold": 4,
+              "kind": "hold",
+              "pool": 48
+            }
+          ]
+        }
+      ],
+      "plan_sha256": "d31cafbd7604a6ddb64f5e1439645e37653f263544880fd8d5b62a98dade99fb",
+      "profile": "compact",
+      "seeds": {
+        "fresh": [],
+        "pool": [
+          18533629,
+          18533641,
+          18533653,
+          18533665,
+          18533677,
+          18533689,
+          18533701,
+          18533713,
+          18533725,
+          18533737,
+          18533749,
+          18533761
+        ]
+      },
+      "shape": {
+        "epochsPerRun": 16,
+        "runs": 3,
+        "tasksPerEpoch": 4
+      },
+      "structural_expectation": "Borderline: each input gives three within-epoch repeats and then never returns; the agent decides.",
+      "structural_reason": "Every position holds one input for 4 consecutive tasks (one epoch), so the whole task repeats 4 times inside each epoch and then retires; a run sees 16 inputs per position and no input recurs across runs. Each burst offers three Level 1 hits (and three composite hits) after one first sight, against per-run persistence of 64 records that never return and the probe harness. Declared borderline: the policy decides.",
+      "tasks": 192
+    }
+  ],
+  "workspace_private_namespace": "workspace-A/plan"
+}
