@@ -15,3 +15,4 @@ fixtures/scp/uart-ff-work/
 fixtures/scp/versa-work/
 # v0.1.21 sweep scratch. Reports under fixtures/scp/v0121-pnr/ are committed.
 fixtures/scp/v0121-work/
+.vercel/
