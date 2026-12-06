@@ -4,6 +4,7 @@
  * fixture, and checks seeds, scope, frozen files, the pipeline surfaces, and the boundaries.
  * Run: npm run check:virtual-silicon-v1.2
  */
+import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -257,6 +258,7 @@ const EDITED = [
 const V12A_FILES = ["fixtures/capability/virtual-silicon-v1.2-amendment-a.json", "fixtures/capability/virtual-silicon-v1.2-amendment-a-prereg.json", "scripts/virtual-silicon-v1.2a-benchmark.ts", "scripts/check-virtual-silicon-v1.2a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v12a.ts"];
 const V13_FILES = ["fixtures/capability/virtual-silicon-v1.3.json", "fixtures/capability/virtual-silicon-v1.3-prereg.json", "scripts/virtual-silicon-v1.3-benchmark.ts", "scripts/check-virtual-silicon-v1.3.ts", "src/lib/capability/engine/virtual-silicon/suite-v13.ts", "src/lib/capability/engine/virtual-silicon/estimator-v13.ts", "src/lib/capability/engine/virtual-silicon/driver-v13.ts", "src/lib/capability/engine/virtual-silicon/hierarchy-v13.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v13.ts", "src/components/capability/VirtualSiliconV13Section.tsx", "fixtures/capability/virtual-silicon-v1.3-amendment-a.json", "fixtures/capability/virtual-silicon-v1.3-amendment-a-prereg.json", "scripts/virtual-silicon-v1.3a-benchmark.ts", "scripts/check-virtual-silicon-v1.3a.ts", "src/lib/capability/engine/virtual-silicon/amendment-v13a.ts", "fixtures/capability/virtual-silicon-v1.4.json", "fixtures/capability/virtual-silicon-v1.4-prereg.json", "scripts/virtual-silicon-v1.4-benchmark.ts", "scripts/check-virtual-silicon-v1.4.ts", "src/lib/capability/engine/virtual-silicon/suite-v14.ts", "src/lib/capability/engine/virtual-silicon/estimator-v14.ts", "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts", "src/components/capability/VirtualSiliconV14Section.tsx"];
 const allow = new Set([...V12_FILES, ...EDITED, ...V12A_FILES, ...V13_FILES]);
+for (const rel of AR1_PATHS) allow.add(rel); // AR-1 files (Agent Runtime milestone, after V1.4)
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.2 files, the page, roadmap, evidence entry, package scripts, and earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
@@ -312,11 +314,11 @@ check("virtual-silicon page only gained lines and mounts V1.2 after V1.1 with it
   && page.indexOf("<VirtualSiliconV11Section />") < page.indexOf("<VirtualSiliconV12Section />") && page.includes("V1.2 is CURRENT, and Hardware correspondence, renumbered from V1.2 to V1.3, stays proposed."));
 check("earlier sections (V0.9, V1.0, V1.1 with amendment A) are byte-identical to origin/main",
   ["VirtualSiliconV09Section.tsx", "VirtualSiliconV10Section.tsx", "VirtualSiliconV11Section.tsx"].every((name) => git("diff", "--name-only", "origin/main", "--", `src/components/capability/${name}`).trim() === ""));
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
 const mainRoutes = routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app"));
 const nowRoutes = routes(walk("src/app").join("\n"));
 check("route diff: no route deleted, renamed, or added",
-  mainRoutes.length > 0 && mainRoutes.join(",") === nowRoutes.join(",") && git("diff", "--name-status", "-M", "origin/main", "--", "src/app").split("\n").every((line) => !/^(R|D|A)/.test(line)));
+  mainRoutes.length > 0 && mainRoutes.join(",") === nowRoutes.join(",") && git("diff", "--name-status", "-M", "origin/main", "--", "src/app").split("\n").every((line) => !/^(R|D|A)/.test(line) || line.endsWith(AR1_ROUTE))); // AR-1 route added after V1.4
 const PIPELINE_PAGES = ["src/app/workbench/compute-proof/page.tsx", "src/app/workbench/pilot/page.tsx", "src/app/workbench/acceptance/page.tsx"];
 check("compute-proof, pilot, and acceptance pages are byte-identical and mount the evidence entry",
   PIPELINE_PAGES.every((rel) => git("diff", "--name-only", "origin/main", "--", rel).trim() === "" && read(rel).includes("<VirtualSiliconEvidenceEntry />")));

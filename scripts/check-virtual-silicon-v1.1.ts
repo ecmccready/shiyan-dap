@@ -4,6 +4,7 @@
  * and proves the original customer pipeline was only added to, never altered.
  * Run: npm run check:virtual-silicon-v1.1
  */
+import { AR1_PATHS, AR1_ROUTE } from "./agent-runtime-paths"; // Agent Runtime milestone (AR-1), after V1.4
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -356,6 +357,7 @@ const allow = new Set([
   "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts",
   "src/components/capability/VirtualSiliconV14Section.tsx",
 ]);
+for (const rel of AR1_PATHS) allow.add(rel); // AR-1 files (Agent Runtime milestone, after V1.4)
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
@@ -417,7 +419,7 @@ check("proposal edit only renumbers the roadmap: V1.0 RECORDED, V1.1 CURRENT, Ha
 // ---------------------------------------------------------------------------
 // Original pipeline: routes unchanged, pages only gained additive evidence
 
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
 const mainRoutes = routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app"));
 const nowRoutes = routes(walk("src/app").join("\n"));
 const deletedRoutes = mainRoutes.filter((rel) => !nowRoutes.includes(rel));
