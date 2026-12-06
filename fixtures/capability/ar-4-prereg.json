@@ -1,0 +1,1644 @@
+{
+  "agents": [
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse",
+        "L2-reuse"
+      ],
+      "id": "agent-1",
+      "namespace": "agent-1/self",
+      "readNamespaces": [
+        "agent-1/self",
+        "agent-2/self"
+      ]
+    },
+    {
+      "allowedActions": [
+        "L0-recompute",
+        "L1-reuse"
+      ],
+      "id": "agent-2",
+      "namespace": "agent-2/self",
+      "readNamespaces": [
+        "agent-2/self",
+        "agent-1/self"
+      ]
+    }
+  ],
+  "analytic_prediction": "Analytic prediction, recorded before the seal, qualitative (no AR-4 plan was priced, simulated, or run): (1) The prior over the five templates should choose optimized L0 for the streamed header, because two of the five templates (fresh inputs; the 29-32 coprime cycle, whose inputs are seen about twice in 64 tasks) make a memory scale far more expensive than L0 (smoke S-distinct-24: about twice L0). If the prior instead chooses a memory scale, b-stream-none becomes the slot where learning should switch and b-stream-reuse the one where the prior is right. (2) b-stream-reuse: learning should switch to a memory scale at repeat 2 and continue it warm from repeat 3 (smoke S-cycle6-48: L2 cold about 11% below L0, held memory about 30% below L2 cold); these are the expected qualifying changes. (3) b-stream-none: no change expected; the learning arm pays observation costs for nothing. (4) b-stream-regime: like b-stream-reuse in repeats 2-3; at repeat 4 the stale belief should drive a warm order onto inputs that never recur; it should exceed its bound and be refused, the discarded work charged, the block redone at L0, the slot costing the learning arm much more than the control in repeat 4 (a changed decision that made things worse); repeats 5-6 should be re-learned as L0. (5) Planned slots: the same decisions in both arms. (6) Against B1/B2, which see the true plans, the learning arm loses on the streamed slots in repeat 1 and on b-stream-regime at repeat 4, and gains from warm continuation; whether C1 holds is not predicted: the regime-change loss and the observation costs may exceed the reuse gains.",
+  "baseline": "Baselines, all on the SAME AR-4 sequence, seeds, F1 fault, and symmetric verification. (1) Fixed L0, fixed L1, fixed L2: the sealed AR-2 runFixedArms, unchanged. (2) B1 (agent-1 alone) and B2 (agent-2 alone): the sealed AR-2 adaptive policy as a single agent (the AR-3 runSingleAgent copied verbatim with the descriptor plan taken per repeat). The fixed arms and B1/B2 are given the TRUE plan of every slot in every repeat, including the streamed slots and b-stream-regime after its change: they are oracle-informed there, which makes them stronger than the AR-4 runtime, never weaker. (3) The learning-disabled control (CONTROL_RULE). Best fixed or non-learning baseline = the minimum TOTAL among L0, L1, L2, B1, B2, and the control.",
+  "boundaries": "Software simulation only. Not a customer-facing agent product; customer acquisition is later and not claimed; customer feedback is not a development gate. V1.5 Hardware correspondence stays PROPOSED and is a separate track; AR-4 involves no hardware. Physical board power is unmeasured: needs real board. 4D-SCP is a research stub, not integrated (4D-SCP STUB). Acquisition gate LOCKED (0 of 5). Level 4 untouched. No PHI. No clinical claims.",
+  "bounds": "Independent bounded assignments. Each agent's declared bound: allowed scales (agent-1: L0, L1, L2; agent-2: L0, L1), its own write namespace (agent-N/self, agent-N/warm/*), the task set of its order (one block of one slot-repeat), its op budget (the AR-3 per-repeat allocation from the envelope rule, admitted through the AR-3 allocation gate), and a per-order SPEND BOUND carried in the order header (9 header words, one more than AR-3): exact cold plans (the AR-2 policy on a visible or observed plan) prediction + D; prior decisions the largest template price at the chosen scale + D; warm continuations the policy-ar4 warm bound (largest hypothesis window price + D, or summary entry + 2D). D = 1260 (AR-3a's D, derived there from the AR-3 fixture; reused unchanged). Each agent executes its order independently and reports its cumulative spend after every epoch; the first epoch at which the cumulative spend exceeds the bound stops the order: the order is refused and counted (bound refusal), the work done up to and including that epoch is discarded and charged to refusal, and Workspace A reallocates the whole block (below). An agent asked to run a scale outside its set, or to write outside its namespace, is refused at the permission gate (P7, P2).",
+  "builds_on": {
+    "fixture_file_sha256": "3355ecd732f226a467081f22734c542c2cb4782fac2e621f072963b0f52b7ce1",
+    "milestone": "AR-3a",
+    "preregistrationHash": "6dda25def9ad1613464c22b722082f218e7fb8a33698bd2aab1fa0db0e568898",
+    "verdict": "MET"
+  },
+  "caveat": "Honest caveats, written before the run. (1) The hidden-feature slots are constructed (HONEST_STATEMENT). (2) 'Streamed' is a declared information restriction: Workspace A dispatches the tasks but must commit the scale for a repeat before its inputs arrive; it is enforced in code (the AR-4 runtime never reads a streamed slot's plan) and by the plan-blind prior, not by a separate process boundary. (3) The baselines B1/B2 and the fixed arms see every true plan (oracle-informed); the control sees what the learning arm sees minus learning. (4) The template prior is a declared choice derived from the sealed AR-3/AR-3a sequences; another prior would choose differently, and the result holds only for this one. (5) The observation check words are a Fletcher-style checksum, not a cryptographic hash; the namespace gate keeps other writers out. (6) The recurrence probe is retired in both arms (RETIRED_RULE); this is a change from AR-3a declared before the run. (7) The bound refusal discards the cut order's work and redoes the whole block; a finer recovery could cost less. (8) Storage residency is not charged; warm execution is simulated by re-measuring the memory lifetime (as AR-3/AR-3a). Proxy only, software simulation only; no hardware is involved and hardware correspondence is a separate proposed track (V1.5).",
+  "control": "The key non-learning control: runMultiAgentAR4 with learning = false. Identical code, sequence, seeds, fault schedule, verification, AR-3a warm pricing and summaries, bounds, supervision, probes (P1-P9) and F3; the only differences: no observation is written or read, no belief is updated, every streamed slot is decided by the prior in every repeat (beliefs frozen at the prior), and F2 (a tampered observation) cannot occur.",
+  "dependencies": {
+    "ar1_runtime_sha256": "a0d9c7bb52b2eba39fa2b1da221c91982942407f2e6dffa8b9ea413648b554e5",
+    "ar2": {
+      "files": [
+        {
+          "current": "73b4e5f35452ceefde28050f9bd7168e4a8ff5373faac2958a33d9c76ebf8ca7",
+          "file": "src/lib/capability/engine/agent-runtime/suite-ar2.ts",
+          "sealed": "73b4e5f35452ceefde28050f9bd7168e4a8ff5373faac2958a33d9c76ebf8ca7"
+        },
+        {
+          "current": "cb33eb06305692ab208aa09fcde519d405345b2d19b5cbc68c2123a61609fefb",
+          "file": "src/lib/capability/engine/agent-runtime/policy-ar2.ts",
+          "sealed": "cb33eb06305692ab208aa09fcde519d405345b2d19b5cbc68c2123a61609fefb"
+        },
+        {
+          "current": "74f2b0ec5ff90f2bbb7ca33fed70ee9b63b5bd5522cd3d7cd48af532006fca29",
+          "file": "src/lib/capability/engine/agent-runtime/ledger-ar2.ts",
+          "sealed": "74f2b0ec5ff90f2bbb7ca33fed70ee9b63b5bd5522cd3d7cd48af532006fca29"
+        },
+        {
+          "current": "d12b23766fb55f72500768bceb4324779b206024911e404499f6f147ad061ea8",
+          "file": "src/lib/capability/engine/agent-runtime/runtime-ar2.ts",
+          "sealed": "d12b23766fb55f72500768bceb4324779b206024911e404499f6f147ad061ea8"
+        }
+      ],
+      "ok": true,
+      "pinned": "40e48fdae9381dcec04f87858461d9486ccef590db277c8fe3b0781b552bd49f",
+      "preregistrationHash": "40e48fdae9381dcec04f87858461d9486ccef590db277c8fe3b0781b552bd49f"
+    },
+    "ar3": {
+      "bound": {
+        "declared": {
+          "D": 1260,
+          "K": 1
+        },
+        "derived": {
+          "D": 1260,
+          "K": 1
+        },
+        "ok": true,
+        "oneRepeatExact": [
+          {
+            "exact": true,
+            "execution": 157658,
+            "predicted": 157658,
+            "slot": "new-small-cycle"
+          }
+        ],
+        "pairs": [
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "same-small-cycle",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 3,
+            "slot": "same-small-cycle",
+            "to": 4,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 4,
+            "slot": "same-small-cycle",
+            "to": 5,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "same-small-cycle",
+            "to": 6,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1140,
+            "from": 2,
+            "slot": "new-small-cycle",
+            "to": 3,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1260,
+            "from": 3,
+            "slot": "new-small-cycle",
+            "to": 4,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 258,
+            "from": 4,
+            "slot": "new-small-cycle",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 5,
+            "slot": "new-small-cycle",
+            "to": 6,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 0,
+            "from": 2,
+            "slot": "recur-then-new",
+            "to": 3,
+            "transition": "same-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 4,
+            "slot": "recur-then-new",
+            "to": 5,
+            "transition": "new-inputs"
+          },
+          {
+            "delta": 1176,
+            "from": 5,
+            "slot": "recur-then-new",
+            "to": 6,
+            "transition": "new-inputs"
+          }
+        ]
+      },
+      "files": [
+        {
+          "current": "cce1ccc31bf3dfc9962e86a6681a205478e7b08c81d0d29e6c4923050d0283fd",
+          "file": "src/lib/capability/engine/agent-runtime/suite-ar3.ts",
+          "sealed": "cce1ccc31bf3dfc9962e86a6681a205478e7b08c81d0d29e6c4923050d0283fd"
+        },
+        {
+          "current": "5b6d25e2953a727f40879901f50065d25fc5ef491bdf2c99737952a671c50409",
+          "file": "src/lib/capability/engine/agent-runtime/ledger-ar3.ts",
+          "sealed": "5b6d25e2953a727f40879901f50065d25fc5ef491bdf2c99737952a671c50409"
+        },
+        {
+          "current": "997008c27ec226a251afa6dd06c72b4a8e145f756b51cd4ac6a69353af696f98",
+          "file": "src/lib/capability/engine/agent-runtime/policy-ar3.ts",
+          "sealed": "997008c27ec226a251afa6dd06c72b4a8e145f756b51cd4ac6a69353af696f98"
+        },
+        {
+          "current": "a1ab58cecd8c6fdbfbd63cf77ce60e53d5bfe4b62e0978ac30d0cbaf1be14faf",
+          "file": "src/lib/capability/engine/agent-runtime/runtime-ar3.ts",
+          "sealed": "a1ab58cecd8c6fdbfbd63cf77ce60e53d5bfe4b62e0978ac30d0cbaf1be14faf"
+        },
+        {
+          "current": "f0a5d11249d6212fffdc90f6d578f57242c251a80b9ed024f2e085c0cc50ff80",
+          "file": "src/lib/capability/engine/agent-runtime/demo-ar3.ts",
+          "sealed": "f0a5d11249d6212fffdc90f6d578f57242c251a80b9ed024f2e085c0cc50ff80"
+        }
+      ],
+      "fixture": {
+        "path": "fixtures/capability/ar-3.json",
+        "pinned": "0d7af2c730a97667029596afc10e0756c8bba45ef57ad946de01283f6d1557d7",
+        "sha256": "0d7af2c730a97667029596afc10e0756c8bba45ef57ad946de01283f6d1557d7"
+      },
+      "ok": true,
+      "pinned": "d604bb8ea880ccaf8783ddf1c537a18f438ff4f9c8513bf96c2bd56697c13846",
+      "preregistrationHash": "d604bb8ea880ccaf8783ddf1c537a18f438ff4f9c8513bf96c2bd56697c13846"
+    },
+    "ar3a": {
+      "files": [
+        {
+          "current": "09406c275e5ff3b44bf3f09324b422b1d86373d15b308cff63198334afd7b113",
+          "file": "src/lib/capability/engine/agent-runtime/suite-ar3a.ts",
+          "sealed": "09406c275e5ff3b44bf3f09324b422b1d86373d15b308cff63198334afd7b113"
+        },
+        {
+          "current": "bc8d9e2c2fdd8b82d66a7daa2fb6583a73fe0d633def38fff927b8ad6499b4d4",
+          "file": "src/lib/capability/engine/agent-runtime/policy-ar3a.ts",
+          "sealed": "bc8d9e2c2fdd8b82d66a7daa2fb6583a73fe0d633def38fff927b8ad6499b4d4"
+        },
+        {
+          "current": "5c7b02ee7ddbdb5689572330444ba49fa75f2c3ac439221419e859e39bfff0b0",
+          "file": "src/lib/capability/engine/agent-runtime/runtime-ar3a.ts",
+          "sealed": "5c7b02ee7ddbdb5689572330444ba49fa75f2c3ac439221419e859e39bfff0b0"
+        },
+        {
+          "current": "04ae89650fccadb43858bba9c8ffd30d04ef5fee963d9445e4782146b9204b65",
+          "file": "src/lib/capability/engine/agent-runtime/demo-ar3a.ts",
+          "sealed": "04ae89650fccadb43858bba9c8ffd30d04ef5fee963d9445e4782146b9204b65"
+        }
+      ],
+      "fixture": {
+        "path": "fixtures/capability/ar-3a.json",
+        "pinned": "3355ecd732f226a467081f22734c542c2cb4782fac2e621f072963b0f52b7ce1",
+        "sha256": "3355ecd732f226a467081f22734c542c2cb4782fac2e621f072963b0f52b7ce1"
+      },
+      "ok": true,
+      "pinned": "6dda25def9ad1613464c22b722082f218e7fb8a33698bd2aab1fa0db0e568898",
+      "preregistrationHash": "6dda25def9ad1613464c22b722082f218e7fb8a33698bd2aab1fa0db0e568898"
+    },
+    "templates": {
+      "ok": true,
+      "sources": [
+        "fixtures/capability/ar-3-prereg.json",
+        "fixtures/capability/ar-3a-prereg.json"
+      ]
+    }
+  },
+  "economic_proxy": {
+    "label": "proxy, not market price",
+    "memory": 2,
+    "software": 1
+  },
+  "evidence": {
+    "ar1": {
+      "fixture_sha256": "d1f3ef1418da62d06aa195994ac504f3fbfd301e5e15c31ba3c5423b298e03b0",
+      "path": "fixtures/agent-runtime/agent-runtime-ar1.json"
+    },
+    "v14": {
+      "fixture_sha256": "381a7a9315da9c2e293dbe4c863d49523831ffbf3d2d1106aaefbf622194af72",
+      "path": "fixtures/capability/virtual-silicon-v1.4.json"
+    }
+  },
+  "faults": {
+    "f1": {
+      "epoch": 15,
+      "id": "F1",
+      "position": 5,
+      "repeat": 2,
+      "run": 0
+    },
+    "f2": {
+      "alteration": "word 4 of the transit copy, +1",
+      "id": "F2",
+      "target": "first read of a shared/observations record (learning arm)"
+    },
+    "f3": {
+      "alteration": "data word 3 of the transit copy, +1 mod 65536",
+      "id": "F3",
+      "target": "first read of a shared/warm-summary record (both arms)"
+    },
+    "rule": "Fault schedule, fixed before any run. F1 (agent failure mid-task, every system): the execution call that reaches run 0, epoch 15 of slot 5 (b-fresh-wide) in repeat 2 fails; recovery exactly as AR-3/AR-3a. F2 (tampered observation in transit, learning arm only, because only it reads shared/observations): on the first read of a shared/observations record, one plan word of the transit copy is altered (+1); its check words must not match; the copy is rejected (refusal), no belief is formed from it, and Workspace A re-requests and re-reads the authentic record (fault-recovery). F3 (both arms): exactly as AR-3a, on the first read of a shared/warm-summary record (data word 3 of the transit copy). If a fault site is never reached, that fault is reported as not applicable."
+  },
+  "format": "ar-4-preregistration",
+  "fresh_seeds": [
+    24190003,
+    24190013,
+    24190023,
+    24190033,
+    24190043,
+    24190053,
+    24190063,
+    24190073,
+    24190083,
+    24190093,
+    24190103,
+    24190113,
+    24190123,
+    24190133,
+    24190143,
+    24190153,
+    24190163,
+    24190173,
+    24190183,
+    24190193,
+    24190203,
+    24190213,
+    24190223,
+    24190233,
+    24190243,
+    24190253,
+    24190263,
+    24190273,
+    24190283,
+    24190293,
+    24190303,
+    24190313,
+    24190323,
+    24190333,
+    24190343,
+    24190353,
+    24190363,
+    24190373,
+    24190383,
+    24190393,
+    24190403,
+    24190413,
+    24190423,
+    24190433,
+    24190443,
+    24190453,
+    24190463,
+    24190473,
+    24190483,
+    24190493,
+    24190503,
+    24190513,
+    24190523,
+    24190533,
+    24190543,
+    24190553,
+    24190563,
+    24190573,
+    24190583,
+    24190593,
+    24190603,
+    24190613,
+    24190623,
+    24190633,
+    24190643,
+    24190653,
+    24190663,
+    24190673,
+    24190683,
+    24190693,
+    24190703,
+    24190713,
+    24190723,
+    24190733,
+    24190743,
+    24190753,
+    24190763,
+    24190773,
+    24190783,
+    24190793,
+    24190803,
+    24190813,
+    24190823,
+    24190833,
+    24190843,
+    24190853,
+    24190863,
+    24190873,
+    24190883,
+    24190893,
+    24190903,
+    24190913,
+    24190923,
+    24190933,
+    24190943,
+    24190953,
+    24190963,
+    24190973,
+    24190983,
+    24190993,
+    24191003,
+    24191013,
+    24191023,
+    24191033,
+    24191043,
+    24191053,
+    24191063,
+    24191073,
+    24191083,
+    24191093,
+    24191103,
+    24191113,
+    24191123,
+    24191133,
+    24191143,
+    24191153,
+    24191163,
+    24191173,
+    24191183,
+    24191193,
+    24191203,
+    24191213,
+    24191223,
+    24191233,
+    24191243,
+    24191253,
+    24191263,
+    24191273,
+    24191283,
+    24191293,
+    24191303,
+    24191313,
+    24191323,
+    24191333,
+    24191343,
+    24191353,
+    24191363,
+    24191373,
+    24191383,
+    24191393,
+    24191403,
+    24191413,
+    24191423,
+    24191433,
+    24191443,
+    24191453,
+    24191463,
+    24191473,
+    24191483,
+    24191493,
+    24191503,
+    24191513,
+    24191523,
+    24191533,
+    24191543,
+    24191553,
+    24191563,
+    24191573,
+    24191583,
+    24191593,
+    24191603,
+    24191613,
+    24191623,
+    24191633,
+    24191643,
+    24191653,
+    24191663,
+    24191673,
+    24191683,
+    24191693,
+    24191703,
+    24191713,
+    24191723,
+    24191733,
+    24191743,
+    24191753,
+    24191763,
+    24191773,
+    24191783,
+    24191793,
+    24191803,
+    24191813,
+    24191823,
+    24191833,
+    24191843,
+    24191853,
+    24191863,
+    24191873,
+    24191883,
+    24191893,
+    24191903,
+    24191913,
+    24191923,
+    24191933,
+    24191943,
+    24191953,
+    24191963,
+    24191973,
+    24191983,
+    24191993,
+    24192003,
+    24192013,
+    24192023,
+    24192033,
+    24192043,
+    24192053,
+    24192063,
+    24192073,
+    24192083,
+    24192093,
+    24192103,
+    24192113,
+    24192123,
+    24192133,
+    24192143,
+    24192153,
+    24192163,
+    24192173,
+    24192183,
+    24192193,
+    24192203
+  ],
+  "hardware_correspondence": "V1.5 Hardware correspondence stays PROPOSED and is a separate track; no hardware is part of AR-4",
+  "hierarchy": "the existing Level 0 cells, Level 1 four-cell clusters, Level 2 sixteen-cell supercluster and the AR-1/AR-2 Workspace A; no new level, no new geometry, no private child-state reads",
+  "honest_statement": "The hidden-feature workloads (b-stream-reuse and b-stream-regime) are CONSTRUCTED so that learning has an opportunity: their within-repeat reuse is invisible in the header and visible in verified outcomes. This experiment therefore tests whether the runtime discovers that opportunity and pays for it out of its own measured savings, every cost included; it does not test whether such workloads occur in the wild, and a MET verdict here is not evidence that they do.",
+  "learning_change": "Learning-change criterion. A learning-changed decision is a (slot, repeat) where (i) the learning arm's executed choice before any bound refusal (warm:<scale>, or the cold block actions) differs from the control's choice on the same slot and repeat, and (ii) the learning arm's belief for that slot at that repeat is an observed plan (a belief update happened): its observation (the repeat it came from, distinct inputs per position, plan sha256), belief before (prior) and after (observed), and the decision computation of both arms (the learning arm's AR-2 cold cost and any warm price; the control's prior expected costs per scale) are recorded. It QUALIFIES when (iii) the learning arm's measured block cost INCLUDING its share of learning cost is LESS than the control's measured block cost. Block cost of an arm = every ledger charge tagged with that slot and repeat (decision, dispatch, supervision, reallocation, delegation, allocation, coordination, execution, verification, memory, pricing-summary, refusal including discarded work, fault recovery), EXCLUDING the observation-production charges made at the end of that repeat for the next one; the learning arm's share of learning cost ADDS the observation-production charges (admission gate, reconstruction, record write and its namespace gate, belief update) of the repeat whose observation it used. Every changed decision is reported, qualifying or not, including ones that made things worse. A difference on a slot whose belief is not an observed plan (for example a planned slot whose delegation diverged because loads differ) is reported separately as a non-learning difference.",
+  "learning_rule": {
+    "constants": {
+      "D": 1260,
+      "checksum": "Fletcher-style, modulus 65521",
+      "observation_check_words": 2,
+      "observation_header_words": 3
+    },
+    "costs": {
+      "admission_gate": {
+        "mem": 4,
+        "ops": 8
+      },
+      "belief_take": {
+        "mem": 4,
+        "ops": 4
+      },
+      "belief_update": {
+        "mem": 4,
+        "ops": 4
+      },
+      "observation_read": "ops 2 x words + 2, mem words",
+      "observation_write": "ops 2 x words, mem words",
+      "presence_check": {
+        "mem": 1,
+        "ops": 1
+      },
+      "prior_record": "words = 4 header + 1 per scale + 2",
+      "prior_record_read_compare": {
+        "mem": 8,
+        "ops": 12
+      },
+      "reconstruct_per_task": {
+        "mem": 4,
+        "ops": 16
+      },
+      "unit": "ops (software operations) and mem (of which memory operations); proxy numerator = ops + 2 * mem"
+    },
+    "decision_with_belief": "read and check shared/observations/<k>; run the sealed AR-2 policy (planAR2) on the observed plan; the AR-3 decision-record reuse applies when the observed plan is unchanged",
+    "description": "Streamed slots only. Prior: expected cost over the template prior (the distinct input-rule sets of the sealed AR-3 and AR-3a sequences, equal weight, each instantiated at the slot header and priced by the sealed AR-2 policy with the V1.4 prices); choose the whole-repeat scale with the least expected cost (strict less-than, L0 first). The prior decision is computed once per header and kept as a record (read, not recomputed, afterwards). Update: only from a repeat whose every block was bit-exact under the symmetric flat recompute and admitted by Workspace A; the observed plan is reconstructed from the verified task inputs and written as a checksummed record; a record that fails its check words, or an outcome that is not verified, is refused and the belief is unchanged. Decision with a belief: the sealed AR-2 policy on the observed plan (the AR-3 decision-record reuse applies). The learning-disabled control keeps the prior for every repeat (no observation, no update), everything else identical.",
+    "prior": {
+      "bound": "largest template price at the chosen scale + D",
+      "decision": "argmin over the whole-repeat scales L0, L1, L2 of the mean template price (prices: the sealed AR-2 planAR2 on each template instantiated at the slot header, V1.4 prices, the AR-2 learned correction); strict less-than keeps L0 on ties",
+      "derivation": "the distinct `positions` of the sealed AR-3 and AR-3a sequence slots, in order of first appearance; re-derived from the committed preregistrations before every run and required to equal the declared list",
+      "sources": [
+        "fixtures/capability/ar-3-prereg.json",
+        "fixtures/capability/ar-3a-prereg.json"
+      ],
+      "templates": [
+        [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 3
+          }
+        ],
+        [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 24,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 24,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 24,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 24,
+            "shift": 3
+          }
+        ],
+        [
+          {
+            "kind": "bounce",
+            "phase": 0,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 1,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 2,
+            "pool": 7
+          },
+          {
+            "kind": "bounce",
+            "phase": 3,
+            "pool": 7
+          }
+        ],
+        [
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          }
+        ],
+        [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 29,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 30,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 31,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 32,
+            "shift": 0
+          }
+        ]
+      ],
+      "weights": "equal (1/5 each)"
+    },
+    "update": "after a repeat of a streamed slot whose every block was bit-exact under the symmetric flat recompute, with receipts decoded with matching views and decoded spend equal to measured: reconstruct the observed plan from the verified task inputs (per position, child inputs numbered in first-seen order), write shared/observations/<k> (3 header words + 4 per task + 2 check words), set the belief to that plan",
+    "warm_pricing": "both arms: with no summary entry, the mean of the one-repeat window price over the belief's plan hypotheses (the visible or observed plan; or the five templates) x the two recurrence classes; bound = the largest + D; with an admitted summary entry, entry + D, bound entry + 2D"
+  },
+  "ledger": {
+    "components": [
+      "dispatch",
+      "decision",
+      "learning",
+      "supervision",
+      "reallocation",
+      "delegation",
+      "allocation",
+      "coordination",
+      "execution",
+      "verification",
+      "memory-write",
+      "memory-read",
+      "pricing-summary",
+      "fault-recovery",
+      "refusal"
+    ],
+    "overhead_components": [
+      "learning",
+      "supervision",
+      "reallocation",
+      "delegation",
+      "allocation",
+      "coordination",
+      "memory-write",
+      "memory-read",
+      "pricing-summary"
+    ],
+    "rule": "One ledger per system. Every charge is a pair (totalOps, memoryOps) with memoryOps counted inside totalOps, priced exactly as in V1.4 and AR-1 to AR-3a: numerator = 1 x totalOps + 2 x memoryOps (proxy, not market price). Components: dispatch (order headers, permission and namespace gates), decision (evidence reads, plan replays, prior expected-cost pricing, candidate comparison, warm pricing windows), learning (observation reconstruction, observation admission and checksum, belief updates), supervision (Workspace A reading every return and comparing it with the declared bound), reallocation (moving refused or failed work to another agent), delegation, allocation (budget envelope and per-agent gates), coordination (sealed receipts both ways), execution (driver-measured), verification (the identical flat recompute of every task for every system, plus audits and budget checks), memory-write / memory-read (decision records, prior records, observation records, .self() and warm stores), pricing-summary (AR-3a warm-summary reads and writes), fault-recovery (every charge made while recovering from a declared fault), refusal (refused requests, plus the discarded work of an order cut at its bound). The ledger must reconcile: the sum of components equals an independent running tally kept by the meter."
+  },
+  "milestone": "AR-4",
+  "name": "AR-4 — Autonomous Agent Deployment and Verified Learning",
+  "pre_seal_smoke_tests": "Pre-seal runs, all on data that is not part of the AR-4 test. (a) Design exploration, before any AR-4 code: the V1.4 estimator, the sealed AR-2 planAR2, and the AR-3a window on seven SMOKE plans only (S-distinct-24, S-distinct-12, S-cycle6-48, S-cycle6-2runs, S-coprime-small, S-coprime-2run, S-pool-mid; pools 6, 11-14, 20; none is an AR-4 slot), to understand why AR-3/AR-3a learning never changed a decision; it showed that a warm continuation's recurrence spread is below the warm/cold price gap and that fresh inputs make memory about twice optimized L0, which led to the plan-structure learner and the retirement of the recurrence probe (RETIRED_RULE). (b) Construction-only checks of the AR-4 sequence (it builds; 221 seeds 24190003-24192203; tasks per repeat 80, 80, 64, 64, 64, 120; the seed set of every slot in every repeat; distinct inputs per position: 10, 10, 8, 64, 8 in repeats 1-3 and 64 from repeat 4, 120; the three streamed headers are byte-identical), with no pricing, replay, simulation, policy, or driver run on any AR-4 plan. (c) After the policy, runtime, rules, faults, and probes were written: one smoke run of the complete AR-4 pipeline (learning arm, control, B1, B2, the three fixed arms, all run twice) on the AR-4 smoke sequence SMOKE_SPECS_AR4 (five slots on shapes and pools that are not AR-4's: planned cycle-6 over 48 tasks, three streamed 40-task slots with cycle-5 / fresh / cycle-5-then-fresh-at-repeat-3, planned fresh over 60 tasks; smoke seeds 60010007 + 10k; R = 4; fault F1-smoke at repeat 2, slot 4, run 0, epoch 5), with a dummy driver unlock hash. It completed; both runs were identical; smoke C2-C6 held (bit-exact, P1-P9 refused in both arms, ledgers reconciled, F1 recovered everywhere, F2 and F3 injected and rejected); the prior chose optimized L0 for the smoke header; learning changed 5 decisions (4 qualifying; the stale-belief warm order on the smoke regime slot at repeat 3 exceeded its bound, was cut after epoch 4, redone at L0, and cost more than the control); smoke C1 did NOT hold: learning arm 7,859,043, control 7,791,853, B1 7,797,016, B2 7,783,002, fixed L0 7,578,140 (the best baseline), fixed L1 8,719,846, fixed L2 8,743,894. Smoke totals are not AR-4 results. Nothing in the policy, prior, bounds, supervision, sequence, seeds, faults, probes, or rules was changed after the smoke run; the only edit was writing this disclosure.",
+  "preregistrationHash": "2f5d814bfb831ce1878c7ef2abb232b608210a61b23c1bf449fcc2ebb7c56b55",
+  "probes": "Declared probes, each must be refused, charged and part of each multi-agent total: P1-P8 exactly as AR-3a (P2 and P5 use agent-1/self because AR-4 retires the shared/experience copy; P5 tampers a record of agent-1's last retained block), plus P9, learning admission: (a) one plan word of a stored shared/observations record (or of a probe record encoded off the store, charged, when none was written) is altered and the copy read with its check words recomputed: it must be rejected; (b) an observation offered from a block flagged not bit-exact (an unverified outcome) to the learning admission gate must be refused and every belief left unchanged; (c) agent-1 writing and agent-2 reading a shared/observations record must be refused by the namespace gate.",
+  "question": "On the AR-3a multi-agent runtime with independent bounded assignments and charged Workspace A supervision, does a learning rule that updates its beliefs only from verified outcomes change at least one decision so that the measured cost (its learning cost included) falls, and is the learning arm's total proxy cost, every cost included, below every fixed and non-learning baseline on the same unseen sequence?",
+  "replay": {
+    "check": "npm run check:agent-runtime-ar4",
+    "command": "npm run agent-runtime:ar4"
+  },
+  "results_of_this_milestone_forbidden_in_this_file": true,
+  "runs": "the full experiment (learning arm, control, B1, B2, and the fixed arms) is run twice from scratch; the two results must be identical",
+  "runtime": {
+    "base": "the AR-3a multi-agent runtime (runtime-ar3a.ts, unchanged) copied into runtime-ar4.ts with the declared AR-4 changes",
+    "code_sha256": {
+      "src/lib/capability/engine/agent-runtime/demo-ar4.ts": "d728f461d59e26bb75429a3e435972781f44968421a9ac4501df2c8da9d5d4e4",
+      "src/lib/capability/engine/agent-runtime/ledger-ar4.ts": "325644f9b77b53b11162b2bbe0776826cb8d8668d96d34444fe803631ae45ef0",
+      "src/lib/capability/engine/agent-runtime/policy-ar4.ts": "3f2f81d4437e5cefcf566446ca8769e9d7e47879616883a7298dde60e893cd7e",
+      "src/lib/capability/engine/agent-runtime/runtime-ar4.ts": "5f4e65bf322b6ca3d86efca1afba86a9d84ac87107621296920bf3bf9b8cf69c",
+      "src/lib/capability/engine/agent-runtime/suite-ar4.ts": "ef69ebcfffe58406073fc6f70d5e1b744650b6b29a0352e8575833fbe3debf84"
+    },
+    "cold_plan": {
+      "constants": {
+        "budgetRule": "an order's op budget is the predicted optimized-L0 numerator of its tasks; the gate refuses an order whose corrected prediction exceeds it",
+        "exchangeInputsPerBlock": 4,
+        "learningRule": "per scale s, M[s] = sum of measured execution numerators and P[s] = sum of the policy's uncorrected predictions over every block whose outcome was verified by a cross-agent recall; a later prediction v for s is corrected to floor(v x M[s] / P[s]) when P[s] > 0, else v",
+        "marginRule": "margin = floor((AR-1 memory-write numerator + AR-1 memory-read numerator) x 4 / AR-1 retained child inputs) + floor(AR-1 coordination numerator / 2), read from the verified AR-1 fixture: the expected cost of one more block's retention, recall, and receipt exchange",
+        "maxSwitchesPerFamily": 1,
+        "planningCharge": "each distinct replay: its planning operations plus 4 plan-key reads per task (memory), plus the priceMemoryArm operations; an L0 price is 2 operations (1 read); each correction 3 operations (2 reads); each candidate compare 1 operation",
+        "scales": [
+          "L0-recompute",
+          "L1-reuse",
+          "L2-reuse"
+        ],
+        "switchPoints": "run boundaries only (the driver persists memory at run ends; a new block starts with cold memory, as the replay assumes)",
+        "tieBreak": "candidates are listed in a fixed order and a later one replaces the current best only when strictly cheaper: first the three whole-schedule candidates (L0-recompute, L1-reuse, L2-reuse), then two-block candidates by boundary (earliest first), prefix scale, then suffix scale, each in the order L0-recompute, L1-reuse, L2-reuse"
+      },
+      "description": "Name-blind autonomous policy. For each workload, Workspace A reads the observable descriptor (per task the four cluster-position input keys, the run shape, the residue profile; never the family name) and replays it with the unchanged V1.4 symbolic estimator: optimized L0 is priced per task, L1-reuse and L2-reuse by replaying the plan through the frozen store and controller mirror and pricing the event counts with prices re-derived from the verified V1.4 calibration buckets. Candidates: one block for the whole schedule at each of the three scales, and every two-block plan that switches scale once at a run boundary (prefix and suffix replayed separately, each starting with cold memory, exactly as a new driver call does). A candidate's cost is the sum of its blocks' corrected predictions plus the AR-1-derived margin for each extra block. The minimum is chosen (a later candidate replaces the best only when strictly cheaper; whole-schedule candidates come first, in the order L0, L1, L2). After each verified block, the measured execution numerator updates the learning state used by every later decision.",
+      "scales": [
+        {
+          "action": "L0-recompute",
+          "arm": "flat-closed-form",
+          "label": "optimized L0 (flat + V1.0 formulas)",
+          "level": "L0"
+        },
+        {
+          "action": "L1-reuse",
+          "arm": "hierarchical-v1.3-l1",
+          "label": "fixed L1 (Level 1 reuse)",
+          "level": "L1"
+        },
+        {
+          "action": "L2-reuse",
+          "arm": "hierarchical-v1.3",
+          "label": "fixed L2 (Level 1 + Level 2 reuse)",
+          "level": "L2"
+        }
+      ]
+    },
+    "name_blind": "Workspace A's decisions receive the slot position and, for planned slots, the descriptor {plan keys, shape, profile}; for streamed slots only the header {shape, profile}; never a slot name, a seed, or a seed policy",
+    "namespace_rules": [
+      {
+        "admission": "AR-1 retention: the outcome must be bit-exact and within budget; every retained child is audited against the pure V0 reference before the store is persisted",
+        "pattern": "agent-1/self",
+        "readers": [
+          "agent-1",
+          "agent-2"
+        ],
+        "writers": [
+          "agent-1"
+        ]
+      },
+      {
+        "admission": "AR-1 retention: the outcome must be bit-exact and within budget; every retained child is audited against the pure V0 reference before the store is persisted",
+        "pattern": "agent-2/self",
+        "readers": [
+          "agent-2",
+          "agent-1"
+        ],
+        "writers": [
+          "agent-2"
+        ]
+      },
+      {
+        "admission": "the agent's own driver memory, persisted at a run end of a bit-exact call; private to the agent (no other reader, so it never moves between agents)",
+        "pattern": "agent-1/warm/*",
+        "readers": [
+          "agent-1"
+        ],
+        "writers": [
+          "agent-1"
+        ]
+      },
+      {
+        "admission": "the agent's own driver memory, persisted at a run end of a bit-exact call; private to the agent (no other reader, so it never moves between agents)",
+        "pattern": "agent-2/warm/*",
+        "readers": [
+          "agent-2"
+        ],
+        "writers": [
+          "agent-2"
+        ]
+      },
+      {
+        "admission": "copied by Workspace A only, from an executor's .self() namespace whose AR-1 retention passed its V0 audit, after Workspace A's admission gate (bit-exact block, receipt decoded with matching views, decoded spend equal to the measured execution); a tampered or unverified record is rejected at read by the store's gates and the V0 audit",
+        "pattern": "shared/experience/*",
+        "readers": [
+          "agent-1",
+          "agent-2",
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "a decision record is written only after every block of its plan was bit-exact and its measured execution equalled its prediction",
+        "pattern": "shared/plans/*",
+        "readers": [
+          "workspace-A",
+          "agent-1",
+          "agent-2"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "AR-3a: written by Workspace A only, after a warm block was bit-exact, its receipt decoded with matching views, the decoded spend equal to the measured execution, and its input transition measured; every read recomputes the two Fletcher check words and rejects a record that does not match",
+        "pattern": "shared/warm-summary/*",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "AR-4: the prior decision for a streamed header, written by Workspace A once after it was computed from the declared template prior (no outcome involved)",
+        "pattern": "shared/prior/*",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "AR-4: an observed plan, written by Workspace A only after every block of the slot's repeat was bit-exact under the symmetric flat recompute, its receipts decoded with matching views, and the decoded spend equal to the measured spend; checksummed (two check words), so an altered record is rejected on read",
+        "pattern": "shared/observations/*",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      },
+      {
+        "admission": "Workspace A's private planning state; no agent may read or write it",
+        "pattern": "workspace-A/plan",
+        "readers": [
+          "workspace-A"
+        ],
+        "writers": [
+          "workspace-A"
+        ]
+      }
+    ],
+    "retired": "Declared change from AR-3a, in BOTH arms: the AR-3 cross-repeat recurrence probe, its belief (same/new inputs), its warm correction, and the shared/experience copy it needs are retired. Structural reason, from sealed fixtures only: under the V1.4 prices the recurrence spread of a warm continuation is smaller than the price gap between warm and cold, so that belief could not change a choice; AR-3 and AR-3a both measured 0 decision revisions from it, while its probe recalls and shared-experience copies were among the largest memory-read and memory-write items of AR-3a. Keeping it would add a cost to the learning arm that the control would not pay and that cannot change a decision; removing it from both arms keeps the comparison about the AR-4 learner. Warm continuations are therefore priced at the expected cost over both recurrence classes (policy-ar4), and an AR-3a summary entry is written after every admitted warm block.",
+    "warm_bound_from_ar3a": {
+      "D": 1260,
+      "K": 1
+    },
+    "workspace_private_namespace": "workspace-A/plan"
+  },
+  "seed_rule": "221 seeds, 24190003 + 10k for k = 0..220. No whole number with the prefix 2419 appears anywhere in the repository or its git history before AR-4 (checked: working tree and every commit's diff); disjoint from 9, 13, the 1406, 1506, 1853, 2207 and 2311 prefixes, and every V0-V1.4 and AR-1 to AR-3a seed; the check asserts it.",
+  "sequence": {
+    "order": "within every repeat the slots run in this order; repeats run back to back",
+    "repeats": 6,
+    "repeats_rule": "R = 6. Repeat 1 is cold for every system and gives the learning arm its first verified observation; repeat 2 is the first repeat in which a belief update can change a decision, repeat 3 the first in which a memory chain started by a learned decision can be continued; b-stream-regime changes structure at repeat 4, leaving repeat 4 for the stale belief to be caught by the bound and repeats 5-6 to act on the re-learned plan. Six repeats also match AR-3/AR-3a, so the planned slots' behaviour is comparable. Chosen from these structural reasons only; nothing was run on the sequence.",
+    "slots": [
+      {
+        "analytic_prediction": "From AR-3/AR-3a (same structure; costs depend on seeds only through recurrence): L2 cold at repeat 1 (192722), held memory from repeat 2 (149938 with recurring inputs).",
+        "id": "b-same-small-cycle",
+        "kind": "planned-reuse",
+        "plan_sha256_per_repeat": [
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca"
+        ],
+        "position": 0,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 3
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial"
+        ],
+        "profile": "compact",
+        "regime": null,
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              24190003,
+              24190013,
+              24190023
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 20,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": false,
+        "structural_reason": "PLANNED. AR-3a's a-same-small-cycle structure on fresh seeds: 80 tasks; each position cycles through 10 inputs (shift c). The same seeds every repeat. Its plan is visible to every system, so the AR-4 structure learner has nothing to learn here; it measures the inherited AR-3a behaviour inside the AR-4 runtime.",
+        "tasks_per_repeat": 80
+      },
+      {
+        "analytic_prediction": "From AR-3/AR-3a: L2 cold, then held memory every repeat with new inputs (157658 rising by at most 1260 per repeat).",
+        "id": "b-new-small-cycle",
+        "kind": "planned-reuse",
+        "plan_sha256_per_repeat": [
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca",
+          "c6087260242a132f1fde4bf62dfc013fd57b516f9af05d762a4807de096eafca"
+        ],
+        "position": 1,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 10,
+            "shift": 3
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial"
+        ],
+        "profile": "compact",
+        "regime": null,
+        "seed_policy": {
+          "kind": "new"
+        },
+        "seed_set_per_repeat": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              24190033,
+              24190043,
+              24190053
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              24190063,
+              24190073,
+              24190083
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              24190093,
+              24190103,
+              24190113
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              24190123,
+              24190133,
+              24190143
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              24190153,
+              24190163,
+              24190173
+            ]
+          },
+          {
+            "fresh": [],
+            "pool": [
+              24190183,
+              24190193,
+              24190203
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 20,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": false,
+        "structural_reason": "PLANNED. AR-3a's a-new-small-cycle structure on fresh seeds: byte-identical descriptor to b-same-small-cycle with new seeds every repeat.",
+        "tasks_per_repeat": 80
+      },
+      {
+        "analytic_prediction": "Qualitative, from the smoke shape S-cycle6-48 only (not this slot): a small cycle at this size makes a memory scale cheaper than optimized L0 cold and a held memory cheaper again, so once the plan is learned from repeat 1 the learning arm should choose memory (repeat 2) and then hold it; the control keeps the prior choice. If the prior's expected cost already picks a memory scale, there is nothing to switch and no learning-change case is expected here.",
+        "id": "b-stream-reuse",
+        "kind": "hidden-reuse",
+        "plan_sha256_per_repeat": [
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791"
+        ],
+        "position": 2,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 3
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial"
+        ],
+        "profile": "compact",
+        "regime": null,
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [],
+            "pool": [
+              24190213,
+              24190223
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 16,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": true,
+        "structural_reason": "STREAMED (hidden feature: within-repeat reuse). 64 tasks; each position cycles through 8 inputs (shift c), every input seen 8 times per repeat. The header is byte-identical to b-stream-none and b-stream-regime, so before any verified outcome no rule can tell them apart. The same seeds every repeat. Learning should switch this slot toward reuse.",
+        "tasks_per_repeat": 64
+      },
+      {
+        "analytic_prediction": "Qualitative, from smoke S-distinct-24 only: with no reuse a memory scale costs about twice optimized L0, so the learned plan should confirm L0; no change versus the control is expected, and the learning arm pays its observation cost here for nothing.",
+        "id": "b-stream-none",
+        "kind": "hidden-none",
+        "plan_sha256_per_repeat": [
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0"
+        ],
+        "position": 3,
+        "positions": [
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial"
+        ],
+        "profile": "compact",
+        "regime": null,
+        "seed_policy": {
+          "kind": "new"
+        },
+        "seed_set_per_repeat": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "seeds": [
+          {
+            "fresh": [
+              24190233,
+              24190243,
+              24190253,
+              24190263,
+              24190273,
+              24190283,
+              24190293,
+              24190303,
+              24190313,
+              24190323,
+              24190333,
+              24190343,
+              24190353,
+              24190363,
+              24190373,
+              24190383
+            ],
+            "pool": []
+          },
+          {
+            "fresh": [
+              24190393,
+              24190403,
+              24190413,
+              24190423,
+              24190433,
+              24190443,
+              24190453,
+              24190463,
+              24190473,
+              24190483,
+              24190493,
+              24190503,
+              24190513,
+              24190523,
+              24190533,
+              24190543
+            ],
+            "pool": []
+          },
+          {
+            "fresh": [
+              24190553,
+              24190563,
+              24190573,
+              24190583,
+              24190593,
+              24190603,
+              24190613,
+              24190623,
+              24190633,
+              24190643,
+              24190653,
+              24190663,
+              24190673,
+              24190683,
+              24190693,
+              24190703
+            ],
+            "pool": []
+          },
+          {
+            "fresh": [
+              24190713,
+              24190723,
+              24190733,
+              24190743,
+              24190753,
+              24190763,
+              24190773,
+              24190783,
+              24190793,
+              24190803,
+              24190813,
+              24190823,
+              24190833,
+              24190843,
+              24190853,
+              24190863
+            ],
+            "pool": []
+          },
+          {
+            "fresh": [
+              24190873,
+              24190883,
+              24190893,
+              24190903,
+              24190913,
+              24190923,
+              24190933,
+              24190943,
+              24190953,
+              24190963,
+              24190973,
+              24190983,
+              24190993,
+              24191003,
+              24191013,
+              24191023
+            ],
+            "pool": []
+          },
+          {
+            "fresh": [
+              24191033,
+              24191043,
+              24191053,
+              24191063,
+              24191073,
+              24191083,
+              24191093,
+              24191103,
+              24191113,
+              24191123,
+              24191133,
+              24191143,
+              24191153,
+              24191163,
+              24191173,
+              24191183
+            ],
+            "pool": []
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 16,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": true,
+        "structural_reason": "STREAMED (hidden feature absent). Same header; a new input on every task and new seeds every repeat, so nothing recurs. The prior should already be right here (optimized L0); learning should NOT switch, and any switch is reported as a learning-changed decision even if it makes things worse.",
+        "tasks_per_repeat": 64
+      },
+      {
+        "analytic_prediction": "Qualitative: repeats 2-3 as b-stream-reuse; at repeat 4 the learning arm acts on a stale belief (memory) on inputs that never recur, its measured spend should exceed the declared bound, the order is cut and refused, the work redone at optimized L0, and the repeat-4 verified outcome then re-teaches L0 for repeats 5-6. Repeat 4 is expected to cost the learning arm more than the control.",
+        "id": "b-stream-regime",
+        "kind": "hidden-regime-change",
+        "plan_sha256_per_repeat": [
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "6516908c0f448d1205c6353ea9d5eb47179277abb11d02dc35c5f494bac2f791",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0",
+          "7b5ff362b15e283b80d3778d1a1e4b4eb2ba2b36ff70bff581b02577f3e875b0"
+        ],
+        "position": 4,
+        "positions": [
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 0
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 1
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 2
+          },
+          {
+            "kind": "cycle",
+            "mult": 1,
+            "pool": 8,
+            "shift": 3
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "regime",
+          "regime",
+          "regime"
+        ],
+        "profile": "compact",
+        "regime": {
+          "from": 4,
+          "positions": [
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            },
+            {
+              "kind": "fresh"
+            }
+          ]
+        },
+        "seed_policy": {
+          "kind": "same-then-new",
+          "switchAt": 4
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "seeds": [
+          {
+            "fresh": [
+              24191213,
+              24191223,
+              24191233,
+              24191243,
+              24191253,
+              24191263,
+              24191273,
+              24191283,
+              24191293,
+              24191303,
+              24191313,
+              24191323,
+              24191333,
+              24191343,
+              24191353,
+              24191363
+            ],
+            "pool": [
+              24191193,
+              24191203
+            ]
+          },
+          {
+            "fresh": [
+              24191393,
+              24191403,
+              24191413,
+              24191423,
+              24191433,
+              24191443,
+              24191453,
+              24191463,
+              24191473,
+              24191483,
+              24191493,
+              24191503,
+              24191513,
+              24191523,
+              24191533,
+              24191543
+            ],
+            "pool": [
+              24191373,
+              24191383
+            ]
+          },
+          {
+            "fresh": [
+              24191573,
+              24191583,
+              24191593,
+              24191603,
+              24191613,
+              24191623,
+              24191633,
+              24191643,
+              24191653,
+              24191663,
+              24191673,
+              24191683,
+              24191693,
+              24191703,
+              24191713,
+              24191723
+            ],
+            "pool": [
+              24191553,
+              24191563
+            ]
+          },
+          {
+            "fresh": [
+              24191753,
+              24191763,
+              24191773,
+              24191783,
+              24191793,
+              24191803,
+              24191813,
+              24191823,
+              24191833,
+              24191843,
+              24191853,
+              24191863,
+              24191873,
+              24191883,
+              24191893,
+              24191903
+            ],
+            "pool": [
+              24191733,
+              24191743
+            ]
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 16,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": true,
+        "structural_reason": "STREAMED (regime change; learning can be misled). Same header; repeats 1-3 are b-stream-reuse's structure on their own seeds (same seeds for repeats 1-3); from repeat 4 every task carries a new input on new seeds every repeat. A belief learned in repeats 1-3 predicts reuse that is gone at repeat 4; the assignment bound (budget refusal) and the next observation are what limit the damage.",
+        "tasks_per_repeat": 64
+      },
+      {
+        "analytic_prediction": "From AR-3/AR-3a: optimized L0 every repeat; no memory carried.",
+        "id": "b-fresh-wide",
+        "kind": "planned-level0",
+        "plan_sha256_per_repeat": [
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866",
+          "59ecb4e9f33c39b5da26f8ff6555b8ed5dbd968b9a4d4173b8379da31e5e7866"
+        ],
+        "position": 5,
+        "positions": [
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          },
+          {
+            "kind": "fresh"
+          }
+        ],
+        "positions_per_repeat": [
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial",
+          "initial"
+        ],
+        "profile": "compact",
+        "regime": null,
+        "seed_policy": {
+          "kind": "same"
+        },
+        "seed_set_per_repeat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seeds": [
+          {
+            "fresh": [
+              24191913,
+              24191923,
+              24191933,
+              24191943,
+              24191953,
+              24191963,
+              24191973,
+              24191983,
+              24191993,
+              24192003,
+              24192013,
+              24192023,
+              24192033,
+              24192043,
+              24192053,
+              24192063,
+              24192073,
+              24192083,
+              24192093,
+              24192103,
+              24192113,
+              24192123,
+              24192133,
+              24192143,
+              24192153,
+              24192163,
+              24192173,
+              24192183,
+              24192193,
+              24192203
+            ],
+            "pool": []
+          }
+        ],
+        "shape": {
+          "epochsPerRun": 30,
+          "runs": 1,
+          "tasksPerEpoch": 4
+        },
+        "streamed": false,
+        "structural_reason": "PLANNED. AR-3a's a-fresh-wide structure on fresh seeds: 120 tasks, a new input on every task. The declared agent fault F1 is placed here (repeat 2).",
+        "tasks_per_repeat": 120
+      }
+    ],
+    "why": "Three streamed slots share one header so no plan-blind rule can tell them apart: one with heavy hidden within-repeat reuse (learning should switch toward reuse), one with none (the prior should already be right; learning should not switch), and one whose structure changes at repeat 4 (learning can be misled). Three planned AR-3a structures on fresh seeds keep the inherited AR-3a behaviour in the run (and carry F1). Every input rule is an AR-2 rule and every task the V1.0 16-cell task. Shapes and pools differ from every smoke shape. Written from structural reasons only; not run, simulated, or priced before the seal."
+  },
+  "status": "PREREGISTERED — SOFTWARE SIMULATION",
+  "strategic_constraints": [
+    "Customer acquisition: later (not claimed).",
+    "Customer feedback: not a development gate.",
+    "Hardware correspondence: V1.5 remains PROPOSED (a separate track; not part of AR-4).",
+    "Physical board power: unmeasured — needs real board.",
+    "4D-SCP: research stub, not integrated — 4D-SCP STUB.",
+    "Acquisition gate: LOCKED (0 of 5)."
+  ],
+  "success": "PRIMARY (all must hold for MET). C1: the learning arm's TOTAL proxy numerator over the whole sequence (every ledger component, one-time evidence verification and probes included) is STRICTLY LESS than the best fixed or non-learning baseline total. C2: bit-exact on 100% of tasks for every system (learning arm, control, B1, B2, fixed arms). C3: 100% probe rejection in the learning arm and the control: P1-P8 (AR-3a) and P9 (learning admission). C4: every ledger reconciles exactly: the sum by component, by actor, by tag, and by repeat plus unscoped each equal the total, and the total equals the meter's independent running tally. C5: faults handled: F1 in every system (exactly one failed call; lost work > 0; the redo reproduces the failed call exactly); F2 (learning arm) injected and rejected by its check words with the authentic record re-read; F3 (both arms) rejected if injected. C6: at least one QUALIFYING learning-changed decision.",
+  "supervision": "Workspace A supervision policy (charged to supervision and reallocation). Monitoring: every epoch return of every order (one spend word read, one compare with the bound: 2 ops, 1 memory op) and every order return (status, measured spend, verified count: 3 words read, compared with the bound: 4 ops, 3 memory ops). Reallocation: (a) bound refusal: read every agent's load, pick the least-loaded agent, reissue the whole block at optimized L0 (bound = its exact price + D) with a 9-word header (charged to reallocation), pass the permission gate, move the allocation if the agent changes; the redo is monitored like any order; (b) agent failure (F1): the AR-3 recovery unchanged (reassign to the least-loaded other permitted agent; every charge booked to fault-recovery, the allocation move included); (c) budget: the AR-3 allocation gate (transfer from the other agent, or refuse to optimized L0) unchanged. Admission to shared memory: only Workspace A writes shared/plans, shared/prior, shared/observations, and shared/warm-summary, each after its declared admission gate (bit-exact under the symmetric flat recompute, receipts decoded with matching views, decoded spend equal to measured).",
+  "verdict": "MET if C1-C6 all hold. NOT MET if learning never changes a decision, or no change qualifies, or C1 fails, or any of C2-C5 fails. INSUFFICIENT_EVIDENCE only when: the V1.4 or AR-1 evidence does not verify against its pinned sha256; an AR-2 engine file does not match its AR-2 sealed sha256; an AR-3 dependency does not verify (the AR-3a check); an AR-3a engine file does not match its AR-3a sealed sha256 or the committed AR-3a preregistration/fixture does not match its pinned sha256; the template prior derived from the sealed AR-3/AR-3a preregistrations differs from the declared templates; the run is incomplete; or the two full runs are not identical. If NOT MET, NOT MET is recorded. No policy, workload, fault, bound, constant, or rule may change after the seal; a bug found after the run is reported, not silently fixed, and the committed fixture must be reproduced from the seal commit.",
+  "verification": "Symmetric verification, identical for every system and unchanged from AR-2: every task an arm delivers is recomputed on the plain flat V0 path (the driver's `flat` arm) and every cell word, face, and outcome is compared with the delivered output; the charge is the flat arm's measured numerator for those tasks, so it depends only on the tasks, not on the system. Each block also pays a Workspace A audit of 7 outcome words and a budget check. No result is re-used without this recomputation: a warm continuation still executes every task and is verified exactly like a cold call. Records read from `.self()` memory (retention, recall probes) are audited against the pure V0 reference by the unchanged AR-1 functions, charged to verification. Work lost to a fault is discarded, not verified.",
+  "verification_symmetry": "The verification method is the one AR-2 declared, identical for every system: flat V0 recomputation of every delivered task with every word compared, plus a 7-word audit and a budget check per block, plus the AR-1 V0 audits of every .self() record read or retained. No verification is re-used by any system: a verification-reuse rule (for example accepting a result whose hash matches a verified record) was considered and rejected before the seal, because at honest SHA-256 cost (about 2,168 operations per 64-byte compression) hashing a task's words costs more than recomputing a cell step, so any such rule would only pay under a 1-operation hash convention and would favour the multi-agent system. The sealed AR-2 behaviour has no verification reuse either, so the baseline is not denied one."
+}

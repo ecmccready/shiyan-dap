@@ -4,6 +4,7 @@ import { AgentRuntimeSection } from "@/components/capability/AgentRuntimeSection
 import { AgentRuntimeAR2Section } from "@/components/capability/AgentRuntimeAR2Section";
 import { AgentRuntimeAR3Section } from "@/components/capability/AgentRuntimeAR3Section";
 import { AgentRuntimeAR3aSection } from "@/components/capability/AgentRuntimeAR3aSection";
+import { AgentRuntimeAR4Section } from "@/components/capability/AgentRuntimeAR4Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -41,6 +42,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm text-sky-200" data-ar3a-header-link>
             Amendment below AR-3: <Link href="#ar3a" className={linkClass}>AR-3 Amendment A — bounded warm-memory pricing</Link> (fresh preregistration; AR-3&apos;s NOT MET stays recorded unchanged).
           </p>
+          <p className="text-sm text-sky-200" data-ar4-header-link>
+            Latest milestone below AR-3a: <Link href="#ar4" className={linkClass}>AR-4 — Autonomous Agent Deployment and Verified Learning</Link> (pre-registered; learning from verified outcomes vs the same runtime with learning disabled and every fixed baseline; hardware correspondence is a separate proposed track).
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -61,6 +65,8 @@ export default function AgentRuntimePage() {
         <AgentRuntimeAR3Section />
 
         <AgentRuntimeAR3aSection />
+
+        <AgentRuntimeAR4Section />
 
         <LicensingNotice />
 
