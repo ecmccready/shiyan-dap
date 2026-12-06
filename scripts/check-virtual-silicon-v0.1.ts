@@ -491,6 +491,7 @@ const seedAllow = new Set([
   "src/components/capability/VirtualSiliconProposal.tsx",
   V01_FIXTURE_PATH,
   V01_PREREG_PATH,
+  "fixtures/capability/ar-5.json", // agent-runtime AR-5: one measured wall time (a float) happens to contain a V0.1 seed's digits; it is not a seed
 ]);
 const seedHits: string[] = [];
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src")]) {

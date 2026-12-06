@@ -5,6 +5,7 @@ import { AgentRuntimeAR2Section } from "@/components/capability/AgentRuntimeAR2S
 import { AgentRuntimeAR3Section } from "@/components/capability/AgentRuntimeAR3Section";
 import { AgentRuntimeAR3aSection } from "@/components/capability/AgentRuntimeAR3aSection";
 import { AgentRuntimeAR4Section } from "@/components/capability/AgentRuntimeAR4Section";
+import { AgentRuntimeAR5Section } from "@/components/capability/AgentRuntimeAR5Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -45,6 +46,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm text-sky-200" data-ar4-header-link>
             Latest milestone below AR-3a: <Link href="#ar4" className={linkClass}>AR-4 — Autonomous Agent Deployment and Verified Learning</Link> (pre-registered; learning from verified outcomes vs the same runtime with learning disabled and every fixed baseline; hardware correspondence is a separate proposed track).
           </p>
+          <p className="text-sm text-sky-200" data-ar5-header-link>
+            Latest milestone below AR-4: <Link href="#ar5" className={linkClass}>AR-5 — Real Resource Dispatch</Link> (pre-registered; real bounded jobs on this machine&apos;s CPU, adaptive selection vs every fixed allocation; no GPU present; hardware correspondence is a separate proposed track).
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -67,6 +71,8 @@ export default function AgentRuntimePage() {
         <AgentRuntimeAR3aSection />
 
         <AgentRuntimeAR4Section />
+
+        <AgentRuntimeAR5Section />
 
         <LicensingNotice />
 
