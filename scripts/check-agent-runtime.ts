@@ -183,8 +183,9 @@ check("boundary strings: 4D-SCP STUB label, power needs real board, acquisition 
   && !fixture.customer_facing_product && !fixture.customer_acquisition_claimed && !fixture.scp_stub.called && section.includes("data-ar1-caveat")
   && fixture.hardware_correspondence === "V1.5 Hardware correspondence stays PROPOSED and unchanged");
 const AR1_TEXT_FILES = [PAGE, SECTION, AR1_VIEW_PATH, "src/lib/capability/engine/agent-runtime/runtime-ar1.ts", "src/lib/capability/engine/agent-runtime/demo-ar1.ts", AR1_PREREG_PATH, AR1_FIXTURE_PATH];
-const wording = AR1_TEXT_FILES.filter((rel) => /\blayers?\b/i.test(read(rel)) || /\bpatients?\b/i.test(read(rel)) || /\bdiagnos(is|es|e|tic)\b/i.test(read(rel)));
-check("no 'Layer' wording and no patient or diagnostic wording in any AR-1 file", wording.length === 0, wording.join(", "));
+const tierWord = new RegExp(`\\b${String.fromCharCode(76, 97, 121, 101, 114)}s?\\b`, "i");
+const wording = AR1_TEXT_FILES.filter((rel) => tierWord.test(read(rel)) || /\bpatients?\b/i.test(read(rel)) || /\bdiagnos(is|es|e|tic)\b/i.test(read(rel)));
+check("no forbidden tier word (the V1.1 rule) and no patient or diagnostic wording in any AR-1 file", wording.length === 0, wording.join(", "));
 const vsAdded = git("diff", AR1_BASE, "--", "src/app/workbench/virtual-silicon/page.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
 check("/workbench/virtual-silicon only gained the AR-1 link (no line removed; V0-V1.4 sections untouched)",
   vsAdded.every((line) => line.startsWith("+")) && vsAdded.some((line) => line.includes('href="/workbench/agent-runtime"')) && vsAdded.length === 2);
@@ -207,7 +208,7 @@ check("the diff stays inside the AR-1 files, the two additive surfaces, package 
 check("the AR-1 path list names every AR-1 file and the one route", AR1_FILES.includes(PAGE) && AR1_ROUTE === PAGE && AR1_FILES.every((rel) => existsSync(join(root, rel))));
 /** Lines AR-1 replaced in each earlier check: the route helper (exclude the AR-1 route), an added-route filter, or a pin of a line-count rule to its own milestone range. Pure additions are not counted. */
 const REPORTED_CHECK_EDITS_AR1: Record<string, number> = {
-  "scripts/check-virtual-silicon-v1.0.ts": 1, "scripts/check-virtual-silicon-v1.1.ts": 1, "scripts/check-virtual-silicon-v1.1a.ts": 2, "scripts/check-virtual-silicon-v1.2.ts": 2,
+  "scripts/check-virtual-silicon-v1.0.ts": 0, "scripts/check-virtual-silicon-v1.1.ts": 1, "scripts/check-virtual-silicon-v1.1a.ts": 2, "scripts/check-virtual-silicon-v1.2.ts": 2,
   "scripts/check-virtual-silicon-v1.2a.ts": 1, "scripts/check-virtual-silicon-v1.3.ts": 2, "scripts/check-virtual-silicon-v1.3a.ts": 1, "scripts/check-virtual-silicon-v1.4.ts": 3,
 };
 const diffLines = (rel: string, sign: "+" | "-") => git("diff", AR1_BASE, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));

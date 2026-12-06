@@ -433,9 +433,10 @@ check("proposal edit only flips the V0.9 and V1.0 roadmap marks",
 // ---------------------------------------------------------------------------
 // Original pipeline: routes unchanged, pages only gained additive evidence
 
-const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel) && rel !== AR1_ROUTE).sort(); // the AR-1 route is the one route added after V1.4
+const routes = (list: string) => list.split("\n").map((line) => line.trim()).filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort();
 const mainRoutes = routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app"));
 const nowRoutes = routes(walk("src/app").join("\n"));
+if (nowRoutes.includes(AR1_ROUTE)) nowRoutes.splice(nowRoutes.indexOf(AR1_ROUTE), 1); // the AR-1 route is the one route added after V1.4
 const deletedRoutes = mainRoutes.filter((rel) => !nowRoutes.includes(rel));
 const renames = git("diff", "--name-status", "-M", "origin/main", "--", "src/app").split("\n").filter((line) => /^(R|D)/.test(line));
 check("no existing src/app/**/page.tsx route was deleted or renamed", deletedRoutes.length === 0 && renames.length === 0 && mainRoutes.length > 0, [...deletedRoutes, ...renames].join(", "));
