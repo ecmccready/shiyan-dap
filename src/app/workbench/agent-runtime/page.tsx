@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AgentRuntimeSection } from "@/components/capability/AgentRuntimeSection";
 import { AgentRuntimeAR2Section } from "@/components/capability/AgentRuntimeAR2Section";
+import { AgentRuntimeAR3Section } from "@/components/capability/AgentRuntimeAR3Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -33,6 +34,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm text-sky-200" data-ar2-header-link>
             Next milestone on this page: <Link href="#ar2" className={linkClass}>AR-2 — Autonomous Agent Intelligence</Link> (pre-registered comparison with fixed execution on unseen workloads). AR-1 below is unchanged history.
           </p>
+          <p className="text-sm text-sky-200" data-ar3-header-link>
+            Latest milestone on this page: <Link href="#ar3" className={linkClass}>AR-3 — Multi-Agent Autonomous Optimization</Link> (pre-registered multi-agent vs single-agent comparison on a repeated sequence). AR-1 and AR-2 below are unchanged history.
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -49,6 +53,8 @@ export default function AgentRuntimePage() {
         <AgentRuntimeSection />
 
         <AgentRuntimeAR2Section />
+
+        <AgentRuntimeAR3Section />
 
         <LicensingNotice />
 
