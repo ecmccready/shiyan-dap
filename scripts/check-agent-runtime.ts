@@ -24,6 +24,7 @@ import { AR3A_PATHS } from "./agent-runtime-ar3a-paths"; // agent-runtime AR-3a 
 import { AR4_PATHS } from "./agent-runtime-ar4-paths"; // agent-runtime AR-4 (after AR-3a)
 import { AR5_PATHS } from "./agent-runtime-ar5-paths"; // agent-runtime AR-5 (after AR-4)
 import { AR5A_PATHS } from "./agent-runtime-ar5a-paths"; // agent-runtime AR-5a (after AR-5)
+import { AR6_PATHS } from "./agent-runtime-ar6-paths"; // agent-runtime AR-6 (after AR-5a)
 
 const root = join(import.meta.dirname, "..");
 /** The main commit AR-1 was built on (V1.4 #95 merged, .vercel ignore). Every diff-relative guard compares against it. */
@@ -212,6 +213,7 @@ for (const rel of AR3A_PATHS) changed.delete(rel); // agent-runtime AR-3a files 
 for (const rel of AR4_PATHS) changed.delete(rel); // agent-runtime AR-4 files are checked by check:agent-runtime-ar4
 for (const rel of AR5_PATHS) changed.delete(rel); // agent-runtime AR-5 files are checked by check:agent-runtime-ar5
 for (const rel of AR5A_PATHS) changed.delete(rel); // agent-runtime AR-5a files are checked by check:agent-runtime-ar5a
+for (const rel of AR6_PATHS) changed.delete(rel); // agent-runtime AR-6 files are checked by check:agent-runtime-ar6
 const AR1_FILES = [...AR1_PATHS];
 const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", "package.json"];
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */

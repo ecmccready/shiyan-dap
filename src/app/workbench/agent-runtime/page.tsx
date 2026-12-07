@@ -7,6 +7,7 @@ import { AgentRuntimeAR3aSection } from "@/components/capability/AgentRuntimeAR3
 import { AgentRuntimeAR4Section } from "@/components/capability/AgentRuntimeAR4Section";
 import { AgentRuntimeAR5Section } from "@/components/capability/AgentRuntimeAR5Section";
 import { AgentRuntimeAR5aSection } from "@/components/capability/AgentRuntimeAR5aSection";
+import { AgentRuntimeAR6Section } from "@/components/capability/AgentRuntimeAR6Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -53,6 +54,9 @@ export default function AgentRuntimePage() {
           <p className="text-sm text-sky-200" data-ar5a-header-link>
             Amendment below AR-5 (which stays NOT MET): <Link href="#ar5a" className={linkClass}>AR-5 Amendment A — calibration repayment over a longer deployment</Link> (separately pre-registered; round count derived from the AR-5 rounds; fresh calibration charged in full; CPU only, no GPU).
           </p>
+          <p className="text-sm text-sky-200" data-ar6-header-link>
+            Next milestone below AR-5a: <Link href="#ar6" className={linkClass}>AR-6 — Recursive Autonomous Platform</Link> (A1/A2/A3 as a declared mapping onto Workspace A code, AR-5a CPU dispatch, ROE as the retain/reject gate, durable .self() memory across a real process restart; separately pre-registered; CPU only, no GPU).
+          </p>
           <p className="text-sm text-zinc-400">
             <Link href="#verdict" className={linkClass}>Verdict</Link>{" · "}
             <Link href="#loop" className={linkClass}>Loop</Link>{" · "}
@@ -79,6 +83,8 @@ export default function AgentRuntimePage() {
         <AgentRuntimeAR5Section />
 
         <AgentRuntimeAR5aSection />
+
+        <AgentRuntimeAR6Section />
 
         <LicensingNotice />
 
