@@ -1025,6 +1025,11 @@ export const AR61_VIEW = {
       "id": "N5",
       "found": "while debugging the check script, after the run (check script only; no sealed file or fixture changed)",
       "note": "The check first failed on three rules written too strictly or with a wrong cost form, so only the check was changed: (a) an inline run that exceeds its bound cannot be killed or retried; AR-5 records it as the single attempt outcome inline-overrun and the trial is verified and charged as run (one complete-arm trial); (b) the ROE re-derivation must use the outcome cost without the memoryWrite phase, as the AR-6 check does; (c) memory-only's frozen recall is the first loaded receipts of the job, but the L1 store keeps 32 per job and evicts the oldest as P2 writes, so a loaded receipt can be a store miss later in P2. The consequence is a disclosed property of the run, not a changed result: in P2, 572 of memory-only's 988 decisions had an empty recall (it fell back to the P0 calibrated prediction), mean 6.9 remembered costs per decision, while complete's recall always held 32 (its own newest outcomes). Memory-only therefore became weaker as P2 progressed and still cost less than complete. The check now asserts that every memory-only P2 recall is an ordered subset of the committed snapshot's costs and equals it exactly in P2 round 1."
+    },
+    {
+      "id": "N6",
+      "found": "after the run, while running the full check suite (tool-call waits only; no run or sealed data involved)",
+      "note": "The tool call waiting on the background check suites was aborted twice (about 13:35 and 13:37 PT). The check suites were read-only verification and no experiment process was affected. Two runall passes of the branch suite had been started about 8 minutes apart and were writing the same output file, so the older, stale pass was stopped together with its check-agent-runtime-ar6 child, and the branch suite was restarted once on the final tree. The duplicate main pass had already finished. Separately, the first post-run check run found the seed-scan allowlist gaps for the large AR-6.1 fixtures and the three check-rule issues in N5; only check scripts and guard edits changed (commit 73f26c9b)."
     }
   ]
 } as const;
