@@ -8,6 +8,7 @@ import { AgentRuntimeAR4Section } from "@/components/capability/AgentRuntimeAR4S
 import { AgentRuntimeAR5Section } from "@/components/capability/AgentRuntimeAR5Section";
 import { AgentRuntimeAR5aSection } from "@/components/capability/AgentRuntimeAR5aSection";
 import { AgentRuntimeAR6Section } from "@/components/capability/AgentRuntimeAR6Section";
+import { AgentRuntimeAR61Section } from "@/components/capability/AgentRuntimeAR61Section";
 import LicensingNotice from "@/components/LicensingNotice";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -85,6 +86,7 @@ export default function AgentRuntimePage() {
         <AgentRuntimeAR5aSection />
 
         <AgentRuntimeAR6Section />
+        <AgentRuntimeAR61Section />
 
         <LicensingNotice />
 
