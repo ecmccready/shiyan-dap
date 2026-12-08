@@ -193,7 +193,8 @@ const anchors = p.routing_option.anchors;
 const routeOk = testTrials.filter((t) => t.system === "complete").every((t) => {
   const pr = t.process === 1 ? p1 : p2;
   const r = routeAR61(specOf.get(t.job)!.params, c.calibration.constants, pr.memory_budget_bytes, t.remembered ?? {}, t.durable!.recallRefused, anchors);
-  const { decision: _d, ...rest } = r;
+  const { decision: _unusedDecision, ...rest } = r;
+  void _unusedDecision;
   return r.choice === t.allocation && stableJson(rest) === stableJson(t.durable!.route) && stableJson(r.decision) === stableJson(t.decision);
 });
 check("every complete-arm decision re-derives: the unchanged chooser on the adapter inputs recomputed from the recorded remembered costs and integrity refusals (P0 constants, recorded budget) gives the recorded scale, depths, adjust action and allocation", routeOk && stableJson(anchors) === stableJson(p1.anchors) && stableJson(anchors) === stableJson(p2.anchors));
@@ -259,7 +260,7 @@ const routes = (list: string[]) => list.filter((rel) => /^src\/app\/.*page\.tsx$
 check("routes: none added, deleted, or renamed; the only src/app change is the agent-runtime page", routes(git("ls-tree", "-r", "--name-only", BASE, "src/app").split("\n")) === routes(walk("src/app")) && [...changed].filter((rel) => rel.startsWith("src/app/")).join(",") === PAGE);
 const AR6_CHECK = "scripts/check-agent-runtime-ar6.ts";
 const guardLines = (rel: string, sign: "+" | "-") => git("diff", BASE, "--", rel).split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
-check("the guard edits are additive lines naming only AR-6.1", AR6_1_GUARD_EDITS.filter((rel) => rel !== AR6_CHECK).every((rel) => existsSync(join(root, rel)) && guardLines(rel, "-").length === 0 && guardLines(rel, "+").length === 2 && guardLines(rel, "+").every((l) => /AR6_1_PATHS/.test(l) && /AR-6\.1/.test(l))));
+check("the guard edits are additive lines naming only AR-6.1", AR6_1_GUARD_EDITS.filter((rel) => rel !== AR6_CHECK).every((rel) => existsSync(join(root, rel)) && guardLines(rel, "-").length === 0 && guardLines(rel, "+").length >= 1 && guardLines(rel, "+").every((l) => (/AR6_1_PATHS/.test(l) && /AR-6\.1/.test(l)) || /seedAllow\.add\("fixtures\/capability\/ar-6\.1[-a-z]*\.json"\); \/\/ agent-runtime AR-6\.1/.test(l))));
 check("the AR-6 check only gained the AR6_END pin and pinned its range rules to BASE..AR6_END", guardLines(AR6_CHECK, "+").length === guardLines(AR6_CHECK, "-").length + 2 && guardLines(AR6_CHECK, "+").every((l) => l.includes("AR6_END")) && guardLines(AR6_CHECK, "-").length >= 1);
 
 console.log(`${failures === 0 ? "PASS" : "FAIL"} check-agent-runtime-ar6.1 (${count} checks)`);

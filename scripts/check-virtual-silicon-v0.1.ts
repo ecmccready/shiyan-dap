@@ -494,6 +494,7 @@ const seedAllow = new Set([
   "fixtures/capability/ar-5.json", // agent-runtime AR-5: one measured wall time (a float) happens to contain a V0.1 seed's digits; it is not a seed
 ]);
 seedAllow.add("fixtures/capability/ar-6-p1.json"); // agent-runtime AR-6: its measured floats happen to contain these seeds' digits; they are not seeds
+seedAllow.add("fixtures/capability/ar-6.1-p1.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
 const seedHits: string[] = [];
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src")]) {
   if (seedAllow.has(rel)) continue;

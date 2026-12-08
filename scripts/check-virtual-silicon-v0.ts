@@ -343,6 +343,8 @@ const seedAllow = new Set([
   V0_PREREG_PATH,
 ]);
 seedAllow.add("fixtures/capability/ar-6-p1.json"); // agent-runtime AR-6: its measured floats happen to contain these seeds' digits; they are not seeds
+seedAllow.add("fixtures/capability/ar-6.1.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
+seedAllow.add("fixtures/capability/ar-6.1-p1.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
 const seedHits: string[] = [];
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src")]) {
   if (seedAllow.has(rel)) continue;

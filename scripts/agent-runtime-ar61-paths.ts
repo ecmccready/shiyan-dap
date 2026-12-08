@@ -6,6 +6,10 @@
 export const AR6_1_GUARD_EDITS: readonly string[] = [
   // Not new files: one import line and one AR6_1_PATHS line each, so these checks ignore the AR-6.1 files (as they do AR-6's).
   "scripts/check-agent-runtime.ts",
+  // Not new files: seed-scan allowlist lines for the large AR-6.1 fixtures (measured floats happen to contain those seeds' digits), plus the two AR6_1_PATHS lines in V0.4-V1.4.
+  "scripts/check-virtual-silicon-v0.ts",
+  "scripts/check-virtual-silicon-v0.1.ts",
+  "scripts/check-virtual-silicon-v0.2.ts",
   "scripts/check-virtual-silicon-v0.4.ts",
   "scripts/check-virtual-silicon-v0.5.ts",
   "scripts/check-virtual-silicon-v0.6.ts",
