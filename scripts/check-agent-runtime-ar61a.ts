@@ -297,7 +297,8 @@ check("fixture boundaries: verdict field, power needs real board, acquisition ga
   f.power === "needs real board" && f.acquisition_gate === "LOCKED (0 of 5)" && f.scp_stub.called === false && f.scp_stub.integrated === false && f.level4_writes === false && f.phi === false && f.clinical_claims === false);
 
 // 11. Immutability and diff scope (working tree vs the AR-6.1 head; AR-6.1's own range is checked by check:agent-runtime-ar6.1)
-const changed = new Set([...git("diff", "--name-only", AR61_END).split("\n"), ...git("ls-files", "--others", "--exclude-standard").split("\n")].filter(Boolean));
+const AR61A_END = "5582222ee826c2ed411555de8c7f7acc1b8d3d40"; // AR-6.1a range end (main after PR #106): later milestones (AIR-1) are checked by their own checks
+const changed = new Set([...git("diff", "--name-only", AR61_END, AR61A_END).split("\n")].filter(Boolean)); // pinned to AR61_END..AR61A_END
 const earlierPaths = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS, ...AR5_PATHS, ...AR5A_PATHS, ...AR6_PATHS].filter((rel) => !AR6_1A_GUARD_EDITS.includes(rel));
 check(`AR-1 to AR-6 files are byte-identical to the AR-6.1 head (${earlierPaths.length} files; the listed guard edits excepted); the agent-runtime page is unchanged`, earlierPaths.every((rel) => !changed.has(rel)) && !changed.has(PAGE), earlierPaths.filter((rel) => changed.has(rel)).join(", "));
 const vsChanged = [...changed].filter((rel) => /virtual-silicon/.test(rel) && !AR6_1A_GUARD_EDITS.includes(rel));
@@ -310,7 +311,7 @@ check("protected paths untouched: Level 4, 4D-SCP RTL, every earlier fixture (in
 const walk = (dir: string): string[] => readdirSync(join(root, dir)).flatMap((name) => { const rel = `${dir}/${name}`; return statSync(join(root, rel)).isDirectory() ? walk(rel) : [rel]; });
 const routes = (list: string[]) => list.filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort().join(",");
 check("routes: none added, deleted, or renamed; no src/app change", routes(git("ls-tree", "-r", "--name-only", AR61_END, "src/app").split("\n")) === routes(walk("src/app")) && [...changed].filter((rel) => rel.startsWith("src/app/")).length === 0);
-const guardLines = (rel: string, sign: "+" | "-") => git("diff", AR61_END, "--", rel).split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
+const guardLines = (rel: string, sign: "+" | "-") => git("diff", AR61_END, AR61A_END, "--", rel).split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
 const IMPROVEMENT_ENGINE = "scripts/check-improvement-engine.ts";
 const seedLoop = /^[+]for \(const rel of \[("fixtures\/capability\/ar-6\.1a[-a-z0-9]*\.json"(, )?)+\]\) seedAllow\.add\(rel\); \/\/ agent-runtime AR-6\.1a: /;
 const ieMinus = guardLines(IMPROVEMENT_ENGINE, "-"), iePlus = guardLines(IMPROVEMENT_ENGINE, "+");

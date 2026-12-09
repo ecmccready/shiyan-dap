@@ -1,0 +1,455 @@
+{
+  "adapter": {
+    "bound_ns": 60000000000,
+    "declared_baseline": "inline",
+    "id": "computational-optimization",
+    "memory_budget_bytes": 1073741824,
+    "permissions": [
+      "cpu-threads",
+      "read-input",
+      "write-scratch"
+    ],
+    "version": "1"
+  },
+  "arms": [
+    "adaptive",
+    "inline",
+    "w1",
+    "w4",
+    "w8"
+  ],
+  "base_commit": "5582222ee826c2ed411555de8c7f7acc1b8d3d40",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 32230201
+  },
+  "commit_order": "seal -> P1 (development, learning, freeze; committed) -> P2 (fresh process, held-out evaluation, probes; committed) -> page and checks. No calibration phase: the runtime learns its cost knowledge in development; every trial bound is the declared 60 s.",
+  "constants": {
+    "ELIM_MIN_N": 2,
+    "N_MIN": 3,
+    "SD_FLOOR_FRAC": 0.1,
+    "Z": 2
+  },
+  "development": {
+    "first_seed": 32210001,
+    "last_seed": 32210445,
+    "rounds": 16,
+    "seed_count": 442,
+    "seeds_sha256": "bd9116cd21e2e3b8db9a48c784d78d26857fdd322a83466aeaa4ccde6647a247",
+    "specs": [
+      {
+        "id": "d-matmul-72",
+        "params": {
+          "kind": "matmul",
+          "n": 72
+        },
+        "regime": "tiny"
+      },
+      {
+        "id": "d-matmul-256",
+        "params": {
+          "kind": "matmul",
+          "n": 256
+        },
+        "regime": "medium"
+      },
+      {
+        "id": "d-matmul-416",
+        "params": {
+          "kind": "matmul",
+          "n": 416
+        },
+        "regime": "large, parallel"
+      },
+      {
+        "id": "d-chain-10x500",
+        "params": {
+          "chains": 10,
+          "kind": "chain",
+          "length": 500
+        },
+        "regime": "tiny"
+      },
+      {
+        "id": "d-chain-72x2400",
+        "params": {
+          "chains": 72,
+          "kind": "chain",
+          "length": 2400
+        },
+        "regime": "large, parallel"
+      },
+      {
+        "id": "d-chain-1x180000",
+        "params": {
+          "chains": 1,
+          "kind": "chain",
+          "length": 180000
+        },
+        "regime": "large, inherently sequential"
+      },
+      {
+        "id": "d-sort-10000",
+        "params": {
+          "kind": "sort",
+          "n": 10000
+        },
+        "regime": "tiny"
+      },
+      {
+        "id": "d-sort-8m",
+        "params": {
+          "kind": "sort",
+          "n": 8000000
+        },
+        "regime": "large, memory-heavy"
+      },
+      {
+        "id": "d-sieve-130k",
+        "params": {
+          "kind": "sieve",
+          "n": 130000
+        },
+        "regime": "tiny"
+      },
+      {
+        "id": "d-sieve-36m",
+        "params": {
+          "kind": "sieve",
+          "n": 36000000
+        },
+        "regime": "large, parallel"
+      },
+      {
+        "id": "d-cell-4500",
+        "params": {
+          "kind": "cell",
+          "vectors": 4500
+        },
+        "regime": "tiny"
+      },
+      {
+        "id": "d-cell-1100k",
+        "params": {
+          "kind": "cell",
+          "vectors": 1100000
+        },
+        "regime": "large, parallel"
+      },
+      {
+        "id": "d-gather-64mb-8m",
+        "params": {
+          "accesses": 8000000,
+          "kind": "gather",
+          "log2Words": 24
+        },
+        "regime": "memory-heavy, latency-bound"
+      }
+    ],
+    "warmup_rounds": 1
+  },
+  "fixed_strategies": [
+    "inline",
+    "w1",
+    "w4",
+    "w8"
+  ],
+  "held_out": {
+    "first_seed": 32220001,
+    "last_seed": 32223614,
+    "rounds": 110,
+    "seed_count": 3552,
+    "seeds_sha256": "d2134a491b5ac19c4054d5318275712842299102944c912238acbfc93cb6579c",
+    "specs": [
+      {
+        "id": "h-matmul-88",
+        "params": {
+          "kind": "matmul",
+          "n": 88
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-matmul-288",
+        "params": {
+          "kind": "matmul",
+          "n": 288
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-matmul-456",
+        "params": {
+          "kind": "matmul",
+          "n": 456
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-chain-14x600",
+        "params": {
+          "chains": 14,
+          "kind": "chain",
+          "length": 600
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-chain-88x2600",
+        "params": {
+          "chains": 88,
+          "kind": "chain",
+          "length": 2600
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-chain-1x220000",
+        "params": {
+          "chains": 1,
+          "kind": "chain",
+          "length": 220000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-sort-12000",
+        "params": {
+          "kind": "sort",
+          "n": 12000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-sort-10m",
+        "params": {
+          "kind": "sort",
+          "n": 10000000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-sieve-160k",
+        "params": {
+          "kind": "sieve",
+          "n": 160000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-sieve-44m",
+        "params": {
+          "kind": "sieve",
+          "n": 44000000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-cell-5500",
+        "params": {
+          "kind": "cell",
+          "vectors": 5500
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-cell-1300k",
+        "params": {
+          "kind": "cell",
+          "vectors": 1300000
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-gather-64mb-10m",
+        "params": {
+          "accesses": 10000000,
+          "kind": "gather",
+          "log2Words": 24
+        },
+        "regime": "in-boundary"
+      },
+      {
+        "id": "h-chain-4x60000",
+        "params": {
+          "chains": 4,
+          "kind": "chain",
+          "length": 60000
+        },
+        "regime": "out-of-boundary (narrow width)"
+      },
+      {
+        "id": "h-sort-2500k",
+        "params": {
+          "kind": "sort",
+          "n": 2500000
+        },
+        "regime": "out-of-boundary (new work band)"
+      },
+      {
+        "id": "h-gather-16mb-6m",
+        "params": {
+          "accesses": 6000000,
+          "kind": "gather",
+          "log2Words": 22
+        },
+        "regime": "out-of-boundary (new table size)"
+      }
+    ],
+    "warmup_rounds": 1
+  },
+  "immutable_references": {
+    "src/lib/capability/engine/agent-runtime/demo-ar5.ts": "e0c7e16f718af54e05e1dd2cfe60381c35fe49d91970ffa2351450e53db20ce1",
+    "src/lib/capability/engine/agent-runtime/dispatch-ar5.ts": "c6ebb6f3907ed01bf65caf058af4dc3726b39f4a00bd607273e641b6ec9e25da",
+    "src/lib/capability/engine/agent-runtime/durable-ar6.ts": "b0bb1bb3a77554ecca437f49bcdfbdfcd946c32f6c4d5ce3c0fd6c48bc3e612d",
+    "src/lib/capability/engine/agent-runtime/kernels-ar5.ts": "f0e75e706dc1f76e78cd328cf4dce0512249237d42dd4a981d70d4eb0ea292ef",
+    "src/lib/capability/engine/agent-runtime/suite-ar5.ts": "f6b8cbdac6eec626f74164d6719a01b6a0fac5cc5b93c36d1159b1f92598f8de",
+    "src/lib/capability/engine/constants.ts": "b3064f2eb73e0275ed5fd2e67edaf6cffc46131a03edef60cbcd725a0a9c7af8",
+    "src/lib/capability/engine/counterfactual-engine.ts": "45b140c41406bc9dfe1109e21b362e61a8abc036b54f72d7087bff96fcc0fab8",
+    "src/lib/capability/engine/experience-graph.ts": "3c8c63a31efadc84fecd0c5450d2d51f18c095aa55cd411bc7f077bc249db8c2",
+    "src/lib/capability/engine/experiment-planner.ts": "7b3d23ebd63e511369bd230150e13c8e744ad8b913902085e5ffa371bd0787e1",
+    "src/lib/capability/engine/hash.ts": "97119acbd18e386aac9e1b1aa1608e8fcbe129c3d1e27c47878306da17af49e6",
+    "src/lib/capability/engine/system-model.ts": "3bd0ffc0017a7a2b4754262d0f242d404d42760874cce5bce87146ad4f133eed",
+    "src/lib/capability/engine/transfer-evaluator-v2.ts": "68a3d2a1a2657153a0b3800baa01549cfe7ea2fea53ffb277ad5b9277f9bf464",
+    "src/lib/capability/transfer-evaluator.ts": "caabba13767c6a67875cb678d070ad6010ab49b8b23dbdaceec43c2573ae2e27",
+    "src/lib/capability/universal-interfaces.ts": "b6216ad349f969c7e6a7c656b17f875741bb3b92f9ff814ef0d1536327c72415"
+  },
+  "machine_at_seal": {
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "fingerprint": {
+      "fields": {
+        "cpu_model": "Intel(R) Xeon(R) Processor",
+        "hostname": "grok-bot-vm-453747055",
+        "logical_cores": 8,
+        "machine_id": "ae4910b9d9e84101b970fadaa078a28c",
+        "node": "v24.22.3",
+        "os": "Linux 6.18.67+ x64",
+        "ram_total_bytes": 16780099584,
+        "v8": "13.6.233.17-node.63"
+      },
+      "sha256": "e1a6f2a3dc14c81a38f412d39d4dc2a0c06387769d578a50acf333a66400a0e9"
+    },
+    "gpu": {
+      "dev_dri": false,
+      "dev_nvidia": [],
+      "gpu_loader_libraries": [
+        "libvulkan.so.1",
+        "libOpenCL.so.1"
+      ],
+      "nvidia_smi": null,
+      "opencl_icd": false,
+      "pci_devices": [
+        "0x060000 0x8086 0x0d57",
+        "0xffff00 0x1af4 0x1045",
+        "0x018000 0x1af4 0x1042",
+        "0x020000 0x1af4 0x1041",
+        "0xffff00 0x1af4 0x1053",
+        "0xffff00 0x1af4 0x1044",
+        "0x018000 0x1af4 0x1042",
+        "0x018000 0x1af4 0x1042"
+      ],
+      "pci_display_devices": [],
+      "statement": "NO usable GPU: no PCI display-class device, no /dev/nvidia*, no /dev/dri, no nvidia-smi, no Vulkan or OpenCL ICD (loader libraries alone are present), no WebGPU in Node",
+      "usable": false,
+      "vulkan_icd": true,
+      "vulkan_icd_dir_entries": {
+        "/etc/vulkan/icd.d": [],
+        "/usr/share/vulkan/icd.d": null
+      },
+      "vulkan_icd_note": "vulkan_icd (from the AR-5 inventory code) is true when an ICD directory exists, even if it is empty; the directory entries are listed here (AR-5 note N5).",
+      "webgpu_in_node": false
+    },
+    "hypervisor": "yes (CPU flag hypervisor)",
+    "logical_cores": 8,
+    "mem_available_bytes": 14300565504,
+    "node": "v24.22.3",
+    "os": "Linux 6.18.67+ x64 (linux)",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "physical_cores": 8,
+    "ram_total_bytes": 16780099584,
+    "swap_total_bytes": 0,
+    "threads_per_core": 1,
+    "v8": "13.6.233.17-node.63"
+  },
+  "milestone": "AIR-1",
+  "modules": [
+    {
+      "kind": "SystemModel",
+      "reference": "src/lib/capability/engine/system-model.ts",
+      "role": "builds S_t = (x_t, u_t, y_t, c_t, e_t) for the live workload from its contract and the adapter's features",
+      "runtime": "RuntimeSystemModelAIR1"
+    },
+    {
+      "kind": "CounterfactualEngine",
+      "reference": "src/lib/capability/engine/counterfactual-engine.ts",
+      "role": "estimates every candidate's cost from verified experience and ΔV_i = V(i) − V(baseline), V = −cost",
+      "runtime": "RuntimeCounterfactualEngineAIR1"
+    },
+    {
+      "kind": "ExperimentPlanner",
+      "reference": "src/lib/capability/engine/experiment-planner.ts",
+      "role": "selects the next bounded experiment with the research rankPlannerEstimates score (imported unchanged)",
+      "runtime": "RuntimeExperimentPlannerAIR1"
+    },
+    {
+      "kind": "ExperienceGraph",
+      "reference": "src/lib/capability/engine/experience-graph.ts",
+      "role": "keeps retained, rejected (failed or dominated) and conditional knowledge per condition cell; promotion = C ∧ P ∧ R ∧ G",
+      "runtime": "RuntimeExperienceGraphAIR1"
+    },
+    {
+      "kind": "TransferEvaluator",
+      "reference": "src/lib/capability/engine/transfer-evaluator-v2.ts",
+      "role": "decides REUSE / RECOMPUTE / ABSTAIN for a new workload from exact condition match, verified correctness and bounded evidence",
+      "runtime": "RuntimeTransferEvaluatorAIR1"
+    }
+  ],
+  "name": "Aethel Node — Autonomous Improvement Runtime v1",
+  "order_seed": 32230101,
+  "preregistrationHash": "21081f64ab0c0389f37307e6e2cc2662b1c11de61aad3849df80f4355b77926d",
+  "probe": {
+    "seed_base": 32230301,
+    "spec": {
+      "id": "p-sort-11000",
+      "params": {
+        "kind": "sort",
+        "n": 11000
+      },
+      "regime": "probe"
+    }
+  },
+  "question": "Does the full AIR-1 improvement cycle (Profiler, Strategist, Executor, Verifier and Memory Agent over the runtime SystemModel, CounterfactualEngine, ExperimentPlanner, ExperienceGraph and TransferEvaluator, with a durable .self() file across a real process restart) achieve a lower cost per verified outcome J than the strongest fixed execution strategy on held-out computational workloads, after charging every planning, memory, verification and learning cost?",
+  "rules": {
+    "baseline": "Strongest fixed baseline (declared): every fixed strategy (always inline, always 1 worker, always 4 workers, always 8 workers) runs every held-out instance. The strongest is the fixed strategy with the LOWEST held-out J (ex post, on the evaluation data itself: the most demanding choice). Inside every bootstrap resample the strongest is re-chosen as the minimum J of that resample. The runtime's declared default strategy (used when it recomputes or abstains on held-out) is chosen BEFORE the held-out segment: the fixed strategy with the lowest development J (ties: inline, w1, w4, w8 order).",
+    "conditions": "Condition key (declared, computational adapter): family (the AR-5 kernel family); workBand = floor(log2(work) / 2) (factor-4 bands; work = n^3 for matmul, chains x length for chain, n for sort and sieve, vectors for cell, accesses for gather); widthBand = single (1 partitioned unit), narrow (2-7) or wide (>= 8); and for gather only, table = log2Words (the table size). Global conditions carried by the reuse context: machine fingerprint, preregistration hash, adapter id, version and code hash.",
+    "experience": "Experience graph (declared). Knowledge is kept per condition cell (the adapter's condition key, every entry must match). Per candidate strategy: the verified costs observed in development (C_execution + C_verification of that trial), the count of failed verifications, and a state. Bound: mean ± h, h = 2 x max(sample sd, 0.1 x mean) / sqrt(n). After every observation the cell is re-evaluated: a candidate with ANY failed verification is REJECTED for the cell and can never be promoted; among candidates with n >= 2, the lowest mean is the reference best, and every other candidate with n >= 2 whose lower bound exceeds the best's upper bound is ELIMINATED (rejected as dominated; permanent; never sampled again). Promotion (RETAINED) = C ∧ P ∧ R ∧ G: C every observation of the best verified (no failure); P every other candidate rejected or eliminated (separated by the bounds); R the best has n >= 3; G the strategy is admissible under the contract's constraints and permissions. Otherwise the cell is CONDITIONAL (evidence insufficient), or REJECTED if every candidate failed. A later failure or overlap revokes a retention. Next experiment (planner): while any active candidate has n < 2, only those are offered; the research score (information_gain 1/(1+n), execution_cost mean / max mean or 1 if unseen, risk 0, uncertainty 1 if n < 2 else min(1, h / mean)) ranks the offered set; a retained cell is exploited.",
+    "fingerprint": "Input fingerprint (declared): sha256 of canonical JSON {family, params, determinants}, where determinants are exactly what the sealed AR-5 kernels read from the seeds: matmul, chain, sort, cell: seed0 (the splitmix32 input stream); gather: seed0 (table) and seed1 (access salt); sieve: rangeStart = (seed0 mod 10000) x 1000 (the sealed sieve kernel reads only seed0 mod 10000, AR-6.1a note N7). Freshness is checked on this fingerprint and on the reference output hash, not on the seed.",
+    "gates": "Gates (declared). G1 Workload: every development and held-out workload entered through validateContractAIR1 (all eight fields typed, permissions inside the adapter allowlist, held-out learning disabled) and its contract sha256 recomputes in the check; MET if all, NOT MET otherwise. G2 Autonomy: one launcher invocation ran P1 and P2 without manual steps and every adaptive workload carries a complete agent trace (Profiler, Strategist, Executor, Verifier, Memory Agent) with its decision; MET if all. G3 Verification: every outcome of every arm (development, held-out, probes) carries a verification result against the independent reference; MET if every outcome was checked (the pass count is reported). G4 Learning: MET if (a) every development record's promotion re-derives by replaying the observations, (b) P2 accepted the durable file in a fresh process and every REUSE decision was inside its evidence boundary (exact condition match, retained cell, no failed verification), (c) the deterministic probes hold: condition mismatch -> RECOMPUTE, insufficient evidence -> ABSTAIN, a failed verification (a real execution checked against a deliberately wrong reference) -> never promoted, a tampered record or file -> rejected, another machine fingerprint -> file rejected, and (d) at least one held-out REUSE occurred (otherwise INSUFFICIENT_EVIDENCE). G5 Improvement: the success rule.",
+    "j": "J (primary metric, declared) = (C_execution + C_planning + C_learning + C_verification + C_memory) / N_verified, per arm over the held-out measured instances. Costs use the AR-5 price proxy (seconds x (1 + cores held / 8)); every main-thread phase is priced at 1.125 per second. C_execution: every executed phase of the trial except verification (output allocation, spawn, dispatch, compute, collect, terminate, combine, and any failed attempt). C_verification: the verification phase (SHA-256 of the delivered bytes and comparison with the oracle reference). C_planning (adaptive only): the Profiler (contract construction and the G1 validation, SystemModel state) and the Strategist (TransferEvaluator, CounterfactualEngine, ExperimentPlanner), timed per workload. C_memory (adaptive only): the Memory Agent per workload (ExperienceGraph update, durable record), every durable persist, the P1 freeze and the P2 durable load. C_learning (adaptive only, charged in full to the held-out numerator): the development learning overhead = max(0, the adaptive arm's total development cost (every component above, every exploratory trial) minus the lowest total development cost of any fixed strategy on the same development instances). Fixed strategies pay C_execution + C_verification only. Inputs and the independent reference outputs are generated before the trials and charged to no arm (every arm pays the same verification). An unverified outcome counts in cost and not in N_verified. Wall-clock and core-seconds are reported as secondary figures.",
+    "noise": "Noise rule (declared): the AR-5 rule unchanged, over every measured round of both processes (development and held-out). Noise rule (declared): the box is shared. Foreign CPU load per measured round = (machine busy CPU seconds from /proc/stat, steal included, minus this process's CPU seconds) / the round's wall-clock seconds. The run passes the noise rule if the mean foreign load over the measured rounds is at most 1.0 core and no measured round exceeds 2.0 cores. Load averages are recorded per trial (they include this run's own threads, so they are reported, not used by the rule). Failure => G5 INSUFFICIENT_EVIDENCE.",
+    "reuse": "Reuse rule (declared). The transfer evaluator reuses knowledge for a new workload only if ALL hold: (1) matching conditions: the durable file's machine fingerprint, preregistration and adapter id/version/code hash equal the running ones, and a cell with exactly the workload's condition key exists; (2) verified correctness: that cell's retained strategy has no failed verification; (3) bounded evidence: the cell is RETAINED under the promotion rule (n >= N_MIN and separated bounds). Conditions do not match -> RECOMPUTE (no reuse; the workload is executed with the declared default strategy, never with remembered knowledge). Conditions match but the evidence is insufficient (CONDITIONAL) or the cell is REJECTED -> ABSTAIN (no reuse; default strategy). A failed result is never promoted.",
+    "seeds": "Seeds (declared): development 3221xxxx, held-out 3222xxxx (step 1, consecutive untaken numbers, two per workload instance: seed0 and seed1), order and bootstrap 3223xxxx, pre-seal smoke 3224xxxx. All 3221-3224 numbers already in the repository or its history are skipped. Freshness is checked on the input fingerprint and the reference output hash: no held-out instance may equal any development instance or any instance in any earlier AR fixture; every workload size is new to the repository; held-out sieve range starts are distinct (seed0 mod 10000 is unique inside the 3222 block).",
+    "split": "Development / held-out split (declared): process 1 (P1) runs the development segment (1 warmup round + 16 measured rounds of the 13 development workloads, fresh 3221 inputs each round); only these observations update the experience graph; at the end of P1 the knowledge is FROZEN (sha256 recorded) and written to the durable file. Process 2 (P2) is a fresh OS process (cleared environment, own TMPDIR) that loads ONLY the durable file and runs the held-out segment (1 warmup round + 110 measured rounds of the 16 held-out workloads, fresh 3222 inputs each round) with learning DISABLED: held-out outcomes are verified, recorded in the durable file as run records with status uncertain (evaluation only, never admitted for reuse) and never update the graph. In every round every workload runs once on every arm (adaptive + the four fixed strategies) in an order shuffled by Fisher-Yates on splitmix32(order seed + global round). Warmup rounds are excluded from every total and disclosed.",
+    "success": "G5 success (declared): MET requires ALL of: (1) ΔJ = J(strongest fixed) − J(adaptive) > 0 on the held-out measured instances; (2) the paired bootstrap 95% CI of ΔJ (10,000 resamples of held-out instances, paired across arms; development instances resampled independently for C_learning; strongest re-chosen per resample) has its lower bound > 0; (3) every adaptive held-out outcome verified against its oracle (correctness is a hard constraint); (4) every measured trial completed; (5) the noise rule passed; (6) P2 loaded the durable file, accepted it, and its knowledge sha256 equals the frozen P1 knowledge; every P2 adaptive decision derives from that loaded knowledge. Verdict order: NOT MET if (3) fails or the CI upper bound <= 0; INSUFFICIENT_EVIDENCE if (4), (5) or (6) fails or the CI straddles zero; otherwise MET."
+  },
+  "scope": [
+    "Computational workloads only (the first adapter). CPU only, no GPU on this machine. One shared, virtualized 8-core machine.",
+    "Costs are the AR-5 price proxy, not a market price.",
+    "Not a customer-facing product. Customer acquisition is not claimed. The acquisition gate stays LOCKED (0 of 5). 4D-SCP STUB. Power: needs real board. V1.5 hardware correspondence stays a separate proposed track.",
+    "No PHI. No clinical claims."
+  ],
+  "sealed_at": "2026-12-09T15:49:39.415Z",
+  "sealed_files": {
+    "scripts/improvement-runtime-v1.ts": "6630346016528cf0b35e43f4c161eb1ae9f63a7966b48bb4463db5f53f7ab2b2",
+    "src/lib/capability/engine/improvement-runtime/compute-adapter-air1.ts": "bfddc5204b9c1beedd13b35fda61bd0e85f2f3bbabe187ac2d206c82e3941be4",
+    "src/lib/capability/engine/improvement-runtime/contract-air1.ts": "d3a16153c96c489e8026b7cbb958c23727d551ec456c99dd88b2518fd622087f",
+    "src/lib/capability/engine/improvement-runtime/durable-air1.ts": "fd589128c7b4a814c0d2f3b49eb961e976e95eeec1aa531974dbfd2369b20157",
+    "src/lib/capability/engine/improvement-runtime/evaluate-air1.ts": "b94b0aa50509eecc2a93fc3863cac8c7349bf114d65c20195e2a0d0dfca2ceb3",
+    "src/lib/capability/engine/improvement-runtime/modules-air1.ts": "e0050245c56287b622accfdd95ae2d5f923742c6924492f4bab39433a6882a6f",
+    "src/lib/capability/engine/improvement-runtime/prereg-air1.ts": "7688be37ae96833158d07073f3a46e63931f62661655a08346e008ad7c3f285c",
+    "src/lib/capability/engine/improvement-runtime/probes-air1.ts": "107617c909d6dbb6cc3dd6bcc67df931aa80ba3b61c645c8d26b9ae5e0a3cb64",
+    "src/lib/capability/engine/improvement-runtime/protocol-air1.ts": "efd837e78be208005f8508baed9ed1296bb6e7a3d1b7dd0db9e587a29a7f3fb2",
+    "src/lib/capability/engine/improvement-runtime/runtime-air1.ts": "be846d47530215479dce46f29083c8108ba331ab0a9672eab47d8b8741517a79"
+  },
+  "smoke_disclosure": "Pre-seal smoke tests are disclosed in the post-run notes with their times, what they exercised and every change made after them. Smoke runs use the smoke suites (s-* sizes) and 3224 seeds only; no smoke number is a result of this milestone or was used to choose any held-out size, round count or threshold."
+}
