@@ -50,6 +50,7 @@ const root = join(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
 const BASE = AR61_BASE_COMMIT;
+const AR61_END = "bf933022fc4d33ed30804b39229d0d197a5273c3"; // AR-6.1 range end (its head): later AR-6.1a amendment commits are checked by check:agent-runtime-ar6.1a
 const PAGE = AR1_ROUTE;
 const SECTION = "src/components/capability/AgentRuntimeAR61Section.tsx";
 let failures = 0;
@@ -245,7 +246,7 @@ check("fixture boundaries: verdict field, power needs real board, acquisition ga
   f.power === "needs real board" && f.acquisition_gate === "LOCKED (0 of 5)" && f.scp_stub.called === false && f.scp_stub.integrated === false && f.level4_writes === false && f.phi === false && f.clinical_claims === false);
 
 // 13. Immutability and diff scope
-const changed = new Set([...git("diff", "--name-only", BASE).split("\n"), ...git("ls-files", "--others", "--exclude-standard").split("\n")].filter(Boolean));
+const changed = new Set([...git("diff", "--name-only", BASE, AR61_END).split("\n")].filter(Boolean)); // pinned to BASE..AR61_END
 const earlierPaths = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS, ...AR5_PATHS, ...AR5A_PATHS, ...AR6_PATHS].filter((rel) => rel !== PAGE && !AR6_1_GUARD_EDITS.includes(rel));
 check(`AR-1 to AR-6 files are byte-identical to the base (${earlierPaths.length} files; the shared page and the listed guard edits excepted)`, earlierPaths.every((rel) => !changed.has(rel)), earlierPaths.filter((rel) => changed.has(rel)).join(", "));
 const vsChanged = [...changed].filter((rel) => /virtual-silicon/.test(rel) && !AR6_1_GUARD_EDITS.includes(rel));
@@ -259,7 +260,7 @@ const walk = (dir: string): string[] => readdirSync(join(root, dir)).flatMap((na
 const routes = (list: string[]) => list.filter((rel) => /^src\/app\/.*page\.tsx$/.test(rel)).sort().join(",");
 check("routes: none added, deleted, or renamed; the only src/app change is the agent-runtime page", routes(git("ls-tree", "-r", "--name-only", BASE, "src/app").split("\n")) === routes(walk("src/app")) && [...changed].filter((rel) => rel.startsWith("src/app/")).join(",") === PAGE);
 const AR6_CHECK = "scripts/check-agent-runtime-ar6.ts";
-const guardLines = (rel: string, sign: "+" | "-") => git("diff", BASE, "--", rel).split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
+const guardLines = (rel: string, sign: "+" | "-") => git("diff", BASE, AR61_END, "--", rel).split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
 check("the guard edits are additive lines naming only AR-6.1", AR6_1_GUARD_EDITS.filter((rel) => rel !== AR6_CHECK).every((rel) => existsSync(join(root, rel)) && guardLines(rel, "-").length === 0 && guardLines(rel, "+").length >= 1 && guardLines(rel, "+").every((l) => (/AR6_1_PATHS/.test(l) && /AR-6\.1/.test(l)) || /^[+]?seedAllow\.add\("fixtures\/capability\/ar-6\.1[-a-z0-9]*\.json"\); \/\/ agent-runtime AR-6\.1/.test(l))));
 check("the AR-6 check only gained the AR6_END pin and pinned its range rules to BASE..AR6_END", guardLines(AR6_CHECK, "+").length === guardLines(AR6_CHECK, "-").length + 2 && guardLines(AR6_CHECK, "+").every((l) => l.includes("AR6_END")) && guardLines(AR6_CHECK, "-").length >= 1);
 

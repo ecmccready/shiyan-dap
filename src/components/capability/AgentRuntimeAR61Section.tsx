@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { SCP_STUB_LABEL } from "@/lib/capability/engine/virtual-silicon/skip-recovery";
 import { AR61_VIEW } from "./agent-runtime-ar61-data";
+import { AgentRuntimeAR61ASection } from "./AgentRuntimeAR61ASection";
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
 const cell = "border-b border-zinc-800 px-2 py-1 align-top";
@@ -48,6 +49,7 @@ export function AgentRuntimeAR61Section() {
           <div className="sm:col-span-2"><dt className="text-zinc-500">Seal / calibration / P1 / P2 commits</dt><dd className="break-all font-mono">{v.commits.seal} / {v.commits.calibration} / {v.commits.p1} / {v.commits.run}</dd></div>
         </dl>
       </section>
+      <AgentRuntimeAR61ASection />
 
       <section className="space-y-3" id="ar61-routing" data-ar61-routing>
         <h3 className="text-xl font-semibold">Micro / Meso / Macro: a declared mapping onto the existing depth chooser</h3>
