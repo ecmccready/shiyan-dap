@@ -18,7 +18,7 @@ import { seal, sha256Text, stableJson } from "../src/lib/capability/engine/hash"
 import { inputsFor, referenceOutput, sha256Bytes } from "../src/lib/capability/engine/agent-runtime/kernels-ar5";
 import { contractSha256AIR1, validateContractAIR1 } from "../src/lib/capability/engine/improvement-runtime/contract-air1";
 import { COMPUTE_DECLARED_BASELINE_AIR1, computeAdapterAIR1, determinantsAIR1 } from "../src/lib/capability/engine/improvement-runtime/compute-adapter-air1";
-import { RuntimeExperienceGraphAIR1, RuntimeTransferEvaluatorAIR1, type CellSnapshotAIR1 } from "../src/lib/capability/engine/improvement-runtime/modules-air1";
+import { RuntimeExperienceGraphAIR1, RuntimeTransferEvaluatorAIR1, type CellSnapshotAIR1, type ReuseContextAIR1 } from "../src/lib/capability/engine/improvement-runtime/modules-air1";
 import { loadDurableAIR1, type DurableFileAIR1 } from "../src/lib/capability/engine/improvement-runtime/durable-air1";
 import { contractForAIR1, costsOfAIR1, instanceKeyAIR1, type PreparedAIR1, type RoundAIR1, type TrialAIR1 } from "../src/lib/capability/engine/improvement-runtime/runtime-air1";
 import { evaluateAIR1, replayAIR1, type EvaluationAIR1 } from "../src/lib/capability/engine/improvement-runtime/evaluate-air1";
@@ -47,7 +47,7 @@ function check(name: string, ok: boolean, detail = "") {
 const isAncestor = (a: string, b: string) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch { return false; } };
 const addedIn = (rel: string) => git("log", "--diff-filter=A", "--format=%H", "--", rel).trim().split("\n").filter(Boolean).pop() ?? "";
 
-type P1Fix = { preregistrationHash: string; seal_commit: string; drive_id: string; trials: TrialAIR1[]; rounds: RoundAIR1[]; references: Record<string, string>; freeze: { cost: number; knowledgeSha256: string; fileSha256: string; defaultStrategy: string }; fingerprint: { sha256: string; fields: Record<string, unknown> }; durable_snapshot: { sha256: string }; launch: { childAliveAfterExit: boolean; tmpRemoved: boolean; envKeys: string[] }; running: { adapterCodeSha256: string } };
+type P1Fix = { preregistrationHash: string; seal_commit: string; drive_id: string; trials: TrialAIR1[]; rounds: RoundAIR1[]; references: Record<string, string>; freeze: { cost: number; knowledgeSha256: string; fileSha256: string; defaultStrategy: string }; fingerprint: { sha256: string; fields: Record<string, unknown> }; durable_snapshot: { sha256: string }; launch: { childAliveAfterExit: boolean; tmpRemoved: boolean; envKeys: string[] }; running: ReuseContextAIR1 };
 type P2Fix = Omit<P1Fix, "freeze" | "durable_snapshot"> & { p1_commit: string; load: { cost: number; accepted: boolean; knowledgeSha256: string | null; fileSha256: string | null; records: number }; decisionMismatches: string[]; probes: ProbeAIR1[]; probeTrial: TrialAIR1 | null; evaluation: EvaluationAIR1; durable_final: { sha256: string } };
 
 // 1. Preregistration and sealed code
@@ -85,8 +85,12 @@ check(`every changed file (${changed.length} vs base) is a listed AIR-1 file, a 
 const protectedPaths = ["src/lib/level4", "hw/scp4d/rtl", "README.md", ...readdirSync(root).filter((n) => /^LICEN[CS]E/i.test(n))];
 const touchedProtected = [...changed, ...working].filter((p) => protectedPaths.some((q) => p === q || p.startsWith(`${q}/`)) || /roe|misdiagnos|global-snapshot|\/global\//i.test(p) || (/^fixtures\//.test(p) && !/^fixtures\/capability\/air-1(-prereg|-p1|-durable-p1|-durable-final)?\.json$/.test(p)));
 check("no change under src/lib/level4 (ROE included), hw/scp4d/rtl, Global Misdiagnosis / global snapshot paths, README, licence files or any earlier fixture", touchedProtected.length === 0, touchedProtected.join(", "));
-const editsAdditive = [...AIR1_EDITED_FILES, ...AIR1_GUARD_EDITS].every((rel) => !git("diff", "--unified=0", AIR1_BASE_COMMIT, "--", rel).split("\n").some((l) => l.startsWith("-") && !l.startsWith("---")));
-check(`edits of existing files are additive only (${AIR1_EDITED_FILES.length} edited files, ${AIR1_GUARD_EDITS.length} guard edits)`, editsAdditive);
+const PIN_EDIT = "scripts/check-agent-runtime-ar61a.ts"; // the one guard edit that replaces lines: pins its range to AR61_END..AR61A_END (same pattern as AR-6.1's AR61_END pin)
+const removedIn = (rel: string) => git("diff", "--unified=0", AIR1_BASE_COMMIT, "--", rel).split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+const addedIn2 = (rel: string) => git("diff", "--unified=0", AIR1_BASE_COMMIT, "--", rel).split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+const editsAdditive = [...AIR1_EDITED_FILES, ...AIR1_GUARD_EDITS].filter((rel) => rel !== PIN_EDIT).every((rel) => removedIn(rel).length === 0)
+  && removedIn(PIN_EDIT).length === 2 && addedIn2(PIN_EDIT).length === 3 && addedIn2(PIN_EDIT).every((l) => l.includes("AR61A_END")) && removedIn(PIN_EDIT).every((l) => !/AR61A_END/.test(l));
+check(`edits of existing files are additive only, except the one listed range pin that replaces 2 lines of the AR-6.1a check with 3 pinned ones (${AIR1_EDITED_FILES.length} edited files, ${AIR1_GUARD_EDITS.length} guard edits)`, editsAdditive);
 const workspaceBase = git("show", `${AIR1_BASE_COMMIT}:src/app/workbench/workspace/page.tsx`).split("\n");
 const workspaceNow = read("src/app/workbench/workspace/page.tsx");
 check("pipeline-first: every line of the existing Workspace route is still present; the control plane is an added section", workspaceBase.every((l) => workspaceNow.includes(l)) && workspaceNow.includes("<ImprovementRuntimeControlPlane />"));

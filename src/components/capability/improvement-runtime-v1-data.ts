@@ -4892,8 +4892,8 @@ export const AIR1_VIEW = {
     },
     {
       "id": "N4",
-      "title": "Executor session cutoff (no effect on the run)",
-      "note": "The agent session driving this work was cut off around 08:17 PT while P2 was at held-out round 64. The detached drive kept running untouched; the session resumed without starting another drive or re-running any sealed step. No tsc, lint, build or check ran during the measured phases (the main-branch worktree for the baseline comparison was created at 07:55 PT, around held-out round 6, and a few light files were written while P2 ran; every measured round stayed inside the noise rule, max 0.703 foreign cores)."
+      "title": "Executor session cutoffs 08:17, 09:08, 09:58 PT (no effect on the measured run)",
+      "note": "The agent session driving this work was cut off three times: around 08:17 PT (P2 was at held-out round 64), around 09:08 PT and around 09:58 PT (the last two during the check-suite comparison, after the measured run and after the page and checks were committed). Each time it resumed from the recorded state; a few shell calls were aborted and re-run. The 09:08 resume found two nested copies of the branch suite process (the second was the first one's command-substitution subshell, not a duplicate) and killed nothing. The detached drive kept running untouched; the session resumed without starting another drive or re-running any sealed step. No tsc, lint, build or check ran during the measured phases (the main-branch worktree for the baseline comparison was created at 07:55 PT, around held-out round 6, and a few light files were written while P2 ran; every measured round stayed inside the noise rule, max 0.703 foreign cores)."
     },
     {
       "id": "N5",

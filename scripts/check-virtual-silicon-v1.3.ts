@@ -15,6 +15,7 @@ import { AR5A_PATHS } from "./agent-runtime-ar5a-paths"; // agent-runtime AR-5a 
 import { AR6_PATHS } from "./agent-runtime-ar6-paths"; // agent-runtime AR-6 (after AR-5a)
 import { AR6_1_PATHS } from "./agent-runtime-ar61-paths"; // agent-runtime AR-6.1 (after AR-6)
 import { AR6_1A_PATHS } from "./agent-runtime-ar61a-paths"; // agent-runtime AR-6.1a (after AR-6.1)
+import { AIR1_EDITED_FILES, AIR1_PATHS } from "./improvement-runtime-v1-paths"; // agent-runtime AIR-1 (after AR-6.1a)
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -97,6 +98,7 @@ for (const name of readdirSync(join(root, "fixtures/capability"))) {
   if (!name.endsWith(".json") || name.startsWith("virtual-silicon-v1.3")) continue;
   for (const match of read(`fixtures/capability/${name}`).matchAll(/\d+/g)) earlier.add(Number(match[0]));
 }
+{ earlier.clear(); for (const name of readdirSync(join(root, "fixtures/capability"))) { if (!name.endsWith(".json") || name.startsWith("virtual-silicon-v1.3") || name.startsWith("air-1")) continue; for (const match of read(`fixtures/capability/${name}`).matchAll(/\d+/g)) earlier.add(Number(match[0])); } } // agent-runtime AIR-1: its fixtures are later, not earlier; a measured digit run in air-1-durable-final.json happens to equal a V1.3 seed
 const cal = calibrationSeeds();
 const held = heldOutSeeds();
 check("fresh seeds: unique, exclude 9 and 13, disjoint from every number in every earlier capability fixture, calibration disjoint from held-out",
@@ -184,6 +186,7 @@ for (const rel of AR5A_PATHS) changed.delete(rel); // agent-runtime AR-5a files 
 for (const rel of AR6_PATHS) changed.delete(rel); // agent-runtime AR-6 files are checked by check:agent-runtime-ar6
 for (const rel of AR6_1_PATHS) changed.delete(rel); // agent-runtime AR-6.1 files are checked by check:agent-runtime-ar6.1
 for (const rel of AR6_1A_PATHS) changed.delete(rel); // agent-runtime AR-6.1a files are checked by check:agent-runtime-ar6.1a
+for (const rel of [...AIR1_PATHS, ...AIR1_EDITED_FILES]) changed.delete(rel); // agent-runtime AIR-1 files and its two additive edits are checked by check:improvement-runtime-v1
 const allow = new Set([...V13_FILES, ...EARLIER_CHECKS, ...SHARED]);
 allow.add("README.md"); allow.add(".gitignore"); // repository docs and config edited on main after V1.4 (README status, .vercel ignore); not milestone surfaces
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
