@@ -20,6 +20,15 @@ export const AR6_1A_GUARD_EDITS: readonly string[] = [
   "scripts/check-virtual-silicon-v1.3.ts",
   "scripts/check-virtual-silicon-v1.3a.ts",
   "scripts/check-virtual-silicon-v1.4.ts",
+  // Seed-scan allowlists (one line each) for the AR-6.1a measured fixtures, whose floats and checksums contain other milestones' seed digits; and the Level-4-write scan allowlist for demo-ar61a.ts.
+  "scripts/check-virtual-silicon-v0.ts",
+  "scripts/check-virtual-silicon-v0.1.ts",
+  "scripts/check-virtual-silicon-v0.2.ts",
+  "scripts/check-superlinear-leverage.ts",
+  "scripts/check-virtual-silicon-v0.5.ts",
+  "scripts/check-virtual-silicon-v1.1a.ts",
+  "scripts/check-virtual-silicon-v1.2a.ts",
+  "scripts/check-improvement-engine.ts",
   // Not a new file: the AR-6.1 check pins its own range rules to BASE..AR61_END (the AR-6.1 head), as AR-6.1 did for AR-6.
   "scripts/check-agent-runtime-ar61.ts",
 ];

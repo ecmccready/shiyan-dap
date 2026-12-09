@@ -74,7 +74,7 @@ check("mechanism view does not import the engine", !component.includes("capabili
 const engineFiles = walk("src/lib/capability/engine");
 const level4Writes = engineFiles.filter((rel) => /lib\/level4|writeFile(Sync)?\([^)]*level4/.test(read(rel)));
 // agent-runtime AR-6: these sealed files name src/lib/level4 paths only to import ROE read-only and to REFUSE writes there (check:agent-runtime-ar6 proves every Level 4 file byte-identical); they write nothing under Level 4
-for (const rel of ["src/lib/capability/engine/agent-runtime/roe-adapter-ar6.ts", "src/lib/capability/engine/agent-runtime/demo-ar6.ts", "src/lib/capability/engine/agent-runtime/durable-ar6.ts", "src/lib/capability/engine/agent-runtime/agents-ar6.ts"]) if (level4Writes.includes(rel)) level4Writes.splice(level4Writes.indexOf(rel), 1); // agent-runtime AR-6
+for (const rel of ["src/lib/capability/engine/agent-runtime/roe-adapter-ar6.ts", "src/lib/capability/engine/agent-runtime/demo-ar6.ts", "src/lib/capability/engine/agent-runtime/durable-ar6.ts", "src/lib/capability/engine/agent-runtime/agents-ar6.ts", "src/lib/capability/engine/agent-runtime/demo-ar61a.ts"]) if (level4Writes.includes(rel)) level4Writes.splice(level4Writes.indexOf(rel), 1); // agent-runtime AR-6 and AR-6.1a (demo-ar61a.ts names the Level 4 path only in its guard text: it writes nothing under Level 4)
 check("engine sources do not write Level 4", level4Writes.length === 0, level4Writes.join(", "));
 
 const built = buildSnapshot(root);

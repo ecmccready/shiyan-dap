@@ -56,4 +56,14 @@ export const POST_RUN_NOTES_AR61A: readonly PostRunNoteAR61A[] = [
     found: "after P2, by check:agent-runtime-ar6.1a (fresh-inputs check)",
     note: "Not every evaluation input is new to the repository: 52 of the 404 redo sieve instances (u-sieve-120k and u-sieve-40m, 26 seeds; 28 in E1, 24 in E2, none in development) have the same reference output as a sieve instance in the first-run AR-6.1a P1 (superseded), AR-6.1 P1 or the AR-6.1 fixture. The sealed AR-5 sieve kernel reads only seeds[0] % 10000, so a fresh 3220 seed whose last four digits match an earlier run's seed sieves the same range. Every non-sieve instance is new, all 2626 redo instances are distinct, and no evaluation instance equals a development instance. The redo started from empty memories (fresh run-data directory), so no system had seen these ranges; the repeat only weakens the claim that every input is new across milestones. The check was narrowed to state this; the sealed code and seeds were not changed.",
   },
+  {
+    id: "N8",
+    found: "after P2, during the check pass (~17:25-18:02 PT, 2026-12-08)",
+    note: "My session was interrupted again (17:33 PT) while the full check pass ran in the background. All measurements were already finished and sealed (fixture 040eceaa..., run commit 0ab78dab); no sealed step was re-run and no measurement process was running. The detached runall pass kept running and was not duplicated; it finished at 18:02 PT. Compared with main it showed 8 new failures, all in check allowlists and none in measurements: seven seed-scan checks (superlinear-leverage, V0, V0.1, V0.2, V0.5, V1.1a, V1.2a) flagged the new fixtures because their measured floats and checksums contain other milestones' seed digits, and check:improvement-engine flagged a Level-4 path literal in the sealed demo-ar61a.ts guard text (the file writes nothing under Level 4). Fixed with one allowlist line per check (listed in the AR-6.1a guard edits). The three extra lint warnings versus main are the AR-6.1 sealed demo-ar61.ts ones already in PR #106; AR-6.1a adds none.",
+  },
+  {
+    id: "N9",
+    found: "executor cutoffs during the post-run checks (~17:50 PT and ~18:24 PT, 2026-12-08)",
+    note: "Two further executor cutoffs, after the one during redo P2 (N5) and the 17:33 PT one (N8), making three executor cutoffs today. In both, only my session stopped: the detached background check runs kept running and were not duplicated, and no sealed step or measurement ran after P2 sealed at 16:51 PT. No effect on any measurement or on the verdict.",
+  },
 ];
