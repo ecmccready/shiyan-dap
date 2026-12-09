@@ -50,6 +50,8 @@ const root = join(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
 const BASE = AR6_BASE_COMMIT;
+/** Pinned at AR-6.1: the AR-6 merge (#105); AR-6's own diff is BASE..AR6_END so later milestones do not disturb it. */
+const AR6_END = "681d9cefa1419fa5f3f27fbcb8d45b94720a9aef";
 const PAGE = AR1_ROUTE;
 const SECTION = "src/components/capability/AgentRuntimeAR6Section.tsx";
 const AR5A_CHECK = "scripts/check-agent-runtime-ar5a.ts";
@@ -60,7 +62,7 @@ function check(name: string, ok: boolean, detail = "") {
   if (!ok) failures += 1;
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
 }
-const diffLines = (rel: string, sign: "+" | "-") => git("diff", BASE, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
+const diffLines = (rel: string, sign: "+" | "-") => git("diff", BASE, AR6_END, "--", rel).split("\n").filter((line) => line.startsWith(sign) && !line.startsWith(sign.repeat(3)));
 const addedBy = (rel: string) => git("log", "--diff-filter=A", "--format=%H", "--", rel).trim().split("\n").filter(Boolean);
 const isAncestor = (a: string, b: string) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch { return false; } };
 const reseal = (text: string, field: string) => { const body = JSON.parse(text) as Record<string, unknown>; const hash = body[field]; delete body[field]; const s = seal(body, field); return s.text === text && s.hash === hash; };
@@ -314,9 +316,9 @@ check("no tier wording, patient, or diagnosis wording in AR-6 files or the page"
 const history = [...AR1_PATHS, ...AR2_PATHS, ...AR3_PATHS, ...AR3A_PATHS, ...AR4_PATHS, ...AR5_PATHS, ...AR5A_PATHS];
 const EARLIER = [...readdirSync(join(root, "scripts")).filter((name) => /^check-virtual-silicon(-v[0-9.]+a?)?\.ts$/.test(name)).map((name) => `scripts/${name}`), "scripts/check-agent-runtime.ts"];
 const SCAN_LINE = /seedAllow\.add\("fixtures\/capability\/ar-6(-p1|-calibration|-durable)?\.json"\).*agent-runtime AR-6/;
-const historyUntouched = history.filter((rel) => rel !== PAGE && !EARLIER.includes(rel) && rel !== AR5A_CHECK).filter((rel) => git("diff", BASE, "--", rel) !== "");
+const historyUntouched = history.filter((rel) => rel !== PAGE && !EARLIER.includes(rel) && rel !== AR5A_CHECK).filter((rel) => git("diff", BASE, AR6_END, "--", rel) !== "");
 check("AR-1 to AR-5a files (fixtures, preregistrations, calibrations, engines, sections, data) and V0-V1.4 are byte-identical to main", historyUntouched.length === 0, historyUntouched.join(", "));
-const editedEarlier = EARLIER.filter((rel) => git("diff", BASE, "--", rel) !== "");
+const editedEarlier = EARLIER.filter((rel) => git("diff", BASE, AR6_END, "--", rel) !== "");
 const badEarlier = editedEarlier.filter((rel) => { const added = diffLines(rel, "+").filter((line) => !SCAN_LINE.test(line)); const scan = diffLines(rel, "+").filter((line) => SCAN_LINE.test(line)); return diffLines(rel, "-").length !== 0 || !((added.length === 2 && added.every((line) => line.includes("agent-runtime AR-6") && line.includes("AR6_PATHS"))) || (added.length === 0 && scan.length >= 1)); });
 check(`earlier checks only gained the AR-6 import and one AR6_PATHS line each, plus declared seed-scan allowlist lines for the large AR-6 fixtures (V0, V0.1, V0.2, V0.3, V1.1, V1.2a); ${editedEarlier.length} files, 0 lines removed`, badEarlier.length === 0, badEarlier.join(", "));
 const ar5aRemoved = diffLines(AR5A_CHECK, "-"), ar5aAdded = diffLines(AR5A_CHECK, "+");
@@ -329,7 +331,7 @@ check("the improvement-engine check only gained four additive lines exempting th
 const pkgAdded = diffLines("package.json", "+");
 check("package.json only gained the three AR-6 scripts", diffLines("package.json", "-").length === 0 && pkgAdded.length === 3 && pkgAdded.every((line) => /"(check:)?agent-runtime(-|:)ar6(:view)?"/.test(line)), pkgAdded.join(" | "));
 const changed = new Set<string>();
-for (const line of `${git("diff", "--name-only", BASE)}\n${git("ls-files", "--others", "--exclude-standard")}`.split("\n")) if (line.trim()) changed.add(line.trim());
+for (const line of git("diff", "--name-only", BASE, AR6_END).split("\n")) if (line.trim()) changed.add(line.trim()); // AR6_END pin
 const allow = new Set([...AR6_PATHS, PAGE, "package.json", AR5A_CHECK, ...EARLIER, IE_CHECK]);
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the AR-6 files, the agent-runtime page, package scripts, the AR-5a check pin, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
