@@ -52,7 +52,6 @@ function check(name: string, ok: boolean, detail = "") {
 }
 const isAncestor = (a: string, b: string) => { try { git("merge-base", "--is-ancestor", a, b); return true; } catch { return false; } };
 const addedIn = (rel: string) => git("log", "--diff-filter=A", "--format=%H", "--", rel).trim().split("\n").filter(Boolean).pop() ?? "";
-const PRICE_MAIN = 1.125;
 
 type Launch = { childAliveAfterExit: boolean | null; tmpRemoved: boolean; envKeys: readonly string[] };
 type P1Fix = { preregistrationHash: string; seal_commit: string; drive_id: string; launch: Launch; trials: TrialAIR1[]; rounds: RoundAIR1[]; references: Record<string, string>; fingerprint: { sha256: string }; running: ReuseContextAIR1; cellsBeforeExploration: CellSnapshotAIR1[]; exploration: { steps: ExplorationStepAIR1A[]; conditionalBefore: string[]; conditionalAfter: string[]; stopped: string }; freeze: { cost: number; knowledgeSha256: string; fileSha256: string; defaultStrategy: string; modelSha256: string; model: CostModelAIR1A; shapes: CellShapeAIR1A[] } };
