@@ -486,7 +486,7 @@ export const AIR1A_VIEW = {
     {
       "id": "N5",
       "title": "Interruptions",
-      "note": "The executor was cut off twice: at about 12:52 PT while waiting on the detached drive (resumed 12:53 PT; the drive was not touched, relaunched or re-run) and again at about 13:43 PT during the post-drive check suites (resumed 13:43 PT; the suites already running were not duplicated and no sealed measurement was re-run). No tsc, lint, build or check suite ran during the measured drive (12:12:50 to 13:08:32 PT)."
+      "note": "The executor was cut off twice: at about 12:52 PT while waiting on the detached drive (resumed 12:53 PT; the drive was not touched, relaunched or re-run) and again at about 13:43 PT during the post-drive check suites (resumed 13:43 PT; the suites already running were not duplicated and no sealed measurement was re-run), and a third time at about 14:33 PT while the branch check suite was running (resumed 14:36 PT; nothing was relaunched). No tsc, lint, build or check suite ran during the measured drive (12:12:50 to 13:08:32 PT)."
     },
     {
       "id": "N6",
