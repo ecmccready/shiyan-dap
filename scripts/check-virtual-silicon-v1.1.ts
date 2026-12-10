@@ -15,6 +15,7 @@ import { AR6_PATHS } from "./agent-runtime-ar6-paths"; // agent-runtime AR-6 (af
 import { AR6_1_PATHS } from "./agent-runtime-ar61-paths"; // agent-runtime AR-6.1 (after AR-6)
 import { AR6_1A_PATHS } from "./agent-runtime-ar61a-paths"; // agent-runtime AR-6.1a (after AR-6.1)
 import { AIR1_EDITED_FILES, AIR1_PATHS } from "./improvement-runtime-v1-paths"; // agent-runtime AIR-1 (after AR-6.1a)
+import { AIR1A_EDITED_FILES, AIR1A_GUARD_EDITS, AIR1A_PATHS } from "./improvement-runtime-v1a-paths"; // agent-runtime AIR-1A (after AIR-1)
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -293,6 +294,7 @@ seedAllow.add("fixtures/capability/ar-5a.json"); // agent-runtime AR-5a: its mea
 seedAllow.add("fixtures/capability/ar-6.1.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
 seedAllow.add("fixtures/capability/ar-6.1-durable-memory-only.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
 seedAllow.add("fixtures/capability/ar-6.1-p1.json"); // agent-runtime AR-6.1: its measured floats happen to contain these seeds' digits; they are not seeds
+for (const rel of ["fixtures/capability/air-1a.json", "fixtures/capability/air-1a-p1.json", "fixtures/capability/air-1a-durable-p1.json", "fixtures/capability/air-1a-durable-final.json", "fixtures/capability/air-1a-prereg.json"]) seedAllow.add(rel); // agent-runtime AIR-1A: its measured floats and hashes may contain these seeds' digits; they are not seeds
 for (const rel of [...walk("fixtures"), ...walk("scripts"), ...walk("src"), ...walk("hw")]) {
   if (seedAllow.has(rel) || !/\.(ts|tsx|js|jsx|json|md|v|txt)$/.test(rel)) continue;
   const text = read(rel);
@@ -383,6 +385,7 @@ for (const rel of AR6_PATHS) changed.delete(rel); // agent-runtime AR-6 files ar
 for (const rel of AR6_1_PATHS) changed.delete(rel); // agent-runtime AR-6.1 files are checked by check:agent-runtime-ar6.1
 for (const rel of AR6_1A_PATHS) changed.delete(rel); // agent-runtime AR-6.1a files are checked by check:agent-runtime-ar6.1a
 for (const rel of [...AIR1_PATHS, ...AIR1_EDITED_FILES]) changed.delete(rel); // agent-runtime AIR-1 files and its two additive edits are checked by check:improvement-runtime-v1
+for (const rel of [...AIR1A_PATHS, ...AIR1A_EDITED_FILES, ...AIR1A_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-1A files, its additive edits and guard edits are checked by check:improvement-runtime-v1a
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 files, the evidence entry, the roadmap, and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const forbidden = [...changed].filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /roe|misdiagnosis/i.test(rel)
