@@ -14,27 +14,27 @@ import { WORKLOAD_CONTRACT_TRC1 } from "../trc1/contract-trc1";
 import type { EnvTRC1 } from "../trc1/air2a-adapter-trc1";
 import { admitTRC1A, type StoreLikeTRC1A } from "./self-trc1a";
 
-type PhaseKey = "leaf" | "keys" | "compose" | "provenance" | "verify" | "reconstruct" | "memory" | "fold";
-class Clock {
+export type PhaseKey = "leaf" | "keys" | "compose" | "provenance" | "verify" | "reconstruct" | "memory" | "fold";
+export class Clock {
   ns: Record<PhaseKey, number> = { leaf: 0, keys: 0, compose: 0, provenance: 0, verify: 0, reconstruct: 0, memory: 0, fold: 0 };
   private readonly start = process.hrtime.bigint();
   private t = this.start;
   mark(k: PhaseKey): void { const x = process.hrtime.bigint(); this.ns[k] += Number(x - this.t); this.t = x; }
   total(): number { return Number(this.t - this.start); }
 }
-const zeroActions = (): Record<ActionTRC1, number> => Object.fromEntries(ACTIONS_TRC1.map((a) => [a, 0])) as Record<ActionTRC1, number>;
+export const zeroActions = (): Record<ActionTRC1, number> => Object.fromEntries(ACTIONS_TRC1.map((a) => [a, 0])) as Record<ActionTRC1, number>;
 
 export type RunTRC1A = { readonly ledger: LedgerTRC1 & { readonly checksumRechecks: number }; readonly value: MatTRC1 };
 export type PlanTRC1A = { kind: "tau"; tau: number } | { kind: "fixed"; depth: number };
 
-function foldIds(ids: Int32Array, vals: readonly MatTRC1[], ops: OpsTRC1): MatTRC1 {
+export function foldIds(ids: Int32Array, vals: readonly MatTRC1[], ops: OpsTRC1): MatTRC1 {
   let acc = vals[ids[0]!]!;
   for (let i = 1; i < ids.length; i += 1) acc = closeValuesTRC1(acc, vals[ids[i]!]!, ops);
   return acc;
 }
 
 /** Compression front end (TRC-1's, unchanged in behaviour): leaf interning, per-level keys with the online stopping decision, per-unit Merkle provenance. */
-function compressFront(tokens: Uint8Array, plan: PlanTRC1A, ops: OpsTRC1, c: Clock, actions: Record<ActionTRC1, number>) {
+export function compressFront(tokens: Uint8Array, plan: PlanTRC1A, ops: OpsTRC1, c: Clock, actions: Record<ActionTRC1, number>) {
   const { ids, leafTokens } = internLeavesTRC1(tokens, ops);
   c.mark("keys");
   const provs: string[][] = [Array.from(leafTokens, (t) => leafProvenanceTRC1(t))];
@@ -65,7 +65,7 @@ function compressFront(tokens: Uint8Array, plan: PlanTRC1A, ops: OpsTRC1, c: Clo
   return { comp, provs, ratios };
 }
 
-function backEnd(tokens: Uint8Array, comp: CompressedTRC1, provs: string[][], ops: OpsTRC1, c: Clock) {
+export function backEnd(tokens: Uint8Array, comp: CompressedTRC1, provs: string[][], ops: OpsTRC1, c: Clock) {
   const back = reconstructTRC1(comp, ops);
   let same = back.length === tokens.length;
   for (let i = 0; same && i < back.length; i += 1) if (back[i] !== tokens[i]) same = false;
@@ -77,7 +77,7 @@ function backEnd(tokens: Uint8Array, comp: CompressedTRC1, provs: string[][], op
   return { reconstructed: same, merkleRoot };
 }
 
-const randomVector = (rng: () => number) => Float64Array.from({ length: 4 }, () => (rng() % (MOD_TRC1 - 1)) + 1);
+export const randomVector = (rng: () => number) => Float64Array.from({ length: 4 }, () => (rng() % (MOD_TRC1 - 1)) + 1);
 
 export type SelfContextTRC1A = { readonly store: StoreLikeTRC1A; readonly env: EnvTRC1; readonly rng: () => number; readonly journalPath: string; readonly label: string };
 

@@ -95,7 +95,7 @@ export const WARMUP_SEED_BASE_TRC1A = 32490501;
 export const TDD_SEED_BASE_TRC1A = 32490902;
 export const SMOKE_SEED_BASE_TRC1A = 32500001;
 
-function specsOf(streams: readonly StreamDeclTRC1[], base: number): WorkloadSpecTRC1[] {
+export function specsOf(streams: readonly StreamDeclTRC1[], base: number): WorkloadSpecTRC1[] {
   const need = streams.reduce((s, x) => s + 1 + x.count, 0);
   const seq = seedSequenceTRC1A(base, need);
   let i = 0;
