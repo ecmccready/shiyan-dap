@@ -6,7 +6,7 @@
  * Merkle digest per unique unit (from its children's digests) and a root digest over the top sequence.
  * Every level compresses the level beneath through the same step (internLevelTRC1); there is no depth limit.
  */
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import { OpsTRC1, identityTRC1, leafMatrixTRC1, type MatTRC1 } from "./algebra-trc1";
 import { closeValuesTRC1, leafProvenanceTRC1, promoteValuesTRC1, tetProvenanceTRC1 } from "./tetra-trc1";
 
@@ -30,19 +30,33 @@ const B24 = 16777216;
 export function internLevelTRC1(ids: Int32Array, ops?: OpsTRC1): { next: Int32Array; children: Int32Array; unique: number; ratio: number } {
   const T = ids.length / 4;
   const next = new Int32Array(T);
-  const outer = new Map<number, Map<number, number>>();
   const ch: number[] = [];
   let unique = 0;
-  for (let i = 0; i < T; i += 1) {
-    const a = ids[4 * i]!, b = ids[4 * i + 1]!, c = ids[4 * i + 2]!, d = ids[4 * i + 3]!;
-    const k1 = a * B24 + b, k2 = c * B24 + d;
-    let inner = outer.get(k1);
-    if (!inner) { inner = new Map<number, number>(); outer.set(k1, inner); }
-    let id = inner.get(k2);
-    if (id === undefined) { id = unique; unique += 1; inner.set(k2, id); ch.push(a, b, c, d); }
-    next[i] = id;
+  let K = 0;
+  for (let i = 0; i < ids.length; i += 1) if (ids[i]! >= K) K = ids[i]! + 1;
+  if (K * K * K * K <= Number.MAX_SAFE_INTEGER) {
+    // exact single numeric key ((a*K + b)*K + c)*K + d (< 2^53)
+    const map = new Map<number, number>();
+    for (let i = 0; i < T; i += 1) {
+      const a = ids[4 * i]!, b = ids[4 * i + 1]!, c = ids[4 * i + 2]!, d = ids[4 * i + 3]!;
+      const key = ((a * K + b) * K + c) * K + d;
+      let id = map.get(key);
+      if (id === undefined) { id = unique; unique += 1; map.set(key, id); ch.push(a, b, c, d); }
+      next[i] = id;
+    }
+  } else {
+    const outer = new Map<number, Map<number, number>>();
+    for (let i = 0; i < T; i += 1) {
+      const a = ids[4 * i]!, b = ids[4 * i + 1]!, c = ids[4 * i + 2]!, d = ids[4 * i + 3]!;
+      const k1 = a * B24 + b, k2 = c * B24 + d;
+      let inner = outer.get(k1);
+      if (!inner) { inner = new Map<number, number>(); outer.set(k1, inner); }
+      let id = inner.get(k2);
+      if (id === undefined) { id = unique; unique += 1; inner.set(k2, id); ch.push(a, b, c, d); }
+      next[i] = id;
+    }
   }
-  if (ops) { ops.cmp += 2 * T; ops.coord += 5 * T; }
+  if (ops) { ops.cmp += T; ops.coord += 5 * T; }
   return { next, children: Int32Array.from(ch), unique, ratio: T === 0 ? 0 : 1 - unique / T };
 }
 
@@ -109,10 +123,14 @@ export function provenanceTRC1(c: CompressedTRC1, ops?: OpsTRC1): { nodes: strin
     nodes.push(here);
   }
   if (ops) ops.hash += nodes.reduce((s, x) => s + x.length, 0) + 1;
-  const topP = nodes[c.depth]!;
-  const h = createHash("sha256").update(`root|${c.depth}|${c.n}`);
-  for (let i = 0; i < c.top.length; i += 1) h.update(topP[c.top[i]!]!);
-  return { nodes, root: h.digest("hex") };
+  return { nodes, root: merkleRootTRC1(c.depth, c.n, nodes[c.depth]!, c.top) };
+}
+
+/** Root digest: H(depth, n, H(the top level's unique-unit digests in id order), H(the top id sequence bytes)). */
+export function merkleRootTRC1(depth: number, n: number, topUnique: readonly string[], top: Int32Array): string {
+  const u = hash("sha256", topUnique.join(""), "hex");
+  const t = hash("sha256", Buffer.from(top.buffer, top.byteOffset, top.byteLength), "hex");
+  return hash("sha256", `root|${depth}|${n}|${u}|${t}`, "hex");
 }
 
 export function compressionRatioTRC1(c: CompressedTRC1): number {

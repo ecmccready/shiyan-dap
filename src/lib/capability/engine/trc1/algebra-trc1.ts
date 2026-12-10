@@ -103,15 +103,15 @@ export function leafMatrixTRC1(token: number, ops?: OpsTRC1): MatTRC1 {
 // ------------------------------------------------------------------ independent BigInt oracle (different code path)
 const P = BigInt(MOD_TRC1);
 export function matMulBigTRC1(a: readonly bigint[], b: readonly bigint[]): bigint[] {
-  const c: bigint[] = new Array<bigint>(16).fill(0n);
+  const c: bigint[] = new Array<bigint>(16).fill(BigInt(0));
   for (let i = 0; i < 4; i += 1) for (let j = 0; j < 4; j += 1) {
-    let s = 0n;
+    let s = BigInt(0);
     for (let k = 0; k < 4; k += 1) s += a[i * 4 + k]! * b[k * 4 + j]!;
     c[i * 4 + j] = s % P;
   }
   return c;
 }
-const identityBig = (): bigint[] => [1n, 0n, 0n, 0n, 0n, 1n, 0n, 0n, 0n, 0n, 1n, 0n, 0n, 0n, 0n, 1n];
+const identityBig = (): bigint[] => Array.from({ length: 16 }, (_, i) => BigInt(i % 5 === 0 ? 1 : 0));
 /** BigInt leaf kernel by right-to-left binary exponentiation (a different association than the Number kernel). */
 export function leafMatrixBigTRC1(token: number): bigint[] {
   let base = Array.from(generatorTRC1(token), (x) => BigInt(x));

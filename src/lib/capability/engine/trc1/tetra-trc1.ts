@@ -21,7 +21,7 @@
  * Recursion: promotion applies unchanged at every level (T0 -> T1 -> T2 -> ...); there is no four-cell or sixteen-cell
  * limit (tests go to depth 12). Software operation counts and wall-clock only; no hardware claim.
  */
-import { createHash } from "node:crypto";
+import { hash } from "node:crypto";
 import { LIBRARY_ID_TRC1, MOD_TRC1, OpsTRC1, generatorTRC1, identityTRC1, leafMatrixTRC1, matEqTRC1, matMulTRC1, matVecTRC1, type MatTRC1 } from "./algebra-trc1";
 
 export const EDGES_TRC1: readonly (readonly [number, number])[] = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
@@ -38,7 +38,7 @@ export type TetTRC1 = {
 export type ClosedTRC1 = { readonly kind: "closed"; readonly level: number; readonly type: string; readonly parts: readonly [UnitTRC1, UnitTRC1]; readonly value: MatTRC1; readonly span: number; readonly provenance: string };
 export type UnitTRC1 = LeafTRC1 | TetTRC1 | ClosedTRC1;
 
-const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+const sha = (s: string) => hash("sha256", s, "hex");
 export const typeOfLevelTRC1 = (level: number) => `T${level}`;
 export const leafProvenanceTRC1 = (token: number) => sha(`leaf|${LIBRARY_ID_TRC1}|${token}`);
 export const tetProvenanceTRC1 = (level: number, children: readonly string[]) => sha(`tet|${level}|${children.join("|")}`);
@@ -101,7 +101,7 @@ const randomVector = (rng: () => number) => Float64Array.from({ length: 4 }, () 
 export function verifyUnitTRC1(u: UnitTRC1, rng: () => number, ops?: OpsTRC1): boolean {
   const r = randomVector(rng);
   if (u.kind === "tet") {
-    let y = r;
+    let y: Float64Array<ArrayBufferLike> = r;
     for (let i = 3; i >= 0; i -= 1) y = matVecTRC1(u.vertices[i]!.value, y, ops);
     return matEqTRC1(matVecTRC1(u.value, r, ops), y);
   }

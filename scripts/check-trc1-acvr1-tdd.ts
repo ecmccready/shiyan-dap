@@ -134,6 +134,12 @@ const TEST_SEED = 32410901; // 3241 block (order/bootstrap/probe), consecutive u
     const text = readFileSync(path, "utf8");
     check(".self(): the journal chain verifies", verifyJournalTRC1(text).ok && verifyJournalTRC1(text).batches === 2);
     const lines = text.trim().split("\n");
+    const view = loaded.store.view();
+    const u3 = promoteTRC1([leafTRC1(9), leafTRC1(9)], [leafTRC1(9), leafTRC1(10)]);
+    view.put(view.makeRecord(u3.provenance, u3.level, u3.value, true));
+    const later = promoteTRC1([leafTRC1(11), leafTRC1(12)], [leafTRC1(13), leafTRC1(14)]);
+    loaded.store.put(loaded.store.makeRecord(later.provenance, later.level, later.value, true));
+    check(".self(): a snapshot view admits earlier records, keeps its own writes local and hides records retained after the snapshot", !!view.get(u.provenance) && !!view.get(u3.provenance) && !loaded.store.get(u3.provenance) && !view.get(later.provenance));
     writeFileSync(path, `${lines[1]}\n${lines[0]}\n`);
     check(".self(): a reordered journal is refused", !SelfStoreTRC1.load(path, env).ok);
     writeFileSync(path, text.replace(/"value":\[(\d+)/, (_m, d: string) => `"value":[${(Number(d) + 1) % MOD_TRC1}`));

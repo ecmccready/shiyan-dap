@@ -13,11 +13,11 @@ export const WORKLOAD_CONTRACT_TRC1: WorkloadContractTRC1 = {
   kernel: "leaf t -> G_t^E_t mod p (square-and-multiply), E_t = 262145 + 14t",
   outcome: "ordered product of the 4^L leaf transformations mod p (a 4x4 matrix)",
 };
-const cache = new Map<string, string>();
+const byObject = new WeakMap<WorkloadContractTRC1, string>();
+/** Contract id: sha256 of the stable JSON of the contract (cached per contract object; objects are immutable by type). */
 export function contractIdTRC1(c: WorkloadContractTRC1): string {
-  const text = stableJson(c);
-  let id = cache.get(text);
-  if (!id) { id = createHash("sha256").update(text).digest("hex"); cache.set(text, id); }
+  let id = byObject.get(c);
+  if (!id) { id = createHash("sha256").update(stableJson(c)).digest("hex"); byObject.set(c, id); }
   return id;
 }
 export type WorkloadTRC1 = { readonly id: string; readonly family: string; readonly L: number; readonly tokens: Uint8Array; readonly contract: WorkloadContractTRC1 };

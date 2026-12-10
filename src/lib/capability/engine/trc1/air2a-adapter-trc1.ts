@@ -12,7 +12,15 @@ import { envKeyEqualAIR2A, type EnvKeyAIR2A } from "../improvement-runtime/trans
 import { ENV_B_TASKSET_AIR2A } from "../improvement-runtime/protocol-air2a";
 
 export type EnvTRC1 = EnvKeyAIR2A;
-export const envEqualTRC1 = (a: EnvTRC1, b: EnvTRC1) => envKeyEqualAIR2A(a, b);
+const envMemo = new WeakMap<EnvTRC1, WeakMap<EnvTRC1, boolean>>();
+/** AIR-2A's environment equality, unchanged, memoized per pair of environment objects. */
+export function envEqualTRC1(a: EnvTRC1, b: EnvTRC1): boolean {
+  let m = envMemo.get(a);
+  if (!m) { m = new WeakMap(); envMemo.set(a, m); }
+  let r = m.get(b);
+  if (r === undefined) { r = envKeyEqualAIR2A(a, b); m.set(b, r); }
+  return r;
+}
 export const BACKEND_A_TRC1: BackendAIR2A = BACKEND_A_AIR2A;
 export const BACKEND_B_TRC1: BackendAIR2A = BACKEND_B_AIR2A;
 export const ENV_B_TASKSET_TRC1 = ENV_B_TASKSET_AIR2A;
