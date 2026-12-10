@@ -1,0 +1,85 @@
+/**
+ * TRC-1 .self(): verify, retain, restart and improve recursive structures. A retained record holds one verified unit's
+ * value under its provenance digest, the environment that produced it and the workload contract id, with a sha256
+ * checksum. Records are persisted as an append-only, hash-chained journal (one batch per workload); a restarted process
+ * loads the journal, recomputes every record checksum and every chain link, and refuses the whole file on any mismatch.
+ * "Improve" = later workloads admit earlier verified units instead of recomputing them (measured, not assumed).
+ */
+import { createHash } from "node:crypto";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import type { MatTRC1 } from "./algebra-trc1";
+import { contractIdTRC1, WORKLOAD_CONTRACT_TRC1 } from "./contract-trc1";
+import type { EnvTRC1 } from "./air2a-adapter-trc1";
+
+export type RecordTRC1 = { readonly provenance: string; readonly level: number; readonly value: readonly number[]; readonly env: EnvTRC1; readonly contract: string; readonly verified: boolean; readonly checksum: string };
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+const envText = (e: EnvTRC1) => `${e.machineSha256}/${e.backend}/${e.cpus}/${e.cpusAllowedList}`;
+export function recordChecksumTRC1(r: Omit<RecordTRC1, "checksum"> | RecordTRC1): string {
+  return sha(`rec|${r.provenance}|${r.level}|${r.value.join(",")}|${envText(r.env)}|${r.contract}|${r.verified ? 1 : 0}`);
+}
+export const batchHashTRC1 = (seq: number, prev: string, label: string, records: readonly RecordTRC1[]) => sha(`batch|${seq}|${prev}|${label}|${JSON.stringify(records)}`);
+
+export type LoadResultTRC1 = { readonly ok: boolean; readonly reasons: string[]; readonly store: SelfStoreTRC1; readonly batches: number; readonly head: string; readonly records: number };
+
+export class SelfStoreTRC1 {
+  readonly env: EnvTRC1;
+  private readonly map = new Map<string, RecordTRC1>();
+  private pending: RecordTRC1[] = [];
+  seq = 0;
+  head = "genesis";
+  constructor(env: EnvTRC1) { this.env = env; }
+  get size(): number { return this.map.size; }
+  get(provenance: string): RecordTRC1 | undefined { return this.map.get(provenance); }
+  has(provenance: string): boolean { return this.map.has(provenance); }
+  makeRecord(provenance: string, level: number, value: MatTRC1 | readonly number[], verified: boolean): RecordTRC1 {
+    const body = { provenance, level, value: Array.from(value), env: this.env, contract: contractIdTRC1(WORKLOAD_CONTRACT_TRC1), verified };
+    return { ...body, checksum: recordChecksumTRC1(body) };
+  }
+  /** Retain a record (LEARN). Unverified records are never retained. */
+  put(r: RecordTRC1): boolean {
+    if (!r.verified || this.map.has(r.provenance)) return false;
+    this.map.set(r.provenance, r);
+    this.pending.push(r);
+    return true;
+  }
+  /** Append the records retained since the last persist as one chained batch. Returns bytes written and the new head. */
+  persist(path: string, label: string): { bytes: number; head: string; records: number } {
+    const records = this.pending;
+    const hash = batchHashTRC1(this.seq, this.head, label, records);
+    const line = `${JSON.stringify({ seq: this.seq, prev: this.head, label, records, hash })}\n`;
+    if (this.seq === 0 && !existsSync(path)) writeFileSync(path, line); else appendFileSync(path, line);
+    this.seq += 1; this.head = hash; this.pending = [];
+    return { bytes: Buffer.byteLength(line), head: hash, records: records.length };
+  }
+  entries(): RecordTRC1[] { return [...this.map.values()]; }
+  /** Restart: load a journal into a fresh store for the running environment (records keep their source environment). */
+  static load(path: string, running: EnvTRC1): LoadResultTRC1 {
+    const store = new SelfStoreTRC1(running);
+    const reasons: string[] = [];
+    if (!existsSync(path)) return { ok: false, reasons: ["journal missing"], store, batches: 0, head: "genesis", records: 0 };
+    const v = verifyJournalTRC1(readFileSync(path, "utf8"));
+    reasons.push(...v.reasons);
+    if (v.ok) for (const r of v.records) store.map.set(r.provenance, r);
+    store.seq = v.batches; store.head = v.head;
+    return { ok: v.ok, reasons, store: v.ok ? store : new SelfStoreTRC1(running), batches: v.batches, head: v.head, records: v.ok ? v.records.length : 0 };
+  }
+}
+
+/** Verify a journal: consecutive sequence numbers from 0, every prev link, every batch hash and every record checksum. */
+export function verifyJournalTRC1(text: string): { ok: boolean; reasons: string[]; batches: number; head: string; records: RecordTRC1[] } {
+  const reasons: string[] = [];
+  const records: RecordTRC1[] = [];
+  let prev = "genesis";
+  let seq = 0;
+  for (const line of text.split("\n").filter(Boolean)) {
+    let b: { seq: number; prev: string; label: string; records: RecordTRC1[]; hash: string };
+    try { b = JSON.parse(line) as typeof b; } catch { reasons.push(`batch ${seq} is not JSON`); break; }
+    if (b.seq !== seq) reasons.push(`batch ${seq}: sequence ${b.seq}`);
+    if (b.prev !== prev) reasons.push(`batch ${seq}: chain link broken`);
+    if (batchHashTRC1(b.seq, b.prev, b.label, b.records) !== b.hash) reasons.push(`batch ${seq}: hash does not recompute`);
+    for (const r of b.records) { if (recordChecksumTRC1(r) !== r.checksum) reasons.push(`batch ${seq}: record ${r.provenance.slice(0, 12)} checksum`); records.push(r); }
+    prev = b.hash; seq += 1;
+    if (reasons.length) break;
+  }
+  return { ok: reasons.length === 0, reasons, batches: seq, head: prev, records };
+}

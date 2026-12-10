@@ -37,7 +37,7 @@ const TEST_SEED = 32410901; // 3241 block (order/bootstrap/probe), consecutive u
   check("algebra: entries stay in [0, p)", Array.from(matMulTRC1(a, b)).every((x) => Number.isInteger(x) && x >= 0 && x < MOD_TRC1));
   const ops = new OpsTRC1();
   matMulTRC1(a, b, ops);
-  check("algebra: one 4x4 matmul is counted as 64 multiplies, 48 adds and 16 reductions", ops.mul === 64 && ops.add === 48 && ops.mod === 16, JSON.stringify(ops));
+  check("algebra: one 4x4 matmul is counted as 64 multiplies, 48 adds and 80 reductions (one per product, one per entry: exact in doubles)", ops.mul === 64 && ops.add === 48 && ops.mod === 80, JSON.stringify(ops));
   check("algebra: the PRNG is deterministic per seed", r() === prngTRC1(TEST_SEED)());
 }
 
@@ -168,7 +168,7 @@ const TEST_SEED = 32410901; // 3241 block (order/bootstrap/probe), consecutive u
     { id: "b", ratios: [0.05, 0.0, 0.0], cost: [4, 5, 6, 7] },
   ];
   const learned = learnTauTRC1(sweeps, [0, 0.2, 0.5, 1.01]);
-  check("ACVR: tau is learned as the grid value with the least summed development cost (ties -> larger tau, i.e. shallower)", learned.tau === 0.2 && learned.depths.join(",") === "2,0", JSON.stringify(learned));
+  check("ACVR: tau is learned as the grid value with the least summed development cost (ties -> larger tau, i.e. shallower)", learned.tau === 0.5 && learned.depths.join(",") === "2,0" && learned.costs.join(",") === "12,7,7,14", JSON.stringify(learned));
 }
 
 // ------------------------------------------------------------------ architectural rule: every level composes, compresses, verifies and reuses the level beneath
