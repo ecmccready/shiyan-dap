@@ -112,6 +112,8 @@
     "improvement-runtime:air2a": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-runtime-air2a.ts",
     "improvement-runtime:air2:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-runtime-air2-view.ts",
     "check:improvement-runtime-air2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-improvement-runtime-air2.ts",
+    "improvement-runtime:air2a:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-runtime-air2a-view.ts",
+    "check:improvement-runtime-air2a": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-improvement-runtime-air2a.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "engine:run": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-engine-run.ts",
