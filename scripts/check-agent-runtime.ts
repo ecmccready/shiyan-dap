@@ -31,7 +31,7 @@ import { AIR1_EDITED_FILES, AIR1_PATHS } from "./improvement-runtime-v1-paths"; 
 import { AIR1A_EDITED_FILES, AIR1A_GUARD_EDITS, AIR1A_PATHS } from "./improvement-runtime-v1a-paths"; // agent-runtime AIR-1A (after AIR-1)
 import { AIR2_EDITED_FILES, AIR2_GUARD_EDITS, AIR2_PATHS } from "./improvement-runtime-air2-paths"; // agent-runtime AIR-2 (after AIR-1A)
 import { AIR2A_EDITED_FILES, AIR2A_GUARD_EDITS, AIR2A_PATHS } from "./improvement-runtime-air2a-paths"; // agent-runtime AIR-2A (after AIR-2)
-import { TRC1_EDITED_FILES, TRC1_GUARD_EDITS, TRC1_PATHS } from "./trc1-acvr1-paths"; // TRC-1 + ACVR-1 (after AIR-2A)
+import { TRC1_EDITED_FILES, TRC1_GUARD_EDITS, TRC1_PATHS } from "./trc1-acvr1-paths"; // agent-runtime family guard: TRC-1 + ACVR-1 (after AIR-2A)
 
 const root = join(import.meta.dirname, "..");
 /** The main commit AR-1 was built on (V1.4 #95 merged, .vercel ignore). Every diff-relative guard compares against it. */
@@ -227,7 +227,7 @@ for (const rel of [...AIR1_PATHS, ...AIR1_EDITED_FILES]) changed.delete(rel); //
 for (const rel of [...AIR1A_PATHS, ...AIR1A_EDITED_FILES, ...AIR1A_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-1A files, its additive edits and guard edits are checked by check:improvement-runtime-v1a
 for (const rel of [...AIR2_PATHS, ...AIR2_EDITED_FILES, ...AIR2_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-2 files, its additive edits and guard edits are checked by check:improvement-runtime-air2
 for (const rel of [...AIR2A_PATHS, ...AIR2A_EDITED_FILES, ...AIR2A_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-2A files, its additive edits and guard edits are checked by check:improvement-runtime-air2a
-for (const rel of [...TRC1_PATHS, ...TRC1_EDITED_FILES, ...TRC1_GUARD_EDITS]) changed.delete(rel); // TRC-1 + ACVR-1 files, its additive edits and guard edits are checked by check:trc1-acvr1
+for (const rel of [...TRC1_PATHS, ...TRC1_EDITED_FILES, ...TRC1_GUARD_EDITS]) changed.delete(rel); // agent-runtime family guard: TRC-1 + ACVR-1 files, its additive edits and guard edits are checked by check:trc1-acvr1
 const AR1_FILES = [...AR1_PATHS];
 const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", "package.json"];
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */
