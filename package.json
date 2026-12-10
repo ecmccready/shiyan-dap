@@ -118,6 +118,8 @@
     "trc1-acvr1:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1-acvr1-view.ts",
     "check:trc1-acvr1-tdd": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trc1-acvr1-tdd.ts",
     "check:trc1-acvr1": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trc1-acvr1.ts",
+    "trc1a-cost-amendment": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1a-cost-amendment.ts",
+    "check:trc1a-tdd": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trc1a-tdd.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "engine:run": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-engine-run.ts",
