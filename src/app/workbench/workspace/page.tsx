@@ -8,6 +8,7 @@ import WorkbenchPluginPanels from "@/components/WorkbenchPluginPanels";
 import CopyVerificationSummary from "@/components/CopyVerificationSummary";
 import ImprovementRuntimeControlPlane from "@/components/capability/ImprovementRuntimeControlPlane";
 import ImprovementRuntimeAmendmentA from "@/components/capability/ImprovementRuntimeAmendmentA";
+import CrossEnvironmentTransfer from "@/components/capability/CrossEnvironmentTransfer";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -46,6 +47,7 @@ export default function WorkspacePage() {
         </section>
         <ImprovementRuntimeControlPlane />
         <ImprovementRuntimeAmendmentA />
+        <CrossEnvironmentTransfer />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
