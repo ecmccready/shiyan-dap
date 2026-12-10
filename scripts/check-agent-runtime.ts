@@ -29,6 +29,7 @@ import { AR6_1_PATHS } from "./agent-runtime-ar61-paths"; // agent-runtime AR-6.
 import { AR6_1A_PATHS } from "./agent-runtime-ar61a-paths"; // agent-runtime AR-6.1a (after AR-6.1)
 import { AIR1_EDITED_FILES, AIR1_PATHS } from "./improvement-runtime-v1-paths"; // agent-runtime AIR-1 (after AR-6.1a)
 import { AIR1A_EDITED_FILES, AIR1A_GUARD_EDITS, AIR1A_PATHS } from "./improvement-runtime-v1a-paths"; // agent-runtime AIR-1A (after AIR-1)
+import { AIR2_EDITED_FILES, AIR2_GUARD_EDITS, AIR2_PATHS } from "./improvement-runtime-air2-paths"; // agent-runtime AIR-2 (after AIR-1A)
 
 const root = join(import.meta.dirname, "..");
 /** The main commit AR-1 was built on (V1.4 #95 merged, .vercel ignore). Every diff-relative guard compares against it. */
@@ -222,6 +223,7 @@ for (const rel of AR6_1_PATHS) changed.delete(rel); // agent-runtime AR-6.1 file
 for (const rel of AR6_1A_PATHS) changed.delete(rel); // agent-runtime AR-6.1a files are checked by check:agent-runtime-ar6.1a
 for (const rel of [...AIR1_PATHS, ...AIR1_EDITED_FILES]) changed.delete(rel); // agent-runtime AIR-1 files and its two additive edits are checked by check:improvement-runtime-v1
 for (const rel of [...AIR1A_PATHS, ...AIR1A_EDITED_FILES, ...AIR1A_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-1A files, its additive edits and guard edits are checked by check:improvement-runtime-v1a
+for (const rel of [...AIR2_PATHS, ...AIR2_EDITED_FILES, ...AIR2_GUARD_EDITS]) changed.delete(rel); // agent-runtime AIR-2 files, its additive edits and guard edits are checked by check:improvement-runtime-air2
 const AR1_FILES = [...AR1_PATHS];
 const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", "package.json"];
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */
