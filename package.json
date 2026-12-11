@@ -153,6 +153,7 @@
     "check:trc1-acvr2i-tdd": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1i/check-trc1-acvr2i-tdd.ts",
     "trc1-acvr2i:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1i-post/trc1-acvr2i-view.ts",
     "check:trc1-acvr2i": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1i-post/check-trc1-acvr2i.ts",
+    "check:trc1-protocol-clarification": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trc1-protocol-clarification.ts",
     "trc1-acvr2b:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1b-post/trc1-acvr2b-view.ts",
     "check:trc1-acvr2b": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/validation/check-trc1-acvr2b.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
