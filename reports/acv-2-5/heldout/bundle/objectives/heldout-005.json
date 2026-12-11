@@ -1,0 +1,171 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 5,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-005",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "spd-dd",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 56007005,
+        "size": 334
+      }
+    },
+    "objectiveId": "heldout-005",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|L|dominant-symmetric",
+      "contextConverged": false,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-005/0",
+      "mode": "cold-probe",
+      "size": 334,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conjugate-gradient",
+      "deliveredArm": "conjugate-gradient",
+      "deliveredMs": 3.583727999999951,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 16,
+      "leafId": "heldout-005/0",
+      "probeSize": 133,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "direct-lu-reference",
+          "equivalent": true,
+          "ms": 1.3707410000000664,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "jacobi",
+          "equivalent": true,
+          "ms": 2.8582680000000664,
+          "status": "converged"
+        },
+        {
+          "accepted": true,
+          "arm": "gauss-seidel",
+          "equivalent": true,
+          "ms": 0.6208070000000134,
+          "status": "converged"
+        },
+        {
+          "accepted": true,
+          "arm": "conjugate-gradient",
+          "equivalent": true,
+          "ms": 0.7252189999999246,
+          "status": "converged"
+        }
+      ],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "conjugate-gradient",
+        "ms": 3.583727999999951
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "c8f18960651645ba310ce1f823d83d9f48d779c3903fa591af2b1cf1d553ec3f",
+      "invalidated": [],
+      "leafId": "heldout-005/0",
+      "nonConverged": [],
+      "referenceHash": "fe31b63668b437c1f8dec30a6e64bc014e39a3d0aedfbe5972171d634978e702",
+      "repeatHashes": [
+        "c8f18960651645ba310ce1f823d83d9f48d779c3903fa591af2b1cf1d553ec3f",
+        "c8f18960651645ba310ce1f823d83d9f48d779c3903fa591af2b1cf1d553ec3f",
+        "c8f18960651645ba310ce1f823d83d9f48d779c3903fa591af2b1cf1d553ec3f"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          2.2005569999998897,
+          2.208562000000029,
+          2.194396000000097
+        ],
+        "direct-lu-reference": [
+          15.575863000000027,
+          15.698544999999967,
+          15.440482000000202
+        ],
+        "gauss-seidel": [
+          1.5655550000001313,
+          1.6610829999999623,
+          1.6262590000001182
+        ],
+        "jacobi": [
+          3.8276679999999033,
+          3.851570000000038,
+          3.9033029999998234
+        ]
+      }
+    ],
+    "baselineMs": 15.575863000000027,
+    "engineCostMs": 13.314449999999965,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.7722329999996873,
+      "EXECUTION": 3.08739300000002,
+      "LEARNING": 6.681905000000256,
+      "MEMORY": 0.22982300000001032,
+      "PLANNING_COORDINATION": 2.2503910000001497,
+      "VERIFICATION": 0.2927049999998417
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        15.575863000000027,
+        15.698544999999967,
+        15.440482000000202
+      ]
+    ],
+    "savingMs": 2.2614130000000614
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

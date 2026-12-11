@@ -24,6 +24,7 @@ import { evaluateStored, HELDOUT_DIR, pageData, renderPageData } from "./acv21-f
 import { ACV22_ACV21_GUARD } from "./acv22-paths"; ACV22_ACV21_GUARD.addExpected(ACV21_EXPECTED_ADDS); // ACV22 guard: ACV-2.2 adds its own declared lines (checked by check:acv22)
 import { ACV23_ACV21_GUARD } from "./acv23-paths"; ACV23_ACV21_GUARD.addExpected(ACV21_EXPECTED_ADDS); // ACV23 guard: ACV-2.3 adds its own declared lines (checked by check:acv23)
 import { ACV24_ACV21_GUARD } from "./acv24-paths"; ACV24_ACV21_GUARD.addExpected(ACV21_EXPECTED_ADDS); // ACV24 guard: ACV-2.4 adds its own declared lines (checked by check:acv24)
+import { ACV25_ACV21_GUARD } from "./acv25-paths"; ACV25_ACV21_GUARD.addExpected(ACV21_EXPECTED_ADDS); // ACV25 guard: ACV-2.5 adds its own declared lines (checked by check:acv25)
 
 const root = join(import.meta.dirname, "..");
 const git = (...a: string[]) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
@@ -41,17 +42,20 @@ const pkgAdded = git("diff", "-U0", base, "--", "package.json").split("\n").filt
 ACV22_ACV21_GUARD.dropLines(pkgAdded); // ACV22 guard: ACV-2.2 package.json lines are checked by check:acv22
 ACV23_ACV21_GUARD.dropLines(pkgAdded); // ACV23 guard: ACV-2.3 package.json lines are checked by check:acv23
 ACV24_ACV21_GUARD.dropLines(pkgAdded); // ACV24 guard: ACV-2.4 package.json lines are checked by check:acv24
+ACV25_ACV21_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines are checked by check:acv25
 check("package.json lines", pkgAdded.length === 4 && pkgAdded.every((l) => /"(check:acv21|acv21:drive|acv21:verify|acv21:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV22_ACV21_GUARD.dropLines(pageAdded); // ACV22 guard: ACV-2.2 page lines are checked by check:acv22
 ACV23_ACV21_GUARD.dropLines(pageAdded); // ACV23 guard: ACV-2.3 page lines are checked by check:acv23
 ACV24_ACV21_GUARD.dropLines(pageAdded); // ACV24 guard: ACV-2.4 page lines are checked by check:acv24
+ACV25_ACV21_GUARD.dropLines(pageAdded); // ACV25 guard: ACV-2.5 page lines are checked by check:acv25
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv21Section")), "import and render of Acv21Section only");
 for (const f of ACV21_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
   ACV22_ACV21_GUARD.dropLines(lines); // ACV22 guard: ACV-2.2 guard lines are checked by check:acv22
   ACV23_ACV21_GUARD.dropLines(lines); // ACV23 guard: ACV-2.3 guard lines are checked by check:acv23
   ACV24_ACV21_GUARD.dropLines(lines); // ACV24 guard: ACV-2.4 guard lines are checked by check:acv24
+  ACV25_ACV21_GUARD.dropLines(lines); // ACV25 guard: ACV-2.5 guard lines are checked by check:acv25
   const max = f === "scripts/check-acv1.ts" || f === "scripts/check-acv2.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV21_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV21 guard lines`);
 }
@@ -62,6 +66,7 @@ const history = runHistory();
 ACV22_ACV21_GUARD.dropPaths(history.protectedTouched as string[]); // ACV22 guard: ACV-2.2 paths are audited by check:acv22
 ACV23_ACV21_GUARD.dropPaths(history.protectedTouched as string[]); // ACV23 guard: ACV-2.3 paths are audited by check:acv23
 ACV24_ACV21_GUARD.dropPaths(history.protectedTouched as string[]); // ACV24 guard: ACV-2.4 paths are audited by check:acv24
+ACV25_ACV21_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard: ACV-2.5 paths are audited by check:acv25
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET" && history.acv1Verdict === "MET" && history.acv1Passed === 20 && history.acv1PreregOk, `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; ACV-1 ${history.acv1Verdict} ${history.acv1Passed}/20 seal ${history.acv1PreregOk}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";

@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 150,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-150",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 56007151,
+        "size": 107
+      }
+    },
+    "objectiveId": "heldout-150",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-150/0",
+      "mode": "exploit",
+      "size": 107,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid891717-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 1.6438350000003084,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-150/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "31b035dc308753b3672b5b12908102860132a8c8c150f679e65f3fa08319c6ec",
+      "invalidated": [],
+      "leafId": "heldout-150/0",
+      "nonConverged": [],
+      "referenceHash": "31b035dc308753b3672b5b12908102860132a8c8c150f679e65f3fa08319c6ec",
+      "repeatHashes": [
+        "31b035dc308753b3672b5b12908102860132a8c8c150f679e65f3fa08319c6ec",
+        "31b035dc308753b3672b5b12908102860132a8c8c150f679e65f3fa08319c6ec",
+        "31b035dc308753b3672b5b12908102860132a8c8c150f679e65f3fa08319c6ec"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          1.8532709999999497,
+          1.8744630000001052,
+          1.8696810000001278
+        ],
+        "gram-ikj": [
+          1.7191250000000764,
+          1.708900999999969,
+          1.739814000000024
+        ],
+        "gram-naive-baseline": [
+          1.659396999999899,
+          1.6689849999997932,
+          1.657999000000018
+        ],
+        "gram-transpose": [
+          1.6380879999996978,
+          1.5888010000003305,
+          1.6006149999998343
+        ]
+      }
+    ],
+    "baselineMs": 1.659396999999899,
+    "engineCostMs": 2.4186349999999948,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.04083799999943949,
+      "EXECUTION": 1.6438350000003084,
+      "LEARNING": 0,
+      "MEMORY": 0.002628000000186148,
+      "PLANNING_COORDINATION": 0.36988199999950666,
+      "VERIFICATION": 0.3614520000005541
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.659396999999899,
+        1.6689849999997932,
+        1.657999000000018
+      ]
+    ],
+    "savingMs": -0.7592380000000958
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

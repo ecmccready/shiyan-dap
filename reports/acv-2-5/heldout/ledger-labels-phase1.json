@@ -1,0 +1,202 @@
+{
+  "labels": {
+    "CONVERGENCE_CHECK:context convergence test": {
+      "calls": 81,
+      "ms": 0.8743610000067292
+    },
+    "CONVERGENCE_CHECK:regret control": {
+      "calls": 82,
+      "ms": 1.7913040000015599
+    },
+    "CONVERGENCE_CHECK:residual checks": {
+      "calls": 15,
+      "ms": 1.7843980000025113
+    },
+    "CONVERGENCE_CHECK:residual checks jacobi": {
+      "calls": 2,
+      "ms": 0.10581199999978708
+    },
+    "CONVERGENCE_CHECK:strategy competition": {
+      "calls": 117,
+      "ms": 3.5845949999929587
+    },
+    "EXECUTION:deliver": {
+      "calls": 102,
+      "ms": 719.5568449999939
+    },
+    "EXECUTION:deliver (fast-arm dispatch)": {
+      "calls": 14,
+      "ms": 36.366693000000225
+    },
+    "EXECUTION:deliver (fast-arm dispatch) kmp": {
+      "calls": 1,
+      "ms": 1.0882199999996374
+    },
+    "LEARNING:calibration": {
+      "calls": 6,
+      "ms": 0.8108849999980521
+    },
+    "LEARNING:generate calibration instance (exact input shape, downscaled)": {
+      "calls": 3,
+      "ms": 0.5010190000011789
+    },
+    "LEARNING:generate probe instance": {
+      "calls": 16,
+      "ms": 6.791825000000472
+    },
+    "LEARNING:generate reuse-gate instance": {
+      "calls": 5,
+      "ms": 0.3659160000013344
+    },
+    "LEARNING:probe": {
+      "calls": 46,
+      "ms": 30.250849999995808
+    },
+    "LEARNING:probe jacobi": {
+      "calls": 2,
+      "ms": 2.900274000000195
+    },
+    "LEARNING:probe kmp": {
+      "calls": 2,
+      "ms": 0.1539810000003854
+    },
+    "LEARNING:re-measure (fast-arm dispatch)": {
+      "calls": 19,
+      "ms": 157.6078809999999
+    },
+    "LEARNING:reuse gate": {
+      "calls": 10,
+      "ms": 0.11569800000029318
+    },
+    "LEARNING:virtual-silicon characterization (software simulation)": {
+      "calls": 4,
+      "ms": 3.8505109999994147
+    },
+    "LEARNING:virtual-silicon repeat (determinism)": {
+      "calls": 4,
+      "ms": 1.6054760000008628
+    },
+    "MEMORY:cache store": {
+      "calls": 94,
+      "ms": 0.25034700000259136
+    },
+    "MEMORY:persist verified memory": {
+      "calls": 1,
+      "ms": 1.359746999998606
+    },
+    "MEMORY:record": {
+      "calls": 19,
+      "ms": 2.729164999998801
+    },
+    "MEMORY:record calibration": {
+      "calls": 1,
+      "ms": 0.11358699999982491
+    },
+    "MEMORY:record experience": {
+      "calls": 107,
+      "ms": 4.8605669999959105
+    },
+    "MEMORY:record invalidation": {
+      "calls": 4,
+      "ms": 0.1906650000009904
+    },
+    "MEMORY:record probe": {
+      "calls": 44,
+      "ms": 2.4854640000006043
+    },
+    "PLANNING_COORDINATION:cache lookup": {
+      "calls": 121,
+      "ms": 0.20150400000019886
+    },
+    "PLANNING_COORDINATION:characterize (inspect input)": {
+      "calls": 14,
+      "ms": 3.6984720000004927
+    },
+    "PLANNING_COORDINATION:compose results": {
+      "calls": 118,
+      "ms": 0.931339000011377
+    },
+    "PLANNING_COORDINATION:cross-family trait prior": {
+      "calls": 16,
+      "ms": 3.0993990000001475
+    },
+    "PLANNING_COORDINATION:governance gate": {
+      "calls": 118,
+      "ms": 6.060608000006454
+    },
+    "PLANNING_COORDINATION:plan (recursive composition)": {
+      "calls": 118,
+      "ms": 0.4464749999995661
+    },
+    "PLANNING_COORDINATION:select strategy": {
+      "calls": 279,
+      "ms": 5.174365999989874
+    },
+    "PLANNING_COORDINATION:substrate dispatch refusal": {
+      "calls": 2,
+      "ms": 0.5765219999998408
+    },
+    "PLANNING_COORDINATION:unattributed-overhead": {
+      "calls": 120,
+      "ms": 19.018239999979272
+    },
+    "PLANNING_COORDINATION:workbench accepts contract": {
+      "calls": 118,
+      "ms": 4.985019000005764
+    },
+    "PLANNING_COORDINATION:workbench issues result contract": {
+      "calls": 118,
+      "ms": 2.375329000009856
+    },
+    "PLANNING_COORDINATION:workspace accepts result": {
+      "calls": 118,
+      "ms": 2.990038000000993
+    },
+    "PLANNING_COORDINATION:workspace intake": {
+      "calls": 120,
+      "ms": 1.161915999993255
+    },
+    "PLANNING_COORDINATION:workspace issues objective contract": {
+      "calls": 118,
+      "ms": 6.985423000003294
+    },
+    "VERIFICATION:calibration equivalence vs incumbent": {
+      "calls": 1,
+      "ms": 0.1169899999986228
+    },
+    "VERIFICATION:certificate": {
+      "calls": 100,
+      "ms": 41.708696999991275
+    },
+    "VERIFICATION:output hash": {
+      "calls": 117,
+      "ms": 9.6991110000005
+    },
+    "VERIFICATION:probe equivalence vs reference": {
+      "calls": 34,
+      "ms": 0.9234939999986693
+    },
+    "VERIFICATION:reuse gate equivalence": {
+      "calls": 5,
+      "ms": 0.11023999999952139
+    },
+    "VERIFICATION:structural certificate (cache-structural)": {
+      "calls": 4,
+      "ms": 0.11068799999884504
+    },
+    "VERIFICATION:structural certificate (reference-structural)": {
+      "calls": 13,
+      "ms": 0.31369500000027983
+    },
+    "VERIFICATION:structural certificate (settled-structural)": {
+      "calls": 23,
+      "ms": 0.2116809999997713
+    },
+    "VERIFICATION:virtual-silicon vs cpu": {
+      "calls": 8,
+      "ms": 0.11788600000204497
+    }
+  },
+  "objectives": 118,
+  "phase": 1
+}
