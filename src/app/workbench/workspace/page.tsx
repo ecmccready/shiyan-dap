@@ -16,6 +16,7 @@ import TetrahedralACVR2BSection from "@/components/capability/TetrahedralACVR2BS
 import TetrahedralACVR2CSection from "@/components/capability/TetrahedralACVR2CSection";
 import TetrahedralACVR2DSection from "@/components/capability/TetrahedralACVR2DSection";
 import TetrahedralACVR2ESection from "@/components/capability/TetrahedralACVR2ESection";
+import TetrahedralACVR2FSection from "@/components/capability/TetrahedralACVR2FSection";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -62,6 +63,7 @@ export default function WorkspacePage() {
         <TetrahedralACVR2CSection />
         <TetrahedralACVR2DSection />
         <TetrahedralACVR2ESection />
+        <TetrahedralACVR2FSection />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
