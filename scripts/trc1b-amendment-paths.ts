@@ -43,11 +43,14 @@ export const TRC1B_EDITED_FILES: readonly string[] = [
 /**
  * Earlier check scripts edited with listed, additive guard lines only (next to Amendment A's guard lines, same
  * convention): an import plus one line removing Amendment B's files from their changed-file sets, and/or one seed-scan
- * allow line for Amendment B's fixtures. Plus TRC-1's and #113's own diff-scope checks (one import + one allow line each).
+ * allow line for Amendment B's fixtures. Plus #113's own diff-scope check (one import + one allow line). TRC-1's check-trc1-acvr1.ts is NOT edited: its
+ * history-diff checks already fail on main since #113 (5 of 36), and editing it would also break #113's check that
+ * TRC-1's path list is byte-identical. Known, disclosed consequence: #113's check-trc1-acvr2 fails its three
+ * guard-file checks (additive-tag, seed-allow, guard-lines-at-seal) and, after the page edit, its page two-line check,
+ * because Amendment B adds lines to the same files - the same way #113 affected TRC-1's check.
  */
 export const TRC1B_GUARD_EDITS: readonly string[] = [
   "scripts/check-agent-runtime.ts",
-  "scripts/check-trc1-acvr1.ts",
   "scripts/check-virtual-silicon-v0.ts",
   "scripts/check-virtual-silicon-v0.1.ts",
   "scripts/check-virtual-silicon-v0.2.ts",
