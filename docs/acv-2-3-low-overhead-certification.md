@@ -18,7 +18,7 @@ full scale for 59.81 ms against a reference costing about 1.1 ms, because its pr
 
 1. **Capped exploration probes.** Before an exploration-debt probe, a candidate's cost is predicted pessimistically as the
    larger of its extrapolated estimate and the incumbent's observed cost scaled by declared work; a full-scale challenger
-   run is judged on its upper confidence bound. Any probe above `probeCostCapRatio` (2.0) × the incumbent's predicted cost
+   run is judged on its upper confidence bound. A probe above `probeCostCapRatio` (2.0) × the incumbent's predicted cost
    is refused and listed in the leaf's `probeCapRefusals`. Regret control and exploration debt within the cap are kept.
 2. **Certification tiers.** `reference-structural`: the delivered output is the reference strategy's own output (LEAVE_ALONE
    or reference fallback), so it is never re-derived against itself; `settled-structural`: a strategy that passed the full
