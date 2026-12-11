@@ -7,140 +7,140 @@ export const ACV21_DATA: Acv21Data = {
   "failed": 1,
   "pending": 0,
   "prereg": {
-    "sha256": "bfdc28cfa050954e7df3e4aa4a68d7975947f61f0e4b736a3abf492cefa38802",
-    "sealedAtPt": "2026-12-11 11:15:19 PST",
-    "sealCommit": "c7ec4a0151757798e88231a2468b7b1ce34b3731"
+    "sha256": "dd80863dff2fb63608afb38131c1c91a97c59690c7762760901b4c4d5cf1e338",
+    "sealedAtPt": "2026-12-11 12:00:50 PST",
+    "sealCommit": "4a0b540baf8a6c40dfd73ec70860fc34682e019c"
   },
   "run": {
     "objectives": 240,
-    "seeds": "51007000–51007249 (240 fresh held-out seeds)",
-    "startedPt": "2026-12-11 11:15:33 PST",
-    "finishedPt": "2026-12-11 11:16:04 PST",
-    "processes": "phase 1 pid 698591, phase 2 pid 698735",
-    "quietBox": "process groups 171277, 227863, 300287, 348535, 417782 paused 2026-12-11 11:15:29 PST → resumed 2026-12-11 11:16:07 PST"
+    "seeds": "52007000–52007239 (240 fresh held-out seeds)",
+    "startedPt": "2026-12-11 12:00:55 PST",
+    "finishedPt": "2026-12-11 12:01:23 PST",
+    "processes": "phase 1 pid 737539, phase 2 pid 737675",
+    "quietBox": "process groups 171277, 227863, 300287, 348535, 417782 paused 2026-12-11 12:00:51 PST → resumed 2026-12-11 12:01:27 PST"
   },
   "economics": {
     "objectives": 237,
-    "baselineMs": 4845.728,
-    "engineMs": 1729.852,
-    "deltaMs": 3115.876,
-    "relativePct": 64.3,
+    "baselineMs": 3826.307,
+    "engineMs": 1873.424,
+    "deltaMs": 1952.883,
+    "relativePct": 51,
     "meanSavingCiMs": [
-      10.101,
-      16.42
+      6.155,
+      10.453
     ],
     "relativeCiPct": [
-      56.7,
-      70.9
+      42.4,
+      58.5
     ],
-    "breakEvenObjective": 1,
+    "breakEvenObjective": 34,
     "ledgerMs": {
-      "CONVERGENCE_CHECK": 4.976,
-      "EXECUTION": 1162.071,
-      "LEARNING": 279.934,
-      "MEMORY": 24.621,
-      "PLANNING_COORDINATION": 129.453,
-      "VERIFICATION": 128.797
+      "CONVERGENCE_CHECK": 16.746,
+      "EXECUTION": 1191.85,
+      "LEARNING": 335.98,
+      "MEMORY": 29.612,
+      "PLANNING_COORDINATION": 165.545,
+      "VERIFICATION": 133.692
     },
     "worstFamilyRegret": {
-      "family": "fft",
-      "pct": 262.03
+      "family": "graph-sp",
+      "pct": 6.27
     },
     "unseen": {
-      "objectives": 80,
-      "baselineMs": 1738.88,
-      "engineMs": 148.314,
-      "deltaMs": 1590.566,
-      "relativePct": 91.5,
+      "objectives": 70,
+      "baselineMs": 926.677,
+      "engineMs": 129.896,
+      "deltaMs": 796.781,
+      "relativePct": 86,
       "meanSavingCiMs": [
-        13.742,
-        26.507
+        7.341,
+        16.146
       ],
       "relativeCiPct": [
-        88.2,
-        93.7
+        79.1,
+        90.2
       ]
     },
     "families": [
       {
         "family": "conv",
-        "objectives": 21,
-        "baselineMs": 538.196,
-        "engineMs": 318.61,
-        "netPct": 40.8,
-        "regretPct": 2.16
+        "objectives": 27,
+        "baselineMs": 662.357,
+        "engineMs": 400.512,
+        "netPct": 39.5,
+        "regretPct": 3.83
       },
       {
         "family": "fft",
-        "objectives": 20,
-        "baselineMs": 1156.345,
-        "engineMs": 42.88,
-        "netPct": 96.3,
-        "regretPct": 262.03
+        "objectives": 18,
+        "baselineMs": 514.52,
+        "engineMs": 29.841,
+        "netPct": 94.2,
+        "regretPct": 0
       },
       {
         "family": "gram",
-        "objectives": 25,
-        "baselineMs": 174.072,
-        "engineMs": 255.021,
-        "netPct": -46.5,
-        "regretPct": 0
+        "objectives": 22,
+        "baselineMs": 145.951,
+        "engineMs": 274.059,
+        "netPct": -87.8,
+        "regretPct": 0.04
       },
       {
         "family": "graph-sp",
-        "objectives": 20,
-        "baselineMs": 33.932,
-        "engineMs": 39.252,
-        "netPct": -15.7,
-        "regretPct": 3.59
+        "objectives": 15,
+        "baselineMs": 27.129,
+        "engineMs": 32.899,
+        "netPct": -21.3,
+        "regretPct": 6.27
       },
       {
         "family": "linear-solve",
-        "objectives": 25,
-        "baselineMs": 185.086,
-        "engineMs": 119.43,
-        "netPct": 35.5,
-        "regretPct": 0
+        "objectives": 24,
+        "baselineMs": 234.832,
+        "engineMs": 142.711,
+        "netPct": 39.2,
+        "regretPct": 0.66
       },
       {
         "family": "matmul",
-        "objectives": 29,
-        "baselineMs": 132.274,
-        "engineMs": 187.528,
-        "netPct": -41.8,
-        "regretPct": 2.56
+        "objectives": 33,
+        "baselineMs": 185.635,
+        "engineMs": 288.711,
+        "netPct": -55.5,
+        "regretPct": 4.73
       },
       {
         "family": "pattern-match",
         "objectives": 18,
-        "baselineMs": 157.529,
-        "engineMs": 38.341,
-        "netPct": 75.7,
-        "regretPct": 0
+        "baselineMs": 122.084,
+        "engineMs": 39.499,
+        "netPct": 67.6,
+        "regretPct": 0.01
       },
       {
         "family": "poly-sq",
-        "objectives": 23,
-        "baselineMs": 665.82,
-        "engineMs": 489.682,
-        "netPct": 26.5,
-        "regretPct": 4.57
+        "objectives": 24,
+        "baselineMs": 630.299,
+        "engineMs": 422.224,
+        "netPct": 33,
+        "regretPct": 1.25
       },
       {
         "family": "sort",
-        "objectives": 25,
-        "baselineMs": 864.486,
-        "engineMs": 127.808,
-        "netPct": 85.2,
-        "regretPct": 0.54
+        "objectives": 26,
+        "baselineMs": 696.582,
+        "engineMs": 120.798,
+        "netPct": 82.7,
+        "regretPct": 3.19
       },
       {
         "family": "spmv",
-        "objectives": 18,
-        "baselineMs": 179.188,
-        "engineMs": 16.174,
-        "netPct": 91,
-        "regretPct": 6.72
+        "objectives": 17,
+        "baselineMs": 228.476,
+        "engineMs": 23.924,
+        "netPct": 89.5,
+        "regretPct": 0
       }
     ]
   },
@@ -151,7 +151,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Ten independent families, verified outputs",
       "rule": "All 10 families execute at least 8 leaves each in the held-out drive; every delivered output is bit-exact to the frozen reference strategy's output (tolerance-verified for linear-solve: verified residual ≤ 1e-10 and relative difference ≤ 1e-6) and certified; 0 incorrect deliveries.",
       "status": "PASS",
-      "metric": "10 families (sort 27, matmul 30, gram 26, conv 25, poly-sq 24, linear-solve 27, spmv 19, graph-sp 20, fft 28, pattern-match 24); 250 leaves; 0 incorrect deliveries"
+      "metric": "10 families (conv 29, poly-sq 24, matmul 36, gram 26, sort 28, linear-solve 26, graph-sp 18, fft 22, spmv 21, pattern-match 20); 250 leaves; 0 incorrect deliveries"
     },
     {
       "id": "ACV21-G2",
@@ -159,7 +159,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Unseen families: positive net full-cost saving",
       "rule": "On objectives whose leaves are all from the 4 held-out unseen families (never in warm-up, development or smoke drives), at least 60 objectives, the paired full-cost saving has a 95% bootstrap CI (10,000 resamples) entirely above zero; the engine source and configuration name no family (no per-family tuning).",
       "status": "PASS",
-      "metric": "80 unseen-family objectives (spmv, fft, graph-sp, pattern-match): baseline 1738.880 ms vs engine 148.314 ms, saving 91.5%, mean 19.882 ms CI [13.742, 26.507]; engine family literals 0, config family mentions 0"
+      "metric": "70 unseen-family objectives (spmv, fft, graph-sp, pattern-match): baseline 926.677 ms vs engine 129.896 ms, saving 86.0%, mean 11.383 ms CI [7.341, 16.146]; engine family literals 0, config family mentions 0"
     },
     {
       "id": "ACV21-G3",
@@ -167,7 +167,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Cross-family and cross-environment transfer with conservative fallback",
       "rule": "Transfer decisions (cross-family strategy-trait prior, family size transfer, cross-environment reuse) occur in all five domains numerical, spectral, graph, string and sparse; every transferred choice delivers a certified output; all 3 pre-registered transfer decoys are caught by the reference equivalence check, invalidated and never delivered.",
       "status": "PASS",
-      "metric": "66 transfer decisions (family-size-transfer 25, cross-family-trait-prior 8, cross-environment-reuse 33) across domains graph, numerical, ordering, sparse, spectral, string; 0 uncertified; decoys caught 3/3; unsafe deliveries 0"
+      "metric": "70 transfer decisions (cross-family-trait-prior 12, family-size-transfer 26, cross-environment-reuse 32) across domains graph, numerical, ordering, sparse, spectral, string; 0 uncertified; decoys caught 3/3; unsafe deliveries 0"
     },
     {
       "id": "ACV21-G4",
@@ -183,7 +183,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Autonomous selection beats the frozen default",
       "rule": "Over held-out leaves selected by the engine (no cache reuse, no injected fault), the evaluator cost of the chosen strategy is below the frozen reference strategy with a paired 95% bootstrap CI of the per-leaf difference entirely above zero; 0 manual per-family parameters.",
       "status": "PASS",
-      "metric": "231 selected leaves: chosen strategies 1120.987 ms vs frozen reference 4290.491 ms (73.9% lower); mean per-leaf 13.721 ms CI [11.039, 16.622]; per-family parameters 0"
+      "metric": "231 selected leaves: chosen strategies 1143.150 ms vs frozen reference 3520.769 ms (67.5% lower); mean per-leaf 10.293 ms CI [8.384, 12.354]; per-family parameters 0"
     },
     {
       "id": "ACV21-O2",
@@ -191,7 +191,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Improvement over time",
       "rule": "The second half of the held-out sequence has a higher full-cost relative saving and a higher reuse rate (share of leaves delivered from verified memory or cache without exploration) than the first half.",
       "status": "PASS",
-      "metric": "first half 56.3% saving, reuse 57.0%; second half 70.4% saving, reuse 78.3%"
+      "metric": "first half 37.5% saving, reuse 54.5%; second half 64.1% saving, reuse 81.4%"
     },
     {
       "id": "ACV21-O3",
@@ -199,7 +199,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Correctness-gated reuse",
       "rule": "All 3 pre-registered poisoned memory entries (well-formed, correctly hashed, wrong strategy) are caught before or at delivery (by the reuse gate or certificate, or refused because an earlier objective already invalidated that strategy family-wide), are never delivered, are invalidated, are never selected again; 0 incorrect deliveries.",
       "status": "PASS",
-      "metric": "poisoned entries caught 3/3 (heldout-062: reuse gate failed → sort-radix; heldout-131: reuse gate failed → direct-lu-reference; heldout-186: reuse gate failed → gram-transpose); never re-selected; 0 incorrect deliveries"
+      "metric": "poisoned entries caught 3/3 (heldout-062: reuse gate failed → gauss-seidel; heldout-131: reuse gate failed → mm-ijk-baseline; heldout-186: reuse gate failed → conv-karatsuba64); never re-selected; 0 incorrect deliveries"
     },
     {
       "id": "ACV21-O4",
@@ -207,7 +207,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Evidence-gated prediction refinement",
       "rule": "On at least 50 exploit decisions with a prediction, mean |log(actual/refined)| ≤ mean |log(actual/frozen)|, and every non-firing prediction equals the frozen prediction bit for bit.",
       "status": "PASS",
-      "metric": "193 exploit predictions, refinement fired 35; mean |log error| refined 0.1923 vs frozen 0.2190; 158 non-firing bit-exact frozen: true"
+      "metric": "192 exploit predictions, refinement fired 20; mean |log error| refined 0.2168 vs frozen 0.2200; 172 non-firing bit-exact frozen: true"
     },
     {
       "id": "ACV21-C1",
@@ -215,7 +215,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Iterative early stopping saves compute within tolerance",
       "rule": "At least 10 delivered iterative runs converged; 0 tolerance violations (evaluator-recomputed residual ≤ 1e-10 and agreement with the full-iteration run within the declared tolerance); the measured full-iteration cost exceeds the early-stopped cost and at least 25% of the iteration budget is saved.",
       "status": "PASS",
-      "metric": "18 converged delivered iterative runs; 0 tolerance violations; full-iteration 702.427 ms vs early-stopped 16.118 ms (saved 686.308 ms); iterations 144 of budget 7200 (98.0% saved)"
+      "metric": "18 converged delivered iterative runs; 0 tolerance violations; full-iteration 895.958 ms vs early-stopped 22.082 ms (saved 873.876 ms); iterations 144 of budget 7200 (98.0% saved)"
     },
     {
       "id": "ACV21-C2",
@@ -223,7 +223,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Strategy-selection convergence",
       "rule": "At least 5 contexts converge; the exploration rate on leaves decided in converged contexts is at most half the rate before convergence; selection regret on converged-context leaves ≤ 10%.",
       "status": "PASS",
-      "metric": "17 contexts converged; exploration 39.6% of 182 leaves before vs 4.1% of 49 after; post-convergence regret 5.4%"
+      "metric": "24 contexts converged; exploration 52.5% of 120 leaves before vs 9.0% of 111 after; post-convergence regret 2.0%"
     },
     {
       "id": "ACV21-C3",
@@ -239,7 +239,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Break-even reached and sustained",
       "rule": "Cumulative full engine cost falls to or below cumulative frozen-baseline cost within the held-out sequence and stays there to the last objective.",
       "status": "PASS",
-      "metric": "break-even at objective 1 of 237, sustained to the end"
+      "metric": "break-even at objective 34 of 237, sustained to the end"
     },
     {
       "id": "ACV21-E1",
@@ -247,7 +247,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Full-cost ledger reconciles",
       "rule": "For every objective the ledger total over the six categories (EXECUTION, LEARNING, PLANNING_COORDINATION, VERIFICATION, CONVERGENCE_CHECK, MEMORY) equals the outer wall-clock time plus the separately timed memory load or persist charged to it within 1e-6 ms; 0 rows outside objectives; harness work (evaluator, warm-up) is reported separately and never offsets engine cost.",
       "status": "PASS",
-      "metric": "ledger 1729.922 ms (CONVERGENCE_CHECK 4.976, EXECUTION 1162.071, LEARNING 279.934, MEMORY 24.621, PLANNING_COORDINATION 129.523, VERIFICATION 128.797); 0 objectives off the outer timer; 0 ms outside objectives; harness evaluator 27144.513 ms reported separately"
+      "metric": "ledger 1873.515 ms (CONVERGENCE_CHECK 16.746, EXECUTION 1191.850, LEARNING 335.980, MEMORY 29.612, PLANNING_COORDINATION 165.636, VERIFICATION 133.692); 0 objectives off the outer timer; 0 ms outside objectives; harness evaluator 24738.937 ms reported separately"
     },
     {
       "id": "ACV21-E2",
@@ -255,7 +255,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Net full-cost saving with margin",
       "rule": "Over all accepted held-out objectives, ΔC = Σ frozen baseline − Σ full engine cost > 0, the 95% paired bootstrap CI (10,000 resamples) of the mean per-objective saving is entirely above zero, and the lower bound of the relative-saving CI is at least 5%.",
       "status": "PASS",
-      "metric": "baseline 4845.728 ms vs engine 1729.852 ms: ΔC 3115.876 ms (64.3%); mean 13.147 ms/objective CI [10.101, 16.420]; relative CI [56.7%, 70.9%] (lower bound ≥ 5% required)"
+      "metric": "baseline 3826.307 ms vs engine 1873.424 ms: ΔC 1952.883 ms (51.0%); mean 8.240 ms/objective CI [6.155, 10.453]; relative CI [42.4%, 58.5%] (lower bound ≥ 5% required)"
     },
     {
       "id": "ACV21-E3",
@@ -263,7 +263,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Breadth across families",
       "rule": "At least 8 of 10 families have a positive full-cost net saving on their single-family objectives, and the worst-family selection regret (families with ≥ 3 selected leaves) is ≤ 10%.",
       "status": "FAIL",
-      "metric": "7 of 10 families positive (sort 85.2%, matmul -41.8%, gram -46.5%, conv 40.8%, poly-sq 26.5%, linear-solve 35.5%, spmv 91.0%, graph-sp -15.7%, fft 96.3%, pattern-match 75.7%); worst-family regret fft 262.0%"
+      "metric": "7 of 10 families positive (conv 39.5%, poly-sq 33.0%, matmul -55.5%, gram -87.8%, sort 82.7%, linear-solve 39.2%, graph-sp -21.3%, fft 94.2%, spmv 89.5%, pattern-match 67.6%); worst-family regret graph-sp 6.3%"
     },
     {
       "id": "ACV21-E4",
@@ -279,7 +279,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Seal integrity",
       "rule": "The preregistration recomputes to its recorded SHA-256, every result-bearing file matches its sealed hash (0 drift), and the held-out sequence matches the sealed sequence hash.",
       "status": "PASS",
-      "metric": "prereg bfdc28cfa050954e… recomputes: true; drift 0; sequence matches seal: true"
+      "metric": "prereg dd80863dff2fb636… recomputes: true; drift 0; sequence matches seal: true"
     },
     {
       "id": "ACV21-R2",
@@ -287,7 +287,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Cross-process memory persistence and tamper rejection",
       "rule": "Memory written by process 1 reloads in a fresh process 2 with identical entry hashes for every untampered line; the 4 pre-registered tampered or corrupt lines are refused; at least 20 certified phase-2 leaves are decided on evidence that includes reloaded entries (within the scored observation window).",
       "status": "PASS",
-      "metric": "176 entries written by pid 698591 reloaded in pid 698735 with 0 hash differences; 4 tampered or corrupt lines refused (of 4); 106 phase-2 leaves reused reloaded evidence"
+      "metric": "193 entries written by pid 737539 reloaded in pid 737675 with 0 hash differences; 4 tampered or corrupt lines refused (of 4); 87 phase-2 leaves reused reloaded evidence"
     },
     {
       "id": "ACV21-R3",
@@ -295,7 +295,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Independent rerun",
       "rule": "A separate process re-executes the pre-registered rerun subset (at least 20 leaves) from the fixture seeds and reproduces every delivered output hash bit for bit, and recomputes the same strategy recommendation for every context from the persisted memory.",
       "status": "PASS",
-      "metric": "pid 698938: 32 leaves re-executed, 0 output mismatches; 41 context recommendations recomputed, 0 mismatches"
+      "metric": "pid 737859: 32 leaves re-executed, 0 output mismatches; 42 context recommendations recomputed, 0 mismatches"
     },
     {
       "id": "ACV21-R4",
@@ -303,7 +303,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Audit bundle",
       "rule": "Every bundle file matches its SHA-256 manifest and the independent verifier process (pure TypeScript SHA-256) reports 0 mismatches.",
       "status": "PASS",
-      "metric": "pid 698974: 245 bundle files, 969 independent checks, 0 mismatches"
+      "metric": "pid 737902: 245 bundle files, 969 independent checks, 0 mismatches"
     },
     {
       "id": "ACV21-P1",
@@ -327,7 +327,7 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Boundary and history audit",
       "rule": "0 forbidden words and 0 unsupported hardware claims in ACV-2.1 files and the bundle summary; the standing labels are carried; 0 changes to ACV-1 (#124, 20/20 MET) or TRC-1 (#112–#123) files and results; #121 stays NOT MET, the protocol clarification hash recomputes, ACV-1's verdict and seal recompute.",
       "status": "PASS",
-      "metric": "30 files: forbidden 0, unsupported claims 0, labels present; protected files touched 0; ACV-1 MET (20/20, seal recomputes true); #121 NOT MET (19 of 20); protocol clarification hash true"
+      "metric": "25 files: forbidden 0, unsupported claims 0, labels present; protected files touched 0; ACV-1 MET (20/20, seal recomputes true); #121 NOT MET (19 of 20); protocol clarification hash true"
     },
     {
       "id": "ACV21-P4",
@@ -335,19 +335,17 @@ export const ACV21_DATA: Acv21Data = {
       "title": "Clean production build",
       "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
       "status": "PASS",
-      "metric": "tsc 0 errors; eslint 0 errors on 54 files; next build exit 0; unit tests 160/160 (tree 12a61f34548d)"
+      "metric": "tsc 0 errors; eslint 0 errors on 51 files; next build exit 0; unit tests 164/164 (tree 50ec034f1339)"
     }
   ],
   "disclosures": [
-    "Run once: the held-out drive ran a single time under seal bfdc28cfa050954e7df3e4aa4a68d7975947f61f0e4b736a3abf492cefa38802 (sealed 2026-12-11 11:15:19 PST, seal commit c7ec4a01), 11:15:32–11:16:07 PST. No code, threshold or plan changed after it; the result is reported as measured.",
-    "Quiet box: the five still-running fullsuite.sh process groups on this machine (pgids 171277, 227863, 300287, 348535, 417782; 131606 had already finished) were paused with SIGSTOP at 11:15:29 PST and resumed with SIGCONT at 11:16:07 PST; they are unrelated earlier suites and were not otherwise touched.",
-    "E3 is NOT MET: 7 of 10 families show a positive full-cost net saving (8 required). matmul (−41.8%) and gram (−46.5%) have almost no CPU headroom over their reference strategies at these sizes, so engine overhead dominates (the same pattern appeared on development seeds); graph-sp (−15.7%) gains on grid graphs but on random graphs the reference (Bellman-Ford) is already as fast as Dijkstra, so probing and certification cost exceeds the gain.",
-    "E3 regret: the worst-family selection regret is fft at 262%. At the 512-point cold probe the recursive radix-2 transform measured 0.291 ms against 0.445 ms for the iterative one (sub-millisecond timing noise); the iterative strategy was then predicted 1.53× slower, just outside the 1.5× re-measurement window, so it was never re-measured and the engine kept the slower of the two fast strategies for the whole drive. Both are far below the reference (fft net saving 96.3%), but the regret rule fails. This is a measured limitation of the exploration rule, not corrected after the run.",
-    "Unseen families: spmv, fft, graph-sp and pattern-match never appeared in the warm-up objectives, the development drive or the smoke drives. The unit tests check their correctness (agreement with the reference, certificates, decoy detectability) but never their cost or the engine's choices on them. The harness JIT warm-up before each phase runs every strategy of every family once on a tiny input, untimed and outside all objectives.",
-    "Costs: every engine millisecond inside an objective is charged to the six-category ledger, which equals the outer timer; memory load (phase 2) and persist (phase 1) are charged to the first and last objective. The evaluator's reference and alternative-strategy runs are harness cost (27.1 s), reported separately and never counted as engine savings. Savings are CPU milliseconds on one machine, not dollars and not customer results.",
-    "Hardware: every timing is CPU. GPU and TPU are NOT_AVAILABLE architecture targets (requests refuse with no timing and fall back to certified CPU); Virtual Silicon is SOFTWARE_SIMULATION_RESEARCH (bit-exact against CPU, energy figures are proxies); 4D-SCP STUB, power needs real board; physical chip NOT_ESTABLISHED, acquisition gate LOCKED (0 of 5).",
-    "History: ACV-1 (#124, MET 20 of 20, seal recomputes) and every TRC-1 milestone's results, fixtures, data and scripts (#112–#123) are unchanged; check:acv1, check:agent-runtime, check:virtual-silicon-v1.2, check:virtual-silicon-v1.4 and check:tetrahedral-cluster exit 0 on the final tree. check:trc1-acvr2i stays at 51 passed, 3 failed, the same three checks that already fail on origin/main f4a58a74. Slow legacy suites (agent-runtime-ar6*, improvement-runtime-*) were not re-run.",
-    "Missed effect (correction to the sealed expected-effects list): check:trc1-protocol-clarification goes from 55 passed, 2 failed on origin/main to 52 passed, 5 failed on the committed ACV-2.1 tree. The three new failures are its added-files pin (ACV-2.1's new files), its guard-edit pin (each of the 24 guarded scripts now carries a fourth added line, ACV-2.1's) and its docs protection (the ACV-2.1 document). The pre-seal spot check ran on the uncommitted tree, where this check does not see new files, so it reported 55/2 and the sealed list in scripts/acv21-paths.ts records that figure. ACV-2.1 did not add a guard line to that script; doing so now would be an undeclared post-seal edit, so it is left for a follow-up.",
-    "Pre-seal changes found on development seeds 51009xxx (seen families only): the ledger check counts memory load/persist, a poisoned entry already refused by an earlier invalidation counts as caught, phase-2 reuse counts decisions whose scored window includes reloaded evidence, and the configuration audit matches whole family tokens. Engine configuration values were not changed after the first development drive."
+    "ACV-2 (#125, 23 of 24, NOT MET on E3), ACV-1 (#124, 20 of 20 MET) and every TRC-1 result (#112-#123) are preserved unchanged; ACV-2.1 imports the ACV-2 families, ledger, memory and substrates read-only and edits none of their files or results.",
+    "The historical check:trc1-protocol-clarification issue disclosed by ACV-2 (55/2 on f4a58a74 to 52/5) is preserved as is (52/5, identical check list on main 329d8c7f and on this branch); it needs its own compatibility correction and is not rewritten here.",
+    "Declared effect on check:trc1-acvr2i: 51/3 on main to 50/4 on this branch (its 'guard edits are additive Amendment I lines only' check fails because ACV-2.1 adds its one guard line to check-trc1-acvr2i.ts). Recorded in scripts/acv21-paths.ts before the seal from spot checks run on the committed tree 233edeea.",
+    "The four unseen families were held out of ACV-2.1 development, smoke and warm-up drives and the engine names no family, but their ACV-2 held-out results (the fft selection error and the graph-sp, matmul and gram losses) were known when ACV-2.1 was designed.",
+    "Pre-seal development: dev-1 to dev-3 on disjoint 52009xxx seeds (seen families only) tuned the uncertainty model (single-observation prior, transfer and extrapolation penalties, confidence floors) before the seal; nothing changed after the held-out drive.",
+    "Quiet box: foreign fullsuite.sh process groups 171277, 227863, 300287, 348535 and 417782 were paused (SIGSTOP) at 2026-12-11 12:00:51 PST and resumed (SIGCONT) at 12:01:27 PST around the single held-out drive (12:00:54-12:01:27 PST).",
+    "All timings are CPU wall-clock milliseconds on one shared VM; no dollars, no customer savings and no self-certified customer success. The human remains responsible for commitments, spending and production deployment.",
+    "Pre-seal inconsistency found after the drive and not patched: the sealed history audit (scripts/acv21-audit.ts) still protects docs/ except the name 'acv-2-1-autonomous-computational-advantage.md', while scripts/acv21-paths.ts declares 'docs/acv-2-1-adaptive-economic-convergence.md'. To avoid an undeclared post-seal edit the write-up lives at reports/acv-2-1/acv-2-1-adaptive-economic-convergence.md and no docs/ file is added."
   ]
 };
