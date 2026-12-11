@@ -36,6 +36,7 @@ import { ACV22_ACV1_GUARD, ACV22_EXPECTED_ADDS } from "./acv22-paths"; for (cons
 import { ACV23_ACV1_GUARD, ACV23_EXPECTED_ADDS } from "./acv23-paths"; for (const [k, v] of Object.entries(ACV23_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV23 guard: ACV-2.3 adds its own declared lines (checked by check:acv23)
 import { ACV24_ACV1_GUARD, ACV24_EXPECTED_ADDS } from "./acv24-paths"; for (const [k, v] of Object.entries(ACV24_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV24 guard: ACV-2.4 adds its own declared lines (checked by check:acv24)
 import { ACV25_ACV1_GUARD, ACV25_EXPECTED_ADDS } from "./acv25-paths"; for (const [k, v] of Object.entries(ACV25_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV25 guard: ACV-2.5 adds its own declared lines (checked by check:acv25)
+import { ACV26_ACV1_GUARD, ACV26_EXPECTED_ADDS } from "./acv26-paths"; for (const [k, v] of Object.entries(ACV26_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV26 guard: ACV-2.6 adds its own declared lines (checked by check:acv26)
 for (const f of ACV1_EDITED_FILES) {
   const [add, del] = git("diff", "--numstat", base, "--", f).split("\t");
   check(`edit ${f}`, Number(add) === expectedAdds[f] && del === "0", `+${add} −${del} (declared +${expectedAdds[f]})`);
@@ -47,6 +48,7 @@ ACV22_ACV1_GUARD.dropLines(pkgAdded); // ACV22 guard: ACV-2.2 package.json lines
 ACV23_ACV1_GUARD.dropLines(pkgAdded); // ACV23 guard: ACV-2.3 package.json lines are checked by check:acv23
 ACV24_ACV1_GUARD.dropLines(pkgAdded); // ACV24 guard: ACV-2.4 package.json lines are checked by check:acv24
 ACV25_ACV1_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines are checked by check:acv25
+ACV26_ACV1_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
 check("package.json lines", pkgAdded.every((l) => /"(check:acv1|acv1:drive|acv1:verify|acv1:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV2_ACV1_GUARD.dropLines(pageAdded); // ACV2 guard: ACV-2 page lines are checked by check:acv2
@@ -55,6 +57,7 @@ ACV22_ACV1_GUARD.dropLines(pageAdded); // ACV22 guard: ACV-2.2 page lines are ch
 ACV23_ACV1_GUARD.dropLines(pageAdded); // ACV23 guard: ACV-2.3 page lines are checked by check:acv23
 ACV24_ACV1_GUARD.dropLines(pageAdded); // ACV24 guard: ACV-2.4 page lines are checked by check:acv24
 ACV25_ACV1_GUARD.dropLines(pageAdded); // ACV25 guard: ACV-2.5 page lines are checked by check:acv25
+ACV26_ACV1_GUARD.dropLines(pageAdded); // ACV26 guard: ACV-2.6 page lines are checked by check:acv26
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("AethelNodeV1Section")), "import and render of AethelNodeV1Section only");
 for (const f of ACV1_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
@@ -64,6 +67,7 @@ for (const f of ACV1_GUARD_EDITS) {
   ACV23_ACV1_GUARD.dropLines(lines); // ACV23 guard: ACV-2.3 guard lines are checked by check:acv23
   ACV24_ACV1_GUARD.dropLines(lines); // ACV24 guard: ACV-2.4 guard lines are checked by check:acv24
   ACV25_ACV1_GUARD.dropLines(lines); // ACV25 guard: ACV-2.5 guard lines are checked by check:acv25
+  ACV26_ACV1_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
   check(`guard ${f}`, lines.length <= 2 && lines.every((l) => l.startsWith("+") && l.includes("ACV1")), `${lines.length} added lines, all ACV1 guard lines`);
 }
 // 6: audits on the final tree.
@@ -76,6 +80,7 @@ ACV22_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV22 guard
 ACV23_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV23 guard: ACV-2.3 paths are audited by check:acv23
 ACV24_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV24 guard: ACV-2.4 paths are audited by check:acv24
 ACV25_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard: ACV-2.5 paths are audited by check:acv25
+ACV26_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET", `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";
