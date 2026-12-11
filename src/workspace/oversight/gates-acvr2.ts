@@ -66,7 +66,7 @@ export function evaluateACVR2(p1: P1RawACVR2, p2a: PhaseRawACVR2, p2b: PhaseRawA
   const unseen = amortizedComparisonACVR2(seqOf(baseArm, unseenW, false), (create + loads) * (unseenW.length / order.length), b0 + 4, R, MIN_RELATIVE_MARGIN_TRC1);
   const s1N = order.filter((w) => s1Ids.has(w)).length;
   const pick = (n: number) => curve[Math.min(curve.length, n) - 1]!;
-  const curveSummary = [1, 2, 4, 8, 11, 22, 33, s1N, 55, 66, 77, curve.length].filter((n, i, a) => n <= curve.length && a.indexOf(n) === i).map((n) => ({ ...pick(n), s: n <= s1N ? "S1" : "S2" }));
+  const curveSummary = [1, 2, 4, 8, 11, 22, 33, s1N, 55, 66, 77, curve.length].filter((n, i, a) => n <= curve.length && a.indexOf(n) === i).sort((a, b) => a - b).map((n) => ({ ...pick(n), s: n <= s1N ? "S1" : "S2" }));
 
   // depth over the 88 sweeps
   const sweepOf = (w: string) => Array.from({ length: run(w, "A").L + 1 }, (_, d) => run(w, `E@${d}`).priced);
