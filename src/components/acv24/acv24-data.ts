@@ -3,9 +3,9 @@ import type { Acv24Data } from "./acv24-data-types";
 
 export const ACV24_DATA: Acv24Data = {
   "verdict": "NOT MET",
-  "passed": 22,
+  "passed": 23,
   "failed": 1,
-  "pending": 1,
+  "pending": 0,
   "prereg": {
     "sha256": "de0c58ae5d14f5e28390cab89557f1c966ce1d0b3637dac87b7b3a297418e274",
     "sealedAtPt": "2026-12-11 13:33:29 PST",
@@ -334,8 +334,8 @@ export const ACV24_DATA: Acv24Data = {
       "deliverable": "6 Compute portability",
       "title": "Clean production build",
       "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
-      "status": "PENDING",
-      "metric": "PENDING: static verification of the final tree not yet run"
+      "status": "PASS",
+      "metric": "tsc 0 errors; eslint 0 errors on 54 files; next build exit 0; unit tests 171/171 (tree 303760113ed7)"
     }
   ],
   "disclosures": [
