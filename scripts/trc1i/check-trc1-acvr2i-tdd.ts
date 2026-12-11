@@ -84,6 +84,11 @@ const near = (a: number, b: number, tol = 1e-12) => Math.abs(a - b) <= tol * Mat
   next.refinedForWorkload(model, 8); next.noteRefinement("w9");
   check("oversight: after a restart the history and the gains are carried (the gate keeps its evidence)", next.history.length === ov.history.length && next.records[0]!.n === ov.history.length && near(next.records[0]!.tH, tStatI(ov.history.map((x) => x.gainH!))));
   check("oversight: the frozen model object is never changed", JSON.stringify(model) === frozenCopy);
+  const ex = new OversightGatedI(memory, audit);
+  ex.process = "p2a";
+  ex.refinedForWorkload(model, 8); ex.noteRefinement("x0");
+  ex.observeE("x0", 8, model, { ...pred(1000, 1100), refinedNs: 1000 * (1 + 2.2e-16) });
+  check("oversight: when I1 keeps the frozen prediction, the recorded refined prediction equals frozen exactly (no summation-order noise)", ex.predictions[0]!.refinedNs === ex.predictions[0]!.frozenNs && ex.records[0]!.chosen === null);
 }
 
 // ---- exact replay of I1 on #120's and #119's recorded phases, and the evaluator ----

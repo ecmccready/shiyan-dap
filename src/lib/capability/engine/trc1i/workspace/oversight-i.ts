@@ -67,7 +67,10 @@ export class OversightGatedI extends OversightE {
   }
   observeE(workload: string, L: number, frozen: CostModelACVR2, p: PredictionACVR2): void {
     const before = this.history.length;
-    super.observeE(workload, L, frozen, p);
+    // When I1 keeps the frozen prediction, the declared refined prediction IS the frozen prediction exactly; the engine's
+    // separately summed refinedNs can differ from frozenNs by floating-point summation order (about 1e-16 relative), so
+    // the frozen value is recorded to keep "factor 1" exact in the prediction records NC2 / RNC2 read.
+    super.observeE(workload, L, frozen, this.pending.chosen === null ? { ...p, refinedNs: p.frozenNs } : p);
     if (this.history.length > before) {
       const e = this.history[this.history.length - 1]!;
       const lf = e.logRatio;
