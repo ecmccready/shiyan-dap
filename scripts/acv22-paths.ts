@@ -85,8 +85,13 @@ export const ACV22_ACV1_GUARD = {
   dropPaths: (touched: string[]): void => { touched.splice(0, touched.length, ...touched.filter((t) => !ACV22_ALL.includes(t.split(" (")[0]) || t.endsWith("(lines removed)"))); },
 };
 /** Expected effects of ACV-2.2 on earlier checks, from spot-check trial runs on a committed tree before the seal. */
-export const ACV22_EXPECTED_EFFECTS: readonly { readonly check: string; readonly before: string; readonly after: string; readonly note: string }[] = [];
-export const ACV22_SPOT_CHECKED: readonly string[] = [];
+export const ACV22_EXPECTED_EFFECTS: readonly { readonly check: string; readonly before: string; readonly after: string; readonly note: string }[] = [
+  { check: "check:trc1-protocol-clarification", before: "52 passed, 5 failed on origin/main 1b06be9c", after: "52 passed, 5 failed (identical check list)", note: "The historical issue disclosed by ACV-2 (#125: 55/2 → 52/5) is preserved as is; ACV-2.2 adds no new failure and does not rewrite it. It needs its own compatibility correction." },
+  { check: "check:trc1-acvr2i", before: "50 passed, 4 failed on origin/main 1b06be9c", after: "50 passed, 4 failed (identical check list)", note: "ACV-2.2's guard line falls under the already-failing 'guard edits are additive Amendment I lines only' check; no new failure." },
+  { check: "check:acv21", before: "43/43 consistency, verdict NOT MET (exit 1)", after: "43/43 consistency, verdict NOT MET (exit 1)", note: "Unchanged with the five ACV22 guard lines; ACV-2.1's 23/24 NOT MET verdict reproduces." },
+  { check: "check:acv2", before: "42/42 consistency, verdict NOT MET (exit 1)", after: "42/42 consistency, verdict NOT MET (exit 1)", note: "Unchanged with the five ACV22 guard lines; ACV-2's 23/24 NOT MET verdict reproduces." },
+];
+export const ACV22_SPOT_CHECKED: readonly string[] = ["check:acv21 (43/43 consistency, NOT MET as recorded)", "check:acv2 (42/42 consistency, NOT MET as recorded)", "check:acv1 (exit 0, MET, 42/42)", "check:trc1-protocol-clarification (identical to main, 52/5)", "check:trc1-acvr2i (identical to main, 50/4)", "check:agent-runtime (exit 0)", "check:virtual-silicon-v1.2 (exit 0)", "check:virtual-silicon-v1.4 (exit 0)", "check:tetrahedral-cluster (exit 0)"];
 export const ACV22_NOT_TRIALED_NOTE = "Pre-seal discipline: the nine listed checks were spot-checked on a committed tree; slow unrelated legacy suites (agent-runtime-ar6*, improvement-runtime-*) were not re-run.";
 /** Guard for check:acv2 (whose diff pins count from ACV-2's base): add ACV-2.2's declared lines, drop ACV-2.2 lines and paths from its inputs. */
 export const ACV22_ACV2_GUARD = {
