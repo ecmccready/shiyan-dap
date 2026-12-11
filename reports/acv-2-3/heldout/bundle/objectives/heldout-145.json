@@ -1,0 +1,136 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 145,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-145",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "dna",
+        "family": "pattern-match",
+        "kind": "leaf",
+        "seed": 54007145,
+        "size": 270342
+      }
+    },
+    "objectiveId": "heldout-145",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|dna",
+      "contextConverged": false,
+      "descriptor": "dna",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-145/0",
+      "mode": "exploit",
+      "size": 270342,
+      "transfer": {
+        "detail": "evidence for boyer-moore-horspool reloaded from a previous process (cpu-node-v24.22.3-pid807761-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.813767000000098,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-145/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "69c6345d197f728c116138b32cbea2cf1bbf5d6d7d14829bc8ff6f3eb2f7ff9e",
+      "invalidated": [],
+      "leafId": "heldout-145/0",
+      "nonConverged": [],
+      "referenceHash": "69c6345d197f728c116138b32cbea2cf1bbf5d6d7d14829bc8ff6f3eb2f7ff9e",
+      "repeatHashes": [
+        "69c6345d197f728c116138b32cbea2cf1bbf5d6d7d14829bc8ff6f3eb2f7ff9e",
+        "69c6345d197f728c116138b32cbea2cf1bbf5d6d7d14829bc8ff6f3eb2f7ff9e",
+        "69c6345d197f728c116138b32cbea2cf1bbf5d6d7d14829bc8ff6f3eb2f7ff9e"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          0.7633139999998093,
+          0.7656459999998333,
+          0.743246999999883
+        ],
+        "kmp": [
+          1.854240000000118,
+          1.860396000000037,
+          1.8078230000000985
+        ],
+        "naive-scan-reference": [
+          1.855265000000145,
+          1.8298600000002807,
+          1.7387969999999768
+        ]
+      }
+    ],
+    "baselineMs": 1.8298600000002807,
+    "engineCostMs": 1.3705520000003162,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03456600000072285,
+      "EXECUTION": 0.813767000000098,
+      "LEARNING": 0,
+      "MEMORY": 0.04698199999938879,
+      "PLANNING_COORDINATION": 0.4142889999993713,
+      "VERIFICATION": 0.06094800000073519
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.855265000000145,
+        1.8298600000002807,
+        1.7387969999999768
+      ]
+    ],
+    "savingMs": 0.4593079999999645
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

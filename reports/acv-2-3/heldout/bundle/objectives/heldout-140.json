@@ -1,0 +1,147 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 140,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "4d-scp"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-140",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "poly-sq",
+        "kind": "leaf",
+        "seed": 54007140,
+        "size": 2201
+      }
+    },
+    "objectiveId": "heldout-140",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "poly-sq|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "poly-sq",
+      "leafId": "heldout-140/0",
+      "mode": "exploit",
+      "size": 2201,
+      "transfer": {
+        "detail": "evidence for square-karatsuba64 reloaded from a previous process (cpu-node-v24.22.3-pid807761-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "square-karatsuba64",
+      "deliveredArm": "square-karatsuba64",
+      "deliveredMs": 33.22809199999983,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-140/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "STUB_ONLY",
+        "evidenceClass": "NONE",
+        "message": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "square-karatsuba64",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "4d-scp",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ddd917aad8cd7d066e4e59d35700588a12a53d6de3b8cf26c1681367c3ce3ca2",
+      "invalidated": [],
+      "leafId": "heldout-140/0",
+      "nonConverged": [],
+      "referenceHash": "ddd917aad8cd7d066e4e59d35700588a12a53d6de3b8cf26c1681367c3ce3ca2",
+      "repeatHashes": [
+        "ddd917aad8cd7d066e4e59d35700588a12a53d6de3b8cf26c1681367c3ce3ca2",
+        "ddd917aad8cd7d066e4e59d35700588a12a53d6de3b8cf26c1681367c3ce3ca2",
+        "ddd917aad8cd7d066e4e59d35700588a12a53d6de3b8cf26c1681367c3ce3ca2"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "square-karatsuba32": [
+          31.411593000000266,
+          34.38886199999979,
+          31.312177000000247
+        ],
+        "square-karatsuba64": [
+          32.17662199999995,
+          33.02126300000009,
+          32.26263199999994
+        ],
+        "square-schoolbook-baseline": [
+          51.05632000000014,
+          52.232422999999926,
+          51.47139100000004
+        ]
+      }
+    ],
+    "baselineMs": 51.47139100000004,
+    "engineCostMs": 34.52877199999966,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.07848799999965195,
+      "EXECUTION": 33.22809199999983,
+      "LEARNING": 0.042440000000169675,
+      "MEMORY": 0.09378100000003542,
+      "PLANNING_COORDINATION": 0.724620999999388,
+      "VERIFICATION": 0.36135000000058426
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        51.05632000000014,
+        52.232422999999926,
+        51.47139100000004
+      ]
+    ],
+    "savingMs": 16.942619000000377
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 10,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-010",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 54007010,
+        "size": 223
+      }
+    },
+    "objectiveId": "heldout-010",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-010/0",
+      "mode": "family-transfer",
+      "size": 223,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (4 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-ikj",
+      "deliveredArm": "gram-ikj",
+      "deliveredMs": 16.39310300000011,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-010/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "9b62e448e722b11909f038b6f525b22b0b3f23253a7d3fc0892041e9722b776c",
+      "invalidated": [],
+      "leafId": "heldout-010/0",
+      "nonConverged": [],
+      "referenceHash": "9b62e448e722b11909f038b6f525b22b0b3f23253a7d3fc0892041e9722b776c",
+      "repeatHashes": [
+        "9b62e448e722b11909f038b6f525b22b0b3f23253a7d3fc0892041e9722b776c",
+        "9b62e448e722b11909f038b6f525b22b0b3f23253a7d3fc0892041e9722b776c",
+        "9b62e448e722b11909f038b6f525b22b0b3f23253a7d3fc0892041e9722b776c"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          16.855779999999868,
+          17.405940999999984,
+          16.80905299999995
+        ],
+        "gram-ikj": [
+          16.414602999999943,
+          16.350314000000026,
+          16.79370199999994
+        ],
+        "gram-naive-baseline": [
+          15.896213999999873,
+          15.84572900000012,
+          15.880146999999852
+        ],
+        "gram-transpose": [
+          15.09764999999993,
+          14.97834499999999,
+          14.97237599999994
+        ]
+      }
+    ],
+    "baselineMs": 15.880146999999852,
+    "engineCostMs": 18.263017999999875,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.052502999999887834,
+      "EXECUTION": 16.39310300000011,
+      "LEARNING": 0,
+      "MEMORY": 0.06196300000010524,
+      "PLANNING_COORDINATION": 0.42122399999971094,
+      "VERIFICATION": 1.3342250000000604
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        15.896213999999873,
+        15.84572900000012,
+        15.880146999999852
+      ]
+    ],
+    "savingMs": -2.382871000000023
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
