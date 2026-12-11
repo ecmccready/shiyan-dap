@@ -32,7 +32,6 @@ import { TRC1G_EDITED_FILES, TRC1G_GUARD_EDITS, TRC1G_PATHS } from "../trc1g-ame
 import { TRC1H_EDITED_FILES, TRC1H_GUARD_EDITS, TRC1H_PATHS } from "../trc1h-amendment-paths"; // TRC-1 + ACVR-2 Amendment H guard
 import { TRC1I_EDITED_FILES, TRC1I_GUARD_EDITS, TRC1I_PATHS } from "../trc1i-amendment-paths"; // TRC-1 + ACVR-2 Amendment I guard
 import { TRC1PC_EDITED_FILES, TRC1PC_GUARD_EDITS, TRC1PC_PATHS } from "../trc1-protocol-clarification-paths"; // agent-runtime family guard: TRC-1 Protocol Clarification (after Amendment I)
-import { ACV1_EDITED_FILES, ACV1_GUARD_EDITS, ACV1_PATHS } from "../acv1-paths"; // ACV1 guard: Aethel Node v1.0 / ACV-1 (after the TRC-1 Protocol Clarification)
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -75,7 +74,7 @@ for (const rel of [...TRC1G_PATHS, ...TRC1G_EDITED_FILES, ...TRC1G_GUARD_EDITS])
 for (const rel of [...TRC1H_PATHS, ...TRC1H_EDITED_FILES, ...TRC1H_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment H files are checked by check:trc1-acvr2h
 for (const rel of [...TRC1I_PATHS, ...TRC1I_EDITED_FILES, ...TRC1I_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment I files are checked by check:trc1-acvr2i
 for (const rel of [...TRC1PC_PATHS, ...TRC1PC_EDITED_FILES, ...TRC1PC_GUARD_EDITS]) allowed.add(rel); // agent-runtime family guard: TRC-1 Protocol Clarification (after Amendment I) files, its additive edits and guard edits are checked by check:trc1-protocol-clarification
-for (const rel of [...ACV1_PATHS, ...ACV1_EDITED_FILES, ...ACV1_GUARD_EDITS]) allowed.add(rel); // ACV1 guard: Aethel Node v1.0 / ACV-1 files, its additive edits and guard edits are checked by check:acv1
+import { ACV1_EDITED_FILES, ACV1_GUARD_EDITS, ACV1_PATHS } from "../acv1-paths"; for (const rel of [...ACV1_PATHS, ...ACV1_EDITED_FILES, ...ACV1_GUARD_EDITS]) allowed.add(rel); // agent-runtime family guard: Aethel Node v1.0 / ACV-1 (after the TRC-1 Protocol Clarification) files, its additive edits and guard edits are checked by check:acv1
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from TRC-1's head stays inside the amendment files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1A_PATHS.includes(rel)));
