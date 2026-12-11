@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 97,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-097",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 115042488,
+            "size": 876
+          },
+          {
+            "distribution": "default",
+            "family": "gram",
+            "kind": "leaf",
+            "seed": 2690784780,
+            "size": 168
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline spmv + gram"
+      }
+    },
+    "objectiveId": "heldout-097",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "spmv|S|uniform",
+      "contextConverged": false,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-097/0",
+      "mode": "exploit",
+      "size": 876,
+      "transfer": null
+    },
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-097/1",
+      "mode": "exploit",
+      "size": 168,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.19325899999967078,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 6.746672999999646,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "194f77de0b5a5bffd522d5bcc9748636bc883d0284bf1d7d5e5c79e535eb6e67",
+      "invalidated": [],
+      "leafId": "heldout-097/0",
+      "nonConverged": [],
+      "referenceHash": "194f77de0b5a5bffd522d5bcc9748636bc883d0284bf1d7d5e5c79e535eb6e67",
+      "repeatHashes": [
+        "194f77de0b5a5bffd522d5bcc9748636bc883d0284bf1d7d5e5c79e535eb6e67",
+        "194f77de0b5a5bffd522d5bcc9748636bc883d0284bf1d7d5e5c79e535eb6e67",
+        "194f77de0b5a5bffd522d5bcc9748636bc883d0284bf1d7d5e5c79e535eb6e67"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "440e7c9244b11e6b0ebfca51be51e907ccc598d75ded7714f78ed0f42cebe8e2",
+      "invalidated": [],
+      "leafId": "heldout-097/1",
+      "nonConverged": [],
+      "referenceHash": "440e7c9244b11e6b0ebfca51be51e907ccc598d75ded7714f78ed0f42cebe8e2",
+      "repeatHashes": [
+        "440e7c9244b11e6b0ebfca51be51e907ccc598d75ded7714f78ed0f42cebe8e2",
+        "440e7c9244b11e6b0ebfca51be51e907ccc598d75ded7714f78ed0f42cebe8e2",
+        "440e7c9244b11e6b0ebfca51be51e907ccc598d75ded7714f78ed0f42cebe8e2"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "spmv-coo": [
+          0.05544499999996333,
+          0.06235500000002503,
+          0.05752299999949173
+        ],
+        "spmv-csr": [
+          0.10436099999969883,
+          0.09483000000000175,
+          0.08990699999958451
+        ],
+        "spmv-dense-reference": [
+          5.472085999999763,
+          6.24487500000032,
+          4.77587499999936
+        ]
+      },
+      {
+        "gram-blocked32": [
+          8.357853000001342,
+          8.277643999999782,
+          7.242018000000826
+        ],
+        "gram-ikj": [
+          6.874088000000484,
+          6.840362000000823,
+          6.828190000000177
+        ],
+        "gram-naive-baseline": [
+          7.178225999999995,
+          7.15002800000002,
+          7.115756000001056
+        ],
+        "gram-transpose": [
+          6.520630000000892,
+          6.819610000000466,
+          6.7110759999995935
+        ]
+      }
+    ],
+    "baselineMs": 12.622113999999783,
+    "engineCostMs": 9.857939999999871,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.10464499999761756,
+      "EXECUTION": 6.939931999999317,
+      "LEARNING": 0,
+      "MEMORY": 0.2510320000019419,
+      "PLANNING_COORDINATION": 1.0469580000026326,
+      "VERIFICATION": 1.5153729999983625
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        5.472085999999763,
+        6.24487500000032,
+        4.77587499999936
+      ],
+      [
+        7.178225999999995,
+        7.15002800000002,
+        7.115756000001056
+      ]
+    ],
+    "savingMs": 2.7641739999999118
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

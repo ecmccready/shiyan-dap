@@ -1,0 +1,473 @@
+/**
+ * ACV-2.1 — the autonomous computational decision engine. One domain-agnostic interface (characterize, decide, execute,
+ * verify, record) selects a strategy for every workload from measured costs, declared structural descriptors (each
+ * strategy's asymptotic work model, the family's size ladder, certificate and equivalence relation) and verified memory.
+ * It never reads a family identifier to make a decision and holds no per-family parameter: the same configuration
+ * drives every family, seen or unseen.
+ *
+ * Decision modes, in order of available evidence:
+ *   cache-reuse      an identical workload was solved and verified in this process: the cached output is re-certified on the
+ *                    current input and delivered without recomputation;
+ *   exploit          the context (family, size class, descriptor) holds verified full-scale evidence: deliver the strategy
+ *                    with the lowest predicted cost; a challenger is re-measured only through strategy competition
+ *                    (confidence bounds, headroom margin, exploration horizon) or regret control;
+ *   family-transfer  no evidence in this context but verified evidence elsewhere in the family (other size classes or
+ *                    probe scale): extrapolate each strategy's measured cost per unit of declared work;
+ *   cold-probe       no evidence in the family at all: run candidate strategies on a probe instance (same generator, size
+ *                    chosen so the reference costs `probeWorkFraction` of the full instance), check each against the
+ *                    reference output, extrapolate, deliver the predicted best. A cross-family strategy-trait prior (does
+ *                    the lowest declared work model usually win?) learned from other families narrows the probe set.
+ * Every delivered output is certified; a failed certificate, a non-converged iterative run or a failed reuse gate falls
+ * back to the reference strategy deterministically, and a wrong strategy is invalidated family-wide.
+ */
+import { CostPredictor } from "../aethel-v1/prediction";
+import { median } from "../aethel-v1/stats";
+import { sha256Hex, sha256Typed } from "../aethel-v1/sha256";
+import { simulateSystolic, type DispatchRefusal, type SubstrateId } from "../aethel-v1/compute-abstraction";
+import { ACV2_FAMILIES, armOf, contextOf, type ArmSpec, type FamilySpec, type Input, type LeafSpec, type Output, type RunInfo, type RunStatus } from "../acv2/families";
+import { CostLedger } from "../acv2/ledger";
+import { VerifiedMemory, type ObservationRecord } from "../acv2/memory";
+import { refuseUnavailable, VS_SIZE_LIMIT } from "../acv2/substrates";
+
+export type EngineConfig = {
+  readonly environment: string;
+  readonly probeWorkFraction: number;
+  readonly scoreWindow: number;
+  readonly convergeMinObservations: number;
+  readonly convergeMaxCv: number;
+  readonly convergeSeparation: number;
+  readonly transferTrustMin: number;
+  readonly transferTrustMinContexts: number;
+  readonly certificateSeed: number;
+  /** Headroom detection: minimum relative advantage a challenger must plausibly hold over the incumbent to justify exploring it. */
+  readonly headroomMin: number;
+  /** Strategy competition: timer/jitter noise floor (ms) and the run length below which it inflates the uncertainty. */
+  readonly noiseFloorMs: number;
+  readonly smallRunMs: number;
+  /** Relative uncertainty of a single observation, and the extra uncertainty of an extrapolated (probe-scale or other-context) estimate. */
+  readonly priorCv: number;
+  readonly extrapolationPenalty: number;
+  /** Extra uncertainty of an estimate transferred from full-scale evidence of another context at a comparable size. */
+  readonly transferPenalty: number;
+  /** A challenger last measured at a size this many times smaller than the current input counts as extrapolated. */
+  readonly scaleGrowthTrigger: number;
+  readonly confidenceZ: number;
+  /** Adaptive exploration horizon (expected future visits of a context), bounded. */
+  readonly horizonMin: number;
+  readonly horizonMax: number;
+  /** An estimate is never trusted to be more than 1/lcbFloor times too pessimistic. */
+  readonly lcbFloor: number;
+  /** Wider floor for estimates resting on runs shorter than smallRunMs (timer noise dominates). */
+  readonly lcbFloorSmallRun: number;
+};
+export type EconomicMode = "OPTIMIZE" | "REUSE" | "LEAVE_ALONE";
+export type EconomicDecision = {
+  readonly mode: EconomicMode;
+  /** Measured headroom 1 − best/reference on the current evidence (null when the reference has no estimate). */
+  readonly headroom: number | null;
+  readonly competition: { readonly arm: string; readonly reason: string; readonly lcbMs: number; readonly incumbentMs: number; readonly benefitMs: number; readonly costMs: number } | null;
+  readonly regretTrigger: { readonly observedMs: number; readonly ucbMs: number; readonly challenger: string } | null;
+};
+
+export type DecisionMode = "cache-reuse" | "exploit" | "family-transfer" | "cold-probe";
+export type TransferKind = "cross-family-trait-prior" | "family-size-transfer" | "cross-environment-reuse";
+export type ProbeResult = { readonly arm: string; readonly ms: number; readonly status: RunStatus; readonly equivalent: boolean; readonly accepted: boolean };
+export type PlannedLeaf = { readonly leafId: string; readonly path: readonly number[]; readonly spec: LeafSpec; readonly depth: number };
+
+export type LeafExecution = {
+  readonly leafId: string;
+  readonly family: string;
+  readonly domain: string;
+  readonly size: number;
+  readonly distribution: string;
+  readonly descriptor: string;
+  readonly context: string;
+  readonly mode: DecisionMode;
+  readonly contextConverged: boolean;
+  readonly transfer: { readonly kind: TransferKind; readonly detail: string } | null;
+  readonly probeSize: number | null;
+  readonly probes: readonly ProbeResult[];
+  readonly excluded: readonly { readonly arm: string; readonly reason: string }[];
+  readonly chosenArm: string;
+  readonly deliveredArm: string;
+  readonly deliveredHash: string;
+  readonly deliveredMs: number;
+  readonly deliveredStatus: RunStatus;
+  readonly iterations: number | null;
+  readonly residual: number | null;
+  readonly prematureStopsPrevented: number;
+  readonly nonConverged: readonly { readonly arm: string; readonly scale: "probe" | "full"; readonly status: RunStatus }[];
+  readonly reuseGate: { readonly arm: string; readonly equivalent: boolean } | null;
+  readonly fallback: { readonly reason: string; readonly from: string; readonly to: string } | null;
+  readonly invalidated: readonly string[];
+  readonly remeasured: { readonly arm: string; readonly ms: number; readonly accepted: boolean } | null;
+  readonly prediction: { readonly frozenMs: number; readonly refinedMs: number; readonly fired: boolean } | null;
+  readonly certificatePass: boolean;
+  readonly cacheHit: boolean;
+  readonly loadedEvidenceUsed: boolean;
+  readonly substrateRequested: SubstrateId;
+  readonly substrateExecuted: "cpu";
+  readonly refusal: DispatchRefusal | null;
+  readonly economic: EconomicDecision;
+  readonly virtualSilicon: { readonly cycles: number; readonly macs: number; readonly energyProxyUnits: number; readonly outputHash: string; readonly matchesCpu: boolean; readonly repeatHash: string } | null;
+};
+
+export type Candidate = { readonly arm: ArmSpec; readonly predictedMs: number; readonly own: boolean };
+type Bounds = { readonly lcb: number; readonly ucb: number; readonly n: number };
+
+export class Acv21Engine {
+  private visits = new Map<string, number>();
+  private processVerified = new Set<string>();
+  private cache = new Map<string, { output: Output; hash: string; arm: string }>();
+
+  constructor(readonly memory: VerifiedMemory, readonly ledger: CostLedger, readonly predictor: CostPredictor, readonly config: EngineConfig) {}
+
+  private family(spec: LeafSpec): FamilySpec {
+    return ACV2_FAMILIES[spec.family];
+  }
+  private run(arm: ArmSpec, input: Input, category: "EXECUTION" | "LEARNING", label: string): { info: RunInfo; ms: number } {
+    const t0 = this.ledger.now();
+    const info = arm.run(input, { clock: () => this.ledger.now(), earlyStop: true });
+    const total = this.ledger.now() - t0;
+    this.ledger.charge(category, `${label} ${arm.id}`, Math.max(0, total - info.checkMs));
+    if (info.checkMs > 0) this.ledger.charge("CONVERGENCE_CHECK", `residual checks ${arm.id}`, info.checkMs);
+    return { info, ms: total };
+  }
+  private accepted(arm: ArmSpec, info: RunInfo): boolean {
+    return !arm.iterative || info.status === "converged";
+  }
+  private score(obs: readonly ObservationRecord[], work: number): number {
+    return median(obs.slice(-this.config.scoreWindow).map((o) => o.msPerWork)) * work;
+  }
+  /** Generic probe size: the smallest snapped size whose reference work is at least probeWorkFraction of the full size. */
+  probeSizeFor(f: FamilySpec, size: number): number {
+    const ref = armOf(f.id, f.referenceArm) as ArmSpec;
+    const target = ref.work(size) * this.config.probeWorkFraction;
+    let lo = f.minSize, hi = size;
+    while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (ref.work(mid) >= target) hi = mid; else lo = mid + 1; }
+    return f.snap(lo);
+  }
+  /** Cross-family strategy-trait prior: share of contexts (other families) where the lowest declared work model won. */
+  traitPrior(excludeFamily: string): { trust: number; contexts: number } {
+    let agree = 0, total = 0;
+    for (const ctx of this.memory.contexts()) {
+      const famId = ctx.split("|")[0];
+      if (famId === excludeFamily) continue;
+      const f = ACV2_FAMILIES[famId as LeafSpec["family"]];
+      if (!f) continue;
+      const arms = this.memory.armsWithEvidence(ctx).map((a) => armOf(f.id, a)).filter((a): a is ArmSpec => a !== null && !a.unsafe);
+      if (arms.length < 2) continue;
+      const sizes = arms.flatMap((a) => this.memory.observations(ctx, a.id).map((o) => o.size));
+      const n = median(sizes);
+      const best = arms.map((a) => ({ a, s: this.score(this.memory.observations(ctx, a.id), a.work(n)) })).sort((p, q) => p.s - q.s)[0].a;
+      const minWork = Math.min(...f.arms.map((a) => a.work(n)));
+      total += 1;
+      if (best.work(n) <= minWork * 1.01) agree += 1;
+    }
+    return { trust: total ? agree / total : 0, contexts: total };
+  }
+  /** Context convergence: enough low-variance evidence on the best strategy and every rival either separated or measured. */
+  converged(context: string, cands: readonly Candidate[]): boolean {
+    if (cands.length === 0) return false;
+    const best = cands[0];
+    const obs = this.memory.observations(context, best.arm.id).slice(-this.config.scoreWindow);
+    if (obs.length < this.config.convergeMinObservations) return false;
+    const r = obs.map((o) => o.msPerWork), m = r.reduce((s, x) => s + x, 0) / r.length;
+    const cv = Math.sqrt(r.reduce((s, x) => s + (x - m) * (x - m), 0) / Math.max(1, r.length - 1)) / m;
+    if (!(cv <= this.config.convergeMaxCv)) return false;
+    return cands.slice(1).every((c) => c.predictedMs >= this.config.convergeSeparation * best.predictedMs || this.memory.observations(context, c.arm.id).length >= this.config.convergeMinObservations);
+  }
+  /** Pure recommendation from memory (no timing): the strategy exploit mode would deliver for a context at a size. */
+  recommend(spec: LeafSpec, context: string): string | null {
+    const c = this.ownCandidates(this.family(spec), spec, context);
+    return c.length ? c[0].arm.id : null;
+  }
+  /** Recommendation for every context with full-scale evidence (at the median observed size), from memory only. */
+  recommendAll(): Record<string, string | null> {
+    const out: Record<string, string | null> = {};
+    for (const ctx of this.memory.contexts()) {
+      const famId = ctx.split("|")[0] as LeafSpec["family"];
+      const f = ACV2_FAMILIES[famId];
+      if (!f) continue;
+      const sizes = this.memory.armsWithEvidence(ctx).flatMap((a) => this.memory.observations(ctx, a).map((o) => o.size));
+      const size = sizes.length ? median(sizes) : f.minSize;
+      out[ctx] = this.recommend({ family: famId, size, seed: 0, distribution: ctx.split("|")[2] }, ctx);
+    }
+    return out;
+  }
+  private ownCandidates(f: FamilySpec, spec: LeafSpec, context: string): Candidate[] {
+    return this.memory.armsWithEvidence(context)
+      .map((id) => armOf(f.id, id)).filter((a): a is ArmSpec => a !== null && !this.memory.isInvalidated(f.id, a.id))
+      .map((a) => ({ arm: a, predictedMs: this.score(this.memory.observations(context, a.id), a.work(spec.size)), own: true }))
+      .sort((p, q) => p.predictedMs - q.predictedMs || (p.arm.id < q.arm.id ? -1 : 1));
+  }
+  private familyCandidates(f: FamilySpec, spec: LeafSpec, descriptor: string, context: string): Candidate[] {
+    const own = new Map(this.ownCandidates(f, spec, context).map((c) => [c.arm.id, c] as const));
+    const out: Candidate[] = [];
+    for (const a of f.arms) {
+      if (this.memory.isInvalidated(f.id, a.id)) continue;
+      const mine = own.get(a.id);
+      if (mine) { out.push(mine); continue; }
+      const fo = this.memory.familyObservations(f.id, descriptor, a.id);
+      if (!fo.length) continue;
+      const near = [...fo].sort((p, q) => Math.abs(Math.log(p.size / spec.size)) - Math.abs(Math.log(q.size / spec.size))).slice(0, this.config.scoreWindow);
+      out.push({ arm: a, predictedMs: median(near.map((o) => o.msPerWork)) * a.work(spec.size), own: false });
+    }
+    return out.sort((p, q) => p.predictedMs - q.predictedMs || (p.arm.id < q.arm.id ? -1 : 1));
+  }
+  /** Confidence bounds on a candidate's cost: sample spread (or a single-observation prior), the timer noise floor on short
+   * runs, and an extrapolation penalty for estimates taken from probe scale, other contexts or much smaller inputs. */
+  bounds(context: string, spec: LeafSpec, c: Candidate): Bounds {
+    const C = this.config;
+    const obs = c.own ? this.memory.observations(context, c.arm.id).slice(-C.scoreWindow) : [];
+    const n = obs.length;
+    let cv = C.priorCv;
+    if (n >= 2) { const r = obs.map((o) => o.msPerWork), m = r.reduce((x, y) => x + y, 0) / n; cv = Math.max(0.02, Math.sqrt(r.reduce((x, y) => x + (y - m) * (y - m), 0) / (n - 1)) / m); }
+    let sig = cv / Math.sqrt(Math.max(1, n));
+    let srcMs = Number.POSITIVE_INFINITY;
+    if (!c.own) {
+      // Extrapolated from other contexts of the family: full-scale evidence at a comparable size is a weaker extrapolation than probe scale.
+      const fo = this.memory.familyObservations(spec.family, context.slice(context.lastIndexOf("|") + 1), c.arm.id);
+      const comparable = fo.some((o) => o.scale === "full" && o.size * C.scaleGrowthTrigger > spec.size && spec.size * C.scaleGrowthTrigger > o.size);
+      sig += comparable ? C.transferPenalty : C.extrapolationPenalty;
+      if (fo.length) srcMs = Math.min(...fo.map((o) => o.measuredMs));
+    } else if (Math.max(...obs.map((o) => o.size)) * C.scaleGrowthTrigger <= spec.size) sig += C.extrapolationPenalty;
+    // Timer noise applies to the run the estimate rests on (an extrapolated estimate rests on its short source runs).
+    const t = n ? median(obs.map((o) => o.measuredMs)) : Math.min(c.predictedMs, srcMs);
+    const small = t < C.smallRunMs;
+    if (small) sig += C.noiseFloorMs / Math.max(t, 1e-3);
+    return { lcb: c.predictedMs * Math.max(small ? C.lcbFloorSmallRun : C.lcbFloor, 1 - C.confidenceZ * sig), ucb: c.predictedMs * (1 + C.confidenceZ * sig), n };
+  }
+  /** Adaptive exploration: the challenger worth one full-scale measurement now, or null when exploring cannot pay back. */
+  competitor(context: string, spec: LeafSpec, inc: Candidate, pool: readonly Candidate[], visit: number): { arm: ArmSpec; info: NonNullable<EconomicDecision["competition"]> } | null {
+    const C = this.config, H = Math.min(C.horizonMax, Math.max(C.horizonMin, visit));
+    let best: { arm: ArmSpec; info: NonNullable<EconomicDecision["competition"]>; net: number } | null = null;
+    for (const c of pool) {
+      if (c.arm.id === inc.arm.id || c.arm.unsafe || this.memory.isInvalidated(spec.family, c.arm.id)) continue;
+      const b = this.bounds(context, spec, c);
+      if (b.n >= C.convergeMinObservations) continue;
+      if (b.lcb > inc.predictedMs * (1 - C.headroomMin)) continue;
+      const benefit = (inc.predictedMs - b.lcb) * H, cost = c.predictedMs;
+      if (benefit <= cost) continue;
+      const reason = !c.own ? "extrapolated estimate (probe scale or other context)" : b.n < 2 ? "single noisy observation" : "measured at a much smaller input";
+      if (!best || benefit - cost > best.net) best = { arm: c.arm, net: benefit - cost, info: { arm: c.arm.id, reason, lcbMs: b.lcb, incumbentMs: inc.predictedMs, benefitMs: benefit, costMs: cost } };
+    }
+    return best ? { arm: best.arm, info: best.info } : null;
+  }
+  private record(spec: LeafSpec, context: string, arm: ArmSpec, ms: number, scale: "full" | "probe", outputHash: string, verified: "certificate" | "equivalence", objectiveId: string): void {
+    const work = arm.work(spec.size);
+    this.memory.append({ type: "observation", context, family: spec.family, arm: arm.id, size: spec.size, work, measuredMs: ms, msPerWork: ms / work, scale, outputHash, verified, environment: this.config.environment, objectiveId });
+    if (scale === "full") {
+      const key = `${context}|${arm.id}`;
+      if (!this.predictor.hasModel(key)) this.predictor.freeze(key, ms / work); else this.predictor.observe(key, work, ms);
+    }
+  }
+  private invalidate(spec: LeafSpec, context: string, arm: string, reason: string, objectiveId: string, list: string[]): void {
+    this.ledger.time("MEMORY", "record invalidation", () => this.memory.append({ type: "invalidation", context, family: spec.family, arm, reason, objectiveId }));
+    list.push(arm);
+  }
+
+  executeLeaf(leaf: PlannedLeaf, input: Input, opts: { readonly objectiveId: string; readonly requested: SubstrateId; readonly decoy: boolean }): { execution: LeafExecution; output: Output } {
+    const spec = leaf.spec, f = this.family(spec), L = this.ledger, oid = opts.objectiveId;
+    const ref = armOf(f.id, f.referenceArm) as ArmSpec;
+    const descriptor = f.inspectsInput ? L.time("PLANNING_COORDINATION", "characterize (inspect input)", () => f.descriptor(spec, input)) : f.descriptor(spec, input);
+    const context = contextOf(spec, descriptor);
+    const certify = (out: Output) => L.time("VERIFICATION", "certificate", () => f.certificate(input, out, this.config.certificateSeed));
+    const refusal = opts.requested === "cpu" || opts.requested === "virtual-silicon" ? null : L.time("PLANNING_COORDINATION", "substrate dispatch refusal", () => refuseUnavailable(opts.requested));
+    const excluded: { arm: string; reason: string }[] = [], invalidated: string[] = [], probes: ProbeResult[] = [], nonConverged: LeafExecution["nonConverged"][number][] = [];
+    let transfer: LeafExecution["transfer"] = null, probeSize: number | null = null, reuseGate: LeafExecution["reuseGate"] = null, remeasured: LeafExecution["remeasured"] = null;
+    let prediction: LeafExecution["prediction"] = null, fallback: LeafExecution["fallback"] = null, loadedEvidenceUsed = false, contextConverged = false;
+    const fingerprint = sha256Hex(`${spec.family}|${spec.size}|${spec.seed}|${spec.distribution}`);
+
+    // Cache reuse: re-certify the cached output against the current input before delivering it.
+    const hit = L.time("PLANNING_COORDINATION", "cache lookup", () => this.cache.get(fingerprint));
+    if (hit && certify(hit.output)) {
+      const execution = this.finish({ economic: { mode: "REUSE", headroom: null, competition: null, regretTrigger: null }, leaf, f, descriptor, context, mode: "cache-reuse", contextConverged: true, transfer, probeSize, probes, excluded, chosenArm: hit.arm, deliveredArm: hit.arm, output: hit.output, deliveredMs: 0, info: null, nonConverged, reuseGate, fallback, invalidated, remeasured, prediction, certificatePass: true, cacheHit: true, loadedEvidenceUsed, refusal, requested: opts.requested, input });
+      return { execution, output: hit.output };
+    }
+
+    // Decide.
+    const visit = (this.visits.get(context) ?? 0) + 1;
+    this.visits.set(context, visit);
+    let mode: DecisionMode;
+    let cands: Candidate[] = L.time("PLANNING_COORDINATION", "select strategy", () => this.ownCandidates(f, spec, context));
+    let remeasureArm: ArmSpec | null = null;
+    let pool: Candidate[] = [];
+    let competition: EconomicDecision["competition"] = null, regretTrigger: EconomicDecision["regretTrigger"] = null;
+    if (cands.length > 0) {
+      mode = "exploit";
+      const all = L.time("PLANNING_COORDINATION", "select strategy", () => this.familyCandidates(f, spec, descriptor, context));
+      contextConverged = L.time("CONVERGENCE_CHECK", "context convergence test", () => this.converged(context, all));
+      pool = all;
+      loadedEvidenceUsed = this.memory.loadedInWindow(context, cands[0].arm.id, this.config.scoreWindow);
+      if (this.memory.isLoadedOnly(context, cands[0].arm.id)) transfer = { kind: "cross-environment-reuse", detail: `evidence for ${cands[0].arm.id} reloaded from a previous process (${this.config.environment})` };
+      const p = this.predictor.predict(`${context}|${cands[0].arm.id}`, cands[0].arm.work(spec.size));
+      if (p) prediction = { frozenMs: p.frozenMs, refinedMs: p.refinedMs, fired: p.fired };
+    } else if (this.memory.hasFamilyEvidence(f.id) && (cands = this.familyCandidates(f, spec, descriptor, context)).length > 0) {
+      mode = "family-transfer";
+      transfer = { kind: "family-size-transfer", detail: `measured cost per unit of declared work extrapolated from other contexts of the family (${cands.length} strategies)` };
+    } else {
+      mode = "cold-probe";
+      const prior = L.time("PLANNING_COORDINATION", "cross-family trait prior", () => this.traitPrior(f.id));
+      const n0 = spec.size;
+      const minWork = Math.min(...f.arms.map((a) => a.work(n0)));
+      const useTrait = prior.contexts >= this.config.transferTrustMinContexts && prior.trust >= this.config.transferTrustMin;
+      const set = f.arms.filter((a) => a.reference || !useTrait || a.work(n0) <= minWork * 1.01);
+      if (opts.decoy) set.push(f.unsafeArm);
+      if (useTrait) transfer = { kind: "cross-family-trait-prior", detail: `lowest declared work won in ${Math.round(prior.trust * prior.contexts)} of ${prior.contexts} contexts of other families; probing ${set.length} of ${f.arms.length + (opts.decoy ? 1 : 0)} strategies` };
+      probeSize = this.probeSizeFor(f, spec.size);
+      const pspec: LeafSpec = { ...spec, size: probeSize };
+      const pinput = L.time("LEARNING", "generate probe instance", () => f.generate(pspec));
+      const refRun = this.run(ref, pinput, "LEARNING", "probe");
+      const refOut = refRun.info.output;
+      const measured: { arm: ArmSpec; ms: number }[] = [{ arm: ref, ms: refRun.ms }];
+      probes.push({ arm: ref.id, ms: refRun.ms, status: refRun.info.status, equivalent: true, accepted: true });
+      L.time("MEMORY", "record probe", () => this.record(pspec, contextOf(pspec, descriptor), ref, refRun.ms, "probe", sha256Typed(refOut), "equivalence", oid));
+      for (const a of set) {
+        if (a.reference) continue;
+        const r = this.run(a, pinput, "LEARNING", "probe");
+        const eq = L.time("VERIFICATION", "probe equivalence vs reference", () => f.equivalent(r.info.output, refOut));
+        const ok = this.accepted(a, r.info);
+        probes.push({ arm: a.id, ms: r.ms, status: r.info.status, equivalent: eq, accepted: ok && eq });
+        if (!ok) { nonConverged.push({ arm: a.id, scale: "probe", status: r.info.status }); excluded.push({ arm: a.id, reason: `did not converge at probe scale (${r.info.status})` }); continue; }
+        if (!eq) { excluded.push({ arm: a.id, reason: "output differs from the reference at probe scale" }); this.invalidate(spec, context, a.id, "probe output differs from the reference strategy", oid, invalidated); continue; }
+        measured.push({ arm: a, ms: r.ms });
+        L.time("MEMORY", "record probe", () => this.record(pspec, contextOf(pspec, descriptor), a, r.ms, "probe", sha256Typed(r.info.output), "equivalence", oid));
+        this.processVerified.add(`${f.id}|${a.id}`);
+      }
+      cands = measured.map((m) => ({ arm: m.arm, predictedMs: (m.ms / m.arm.work(probeSize as number)) * m.arm.work(spec.size), own: false })).sort((p, q) => p.predictedMs - q.predictedMs || (p.arm.id < q.arm.id ? -1 : 1));
+    }
+
+    // Strategy competition and adaptive exploration (noise- and scale-aware): a challenger is re-measured at full scale only
+    // when its lower confidence bound beats the incumbent by the headroom margin and the expected benefit over the
+    // exploration horizon exceeds the measured cost of one run. Low-headroom contexts therefore stop probing.
+    if (mode !== "exploit") pool = cands;
+    if (cands.length > 0) {
+      const inc = cands[0];
+      const pick = L.time("CONVERGENCE_CHECK", "strategy competition", () => this.competitor(context, spec, inc, pool, visit));
+      if (pick) { remeasureArm = pick.arm; competition = pick.info; }
+      if (mode === "exploit" && !contextConverged && !pick && this.memory.observations(context, inc.arm.id).length >= this.config.convergeMinObservations) contextConverged = true;
+    }
+
+    // Correctness-gated reuse: a strategy not yet verified in this process must match the reference on a minimal instance.
+    let chosen = cands[0].arm;
+    while (!chosen.reference && !this.processVerified.has(`${f.id}|${chosen.id}`)) {
+      const tspec: LeafSpec = { ...spec, size: f.snap(f.minSize) };
+      const tin = L.time("LEARNING", "generate reuse-gate instance", () => f.generate(tspec));
+      const a = this.run(chosen, tin, "LEARNING", "reuse gate");
+      const b = this.run(ref, tin, "LEARNING", "reuse gate");
+      const conv = this.accepted(chosen, a.info);
+      const eq = conv && L.time("VERIFICATION", "reuse gate equivalence", () => f.equivalent(a.info.output, b.info.output));
+      reuseGate = { arm: chosen.id, equivalent: eq };
+      if (eq) { this.processVerified.add(`${f.id}|${chosen.id}`); break; }
+      if (conv) this.invalidate(spec, context, chosen.id, "reuse gate: output differs from the reference strategy", oid, invalidated);
+      else { nonConverged.push({ arm: chosen.id, scale: "probe", status: a.info.status }); excluded.push({ arm: chosen.id, reason: `did not converge on the reuse-gate instance (${a.info.status})` }); }
+      fallback = { reason: conv ? "reuse gate failed: output differs from the reference" : "reuse gate: strategy did not converge", from: chosen.id, to: "next verified strategy" };
+      const id = chosen.id;
+      cands = cands.filter((c) => c.arm.id !== id);
+      chosen = cands.length ? cands[0].arm : ref;
+    }
+    const chosenArm = cands.length ? cands[0].arm.id : ref.id;
+
+    // Execute, verify, fall back.
+    let exec = this.run(chosen, input, "EXECUTION", "deliver");
+    let deliveredArm = chosen.id, certificatePass = false;
+    if (!this.accepted(chosen, exec.info)) {
+      nonConverged.push({ arm: chosen.id, scale: "full", status: exec.info.status });
+      const wasted = exec.ms;
+      fallback = { reason: `iterative strategy did not converge (${exec.info.status}); computation continued with the reference strategy`, from: chosen.id, to: ref.id };
+      exec = this.run(ref, input, "EXECUTION", "fallback");
+      deliveredArm = ref.id;
+      // Effective cost of choosing the non-converging strategy here (its wasted run plus the fallback), so it is not chosen again blindly.
+      L.time("MEMORY", "record effective cost", () => this.record(spec, context, chosen, wasted + exec.ms, "full", sha256Typed(exec.info.output), "certificate", oid));
+    }
+    certificatePass = certify(exec.info.output);
+    if (!certificatePass && deliveredArm !== ref.id) {
+      this.invalidate(spec, context, deliveredArm, "certificate failed on a delivered output", oid, invalidated);
+      fallback = { reason: "certificate failed", from: deliveredArm, to: ref.id };
+      exec = this.run(ref, input, "EXECUTION", "fallback");
+      deliveredArm = ref.id;
+      certificatePass = certify(exec.info.output);
+    }
+    const out = exec.info.output, deliveredHash = L.time("VERIFICATION", "output hash", () => sha256Typed(out));
+    if (certificatePass) {
+      this.processVerified.add(`${f.id}|${deliveredArm}`);
+      const darm = armOf(f.id, deliveredArm) as ArmSpec;
+      if (!fallback || deliveredArm === chosen.id) L.time("MEMORY", "record experience", () => this.record(spec, context, darm, exec.ms, "full", deliveredHash, "certificate", oid));
+      else if (fallback && deliveredArm === ref.id && !this.memory.observations(context, ref.id).length) L.time("MEMORY", "record experience", () => this.record(spec, context, ref, exec.ms, "full", deliveredHash, "certificate", oid));
+      L.time("MEMORY", "cache store", () => this.cache.set(fingerprint, { output: out, hash: deliveredHash, arm: deliveredArm }));
+    }
+
+    // Regret control: the incumbent ran slower than its upper confidence bound; a challenger predicted to beat the observed
+    // time by the headroom margin is re-evaluated now, so a persistently inferior selection is corrected on evidence.
+    if (!remeasureArm && !fallback && deliveredArm === chosen.id && cands.length > 0 && cands[0].arm.id === chosen.id) {
+      const inc = cands[0];
+      const trig = L.time("CONVERGENCE_CHECK", "regret control", () => {
+        const b = this.bounds(context, spec, inc);
+        if (!(exec.ms > b.ucb)) return null;
+        const c = pool.find((x) => x.arm.id !== inc.arm.id && !x.arm.unsafe && !this.memory.isInvalidated(f.id, x.arm.id) && x.predictedMs < exec.ms * (1 - this.config.headroomMin) && this.bounds(context, spec, x).n < 2);
+        return c ? { arm: c.arm, info: { observedMs: exec.ms, ucbMs: b.ucb, challenger: c.arm.id } } : null;
+      });
+      if (trig) { remeasureArm = trig.arm; regretTrigger = trig.info; }
+    }
+    // Re-measurement of the runner-up (learning, not delivered).
+    if (remeasureArm && remeasureArm.id !== deliveredArm && !this.memory.isInvalidated(f.id, remeasureArm.id)) {
+      const r = this.run(remeasureArm, input, "LEARNING", "re-measure");
+      const ok = this.accepted(remeasureArm, r.info) && L.time("VERIFICATION", "re-measure certificate", () => f.certificate(input, r.info.output, this.config.certificateSeed));
+      remeasured = { arm: remeasureArm.id, ms: r.ms, accepted: ok };
+      const ra = remeasureArm;
+      if (ok) L.time("MEMORY", "record re-measure", () => this.record(spec, context, ra, r.ms, "full", sha256Typed(r.info.output), "certificate", oid));
+      else if (!this.accepted(ra, r.info)) nonConverged.push({ arm: ra.id, scale: "full", status: r.info.status });
+    }
+    const refC = pool.find((c) => c.arm.reference), bestC = pool.find((c) => !c.arm.unsafe);
+    const headroom = refC && bestC && refC.predictedMs > 0 ? 1 - bestC.predictedMs / refC.predictedMs : null;
+    const explored = mode !== "exploit" || remeasured !== null || reuseGate !== null || fallback !== null;
+    const economic: EconomicDecision = { mode: explored ? "OPTIMIZE" : deliveredArm === ref.id ? "LEAVE_ALONE" : "REUSE", headroom, competition, regretTrigger };
+    const execution = this.finish({ economic, leaf, f, descriptor, context, mode, contextConverged, transfer, probeSize, probes, excluded, chosenArm, deliveredArm, output: out, deliveredMs: exec.ms, info: exec.info, nonConverged, reuseGate, fallback, invalidated, remeasured, prediction, certificatePass, cacheHit: false, loadedEvidenceUsed, refusal, requested: opts.requested, input, deliveredHash });
+    return { execution, output: out };
+  }
+
+  private finish(a: {
+    economic: EconomicDecision;
+    leaf: PlannedLeaf; f: FamilySpec; descriptor: string; context: string; mode: DecisionMode; contextConverged: boolean; transfer: LeafExecution["transfer"]; probeSize: number | null;
+    probes: readonly ProbeResult[]; excluded: LeafExecution["excluded"]; chosenArm: string; deliveredArm: string; output: Output; deliveredMs: number; info: RunInfo | null;
+    nonConverged: LeafExecution["nonConverged"]; reuseGate: LeafExecution["reuseGate"]; fallback: LeafExecution["fallback"]; invalidated: readonly string[]; remeasured: LeafExecution["remeasured"];
+    prediction: LeafExecution["prediction"]; certificatePass: boolean; cacheHit: boolean; loadedEvidenceUsed: boolean; refusal: DispatchRefusal | null; requested: SubstrateId; input: Input; deliveredHash?: string;
+  }): LeafExecution {
+    const L = this.ledger, spec = a.leaf.spec;
+    let vs: LeafExecution["virtualSilicon"] = null;
+    if (a.requested === "virtual-silicon" && a.input.kind === "v1" && (a.input.data.kind === "matrix-pair" || a.input.data.kind === "matrix") && a.input.data.n <= VS_SIZE_LIMIT) {
+      const d = a.input.data;
+      const sim = () => {
+        if (d.kind === "matrix-pair") return simulateSystolic(d.n, d.a, d.b);
+        const n = d.n, t = new Int32Array(n * n);
+        if (d.kind === "matrix") for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) t[j * n + i] = d.a[i * n + j];
+        return simulateSystolic(n, t, d.kind === "matrix" ? d.a : t);
+      };
+      const s1 = L.time("LEARNING", "virtual-silicon characterization (software simulation)", sim);
+      const s2 = L.time("LEARNING", "virtual-silicon repeat (determinism)", sim);
+      const h1 = L.time("VERIFICATION", "virtual-silicon vs cpu", () => sha256Typed(s1.output)), h2 = L.time("VERIFICATION", "virtual-silicon vs cpu", () => sha256Typed(s2.output));
+      vs = { cycles: s1.report.cycles, macs: s1.report.macs, energyProxyUnits: s1.report.energyProxyUnits, outputHash: h1, matchesCpu: h1 === (a.deliveredHash ?? sha256Typed(a.output)), repeatHash: h2 };
+    }
+    return {
+      leafId: a.leaf.leafId, family: a.f.id, domain: a.f.domain, size: spec.size, distribution: spec.distribution, descriptor: a.descriptor, context: a.context, mode: a.mode,
+      contextConverged: a.contextConverged, transfer: a.transfer, probeSize: a.probeSize, probes: a.probes, excluded: a.excluded, chosenArm: a.chosenArm, deliveredArm: a.deliveredArm,
+      deliveredHash: a.deliveredHash ?? L.time("VERIFICATION", "output hash", () => sha256Typed(a.output)), deliveredMs: a.deliveredMs, deliveredStatus: a.info ? a.info.status : "complete",
+      iterations: a.info ? a.info.iterations : null, residual: a.info ? a.info.residual : null, prematureStopsPrevented: a.info ? a.info.prematureStopsPrevented : 0,
+      nonConverged: a.nonConverged, reuseGate: a.reuseGate, economic: a.economic, fallback: a.fallback, invalidated: a.invalidated, remeasured: a.remeasured, prediction: a.prediction,
+      certificatePass: a.certificatePass, cacheHit: a.cacheHit, loadedEvidenceUsed: a.loadedEvidenceUsed, substrateRequested: a.requested, substrateExecuted: "cpu", refusal: a.refusal, virtualSilicon: vs,
+    };
+  }
+}
+
+/** Rebuild the cost predictor from verified memory after a restart (frozen rate = first full observation; later ones are residuals). */
+export function predictorFromMemory(memory: VerifiedMemory): CostPredictor {
+  const p = new CostPredictor();
+  for (const e of memory.all()) {
+    const r = e.record;
+    if (r.type !== "observation" || r.scale !== "full") continue;
+    const key = `${r.context}|${r.arm}`;
+    if (!p.hasModel(key)) p.freeze(key, r.msPerWork); else p.observe(key, r.work, r.measuredMs);
+  }
+  return p;
+}

@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 85,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-085",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "general",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 52007085,
+        "size": 216
+      }
+    },
+    "objectiveId": "heldout-085",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|M|non-dominant-nonsymmetric",
+      "contextConverged": false,
+      "descriptor": "non-dominant-nonsymmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-085/0",
+      "mode": "family-transfer",
+      "size": 216,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (1 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "direct-lu-reference",
+      "deliveredArm": "direct-lu-reference",
+      "deliveredMs": 4.500193000001673,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-085/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "eda279353d2d3309be7696716a40aedea5b5aa83ca388734cff52b6c1405bcd3",
+      "invalidated": [],
+      "leafId": "heldout-085/0",
+      "nonConverged": [],
+      "referenceHash": "eda279353d2d3309be7696716a40aedea5b5aa83ca388734cff52b6c1405bcd3",
+      "repeatHashes": [
+        "eda279353d2d3309be7696716a40aedea5b5aa83ca388734cff52b6c1405bcd3",
+        "eda279353d2d3309be7696716a40aedea5b5aa83ca388734cff52b6c1405bcd3",
+        "eda279353d2d3309be7696716a40aedea5b5aa83ca388734cff52b6c1405bcd3"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          5.637434000000212,
+          5.626836000001276,
+          5.620023000001311
+        ],
+        "direct-lu-reference": [
+          4.518212999999378,
+          4.435079999999289,
+          4.44264800000019
+        ],
+        "gauss-seidel": [
+          5.106106000001091,
+          5.095131000000038,
+          5.094617000000653
+        ],
+        "jacobi": [
+          5.105899000000136,
+          5.096126000000368,
+          5.099495000000388
+        ]
+      }
+    ],
+    "baselineMs": 4.44264800000019,
+    "engineCostMs": 5.433296000001064,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.025691999999253312,
+      "EXECUTION": 4.500193000001673,
+      "LEARNING": 0,
+      "MEMORY": 0.05317100000138453,
+      "PLANNING_COORDINATION": 0.7770390000005136,
+      "VERIFICATION": 0.07720099999824015
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        4.518212999999378,
+        4.435079999999289,
+        4.44264800000019
+      ]
+    ],
+    "savingMs": -0.9906480000008742
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

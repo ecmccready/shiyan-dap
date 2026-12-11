@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 157,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-157",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "default",
+            "family": "gram",
+            "kind": "leaf",
+            "seed": 1991770436,
+            "size": 195
+          },
+          {
+            "distribution": "banded",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 3260942434,
+            "size": 1299
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline gram + spmv"
+      }
+    },
+    "objectiveId": "heldout-157",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-157/0",
+      "mode": "exploit",
+      "size": 195,
+      "transfer": null
+    },
+    {
+      "context": "spmv|M|banded",
+      "contextConverged": true,
+      "descriptor": "banded",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-157/1",
+      "mode": "exploit",
+      "size": 1299,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 9.93393500000002,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-157/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.10641900000064197,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-157/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "575ef92a2a3178207393c2b7d803b5a4c30ed478ed9deb1e1eb9473f7857bfef",
+      "invalidated": [],
+      "leafId": "heldout-157/0",
+      "nonConverged": [],
+      "referenceHash": "575ef92a2a3178207393c2b7d803b5a4c30ed478ed9deb1e1eb9473f7857bfef",
+      "repeatHashes": [
+        "575ef92a2a3178207393c2b7d803b5a4c30ed478ed9deb1e1eb9473f7857bfef",
+        "575ef92a2a3178207393c2b7d803b5a4c30ed478ed9deb1e1eb9473f7857bfef",
+        "575ef92a2a3178207393c2b7d803b5a4c30ed478ed9deb1e1eb9473f7857bfef"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "b7d75194a143060eb154f73cec897b49af14f438019d4651a9a9c988a62a6994",
+      "invalidated": [],
+      "leafId": "heldout-157/1",
+      "nonConverged": [],
+      "referenceHash": "b7d75194a143060eb154f73cec897b49af14f438019d4651a9a9c988a62a6994",
+      "repeatHashes": [
+        "b7d75194a143060eb154f73cec897b49af14f438019d4651a9a9c988a62a6994",
+        "b7d75194a143060eb154f73cec897b49af14f438019d4651a9a9c988a62a6994",
+        "b7d75194a143060eb154f73cec897b49af14f438019d4651a9a9c988a62a6994"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          11.164295999999922,
+          11.182819999999992,
+          11.187098999999762
+        ],
+        "gram-ikj": [
+          11.067691999999624,
+          10.39167499999985,
+          10.289502999999968
+        ],
+        "gram-naive-baseline": [
+          10.432979999999588,
+          10.509573000000273,
+          10.39176100000077
+        ],
+        "gram-transpose": [
+          9.898012999999992,
+          9.867691999999806,
+          9.86472700000013
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.08652900000015507,
+          0.09263999999984662,
+          0.09042200000021694
+        ],
+        "spmv-csr": [
+          0.15027199999985896,
+          0.136066000000028,
+          0.1376460000001316
+        ],
+        "spmv-dense-reference": [
+          9.279217000000244,
+          10.298687000000427,
+          9.4542849999998
+        ]
+      }
+    ],
+    "baselineMs": 19.88726499999939,
+    "engineCostMs": 11.999867999999879,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.07069299999966461,
+      "EXECUTION": 10.040354000000661,
+      "LEARNING": 0,
+      "MEMORY": 0.06868699999995442,
+      "PLANNING_COORDINATION": 0.6965119999995295,
+      "VERIFICATION": 1.1236220000000685
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        10.432979999999588,
+        10.509573000000273,
+        10.39176100000077
+      ],
+      [
+        9.279217000000244,
+        10.298687000000427,
+        9.4542849999998
+      ]
+    ],
+    "savingMs": 7.88739699999951
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

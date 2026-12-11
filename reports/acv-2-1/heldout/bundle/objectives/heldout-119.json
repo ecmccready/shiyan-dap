@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 119,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-119",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "default",
+            "family": "matmul",
+            "kind": "leaf",
+            "seed": 997259207,
+            "size": 96
+          },
+          {
+            "distribution": "default",
+            "family": "fft",
+            "kind": "leaf",
+            "seed": 2408341454,
+            "size": 512
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline matmul + fft"
+      }
+    },
+    "objectiveId": "heldout-119",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-119/0",
+      "mode": "cache-reuse",
+      "size": 96,
+      "transfer": null
+    },
+    {
+      "context": "fft|S|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-119/1",
+      "mode": "cache-reuse",
+      "size": 512,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-ijk-baseline",
+      "deliveredArm": "mm-ijk-baseline",
+      "deliveredMs": 0,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-119/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-119/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "c8f6e3f59f9ef49938817058e1125643ec57286e25abf2fbc61a0a68688a5feb",
+      "invalidated": [],
+      "leafId": "heldout-119/0",
+      "nonConverged": [],
+      "referenceHash": "c8f6e3f59f9ef49938817058e1125643ec57286e25abf2fbc61a0a68688a5feb",
+      "repeatHashes": [
+        "c8f6e3f59f9ef49938817058e1125643ec57286e25abf2fbc61a0a68688a5feb",
+        "c8f6e3f59f9ef49938817058e1125643ec57286e25abf2fbc61a0a68688a5feb",
+        "c8f6e3f59f9ef49938817058e1125643ec57286e25abf2fbc61a0a68688a5feb"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "1efec1f979ffe5c7bfca1a912121ebf503d0873cf41df43b8527ec54ae77adc2",
+      "invalidated": [],
+      "leafId": "heldout-119/1",
+      "nonConverged": [],
+      "referenceHash": "1efec1f979ffe5c7bfca1a912121ebf503d0873cf41df43b8527ec54ae77adc2",
+      "repeatHashes": [
+        "1efec1f979ffe5c7bfca1a912121ebf503d0873cf41df43b8527ec54ae77adc2",
+        "1efec1f979ffe5c7bfca1a912121ebf503d0873cf41df43b8527ec54ae77adc2",
+        "1efec1f979ffe5c7bfca1a912121ebf503d0873cf41df43b8527ec54ae77adc2"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          1.3166130000008707,
+          1.3018940000001749,
+          1.3320590000002994
+        ],
+        "mm-ijk-baseline": [
+          1.212881000001289,
+          1.2547500000000582,
+          1.187298999999257
+        ],
+        "mm-ikj": [
+          1.2575629999992088,
+          1.2490689999995084,
+          1.2553919999991194
+        ],
+        "mm-transpose": [
+          1.1869560000013735,
+          1.1679110000004584,
+          1.200446999999258
+        ]
+      },
+      {
+        "dft-naive-reference": [
+          5.145926999999574,
+          5.478750999998738,
+          5.301001999998334
+        ],
+        "fft-radix2-iterative": [
+          0.10526699999900302,
+          0.07117999999900348,
+          0.06234700000095472
+        ],
+        "fft-radix2-recursive": [
+          0.2740460000004532,
+          0.3178090000001248,
+          0.3989529999998922
+        ]
+      }
+    ],
+    "baselineMs": 6.513882999999623,
+    "engineCostMs": 2.481753000001845,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0,
+      "EXECUTION": 0,
+      "LEARNING": 0,
+      "MEMORY": 1.8355010000013863,
+      "PLANNING_COORDINATION": 0.3245539999988978,
+      "VERIFICATION": 0.321698000001561
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.212881000001289,
+        1.2547500000000582,
+        1.187298999999257
+      ],
+      [
+        5.145926999999574,
+        5.478750999998738,
+        5.301001999998334
+      ]
+    ],
+    "savingMs": 4.032129999997778
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
