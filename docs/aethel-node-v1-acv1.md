@@ -128,6 +128,17 @@ MET only if all 20 checks PASS; a single FAIL gives NOT MET.
   CI [3.412, 8.176] ms. No further tuning.
 - Development runs were not on a quiet box. Their numbers are not acceptance evidence.
 
+## Effects on earlier checks (trial before the seal)
+
+Every earlier check script that guards file scope received one additive guard line (two in
+`check-trc1-protocol-clarification.ts`), listed in `scripts/acv1-paths.ts`. Guard comments name the preceding milestones
+(the agent-runtime family, Amendment I, the Protocol Clarification), following the convention of earlier guards, because
+those checks match added lines against these labels. Trial (origin/main vs this branch): 42 earlier checks with identical
+exit codes (29 PASS on both, 13 failing on both before ACV-1), and the 10 TRC-1 scope checks with identical failing items
+except one declared expected effect: `check:trc1-protocol-clarification` goes from exit 0 to exit 1 because it pins the
+page diff to its own 2 lines and the package diff to its own 1 line (ACV-1 adds 2 page lines and 4 package lines). 27
+checks were not trialed (stopped for time) and are listed as such. No earlier gate, threshold, fixture or verdict is changed.
+
 ## Reproduce
 
 ```

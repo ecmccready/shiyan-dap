@@ -2,8 +2,8 @@
  * Aethel Node v1.0 / ACV-1: its new files, its additive edits of existing files and its guard edits. All v1.0 code lives
  * in new directories (src/lib/aethel-v1, src/components/aethel-v1, reports/acv-1) and new
  * scripts/acv1-*.ts files. Earlier check scripts import this list so these files do not count against their own
- * milestone rules, with the same minimal additive guard pattern as the TRC-1 Protocol Clarification (an import plus one
- * line removing or allowing these paths). No earlier milestone file, fixture, engine, generated data or document is
+ * milestone rules, with a minimal additive guard: one added line per earlier check script (an import of this list and one
+ * statement removing or allowing these paths, on the same line). No earlier milestone file, fixture, engine, generated data or document is
  * edited. Base: origin/main 6a9b1935 (#123 merged).
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
@@ -43,7 +43,7 @@ export const ACV1_EDITED_FILES: readonly string[] = [
   "package.json", // + check:acv1, acv1:drive, acv1:verify, acv1:unit (4 lines)
   "src/app/workbench/workspace/page.tsx", // + import and render of the Aethel Node v1.0 / ACV-1 section after the Protocol Clarification's (2 lines)
 ];
-/** Earlier check scripts edited with listed, additive guard lines only (an import and one allow or delete line each). */
+/** Earlier check scripts edited with one additive guard line each (two in check-trc1-protocol-clarification.ts: an import and a filter of ACV-1's new files). */
 export const ACV1_GUARD_EDITS: readonly string[] = [
   "scripts/check-agent-runtime.ts",
   "scripts/check-virtual-silicon-v0.4.ts",
@@ -72,7 +72,35 @@ export const ACV1_GUARD_EDITS: readonly string[] = [
   "scripts/check-trc1-protocol-clarification.ts",
 ];
 /**
- * EVERY expected effect of the milestone on earlier checks, from trial runs of each earlier check on origin/main (6a9b1935)
- * and on this branch before the seal. Filled in from the trial before the seal commit.
+ * Expected effects of the milestone on earlier checks, from trial runs before the seal: each earlier check was run on
+ * origin/main (6a9b1935, detached worktree) and on this branch (detached worktree at the pre-seal commit), comparing exit
+ * codes and the names of failing items. Recorded transparently, including what was not trialed.
  */
-export const ACV1_EXPECTED_EFFECTS: readonly { readonly check: string; readonly before: string; readonly after: string; readonly newlyFailing: readonly string[] }[] = [];
+export const ACV1_EXPECTED_EFFECTS: readonly { readonly check: string; readonly before: string; readonly after: string; readonly newlyFailing: readonly string[] }[] = [
+  {
+    check: "check:trc1-protocol-clarification",
+    before: "exit 0 (all PASS)",
+    after: "exit 1",
+    newlyFailing: [
+      "page.tsx: two added lines (import and render after Amendment I's section), nothing removed — the check pins the page diff since its base to its own 2 lines; ACV-1 adds 2 more (import and render of AethelNodeV1Section)",
+      "package.json: one added line, check:trc1-protocol-clarification — the check pins the package diff since its base to its own line; ACV-1 adds 4 script lines",
+    ],
+  },
+];
+/** Earlier checks failing identically before and after (same exit code and the same failing items on origin/main). */
+export const ACV1_UNCHANGED_PREEXISTING_FAILURES: readonly string[] = [
+  "check:proof-to-pilot", "check:capability-standard", "check:capability-adaptive-compute", "check:capability-adaptive-compute-v03", "check:tetrahedral-adaptive-v2",
+  "check:superlinear-leverage", "check:tetrahedral-adaptive-v3", "check:tetrahedral-adaptive-v4", "check:barrier-node-v1", "check:virtual-silicon-v0.3", "check:virtual-silicon-v0.6",
+  "check:virtual-silicon-v1.0", "check:virtual-silicon-v1.1a",
+  "check:trc1-acvr2", "check:trc1-acvr2b", "check:trc1-acvr2c", "check:trc1-acvr2d", "check:trc1-acvr2e", "check:trc1-acvr2f", "check:trc1-acvr2g", "check:trc1-acvr2h", "check:trc1-acvr2i",
+];
+/** Trial coverage: 42 earlier checks compared in full (identical exit codes; 29 PASS on both, 13 failing on both), plus the 10 TRC-1 scope checks (check:trc1-acvr2 … check:trc1-protocol-clarification). */
+export const ACV1_TRIAL_COMPARED = 52;
+/** Not trialed (stopped for time before the seal; the three agent-runtime-ar6 benchmark re-runs were killed on both trees after about 10 minutes); their effect is undeclared, not asserted. */
+export const ACV1_NOT_TRIALED: readonly string[] = [
+  "check:agent-runtime-ar6", "check:agent-runtime-ar6.1", "check:agent-runtime-ar6.1a", "check:improvement-runtime-v1", "check:improvement-runtime-v1a", "check:improvement-runtime-air2",
+  "check:improvement-runtime-air2a", "check:trc1-acvr1-tdd", "check:trc1-acvr1", "check:trc1-acvr2-tdd", "check:trc1a-tdd", "check:trc1-acvr2b-tdd", "check:trc1-acvr2c-tdd", "check:trc1-acvr2d-tdd",
+  "check:trc1-acvr2e-tdd", "check:trc1-acvr2f-tdd", "check:trc1-acvr2g-tdd", "check:trc1-acvr2h-tdd", "check:trc1-acvr2i-tdd", "check:customer-savings", "check:universal-improvement",
+  "check:improvement-engine", "check:transfer-silicon-robotics", "check:transfer-silicon-robotics-v2", "check:transfer-feature-selected", "check:trajectory-adapter",
+  "check:isaaclab-robotics",
+];
