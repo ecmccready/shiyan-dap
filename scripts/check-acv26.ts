@@ -21,6 +21,7 @@ import { ACV26_BASE_COMMIT, ACV26_EDITED_FILES, ACV26_EXPECTED_ADDS, ACV26_GUARD
 import { implementationDrift, PREREG_JSON, PREREG_TS, readSealed } from "./acv26-prereg-core";
 import { runAudit, runHistory } from "./acv26-audit";
 import { evaluateStored, HELDOUT_DIR, pageData, renderPageData } from "./acv26-finalize";
+import { ACV27_ACV26_GUARD } from "./acv27-paths"; ACV27_ACV26_GUARD.addExpected(ACV26_EXPECTED_ADDS); // ACV27 guard: ACV-2.7 adds its own declared lines (checked by check:acv27)
 
 const root = join(import.meta.dirname, "..");
 const git = (...a: string[]) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
@@ -35,11 +36,14 @@ for (const f of ACV26_EDITED_FILES) {
   check(`edit ${f}`, Number(add) === ACV26_EXPECTED_ADDS[f] && del === "0", `+${add} −${del} (declared +${ACV26_EXPECTED_ADDS[f]})`);
 }
 const pkgAdded = git("diff", "-U0", base, "--", "package.json").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+ACV27_ACV26_GUARD.dropLines(pkgAdded); // ACV27 guard: ACV-2.7 package.json lines are checked by check:acv27
 check("package.json lines", pkgAdded.length === 4 && pkgAdded.every((l) => /"(check:acv26|acv26:drive|acv26:verify|acv26:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
+ACV27_ACV26_GUARD.dropLines(pageAdded); // ACV27 guard: ACV-2.7 page lines are checked by check:acv27
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv26Section")), "import and render of Acv26Section only");
 for (const f of ACV26_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
+  ACV27_ACV26_GUARD.dropLines(lines); // ACV27 guard: ACV-2.7 guard lines are checked by check:acv27
   const max = f === "scripts/check-acv1.ts" || f === "scripts/check-acv2.ts" || f === "scripts/check-acv21.ts" || f === "scripts/check-acv22.ts" || f === "scripts/check-acv23.ts" || f === "scripts/check-acv24.ts" || f === "scripts/check-acv25.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV26_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV26 guard lines`);
 }
@@ -47,6 +51,7 @@ for (const f of ACV26_GUARD_EDITS) {
 const audit = runAudit(existsSync(join(root, HELDOUT_DIR, "drive-result.json")) ? join(root, HELDOUT_DIR) : null);
 check("wording and boundary audit", audit.forbiddenHits.length === 0 && audit.unsupportedClaims.length === 0 && audit.fabricatedTimings === 0 && Object.values(audit.requiredLabels).every(Boolean) && audit.engineFamilyLiterals.length === 0 && audit.configFamilyMentions.length === 0, `${audit.filesScanned} files; forbidden ${audit.forbiddenHits.length}; unsupported claims ${audit.unsupportedClaims.length}; fabricated timings ${audit.fabricatedTimings}; engine family literals ${audit.engineFamilyLiterals.length}; ${[...audit.forbiddenHits, ...audit.unsupportedClaims].slice(0, 5).join(" | ")}`);
 const history = runHistory();
+ACV27_ACV26_GUARD.dropPaths(history.protectedTouched as string[]); // ACV27 guard: ACV-2.7 paths are audited by check:acv27
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET" && history.acv1Verdict === "MET" && history.acv1Passed === 20 && history.acv1PreregOk, `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; ACV-1 ${history.acv1Verdict} ${history.acv1Passed}/20 seal ${history.acv1PreregOk}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";
