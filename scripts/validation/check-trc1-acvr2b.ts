@@ -21,6 +21,7 @@ import { B_VIEW_PATH, bViewFile } from "../trc1b-post/trc1-acvr2b-view";
 import { COMMITS_B } from "../trc1b-post/commits-b";
 import { TRC1B_EDITED_FILES, TRC1B_FIXTURES, TRC1B_GUARD_EDITS, TRC1B_PATHS } from "../trc1b-amendment-paths";
 import { TRC1C_EDITED_FILES, TRC1C_GUARD_EDITS, TRC1C_PATHS } from "../trc1c-amendment-paths"; // TRC-1 + ACVR-2 Amendment C guard
+import { TRC1D_EDITED_FILES, TRC1D_GUARD_EDITS, TRC1D_PATHS } from "../trc1d-amendment-paths"; // TRC-1 + ACVR-2 Amendment D guard
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -57,6 +58,7 @@ check("TRC-1's original result is intact: NOT MET, ΔC -0.007522", o.verdict ===
 const changed = git("diff", "--name-only", BASE_COMMIT_B, "--").split("\n").filter(Boolean).filter((rel) => rel !== "tsconfig.tsbuildinfo");
 const allowed = new Set([...TRC1B_PATHS, ...TRC1B_EDITED_FILES, ...TRC1B_GUARD_EDITS]);
 for (const rel of [...TRC1C_PATHS, ...TRC1C_EDITED_FILES, ...TRC1C_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment C files are checked by check:trc1-acvr2c
+for (const rel of [...TRC1D_PATHS, ...TRC1D_EDITED_FILES, ...TRC1D_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment D files are checked by check:trc1-acvr2d
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment B's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1B_FIXTURES.includes(rel)));
