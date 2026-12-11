@@ -13,6 +13,7 @@ import CrossEnvironmentTransferAmendmentA from "@/components/capability/CrossEnv
 import TetrahedralRecursiveCompositionTRC1 from "@/components/capability/TetrahedralRecursiveCompositionTRC1";
 import TetrahedralACVR2Section from "@/components/capability/TetrahedralACVR2Section";
 import TetrahedralACVR2BSection from "@/components/capability/TetrahedralACVR2BSection";
+import TetrahedralACVR2CSection from "@/components/capability/TetrahedralACVR2CSection";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -56,6 +57,7 @@ export default function WorkspacePage() {
         <TetrahedralRecursiveCompositionTRC1 />
         <TetrahedralACVR2Section />
         <TetrahedralACVR2BSection />
+        <TetrahedralACVR2CSection />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
