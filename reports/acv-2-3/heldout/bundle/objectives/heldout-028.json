@@ -1,0 +1,155 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 28,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-028",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "nearly-sorted",
+        "family": "sort",
+        "kind": "leaf",
+        "seed": 54007028,
+        "size": 198490
+      }
+    },
+    "objectiveId": "heldout-028",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|L|nearly-sorted",
+      "contextConverged": false,
+      "descriptor": "nearly-sorted",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-028/0",
+      "mode": "cold-probe",
+      "size": 198490,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-radix",
+      "deliveredArm": "sort-radix",
+      "deliveredMs": 2.6758740000000216,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-028/0",
+      "probeSize": 15667,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "sort-comparator-baseline",
+          "equivalent": true,
+          "ms": 1.2214660000004187,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "sort-typed",
+          "equivalent": true,
+          "ms": 0.19356500000003507,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "sort-radix",
+          "equivalent": true,
+          "ms": 0.2068580000000111,
+          "status": "complete"
+        }
+      ],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "9933a35b1c895414853b4a018ce515e04bd5bf4ce7d37544bf524d5f6e7939a5",
+      "invalidated": [],
+      "leafId": "heldout-028/0",
+      "nonConverged": [],
+      "referenceHash": "9933a35b1c895414853b4a018ce515e04bd5bf4ce7d37544bf524d5f6e7939a5",
+      "repeatHashes": [
+        "9933a35b1c895414853b4a018ce515e04bd5bf4ce7d37544bf524d5f6e7939a5",
+        "9933a35b1c895414853b4a018ce515e04bd5bf4ce7d37544bf524d5f6e7939a5",
+        "9933a35b1c895414853b4a018ce515e04bd5bf4ce7d37544bf524d5f6e7939a5"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          18.47609599999987,
+          19.805483000000095,
+          19.903369999999995
+        ],
+        "sort-radix": [
+          2.7328480000001036,
+          2.6032209999998486,
+          2.6187919999997575
+        ],
+        "sort-typed": [
+          3.0620199999998476,
+          2.9624610000000757,
+          2.9440459999996165
+        ]
+      }
+    ],
+    "baselineMs": 19.805483000000095,
+    "engineCostMs": 8.830753999999615,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.06318399999963731,
+      "EXECUTION": 2.6758740000000216,
+      "LEARNING": 2.864640000000236,
+      "MEMORY": 0.3036909999996169,
+      "PLANNING_COORDINATION": 0.8792210000001432,
+      "VERIFICATION": 2.04414399999996
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        18.47609599999987,
+        19.805483000000095,
+        19.903369999999995
+      ]
+    ],
+    "savingMs": 10.97472900000048
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

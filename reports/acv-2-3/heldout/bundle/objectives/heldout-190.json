@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 190,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-190",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "spd-dd",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 54007190,
+        "size": 154
+      }
+    },
+    "objectiveId": "heldout-190",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|S|dominant-symmetric",
+      "contextConverged": true,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-190/0",
+      "mode": "exploit",
+      "size": 154,
+      "transfer": {
+        "detail": "evidence for gauss-seidel reloaded from a previous process (cpu-node-v24.22.3-pid807761-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 0.35135100000115926,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-190/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "00fefc3c2ff572c01c16af8462a490dec4bf34ac9794c68ed55a913457351b6b",
+      "invalidated": [],
+      "leafId": "heldout-190/0",
+      "nonConverged": [],
+      "referenceHash": "6f368d081edad8e7f22c7acf1eb942e8d1d1cd3dec2942a325ae91ed1eb6dd39",
+      "repeatHashes": [
+        "00fefc3c2ff572c01c16af8462a490dec4bf34ac9794c68ed55a913457351b6b",
+        "00fefc3c2ff572c01c16af8462a490dec4bf34ac9794c68ed55a913457351b6b",
+        "00fefc3c2ff572c01c16af8462a490dec4bf34ac9794c68ed55a913457351b6b"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          0.5635099999999511,
+          0.5605260000011185,
+          0.565164999999979
+        ],
+        "direct-lu-reference": [
+          1.5432959999998275,
+          1.50981899999897,
+          1.4975379999996221
+        ],
+        "gauss-seidel": [
+          0.34345199999916076,
+          0.3440789999986009,
+          0.34451799999988
+        ],
+        "jacobi": [
+          0.6859150000000227,
+          0.7386380000007193,
+          0.7398009999997157
+        ]
+      }
+    ],
+    "baselineMs": 1.50981899999897,
+    "engineCostMs": 1.2135070000003907,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.08590499999809253,
+      "EXECUTION": 0.3009780000011233,
+      "LEARNING": 0,
+      "MEMORY": 0.040041000000201166,
+      "PLANNING_COORDINATION": 0.7519520000023476,
+      "VERIFICATION": 0.034630999998626066
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.5432959999998275,
+        1.50981899999897,
+        1.4975379999996221
+      ]
+    ],
+    "savingMs": 0.29631199999857927
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

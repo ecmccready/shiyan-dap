@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 205,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "physical-chip"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-205",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "uniform",
+        "family": "spmv",
+        "kind": "leaf",
+        "seed": 54007205,
+        "size": 1846
+      }
+    },
+    "objectiveId": "heldout-205",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "spmv|L|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-205/0",
+      "mode": "exploit",
+      "size": 1846,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.0874969999986206,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-205/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_ESTABLISHED",
+        "evidenceClass": "NONE",
+        "message": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "physical-chip",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "2d3d8d73751e07a895b2f91937e4f81f54fca77b1b24d970b04fbc078b7ff859",
+      "invalidated": [],
+      "leafId": "heldout-205/0",
+      "nonConverged": [],
+      "referenceHash": "2d3d8d73751e07a895b2f91937e4f81f54fca77b1b24d970b04fbc078b7ff859",
+      "repeatHashes": [
+        "2d3d8d73751e07a895b2f91937e4f81f54fca77b1b24d970b04fbc078b7ff859",
+        "2d3d8d73751e07a895b2f91937e4f81f54fca77b1b24d970b04fbc078b7ff859",
+        "2d3d8d73751e07a895b2f91937e4f81f54fca77b1b24d970b04fbc078b7ff859"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "spmv-coo": [
+          0.0787239999990561,
+          0.0852919999997539,
+          0.07857599999988452
+        ],
+        "spmv-csr": [
+          0.15986500000144588,
+          0.13439199999993434,
+          0.1366070000003674
+        ],
+        "spmv-dense-reference": [
+          13.915933000000223,
+          24.484550999999556,
+          27.865945999999894
+        ]
+      }
+    ],
+    "baselineMs": 24.484550999999556,
+    "engineCostMs": 0.7113119999994524,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03282100000069477,
+      "EXECUTION": 0.0874969999986206,
+      "LEARNING": 0,
+      "MEMORY": 0.03712199999972654,
+      "PLANNING_COORDINATION": 0.41721399999914865,
+      "VERIFICATION": 0.13665800000126183
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        13.915933000000223,
+        24.484550999999556,
+        27.865945999999894
+      ]
+    ],
+    "savingMs": 23.773239000000103
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
