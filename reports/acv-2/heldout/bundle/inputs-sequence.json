@@ -1,0 +1,4493 @@
+[
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-000",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007000,
+      "size": 154788
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-001",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007001,
+      "size": 131
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-002",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007002,
+      "size": 168
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-003",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007003,
+      "size": 1210
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-004",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007004,
+      "size": 1287
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-005",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007005,
+      "size": 201
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-006",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007006,
+      "size": 348
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-007",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007008,
+      "size": 105769
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-008",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007009,
+      "size": 21
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-009",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007010,
+      "size": 1464
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-010",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007012,
+      "size": 165
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-011",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007013,
+      "size": 2152
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-012",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007014,
+      "size": 1204
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-013",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matrix-inverse-v9",
+      "kind": "leaf",
+      "seed": 51007015,
+      "size": 64
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-014",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007016,
+      "size": 897
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-015",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007017,
+      "size": 285
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-016",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007018,
+      "size": 125
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-017",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007019,
+      "size": 72503
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-018",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007020,
+      "size": 1366
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-019",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007021,
+      "size": 97
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "gpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-020",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007022,
+      "size": 215
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-021",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007023,
+      "size": 137
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-022",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007024,
+      "size": 124736
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-023",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007025,
+      "size": 1578
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-024",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007026,
+      "size": 183
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-025",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007027,
+      "size": 190
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-026",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007028,
+      "size": 2107
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-027",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007029,
+      "size": 49463
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-028",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007030,
+      "size": 953
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-029",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007031,
+      "size": 110
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-030",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007032,
+      "size": 208628
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-031",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007033,
+      "size": 281
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-032",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007034,
+      "size": 164
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-033",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007035,
+      "size": 108
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-034",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007036,
+      "size": 1864
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-035",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007037,
+      "size": 1824
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-036",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007038,
+      "size": 156
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-037",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007039,
+      "size": 174
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-038",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007040,
+      "size": 1425
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-039",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007041,
+      "size": 121300
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-040",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007042,
+      "size": 28
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-041",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007043,
+      "size": 1485
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-042",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007044,
+      "size": 214
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-043",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007045,
+      "size": 192
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-044",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007046,
+      "size": 167
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-045",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007047,
+      "size": 1510
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-046",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007048,
+      "size": 868
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-047",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007049,
+      "size": 125473
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-048",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007050,
+      "size": 1296
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-049",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007051,
+      "size": 155
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-050",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007052,
+      "size": 204328
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-051",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007053,
+      "size": 1328
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-052",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007054,
+      "size": 189
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-053",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007055,
+      "size": 4096
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-054",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007056,
+      "size": 1633
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-055",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007057,
+      "size": 216
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-056",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007058,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-057",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007059,
+      "size": 112213
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-058",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007060,
+      "size": 4225
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-059",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007054,
+      "size": 189
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-060",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007062,
+      "size": 1333
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-061",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007063,
+      "size": 1476
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-062",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007064,
+      "size": 226570
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-063",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007065,
+      "size": 122
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-064",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007066,
+      "size": 1024
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-065",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007067,
+      "size": 206
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-066",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007068,
+      "size": 225095
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-067",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007069,
+      "size": 376
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-068",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007070,
+      "size": 229
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-069",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007071,
+      "size": 512
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-070",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007072,
+      "size": 32
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-071",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007073,
+      "size": 127
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-072",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007074,
+      "size": 343767
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-073",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007075,
+      "size": 1344
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-074",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007076,
+      "size": 4624
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-075",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007077,
+      "size": 1563
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-076",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007078,
+      "size": 150125
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-077",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007079,
+      "size": 202
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-078",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007080,
+      "size": 177
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-079",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007074,
+      "size": 343767
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-080",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "dna",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007082,
+      "size": 193347
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-081",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007083,
+      "size": 3025
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-082",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007084,
+      "size": 42020
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-083",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007085,
+      "size": 1278
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-084",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007086,
+      "size": 162
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "tpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-085",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007088,
+      "size": 289
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-086",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007089,
+      "size": 1266
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-087",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007090,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-088",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007091,
+      "size": 527
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-089",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007092,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-090",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007093,
+      "size": 124043
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-091",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "dna",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007094,
+      "size": 390120
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-092",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007095,
+      "size": 139
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-093",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007096,
+      "size": 131
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-094",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007097,
+      "size": 204
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-095",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007098,
+      "size": 2809
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-096",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007099,
+      "size": 1254
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-097",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "poly-sq",
+          "kind": "leaf",
+          "seed": 1613856814,
+          "size": 629
+        },
+        {
+          "distribution": "repetitive",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 3723245863,
+          "size": 146529
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline poly-sq + pattern-match"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-098",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007101,
+      "size": 3364
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-099",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007095,
+      "size": 139
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-100",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007103,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-101",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007104,
+      "size": 3000
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-102",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007105,
+      "size": 1101
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-103",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007106,
+      "size": 1951
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-104",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007107,
+      "size": 154513
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-105",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007108,
+      "size": 1986
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-106",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007109,
+      "size": 104
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-107",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007110,
+      "size": 316868
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-108",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007111,
+      "size": 1475
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-109",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007112,
+      "size": 208
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-110",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007113,
+      "size": 21
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-111",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007114,
+      "size": 512
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-112",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "repetitive",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 1298478210,
+          "size": 116061
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 264973464,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline pattern-match + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-113",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007116,
+      "size": 1795
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-114",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007118,
+      "size": 3025
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-115",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007119,
+      "size": 205
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-116",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007120,
+      "size": 2270
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-117",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007121,
+      "size": 351
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-118",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007122,
+      "size": 741
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-119",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "repetitive",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 1298478210,
+          "size": 116061
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 264973464,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline pattern-match + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-120",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007126,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-121",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007127,
+      "size": 2320
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-122",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007129,
+      "size": 219983
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-123",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007130,
+      "size": 283
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-124",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007131,
+      "size": 2093
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-125",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007132,
+      "size": 5041
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-126",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007133,
+      "size": 138
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-127",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "gram",
+          "kind": "leaf",
+          "seed": 4004797869,
+          "size": 148
+        },
+        {
+          "distribution": "few-unique",
+          "family": "sort",
+          "kind": "leaf",
+          "seed": 441319570,
+          "size": 196796
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline gram + sort"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-128",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007135,
+      "size": 210036
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-129",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007136,
+      "size": 1612
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-130",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007137,
+      "size": 105
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-131",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007138,
+      "size": 202
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-132",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007139,
+      "size": 321567
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-133",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007140,
+      "size": 2265
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-134",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007142,
+      "size": 1471
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-135",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007143,
+      "size": 2025
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-136",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007144,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-137",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007145,
+      "size": 218
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-138",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007146,
+      "size": 193
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-139",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007139,
+      "size": 321567
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "4d-scp"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-140",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007148,
+      "size": 203885
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-141",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007149,
+      "size": 2916
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-142",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "dna",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 2566863557,
+          "size": 385272
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 3350034562,
+          "size": 1024
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline pattern-match + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-143",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007151,
+      "size": 181
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-144",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007152,
+      "size": 2174
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-145",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007153,
+      "size": 164
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-146",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007154,
+      "size": 1803
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-147",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007155,
+      "size": 512
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-148",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007156,
+      "size": 2018
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-149",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007157,
+      "size": 180
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "gpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-150",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007158,
+      "size": 186
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-151",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007159,
+      "size": 591
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-152",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007160,
+      "size": 165482
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-153",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007161,
+      "size": 186
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-154",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007162,
+      "size": 1024
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-155",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007163,
+      "size": 2809
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-156",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007164,
+      "size": 113627
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-157",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "banded",
+          "family": "spmv",
+          "kind": "leaf",
+          "seed": 768295697,
+          "size": 1683
+        },
+        {
+          "distribution": "dna",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 919970425,
+          "size": 340984
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline spmv + pattern-match"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-158",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007166,
+      "size": 233447
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-159",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007160,
+      "size": 165482
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-160",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007168,
+      "size": 24
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-161",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007169,
+      "size": 3600
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-162",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007170,
+      "size": 1251
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-163",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007171,
+      "size": 135
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-164",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007172,
+      "size": 1024
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-165",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007173,
+      "size": 753
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-166",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007174,
+      "size": 107
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-167",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007175,
+      "size": 263
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-168",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007176,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-169",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007177,
+      "size": 266203
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-170",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007178,
+      "size": 745
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-171",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007179,
+      "size": 4761
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-172",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "spd-dd",
+          "family": "linear-solve",
+          "kind": "leaf",
+          "seed": 101648806,
+          "size": 253
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 85221178,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline linear-solve + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-173",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007182,
+      "size": 1770
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-174",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007183,
+      "size": 937
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-175",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007184,
+      "size": 235273
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-176",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007185,
+      "size": 97
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [
+      "third-party-quote"
+    ],
+    "objectiveId": "heldout-177",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007186,
+      "size": 100
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-178",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007187,
+      "size": 227759
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-179",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "spd-dd",
+          "family": "linear-solve",
+          "kind": "leaf",
+          "seed": 101648806,
+          "size": 253
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 85221178,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline linear-solve + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-180",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007189,
+      "size": 2041
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-181",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007190,
+      "size": 279
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-182",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007191,
+      "size": 1050
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-183",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007192,
+      "size": 2500
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-184",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007193,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-185",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007194,
+      "size": 351031
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-186",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007195,
+      "size": 146
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-187",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "conv",
+          "kind": "leaf",
+          "seed": 565938660,
+          "size": 1366
+        },
+        {
+          "distribution": "dna",
+          "family": "pattern-match",
+          "kind": "leaf",
+          "seed": 3183774808,
+          "size": 186980
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline conv + pattern-match"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-188",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007197,
+      "size": 200
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-189",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007198,
+      "size": 704
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "tpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-190",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007199,
+      "size": 169993
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-191",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007200,
+      "size": 2254
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-192",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007201,
+      "size": 212
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-193",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007202,
+      "size": 853
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-194",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "dna",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007203,
+      "size": 290210
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-195",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007204,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-196",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007205,
+      "size": 123
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-197",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007206,
+      "size": 4489
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-198",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007207,
+      "size": 161
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-199",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007201,
+      "size": 212
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-200",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007209,
+      "size": 26
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-201",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007210,
+      "size": 167
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-202",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "conv",
+          "kind": "leaf",
+          "seed": 300668269,
+          "size": 768
+        },
+        {
+          "distribution": "nearly-sorted",
+          "family": "sort",
+          "kind": "leaf",
+          "seed": 2551823218,
+          "size": 184372
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline conv + sort"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-203",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007212,
+      "size": 1085
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-204",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007213,
+      "size": 3481
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "physical-chip"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-205",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007214,
+      "size": 512
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-206",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007215,
+      "size": 138
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-207",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007216,
+      "size": 227158
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-208",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007217,
+      "size": 918
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-209",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007218,
+      "size": 5329
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-210",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007219,
+      "size": 222547
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-211",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "banded",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007220,
+      "size": 1426
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-212",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007221,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-213",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "spd-dd",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007222,
+      "size": 263
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-214",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007223,
+      "size": 221
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-215",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007224,
+      "size": 111985
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-216",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007225,
+      "size": 1468
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-217",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "matmul",
+          "kind": "leaf",
+          "seed": 3702880293,
+          "size": 177
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 3693292408,
+          "size": 1024
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline matmul + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-218",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007227,
+      "size": 218
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-219",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007221,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-220",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007229,
+      "size": 191427
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-221",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "grid",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007230,
+      "size": 4900
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-222",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "conv",
+      "kind": "leaf",
+      "seed": 51007231,
+      "size": 2378
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-223",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007232,
+      "size": 174
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-224",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007233,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-225",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007234,
+      "size": 1616
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-226",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "dna",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007235,
+      "size": 152867
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-227",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007236,
+      "size": 1487
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-228",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007237,
+      "size": 3721
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-229",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "gram",
+      "kind": "leaf",
+      "seed": 51007238,
+      "size": 146
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "virtual-silicon"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-230",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "matmul",
+      "kind": "leaf",
+      "seed": 51007239,
+      "size": 30
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-231",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "poly-sq",
+      "kind": "leaf",
+      "seed": 51007240,
+      "size": 1071
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-232",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "conv",
+          "kind": "leaf",
+          "seed": 3876288572,
+          "size": 1886
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 1790952408,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline conv + fft"
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-233",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "spmv",
+      "kind": "leaf",
+      "seed": 51007243,
+      "size": 1211
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-234",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "uniform",
+      "family": "sort",
+      "kind": "leaf",
+      "seed": 51007244,
+      "size": 35375
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-235",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "default",
+      "family": "fft",
+      "kind": "leaf",
+      "seed": 51007245,
+      "size": 2048
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-236",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "general",
+      "family": "linear-solve",
+      "kind": "leaf",
+      "seed": 51007246,
+      "size": 295
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-237",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "repetitive",
+      "family": "pattern-match",
+      "kind": "leaf",
+      "seed": 51007247,
+      "size": 144691
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-238",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "distribution": "random",
+      "family": "graph-sp",
+      "kind": "leaf",
+      "seed": 51007248,
+      "size": 2304
+    }
+  },
+  {
+    "baseline": "frozen-reference-strategy",
+    "constraints": {
+      "correctness": "bit-exact-or-declared-tolerance",
+      "preferredTarget": "cpu"
+    },
+    "desiredOutcome": "lower-full-cost-same-verified-output",
+    "externalDependencies": [],
+    "objectiveId": "heldout-239",
+    "originator": "workspace-autonomous",
+    "workload": {
+      "children": [
+        {
+          "distribution": "default",
+          "family": "conv",
+          "kind": "leaf",
+          "seed": 3876288572,
+          "size": 1886
+        },
+        {
+          "distribution": "default",
+          "family": "fft",
+          "kind": "leaf",
+          "seed": 1790952408,
+          "size": 2048
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline conv + fft"
+    }
+  }
+]

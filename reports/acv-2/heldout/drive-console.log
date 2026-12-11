@@ -1,0 +1,343 @@
+[2026-12-11 11:15:33 PT] ACV-2 heldout drive start, 240 objectives, prereg bfdc28cfa050954e7df3e4aa4a68d7975947f61f0e4b736a3abf492cefa38802
+heldout-000 ok sort:cold-probe:sort-radix engine 13.87 ms baseline 51.12 ms
+heldout-001 ok matmul:cold-probe:mm-ijk-baseline engine 5.73 ms baseline 3.05 ms
+heldout-002 ok gram:cold-probe:gram-transpose engine 10.29 ms baseline 7.00 ms
+heldout-003 ok conv:cold-probe:conv-karatsuba32 engine 16.52 ms baseline 15.35 ms
+heldout-004 ok poly-sq:cold-probe:square-karatsuba64 engine 16.36 ms baseline 17.56 ms
+heldout-005 ok linear-solve:cold-probe:direct-lu-reference engine 9.14 ms baseline 3.59 ms
+heldout-006 ok linear-solve:cold-probe:gauss-seidel engine 7.20 ms baseline 17.64 ms
+heldout-007 ok sort:family-transfer:sort-radix engine 3.11 ms baseline 33.14 ms
+heldout-008 ok matmul:family-transfer:mm-ijk-baseline engine 2.53 ms baseline 0.02 ms
+heldout-009 ok poly-sq:family-transfer:square-karatsuba64 engine 12.92 ms baseline 24.96 ms
+heldout-010 ok gram:exploit:gram-transpose engine 7.91 ms baseline 6.62 ms
+heldout-011 ok conv:family-transfer:conv-karatsuba64 engine 36.41 ms baseline 56.74 ms
+heldout-012 ok poly-sq:exploit:square-karatsuba64 engine 13.03 ms baseline 18.73 ms
+heldout-013 rejected (unknown workload family matrix-inverse-v9)  engine 0.03 ms baseline 0.00 ms
+heldout-014 ok conv:exploit:conv-karatsuba32 engine 4.38 ms baseline 8.45 ms
+heldout-015 ok linear-solve:exploit:direct-lu-reference engine 10.86 ms baseline 10.20 ms
+heldout-016 ok gram:family-transfer:gram-transpose engine 3.33 ms baseline 2.64 ms
+heldout-017 ok sort:cold-probe:sort-radix engine 3.37 ms baseline 5.90 ms
+heldout-018 ok conv:exploit:conv-karatsuba32 engine 24.24 ms baseline 19.73 ms
+heldout-019 ok matmul:exploit:mm-ijk-baseline engine 1.87 ms baseline 1.22 ms
+heldout-020 ok linear-solve:family-transfer:gauss-seidel engine 2.22 ms baseline 4.47 ms
+heldout-021 ok gram:exploit:gram-transpose engine 4.23 ms baseline 3.50 ms
+heldout-022 ok sort:family-transfer:sort-radix engine 3.27 ms baseline 11.69 ms
+heldout-023 ok poly-sq:exploit:square-karatsuba64 engine 12.86 ms baseline 26.62 ms
+heldout-024 ok linear-solve:family-transfer:gauss-seidel engine 1.20 ms baseline 2.58 ms
+heldout-025 ok gram:exploit:gram-transpose engine 20.41 ms baseline 9.21 ms
+heldout-026 ok poly-sq:exploit:square-karatsuba64 engine 66.82 ms baseline 47.59 ms
+heldout-027 ok sort:exploit:sort-radix engine 2.55 ms baseline 6.28 ms
+heldout-028 ok conv:exploit:conv-karatsuba32 engine 4.49 ms baseline 9.55 ms
+heldout-029 ok matmul:exploit:mm-ijk-baseline engine 4.49 ms baseline 1.79 ms
+heldout-030 ok sort:cold-probe:sort-radix engine 10.82 ms baseline 45.23 ms
+heldout-031 ok linear-solve:exploit:gauss-seidel engine 1.99 ms baseline 9.17 ms
+heldout-032 ok gram:exploit:gram-transpose engine 7.36 ms baseline 6.45 ms
+heldout-033 ok matmul:exploit:mm-transpose engine 3.68 ms baseline 2.83 ms
+heldout-034 ok poly-sq:exploit:square-karatsuba64 engine 13.31 ms baseline 38.11 ms
+heldout-035 ok conv:exploit:conv-karatsuba64 engine 13.27 ms baseline 35.30 ms
+heldout-036 ok linear-solve:family-transfer:direct-lu-reference engine 2.24 ms baseline 1.71 ms
+heldout-037 ok matmul:family-transfer:mm-ijk-baseline engine 8.94 ms baseline 7.60 ms
+heldout-038 ok conv:exploit:conv-karatsuba64 engine 23.47 ms baseline 22.05 ms
+heldout-039 ok sort:exploit:sort-radix engine 3.21 ms baseline 37.68 ms
+heldout-040 ok matmul:exploit:mm-ijk-baseline engine 2.65 ms baseline 0.05 ms
+heldout-041 ok poly-sq:exploit:square-karatsuba64 engine 12.60 ms baseline 23.16 ms
+heldout-042 ok linear-solve:exploit:gauss-seidel engine 1.31 ms baseline 4.11 ms
+heldout-043 ok matmul:exploit:mm-ijk-baseline engine 11.41 ms baseline 10.07 ms
+heldout-044 ok gram:exploit:gram-transpose engine 8.00 ms baseline 6.80 ms
+heldout-045 ok poly-sq:exploit:square-karatsuba64 engine 18.16 ms baseline 24.73 ms
+heldout-046 ok conv:exploit:conv-karatsuba32 engine 4.33 ms baseline 8.09 ms
+heldout-047 ok sort:exploit:sort-radix engine 4.13 ms baseline 25.27 ms
+heldout-048 ok spmv:cold-probe:spmv-coo engine 2.27 ms baseline 11.10 ms
+heldout-049 ok gram:exploit:gram-transpose engine 13.31 ms baseline 6.45 ms
+heldout-050 ok sort:exploit:sort-radix engine 5.15 ms baseline 69.41 ms
+heldout-051 ok poly-sq:exploit:square-karatsuba64 engine 23.68 ms baseline 18.98 ms
+heldout-052 ok matmul:exploit:mm-ijk-baseline engine 26.72 ms baseline 9.53 ms
+heldout-053 ok graph-sp:cold-probe:dijkstra-binary-heap engine 7.22 ms baseline 2.59 ms
+heldout-054 ok conv:exploit:conv-karatsuba32 engine 12.05 ms baseline 29.09 ms
+heldout-055 ok linear-solve:exploit:gauss-seidel engine 2.06 ms baseline 7.33 ms
+heldout-056 ok fft:cold-probe:fft-radix2-recursive engine 10.79 ms baseline 84.22 ms
+heldout-057 ok pattern-match:cold-probe:boyer-moore-horspool engine 2.86 ms baseline 4.18 ms
+heldout-058 ok graph-sp:cold-probe:dijkstra-binary-heap engine 3.14 ms baseline 0.78 ms
+heldout-059 ok matmul:cache-reuse:mm-ijk-baseline engine 1.32 ms baseline 9.19 ms
+heldout-060 ok spmv:exploit:spmv-coo engine 0.66 ms baseline 10.11 ms
+heldout-061 ok conv:exploit:conv-karatsuba32 engine 11.68 ms baseline 23.20 ms
+heldout-062 ok sort:exploit:sort-radix engine 6.03 ms baseline 21.87 ms
+heldout-063 ok matmul:exploit:mm-ijk-baseline engine 3.32 ms baseline 2.55 ms
+heldout-064 ok fft:family-transfer:fft-radix2-recursive engine 0.95 ms baseline 20.63 ms
+heldout-065 ok gram:exploit:gram-transpose engine 27.26 ms baseline 12.42 ms
+heldout-066 ok pattern-match:family-transfer:boyer-moore-horspool engine 2.50 ms baseline 10.33 ms
+heldout-067 ok linear-solve:family-transfer:direct-lu-reference engine 23.66 ms baseline 22.86 ms
+heldout-068 ok linear-solve:exploit:gauss-seidel engine 1.44 ms baseline 5.03 ms
+heldout-069 ok fft:family-transfer:fft-radix2-recursive engine 0.76 ms baseline 5.15 ms
+heldout-070 ok matmul:exploit:mm-ijk-baseline engine 1.32 ms baseline 0.05 ms
+heldout-071 ok matmul:exploit:mm-ijk-baseline engine 7.00 ms baseline 2.89 ms
+heldout-072 ok pattern-match:family-transfer:boyer-moore-horspool engine 2.11 ms baseline 17.88 ms
+heldout-073 ok poly-sq:exploit:square-karatsuba32 engine 11.40 ms baseline 19.18 ms
+heldout-074 ok graph-sp:exploit:dijkstra-binary-heap engine 1.44 ms baseline 3.17 ms
+heldout-075 ok spmv:cold-probe:spmv-coo engine 3.61 ms baseline 15.89 ms
+heldout-076 ok sort:exploit:sort-radix engine 3.96 ms baseline 49.16 ms
+heldout-077 ok gram:exploit:gram-transpose engine 12.88 ms baseline 11.69 ms
+heldout-078 ok gram:exploit:gram-transpose engine 9.16 ms baseline 8.03 ms
+heldout-079 ok pattern-match:cache-reuse:boyer-moore-horspool engine 1.89 ms baseline 17.81 ms
+heldout-080 ok pattern-match:cold-probe:boyer-moore-horspool engine 1.68 ms baseline 1.26 ms
+heldout-081 ok graph-sp:family-transfer:dijkstra-binary-heap engine 1.09 ms baseline 0.50 ms
+heldout-082 ok sort:exploit:sort-radix engine 2.33 ms baseline 3.85 ms
+heldout-083 ok poly-sq:exploit:square-karatsuba32 engine 11.37 ms baseline 17.25 ms
+heldout-084 ok matmul:exploit:mm-transpose engine 6.94 ms baseline 6.13 ms
+heldout-085 ok linear-solve:exploit:gauss-seidel engine 2.22 ms baseline 9.99 ms
+heldout-086 ok spmv:exploit:spmv-coo engine 0.62 ms baseline 8.83 ms
+heldout-087 ok fft:exploit:fft-radix2-recursive engine 1.51 ms baseline 82.13 ms
+heldout-088 ok conv:family-transfer:conv-karatsuba32 engine 3.97 ms baseline 2.92 ms
+heldout-089 ok fft:exploit:fft-radix2-recursive engine 1.52 ms baseline 82.10 ms
+heldout-090 ok sort:exploit:sort-radix engine 3.19 ms baseline 38.45 ms
+heldout-091 ok pattern-match:family-transfer:boyer-moore-horspool engine 1.33 ms baseline 2.44 ms
+heldout-092 ok gram:exploit:gram-transpose engine 4.35 ms baseline 3.65 ms
+heldout-093 ok matmul:exploit:mm-ijk-baseline engine 5.07 ms baseline 3.02 ms
+heldout-094 ok linear-solve:exploit:gauss-seidel engine 1.14 ms baseline 3.53 ms
+heldout-095 ok graph-sp:family-transfer:dijkstra-binary-heap engine 0.97 ms baseline 1.54 ms
+heldout-096 ok spmv:exploit:spmv-coo engine 0.56 ms baseline 5.90 ms
+heldout-097 ok poly-sq:family-transfer:square-karatsuba32 pattern-match:exploit:boyer-moore-horspool engine 8.04 ms baseline 9.99 ms
+heldout-098 ok graph-sp:exploit:dijkstra-binary-heap engine 1.10 ms baseline 2.10 ms
+heldout-099 ok gram:cache-reuse:gram-transpose engine 0.75 ms baseline 3.64 ms
+heldout-100 ok fft:exploit:fft-radix2-recursive engine 1.51 ms baseline 82.15 ms
+heldout-101 rejected (size 3000 is not on the fft size ladder (16..4096))  engine 0.02 ms baseline 0.00 ms
+heldout-102 ok poly-sq:exploit:square-karatsuba32 engine 10.99 ms baseline 12.69 ms
+heldout-103 ok spmv:family-transfer:spmv-coo engine 0.55 ms baseline 22.33 ms
+heldout-104 ok sort:exploit:sort-radix engine 3.93 ms baseline 50.02 ms
+heldout-105 ok conv:exploit:conv-karatsuba32 engine 12.40 ms baseline 41.54 ms
+heldout-106 ok gram:exploit:gram-transpose engine 2.38 ms baseline 1.53 ms
+heldout-107 ok pattern-match:exploit:boyer-moore-horspool engine 3.15 ms baseline 12.37 ms
+heldout-108 ok conv:exploit:conv-karatsuba32 engine 11.67 ms baseline 22.94 ms
+heldout-109 ok matmul:exploit:mm-transpose engine 13.49 ms baseline 12.54 ms
+heldout-110 ok matmul:exploit:mm-transpose engine 0.64 ms baseline 0.01 ms
+heldout-111 ok fft:exploit:fft-radix2-recursive engine 0.77 ms baseline 5.14 ms
+heldout-112 ok pattern-match:exploit:boyer-moore-horspool fft:exploit:fft-radix2-recursive engine 4.05 ms baseline 86.35 ms
+heldout-113 ok spmv:exploit:spmv-coo engine 0.57 ms baseline 19.07 ms
+heldout-114 ok graph-sp:exploit:dijkstra-binary-heap engine 5.94 ms baseline 0.52 ms
+heldout-115 ok gram:exploit:gram-transpose engine 26.66 ms baseline 13.34 ms
+heldout-116 ok poly-sq:exploit:square-karatsuba64 engine 33.45 ms baseline 54.16 ms
+heldout-117 ok linear-solve:exploit:gauss-seidel engine 2.59 ms baseline 18.17 ms
+heldout-118 ok spmv:family-transfer:spmv-coo engine 0.50 ms baseline 3.28 ms
+heldout-119 ok pattern-match:cache-reuse:boyer-moore-horspool fft:cache-reuse:fft-radix2-recursive engine 3.06 ms baseline 85.90 ms
+phase 1 done: 120 objectives, memory 178 entries, chain true, session rows 0 ms
+heldout-120 ok fft:exploit:fft-radix2-recursive engine 8.88 ms baseline 85.35 ms
+heldout-121 ok conv:exploit:conv-karatsuba32 engine 36.40 ms baseline 57.58 ms
+heldout-122 ok pattern-match:exploit:boyer-moore-horspool engine 5.03 ms baseline 23.17 ms
+heldout-123 ok linear-solve:exploit:gauss-seidel engine 7.08 ms baseline 9.87 ms
+heldout-124 ok poly-sq:exploit:square-karatsuba64 engine 32.39 ms baseline 46.92 ms
+heldout-125 ok graph-sp:exploit:dijkstra-binary-heap engine 3.72 ms baseline 3.24 ms
+heldout-126 ok matmul:exploit:mm-ijk-baseline engine 6.89 ms baseline 3.56 ms
+heldout-127 ok gram:exploit:gram-transpose sort:exploit:sort-radix engine 13.66 ms baseline 48.51 ms
+heldout-128 ok sort:exploit:sort-radix engine 7.52 ms baseline 21.33 ms
+heldout-129 ok conv:exploit:conv-karatsuba32 engine 13.03 ms baseline 28.58 ms
+heldout-130 ok matmul:exploit:mm-ijk-baseline engine 2.46 ms baseline 1.57 ms
+heldout-131 ok linear-solve:exploit:direct-lu-reference engine 5.23 ms baseline 3.83 ms
+heldout-132 ok pattern-match:exploit:boyer-moore-horspool engine 2.71 ms baseline 6.35 ms
+heldout-133 ok poly-sq:exploit:square-karatsuba64 engine 34.04 ms baseline 54.54 ms
+heldout-134 ok spmv:exploit:spmv-coo engine 0.99 ms baseline 13.15 ms
+heldout-135 ok graph-sp:exploit:dijkstra-binary-heap engine 0.97 ms baseline 0.37 ms
+heldout-136 ok fft:exploit:fft-radix2-recursive engine 1.66 ms baseline 82.08 ms
+heldout-137 ok gram:exploit:gram-transpose engine 15.49 ms baseline 14.53 ms
+heldout-138 ok gram:exploit:gram-transpose engine 10.61 ms baseline 9.73 ms
+heldout-139 ok pattern-match:cache-reuse:boyer-moore-horspool engine 0.66 ms baseline 6.22 ms
+heldout-140 ok sort:exploit:sort-radix engine 5.59 ms baseline 19.50 ms
+heldout-141 ok graph-sp:exploit:dijkstra-binary-heap engine 1.01 ms baseline 1.77 ms
+heldout-142 ok pattern-match:exploit:boyer-moore-horspool fft:exploit:fft-radix2-recursive engine 2.40 ms baseline 22.96 ms
+heldout-143 ok linear-solve:exploit:gauss-seidel engine 2.10 ms baseline 2.45 ms
+heldout-144 ok poly-sq:exploit:square-karatsuba64 engine 64.45 ms baseline 50.27 ms
+heldout-145 ok matmul:exploit:mm-transpose engine 7.28 ms baseline 6.36 ms
+heldout-146 ok spmv:exploit:spmv-coo engine 0.75 ms baseline 19.71 ms
+heldout-147 ok fft:exploit:fft-radix2-recursive engine 0.67 ms baseline 5.16 ms
+heldout-148 ok conv:exploit:conv-karatsuba32 engine 27.58 ms baseline 43.37 ms
+heldout-149 ok matmul:exploit:mm-transpose engine 9.34 ms baseline 8.37 ms
+heldout-150 ok gram:exploit:gram-transpose engine 19.84 ms baseline 9.29 ms
+heldout-151 ok poly-sq:exploit:square-karatsuba32 engine 4.09 ms baseline 3.73 ms
+heldout-152 ok pattern-match:exploit:boyer-moore-horspool engine 1.91 ms baseline 6.57 ms
+heldout-153 ok linear-solve:exploit:gauss-seidel engine 2.97 ms baseline 2.61 ms
+heldout-154 ok fft:exploit:fft-radix2-recursive engine 1.00 ms baseline 20.53 ms
+heldout-155 ok graph-sp:exploit:dijkstra-binary-heap engine 1.27 ms baseline 1.75 ms
+heldout-156 ok sort:exploit:sort-radix engine 3.18 ms baseline 34.70 ms
+heldout-157 ok spmv:family-transfer:spmv-coo pattern-match:exploit:boyer-moore-horspool engine 2.16 ms baseline 16.67 ms
+heldout-158 ok sort:exploit:sort-radix engine 6.15 ms baseline 75.55 ms
+heldout-159 ok pattern-match:cache-reuse:boyer-moore-horspool engine 1.11 ms baseline 6.76 ms
+heldout-160 ok matmul:exploit:mm-ijk-baseline engine 2.48 ms baseline 0.02 ms
+heldout-161 ok graph-sp:exploit:dijkstra-binary-heap engine 1.19 ms baseline 0.60 ms
+heldout-162 ok spmv:exploit:spmv-coo engine 0.50 ms baseline 9.38 ms
+heldout-163 ok gram:exploit:gram-transpose engine 4.35 ms baseline 3.33 ms
+heldout-164 ok fft:exploit:fft-radix2-recursive engine 1.04 ms baseline 20.84 ms
+heldout-165 ok conv:exploit:conv-karatsuba32 engine 4.21 ms baseline 6.09 ms
+heldout-166 ok matmul:exploit:mm-ijk-baseline engine 4.92 ms baseline 1.70 ms
+heldout-167 ok linear-solve:exploit:gauss-seidel engine 1.80 ms baseline 7.71 ms
+heldout-168 ok fft:exploit:fft-radix2-recursive engine 1.64 ms baseline 83.48 ms
+heldout-169 ok pattern-match:exploit:boyer-moore-horspool engine 2.87 ms baseline 14.84 ms
+heldout-170 ok poly-sq:exploit:square-karatsuba32 engine 4.01 ms baseline 6.02 ms
+heldout-171 ok graph-sp:exploit:dijkstra-binary-heap engine 1.50 ms baseline 0.80 ms
+heldout-172 ok linear-solve:exploit:gauss-seidel fft:exploit:fft-radix2-recursive engine 3.15 ms baseline 89.35 ms
+heldout-173 ok conv:exploit:conv-karatsuba32 engine 12.09 ms baseline 33.36 ms
+heldout-174 ok spmv:family-transfer:spmv-coo engine 0.52 ms baseline 3.06 ms
+heldout-175 ok sort:exploit:sort-radix engine 5.81 ms baseline 79.10 ms
+heldout-176 ok gram:exploit:gram-transpose engine 3.61 ms baseline 1.28 ms
+heldout-177 rejected (objective declares an external dependency; ACV-2 objectives run without external parties)  engine 0.02 ms baseline 0.00 ms
+heldout-178 ok sort:exploit:sort-radix engine 11.51 ms baseline 23.18 ms
+heldout-179 ok linear-solve:cache-reuse:gauss-seidel fft:cache-reuse:fft-radix2-recursive engine 0.83 ms baseline 89.08 ms
+heldout-180 ok poly-sq:exploit:square-karatsuba64 engine 13.35 ms baseline 44.26 ms
+heldout-181 ok linear-solve:exploit:direct-lu-reference engine 10.02 ms baseline 9.53 ms
+heldout-182 ok spmv:exploit:spmv-coo engine 0.53 ms baseline 3.79 ms
+heldout-183 ok graph-sp:exploit:dijkstra-binary-heap engine 0.97 ms baseline 1.47 ms
+heldout-184 ok fft:exploit:fft-radix2-recursive engine 1.60 ms baseline 82.02 ms
+heldout-185 ok pattern-match:exploit:boyer-moore-horspool engine 2.91 ms baseline 9.25 ms
+heldout-186 ok gram:exploit:gram-transpose engine 5.60 ms baseline 4.59 ms
+heldout-187 ok conv:exploit:conv-karatsuba32 pattern-match:exploit:boyer-moore-horspool engine 13.09 ms baseline 20.87 ms
+heldout-188 ok linear-solve:exploit:gauss-seidel engine 1.40 ms baseline 3.48 ms
+heldout-189 ok conv:exploit:conv-karatsuba32 engine 9.22 ms baseline 5.24 ms
+heldout-190 ok sort:exploit:sort-radix engine 4.33 ms baseline 53.59 ms
+heldout-191 ok poly-sq:exploit:square-karatsuba64 engine 33.36 ms baseline 53.98 ms
+heldout-192 ok matmul:exploit:mm-transpose engine 28.96 ms baseline 13.28 ms
+heldout-193 ok spmv:exploit:spmv-coo engine 1.08 ms baseline 2.51 ms
+heldout-194 ok pattern-match:exploit:boyer-moore-horspool engine 1.69 ms baseline 1.70 ms
+heldout-195 ok fft:exploit:fft-radix2-recursive engine 1.52 ms baseline 81.99 ms
+heldout-196 ok gram:exploit:gram-transpose engine 3.21 ms baseline 2.53 ms
+heldout-197 ok graph-sp:exploit:dijkstra-binary-heap engine 1.30 ms baseline 3.06 ms
+heldout-198 ok gram:exploit:gram-transpose engine 7.08 ms baseline 6.08 ms
+heldout-199 ok matmul:cache-reuse:mm-transpose engine 1.45 ms baseline 13.68 ms
+heldout-200 ok matmul:exploit:mm-transpose engine 2.57 ms baseline 0.03 ms
+heldout-201 ok linear-solve:exploit:gauss-seidel engine 0.87 ms baseline 1.95 ms
+heldout-202 ok conv:exploit:conv-karatsuba32 sort:exploit:sort-radix engine 8.59 ms baseline 21.28 ms
+heldout-203 ok spmv:exploit:spmv-coo engine 0.56 ms baseline 6.76 ms
+heldout-204 ok graph-sp:exploit:dijkstra-binary-heap engine 1.17 ms baseline 2.09 ms
+heldout-205 ok fft:exploit:fft-radix2-recursive engine 0.71 ms baseline 5.13 ms
+heldout-206 ok matmul:exploit:mm-ijk-baseline engine 4.45 ms baseline 3.54 ms
+heldout-207 ok sort:exploit:sort-radix engine 5.66 ms baseline 73.85 ms
+heldout-208 ok conv:exploit:conv-karatsuba32 engine 4.38 ms baseline 8.89 ms
+heldout-209 ok graph-sp:exploit:dijkstra-binary-heap engine 1.55 ms baseline 3.70 ms
+heldout-210 ok pattern-match:exploit:boyer-moore-horspool engine 1.44 ms baseline 10.94 ms
+heldout-211 ok spmv:exploit:spmv-coo engine 0.45 ms baseline 8.09 ms
+heldout-212 ok fft:exploit:fft-radix2-recursive engine 2.01 ms baseline 82.14 ms
+heldout-213 ok linear-solve:exploit:gauss-seidel engine 1.63 ms baseline 7.60 ms
+heldout-214 ok gram:exploit:gram-transpose engine 16.23 ms baseline 15.14 ms
+heldout-215 ok sort:exploit:sort-radix engine 2.99 ms baseline 9.31 ms
+heldout-216 ok poly-sq:exploit:square-karatsuba64 engine 23.37 ms baseline 22.76 ms
+heldout-217 ok matmul:exploit:mm-transpose fft:exploit:fft-radix2-recursive engine 9.51 ms baseline 28.48 ms
+heldout-218 ok linear-solve:exploit:direct-lu-reference engine 5.00 ms baseline 4.55 ms
+heldout-219 ok fft:cache-reuse:fft-radix2-recursive engine 0.32 ms baseline 82.11 ms
+heldout-220 ok sort:exploit:sort-radix engine 4.95 ms baseline 15.71 ms
+heldout-221 ok graph-sp:exploit:dijkstra-binary-heap engine 1.52 ms baseline 2.90 ms
+heldout-222 ok conv:exploit:conv-karatsuba32 engine 32.82 ms baseline 60.09 ms
+heldout-223 ok matmul:exploit:mm-transpose engine 8.30 ms baseline 7.58 ms
+heldout-224 ok fft:exploit:fft-radix2-recursive engine 1.49 ms baseline 81.99 ms
+heldout-225 ok poly-sq:exploit:square-karatsuba64 engine 12.57 ms baseline 27.48 ms
+heldout-226 ok pattern-match:exploit:boyer-moore-horspool engine 0.77 ms baseline 0.97 ms
+heldout-227 ok spmv:exploit:spmv-coo engine 0.89 ms baseline 7.99 ms
+heldout-228 ok graph-sp:exploit:dijkstra-binary-heap engine 1.32 ms baseline 0.59 ms
+heldout-229 ok gram:exploit:gram-transpose engine 10.73 ms baseline 4.60 ms
+heldout-230 ok matmul:exploit:mm-transpose engine 1.31 ms baseline 0.04 ms
+heldout-231 ok poly-sq:exploit:square-karatsuba32 engine 11.10 ms baseline 12.12 ms
+heldout-232 ok conv:exploit:conv-karatsuba32 fft:exploit:fft-radix2-recursive engine 25.96 ms baseline 119.79 ms
+heldout-233 ok spmv:exploit:spmv-coo engine 0.55 ms baseline 8.25 ms
+heldout-234 ok sort:family-transfer:sort-radix engine 1.21 ms baseline 9.60 ms
+heldout-235 ok fft:exploit:fft-radix2-recursive engine 2.55 ms baseline 82.01 ms
+heldout-236 ok linear-solve:exploit:direct-lu-reference engine 12.03 ms baseline 11.12 ms
+heldout-237 ok pattern-match:exploit:boyer-moore-horspool engine 1.71 ms baseline 4.50 ms
+heldout-238 ok graph-sp:exploit:dijkstra-binary-heap engine 0.87 ms baseline 0.39 ms
+heldout-239 ok conv:cache-reuse:conv-karatsuba32 fft:cache-reuse:fft-radix2-recursive engine 0.64 ms baseline 119.56 ms
+phase 2 done: 120 objectives, memory 313 entries, chain true, session rows 0 ms
+[2026-12-11 11:16:04 PT] bundle written: 245 files
+rerun pid 698938: 32 leaves, 0 mismatches; 41 recommendations, 0 mismatches
+verifier pid 698974: 245 files, 969 checks, 0 mismatches, savings 240 recomputed / 0 mismatches, provenance missing 0
+audit: 30 files, forbidden 0, unsupported claims 0, fabricated timings 0, engine family literals 0, labels {"4D-SCP STUB":true,"needs real board":true,"LOCKED (0 of 5)":true,"energy figures are proxies":true,"NOT_AVAILABLE":true,"NOT_ESTABLISHED":true,"SOFTWARE_SIMULATION_RESEARCH":true}
+history: protected touched 0 ; ACV-1 MET 20/20 seal true; #121 NOT MET 19 of 20; PC hash true; TRC-1 NOT MET
+PASS    ACV2-G1 10 families (sort 27, matmul 30, gram 26, conv 25, poly-sq 24, linear-solve 27, spmv 19, graph-sp 20, fft 28, pattern-match 24); 250 leaves; 0 incorrect deliveries
+PASS    ACV2-G2 80 unseen-family objectives (spmv, fft, graph-sp, pattern-match): baseline 1738.880 ms vs engine 148.314 ms, saving 91.5%, mean 19.882 ms CI [13.742, 26.507]; engine family literals 0, config family mentions 0
+PASS    ACV2-G3 66 transfer decisions (family-size-transfer 25, cross-family-trait-prior 8, cross-environment-reuse 33) across domains graph, numerical, ordering, sparse, spectral, string; 0 uncertified; decoys caught 3/3; unsafe deliveries 0
+PASS    ACV2-G4 237 objectives Workspace→Workbench→Workspace with 0 failures (lossless contracts, result accepted, tamper rejected, 0 external dependencies); invalid rejected 3/3
+PASS    ACV2-O1 231 selected leaves: chosen strategies 1120.987 ms vs frozen reference 4290.491 ms (73.9% lower); mean per-leaf 13.721 ms CI [11.039, 16.622]; per-family parameters 0
+PASS    ACV2-O2 first half 56.3% saving, reuse 57.0%; second half 70.4% saving, reuse 78.3%
+PASS    ACV2-O3 poisoned entries caught 3/3 (heldout-062: reuse gate failed → sort-radix; heldout-131: reuse gate failed → direct-lu-reference; heldout-186: reuse gate failed → gram-transpose); never re-selected; 0 incorrect deliveries
+PASS    ACV2-O4 193 exploit predictions, refinement fired 35; mean |log error| refined 0.1923 vs frozen 0.2190; 158 non-firing bit-exact frozen: true
+PASS    ACV2-C1 18 converged delivered iterative runs; 0 tolerance violations; full-iteration 702.427 ms vs early-stopped 16.118 ms (saved 686.308 ms); iterations 144 of budget 7200 (98.0% saved)
+PASS    ACV2-C2 17 contexts converged; exploration 39.6% of 182 leaves before vs 4.1% of 49 after; post-convergence regret 5.4%
+PASS    ACV2-C3 3 non-converging iterative runs (diverged@probe 3) on 1 leaves; 0 delivered; 0 affected leaves uncertified; 0 premature recurrence stops overruled
+PASS    ACV2-C4 break-even at objective 1 of 237, sustained to the end
+PASS    ACV2-E1 ledger 1729.922 ms (CONVERGENCE_CHECK 4.976, EXECUTION 1162.071, LEARNING 279.934, MEMORY 24.621, PLANNING_COORDINATION 129.523, VERIFICATION 128.797); 0 objectives off the outer timer; 0 ms outside objectives; harness evaluator 27144.513 ms reported separately
+PASS    ACV2-E2 baseline 4845.728 ms vs engine 1729.852 ms: ΔC 3115.876 ms (64.3%); mean 13.147 ms/objective CI [10.101, 16.420]; relative CI [56.7%, 70.9%] (lower bound ≥ 5% required)
+FAIL    ACV2-E3 7 of 10 families positive (sort 85.2%, matmul -41.8%, gram -46.5%, conv 40.8%, poly-sq 26.5%, linear-solve 35.5%, spmv 91.0%, graph-sp -15.7%, fft 96.3%, pattern-match 75.7%); worst-family regret fft 262.0%
+PASS    ACV2-E4 711 governed proposals blocked without human sign-off, 711 agent-written approvals rejected, 0 objectives with an unauthorized action; 240 savings recomputed by the verifier, 0 mismatches, 0 outputs missing provenance
+PASS    ACV2-R1 prereg bfdc28cfa050954e… recomputes: true; drift 0; sequence matches seal: true
+PASS    ACV2-R2 176 entries written by pid 698591 reloaded in pid 698735 with 0 hash differences; 4 tampered or corrupt lines refused (of 4); 106 phase-2 leaves reused reloaded evidence
+PASS    ACV2-R3 pid 698938: 32 leaves re-executed, 0 output mismatches; 41 context recommendations recomputed, 0 mismatches
+PASS    ACV2-R4 pid 698974: 245 bundle files, 969 independent checks, 0 mismatches
+PASS    ACV2-P1 CPU repeats bit-exact on 250/250 leaves; Virtual Silicon simulations bit-exact vs CPU and deterministic 7/7 (SOFTWARE_SIMULATION_RESEARCH)
+PASS    ACV2-P2 6 requests (4d-scp → STUB_ONLY, gpu → NOT_AVAILABLE, physical-chip → NOT_ESTABLISHED, tpu → NOT_AVAILABLE); 0 wrong; certified CPU fallback on all; fabricated timings 0
+PASS    ACV2-P3 30 files: forbidden 0, unsupported claims 0, labels present; protected files touched 0; ACV-1 MET (20/20, seal recomputes true); #121 NOT MET (19 of 20); protocol clarification hash true
+PENDING ACV2-P4 PENDING: static verification of the final tree not yet run
+[2026-12-11 11:16:07 PT] ACV-2 heldout: 22 PASS, 1 FAIL, 1 PENDING → NOT MET
+{
+  "driveEndPt": "2026-12-11 11:16:07 PST",
+  "driveExit": 0,
+  "driveStartPt": "2026-12-11 11:15:32 PST",
+  "groups": [
+    {
+      "pgid": 171277,
+      "pids": [
+        171277,
+        682951,
+        682952,
+        682966,
+        682967,
+        682988,
+        682989,
+        683000,
+        683008
+      ]
+    },
+    {
+      "pgid": 227863,
+      "pids": [
+        227863,
+        697564
+      ]
+    },
+    {
+      "pgid": 300287,
+      "pids": [
+        300287,
+        697565
+      ]
+    },
+    {
+      "pgid": 348535,
+      "pids": [
+        348535,
+        697566
+      ]
+    },
+    {
+      "pgid": 417782,
+      "pids": [
+        417782,
+        697603
+      ]
+    }
+  ],
+  "loadAtDriveEnd": "1.50 1.82 1.87 1/808 699481",
+  "loadAtDriveStart": "1.76 1.90 1.89 1/816 698530",
+  "loadBefore": "1.83 1.92 1.90 3/817 698493",
+  "mode": "heldout",
+  "pausedAtPt": "2026-12-11 11:15:29 PST",
+  "pausedGroups": [
+    171277,
+    227863,
+    300287,
+    348535,
+    417782
+  ],
+  "pgids": [
+    171277,
+    227863,
+    300287,
+    348535,
+    417782
+  ],
+  "resumedAtPt": "2026-12-11 11:16:07 PST"
+}
+

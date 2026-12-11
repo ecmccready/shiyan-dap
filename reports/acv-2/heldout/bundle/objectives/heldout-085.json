@@ -1,0 +1,146 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 85,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-085",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "spd-dd",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 51007088,
+        "size": 289
+      }
+    },
+    "objectiveId": "heldout-085",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|M|dominant-symmetric",
+      "contextConverged": true,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-085/0",
+      "mode": "exploit",
+      "size": 289,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 1.2061420000009093,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-085/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "2f5ea17704416c770dfce98f792c9743ff8b3dc4e482a5a2c5e44ee29bc8cca3",
+      "invalidated": [],
+      "leafId": "heldout-085/0",
+      "nonConverged": [],
+      "referenceHash": "e036bc3dd524194060671a7aa08cdd68091659d85692061088ecb2f63e528f68",
+      "repeatHashes": [
+        "2f5ea17704416c770dfce98f792c9743ff8b3dc4e482a5a2c5e44ee29bc8cca3",
+        "2f5ea17704416c770dfce98f792c9743ff8b3dc4e482a5a2c5e44ee29bc8cca3",
+        "2f5ea17704416c770dfce98f792c9743ff8b3dc4e482a5a2c5e44ee29bc8cca3"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          1.821364999999787,
+          1.8231729999988602,
+          1.81854199999907
+        ],
+        "direct-lu-reference": [
+          10.000413000001572,
+          9.963251999999557,
+          9.988900000000285
+        ],
+        "gauss-seidel": [
+          1.1668769999996584,
+          1.174987999998848,
+          1.1840459999984887
+        ],
+        "jacobi": [
+          1.8820120000000315,
+          1.7559390000005806,
+          1.7491090000003169
+        ]
+      }
+    ],
+    "baselineMs": 9.988900000000285,
+    "engineCostMs": 2.2214079999994283,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.17424000000210071,
+      "EXECUTION": 1.0421249999981228,
+      "LEARNING": 0,
+      "MEMORY": 0.03992400000061025,
+      "PLANNING_COORDINATION": 0.86109899999974,
+      "VERIFICATION": 0.10401999999885447
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        10.000413000001572,
+        9.963251999999557,
+        9.988900000000285
+      ]
+    ],
+    "savingMs": 7.767492000000857
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

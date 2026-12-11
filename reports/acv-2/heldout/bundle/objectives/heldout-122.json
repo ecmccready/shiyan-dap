@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 122,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-122",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "repetitive",
+        "family": "pattern-match",
+        "kind": "leaf",
+        "seed": 51007129,
+        "size": 219983
+      }
+    },
+    "objectiveId": "heldout-122",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|repetitive",
+      "contextConverged": false,
+      "descriptor": "repetitive",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-122/0",
+      "mode": "exploit",
+      "size": 219983,
+      "transfer": {
+        "detail": "evidence for boyer-moore-horspool reloaded from a previous process (cpu-node-v24.22.3-pid698735-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 1.6415859999999611,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-122/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "boyer-moore-horspool",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "0658cb7fbe58ce48c239a9e744a64abefa22f26899a6ab0f1de57d6d79dead0a",
+      "invalidated": [],
+      "leafId": "heldout-122/0",
+      "nonConverged": [],
+      "referenceHash": "0658cb7fbe58ce48c239a9e744a64abefa22f26899a6ab0f1de57d6d79dead0a",
+      "repeatHashes": [
+        "0658cb7fbe58ce48c239a9e744a64abefa22f26899a6ab0f1de57d6d79dead0a",
+        "0658cb7fbe58ce48c239a9e744a64abefa22f26899a6ab0f1de57d6d79dead0a",
+        "0658cb7fbe58ce48c239a9e744a64abefa22f26899a6ab0f1de57d6d79dead0a"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          1.68759799999998,
+          1.726346000000035,
+          1.2612479999999096
+        ],
+        "kmp": [
+          3.069723999999951,
+          3.0776010000000724,
+          3.033354000000031
+        ],
+        "naive-scan-reference": [
+          23.746980000000008,
+          23.16871900000001,
+          22.250515999999948
+        ]
+      }
+    ],
+    "baselineMs": 23.16871900000001,
+    "engineCostMs": 5.031515000000013,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.012074999999981628,
+      "EXECUTION": 1.6415859999999611,
+      "LEARNING": 0.14228700000012395,
+      "MEMORY": 0.1329969999999321,
+      "PLANNING_COORDINATION": 1.4976089999998976,
+      "VERIFICATION": 1.6049610000001167
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        23.746980000000008,
+        23.16871900000001,
+        22.250515999999948
+      ]
+    ],
+    "savingMs": 18.137203999999997
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

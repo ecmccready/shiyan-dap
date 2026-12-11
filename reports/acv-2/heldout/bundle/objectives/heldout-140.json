@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 140,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "4d-scp"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-140",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "nearly-sorted",
+        "family": "sort",
+        "kind": "leaf",
+        "seed": 51007148,
+        "size": 203885
+      }
+    },
+    "objectiveId": "heldout-140",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|L|nearly-sorted",
+      "contextConverged": false,
+      "descriptor": "nearly-sorted",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-140/0",
+      "mode": "exploit",
+      "size": 203885,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-radix",
+      "deliveredArm": "sort-radix",
+      "deliveredMs": 2.8344389999997475,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-140/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "STUB_ONLY",
+        "evidenceClass": "NONE",
+        "message": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "4d-scp",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "819ecacd3ddcd441859ab1b721ce7fa002f693fb10072dc3fda4560b97e53a00",
+      "invalidated": [],
+      "leafId": "heldout-140/0",
+      "nonConverged": [],
+      "referenceHash": "819ecacd3ddcd441859ab1b721ce7fa002f693fb10072dc3fda4560b97e53a00",
+      "repeatHashes": [
+        "819ecacd3ddcd441859ab1b721ce7fa002f693fb10072dc3fda4560b97e53a00",
+        "819ecacd3ddcd441859ab1b721ce7fa002f693fb10072dc3fda4560b97e53a00",
+        "819ecacd3ddcd441859ab1b721ce7fa002f693fb10072dc3fda4560b97e53a00"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          19.53807400000005,
+          19.503481000000193,
+          18.29696899999999
+        ],
+        "sort-radix": [
+          2.686127999999826,
+          2.6853259999998045,
+          2.6886930000000575
+        ],
+        "sort-typed": [
+          3.159179000000222,
+          3.0420939999999064,
+          3.079490999999962
+        ]
+      }
+    ],
+    "baselineMs": 19.503481000000193,
+    "engineCostMs": 5.586624000000029,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.013677000000370754,
+      "EXECUTION": 2.8344389999997475,
+      "LEARNING": 0,
+      "MEMORY": 0.058302000000367116,
+      "PLANNING_COORDINATION": 0.7396309999994628,
+      "VERIFICATION": 1.9405750000000808
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        19.53807400000005,
+        19.503481000000193,
+        18.29696899999999
+      ]
+    ],
+    "savingMs": 13.916857000000164
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

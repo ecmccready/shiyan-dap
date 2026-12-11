@@ -1,0 +1,211 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 112,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-112",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "repetitive",
+            "family": "pattern-match",
+            "kind": "leaf",
+            "seed": 1298478210,
+            "size": 116061
+          },
+          {
+            "distribution": "default",
+            "family": "fft",
+            "kind": "leaf",
+            "seed": 264973464,
+            "size": 2048
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline pattern-match + fft"
+      }
+    },
+    "objectiveId": "heldout-112",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|S|repetitive",
+      "contextConverged": false,
+      "descriptor": "repetitive",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-112/0",
+      "mode": "exploit",
+      "size": 116061,
+      "transfer": null
+    },
+    {
+      "context": "fft|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-112/1",
+      "mode": "exploit",
+      "size": 2048,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.9232350000002043,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-112/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "fft-radix2-recursive",
+      "deliveredArm": "fft-radix2-recursive",
+      "deliveredMs": 1.815113000000565,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-112/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "3eabf593e539462bb8dd387682fb55bee8807a200748f11a00997ae3db3cfef3",
+      "invalidated": [],
+      "leafId": "heldout-112/0",
+      "nonConverged": [],
+      "referenceHash": "3eabf593e539462bb8dd387682fb55bee8807a200748f11a00997ae3db3cfef3",
+      "repeatHashes": [
+        "3eabf593e539462bb8dd387682fb55bee8807a200748f11a00997ae3db3cfef3",
+        "3eabf593e539462bb8dd387682fb55bee8807a200748f11a00997ae3db3cfef3",
+        "3eabf593e539462bb8dd387682fb55bee8807a200748f11a00997ae3db3cfef3"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "e639d4ffa590f634e3abe27a66daaa5c59b01edbf6d5b2fc21b025fb80e913ac",
+      "invalidated": [],
+      "leafId": "heldout-112/1",
+      "nonConverged": [],
+      "referenceHash": "e639d4ffa590f634e3abe27a66daaa5c59b01edbf6d5b2fc21b025fb80e913ac",
+      "repeatHashes": [
+        "e639d4ffa590f634e3abe27a66daaa5c59b01edbf6d5b2fc21b025fb80e913ac",
+        "e639d4ffa590f634e3abe27a66daaa5c59b01edbf6d5b2fc21b025fb80e913ac",
+        "e639d4ffa590f634e3abe27a66daaa5c59b01edbf6d5b2fc21b025fb80e913ac"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          0.489596999999776,
+          0.4854239999986021,
+          0.48530699999901117
+        ],
+        "kmp": [
+          0.5185660000006465,
+          0.5132510000003094,
+          0.5983629999991535
+        ],
+        "naive-scan-reference": [
+          4.277710999998817,
+          3.818128999999317,
+          4.145607000000382
+        ]
+      },
+      {
+        "dft-naive-reference": [
+          82.19088899999952,
+          82.2078560000009,
+          82.23238299999866
+        ],
+        "fft-radix2-iterative": [
+          0.39217099999950733,
+          0.35510900000008405,
+          0.35392899999897054
+        ],
+        "fft-radix2-recursive": [
+          1.0595240000002377,
+          1.0038709999989806,
+          1.0207489999993413
+        ]
+      }
+    ],
+    "baselineMs": 86.35346300000128,
+    "engineCostMs": 4.048059999999168,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.022938000000067404,
+      "EXECUTION": 2.7383480000007694,
+      "LEARNING": 0,
+      "MEMORY": 0.14721499999905063,
+      "PLANNING_COORDINATION": 0.8698270000004413,
+      "VERIFICATION": 0.26973199999883946
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        4.277710999998817,
+        3.818128999999317,
+        4.145607000000382
+      ],
+      [
+        82.19088899999952,
+        82.2078560000009,
+        82.23238299999866
+      ]
+    ],
+    "savingMs": 82.30540300000212
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

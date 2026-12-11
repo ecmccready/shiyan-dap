@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 172,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-172",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "spd-dd",
+            "family": "linear-solve",
+            "kind": "leaf",
+            "seed": 101648806,
+            "size": 253
+          },
+          {
+            "distribution": "default",
+            "family": "fft",
+            "kind": "leaf",
+            "seed": 85221178,
+            "size": 2048
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline linear-solve + fft"
+      }
+    },
+    "objectiveId": "heldout-172",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|M|dominant-symmetric",
+      "contextConverged": false,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-172/0",
+      "mode": "exploit",
+      "size": 253,
+      "transfer": null
+    },
+    {
+      "context": "fft|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-172/1",
+      "mode": "exploit",
+      "size": 2048,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 0.916838000000098,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-172/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "fft-radix2-recursive",
+      "deliveredArm": "fft-radix2-recursive",
+      "deliveredMs": 1.0402400000002672,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-172/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "5537e206daf5ee71d1dbfafd3cbb0c3c373033c8fcd1ae41b48b5ab7c0464e5f",
+      "invalidated": [],
+      "leafId": "heldout-172/0",
+      "nonConverged": [],
+      "referenceHash": "342b1d0bd196ea55fd247a1f9f0120660a8aa71db8e27d8536743295293533d2",
+      "repeatHashes": [
+        "5537e206daf5ee71d1dbfafd3cbb0c3c373033c8fcd1ae41b48b5ab7c0464e5f",
+        "5537e206daf5ee71d1dbfafd3cbb0c3c373033c8fcd1ae41b48b5ab7c0464e5f",
+        "5537e206daf5ee71d1dbfafd3cbb0c3c373033c8fcd1ae41b48b5ab7c0464e5f"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "f8e13959e649481a4f89c2df853cd8c306e5bf55a29db7826c23f94561d3bf0c",
+      "invalidated": [],
+      "leafId": "heldout-172/1",
+      "nonConverged": [],
+      "referenceHash": "f8e13959e649481a4f89c2df853cd8c306e5bf55a29db7826c23f94561d3bf0c",
+      "repeatHashes": [
+        "f8e13959e649481a4f89c2df853cd8c306e5bf55a29db7826c23f94561d3bf0c",
+        "f8e13959e649481a4f89c2df853cd8c306e5bf55a29db7826c23f94561d3bf0c",
+        "f8e13959e649481a4f89c2df853cd8c306e5bf55a29db7826c23f94561d3bf0c"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          1.2806899999995949,
+          1.3135300000003554,
+          1.2906230000007781
+        ],
+        "direct-lu-reference": [
+          6.797029000000293,
+          6.986779000000752,
+          6.712762000000112
+        ],
+        "gauss-seidel": [
+          0.9403329999995549,
+          0.902831999999762,
+          0.8935570000003281
+        ],
+        "jacobi": [
+          1.3463170000004538,
+          1.3989639999999781,
+          1.3405800000000454
+        ]
+      },
+      {
+        "dft-naive-reference": [
+          82.4887260000005,
+          82.5571089999994,
+          83.26234999999997
+        ],
+        "fft-radix2-iterative": [
+          0.4112830000003669,
+          0.35329299999921204,
+          0.3410670000002938
+        ],
+        "fft-radix2-recursive": [
+          0.9855969999998706,
+          0.9686209999999846,
+          0.9548899999999776
+        ]
+      }
+    ],
+    "baselineMs": 89.3541379999997,
+    "engineCostMs": 3.151458000000275,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.154196000000411,
+      "EXECUTION": 1.8163549999999304,
+      "LEARNING": 0,
+      "MEMORY": 0.07619900000099733,
+      "PLANNING_COORDINATION": 0.8206749999981184,
+      "VERIFICATION": 0.284033000000818
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        6.797029000000293,
+        6.986779000000752,
+        6.712762000000112
+      ],
+      [
+        82.4887260000005,
+        82.5571089999994,
+        83.26234999999997
+      ]
+    ],
+    "savingMs": 86.20267999999942
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

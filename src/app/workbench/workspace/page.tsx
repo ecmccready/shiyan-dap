@@ -22,6 +22,7 @@ import TetrahedralACVR2HSection from "@/components/capability/TetrahedralACVR2HS
 import TetrahedralACVR2ISection from "@/components/capability/TetrahedralACVR2ISection";
 import TetrahedralProtocolClarificationSection from "@/components/capability/TetrahedralProtocolClarificationSection";
 import AethelNodeV1Section from "@/components/aethel-v1/AethelNodeV1Section";
+import Acv2Section from "@/components/acv2/Acv2Section";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -74,6 +75,7 @@ export default function WorkspacePage() {
         <TetrahedralACVR2ISection />
         <TetrahedralProtocolClarificationSection />
         <AethelNodeV1Section />
+        <Acv2Section />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
