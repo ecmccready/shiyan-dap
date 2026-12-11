@@ -1,0 +1,136 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 184,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-184",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 57007184,
+        "size": 1024
+      }
+    },
+    "objectiveId": "heldout-184",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-184/0",
+      "mode": "exploit",
+      "size": 1024,
+      "transfer": {
+        "detail": "evidence for fft-radix2-iterative reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.3617279999998573,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-184/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "7b28d051741513e60e74db20378fc7ca3d1f750295483f1d5beab7a7a293c6fa",
+      "invalidated": [],
+      "leafId": "heldout-184/0",
+      "nonConverged": [],
+      "referenceHash": "7b28d051741513e60e74db20378fc7ca3d1f750295483f1d5beab7a7a293c6fa",
+      "repeatHashes": [
+        "7b28d051741513e60e74db20378fc7ca3d1f750295483f1d5beab7a7a293c6fa",
+        "7b28d051741513e60e74db20378fc7ca3d1f750295483f1d5beab7a7a293c6fa",
+        "7b28d051741513e60e74db20378fc7ca3d1f750295483f1d5beab7a7a293c6fa"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          20.644005000000107,
+          20.688162999999804,
+          20.617772999999943
+        ],
+        "fft-radix2-iterative": [
+          0.19129100000009203,
+          0.1604829999996582,
+          0.14943899999980204
+        ],
+        "fft-radix2-recursive": [
+          0.533940999999686,
+          0.49024499999995896,
+          0.4752840000001015
+        ]
+      }
+    ],
+    "baselineMs": 20.644005000000107,
+    "engineCostMs": 2.715208999999959,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.031468000000131724,
+      "EXECUTION": 0.3617279999998573,
+      "LEARNING": 0,
+      "MEMORY": 0.06840100000044913,
+      "PLANNING_COORDINATION": 2.1437449999993987,
+      "VERIFICATION": 0.10986700000012206
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        20.644005000000107,
+        20.688162999999804,
+        20.617772999999943
+      ]
+    ],
+    "savingMs": 17.928796000000148
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 97,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-097",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "repetitive",
+            "family": "pattern-match",
+            "kind": "leaf",
+            "seed": 447260188,
+            "size": 282890
+          },
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 3955469415,
+            "size": 984
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline pattern-match + spmv"
+      }
+    },
+    "objectiveId": "heldout-097",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|repetitive",
+      "contextConverged": false,
+      "descriptor": "repetitive",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-097/0",
+      "mode": "family-transfer",
+      "size": 282890,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    },
+    {
+      "context": "spmv|S|uniform",
+      "contextConverged": false,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-097/1",
+      "mode": "family-transfer",
+      "size": 984,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (2 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 1.100135999999111,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "kmp",
+        "ms": 1.2243949999992765
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.05125199999929464,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ad6dc47db3ebadadb4b982f02ec924242c6aa976dbe0d58ce5b4779942031bf1",
+      "invalidated": [],
+      "leafId": "heldout-097/0",
+      "nonConverged": [],
+      "referenceHash": "ad6dc47db3ebadadb4b982f02ec924242c6aa976dbe0d58ce5b4779942031bf1",
+      "repeatHashes": [
+        "ad6dc47db3ebadadb4b982f02ec924242c6aa976dbe0d58ce5b4779942031bf1",
+        "ad6dc47db3ebadadb4b982f02ec924242c6aa976dbe0d58ce5b4779942031bf1",
+        "ad6dc47db3ebadadb4b982f02ec924242c6aa976dbe0d58ce5b4779942031bf1"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "43bd6b72db70bb77ff0bc573c9d82346967661c043976c27e62a5ea8448cacbe",
+      "invalidated": [],
+      "leafId": "heldout-097/1",
+      "nonConverged": [],
+      "referenceHash": "43bd6b72db70bb77ff0bc573c9d82346967661c043976c27e62a5ea8448cacbe",
+      "repeatHashes": [
+        "43bd6b72db70bb77ff0bc573c9d82346967661c043976c27e62a5ea8448cacbe",
+        "43bd6b72db70bb77ff0bc573c9d82346967661c043976c27e62a5ea8448cacbe",
+        "43bd6b72db70bb77ff0bc573c9d82346967661c043976c27e62a5ea8448cacbe"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          1.0927000000010594,
+          1.0921290000005683,
+          1.096826000000874
+        ],
+        "kmp": [
+          1.2311329999993177,
+          1.2526070000003529,
+          1.2322889999995823
+        ],
+        "naive-scan-reference": [
+          17.9262319999998,
+          17.422458000000915,
+          17.38531200000034
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.043177000001378474,
+          0.04616799999894283,
+          0.046980000000985456
+        ],
+        "spmv-csr": [
+          0.08741100000042934,
+          0.08155799999985902,
+          0.09046800000032817
+        ],
+        "spmv-dense-reference": [
+          3.2990480000007665,
+          3.2269730000007257,
+          3.461366999999882
+        ]
+      }
+    ],
+    "baselineMs": 20.721506000001682,
+    "engineCostMs": 4.654214999998658,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.033982999999352614,
+      "EXECUTION": 1.1513879999984056,
+      "LEARNING": 1.2243949999992765,
+      "MEMORY": 0.09911699999975099,
+      "PLANNING_COORDINATION": 0.47921300000234623,
+      "VERIFICATION": 1.6661189999995258
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        17.9262319999998,
+        17.422458000000915,
+        17.38531200000034
+      ],
+      [
+        3.2990480000007665,
+        3.2269730000007257,
+        3.461366999999882
+      ]
+    ],
+    "savingMs": 16.067291000003024
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

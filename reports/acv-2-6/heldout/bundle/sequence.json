@@ -1,0 +1,1364 @@
+{
+  "bootstrapSeed": 57008001,
+  "costUnit": "measured CPU wall-clock ms on one shared VM",
+  "economics": {
+    "baselineTotalMs": 3804.1848290000103,
+    "breakEvenIndex": 31,
+    "deltaMs": 2101.5553130000144,
+    "engineTotalMs": 1702.629515999996,
+    "meanDeltaCi": {
+      "hi": 11.27968373417733,
+      "lo": 6.628467966244689,
+      "mean": 8.86732199578065,
+      "resamples": 10000,
+      "seed": 57008001
+    },
+    "objectives": 237,
+    "relativeCi": {
+      "hi": 0.6271260423108462,
+      "lo": 0.4652228900908122,
+      "mean": 0.5524324940732286,
+      "resamples": 10000,
+      "seed": 57008002
+    },
+    "relativeGain": 0.5524324940732286
+  },
+  "limitations": [
+    "All costs are measured CPU wall-clock milliseconds on one shared VM in Node; they are not production or customer measurements.",
+    "The frozen baseline of each family is its declared reference strategy; savings depend on that declared baseline.",
+    "Learning (probe-scale exploration, re-measurement, reuse gates, Virtual Silicon characterization), planning, verification, convergence checks and memory are charged in full.",
+    "GPU and TPU are architecture targets with no adapter (NOT_AVAILABLE); Virtual Silicon is a software simulation and energy figures are proxies; 4D-SCP STUB (power: needs real board; acquisition gate LOCKED (0 of 5)); the physical chip is not established.",
+    "This is an engineering acceptance record, not a customer savings claim; commitments, spending and production deployment require human sign-off."
+  ],
+  "milestone": "ACV-2.6 — Paired-Incumbent Dispatch & Ultra-Low-Overhead LEAVE_ALONE (corrective milestone after ACV-2.5; same 24 checks, same thresholds)",
+  "mode": "heldout",
+  "objectives": 237,
+  "perObjective": [
+    {
+      "baselineMs": 2.0959880000000055,
+      "engineCostMs": 9.253768000000008,
+      "objectiveId": "heldout-000"
+    },
+    {
+      "baselineMs": 21.888585000000035,
+      "engineCostMs": 17.336433999999997,
+      "objectiveId": "heldout-001"
+    },
+    {
+      "baselineMs": 2.9060120000000325,
+      "engineCostMs": 8.879422999999974,
+      "objectiveId": "heldout-002"
+    },
+    {
+      "baselineMs": 46.07266800000002,
+      "engineCostMs": 82.803627,
+      "objectiveId": "heldout-003"
+    },
+    {
+      "baselineMs": 11.149001999999882,
+      "engineCostMs": 28.83644900000013,
+      "objectiveId": "heldout-004"
+    },
+    {
+      "baselineMs": 38.15628600000014,
+      "engineCostMs": 9.417277000000013,
+      "objectiveId": "heldout-005"
+    },
+    {
+      "baselineMs": 1.3914929999998549,
+      "engineCostMs": 5.212624999999889,
+      "objectiveId": "heldout-006"
+    },
+    {
+      "baselineMs": 5.349203999999872,
+      "engineCostMs": 5.451487000000043,
+      "objectiveId": "heldout-007"
+    },
+    {
+      "baselineMs": 0.026076000000102795,
+      "engineCostMs": 2.840452000000141,
+      "objectiveId": "heldout-008"
+    },
+    {
+      "baselineMs": 3.0224110000001474,
+      "engineCostMs": 1.8605999999999767,
+      "objectiveId": "heldout-009"
+    },
+    {
+      "baselineMs": 27.081001000000015,
+      "engineCostMs": 24.104221000000052,
+      "objectiveId": "heldout-010"
+    },
+    {
+      "baselineMs": 14.421092000000044,
+      "engineCostMs": 31.55867000000012,
+      "objectiveId": "heldout-011"
+    },
+    {
+      "baselineMs": 1.7494060000001355,
+      "engineCostMs": 4.277437000000191,
+      "objectiveId": "heldout-012"
+    },
+    {
+      "baselineMs": 11.09696299999996,
+      "engineCostMs": 16.01452900000004,
+      "objectiveId": "heldout-014"
+    },
+    {
+      "baselineMs": 4.739487000000281,
+      "engineCostMs": 10.869022000000314,
+      "objectiveId": "heldout-015"
+    },
+    {
+      "baselineMs": 47.051502000000255,
+      "engineCostMs": 33.76973300000009,
+      "objectiveId": "heldout-016"
+    },
+    {
+      "baselineMs": 18.237398000000212,
+      "engineCostMs": 5.100210000000061,
+      "objectiveId": "heldout-017"
+    },
+    {
+      "baselineMs": 8.887800999999854,
+      "engineCostMs": 9.718116999999893,
+      "objectiveId": "heldout-018"
+    },
+    {
+      "baselineMs": 16.084276000000045,
+      "engineCostMs": 2.6844499999997424,
+      "objectiveId": "heldout-019"
+    },
+    {
+      "baselineMs": 13.70334099999991,
+      "engineCostMs": 29.874017999999978,
+      "objectiveId": "heldout-020"
+    },
+    {
+      "baselineMs": 20.27075100000002,
+      "engineCostMs": 32.74953499999992,
+      "objectiveId": "heldout-021"
+    },
+    {
+      "baselineMs": 39.34068900000011,
+      "engineCostMs": 16.65994200000023,
+      "objectiveId": "heldout-022"
+    },
+    {
+      "baselineMs": 19.486229000000094,
+      "engineCostMs": 1.8431000000000495,
+      "objectiveId": "heldout-023"
+    },
+    {
+      "baselineMs": 7.761588999999731,
+      "engineCostMs": 8.078020999999808,
+      "objectiveId": "heldout-024"
+    },
+    {
+      "baselineMs": 5.836905999999999,
+      "engineCostMs": 8.13103000000001,
+      "objectiveId": "heldout-025"
+    },
+    {
+      "baselineMs": 6.19437999999991,
+      "engineCostMs": 15.176058000000012,
+      "objectiveId": "heldout-026"
+    },
+    {
+      "baselineMs": 5.611139000000094,
+      "engineCostMs": 7.637511999999788,
+      "objectiveId": "heldout-027"
+    },
+    {
+      "baselineMs": 55.21600899999976,
+      "engineCostMs": 33.37318499999992,
+      "objectiveId": "heldout-028"
+    },
+    {
+      "baselineMs": 13.22239400000035,
+      "engineCostMs": 4.449172999999973,
+      "objectiveId": "heldout-029"
+    },
+    {
+      "baselineMs": 6.250320000000102,
+      "engineCostMs": 14.683718999999655,
+      "objectiveId": "heldout-030"
+    },
+    {
+      "baselineMs": 15.405571000000236,
+      "engineCostMs": 4.63202100000035,
+      "objectiveId": "heldout-031"
+    },
+    {
+      "baselineMs": 7.323800000000119,
+      "engineCostMs": 4.683807000000343,
+      "objectiveId": "heldout-032"
+    },
+    {
+      "baselineMs": 2.0538900000001377,
+      "engineCostMs": 2.03393799999958,
+      "objectiveId": "heldout-033"
+    },
+    {
+      "baselineMs": 38.16842699999961,
+      "engineCostMs": 13.212376000000404,
+      "objectiveId": "heldout-034"
+    },
+    {
+      "baselineMs": 3.978482999999869,
+      "engineCostMs": 9.377810999999383,
+      "objectiveId": "heldout-035"
+    },
+    {
+      "baselineMs": 2.318844000000354,
+      "engineCostMs": 3.0074799999993047,
+      "objectiveId": "heldout-036"
+    },
+    {
+      "baselineMs": 3.893815000000359,
+      "engineCostMs": 7.917731999999887,
+      "objectiveId": "heldout-037"
+    },
+    {
+      "baselineMs": 10.292446999999811,
+      "engineCostMs": 3.351212999999916,
+      "objectiveId": "heldout-038"
+    },
+    {
+      "baselineMs": 8.29082599999947,
+      "engineCostMs": 17.69479599999977,
+      "objectiveId": "heldout-039"
+    },
+    {
+      "baselineMs": 0.048324000000320666,
+      "engineCostMs": 4.124641999999767,
+      "objectiveId": "heldout-040"
+    },
+    {
+      "baselineMs": 74.02198399999997,
+      "engineCostMs": 33.735138999999435,
+      "objectiveId": "heldout-041"
+    },
+    {
+      "baselineMs": 6.093343000000459,
+      "engineCostMs": 6.326961000000665,
+      "objectiveId": "heldout-042"
+    },
+    {
+      "baselineMs": 3.65280200000052,
+      "engineCostMs": 4.846050999999534,
+      "objectiveId": "heldout-043"
+    },
+    {
+      "baselineMs": 4.690714999999727,
+      "engineCostMs": 4.681030999999166,
+      "objectiveId": "heldout-044"
+    },
+    {
+      "baselineMs": 15.237186999999722,
+      "engineCostMs": 3.2681689999999435,
+      "objectiveId": "heldout-045"
+    },
+    {
+      "baselineMs": 4.680644999999458,
+      "engineCostMs": 5.7993259999993825,
+      "objectiveId": "heldout-046"
+    },
+    {
+      "baselineMs": 5.50827500000014,
+      "engineCostMs": 6.571929999999156,
+      "objectiveId": "heldout-047"
+    },
+    {
+      "baselineMs": 22.235593000000335,
+      "engineCostMs": 12.78067099999953,
+      "objectiveId": "heldout-048"
+    },
+    {
+      "baselineMs": 4.028989999999794,
+      "engineCostMs": 1.3321970000006331,
+      "objectiveId": "heldout-049"
+    },
+    {
+      "baselineMs": 7.858543999999711,
+      "engineCostMs": 8.602343000000474,
+      "objectiveId": "heldout-050"
+    },
+    {
+      "baselineMs": 14.975773000000117,
+      "engineCostMs": 6.4948990000002595,
+      "objectiveId": "heldout-051"
+    },
+    {
+      "baselineMs": 20.996336000000156,
+      "engineCostMs": 3.995025000000169,
+      "objectiveId": "heldout-052"
+    },
+    {
+      "baselineMs": 1.3479180000003907,
+      "engineCostMs": 2.5656749999998283,
+      "objectiveId": "heldout-053"
+    },
+    {
+      "baselineMs": 58.75452200000018,
+      "engineCostMs": 34.590979999999945,
+      "objectiveId": "heldout-054"
+    },
+    {
+      "baselineMs": 12.75400400000035,
+      "engineCostMs": 2.7397250000003623,
+      "objectiveId": "heldout-055"
+    },
+    {
+      "baselineMs": 5.486993999999868,
+      "engineCostMs": 12.530665000000226,
+      "objectiveId": "heldout-056"
+    },
+    {
+      "baselineMs": 3.324959999999919,
+      "engineCostMs": 11.86810499999956,
+      "objectiveId": "heldout-057"
+    },
+    {
+      "baselineMs": 7.409051999999974,
+      "engineCostMs": 0.6143769999998767,
+      "objectiveId": "heldout-058"
+    },
+    {
+      "baselineMs": 20.602853000000323,
+      "engineCostMs": 0.3953940000001239,
+      "objectiveId": "heldout-059"
+    },
+    {
+      "baselineMs": 2.0675979999996343,
+      "engineCostMs": 2.808796999999686,
+      "objectiveId": "heldout-060"
+    },
+    {
+      "baselineMs": 82.12754399999994,
+      "engineCostMs": 2.0292289999997593,
+      "objectiveId": "heldout-061"
+    },
+    {
+      "baselineMs": 1.4957079999994676,
+      "engineCostMs": 1.4014320000005682,
+      "objectiveId": "heldout-062"
+    },
+    {
+      "baselineMs": 7.049377999999706,
+      "engineCostMs": 1.5133240000004662,
+      "objectiveId": "heldout-063"
+    },
+    {
+      "baselineMs": 41.92496000000028,
+      "engineCostMs": 6.612618000000111,
+      "objectiveId": "heldout-064"
+    },
+    {
+      "baselineMs": 3.776633000000402,
+      "engineCostMs": 4.159865999999965,
+      "objectiveId": "heldout-065"
+    },
+    {
+      "baselineMs": 12.82124500000009,
+      "engineCostMs": 13.706465000000208,
+      "objectiveId": "heldout-066"
+    },
+    {
+      "baselineMs": 0.473878999999215,
+      "engineCostMs": 3.333794999998645,
+      "objectiveId": "heldout-067"
+    },
+    {
+      "baselineMs": 5.026905999999144,
+      "engineCostMs": 4.254826999998841,
+      "objectiveId": "heldout-068"
+    },
+    {
+      "baselineMs": 4.902604999999312,
+      "engineCostMs": 1.4125329999988026,
+      "objectiveId": "heldout-069"
+    },
+    {
+      "baselineMs": 0.018645000000105938,
+      "engineCostMs": 0.9152329999997164,
+      "objectiveId": "heldout-070"
+    },
+    {
+      "baselineMs": 13.257791999998517,
+      "engineCostMs": 1.3566119999995863,
+      "objectiveId": "heldout-071"
+    },
+    {
+      "baselineMs": 4.950022999999419,
+      "engineCostMs": 5.134474000000409,
+      "objectiveId": "heldout-072"
+    },
+    {
+      "baselineMs": 16.65905500000008,
+      "engineCostMs": 2.7205789999989065,
+      "objectiveId": "heldout-073"
+    },
+    {
+      "baselineMs": 2.5830000000005384,
+      "engineCostMs": 2.169996999999057,
+      "objectiveId": "heldout-074"
+    },
+    {
+      "baselineMs": 26.21596700000009,
+      "engineCostMs": 14.842188000000533,
+      "objectiveId": "heldout-075"
+    },
+    {
+      "baselineMs": 88.05299600000035,
+      "engineCostMs": 1.0729890000002342,
+      "objectiveId": "heldout-076"
+    },
+    {
+      "baselineMs": 10.586406999998871,
+      "engineCostMs": 4.6377229999998235,
+      "objectiveId": "heldout-077"
+    },
+    {
+      "baselineMs": 11.01463800000056,
+      "engineCostMs": 6.097105000000738,
+      "objectiveId": "heldout-078"
+    },
+    {
+      "baselineMs": 4.908481999998912,
+      "engineCostMs": 5.137384999999995,
+      "objectiveId": "heldout-079"
+    },
+    {
+      "baselineMs": 42.82975500000066,
+      "engineCostMs": 3.519850000000588,
+      "objectiveId": "heldout-080"
+    },
+    {
+      "baselineMs": 22.123837999999523,
+      "engineCostMs": 34.48410700000022,
+      "objectiveId": "heldout-081"
+    },
+    {
+      "baselineMs": 8.763175000000047,
+      "engineCostMs": 1.817746000000625,
+      "objectiveId": "heldout-082"
+    },
+    {
+      "baselineMs": 1.1050749999994878,
+      "engineCostMs": 1.322717000000921,
+      "objectiveId": "heldout-083"
+    },
+    {
+      "baselineMs": 1.0493370000003779,
+      "engineCostMs": 1.5071790000001783,
+      "objectiveId": "heldout-084"
+    },
+    {
+      "baselineMs": 5.147999999999229,
+      "engineCostMs": 0.7819830000007642,
+      "objectiveId": "heldout-085"
+    },
+    {
+      "baselineMs": 19.6070550000004,
+      "engineCostMs": 0.5904810000010912,
+      "objectiveId": "heldout-086"
+    },
+    {
+      "baselineMs": 8.798155000000406,
+      "engineCostMs": 5.193180000000211,
+      "objectiveId": "heldout-087"
+    },
+    {
+      "baselineMs": 83.05652999999984,
+      "engineCostMs": 1.1923470000001544,
+      "objectiveId": "heldout-088"
+    },
+    {
+      "baselineMs": 1.9552980000007665,
+      "engineCostMs": 0.5077380000002449,
+      "objectiveId": "heldout-089"
+    },
+    {
+      "baselineMs": 8.450130999999601,
+      "engineCostMs": 4.214316999999937,
+      "objectiveId": "heldout-090"
+    },
+    {
+      "baselineMs": 2.387167999999292,
+      "engineCostMs": 2.6397950000009587,
+      "objectiveId": "heldout-091"
+    },
+    {
+      "baselineMs": 3.8902730000008887,
+      "engineCostMs": 1.6883390000002692,
+      "objectiveId": "heldout-092"
+    },
+    {
+      "baselineMs": 10.254906999998639,
+      "engineCostMs": 1.9430480000009993,
+      "objectiveId": "heldout-093"
+    },
+    {
+      "baselineMs": 5.445820999999341,
+      "engineCostMs": 5.6388499999993655,
+      "objectiveId": "heldout-094"
+    },
+    {
+      "baselineMs": 1.6134750000001077,
+      "engineCostMs": 1.1256790000006731,
+      "objectiveId": "heldout-095"
+    },
+    {
+      "baselineMs": 4.130347999998776,
+      "engineCostMs": 8.468563000000358,
+      "objectiveId": "heldout-096"
+    },
+    {
+      "baselineMs": 20.721506000001682,
+      "engineCostMs": 4.654214999998658,
+      "objectiveId": "heldout-097"
+    },
+    {
+      "baselineMs": 6.069234999999026,
+      "engineCostMs": 1.5031240000007529,
+      "objectiveId": "heldout-098"
+    },
+    {
+      "baselineMs": 3.9479360000004817,
+      "engineCostMs": 0.36571700000058627,
+      "objectiveId": "heldout-099"
+    },
+    {
+      "baselineMs": 13.225469000000885,
+      "engineCostMs": 2.3003539999990608,
+      "objectiveId": "heldout-100"
+    },
+    {
+      "baselineMs": 40.9581560000006,
+      "engineCostMs": 12.935879000000568,
+      "objectiveId": "heldout-102"
+    },
+    {
+      "baselineMs": 2.1188579999998183,
+      "engineCostMs": 2.4379750000007334,
+      "objectiveId": "heldout-103"
+    },
+    {
+      "baselineMs": 5.927904000000126,
+      "engineCostMs": 0.5536229999997886,
+      "objectiveId": "heldout-104"
+    },
+    {
+      "baselineMs": 56.43450499999926,
+      "engineCostMs": 33.68781500000114,
+      "objectiveId": "heldout-105"
+    },
+    {
+      "baselineMs": 2.683714000000691,
+      "engineCostMs": 1.5963929999998072,
+      "objectiveId": "heldout-106"
+    },
+    {
+      "baselineMs": 7.066509000000224,
+      "engineCostMs": 6.768166999998357,
+      "objectiveId": "heldout-107"
+    },
+    {
+      "baselineMs": 6.808252000000721,
+      "engineCostMs": 4.879885999998805,
+      "objectiveId": "heldout-108"
+    },
+    {
+      "baselineMs": 6.361351999999897,
+      "engineCostMs": 0.5519969999986643,
+      "objectiveId": "heldout-109"
+    },
+    {
+      "baselineMs": 0.02082700000028126,
+      "engineCostMs": 1.552996999998868,
+      "objectiveId": "heldout-110"
+    },
+    {
+      "baselineMs": 69.26152100000036,
+      "engineCostMs": 5.780516999999236,
+      "objectiveId": "heldout-111"
+    },
+    {
+      "baselineMs": 27.481494999999995,
+      "engineCostMs": 5.1102499999997235,
+      "objectiveId": "heldout-112"
+    },
+    {
+      "baselineMs": 0.8406829999985348,
+      "engineCostMs": 1.7076669999987644,
+      "objectiveId": "heldout-113"
+    },
+    {
+      "baselineMs": 15.438664999999673,
+      "engineCostMs": 16.53433700000096,
+      "objectiveId": "heldout-114"
+    },
+    {
+      "baselineMs": 9.518366000000242,
+      "engineCostMs": 0.577103999999963,
+      "objectiveId": "heldout-115"
+    },
+    {
+      "baselineMs": 7.418955999999525,
+      "engineCostMs": 6.895730999998705,
+      "objectiveId": "heldout-116"
+    },
+    {
+      "baselineMs": 1.371237999999721,
+      "engineCostMs": 1.0955560000002151,
+      "objectiveId": "heldout-117"
+    },
+    {
+      "baselineMs": 7.0020800000002055,
+      "engineCostMs": 1.4126420000011422,
+      "objectiveId": "heldout-118"
+    },
+    {
+      "baselineMs": 27.17920200000117,
+      "engineCostMs": 4.068282000000181,
+      "objectiveId": "heldout-119"
+    },
+    {
+      "baselineMs": 12.993456999999978,
+      "engineCostMs": 9.201104999999984,
+      "objectiveId": "heldout-120"
+    },
+    {
+      "baselineMs": 5.524300000000011,
+      "engineCostMs": 6.122884999999997,
+      "objectiveId": "heldout-121"
+    },
+    {
+      "baselineMs": 5.0080259999999726,
+      "engineCostMs": 6.52173700000003,
+      "objectiveId": "heldout-122"
+    },
+    {
+      "baselineMs": 13.634799999999984,
+      "engineCostMs": 16.324743000000012,
+      "objectiveId": "heldout-123"
+    },
+    {
+      "baselineMs": 24.291750999999977,
+      "engineCostMs": 3.9223690000000033,
+      "objectiveId": "heldout-124"
+    },
+    {
+      "baselineMs": 6.7848690000000715,
+      "engineCostMs": 4.746302000000014,
+      "objectiveId": "heldout-125"
+    },
+    {
+      "baselineMs": 5.345802000000049,
+      "engineCostMs": 1.1015879999999925,
+      "objectiveId": "heldout-126"
+    },
+    {
+      "baselineMs": 19.019131000000016,
+      "engineCostMs": 7.089851000000067,
+      "objectiveId": "heldout-127"
+    },
+    {
+      "baselineMs": 16.629057999999986,
+      "engineCostMs": 12.11845900000003,
+      "objectiveId": "heldout-128"
+    },
+    {
+      "baselineMs": 82.18639200000007,
+      "engineCostMs": 1.0720499999999902,
+      "objectiveId": "heldout-129"
+    },
+    {
+      "baselineMs": 18.480332999999973,
+      "engineCostMs": 0.6827310000001034,
+      "objectiveId": "heldout-130"
+    },
+    {
+      "baselineMs": 7.0746650000000955,
+      "engineCostMs": 8.730242999999973,
+      "objectiveId": "heldout-131"
+    },
+    {
+      "baselineMs": 7.330071000000089,
+      "engineCostMs": 4.3771059999999125,
+      "objectiveId": "heldout-132"
+    },
+    {
+      "baselineMs": 46.96695900000009,
+      "engineCostMs": 3.8470769999998993,
+      "objectiveId": "heldout-133"
+    },
+    {
+      "baselineMs": 9.965862000000016,
+      "engineCostMs": 3.9153939999998784,
+      "objectiveId": "heldout-134"
+    },
+    {
+      "baselineMs": 2.658089999999902,
+      "engineCostMs": 3.1808340000000044,
+      "objectiveId": "heldout-135"
+    },
+    {
+      "baselineMs": 2.6309479999999894,
+      "engineCostMs": 2.9235490000000937,
+      "objectiveId": "heldout-136"
+    },
+    {
+      "baselineMs": 20.38223999999991,
+      "engineCostMs": 4.9649839999999585,
+      "objectiveId": "heldout-137"
+    },
+    {
+      "baselineMs": 4.2556489999999485,
+      "engineCostMs": 4.186490000000049,
+      "objectiveId": "heldout-138"
+    },
+    {
+      "baselineMs": 7.373342000000321,
+      "engineCostMs": 4.018507,
+      "objectiveId": "heldout-139"
+    },
+    {
+      "baselineMs": 1.3388530000001992,
+      "engineCostMs": 2.2331599999997707,
+      "objectiveId": "heldout-140"
+    },
+    {
+      "baselineMs": 24.60327499999994,
+      "engineCostMs": 12.56545399999959,
+      "objectiveId": "heldout-141"
+    },
+    {
+      "baselineMs": 26.694213000000673,
+      "engineCostMs": 6.564492999999857,
+      "objectiveId": "heldout-142"
+    },
+    {
+      "baselineMs": 11.688603999999941,
+      "engineCostMs": 0.6788919999999052,
+      "objectiveId": "heldout-143"
+    },
+    {
+      "baselineMs": 7.4617590000002565,
+      "engineCostMs": 8.071212000000287,
+      "objectiveId": "heldout-144"
+    },
+    {
+      "baselineMs": 2.146252999999888,
+      "engineCostMs": 1.0962359999998625,
+      "objectiveId": "heldout-145"
+    },
+    {
+      "baselineMs": 82.3326089999996,
+      "engineCostMs": 0.7226540000001478,
+      "objectiveId": "heldout-146"
+    },
+    {
+      "baselineMs": 6.419205000000147,
+      "engineCostMs": 7.117921999999908,
+      "objectiveId": "heldout-147"
+    },
+    {
+      "baselineMs": 5.138007000000016,
+      "engineCostMs": 0.48859200000015335,
+      "objectiveId": "heldout-148"
+    },
+    {
+      "baselineMs": 21.447791999999936,
+      "engineCostMs": 3.985715000000255,
+      "objectiveId": "heldout-149"
+    },
+    {
+      "baselineMs": 36.919444999999996,
+      "engineCostMs": 13.248969999999645,
+      "objectiveId": "heldout-150"
+    },
+    {
+      "baselineMs": 8.706209999999828,
+      "engineCostMs": 1.7036760000000868,
+      "objectiveId": "heldout-151"
+    },
+    {
+      "baselineMs": 1.6283990000001722,
+      "engineCostMs": 1.8650410000000193,
+      "objectiveId": "heldout-152"
+    },
+    {
+      "baselineMs": 13.308148999999958,
+      "engineCostMs": 11.432925999999952,
+      "objectiveId": "heldout-153"
+    },
+    {
+      "baselineMs": 5.022813000000042,
+      "engineCostMs": 5.945933999999852,
+      "objectiveId": "heldout-154"
+    },
+    {
+      "baselineMs": 8.492675000000418,
+      "engineCostMs": 1.1759519999995973,
+      "objectiveId": "heldout-155"
+    },
+    {
+      "baselineMs": 0.42118299999992814,
+      "engineCostMs": 1.4646880000000237,
+      "objectiveId": "heldout-156"
+    },
+    {
+      "baselineMs": 9.354952999999568,
+      "engineCostMs": 5.597233000000415,
+      "objectiveId": "heldout-157"
+    },
+    {
+      "baselineMs": 12.429197999999815,
+      "engineCostMs": 3.019734999999855,
+      "objectiveId": "heldout-158"
+    },
+    {
+      "baselineMs": 1.650826999999481,
+      "engineCostMs": 1.8450259999999616,
+      "objectiveId": "heldout-159"
+    },
+    {
+      "baselineMs": 0.016856999999617983,
+      "engineCostMs": 2.7540500000004613,
+      "objectiveId": "heldout-160"
+    },
+    {
+      "baselineMs": 50.66543499999989,
+      "engineCostMs": 33.02611799999977,
+      "objectiveId": "heldout-161"
+    },
+    {
+      "baselineMs": 17.263248000000203,
+      "engineCostMs": 0.4807790000004388,
+      "objectiveId": "heldout-162"
+    },
+    {
+      "baselineMs": 9.712336999999934,
+      "engineCostMs": 10.082691999999952,
+      "objectiveId": "heldout-163"
+    },
+    {
+      "baselineMs": 82.17253100000016,
+      "engineCostMs": 0.7382180000004155,
+      "objectiveId": "heldout-164"
+    },
+    {
+      "baselineMs": 22.44974000000002,
+      "engineCostMs": 2.999410999999782,
+      "objectiveId": "heldout-165"
+    },
+    {
+      "baselineMs": 1.985040000000481,
+      "engineCostMs": 2.3093879999996716,
+      "objectiveId": "heldout-166"
+    },
+    {
+      "baselineMs": 1.0735830000003261,
+      "engineCostMs": 1.6683319999992818,
+      "objectiveId": "heldout-167"
+    },
+    {
+      "baselineMs": 9.353360000000066,
+      "engineCostMs": 0.5887240000001839,
+      "objectiveId": "heldout-168"
+    },
+    {
+      "baselineMs": 7.501247999999578,
+      "engineCostMs": 8.224341000000095,
+      "objectiveId": "heldout-169"
+    },
+    {
+      "baselineMs": 10.557387999999264,
+      "engineCostMs": 11.14419799999996,
+      "objectiveId": "heldout-170"
+    },
+    {
+      "baselineMs": 9.01611899999989,
+      "engineCostMs": 9.820542000000387,
+      "objectiveId": "heldout-171"
+    },
+    {
+      "baselineMs": 58.32309600000008,
+      "engineCostMs": 5.299960000000283,
+      "objectiveId": "heldout-172"
+    },
+    {
+      "baselineMs": 82.18702399999984,
+      "engineCostMs": 0.731420000000071,
+      "objectiveId": "heldout-173"
+    },
+    {
+      "baselineMs": 0.9309100000000399,
+      "engineCostMs": 1.5105100000000675,
+      "objectiveId": "heldout-174"
+    },
+    {
+      "baselineMs": 8.729544000000715,
+      "engineCostMs": 4.508692000000337,
+      "objectiveId": "heldout-175"
+    },
+    {
+      "baselineMs": 46.826740999999856,
+      "engineCostMs": 31.903331999999864,
+      "objectiveId": "heldout-176"
+    },
+    {
+      "baselineMs": 3.813623000000007,
+      "engineCostMs": 1.551516000000447,
+      "objectiveId": "heldout-178"
+    },
+    {
+      "baselineMs": 57.77055999999993,
+      "engineCostMs": 5.448272000000543,
+      "objectiveId": "heldout-179"
+    },
+    {
+      "baselineMs": 2.121433000000252,
+      "engineCostMs": 2.380036999999902,
+      "objectiveId": "heldout-180"
+    },
+    {
+      "baselineMs": 15.4089699999995,
+      "engineCostMs": 11.559078999999656,
+      "objectiveId": "heldout-181"
+    },
+    {
+      "baselineMs": 55.10481499999969,
+      "engineCostMs": 37.00817499999994,
+      "objectiveId": "heldout-182"
+    },
+    {
+      "baselineMs": 15.64409599999999,
+      "engineCostMs": 0.5209409999997661,
+      "objectiveId": "heldout-183"
+    },
+    {
+      "baselineMs": 20.644005000000107,
+      "engineCostMs": 2.715208999999959,
+      "objectiveId": "heldout-184"
+    },
+    {
+      "baselineMs": 3.339566000000559,
+      "engineCostMs": 1.5886149999996633,
+      "objectiveId": "heldout-185"
+    },
+    {
+      "baselineMs": 1.0260079999998197,
+      "engineCostMs": 0.9261310000001686,
+      "objectiveId": "heldout-186"
+    },
+    {
+      "baselineMs": 31.26058799999919,
+      "engineCostMs": 8.605710000000727,
+      "objectiveId": "heldout-187"
+    },
+    {
+      "baselineMs": 30.329171000001224,
+      "engineCostMs": 12.682979999999588,
+      "objectiveId": "heldout-188"
+    },
+    {
+      "baselineMs": 6.209144000000379,
+      "engineCostMs": 0.5222110000013345,
+      "objectiveId": "heldout-189"
+    },
+    {
+      "baselineMs": 9.238984000001437,
+      "engineCostMs": 9.965291000000434,
+      "objectiveId": "heldout-190"
+    },
+    {
+      "baselineMs": 7.56903500000044,
+      "engineCostMs": 11.26528800000051,
+      "objectiveId": "heldout-191"
+    },
+    {
+      "baselineMs": 38.4667300000001,
+      "engineCostMs": 2.3014750000002095,
+      "objectiveId": "heldout-192"
+    },
+    {
+      "baselineMs": 2.0823789999994915,
+      "engineCostMs": 1.3116989999998623,
+      "objectiveId": "heldout-193"
+    },
+    {
+      "baselineMs": 12.121008999998594,
+      "engineCostMs": 10.878829999999653,
+      "objectiveId": "heldout-194"
+    },
+    {
+      "baselineMs": 1.7961059999997815,
+      "engineCostMs": 2.0531389999996463,
+      "objectiveId": "heldout-195"
+    },
+    {
+      "baselineMs": 2.3907319999998435,
+      "engineCostMs": 1.1524700000009034,
+      "objectiveId": "heldout-196"
+    },
+    {
+      "baselineMs": 20.57430800000111,
+      "engineCostMs": 0.6912410000004456,
+      "objectiveId": "heldout-197"
+    },
+    {
+      "baselineMs": 23.917539000000033,
+      "engineCostMs": 2.131223999998838,
+      "objectiveId": "heldout-198"
+    },
+    {
+      "baselineMs": 37.51507800000036,
+      "engineCostMs": 2.3230729999995674,
+      "objectiveId": "heldout-199"
+    },
+    {
+      "baselineMs": 0.01849700000093435,
+      "engineCostMs": 3.7233629999991535,
+      "objectiveId": "heldout-200"
+    },
+    {
+      "baselineMs": 12.668659999999363,
+      "engineCostMs": 11.253519000001688,
+      "objectiveId": "heldout-201"
+    },
+    {
+      "baselineMs": 92.6931999999997,
+      "engineCostMs": 12.000394000000597,
+      "objectiveId": "heldout-202"
+    },
+    {
+      "baselineMs": 20.57705100000021,
+      "engineCostMs": 0.5239430000001448,
+      "objectiveId": "heldout-203"
+    },
+    {
+      "baselineMs": 36.51694099999986,
+      "engineCostMs": 13.012267999998585,
+      "objectiveId": "heldout-204"
+    },
+    {
+      "baselineMs": 9.3748429999996,
+      "engineCostMs": 9.516245000000708,
+      "objectiveId": "heldout-205"
+    },
+    {
+      "baselineMs": 18.665549000001192,
+      "engineCostMs": 0.49968599999920116,
+      "objectiveId": "heldout-206"
+    },
+    {
+      "baselineMs": 4.348433999999543,
+      "engineCostMs": 0.9785640000009153,
+      "objectiveId": "heldout-207"
+    },
+    {
+      "baselineMs": 0.9044119999998657,
+      "engineCostMs": 1.25576700000056,
+      "objectiveId": "heldout-208"
+    },
+    {
+      "baselineMs": 7.881509000000733,
+      "engineCostMs": 1.2391900000002352,
+      "objectiveId": "heldout-209"
+    },
+    {
+      "baselineMs": 11.521985999999742,
+      "engineCostMs": 12.308453999999983,
+      "objectiveId": "heldout-210"
+    },
+    {
+      "baselineMs": 16.419660000001386,
+      "engineCostMs": 0.4459079999996902,
+      "objectiveId": "heldout-211"
+    },
+    {
+      "baselineMs": 9.127320000001419,
+      "engineCostMs": 9.295775000000503,
+      "objectiveId": "heldout-212"
+    },
+    {
+      "baselineMs": 7.5722550000009505,
+      "engineCostMs": 2.91822300000058,
+      "objectiveId": "heldout-213"
+    },
+    {
+      "baselineMs": 5.1969890000000305,
+      "engineCostMs": 0.4745699999984936,
+      "objectiveId": "heldout-214"
+    },
+    {
+      "baselineMs": 8.381437000000005,
+      "engineCostMs": 4.36790099999962,
+      "objectiveId": "heldout-215"
+    },
+    {
+      "baselineMs": 35.76749899999959,
+      "engineCostMs": 12.902612999998382,
+      "objectiveId": "heldout-216"
+    },
+    {
+      "baselineMs": 4.106477000001178,
+      "engineCostMs": 2.836299999999028,
+      "objectiveId": "heldout-217"
+    },
+    {
+      "baselineMs": 11.944413000001077,
+      "engineCostMs": 11.855648999999175,
+      "objectiveId": "heldout-218"
+    },
+    {
+      "baselineMs": 9.121676999999181,
+      "engineCostMs": 9.099680999999691,
+      "objectiveId": "heldout-219"
+    },
+    {
+      "baselineMs": 6.977607000000717,
+      "engineCostMs": 7.434798999998748,
+      "objectiveId": "heldout-220"
+    },
+    {
+      "baselineMs": 5.139929000000848,
+      "engineCostMs": 0.4096690000005765,
+      "objectiveId": "heldout-221"
+    },
+    {
+      "baselineMs": 8.875668000000587,
+      "engineCostMs": 1.027090000001408,
+      "objectiveId": "heldout-222"
+    },
+    {
+      "baselineMs": 12.959475999999995,
+      "engineCostMs": 0.4787400000004709,
+      "objectiveId": "heldout-223"
+    },
+    {
+      "baselineMs": 53.61857200000122,
+      "engineCostMs": 33.246877999999924,
+      "objectiveId": "heldout-224"
+    },
+    {
+      "baselineMs": 0.9763239999992948,
+      "engineCostMs": 1.7235990000008314,
+      "objectiveId": "heldout-225"
+    },
+    {
+      "baselineMs": 15.724729000001389,
+      "engineCostMs": 2.2760249999992084,
+      "objectiveId": "heldout-226"
+    },
+    {
+      "baselineMs": 21.03973500000029,
+      "engineCostMs": 12.207329999999274,
+      "objectiveId": "heldout-227"
+    },
+    {
+      "baselineMs": 15.016743000000133,
+      "engineCostMs": 1.3828749999993306,
+      "objectiveId": "heldout-228"
+    },
+    {
+      "baselineMs": 12.56492100000105,
+      "engineCostMs": 13.42567500000041,
+      "objectiveId": "heldout-229"
+    },
+    {
+      "baselineMs": 0.029333000000406173,
+      "engineCostMs": 0.8199599999989005,
+      "objectiveId": "heldout-230"
+    },
+    {
+      "baselineMs": 55.85642999999982,
+      "engineCostMs": 33.27101399999992,
+      "objectiveId": "heldout-231"
+    },
+    {
+      "baselineMs": 3.8928089999990334,
+      "engineCostMs": 1.1992119999995339,
+      "objectiveId": "heldout-232"
+    },
+    {
+      "baselineMs": 0.6751189999995404,
+      "engineCostMs": 1.1869630000001052,
+      "objectiveId": "heldout-233"
+    },
+    {
+      "baselineMs": 9.316372000001138,
+      "engineCostMs": 2.838154000000941,
+      "objectiveId": "heldout-234"
+    },
+    {
+      "baselineMs": 22.497643999999127,
+      "engineCostMs": 12.224901999999929,
+      "objectiveId": "heldout-235"
+    },
+    {
+      "baselineMs": 20.149873000000298,
+      "engineCostMs": 2.6903980000006413,
+      "objectiveId": "heldout-236"
+    },
+    {
+      "baselineMs": 20.53346099999908,
+      "engineCostMs": 0.5721190000003844,
+      "objectiveId": "heldout-237"
+    },
+    {
+      "baselineMs": 0.9838019999988319,
+      "engineCostMs": 0.69532000000072,
+      "objectiveId": "heldout-238"
+    },
+    {
+      "baselineMs": 3.5856800000019575,
+      "engineCostMs": 0.4243320000005042,
+      "objectiveId": "heldout-239"
+    }
+  ],
+  "preregSha256": "5ff8129f994945721f76cb829b9cdb835a4d2937befe5ed2eeccab1a85703d3f",
+  "product": "Aethel Node — autonomous computational advantage engine (Shiyan DAP: operating environment and proof interface)",
+  "provenance": {
+    "commitmentsAndSpend": "human sign-off required",
+    "customerSavingsClaim": false,
+    "measured": true,
+    "selfCertifiedCustomerSuccess": false,
+    "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+  },
+  "scope": {
+    "abDistinction": "Workspace governs; Workbench executes. Neither requires an external customer to operate.",
+    "humanResponsibility": "The human remains responsible for commitments, spending and production deployment.",
+    "productBoundary": [
+      {
+        "part": "A — Workspace",
+        "role": "Intelligence, orchestration, objectives, oversight",
+        "status": "Core"
+      },
+      {
+        "part": "B — Workbench",
+        "role": "Execution, experiments, verification",
+        "status": "Core"
+      },
+      {
+        "part": "C — Learning",
+        "role": "Strategy selection and verified memory",
+        "status": "Core"
+      },
+      {
+        "part": "D — Characterization",
+        "role": "Compute evaluation and substrate research",
+        "status": "Core"
+      },
+      {
+        "part": "Economic engine",
+        "role": "Cost, efficiency, convergence, prediction",
+        "status": "Core"
+      },
+      {
+        "part": "Shiyan DAP",
+        "role": "Interface, demonstration, evidence",
+        "status": "Core"
+      }
+    ],
+    "statement": "Aethel Node is an autonomous computational advantage engine, with Shiyan DAP as its operating environment and proof interface. Value creation is the first objective; customer acquisition is a subsequent consequence. The physical silicon ambition remains on the roadmap but must be earned through hardware evidence."
+  },
+  "sequenceSha256": "fd34be55492cb1b6a8157b0dc16536549a0bb236ab08a1133bfefe32e02f79d3",
+  "substrateStatements": {
+    "4d-scp": "4D-SCP: STUB_ONLY. 4D-SCP STUB, not executed; power: needs real board; acquisition gate LOCKED (0 of 5).",
+    "cpu": "CPU: LIVE and reproducible on this machine only; every ACV-2 timing is measured CPU wall-clock time on one shared VM.",
+    "gpu": "GPU: NOT_AVAILABLE. Architecture target only, no device adapter; requests return a null timing and fall back to the CPU. 0 fabricated timings.",
+    "physical-chip": "Physical chip: NOT_ESTABLISHED. No fabricated Aethel processor, no physical power savings and no production silicon result is claimed.",
+    "tpu": "TPU: NOT_AVAILABLE. Architecture target only, no provider or device adapter; requests return a null timing and fall back to the CPU. 0 fabricated timings.",
+    "virtual-silicon": "Virtual Silicon: SOFTWARE_SIMULATION_RESEARCH. Deterministic 4x4 systolic software simulation compared bit for bit with the CPU; cycle counts are model counts and energy figures are proxies; no synthesis was run."
+  },
+  "substrates": [
+    {
+      "boundary": "Executes seeded workloads on this machine's CPU in Node; timings are measured wall-clock milliseconds on this machine only.",
+      "currentPosition": "Experimental execution established",
+      "evidenceClass": "MEASURED_CPU_WALL_CLOCK",
+      "finalAcceptance": "Reproducible workload dispatch",
+      "id": "cpu",
+      "name": "CPU",
+      "status": "LIVE_EXECUTABLE"
+    },
+    {
+      "boundary": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed.",
+      "currentPosition": "Architecture target",
+      "evidenceClass": "NONE",
+      "finalAcceptance": "Real device adapter and measurements",
+      "id": "gpu",
+      "name": "GPU",
+      "status": "ARCHITECTURE_TARGET"
+    },
+    {
+      "boundary": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed.",
+      "currentPosition": "Architecture target",
+      "evidenceClass": "NONE",
+      "finalAcceptance": "Provider/device adapter",
+      "id": "tpu",
+      "name": "TPU",
+      "status": "ARCHITECTURE_TARGET"
+    },
+    {
+      "boundary": "A deterministic software simulation of a 4x4 output-stationary systolic array running on the CPU. Cycle counts are simulator model counts and energy figures are proxies; neither is a hardware measurement. No synthesis was run.",
+      "currentPosition": "Software and simulation research",
+      "evidenceClass": "SOFTWARE_SIMULATION_RESEARCH",
+      "finalAcceptance": "Reproducible synthesis and verification",
+      "id": "virtual-silicon",
+      "name": "Virtual Silicon",
+      "status": "SIMULATION_ONLY"
+    },
+    {
+      "boundary": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU.",
+      "currentPosition": "RTL research prototype",
+      "evidenceClass": "NONE",
+      "finalAcceptance": "Bit-exact hardware validation",
+      "id": "4d-scp",
+      "name": "4D-SCP",
+      "status": "STUB_ONLY"
+    },
+    {
+      "boundary": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU.",
+      "currentPosition": "Not established",
+      "evidenceClass": "NONE",
+      "finalAcceptance": "Future fabrication and board validation",
+      "id": "physical-chip",
+      "name": "Physical chip",
+      "status": "NOT_ESTABLISHED"
+    }
+  ],
+  "thresholds": {
+    "c1MinConvergedRuns": 10,
+    "c1MinIterationSavingShare": 0.25,
+    "c2ExplorationRatioMax": 0.5,
+    "c2MinConvergedContexts": 5,
+    "c3MinNonConverging": 3,
+    "decoysRequired": 3,
+    "e2RelativeCiLowerMin": 0.05,
+    "e3FamiliesPositiveMin": 8,
+    "familiesRequired": 10,
+    "invalidRequired": 3,
+    "ledgerToleranceMs": 0.000001,
+    "minLeavesPerFamily": 8,
+    "o2SecondHalfBetter": true,
+    "p1MinVirtualSilicon": 5,
+    "poisonsRequired": 3,
+    "predictionMinExploit": 50,
+    "r2MinReuseInPhase2": 20,
+    "r3MinLeaves": 20,
+    "regretMax": 0.1,
+    "regretMinLeavesPerFamily": 3,
+    "transferDomainsRequired": [
+      "numerical",
+      "spectral",
+      "graph",
+      "string",
+      "sparse"
+    ],
+    "unseenMinObjectives": 60
+  }
+}

@@ -26,6 +26,7 @@ import { ACV22_ACV2_GUARD } from "./acv22-paths"; ACV22_ACV2_GUARD.addExpected(A
 import { ACV23_ACV2_GUARD } from "./acv23-paths"; ACV23_ACV2_GUARD.addExpected(ACV2_EXPECTED_ADDS); // ACV23 guard: ACV-2.3 adds its own declared lines (checked by check:acv23)
 import { ACV24_ACV2_GUARD } from "./acv24-paths"; ACV24_ACV2_GUARD.addExpected(ACV2_EXPECTED_ADDS); // ACV24 guard: ACV-2.4 adds its own declared lines (checked by check:acv24)
 import { ACV25_ACV2_GUARD } from "./acv25-paths"; ACV25_ACV2_GUARD.addExpected(ACV2_EXPECTED_ADDS); // ACV25 guard: ACV-2.5 adds its own declared lines (checked by check:acv25)
+import { ACV26_ACV2_GUARD } from "./acv26-paths"; ACV26_ACV2_GUARD.addExpected(ACV2_EXPECTED_ADDS); // ACV26 guard: ACV-2.6 adds its own declared lines (checked by check:acv26)
 
 const root = join(import.meta.dirname, "..");
 const git = (...a: string[]) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
@@ -45,6 +46,7 @@ ACV22_ACV2_GUARD.dropLines(pkgAdded); // ACV22 guard: ACV-2.2 package.json lines
 ACV23_ACV2_GUARD.dropLines(pkgAdded); // ACV23 guard: ACV-2.3 package.json lines are checked by check:acv23
 ACV24_ACV2_GUARD.dropLines(pkgAdded); // ACV24 guard: ACV-2.4 package.json lines are checked by check:acv24
 ACV25_ACV2_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines are checked by check:acv25
+ACV26_ACV2_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
 check("package.json lines", pkgAdded.length === 4 && pkgAdded.every((l) => /"(check:acv2|acv2:drive|acv2:verify|acv2:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV21_ACV2_GUARD.dropLines(pageAdded); // ACV21 guard: ACV-2.1 page lines are checked by check:acv21
@@ -52,6 +54,7 @@ ACV22_ACV2_GUARD.dropLines(pageAdded); // ACV22 guard: ACV-2.2 page lines are ch
 ACV23_ACV2_GUARD.dropLines(pageAdded); // ACV23 guard: ACV-2.3 page lines are checked by check:acv23
 ACV24_ACV2_GUARD.dropLines(pageAdded); // ACV24 guard: ACV-2.4 page lines are checked by check:acv24
 ACV25_ACV2_GUARD.dropLines(pageAdded); // ACV25 guard: ACV-2.5 page lines are checked by check:acv25
+ACV26_ACV2_GUARD.dropLines(pageAdded); // ACV26 guard: ACV-2.6 page lines are checked by check:acv26
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv2Section")), "import and render of Acv2Section only");
 for (const f of ACV2_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
@@ -60,6 +63,7 @@ for (const f of ACV2_GUARD_EDITS) {
   ACV23_ACV2_GUARD.dropLines(lines); // ACV23 guard: ACV-2.3 guard lines are checked by check:acv23
   ACV24_ACV2_GUARD.dropLines(lines); // ACV24 guard: ACV-2.4 guard lines are checked by check:acv24
   ACV25_ACV2_GUARD.dropLines(lines); // ACV25 guard: ACV-2.5 guard lines are checked by check:acv25
+  ACV26_ACV2_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
   const max = f === "scripts/check-acv1.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV2_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV2 guard lines`);
 }
@@ -72,6 +76,7 @@ ACV22_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV22 guard
 ACV23_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV23 guard: ACV-2.3 paths are audited by check:acv23
 ACV24_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV24 guard: ACV-2.4 paths are audited by check:acv24
 ACV25_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard: ACV-2.5 paths are audited by check:acv25
+ACV26_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET" && history.acv1Verdict === "MET" && history.acv1Passed === 20 && history.acv1PreregOk, `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; ACV-1 ${history.acv1Verdict} ${history.acv1Passed}/20 seal ${history.acv1PreregOk}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";

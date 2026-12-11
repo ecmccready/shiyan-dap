@@ -1,0 +1,144 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 150,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-150",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 57007150,
+        "size": 1879
+      }
+    },
+    "objectiveId": "heldout-150",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-150/0",
+      "mode": "exploit",
+      "size": 1879,
+      "transfer": {
+        "detail": "evidence for conv-karatsuba64 reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba64",
+      "deliveredArm": "conv-karatsuba64",
+      "deliveredMs": 12.563665000000128,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-150/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "c0b24b27eb997758d4895fc341d8859bb457ea6f97a477463600e1f3f6fda32b",
+      "invalidated": [],
+      "leafId": "heldout-150/0",
+      "nonConverged": [],
+      "referenceHash": "c0b24b27eb997758d4895fc341d8859bb457ea6f97a477463600e1f3f6fda32b",
+      "repeatHashes": [
+        "c0b24b27eb997758d4895fc341d8859bb457ea6f97a477463600e1f3f6fda32b",
+        "c0b24b27eb997758d4895fc341d8859bb457ea6f97a477463600e1f3f6fda32b",
+        "c0b24b27eb997758d4895fc341d8859bb457ea6f97a477463600e1f3f6fda32b"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          11.213416999999936,
+          11.213322999999946,
+          11.151753999999983
+        ],
+        "conv-karatsuba64": [
+          12.460239000000001,
+          12.4302160000002,
+          12.659503999999743
+        ],
+        "conv-schoolbook-baseline": [
+          36.63636399999996,
+          36.919444999999996,
+          36.965318000000025
+        ]
+      }
+    ],
+    "baselineMs": 36.919444999999996,
+    "engineCostMs": 13.248969999999645,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03332399999999325,
+      "EXECUTION": 12.563665000000128,
+      "LEARNING": 0,
+      "MEMORY": 0.0031440000002476154,
+      "PLANNING_COORDINATION": 0.3961419999991449,
+      "VERIFICATION": 0.2526950000001307
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        36.63636399999996,
+        36.919444999999996,
+        36.965318000000025
+      ]
+    ],
+    "savingMs": 23.67047500000035
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

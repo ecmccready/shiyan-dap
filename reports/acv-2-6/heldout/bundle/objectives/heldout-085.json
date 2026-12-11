@@ -1,0 +1,144 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 85,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-085",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 57007085,
+        "size": 512
+      }
+    },
+    "objectiveId": "heldout-085",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|S|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-085/0",
+      "mode": "family-transfer",
+      "size": 512,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.0954810000002908,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-085/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "6ce2560fd48ab5ae481345389636de0f128b927a58d865ec66222b2d54ed501c",
+      "invalidated": [],
+      "leafId": "heldout-085/0",
+      "nonConverged": [],
+      "referenceHash": "6ce2560fd48ab5ae481345389636de0f128b927a58d865ec66222b2d54ed501c",
+      "repeatHashes": [
+        "6ce2560fd48ab5ae481345389636de0f128b927a58d865ec66222b2d54ed501c",
+        "6ce2560fd48ab5ae481345389636de0f128b927a58d865ec66222b2d54ed501c",
+        "6ce2560fd48ab5ae481345389636de0f128b927a58d865ec66222b2d54ed501c"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          5.150956999999835,
+          5.147999999999229,
+          5.14118899999994
+        ],
+        "fft-radix2-iterative": [
+          0.08658600000126171,
+          0.06591599999956088,
+          0.05582700000013574
+        ],
+        "fft-radix2-recursive": [
+          0.2492290000009234,
+          0.22515500000008615,
+          0.2174620000005234
+        ]
+      }
+    ],
+    "baselineMs": 5.147999999999229,
+    "engineCostMs": 0.7819830000007642,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.02599499999814725,
+      "EXECUTION": 0.0954810000002908,
+      "LEARNING": 0,
+      "MEMORY": 0.050837000000683474,
+      "PLANNING_COORDINATION": 0.5617170000041369,
+      "VERIFICATION": 0.047952999997505685
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        5.150956999999835,
+        5.147999999999229,
+        5.14118899999994
+      ]
+    ],
+    "savingMs": 4.366016999998465
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 136,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-136",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "grid",
+        "family": "graph-sp",
+        "kind": "leaf",
+        "seed": 57007136,
+        "size": 3600
+      }
+    },
+    "objectiveId": "heldout-136",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "graph-sp|M|grid",
+      "contextConverged": false,
+      "descriptor": "grid",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-136/0",
+      "mode": "exploit",
+      "size": 3600,
+      "transfer": {
+        "detail": "evidence for dijkstra-binary-heap reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "dijkstra-binary-heap",
+      "deliveredArm": "dijkstra-binary-heap",
+      "deliveredMs": 1.9637699999998404,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-136/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "dijkstra-binary-heap",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "e95cce1e6b10885b3bf94a178958402896885a18a60e85d30d0b1681088e3519",
+      "invalidated": [],
+      "leafId": "heldout-136/0",
+      "nonConverged": [],
+      "referenceHash": "e95cce1e6b10885b3bf94a178958402896885a18a60e85d30d0b1681088e3519",
+      "repeatHashes": [
+        "e95cce1e6b10885b3bf94a178958402896885a18a60e85d30d0b1681088e3519",
+        "e95cce1e6b10885b3bf94a178958402896885a18a60e85d30d0b1681088e3519",
+        "e95cce1e6b10885b3bf94a178958402896885a18a60e85d30d0b1681088e3519"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "bellman-ford-reference": [
+          2.6934429999998883,
+          2.6309479999999894,
+          2.584144000000151
+        ],
+        "dijkstra-array": [
+          14.802597000000105,
+          14.763805000000048,
+          14.15598399999999
+        ],
+        "dijkstra-binary-heap": [
+          0.8543749999998909,
+          0.6995879999999488,
+          0.695889999999963
+        ]
+      }
+    ],
+    "baselineMs": 2.6309479999999894,
+    "engineCostMs": 2.9235490000000937,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03353400000014517,
+      "EXECUTION": 1.9637699999998404,
+      "LEARNING": 0.114325000000008,
+      "MEMORY": 0.06843099999991864,
+      "PLANNING_COORDINATION": 0.5194410000001426,
+      "VERIFICATION": 0.22404800000003888
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.6934429999998883,
+        2.6309479999999894,
+        2.584144000000151
+      ]
+    ],
+    "savingMs": -0.29260100000010425
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

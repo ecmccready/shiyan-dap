@@ -1,0 +1,176 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 52,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-052",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 57007052,
+        "size": 1024
+      }
+    },
+    "objectiveId": "heldout-052",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-052/0",
+      "mode": "cold-probe",
+      "size": 1024,
+      "transfer": {
+        "detail": "lowest declared work won in 12 of 13 contexts of other families; probing 4 of 4 strategies",
+        "kind": "cross-family-trait-prior"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.1825730000000476,
+      "deliveredStatus": "complete",
+      "excluded": [
+        {
+          "arm": "fft-radix2-unsafe",
+          "reason": "output differs from the reference at probe scale"
+        }
+      ],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-052/0",
+      "probeSize": 256,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "dft-naive-reference",
+          "equivalent": true,
+          "ms": 1.3733039999997345,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "fft-radix2-iterative",
+          "equivalent": true,
+          "ms": 0.20685599999978876,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "fft-radix2-recursive",
+          "equivalent": true,
+          "ms": 0.15907999999944877,
+          "status": "complete"
+        },
+        {
+          "accepted": false,
+          "arm": "fft-radix2-unsafe",
+          "equivalent": false,
+          "ms": 0.2223629999998593,
+          "status": "complete"
+        }
+      ],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "fft-radix2-iterative",
+        "ms": 0.1825730000000476
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "27043ac4321f4f2ec0d7d609e6d4b6fedb184c9ac7ed69b29fd8e6b749073903",
+      "invalidated": [
+        "fft-radix2-unsafe"
+      ],
+      "leafId": "heldout-052/0",
+      "nonConverged": [],
+      "referenceHash": "27043ac4321f4f2ec0d7d609e6d4b6fedb184c9ac7ed69b29fd8e6b749073903",
+      "repeatHashes": [
+        "27043ac4321f4f2ec0d7d609e6d4b6fedb184c9ac7ed69b29fd8e6b749073903",
+        "27043ac4321f4f2ec0d7d609e6d4b6fedb184c9ac7ed69b29fd8e6b749073903",
+        "27043ac4321f4f2ec0d7d609e6d4b6fedb184c9ac7ed69b29fd8e6b749073903"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          21.960974999999962,
+          20.94792899999993,
+          20.996336000000156
+        ],
+        "fft-radix2-iterative": [
+          0.2041159999998854,
+          0.17442099999971106,
+          0.16429900000002817
+        ],
+        "fft-radix2-recursive": [
+          0.5310970000000452,
+          0.5820119999998496,
+          0.4958520000000135
+        ]
+      }
+    ],
+    "baselineMs": 20.996336000000156,
+    "engineCostMs": 3.995025000000169,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.11278199999924254,
+      "EXECUTION": 0.1825730000000476,
+      "LEARNING": 2.5891779999983555,
+      "MEMORY": 0.2453379999997196,
+      "PLANNING_COORDINATION": 0.7663680000023305,
+      "VERIFICATION": 0.098786000000473
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        21.960974999999962,
+        20.94792899999993,
+        20.996336000000156
+      ]
+    ],
+    "savingMs": 17.001310999999987
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

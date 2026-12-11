@@ -1,0 +1,153 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 20,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-020",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "matmul",
+        "kind": "leaf",
+        "seed": 57007020,
+        "size": 214
+      }
+    },
+    "objectiveId": "heldout-020",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-020/0",
+      "mode": "family-transfer",
+      "size": 214,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (4 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-ijk-baseline",
+      "deliveredArm": "mm-ijk-baseline",
+      "deliveredMs": 13.67663500000026,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-020/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": {
+        "accepted": true,
+        "arm": "mm-ijk-baseline",
+        "ms": 13.67663500000026
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "42196d1123412d150c64d26f2cea4b6b891fe7c38f20f60650934935aa7b333b",
+      "invalidated": [],
+      "leafId": "heldout-020/0",
+      "nonConverged": [],
+      "referenceHash": "42196d1123412d150c64d26f2cea4b6b891fe7c38f20f60650934935aa7b333b",
+      "repeatHashes": [
+        "42196d1123412d150c64d26f2cea4b6b891fe7c38f20f60650934935aa7b333b",
+        "42196d1123412d150c64d26f2cea4b6b891fe7c38f20f60650934935aa7b333b",
+        "42196d1123412d150c64d26f2cea4b6b891fe7c38f20f60650934935aa7b333b"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          14.502820000000156,
+          14.509076999999706,
+          14.484752999999728
+        ],
+        "mm-ijk-baseline": [
+          13.70334099999991,
+          13.709537000000182,
+          13.697317000000112
+        ],
+        "mm-ikj": [
+          14.128553999999895,
+          14.187151000000085,
+          14.122430999999779
+        ],
+        "mm-transpose": [
+          13.223017999999684,
+          12.96923599999991,
+          12.985194999999749
+        ]
+      }
+    ],
+    "baselineMs": 13.70334099999991,
+    "engineCostMs": 29.874017999999978,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.02897899999970832,
+      "EXECUTION": 13.67663500000026,
+      "LEARNING": 14.152357999999822,
+      "MEMORY": 0.23186800000030416,
+      "PLANNING_COORDINATION": 0.6055599999999686,
+      "VERIFICATION": 1.178617999999915
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        13.70334099999991,
+        13.709537000000182,
+        13.697317000000112
+      ]
+    ],
+    "savingMs": -16.17067700000007
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

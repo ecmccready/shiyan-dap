@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 205,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "physical-chip"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-205",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 57007205,
+        "size": 191
+      }
+    },
+    "objectiveId": "heldout-205",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-205/0",
+      "mode": "exploit",
+      "size": 191,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 8.977246999998897,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-205/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_ESTABLISHED",
+        "evidenceClass": "NONE",
+        "message": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "physical-chip",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "466964667b4e989215f0fe38bb4439320bdac3e19b3d5e437aa1fd1c283c7bfd",
+      "invalidated": [],
+      "leafId": "heldout-205/0",
+      "nonConverged": [],
+      "referenceHash": "466964667b4e989215f0fe38bb4439320bdac3e19b3d5e437aa1fd1c283c7bfd",
+      "repeatHashes": [
+        "466964667b4e989215f0fe38bb4439320bdac3e19b3d5e437aa1fd1c283c7bfd",
+        "466964667b4e989215f0fe38bb4439320bdac3e19b3d5e437aa1fd1c283c7bfd",
+        "466964667b4e989215f0fe38bb4439320bdac3e19b3d5e437aa1fd1c283c7bfd"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          10.342638999998599,
+          10.335468999999648,
+          10.340970000001107
+        ],
+        "gram-ikj": [
+          9.613929000001008,
+          9.621530999998868,
+          9.613170000000537
+        ],
+        "gram-naive-baseline": [
+          9.3748429999996,
+          9.365114999998696,
+          9.375315000001137
+        ],
+        "gram-transpose": [
+          9.174227999999857,
+          8.915059999999357,
+          8.904567999999927
+        ]
+      }
+    ],
+    "baselineMs": 9.3748429999996,
+    "engineCostMs": 9.516245000000708,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.087349000001268,
+      "EXECUTION": 8.977246999998897,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.34559600000102364,
+      "VERIFICATION": 0.10605299999951967
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        9.3748429999996,
+        9.365114999998696,
+        9.375315000001137
+      ]
+    ],
+    "savingMs": -0.1414020000011078
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
