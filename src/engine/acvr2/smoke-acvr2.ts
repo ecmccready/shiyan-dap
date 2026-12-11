@@ -1,0 +1,7 @@
+/** Pre-seal smoke disclosure for TRC-1 + ACVR-2 (written after the last smoke, before the seal; sealed with the preregistration). */
+export const SMOKE_DISCLOSURE_ACVR2 =
+  "Pre-seal smoke runs (smoke streams on 3250 seeds only: 3 development, 10 S1, 8 S2 workloads; never evidence; no held-out or unseen evidence workload was run before the seal): " +
+  "(0) the earlier pre-steer draft's detached waiter smoke-when-quiet.sh was stopped at 15:33 PST before it ran, so that draft was never smoked; a second detached waiter (acvr2-smoke-when-quiet.sh) armed at 16:02 PST died with its session before the box became quiet and never ran a smoke. " +
+  "smoke-1 (2026-12-10 16:26 PST, commit 51701836, box quiet after another worker's suite finished): all five phases completed (P1, P2a, P2b restart, P4 restart, P3), every outcome correct, P3 reproduced all 216 deterministic outputs and both journal heads, policy served 18 times with 0 relearns, 6/6 policy-memory probes passed; the one change made afterwards was presentation only (the cumulative-curve summary is now sorted by n; commit 5b2d6fba). " +
+  "smoke-2 (16:30 PST, commit 5b2d6fba): same outcome; its P1 development group showed 2.07 foreign cores over a very short wall time (3 tiny workloads), so its A3-A6 read INSUFFICIENT_EVIDENCE as the unchanged noise rule requires. " +
+  "Smoke cost numbers were not used to change any mechanism, threshold, gate, stream or seed (no tuning); A2 is NOT MET by construction on a smoke (18, not 88 workloads).";

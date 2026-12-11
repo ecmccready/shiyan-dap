@@ -1,0 +1,2497 @@
+{
+  "amendmentGates": [
+    "A1 full accounting of initial learning: the ledger chain verifies; its CREATE entries itemize every P1 learning cost (key passes, induced sweep runs, calibration, selection, development retention pass) and their sum equals the learning charge used everywhere; it is charged once, in full, to the primary.",
+    "A2 actual measured amortization: one policy version served every one of the N = 88 measured workloads across >= 2 process restarts (policy journal SERVE count = 88, LOAD verified in P2a, P2b and P4), relearns = 0 unless an invalidation occurred (then charged), and the relearn-avoidance, invalidation and tamper probes pass.",
+    "A3 measured break-even volume: the cumulative primary cost (learning, loads and coordination included) falls below the cumulative baseline cost at some measured n <= 88 and stays below through n = 88. Otherwise NOT MET ('not reached within 88').",
+    "A4 strongest-baseline comparison (amortized over the 88 measured workloads, learning charged once): C_primary < C_baseline against BOTH the development-selected baseline and the ex-post strongest of A and B on the 88, each with a paired bootstrap (10,000 resamples) 95% CI of Delta C entirely above zero AND relative improvement >= 5%.",
+    "A5 held-out performance after learning: on the 88 held-out workloads, the primary's per-workload cost (coordination and loads included, learning excluded) is below the development-selected baseline's, bootstrap 95% CI of Delta C entirely above zero.",
+    "A6 unseen-family generalization: on the 28 unseen-family workloads of S1 + S2, Delta C vs the development-selected baseline with the learning and load charges apportioned by workload count (28/88) has a bootstrap 95% CI entirely above zero.",
+    "A7 equivalent correctness: every outcome of every arm (A, B, C, D, E″, E″@d) on S1 + S2 and in P1 equals the oracle; equal correct counts across arms; no E″ unit check failed; no ABSTAIN counted as a success.",
+    "A8 independent reproducibility (P3): a fresh process with no restart reproduces every deterministic output of S1 + S2 (values, depths, actions, decisions, operation counts, Merkle roots, ratios, checks) and the final unit-journal and policy-journal heads.",
+    "A9 discovered stopping depth: over the 88 measured sweeps the primary's depth comes from the persisted learned tau (D and E″ agree), is below max on >= 1 and above zero on >= 1 workload, the learned depths cost less than always-max, and regret vs the per-workload best measured depth is <= 10%.",
+    "A10 decision accounting: every unit decision of the primary is tallied with its predicted cost by action (COMPUTE, REUSE, PROMOTE, CLOSE, TRANSFER, ABSTAIN), every workload has a predicted-vs-actual record, and the predicted-vs-actual accuracy is reported (no accuracy threshold is claimed).",
+    "Noise rule (TRC-1's, unchanged): mean foreign load <= 1.0 core and max <= 2.0 over every measured round of P1, P2a, P2b and P4; a failure makes A3-A6 INSUFFICIENT_EVIDENCE."
+  ],
+  "baseCommit": "cc31ddc9315d9e4264479e72eae3a44079fc42c3",
+  "costRule": "Primary cost metric (TRC-1's, unchanged): measured wall-clock of everything an arm does on a workload, priced at the environment backend's single-thread price (Environment A 1 + 1/8, Environment B 1 + 1/4 per second); C = priced cost / correct outcomes. The primary's measured cost per workload includes the Workspace's per-workload policy serving and oversight (coordination). Learning (P1 CREATE entries) is charged once, in full; LOAD entries (both journals at each process start in P2a, P2b, P4) and any REFRESH / INVALIDATE are charged at the workload where they occur. Original-style secondary: TRC-1's evaluateTRC1 on S1 with the whole learning charge on S1. No energy measured; power needs a real board.",
+  "directoryMapping": "Directory mapping (owner proposal -> adopted): src/engine/{trc1,acvr2,composition,verification,provenance,memory,policy}, src/workspace/{oversight,economics,orchestration,audit}, scripts/{acvr2,experiments,validation} and fixtures/capability/trc1-acvr2 are new and collide with nothing; src/workbench/ already exists (src/workbench/safety, an earlier milestone) so src/workbench/{execution,workloads,results} are added beside it, nothing in safety is touched; src/app/workbench/workspace (the page route) is untouched apart from the one additive section render; fixtures/capability/trc1-acvr1 is NOT created because TRC-1's evidence lives in flat files fixtures/capability/trc1-acvr1*.json[l] that must stay byte-identical (src/engine/trc1 re-exports TRC-1 read-only instead of copying it). The M1 / M2 files stay where they were committed, under src/lib/capability/engine/trc1a/.",
+  "evidenceBoundary": "Evidence boundary: a measured software-runtime result on this shared virtual machine's CPUs (Environment A: 8 logical CPUs; Environment B: taskset 0-3) only. No GPU, FPGA, ASIC or silicon claim. 4D-SCP STUB stays a stub; power needs a real board; the acquisition gate stays LOCKED (0 of 5). P7 is a repeatable customer-workload descriptor and run recipe only: no pricing, revenue or customer claim. No clinical content.",
+  "experiment": "Aethel Node — TRC-1 + ACVR-2 (TRC-1 Amendment A): learning-cost architecture, ACVR-2 decision engine and persistent policy memory for Tetrahedral Recursive Composition",
+  "importedReadOnly": {
+    "fixtures/capability/trc1-acvr1-journal-final.jsonl": {
+      "identicalToBase": true,
+      "sha256": "9fda227d77bb38b8ab45f24525852e280a66c941da81e32f8a56042554c191da"
+    },
+    "fixtures/capability/trc1-acvr1-journal-p1.jsonl": {
+      "identicalToBase": true,
+      "sha256": "bbdfa1148cfa06647b802ccf2f5da445a454ff958f71b904caf035f2efc0f0e5"
+    },
+    "fixtures/capability/trc1-acvr1-p1.json": {
+      "identicalToBase": true,
+      "sha256": "63a515273505621a47d39ff55ee6eb84651cc74a0ee9c347a50c7298543ef41f"
+    },
+    "fixtures/capability/trc1-acvr1-prereg.json": {
+      "identicalToBase": true,
+      "sha256": "78e2a63266ca58c448289db92f8c86b3fec58c4cce51b70f00aa88b494f46797"
+    },
+    "fixtures/capability/trc1-acvr1.json": {
+      "identicalToBase": true,
+      "sha256": "bda32bb841a254133ca77ab911bf71065056c6a61d15c9838cb5deecae89c4ac"
+    },
+    "scripts/check-trc1-acvr1-tdd.ts": {
+      "identicalToBase": true,
+      "sha256": "8d59d76c8c97aeb2754fc8967748fed5f6e934b3d527038b0b8eefe9a30bb27e"
+    },
+    "scripts/trc1-acvr1.ts": {
+      "identicalToBase": true,
+      "sha256": "5e3254f7eaad40f9963359301e774108ba3723c7c3b77b1221004ce04c242108"
+    },
+    "src/lib/capability/engine/agent-runtime/dispatch-ar5.ts": {
+      "identicalToBase": true,
+      "sha256": "c6ebb6f3907ed01bf65caf058af4dc3726b39f4a00bd607273e641b6ec9e25da"
+    },
+    "src/lib/capability/engine/hash.ts": {
+      "identicalToBase": true,
+      "sha256": "97119acbd18e386aac9e1b1aa1608e8fcbe129c3d1e27c47878306da17af49e6"
+    },
+    "src/lib/capability/engine/improvement-runtime/backend-air2.ts": {
+      "identicalToBase": true,
+      "sha256": "57cf5381b39e5a25e846c8467c6d0dbff07229f5bbb89579956794c077aa3490"
+    },
+    "src/lib/capability/engine/improvement-runtime/backend-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "84f9ef32109afcf704d5f7664af44d10737ddf2024b62811a7f68b0d5843b13c"
+    },
+    "src/lib/capability/engine/improvement-runtime/protocol-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "6a77871277acf4b742e4a67f2d9c26e3da54dc7c9be04cb80b68942948c6be82"
+    },
+    "src/lib/capability/engine/improvement-runtime/transfer-air2.ts": {
+      "identicalToBase": true,
+      "sha256": "e2db736aafdc7c781eb97c3f2369593efc4eef5621179b2f9a4218369a5bbd10"
+    },
+    "src/lib/capability/engine/improvement-runtime/transfer-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "5f2c971d1f7b1b264dd392e24c8c1cbdce0fa730253f5ecc7751b510b51f80c3"
+    },
+    "src/lib/capability/engine/trc1/acvr-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "9aeddc14b2d23ac5e282f1aac07f451adf41fd9a067c60e2ac613844459d790e"
+    },
+    "src/lib/capability/engine/trc1/air2a-adapter-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "aacd1a90eeab37c961cac8f47e796540eccdd0b93876c999653a1ced24087521"
+    },
+    "src/lib/capability/engine/trc1/algebra-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "c0179c70047d2e32b9bd8ab0889957a45559a278fe396a3d9d384c1f77013d59"
+    },
+    "src/lib/capability/engine/trc1/arms-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "9b8dad5907e041c42ea8f3f9e338f8441123872fded399b61e5136832c5dd77a"
+    },
+    "src/lib/capability/engine/trc1/compress-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "3d1a20fd56dc48c5da8627f2306e1232bfe57f835aea9b881f9952df44eaf3d7"
+    },
+    "src/lib/capability/engine/trc1/contract-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "324b24e4c5d8274540e4193cc0dcbc05cf6b6d670cd60d35fd662cc1dbe3ddf7"
+    },
+    "src/lib/capability/engine/trc1/evaluate-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "29d75a56432447b8c9d2f718335a16d1533585ba5e3bb73f0e169150bc692300"
+    },
+    "src/lib/capability/engine/trc1/prereg-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "12db499a4350bd35b11d64be0ec312fb949bfb61e0c249cabf253d4c4324df29"
+    },
+    "src/lib/capability/engine/trc1/probes-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "99fa184c51441e5d3fb3aa4bb381872bf9b7b481f4ea54be1975476e08802327"
+    },
+    "src/lib/capability/engine/trc1/protocol-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "7665edb72b102879cd0eb246b881f640acd0dc79d2d6cd7cfb8d3cec392c1b64"
+    },
+    "src/lib/capability/engine/trc1/scp4d-interface-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "8ba51bf3c209801445c10dfca2d2fb3b58fedeb9e1925a304e9975e4caf796ae"
+    },
+    "src/lib/capability/engine/trc1/self-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "8b903b739f873d45fb8d1dafeac8e0fe65cf2ef3d51c433b973935f35e8f95e9"
+    },
+    "src/lib/capability/engine/trc1/taken-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "bb33d2a07f3b59793ab3bce7fceb62cb958b57e8795d303fabc340527c033039"
+    },
+    "src/lib/capability/engine/trc1/tetra-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "b3f0479d80b722f7ebfc24bfb7315ea5f4e9fd38abe1f99ae98b51b6c5d318db"
+    },
+    "src/lib/capability/engine/trc1/v14-adapter-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "79e4590ab1a989d3a398181ce3c34aae4865895fe8b492a11db7358951390b2f"
+    },
+    "src/lib/capability/engine/trc1/workloads-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "fa25f88bf8e8c60e4e347bc71d5dfdd9ecf5ae37f49c2dc58966a25a125ee4c7"
+    },
+    "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts": {
+      "identicalToBase": true,
+      "sha256": "7fcf045bb32847c491ac0d930d17f6f62c4d344b2874929ac177d571cce154cc"
+    },
+    "src/lib/capability/engine/virtual-silicon/estimator-v14.ts": {
+      "identicalToBase": true,
+      "sha256": "80f2684007851fb0723ee9e7955dd8f62c68972f832188a0c2141fbea36367b7"
+    },
+    "src/lib/capability/engine/virtual-silicon/scp-stub.ts": {
+      "identicalToBase": true,
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    }
+  },
+  "mechanisms": "Mechanism changes (targeted at the analysis; every cost stays charged in full): M1 — cheaper honest learning: P1 runs a measured key-only pass per development workload (per-level duplicate ratios up to L) and then runs E′@d ONLY at the depths some tau in the unchanged grid induces on that workload; tau is chosen by TRC-1's unchanged learnTauTRC1 over those measured costs, which is exactly the tau a full sweep would choose (the argmin only ever reads induced depths); the development set is six L5 workloads instead of nine L5-L6. Learning charge = every key pass + every induced sweep run + E′'s development retention pass + the selection time, all priced at Environment A's price and added in full to D′ and E′ on held-out (G8 apportions it by workload count, as TRC-1). M2 — lean .self() store with the same guarantees: deeply immutable records (value as a hex string of its 128 bytes, frozen record object), one sha256 per record over a short header plus that hex, one serialization per journal batch with the batch hash over the batch header and the ordered record checksums, and admission that recomputes a record's checksum the first time the process sees that record object and remembers the verdict (records cannot change; any forged or altered record is a different object and is re-checked; a restart re-verifies every record and chain link at load). Every unit E′ computes is still verified with TRC-1's independent one-level check before it is retained; A1-A5 are unchanged; every outcome of every arm is still compared with the oracle. Considered and NOT adopted before the seal: an ACVR no-spend route that skips verification and retention of cells when the stopping depth is <= 1 (design microbenchmarks were inconclusive, and with cheap admission a retained cell is repaid by its reuse in later workloads of the same stream); amortizing learning over workloads; dropping any family. Unchanged: arms A, B, C are TRC-1's functions; D′ is TRC-1's runCompressedTRC1 with the amendment's learned tau; E′ uses TRC-1's front end, operators, interning, Merkle digests, leaf kernel, verification check and admission rules; baseline = the cheaper of A and B on development data; F = cheapest E′@d in hindsight (reference only); every threshold and gate; TRC-1's evaluateTRC1 computes the verdict.",
+  "originalGatesReevaluation": "TRC-1's G1-G9 stay permanent history; they are re-evaluated on S1 under their original definitions by TRC-1's evaluateTRC1 (imported unchanged through src/engine/trc1), whole learning charge on S1, and reported as a secondary comparison.",
+  "originalPreregistrationHash": "e401f48cb4ad9f8c224f1f617531cd51b5341e7d79774ee1b9e1064d40523096",
+  "originalResult": "TRC-1 + ACVR-1 (PR #112, prereg e401f48cb4ad9f8c224f1f617531cd51b5341e7d79774ee1b9e1064d40523096, sealed 2026-12-10 14:41 PST) is NOT MET and stays permanent history, unchanged: primary arm E (recursive + verified .self(), learning 0.3603 charged in full) C = 0.019600 per correct outcome vs the development-selected baseline B (nonrecursive tetrahedral) 0.012077; Delta C = -0.007522, paired bootstrap 95% CI [-0.011181, -0.004344], entirely below zero; unseen families (periodic, markov) Delta C = -0.014340, CI [-0.023746, -0.007551]; G7 and G8 NOT MET; G1-G6 and G9 MET (learned tau 0.8, depth regret 4.1%).",
+  "phasePlan": [
+    {
+      "arms": "A, B, key passes, induced sweep E″@d, then E″ retention pass",
+      "environment": "A",
+      "freshProcess": true,
+      "phase": "p1",
+      "pinned": false,
+      "policy": "CREATE the stopping policy (full learning charged in the ledger), cost-model calibration, Workspace APPROVE; persisted to the policy memory",
+      "restartBefore": false,
+      "serves": "development streams (3246 seeds)"
+    },
+    {
+      "arms": "A, B, C, D, E″ (as E), E″@0..L",
+      "environment": "B",
+      "freshProcess": true,
+      "phase": "p2a",
+      "pinned": true,
+      "policy": "LOAD + verify the persisted policy; SERVE it per workload (no relearning)",
+      "restartBefore": false,
+      "serves": "sequence S1, stream positions 1-2"
+    },
+    {
+      "arms": "same",
+      "environment": "B",
+      "freshProcess": true,
+      "phase": "p2b",
+      "pinned": true,
+      "policy": "restart 1: LOAD + verify again; SERVE per workload",
+      "restartBefore": true,
+      "serves": "sequence S1, stream positions 3+ ; TRC-1 probes"
+    },
+    {
+      "arms": "same",
+      "environment": "B",
+      "freshProcess": true,
+      "phase": "p4",
+      "pinned": true,
+      "policy": "restart 2: LOAD + verify again; SERVE per workload",
+      "restartBefore": true,
+      "serves": "sequence S2 (independent fresh streams); policy-memory probes"
+    },
+    {
+      "arms": "same (deterministic outputs only)",
+      "environment": "B",
+      "freshProcess": true,
+      "phase": "p3",
+      "pinned": true,
+      "policy": "LOAD from the P1 policy journal; replay must reproduce every deterministic output and both journal heads",
+      "restartBefore": false,
+      "serves": "S1 then S2 in one fresh process (no restart): independent reproduction"
+    }
+  ],
+  "preregistrationHash": "b0a4cdba3ad3a6996b8b6b9fc792edc8d024e68a5d1a8114ff4f264cef5fb46f",
+  "sealedAt": "2026-12-11T00:28:19.753Z",
+  "sealedFiles": {
+    "scripts/experiments/trc1-acvr2.ts": "2de0ef2ac2c1a7a63b61094c72324bee9ad431136f662d02f5201f166642dc3b",
+    "src/engine/acvr2/cost-model.ts": "0f57ee2a7f5ecee62aa2fb83eca4a5639bef8cd6ebcdac6ead98f51ef5acedff",
+    "src/engine/acvr2/engine-acvr2.ts": "35e1682b8e3211dd761561f7513f2eb5e94ad61ff6a8ffc2365bafefcb1fb8d2",
+    "src/engine/acvr2/prereg-acvr2.ts": "69ce1c8e2fe5a58c793bf15ecc5b867e2b29429561a8a9994e6b5f693cbea2eb",
+    "src/engine/acvr2/protocol-acvr2.ts": "80e0b31047b89545132728c31ee48b7c52b27bf10fa46bac8e5fea4fbd055e3f",
+    "src/engine/acvr2/smoke-acvr2.ts": "cc2b8529325b969730ed9cf8ff372dc7dec0a07438b82cfc9f1e2de01c8787fa",
+    "src/engine/composition/index.ts": "a4234fa4ab249816b3da46fadd173cf45d1acaedb1f43028ad99f6796520bb68",
+    "src/engine/memory/policy-memory.ts": "5a0005fb7188d926d3e9c40d3075cbe28c1e3e44308193c866d28deeeb8c7b87",
+    "src/engine/policy/policy.ts": "ad613d5149863a35cbf1beddf23491134cc1a60ce7827f53183f17b9c34bf12f",
+    "src/engine/provenance/index.ts": "7340a5557e945605cfb7fd544bd436c822a79d3d8bcfa10b5c5ba806b02dff9a",
+    "src/engine/trc1/index.ts": "ea568637170af1d69d08bf4e7da17c630775fd6a95fb7c096165ab5952bb4a9b",
+    "src/engine/verification/index.ts": "f0fef977251f3269c19c6c3eb1a4d24d1813038fe0aa6ddf92c43a82a8dec574",
+    "src/lib/capability/engine/trc1a/arms-trc1a.ts": "569aed2da0d1ffde8d63f0c94aeec0bc7109a730deba52df2b0728f7d93a6c59",
+    "src/lib/capability/engine/trc1a/learn-trc1a.ts": "ced5b1e1074eed085befa90668f5534f0d6f5ccad2f714cd45701557dc62b938",
+    "src/lib/capability/engine/trc1a/prereg-trc1a.ts": "52d1062f3d1c6dc5195c37a2bd0a690bf808002ee64d150684b0fbc776b54677",
+    "src/lib/capability/engine/trc1a/probes-trc1a.ts": "1a90be2ecedef44dba41ec15b25dba83a6643c90be664959db44b33a6bba4ce5",
+    "src/lib/capability/engine/trc1a/protocol-trc1a.ts": "11b2eefa446a4d3cf9c595f4e0105a0068407bec05cb1989794bbe998c475cac",
+    "src/lib/capability/engine/trc1a/self-trc1a.ts": "35a9db5752c0fc2baac41995d08c004e45b62248045a7c75ed8b5db3710cd005",
+    "src/lib/capability/engine/trc1a/smoke-trc1a.ts": "35bfceb9c8d7499bc1ab6da285f1692151efc550d108a1e5574dea21a1bb3e3c",
+    "src/lib/capability/engine/trc1a/taken-trc1a.ts": "a71cc80ff33158ebd7ce4418bb8f35447cd86e99820528628515f9e65d140803",
+    "src/workbench/execution/executor.ts": "e8a835ed984c0cc1a0e2116bdf9e4396b6dc8e75f11061f50df09f4e8cb894a4",
+    "src/workbench/results/records.ts": "02b8b2267cb0b4d52eb3dc4388f4ea64f4fb615abe68aceb258674347472c8e9",
+    "src/workbench/workloads/recipe.ts": "205c2c18f0392ab2352de6396b8e2c357b4d97d2b35a6889b57091a32aeb3c06",
+    "src/workspace/audit/audit-trail.ts": "e51e4aed06b968f2f5e4d5d22a0be9941be192ef79cf674d8da57421d02a1023",
+    "src/workspace/economics/amortization.ts": "6463b168b6f47f7185a51071416d4d5594a0ed0d392bc2f5a4ec4c6e94929e32",
+    "src/workspace/economics/ledger.ts": "17d4935c97a52169e83046ea552bd204be53bcbdd8826f3bd04b859cc6271f89",
+    "src/workspace/orchestration/learn-policy.ts": "028991bfd99d36c0dbcf1deb8c9c84b7369814d310e1db92ea817adf753a7b20",
+    "src/workspace/orchestration/plan.ts": "e50701c7b359f7010630bb429dcf0b76745f7bb00ab16468157d5539aee62e56",
+    "src/workspace/oversight/gates-acvr2.ts": "62ec202c34ab73fd6bff4d6a605159e1d9569e44335e76b66961bb465543ee53",
+    "src/workspace/oversight/oversight.ts": "7032ceda5d798dc310049ff1c9f3061245ad8f87906ede41769e0b2836bccae9",
+    "src/workspace/oversight/probes-acvr2.ts": "3271b3e16972f74df46694e7dccd78cfe995605026c7b648ff41b32d48cb62c7"
+  },
+  "seedRule": "Seeds (declared): development 3246xxxx from 32460001; S1 held-out 3247xxxx from 32470001 and unseen 3248xxxx from 32480001 (TRC-1 Amendment A's); S2 held-out 3247xxxx from 32475001 and unseen 3248xxxx from 32485001; order / bootstrap / verification / probes / warm-up / calibration (from 32490601) / TDD 3249xxxx; pre-seal smoke 3250xxxx; design-time microbenchmarks 3251xxxx (not evidence); 3252 reserved. Every 3246-3252 number found as an 8-digit window in any revision up to TRC-1's head cc31ddc9 (1458 numbers) is skipped; no S2 seed repeats an S1 seed. Prefixes 1406, 1506, 1853, 2207, 2311, 2419, 3107-3109 and 3204-3245 are never used.",
+  "shortfallAnalysis": "Shortfall analysis (from TRC-1's recorded P1 and held-out data; this amendment is therefore INFORMED BY TRC-1's held-out results, which is why fresh held-out and unseen workloads with fresh seeds and fresh parameters are the independent test): (1) Learning dominated: E's held-out numerator was 0.8624 priced s, of which 0.3603 (42%) was the learning charge; without it E was 0.5021 vs B 0.5314. The development sweep E@d (0.3423) ran every depth 0..L of nine L5-L6 workloads cold; by phase it was composition with verification and retention ~58%, journal persistence ~22%, fold ~12%, keys/provenance/reconstruction ~8%; the two iid k16 L6 development workloads alone cost ~0.24, because every depth >= 1 verifies, retains and persists up to ~1,400 never-recurring units. Most of those sweep points can never be selected: tau only ever induces the depths at which a workload's duplicate-ratio sequence first falls below a grid value (for an iid workload: 0 and L only). (2) .self() overhead per unit: E's retention built a number array per record, hashed a comma-joined text of 16 numbers per record, serialized every batch twice (once for the hash, once for the line), and re-hashed a record's checksum text on EVERY admission (~2.5 us); a level-1 cell costs ~2.6 us to compute, so a REUSE of a cell cost about as much as recomputing it, and E paid ~3.6 us of overhead per computed unit on top of ~2.2 us of compute. (3) Per family (E vs B, held-out priced s without learning): subst 0.0077 vs 0.0922 and mutsubst 0.0688 vs 0.0998 (recursion pays), iid 0.1939 vs 0.1937 (tie), unseen periodic 0.1390 vs 0.0891 and unseen markov 0.0927 vs 0.0565 (E dearer). The unseen losses were not a wrong depth (the learned depth matched the ex-post best depth on 12 of 14 unseen workloads) and not wasted compression (D, the same compression without the store, beat B on both unseen families: 0.0807 vs 0.0891 and 0.0498 vs 0.0565): they were .self() overhead on many low-recurrence units (periodic p1001: ~1,000 unique cells per workload; markov s800: ~780) plus one 43 ms pause inside E's fold on unseen-periodic-p1001-w2 (E 0.0765 vs the identical-depth sweep run E@1 0.0212; median E minus E@chosen was 0.12 ms). (4) Across all held-out workloads, the learned policy on the measured sweep (E@chosen depth) cost 0.4234 vs B 0.5314: the recursive structure itself was already cheaper than B; the learning charge and the store overhead were the shortfall.",
+  "smokeDisclosure": "Pre-seal smoke runs (smoke streams on 3250 seeds only: 3 development, 10 S1, 8 S2 workloads; never evidence; no held-out or unseen evidence workload was run before the seal): (0) the earlier pre-steer draft's detached waiter smoke-when-quiet.sh was stopped at 15:33 PST before it ran, so that draft was never smoked; a second detached waiter (acvr2-smoke-when-quiet.sh) armed at 16:02 PST died with its session before the box became quiet and never ran a smoke. smoke-1 (2026-12-10 16:26 PST, commit 51701836, box quiet after another worker's suite finished): all five phases completed (P1, P2a, P2b restart, P4 restart, P3), every outcome correct, P3 reproduced all 216 deterministic outputs and both journal heads, policy served 18 times with 0 relearns, 6/6 policy-memory probes passed; the one change made afterwards was presentation only (the cumulative-curve summary is now sorted by n; commit 5b2d6fba). smoke-2 (16:30 PST, commit 5b2d6fba): same outcome; its P1 development group showed 2.07 foreign cores over a very short wall time (3 tiny workloads), so its A3-A6 read INSUFFICIENT_EVIDENCE as the unchanged noise rule requires. Smoke cost numbers were not used to change any mechanism, threshold, gate, stream or seed (no tuning); A2 is NOT MET by construction on a smoke (18, not 88 workloads).",
+  "splitRule": "P1 (Environment A, whole machine, fresh process): cost-model calibration, development A / B, key passes and the induced sweep E″@d, tau and baseline, policy CREATE + APPROVE (policy journal), E″'s development retention pass (unit journal); committed. P2a (Environment B, taskset -c 0-3, fresh process): load + verify both journals, S1 positions 1-2. P2b (NEW process: restart 1): S1 positions 3+, then TRC-1's probes. P4 (NEW process: restart 2): S2 (44 workloads of new independent streams), then the policy-memory probes. P3 (Environment B, fresh process, no restart): S1 then S2 from the P1 journals alone; must reproduce every deterministic output and both final journal heads. Arms A, B, C, D, E″ (as E) and E″@0..L run on every measured workload in a seeded random order, once each.",
+  "steer": "Owner steer (2026-12-10 15:33 PST, before any seal): expand Amendment A with W1 learning-cost architecture (amortization only over measured reuse; measured break-even), W2 ACVR-2 decision engine, W3 persistent memory, W4 new amendment gates A1..An plus G1-G9 re-evaluated, W5 Workspace / Workbench separation, P7 run recipe. The detached smoke waiter for the earlier draft was stopped before it ran (smoke-1 never ran). M1 / M2 commits 9baa1895, f8262ce1, 622fbd19 stay.",
+  "streams": {
+    "development": [
+      {
+        "L": 5,
+        "count": 1,
+        "family": "subst",
+        "id": "dev-subst-k7-L5",
+        "k": 7,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "subst",
+        "id": "dev-subst-k9-L5",
+        "k": 9,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "mutsubst",
+        "id": "dev-mutsubst-k8-mu020-L5",
+        "k": 8,
+        "mu": 0.02,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "mutsubst",
+        "id": "dev-mutsubst-k9-mu005-L5",
+        "k": 9,
+        "mu": 0.005,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "iid",
+        "id": "dev-iid-k14-L5",
+        "k": 14,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "iid",
+        "id": "dev-iid-k5-L5",
+        "k": 5,
+        "unseen": false
+      }
+    ],
+    "s1HeldOut": [
+      {
+        "L": 8,
+        "count": 4,
+        "family": "subst",
+        "id": "held-subst-k8-L8",
+        "k": 8,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "subst",
+        "id": "held-subst-k11-L7",
+        "k": 11,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k9-mu012-L7",
+        "k": 9,
+        "mu": 0.012,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k8-mu003-L8",
+        "k": 8,
+        "mu": 0.003,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k7-mu050-L7",
+        "k": 7,
+        "mu": 0.05,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-iid-k22-L7",
+        "k": 22,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-iid-k5-L7",
+        "k": 5,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "iid",
+        "id": "held-iid-k4-L8",
+        "k": 4,
+        "unseen": false
+      }
+    ],
+    "s1Unseen": [
+      {
+        "L": 7,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-periodic-p41-k16-L7",
+        "k": 16,
+        "period": 41,
+        "unseen": true
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "periodic",
+        "id": "unseen-periodic-p997-k22-L8",
+        "k": 22,
+        "period": 997,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-markov-s960-k16-L7",
+        "k": 16,
+        "stay": 0.96,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 3,
+        "family": "markov",
+        "id": "unseen-markov-s820-k13-L7",
+        "k": 13,
+        "stay": 0.82,
+        "unseen": true
+      }
+    ],
+    "s2HeldOut": [
+      {
+        "L": 8,
+        "count": 4,
+        "family": "subst",
+        "id": "held-subst-k8-L8-s2",
+        "k": 8,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "subst",
+        "id": "held-subst-k11-L7-s2",
+        "k": 11,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k9-mu012-L7-s2",
+        "k": 9,
+        "mu": 0.012,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k8-mu003-L8-s2",
+        "k": 8,
+        "mu": 0.003,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-mutsubst-k7-mu050-L7-s2",
+        "k": 7,
+        "mu": 0.05,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-iid-k22-L7-s2",
+        "k": 22,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-iid-k5-L7-s2",
+        "k": 5,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "iid",
+        "id": "held-iid-k4-L8-s2",
+        "k": 4,
+        "unseen": false
+      }
+    ],
+    "s2Unseen": [
+      {
+        "L": 7,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-periodic-p41-k16-L7-s2",
+        "k": 16,
+        "period": 41,
+        "unseen": true
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "periodic",
+        "id": "unseen-periodic-p997-k22-L8-s2",
+        "k": 22,
+        "period": 997,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-markov-s960-k16-L7-s2",
+        "k": 16,
+        "stay": 0.96,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 3,
+        "family": "markov",
+        "id": "unseen-markov-s820-k13-L7-s2",
+        "k": 13,
+        "stay": 0.82,
+        "unseen": true
+      }
+    ]
+  },
+  "suite": {
+    "bootstrapSeed": 32490201,
+    "calibrationSeed": 32490601,
+    "dev": [
+      {
+        "gen": {
+          "L": 5,
+          "family": "subst",
+          "k": 7,
+          "ruleSeed": 32460001,
+          "seed": 32460002
+        },
+        "id": "dev-subst-k7-L5-w1",
+        "position": 0,
+        "stream": "dev-subst-k7-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32460003,
+          "seed": 32460004
+        },
+        "id": "dev-subst-k9-L5-w1",
+        "position": 0,
+        "stream": "dev-subst-k9-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.02,
+          "ruleSeed": 32460005,
+          "seed": 32460006
+        },
+        "id": "dev-mutsubst-k8-mu020-L5-w1",
+        "position": 0,
+        "stream": "dev-mutsubst-k8-mu020-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.005,
+          "ruleSeed": 32460007,
+          "seed": 32460008
+        },
+        "id": "dev-mutsubst-k9-mu005-L5-w1",
+        "position": 0,
+        "stream": "dev-mutsubst-k9-mu005-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "iid",
+          "k": 14,
+          "ruleSeed": 32460009,
+          "seed": 32460010
+        },
+        "id": "dev-iid-k14-L5-w1",
+        "position": 0,
+        "stream": "dev-iid-k14-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32460011,
+          "seed": 32460012
+        },
+        "id": "dev-iid-k5-L5-w1",
+        "position": 0,
+        "stream": "dev-iid-k5-L5",
+        "unseen": false
+      }
+    ],
+    "held": [
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470002
+        },
+        "id": "held-subst-k8-L8-w1",
+        "position": 0,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470003
+        },
+        "id": "held-subst-k8-L8-w2",
+        "position": 1,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470004
+        },
+        "id": "held-subst-k8-L8-w3",
+        "position": 2,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470005
+        },
+        "id": "held-subst-k8-L8-w4",
+        "position": 3,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470007
+        },
+        "id": "held-subst-k11-L7-w1",
+        "position": 0,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470008
+        },
+        "id": "held-subst-k11-L7-w2",
+        "position": 1,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470009
+        },
+        "id": "held-subst-k11-L7-w3",
+        "position": 2,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470010
+        },
+        "id": "held-subst-k11-L7-w4",
+        "position": 3,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470012
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470013
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470014
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470015
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470017
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470018
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470019
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470021
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470022
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470023
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470024
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470026
+        },
+        "id": "held-iid-k22-L7-w1",
+        "position": 0,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470027
+        },
+        "id": "held-iid-k22-L7-w2",
+        "position": 1,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470028
+        },
+        "id": "held-iid-k22-L7-w3",
+        "position": 2,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470029
+        },
+        "id": "held-iid-k22-L7-w4",
+        "position": 3,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470031
+        },
+        "id": "held-iid-k5-L7-w1",
+        "position": 0,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470032
+        },
+        "id": "held-iid-k5-L7-w2",
+        "position": 1,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470033
+        },
+        "id": "held-iid-k5-L7-w3",
+        "position": 2,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470034
+        },
+        "id": "held-iid-k5-L7-w4",
+        "position": 3,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470036
+        },
+        "id": "held-iid-k4-L8-w1",
+        "position": 0,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470037
+        },
+        "id": "held-iid-k4-L8-w2",
+        "position": 1,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470038
+        },
+        "id": "held-iid-k4-L8-w3",
+        "position": 2,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480002
+        },
+        "id": "unseen-periodic-p41-k16-L7-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480003
+        },
+        "id": "unseen-periodic-p41-k16-L7-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480004
+        },
+        "id": "unseen-periodic-p41-k16-L7-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480005
+        },
+        "id": "unseen-periodic-p41-k16-L7-w4",
+        "position": 3,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480007
+        },
+        "id": "unseen-periodic-p997-k22-L8-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480008
+        },
+        "id": "unseen-periodic-p997-k22-L8-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480010
+        },
+        "id": "unseen-periodic-p997-k22-L8-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480012,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w1",
+        "position": 0,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480013,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w2",
+        "position": 1,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480014,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w3",
+        "position": 2,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480015,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w4",
+        "position": 3,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480017,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w1",
+        "position": 0,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480018,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w2",
+        "position": 1,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480019,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w3",
+        "position": 2,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      }
+    ],
+    "name": "run",
+    "orderSeed": 32490101,
+    "probeSeeds": [
+      32490401,
+      32490402,
+      32490403,
+      32490404,
+      32490405,
+      32490406,
+      32490407,
+      32490408
+    ],
+    "s1": [
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470002
+        },
+        "id": "held-subst-k8-L8-w1",
+        "position": 0,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470007
+        },
+        "id": "held-subst-k11-L7-w1",
+        "position": 0,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470012
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470017
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470021
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470026
+        },
+        "id": "held-iid-k22-L7-w1",
+        "position": 0,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470031
+        },
+        "id": "held-iid-k5-L7-w1",
+        "position": 0,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470036
+        },
+        "id": "held-iid-k4-L8-w1",
+        "position": 0,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480002
+        },
+        "id": "unseen-periodic-p41-k16-L7-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480007
+        },
+        "id": "unseen-periodic-p997-k22-L8-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480012,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w1",
+        "position": 0,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480017,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w1",
+        "position": 0,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470003
+        },
+        "id": "held-subst-k8-L8-w2",
+        "position": 1,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470008
+        },
+        "id": "held-subst-k11-L7-w2",
+        "position": 1,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470013
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470018
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470022
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470027
+        },
+        "id": "held-iid-k22-L7-w2",
+        "position": 1,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470032
+        },
+        "id": "held-iid-k5-L7-w2",
+        "position": 1,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470037
+        },
+        "id": "held-iid-k4-L8-w2",
+        "position": 1,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480003
+        },
+        "id": "unseen-periodic-p41-k16-L7-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480008
+        },
+        "id": "unseen-periodic-p997-k22-L8-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480013,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w2",
+        "position": 1,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480018,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w2",
+        "position": 1,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470004
+        },
+        "id": "held-subst-k8-L8-w3",
+        "position": 2,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470009
+        },
+        "id": "held-subst-k11-L7-w3",
+        "position": 2,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470014
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32470016,
+          "seed": 32470019
+        },
+        "id": "held-mutsubst-k8-mu003-L8-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k8-mu003-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470023
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470028
+        },
+        "id": "held-iid-k22-L7-w3",
+        "position": 2,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470033
+        },
+        "id": "held-iid-k5-L7-w3",
+        "position": 2,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32470035,
+          "seed": 32470038
+        },
+        "id": "held-iid-k4-L8-w3",
+        "position": 2,
+        "stream": "held-iid-k4-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480004
+        },
+        "id": "unseen-periodic-p41-k16-L7-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32480006,
+          "seed": 32480010
+        },
+        "id": "unseen-periodic-p997-k22-L8-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p997-k22-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480014,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w3",
+        "position": 2,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32480016,
+          "seed": 32480019,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-w3",
+        "position": 2,
+        "stream": "unseen-markov-s820-k13-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32470001,
+          "seed": 32470005
+        },
+        "id": "held-subst-k8-L8-w4",
+        "position": 3,
+        "stream": "held-subst-k8-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32470006,
+          "seed": 32470010
+        },
+        "id": "held-subst-k11-L7-w4",
+        "position": 3,
+        "stream": "held-subst-k11-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32470011,
+          "seed": 32470015
+        },
+        "id": "held-mutsubst-k9-mu012-L7-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k9-mu012-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32470020,
+          "seed": 32470024
+        },
+        "id": "held-mutsubst-k7-mu050-L7-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k7-mu050-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32470025,
+          "seed": 32470029
+        },
+        "id": "held-iid-k22-L7-w4",
+        "position": 3,
+        "stream": "held-iid-k22-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32470030,
+          "seed": 32470034
+        },
+        "id": "held-iid-k5-L7-w4",
+        "position": 3,
+        "stream": "held-iid-k5-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32480001,
+          "seed": 32480005
+        },
+        "id": "unseen-periodic-p41-k16-L7-w4",
+        "position": 3,
+        "stream": "unseen-periodic-p41-k16-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32480011,
+          "seed": 32480015,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-w4",
+        "position": 3,
+        "stream": "unseen-markov-s960-k16-L7",
+        "unseen": true
+      }
+    ],
+    "s2": [
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32475001,
+          "seed": 32475002
+        },
+        "id": "held-subst-k8-L8-s2-w1",
+        "position": 0,
+        "stream": "held-subst-k8-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32475006,
+          "seed": 32475007
+        },
+        "id": "held-subst-k11-L7-s2-w1",
+        "position": 0,
+        "stream": "held-subst-k11-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32475011,
+          "seed": 32475012
+        },
+        "id": "held-mutsubst-k9-mu012-L7-s2-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k9-mu012-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32475016,
+          "seed": 32475017
+        },
+        "id": "held-mutsubst-k8-mu003-L8-s2-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k8-mu003-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32475021,
+          "seed": 32475022
+        },
+        "id": "held-mutsubst-k7-mu050-L7-s2-w1",
+        "position": 0,
+        "stream": "held-mutsubst-k7-mu050-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32475026,
+          "seed": 32475027
+        },
+        "id": "held-iid-k22-L7-s2-w1",
+        "position": 0,
+        "stream": "held-iid-k22-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32475031,
+          "seed": 32475032
+        },
+        "id": "held-iid-k5-L7-s2-w1",
+        "position": 0,
+        "stream": "held-iid-k5-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32475036,
+          "seed": 32475037
+        },
+        "id": "held-iid-k4-L8-s2-w1",
+        "position": 0,
+        "stream": "held-iid-k4-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32485001,
+          "seed": 32485002
+        },
+        "id": "unseen-periodic-p41-k16-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p41-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32485006,
+          "seed": 32485007
+        },
+        "id": "unseen-periodic-p997-k22-L8-s2-w1",
+        "position": 0,
+        "stream": "unseen-periodic-p997-k22-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32485010,
+          "seed": 32485011,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-markov-s960-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32485015,
+          "seed": 32485016,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-markov-s820-k13-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32475001,
+          "seed": 32475003
+        },
+        "id": "held-subst-k8-L8-s2-w2",
+        "position": 1,
+        "stream": "held-subst-k8-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32475006,
+          "seed": 32475008
+        },
+        "id": "held-subst-k11-L7-s2-w2",
+        "position": 1,
+        "stream": "held-subst-k11-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32475011,
+          "seed": 32475013
+        },
+        "id": "held-mutsubst-k9-mu012-L7-s2-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k9-mu012-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32475016,
+          "seed": 32475019
+        },
+        "id": "held-mutsubst-k8-mu003-L8-s2-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k8-mu003-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32475021,
+          "seed": 32475023
+        },
+        "id": "held-mutsubst-k7-mu050-L7-s2-w2",
+        "position": 1,
+        "stream": "held-mutsubst-k7-mu050-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32475026,
+          "seed": 32475028
+        },
+        "id": "held-iid-k22-L7-s2-w2",
+        "position": 1,
+        "stream": "held-iid-k22-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32475031,
+          "seed": 32475033
+        },
+        "id": "held-iid-k5-L7-s2-w2",
+        "position": 1,
+        "stream": "held-iid-k5-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32475036,
+          "seed": 32475038
+        },
+        "id": "held-iid-k4-L8-s2-w2",
+        "position": 1,
+        "stream": "held-iid-k4-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32485001,
+          "seed": 32485003
+        },
+        "id": "unseen-periodic-p41-k16-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p41-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32485006,
+          "seed": 32485008
+        },
+        "id": "unseen-periodic-p997-k22-L8-s2-w2",
+        "position": 1,
+        "stream": "unseen-periodic-p997-k22-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32485010,
+          "seed": 32485012,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-markov-s960-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32485015,
+          "seed": 32485017,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-markov-s820-k13-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32475001,
+          "seed": 32475004
+        },
+        "id": "held-subst-k8-L8-s2-w3",
+        "position": 2,
+        "stream": "held-subst-k8-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32475006,
+          "seed": 32475009
+        },
+        "id": "held-subst-k11-L7-s2-w3",
+        "position": 2,
+        "stream": "held-subst-k11-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32475011,
+          "seed": 32475014
+        },
+        "id": "held-mutsubst-k9-mu012-L7-s2-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k9-mu012-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 8,
+          "mu": 0.003,
+          "ruleSeed": 32475016,
+          "seed": 32475020
+        },
+        "id": "held-mutsubst-k8-mu003-L8-s2-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k8-mu003-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32475021,
+          "seed": 32475024
+        },
+        "id": "held-mutsubst-k7-mu050-L7-s2-w3",
+        "position": 2,
+        "stream": "held-mutsubst-k7-mu050-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32475026,
+          "seed": 32475029
+        },
+        "id": "held-iid-k22-L7-s2-w3",
+        "position": 2,
+        "stream": "held-iid-k22-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32475031,
+          "seed": 32475034
+        },
+        "id": "held-iid-k5-L7-s2-w3",
+        "position": 2,
+        "stream": "held-iid-k5-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 4,
+          "ruleSeed": 32475036,
+          "seed": 32475039
+        },
+        "id": "held-iid-k4-L8-s2-w3",
+        "position": 2,
+        "stream": "held-iid-k4-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32485001,
+          "seed": 32485004
+        },
+        "id": "unseen-periodic-p41-k16-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p41-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 22,
+          "period": 997,
+          "ruleSeed": 32485006,
+          "seed": 32485009
+        },
+        "id": "unseen-periodic-p997-k22-L8-s2-w3",
+        "position": 2,
+        "stream": "unseen-periodic-p997-k22-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32485010,
+          "seed": 32485013,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-markov-s960-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 13,
+          "ruleSeed": 32485015,
+          "seed": 32485018,
+          "stay": 0.82
+        },
+        "id": "unseen-markov-s820-k13-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-markov-s820-k13-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32475001,
+          "seed": 32475005
+        },
+        "id": "held-subst-k8-L8-s2-w4",
+        "position": 3,
+        "stream": "held-subst-k8-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32475006,
+          "seed": 32475010
+        },
+        "id": "held-subst-k11-L7-s2-w4",
+        "position": 3,
+        "stream": "held-subst-k11-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 9,
+          "mu": 0.012,
+          "ruleSeed": 32475011,
+          "seed": 32475015
+        },
+        "id": "held-mutsubst-k9-mu012-L7-s2-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k9-mu012-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.05,
+          "ruleSeed": 32475021,
+          "seed": 32475025
+        },
+        "id": "held-mutsubst-k7-mu050-L7-s2-w4",
+        "position": 3,
+        "stream": "held-mutsubst-k7-mu050-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 22,
+          "ruleSeed": 32475026,
+          "seed": 32475030
+        },
+        "id": "held-iid-k22-L7-s2-w4",
+        "position": 3,
+        "stream": "held-iid-k22-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32475031,
+          "seed": 32475035
+        },
+        "id": "held-iid-k5-L7-s2-w4",
+        "position": 3,
+        "stream": "held-iid-k5-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 16,
+          "period": 41,
+          "ruleSeed": 32485001,
+          "seed": 32485005
+        },
+        "id": "unseen-periodic-p41-k16-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-periodic-p41-k16-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 16,
+          "ruleSeed": 32485010,
+          "seed": 32485014,
+          "stay": 0.96
+        },
+        "id": "unseen-markov-s960-k16-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-markov-s960-k16-L7-s2",
+        "unseen": true
+      }
+    ],
+    "verifySeed": 32490301,
+    "warmupSeed": 32490501
+  },
+  "takenNumbers": {
+    "count": 1458,
+    "sha256": "996cfe5e7203f04427c993b85721f417f811632729f9300477d9e421b9d74694"
+  },
+  "thresholds": {
+    "bootstrapResamples": 10000,
+    "depthRegretMax": 0.1,
+    "minRelativeMargin": 0.05,
+    "noiseMaxMax": 2,
+    "noiseMeanMax": 1,
+    "sequenceN": 88,
+    "unseenN": 28
+  },
+  "unchangedFromTRC1": {
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "baselineCandidates": [
+      "A",
+      "B"
+    ],
+    "bootstrapResamples": 10000,
+    "depthRegretMax": 0.1,
+    "gates": [
+      "G1 contract and TDD guarantees: every workload passes the shared workload contract; every contract probe passes; the TDD guarantee suite (check:trc1-acvr1-tdd) passes.",
+      "G2 composition correctness at arbitrary depth: every outcome of C (depth L), D, E and every sweep depth E@d equals the oracle; the depth probes (every depth 0..L, and depth 10 compressed) pass.",
+      "G3 compression reconstruction: every D, E and E@d run reconstructs its input losslessly from the compressed representation and its Merkle root recomputes.",
+      "G4 .self() restart and reproduction: P2b's restart loads the journal with every checksum and chain link verified; P3 (a fresh process without a restart) reproduces every deterministic output and the final journal head exactly.",
+      "G5 verification of every outcome: every outcome of every arm was compared with the oracle, all arms have the same number of correct outcomes (equivalent correctness), and E's independent unit checks never failed.",
+      "G6 ACVR safe admission: every REUSE is a same-environment record and every TRANSFER an other-environment record, all matching A1-A5 (re-derived by P3); every admission probe (tampered checksum, other contract, unverified, provenance mismatch) is refused; ABSTAIN probes yield no correct outcome and keep their cost.",
+      "G7 cost improvement: C_E < C_baseline (dev-selected), the paired bootstrap 95% CI (10,000 resamples over held-out workloads, learning charge constant) of C_baseline - C_E is entirely above zero, and the relative improvement is >= 5% (the declared margin); with equivalent correctness and the noise rule passing.",
+      "G8 unseen-family generalization: on the unseen-family workloads, C_E < C_baseline with the paired bootstrap 95% CI entirely above zero (learning charge apportioned by workload count).",
+      "G9 stopping-depth discovery: E's depths re-derive from the learned tau and the online signals; the chosen depth is below L on at least one held-out workload and above 0 on at least one; the learned policy costs less than always-maximum-depth on the measured sweep E@d; and its regret against the per-workload best depth in hindsight is <= 10%."
+    ],
+    "minRelativeMargin": 0.05,
+    "noiseMaxMax": 2,
+    "noiseMeanMax": 1,
+    "noiseRule": "Noise rule: foreign CPU load (machine busy core-seconds minus this process's CPU seconds, over wall seconds; /proc/stat, 10 ms ticks) is measured over every measured workload and aggregated per measurement round (sums of busy, own CPU and wall within the round, so that the 10 ms tick granularity cannot dominate): P1 development, P1 E retention pass, and each held-out round (position r of every stream, in P2a and P2b). Over the rounds it must have mean <= 1.0 and max <= 2.0 cores, else G7 and G8 are INSUFFICIENT_EVIDENCE.",
+    "operatorInterpretation": "The owner gave the operators only as notation; this is our interpretation, fixed before any measurement. A comma pair is an ordered pair of same-level units (one edge). \"y,x + y,x = z\" is PROMOTION: two ordered pairs (v0,v1) and (v2,v3) supply the four vertices of a tetrahedron, whose composition is a NEW type z = T(k+1) (the new letter z is read as: the type changes); materialized edges e01 = v0*v1, e23 = v2*v3, value e03 = e01*e23; edges 12, 02, 13 are derived on demand. \"x,y + x,y = x′\" is CLOSURE: two units of the same type compose into a refined unit x′ of the SAME type T(k) (the primed same letter is read as: same type, refined), value a*b, spans add; a structure that stops promoting at depth d folds its level-d units by closure. Letter order inside the pairs is read as operand order: neither operator reorders operands (matrix products do not commute).",
+    "p2aPositions": 2,
+    "primaryArm": "E",
+    "tauGrid": [
+      0,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      1.01
+    ],
+    "verdictRule": "Verdict MET iff G1-G9 are all MET; any NOT MET -> NOT MET; a noise failure makes G7/G8 INSUFFICIENT_EVIDENCE (verdict INSUFFICIENT_EVIDENCE unless something is NOT MET). F is never a success criterion. ABSTAIN is never a success.",
+    "warmupWorkloads": 3,
+    "workloadRule": "Workload: an ordered sequence of 4^L tokens from a declared 64-token library; outcome: the ordered product over Z_p (p = 67108859) of the tokens' leaf transformations G_t^E_t (4x4, square-and-multiply, E_t = 262145 + 14t). Families: subst (substitution system iterated L times), mutsubst (subst with point mutations at rate mu), iid (uniform symbols), and two UNSEEN families never used in development: periodic (a random pattern of a period that is not a power of four) and markov (runs with stay probability). The workloads of one successive stream share the alphabet and rule (ruleSeed) and differ in axiom, mutations, symbols or phase (seed). Correctness oracle: an independent BigInt implementation (different code path and association order) of the strict left-to-right product; every outcome of every arm is compared with it."
+  },
+  "verdictRule": "Amendment verdict MET iff A1-A10 are all MET (no INSUFFICIENT_EVIDENCE). The original-style re-evaluation of G1-G9 on S1 (TRC-1's evaluateTRC1, learning charged to S1 alone) is reported beside it as a secondary, disclosed comparison and does not change the amendment verdict; TRC-1's original NOT MET is unchanged history.",
+  "w1": "W1 learning-cost architecture. The stopping policy (learned tau, induced-sweep digest, frozen cost model) is learned ONCE in P1 (Environment A) and charged IN FULL in the ledger as CREATE entries: every development key pass, every induced sweep run E″@d, the cost-model calibration, the selection time and E″'s development retention pass. The policy is then persisted (policy memory) and REUSED, never relearned unless invalidated, across two process restarts over N = |S1| + |S2| = 88 measured independent held-out workloads in Environment B: S1 (TRC-1 Amendment A's 44 held-out / unseen workloads: P2a positions 1-2, restart, P2b positions 3+) and S2 (44 workloads of 12 NEW independent streams with the same shapes, fresh ruleSeeds and seeds, after a second restart: P4). Every LOAD (policy memory + unit journal load and verification at each process start), every per-workload COORDINATION cost (policy serving, oversight, predicted-vs-actual bookkeeping; charged inside the primary arm's measured time), and any REFRESH or INVALIDATE is charged in the ledger to the primary arm at the workload where it occurred. Reported: cumulative cost and cumulative cost per correct result of the primary vs the baseline after each served workload (the curve), and the MEASURED break-even volume = the smallest n <= N at which cumulative primary cost (learning included) < cumulative baseline cost, with a bootstrap 95% interval over resampled measured workloads; if it is not reached within N it is reported as 'not reached within 88' and never extrapolated. Secondary, disclosed: the original-style accounting (all learning charged to S1 alone) is TRC-1's evaluateTRC1 on S1, unchanged.",
+  "w2": "W2 ACVR-2 decision engine (primary arm E″, recorded as arm E). For each unique unit: feasible candidates are REUSE (same environment) or TRANSFER (other environment) only when admission A1-A5 passes, and COMPUTE (leaf) or PROMOTE (tetrahedral unit) always; the engine selects the lowest predicted C(a) = C_execution + C_verification + C_storage (+ coordination / transfer / learning share as applicable) under the policy's frozen, measured cost model; a computed unit is retained only after its independent check passes (correctness) and reuse requires provenance equality (provenance). Per level, the policy's learned stopping threshold decides PROMOTE vs CLOSE. A workload failing the contract is ABSTAINed: no execution, outcome unmet, never a success. Every decision's predicted cost is recorded; per workload the predicted cost of the decision-governed phases (compose, fold, reconstruct, memory) is compared with the measured cost (accuracy reported as median |actual/predicted - 1| and the share within a factor of 2). D (TRC-1's compressed arm with the same tau), A, B and C are TRC-1's functions; E″@d is the engine at fixed depth d on a snapshot view (sweep).",
+  "w3": "W3 persistent memory. Policies are content-addressed records (id = sha256 of the canonical body) in an append-only, hash-chained policy journal with a Merkle root over its events (CREATE, APPROVE, SERVE, REFRESH, INVALIDATE); units stay in M2's lean journal. Every process start re-verifies both journals (restart and recovery) and refuses them whole on any mismatch. Versioning: REFRESH creates a superseding version; INVALIDATE retires one; only an approved, not invalidated policy for the workload's contract id and tau grid is served. Learning from previous execution costs: the session refines a copy of the cost model from each workload's measured phases and carries it across restarts in its raw output (predictions only; decisions use the frozen model so outputs stay reproducible). Relearn avoidance: before each workload the Workspace asks the memory for the established decision; a relearn happens only if none is valid; the count of avoided relearns and of relearns is reported, and a probe proves a second request for the same contract returns the stored policy without running any learning sweep, while an invalidated or tampered policy is refused.",
+  "w5": "W5 Workspace / Workbench. Workspace (src/workspace: oversight, economics, orchestration, audit) decides and supervises: allocates phases to environments, approves / serves / invalidates policies, tracks predicted vs actual cost, keeps the learning-cost ledger, computes the amortization and the gates, and keeps a hash-chained audit trail. Workbench (src/workbench: execution, workloads, results) executes: runs arms, builds recursive structures through the engine (src/engine), stores and retrieves verified units, measures execution and verification cost and returns evidence records. The page shows this as a section of the existing /workbench/workspace route, after TRC-1's section, linking back into the pipeline; nothing is removed.",
+  "workloadContract": {
+    "dim": 4,
+    "kernel": "leaf t -> G_t^E_t mod p (square-and-multiply), E_t = 262145 + 14t",
+    "library": "trc1-leaf-library-v1",
+    "librarySize": 64,
+    "modulus": 67108859,
+    "outcome": "ordered product of the 4^L leaf transformations mod p (a 4x4 matrix)",
+    "schema": "trc1.workload",
+    "version": 1
+  },
+  "workloadContractId": "e0594fedd3341a6a5bf0e73e93f27e7d0b4ed537c1c71f3fd25d3baba10849a6"
+}
