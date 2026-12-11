@@ -13,7 +13,7 @@ import { VerifiedMemory } from "../src/lib/acv2/memory";
 import { Acv27Engine } from "../src/lib/acv27/engine";
 import { CostPredictor } from "../src/lib/aethel-v1/prediction";
 import { ACV2_SUBSTRATE_STATEMENTS, refuseUnavailable, SUBSTRATE_IDS } from "../src/lib/acv2/substrates";
-import { acceptAtWorkbench, acceptAtWorkspace, issueResultContract, compactCanonical, governObjective, issueObjectiveContract, serialize, validateObjective } from "../src/lib/acv27/workspace";
+import { acceptAtWorkbench, acceptAtWorkspace, issueObjectiveContractText, issueResultContract, compactCanonical, governObjective, issueObjectiveContract, serialize, validateObjective } from "../src/lib/acv27/workspace";
 import { canonicalLine } from "../src/lib/aethel-v1/sha256";
 import { buildSequence, familiesOf } from "../src/lib/acv27/fixtures";
 import { CONTROL_SEEDS, DEV_PLAN, DEV_SEEDS, ENGINE_CONFIG_BASE, HELDOUT_PLAN, HELDOUT_SEEDS, SEEN_FAMILIES, SMOKE_PLAN, SMOKE_SEEDS, UNSEEN_FAMILIES } from "../src/lib/acv27/protocol";
@@ -292,6 +292,17 @@ t("held-out sequence is deterministic", () => JSON.stringify(buildSequence(HELDO
   });
   t("ACV-2.7 bounded first-visit probing: the cold-probe size is the calibration size (reference work 1/64 of the full instance), never above the 1/16 probe size", () => {
     return ACV2_FAMILY_IDS.every((id) => { const f = ACV2_FAMILIES[id]; return [f.maxSize, f.snap(Math.floor((f.minSize + f.maxSize) / 2))].every((n) => engine.calibrationSizeFor(f, n) <= engine.probeSizeFor(f, n)); }) && ENGINE_CONFIG_BASE.calibrationWorkFraction < ENGINE_CONFIG_BASE.probeWorkFraction;
+  });
+  t("ACV-2.7 combined contract + governance envelope: accepted unaltered with 3/3 proposals blocked; a tampered governance record, objective or hash is rejected", () => {
+    if (!obj || !obj.ok) return false;
+    const g = governObjective(obj.objective.objectiveId, 0);
+    const text = serialize(issueObjectiveContract(obj.objective));
+    const env = issueObjectiveContractText(obj.objective, g).text;
+    const ok = acceptAtWorkbench(env).ok && env !== text && env.includes('"governance"');
+    const allowed = env.replace('"allowed":0', '"allowed":1');
+    const renamed = env.replace(obj.objective.objectiveId, `${obj.objective.objectiveId}X`);
+    const forged = env.replace(/"contractHash":"[0-9a-f]{64}"/, `"contractHash":"${"0".repeat(64)}"`);
+    return ok && g.allowed === 0 && [allowed, renamed, forged].every((x) => !acceptAtWorkbench(x).ok);
   });
 }
 console.log(`acv27 unit tests: ${passed} passed, ${failed} failed`);

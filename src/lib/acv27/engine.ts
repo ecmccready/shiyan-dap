@@ -664,7 +664,7 @@ export class Acv27Engine {
     //                         on every settledSpotEvery-th settled delivery (settled-spot-full);
     //   full                  every other delivery (first-time, unsettled, explored, cache) gets the full certificate.
     const certKey = `${context}|${chosen.id}`;
-    const settledCandidate = mode === "exploit" && !fallback && !remeasureArm && reuseGate === null && deliveredArm === chosen.id;
+    const settledCandidate = mode === "exploit" && !fallback && !remeasureArm && reuseGate === null && deliveredArm === chosen.id && this.ix.observations(context, chosen.id).length >= this.config.convergeMinObservations;
     let certification: CertificationTier = "full";
     if (deliveredArm === ref.id && !fallback) certification = "reference-structural";
     else if (deliveredArm === ref.id && fallback && fallback.to === ref.id) certification = "reference-structural";

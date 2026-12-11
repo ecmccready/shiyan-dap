@@ -105,7 +105,7 @@ export function planLeaves(objectiveId: string, req: Acv27Request): PlannedLeaf[
 
 export const OBJECTIVE_CONTRACT = "acv27/workspace-objective@1" as const;
 export const RESULT_CONTRACT = "acv27/workbench-result@1" as const;
-export type ObjectiveContract = { readonly contract: typeof OBJECTIVE_CONTRACT; readonly issuedBy: "workspace"; readonly role: "governs"; readonly objective: Acv27Objective; readonly contractHash: string };
+export type ObjectiveContract = { readonly contract: typeof OBJECTIVE_CONTRACT; readonly issuedBy: "workspace"; readonly role: "governs"; readonly objective: Acv27Objective; readonly governance?: GovernanceRecord; readonly contractHash: string };
 export type ResultSummary = { readonly objectiveId: string; readonly leaves: readonly { readonly leafId: string; readonly deliveredArm: string; readonly deliveredHash: string; readonly certificatePass: boolean }[]; readonly compositeHash: string; readonly verified: boolean };
 export type ResultContract = { readonly contract: typeof RESULT_CONTRACT; readonly issuedBy: "workbench"; readonly role: "executes"; readonly objectiveContractHash: string; readonly result: ResultSummary; readonly contractHash: string };
 export type Accepted<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: string };
@@ -117,8 +117,9 @@ export type Accepted<T> = { readonly ok: true; readonly value: T } | { readonly 
  * further canonicalizations.
  */
 export type Issued<T> = { readonly contract: T; readonly bodyText: string; readonly text: string };
-export function issueObjectiveContractText(objective: Acv27Objective): Issued<ObjectiveContract> {
-  const body = { contract: OBJECTIVE_CONTRACT, issuedBy: "workspace" as const, role: "governs" as const, objective };
+export function issueObjectiveContractText(objective: Acv27Objective, governance?: GovernanceRecord): Issued<ObjectiveContract> {
+  // ACV-2.7 combined envelope: the Workspace's governance record travels inside the hashed objective contract.
+  const body = governance ? { contract: OBJECTIVE_CONTRACT, issuedBy: "workspace" as const, role: "governs" as const, objective, governance } : { contract: OBJECTIVE_CONTRACT, issuedBy: "workspace" as const, role: "governs" as const, objective };
   const bodyText = canonicalLine(body);
   const contractHash = sha256Hex(bodyText);
   const contract: ObjectiveContract = { ...body, contractHash };
@@ -138,6 +139,7 @@ export function acceptAtWorkbenchText(text: string): Accepted<ObjectiveContract>
   // SHA-256 over the received bytes, no re-canonicalization); every edit of the text breaks the hash or the layout check.
   const bodyText = withoutHash(text, OBJECTIVE_CONTRACT, c.contractHash);
   if (bodyText === null || sha256Hex(bodyText) !== c.contractHash) return { ok: false, error: "contract hash mismatch (tampered in transit)" };
+  if (c.governance !== undefined && (c.governance.allowed !== 0 || c.governance.blockedWithoutSignoff !== c.governance.proposals || c.governance.agentApprovalsRejected !== c.governance.proposals)) return { ok: false, error: "envelope governance record allows an action without human sign-off" };
   const v = validateObjective(c.objective);
   return v.ok ? { ok: true, value: c, bodyText } : { ok: false, error: v.error };
 }
@@ -210,9 +212,11 @@ export function runObjective(engine: Acv27Engine, raw: unknown, data: ReadonlyMa
   const intake = L.time("PLANNING_COORDINATION", "workspace intake", () => validateObjective(raw));
   const oid = intake.ok ? intake.objective.objectiveId : intake.objectiveId;
   if (!intake.ok) return { run: { objectiveId: oid, accepted: false, error: intake.error, objectiveContractHash: null, contractRoundTripLossless: false, resultAccepted: false, leaves: [], executions: [], compositeHash: null, governance: null }, outputs };
-  const issued = L.time("PLANNING_COORDINATION", "workspace issues objective contract", () => issueObjectiveContractText(intake.objective));
+  // ACV-2.7 combined contract + governance envelope: the Workspace raises its governed proposals and issues one hashed
+  // envelope (objective + governance record); the Workbench verifies it with one SHA-256 over the received text.
+  const issued = L.time("PLANNING_COORDINATION", "workspace issues objective+governance envelope", () => issueObjectiveContractText(intake.objective, governObjective(oid, 0)));
   const contract = issued.contract, text = issued.text;
-  const atB = L.time("PLANNING_COORDINATION", "workbench accepts contract", () => acceptAtWorkbenchText(text));
+  const atB = L.time("PLANNING_COORDINATION", "workbench accepts envelope", () => acceptAtWorkbenchText(text));
   if (!atB.ok) return { run: { objectiveId: oid, accepted: false, error: atB.error, objectiveContractHash: contract.contractHash, contractRoundTripLossless: false, resultAccepted: false, leaves: [], executions: [], compositeHash: null, governance: null }, outputs };
   const lossless = atB.bodyText === issued.bodyText;
   const leaves = L.time("PLANNING_COORDINATION", "plan (recursive composition)", () => planLeaves(oid, atB.value.objective.workload));
@@ -223,10 +227,15 @@ export function runObjective(engine: Acv27Engine, raw: unknown, data: ReadonlyMa
     executions.push(r.execution);
     outputs.set(leaf.leafId, r.output);
   }
-  const compositeHash = L.time("PLANNING_COORDINATION", "compose results", () => sha256Hex(executions.map((x) => x.deliveredHash).join("")));
-  const summary: ResultSummary = { objectiveId: oid, leaves: executions.map((x) => ({ leafId: x.leafId, deliveredArm: x.deliveredArm, deliveredHash: x.deliveredHash, certificatePass: x.certificatePass })), compositeHash, verified: executions.every((x) => x.certificatePass) };
-  const result = L.time("PLANNING_COORDINATION", "workbench issues result contract", () => issueResultContractText(contract.contractHash, summary));
-  const atA = L.time("PLANNING_COORDINATION", "workspace accepts result", () => acceptAtWorkspace(result.text, contract.contractHash));
-  const governance = L.time("PLANNING_COORDINATION", "governance gate", () => governObjective(oid, 0));
+  // ACV-2.7 result envelope round trip in one timed step: compose, Workbench issues the result contract, Workspace accepts it.
+  const { compositeHash, atA } = L.time("PLANNING_COORDINATION", "result envelope (compose, issue, accept)", () => {
+    let joined = "", verified = true;
+    const rows: ResultSummary["leaves"][number][] = [];
+    for (const x of executions) { joined += x.deliveredHash; verified = verified && x.certificatePass; rows.push({ leafId: x.leafId, deliveredArm: x.deliveredArm, deliveredHash: x.deliveredHash, certificatePass: x.certificatePass }); }
+    const ch = sha256Hex(joined);
+    const result = issueResultContractText(contract.contractHash, { objectiveId: oid, leaves: rows, compositeHash: ch, verified });
+    return { compositeHash: ch, atA: acceptAtWorkspace(result.text, contract.contractHash) };
+  });
+  const governance = atB.value.governance ?? null;
   return { run: { objectiveId: oid, accepted: true, error: null, objectiveContractHash: contract.contractHash, contractRoundTripLossless: lossless, resultAccepted: atA.ok, leaves, executions, compositeHash, governance }, outputs };
 }
