@@ -33,6 +33,7 @@ const expectedAdds: Record<string, number> = { "package.json": 4, "src/app/workb
 import { ACV2_ACV1_GUARD, ACV2_EXPECTED_ADDS } from "./acv2-paths"; for (const [k, v] of Object.entries(ACV2_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV2 guard: ACV-2 adds its own declared lines (checked by check:acv2)
 import { ACV21_ACV1_GUARD, ACV21_EXPECTED_ADDS } from "./acv21-paths"; for (const [k, v] of Object.entries(ACV21_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV21 guard: ACV-2.1 adds its own declared lines (checked by check:acv21)
 import { ACV22_ACV1_GUARD, ACV22_EXPECTED_ADDS } from "./acv22-paths"; for (const [k, v] of Object.entries(ACV22_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV22 guard: ACV-2.2 adds its own declared lines (checked by check:acv22)
+import { ACV23_ACV1_GUARD, ACV23_EXPECTED_ADDS } from "./acv23-paths"; for (const [k, v] of Object.entries(ACV23_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV23 guard: ACV-2.3 adds its own declared lines (checked by check:acv23)
 for (const f of ACV1_EDITED_FILES) {
   const [add, del] = git("diff", "--numstat", base, "--", f).split("\t");
   check(`edit ${f}`, Number(add) === expectedAdds[f] && del === "0", `+${add} −${del} (declared +${expectedAdds[f]})`);
@@ -41,17 +42,20 @@ const pkgAdded = git("diff", "-U0", base, "--", "package.json").split("\n").filt
 ACV2_ACV1_GUARD.dropLines(pkgAdded); // ACV2 guard: ACV-2 package.json lines are checked by check:acv2
 ACV21_ACV1_GUARD.dropLines(pkgAdded); // ACV21 guard: ACV-2.1 package.json lines are checked by check:acv21
 ACV22_ACV1_GUARD.dropLines(pkgAdded); // ACV22 guard: ACV-2.2 package.json lines are checked by check:acv22
+ACV23_ACV1_GUARD.dropLines(pkgAdded); // ACV23 guard: ACV-2.3 package.json lines are checked by check:acv23
 check("package.json lines", pkgAdded.every((l) => /"(check:acv1|acv1:drive|acv1:verify|acv1:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV2_ACV1_GUARD.dropLines(pageAdded); // ACV2 guard: ACV-2 page lines are checked by check:acv2
 ACV21_ACV1_GUARD.dropLines(pageAdded); // ACV21 guard: ACV-2.1 page lines are checked by check:acv21
 ACV22_ACV1_GUARD.dropLines(pageAdded); // ACV22 guard: ACV-2.2 page lines are checked by check:acv22
+ACV23_ACV1_GUARD.dropLines(pageAdded); // ACV23 guard: ACV-2.3 page lines are checked by check:acv23
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("AethelNodeV1Section")), "import and render of AethelNodeV1Section only");
 for (const f of ACV1_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
   ACV2_ACV1_GUARD.dropLines(lines); // ACV2 guard: ACV-2 guard lines are checked by check:acv2
   ACV21_ACV1_GUARD.dropLines(lines); // ACV21 guard: ACV-2.1 guard lines are checked by check:acv21
   ACV22_ACV1_GUARD.dropLines(lines); // ACV22 guard: ACV-2.2 guard lines are checked by check:acv22
+  ACV23_ACV1_GUARD.dropLines(lines); // ACV23 guard: ACV-2.3 guard lines are checked by check:acv23
   check(`guard ${f}`, lines.length <= 2 && lines.every((l) => l.startsWith("+") && l.includes("ACV1")), `${lines.length} added lines, all ACV1 guard lines`);
 }
 // 6: audits on the final tree.
@@ -61,6 +65,7 @@ const history = runHistory();
 ACV2_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV2 guard: ACV-2 paths are audited by check:acv2
 ACV21_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV21 guard: ACV-2.1 paths are audited by check:acv21
 ACV22_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV22 guard: ACV-2.2 paths are audited by check:acv22
+ACV23_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV23 guard: ACV-2.3 paths are audited by check:acv23
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET", `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";
