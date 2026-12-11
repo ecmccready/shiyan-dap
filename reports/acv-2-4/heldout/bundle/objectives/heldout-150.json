@@ -1,0 +1,146 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 150,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-150",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "matmul",
+        "kind": "leaf",
+        "seed": 55007150,
+        "size": 157
+      }
+    },
+    "objectiveId": "heldout-150",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-150/0",
+      "mode": "exploit",
+      "size": 157,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-transpose",
+      "deliveredArm": "mm-transpose",
+      "deliveredMs": 5.320785999999771,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-150/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "888705c0bddb1ba4a1152c13a920f78179381de724fd58809dc9755f62add065",
+      "invalidated": [],
+      "leafId": "heldout-150/0",
+      "nonConverged": [],
+      "referenceHash": "888705c0bddb1ba4a1152c13a920f78179381de724fd58809dc9755f62add065",
+      "repeatHashes": [
+        "888705c0bddb1ba4a1152c13a920f78179381de724fd58809dc9755f62add065",
+        "888705c0bddb1ba4a1152c13a920f78179381de724fd58809dc9755f62add065",
+        "888705c0bddb1ba4a1152c13a920f78179381de724fd58809dc9755f62add065"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          5.8110209999999825,
+          5.7423069999999825,
+          5.712182000000212
+        ],
+        "mm-ijk-baseline": [
+          5.617193000000043,
+          5.599477000000206,
+          5.616489999999885
+        ],
+        "mm-ikj": [
+          5.5533150000001115,
+          5.526151999999911,
+          5.5443969999996625
+        ],
+        "mm-transpose": [
+          5.351767000000109,
+          5.310292000000118,
+          5.309939999999642
+        ]
+      }
+    ],
+    "baselineMs": 5.616489999999885,
+    "engineCostMs": 5.9718299999999545,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03258800000003248,
+      "EXECUTION": 5.320785999999771,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.4330129999998462,
+      "VERIFICATION": 0.1854430000003049
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        5.617193000000043,
+        5.599477000000206,
+        5.616489999999885
+      ]
+    ],
+    "savingMs": -0.35534000000006927
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

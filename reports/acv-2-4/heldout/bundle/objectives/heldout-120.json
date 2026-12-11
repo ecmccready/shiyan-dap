@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 120,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-120",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "dna",
+        "family": "pattern-match",
+        "kind": "leaf",
+        "seed": 55007120,
+        "size": 211046
+      }
+    },
+    "objectiveId": "heldout-120",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|dna",
+      "contextConverged": false,
+      "descriptor": "dna",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-120/0",
+      "mode": "family-transfer",
+      "size": 211046,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.8128299999999911,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-120/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "boyer-moore-horspool",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "278f1ad22bdf9472c24dc8e9ef2742a00e53356d6e7c7aacff24a4fc794d8586",
+      "invalidated": [],
+      "leafId": "heldout-120/0",
+      "nonConverged": [],
+      "referenceHash": "278f1ad22bdf9472c24dc8e9ef2742a00e53356d6e7c7aacff24a4fc794d8586",
+      "repeatHashes": [
+        "278f1ad22bdf9472c24dc8e9ef2742a00e53356d6e7c7aacff24a4fc794d8586",
+        "278f1ad22bdf9472c24dc8e9ef2742a00e53356d6e7c7aacff24a4fc794d8586",
+        "278f1ad22bdf9472c24dc8e9ef2742a00e53356d6e7c7aacff24a4fc794d8586"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          0.7956849999999918,
+          0.7613669999999786,
+          0.7623519999999928
+        ],
+        "kmp": [
+          1.7415900000000022,
+          1.7356709999999964,
+          1.7290529999999933
+        ],
+        "naive-scan-reference": [
+          1.493754999999993,
+          1.4666759999999783,
+          1.4730309999999918
+        ]
+      }
+    ],
+    "baselineMs": 1.4730309999999918,
+    "engineCostMs": 9.452500000000015,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.33228000000002567,
+      "EXECUTION": 0.8128299999999911,
+      "LEARNING": 0.08270000000001687,
+      "MEMORY": 5.390130000000028,
+      "PLANNING_COORDINATION": 2.7485779999999522,
+      "VERIFICATION": 0.08598200000000134
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.493754999999993,
+        1.4666759999999783,
+        1.4730309999999918
+      ]
+    ],
+    "savingMs": -7.979469000000023
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

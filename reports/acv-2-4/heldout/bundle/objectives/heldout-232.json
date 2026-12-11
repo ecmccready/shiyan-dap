@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 232,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-232",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "spd-dd",
+            "family": "linear-solve",
+            "kind": "leaf",
+            "seed": 3547812796,
+            "size": 341
+          },
+          {
+            "distribution": "dna",
+            "family": "pattern-match",
+            "kind": "leaf",
+            "seed": 3231958696,
+            "size": 169418
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline linear-solve + pattern-match"
+      }
+    },
+    "objectiveId": "heldout-232",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|L|dominant-symmetric",
+      "contextConverged": true,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-232/0",
+      "mode": "exploit",
+      "size": 341,
+      "transfer": null
+    },
+    {
+      "context": "pattern-match|M|dna",
+      "contextConverged": true,
+      "descriptor": "dna",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-232/1",
+      "mode": "exploit",
+      "size": 169418,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 1.6422399999992194,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-232/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.33398900000065623,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-232/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "9e49354896f335ac9f0734f85d2139b0fe180043494bdb4d0aadd00b45358251",
+      "invalidated": [],
+      "leafId": "heldout-232/0",
+      "nonConverged": [],
+      "referenceHash": "3dc6ee2d1701b0a85a47c9e16b43251f7a19f6478a8e8ecfa57f22f8713bfeb2",
+      "repeatHashes": [
+        "9e49354896f335ac9f0734f85d2139b0fe180043494bdb4d0aadd00b45358251",
+        "9e49354896f335ac9f0734f85d2139b0fe180043494bdb4d0aadd00b45358251",
+        "9e49354896f335ac9f0734f85d2139b0fe180043494bdb4d0aadd00b45358251"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "f5bd5d924a609fe9bb3fb686c9640ca99bc218c9ff0deb72d1ff79ce1a594289",
+      "invalidated": [],
+      "leafId": "heldout-232/1",
+      "nonConverged": [],
+      "referenceHash": "f5bd5d924a609fe9bb3fb686c9640ca99bc218c9ff0deb72d1ff79ce1a594289",
+      "repeatHashes": [
+        "f5bd5d924a609fe9bb3fb686c9640ca99bc218c9ff0deb72d1ff79ce1a594289",
+        "f5bd5d924a609fe9bb3fb686c9640ca99bc218c9ff0deb72d1ff79ce1a594289",
+        "f5bd5d924a609fe9bb3fb686c9640ca99bc218c9ff0deb72d1ff79ce1a594289"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          2.2924800000000687,
+          2.285524999999325,
+          2.286905000000843
+        ],
+        "direct-lu-reference": [
+          16.318022999999812,
+          16.40022499999941,
+          16.345123000000967
+        ],
+        "gauss-seidel": [
+          1.6201679999994667,
+          1.6388090000000375,
+          1.6310629999989033
+        ],
+        "jacobi": [
+          2.593063999998776,
+          2.596770000000106,
+          2.4349249999995664
+        ]
+      },
+      {
+        "boyer-moore-horspool": [
+          0.3346170000004349,
+          0.3241440000001603,
+          0.3248060000005353
+        ],
+        "kmp": [
+          1.1743679999999586,
+          1.1523699999997916,
+          1.158849999999802
+        ],
+        "naive-scan-reference": [
+          1.2573919999995269,
+          1.2283930000012333,
+          1.2181839999993826
+        ]
+      }
+    ],
+    "baselineMs": 17.5735160000022,
+    "engineCostMs": 2.935563999999431,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.2679080000016256,
+      "EXECUTION": 1.7493729999987409,
+      "LEARNING": 0,
+      "MEMORY": 0.030300999998871703,
+      "PLANNING_COORDINATION": 0.8602970000010828,
+      "VERIFICATION": 0.027684999999110005
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        16.318022999999812,
+        16.40022499999941,
+        16.345123000000967
+      ],
+      [
+        1.2573919999995269,
+        1.2283930000012333,
+        1.2181839999993826
+      ]
+    ],
+    "savingMs": 14.63795200000277
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
