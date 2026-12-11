@@ -3,9 +3,9 @@ import type { Acv26Data } from "./acv26-data-types";
 
 export const ACV26_DATA: Acv26Data = {
   "verdict": "NOT MET",
-  "passed": 22,
+  "passed": 23,
   "failed": 1,
-  "pending": 1,
+  "pending": 0,
   "prereg": {
     "sha256": "5ff8129f994945721f76cb829b9cdb835a4d2937befe5ed2eeccab1a85703d3f",
     "sealedAtPt": "2026-12-11 14:21:47 PST",
@@ -334,8 +334,8 @@ export const ACV26_DATA: Acv26Data = {
       "deliverable": "6 Compute portability",
       "title": "Clean production build",
       "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
-      "status": "PENDING",
-      "metric": "PENDING: static verification of the final tree not yet run"
+      "status": "PASS",
+      "metric": "tsc 0 errors; eslint 0 errors on 56 files; next build exit 0; unit tests 177/177 (tree d762ab07a92d)"
     }
   ],
   "disclosures": [

@@ -187,15 +187,15 @@
     {
       "deliverable": "6 Compute portability",
       "id": "ACV26-P4",
-      "metric": "PENDING: static verification of the final tree not yet run",
+      "metric": "tsc 0 errors; eslint 0 errors on 56 files; next build exit 0; unit tests 177/177 (tree d762ab07a92d)",
       "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
-      "status": "PENDING",
+      "status": "PASS",
       "title": "Clean production build"
     }
   ],
   "failed": 1,
-  "passed": 22,
-  "pending": 1,
+  "passed": 23,
+  "pending": 0,
   "preregSha256": "5ff8129f994945721f76cb829b9cdb835a4d2937befe5ed2eeccab1a85703d3f",
   "sealCommit": "d1ed7df0a35a2aa2e843cad4a7c04ac6f6b6d80a",
   "verdict": "NOT MET"
