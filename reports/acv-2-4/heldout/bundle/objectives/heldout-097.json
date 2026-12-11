@@ -1,0 +1,229 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 97,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-097",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "grid",
+            "family": "graph-sp",
+            "kind": "leaf",
+            "seed": 2318361984,
+            "size": 5476
+          },
+          {
+            "distribution": "default",
+            "family": "fft",
+            "kind": "leaf",
+            "seed": 2639989333,
+            "size": 2048
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline graph-sp + fft"
+      }
+    },
+    "objectiveId": "heldout-097",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "graph-sp|L|grid",
+      "contextConverged": false,
+      "descriptor": "grid",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-097/0",
+      "mode": "cold-probe",
+      "size": 5476,
+      "transfer": {
+        "detail": "lowest declared work won in 11 of 13 contexts of other families; probing 2 of 3 strategies",
+        "kind": "cross-family-trait-prior"
+      }
+    },
+    {
+      "context": "fft|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-097/1",
+      "mode": "exploit",
+      "size": 2048,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "dijkstra-binary-heap",
+      "deliveredArm": "dijkstra-binary-heap",
+      "deliveredMs": 0.9932479999988573,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/0",
+      "probeSize": 1369,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "bellman-ford-reference",
+          "equivalent": true,
+          "ms": 0.7405440000002272,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "dijkstra-binary-heap",
+          "equivalent": true,
+          "ms": 0.23740899999938847,
+          "status": "complete"
+        }
+      ],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.38173099999949045,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "07575815155a72927f8d7786c27595536b156c5d0c6e2588cd4d0c9b097273f8",
+      "invalidated": [],
+      "leafId": "heldout-097/0",
+      "nonConverged": [],
+      "referenceHash": "07575815155a72927f8d7786c27595536b156c5d0c6e2588cd4d0c9b097273f8",
+      "repeatHashes": [
+        "07575815155a72927f8d7786c27595536b156c5d0c6e2588cd4d0c9b097273f8",
+        "07575815155a72927f8d7786c27595536b156c5d0c6e2588cd4d0c9b097273f8",
+        "07575815155a72927f8d7786c27595536b156c5d0c6e2588cd4d0c9b097273f8"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "b23709c9255c89f055ae903d22c8da89bd92d099936c1ef1b8a752f8a6987398",
+      "invalidated": [],
+      "leafId": "heldout-097/1",
+      "nonConverged": [],
+      "referenceHash": "b23709c9255c89f055ae903d22c8da89bd92d099936c1ef1b8a752f8a6987398",
+      "repeatHashes": [
+        "b23709c9255c89f055ae903d22c8da89bd92d099936c1ef1b8a752f8a6987398",
+        "b23709c9255c89f055ae903d22c8da89bd92d099936c1ef1b8a752f8a6987398",
+        "b23709c9255c89f055ae903d22c8da89bd92d099936c1ef1b8a752f8a6987398"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "bellman-ford-reference": [
+          3.4697310000010475,
+          3.532935000001089,
+          3.5783700000010867
+        ],
+        "dijkstra-array": [
+          33.76406399999905,
+          34.60298800000055,
+          33.810083999998824
+        ],
+        "dijkstra-binary-heap": [
+          0.9749819999997271,
+          0.9799280000006547,
+          0.9449590000003809
+        ]
+      },
+      {
+        "dft-naive-reference": [
+          82.27925200000027,
+          82.12036199999966,
+          82.72715199999948
+        ],
+        "fft-radix2-iterative": [
+          0.4059659999984433,
+          0.35610799999994924,
+          0.3477240000011079
+        ],
+        "fft-radix2-recursive": [
+          1.058111000000281,
+          1.0044320000015432,
+          0.9918690000013157
+        ]
+      }
+    ],
+    "baselineMs": 85.81218700000136,
+    "engineCostMs": 5.035722000000533,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.05818400000134716,
+      "EXECUTION": 1.3749789999983477,
+      "LEARNING": 1.9541949999984354,
+      "MEMORY": 0.1482689999993454,
+      "PLANNING_COORDINATION": 1.180727000004481,
+      "VERIFICATION": 0.3193679999985761
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        3.4697310000010475,
+        3.532935000001089,
+        3.5783700000010867
+      ],
+      [
+        82.27925200000027,
+        82.12036199999966,
+        82.72715199999948
+      ]
+    ],
+    "savingMs": 80.77646500000083
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 9,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-009",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "matmul",
+        "kind": "leaf",
+        "seed": 55007009,
+        "size": 129
+      }
+    },
+    "objectiveId": "heldout-009",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-009/0",
+      "mode": "family-transfer",
+      "size": 129,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (4 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-ikj",
+      "deliveredArm": "mm-ikj",
+      "deliveredMs": 2.958915000000161,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-009/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "mm-blocked32",
+        "ms": 3.232299000000012
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ceb2b3bf8babab169eac5b47b25b0596dec8c87cf556088de05aab1dea85130e",
+      "invalidated": [],
+      "leafId": "heldout-009/0",
+      "nonConverged": [],
+      "referenceHash": "ceb2b3bf8babab169eac5b47b25b0596dec8c87cf556088de05aab1dea85130e",
+      "repeatHashes": [
+        "ceb2b3bf8babab169eac5b47b25b0596dec8c87cf556088de05aab1dea85130e",
+        "ceb2b3bf8babab169eac5b47b25b0596dec8c87cf556088de05aab1dea85130e",
+        "ceb2b3bf8babab169eac5b47b25b0596dec8c87cf556088de05aab1dea85130e"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          3.270639000000074,
+          3.2314450000001216,
+          3.256247999999914
+        ],
+        "mm-ijk-baseline": [
+          2.959034999999858,
+          2.966746999999941,
+          3.0009299999999257
+        ],
+        "mm-ikj": [
+          2.9578999999998814,
+          2.9505400000000463,
+          2.945989999999938
+        ],
+        "mm-transpose": [
+          2.852525000000014,
+          2.8535199999998895,
+          2.849729000000025
+        ]
+      }
+    ],
+    "baselineMs": 2.966746999999941,
+    "engineCostMs": 7.402325000000019,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.018506999999999607,
+      "EXECUTION": 2.958915000000161,
+      "LEARNING": 3.232299000000012,
+      "MEMORY": 0.1072199999998702,
+      "PLANNING_COORDINATION": 0.3058000000000902,
+      "VERIFICATION": 0.7795839999998861
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.959034999999858,
+        2.966746999999941,
+        3.0009299999999257
+      ]
+    ],
+    "savingMs": -4.435578000000078
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

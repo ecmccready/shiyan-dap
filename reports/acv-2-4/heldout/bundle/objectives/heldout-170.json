@@ -1,0 +1,142 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 170,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-170",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "spd-dd",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 55007170,
+        "size": 160
+      }
+    },
+    "objectiveId": "heldout-170",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|S|dominant-symmetric",
+      "contextConverged": false,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-170/0",
+      "mode": "exploit",
+      "size": 160,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 0.644506999999976,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-170/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "jacobi",
+        "ms": 1.3614379999999073
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ea5ce3f7aab2eb9153dc56e97335b5f4497a64558039ec59a6f940f59e63bb56",
+      "invalidated": [],
+      "leafId": "heldout-170/0",
+      "nonConverged": [],
+      "referenceHash": "3a39d8b74d3b285b4fb8dac74691edcb8c525a2a27feeb6123a014613abed471",
+      "repeatHashes": [
+        "ea5ce3f7aab2eb9153dc56e97335b5f4497a64558039ec59a6f940f59e63bb56",
+        "ea5ce3f7aab2eb9153dc56e97335b5f4497a64558039ec59a6f940f59e63bb56",
+        "ea5ce3f7aab2eb9153dc56e97335b5f4497a64558039ec59a6f940f59e63bb56"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          0.6268579999996291,
+          0.6271960000003673,
+          0.6312760000000708
+        ],
+        "direct-lu-reference": [
+          1.8149600000006103,
+          1.6547920000002705,
+          1.6448979999995572
+        ],
+        "gauss-seidel": [
+          0.3699400000004971,
+          0.36947799999961717,
+          0.36943499999961205
+        ],
+        "jacobi": [
+          1.198711999999432,
+          1.3034440000001268,
+          0.739278000000013
+        ]
+      }
+    ],
+    "baselineMs": 1.6547920000002705,
+    "engineCostMs": 2.9214440000005197,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.48575199999868346,
+      "EXECUTION": 0.5555020000001605,
+      "LEARNING": 1.1705800000008821,
+      "MEMORY": 0.08955900000000838,
+      "PLANNING_COORDINATION": 0.49101900000096066,
+      "VERIFICATION": 0.12903199999982462
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.8149600000006103,
+        1.6547920000002705,
+        1.6448979999995572
+      ]
+    ],
+    "savingMs": -1.2666520000002492
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

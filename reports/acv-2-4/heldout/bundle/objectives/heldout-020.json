@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 20,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-020",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "few-unique",
+        "family": "sort",
+        "kind": "leaf",
+        "seed": 55007020,
+        "size": 206099
+      }
+    },
+    "objectiveId": "heldout-020",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|L|few-unique",
+      "contextConverged": false,
+      "descriptor": "few-unique",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-020/0",
+      "mode": "exploit",
+      "size": 206099,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-typed",
+      "deliveredArm": "sort-typed",
+      "deliveredMs": 4.818749000000025,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-020/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ade5f5cb857984eaed30082140c14b638eb22e820d1e48ecd123e2707471fcf4",
+      "invalidated": [],
+      "leafId": "heldout-020/0",
+      "nonConverged": [],
+      "referenceHash": "ade5f5cb857984eaed30082140c14b638eb22e820d1e48ecd123e2707471fcf4",
+      "repeatHashes": [
+        "ade5f5cb857984eaed30082140c14b638eb22e820d1e48ecd123e2707471fcf4",
+        "ade5f5cb857984eaed30082140c14b638eb22e820d1e48ecd123e2707471fcf4",
+        "ade5f5cb857984eaed30082140c14b638eb22e820d1e48ecd123e2707471fcf4"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          42.83559400000013,
+          55.4721499999996,
+          40.42245700000012
+        ],
+        "sort-radix": [
+          3.9853539999999157,
+          3.951463000000331,
+          4.164603999999599
+        ],
+        "sort-typed": [
+          4.8130300000002535,
+          4.661348000000089,
+          4.7532209999999395
+        ]
+      }
+    ],
+    "baselineMs": 42.83559400000013,
+    "engineCostMs": 7.6456530000000384,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.05322200000000521,
+      "EXECUTION": 4.818749000000025,
+      "LEARNING": 0,
+      "MEMORY": 0.06321400000024369,
+      "PLANNING_COORDINATION": 0.7625259999995251,
+      "VERIFICATION": 1.9479420000002392
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        42.83559400000013,
+        55.4721499999996,
+        40.42245700000012
+      ]
+    ],
+    "savingMs": 35.18994100000009
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 1,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-001",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 55007001,
+        "size": 506
+      }
+    },
+    "objectiveId": "heldout-001",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|S|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-001/0",
+      "mode": "cold-probe",
+      "size": 506,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba32",
+      "deliveredArm": "conv-karatsuba32",
+      "deliveredMs": 1.3759730000000445,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-001/0",
+      "probeSize": 127,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "conv-schoolbook-baseline",
+          "equivalent": true,
+          "ms": 0.1846450000000459,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "conv-karatsuba32",
+          "equivalent": true,
+          "ms": 0.147878999999989,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "conv-karatsuba64",
+          "equivalent": true,
+          "ms": 0.15119299999997793,
+          "status": "complete"
+        }
+      ],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "conv-karatsuba64",
+        "ms": 1.448863000000017
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "b70c6fbbf43d130dba153e019d54b5c64d0a9e8b614436cd6930ec1677648246",
+      "invalidated": [],
+      "leafId": "heldout-001/0",
+      "nonConverged": [],
+      "referenceHash": "b70c6fbbf43d130dba153e019d54b5c64d0a9e8b614436cd6930ec1677648246",
+      "repeatHashes": [
+        "b70c6fbbf43d130dba153e019d54b5c64d0a9e8b614436cd6930ec1677648246",
+        "b70c6fbbf43d130dba153e019d54b5c64d0a9e8b614436cd6930ec1677648246",
+        "b70c6fbbf43d130dba153e019d54b5c64d0a9e8b614436cd6930ec1677648246"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          3.7704200000000014,
+          1.3230120000000056,
+          1.2961639999999761
+        ],
+        "conv-karatsuba64": [
+          1.4102929999999674,
+          1.439553999999987,
+          1.4270980000000009
+        ],
+        "conv-schoolbook-baseline": [
+          2.668804000000023,
+          2.750170999999966,
+          2.700507000000016
+        ]
+      }
+    ],
+    "baselineMs": 2.700507000000016,
+    "engineCostMs": 5.247784000000024,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.05407299999995985,
+      "EXECUTION": 1.3759730000000445,
+      "LEARNING": 1.963666000000046,
+      "MEMORY": 0.30387199999995573,
+      "PLANNING_COORDINATION": 1.3294970000000035,
+      "VERIFICATION": 0.22070300000001453
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.668804000000023,
+        2.750170999999966,
+        2.700507000000016
+      ]
+    ],
+    "savingMs": -2.5472770000000082
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

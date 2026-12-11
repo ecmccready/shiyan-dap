@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 218,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-218",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "spd-dd",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 55007218,
+        "size": 260
+      }
+    },
+    "objectiveId": "heldout-218",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|M|dominant-symmetric",
+      "contextConverged": true,
+      "descriptor": "dominant-symmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-218/0",
+      "mode": "exploit",
+      "size": 260,
+      "transfer": {
+        "detail": "evidence for gauss-seidel reloaded from a previous process (cpu-node-v24.22.3-pid841935-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gauss-seidel",
+      "deliveredArm": "gauss-seidel",
+      "deliveredMs": 0.9980730000006588,
+      "deliveredStatus": "converged",
+      "excluded": [],
+      "fallback": null,
+      "iterations": 8,
+      "leafId": "heldout-218/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "a7c8558db9042bee95b2d8ce1447a22d95b94adee2d32d6447156e84d01fbd9d",
+      "invalidated": [],
+      "leafId": "heldout-218/0",
+      "nonConverged": [],
+      "referenceHash": "bbe3033d62746d983e84e7bc44535ff63cbcbb343c6c91fb33975784996179eb",
+      "repeatHashes": [
+        "a7c8558db9042bee95b2d8ce1447a22d95b94adee2d32d6447156e84d01fbd9d",
+        "a7c8558db9042bee95b2d8ce1447a22d95b94adee2d32d6447156e84d01fbd9d",
+        "a7c8558db9042bee95b2d8ce1447a22d95b94adee2d32d6447156e84d01fbd9d"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          1.3571140000003652,
+          1.3486140000004525,
+          1.3547230000003765
+        ],
+        "direct-lu-reference": [
+          7.506665000000794,
+          7.363725999999588,
+          7.49828399999933
+        ],
+        "gauss-seidel": [
+          0.9463169999999081,
+          0.9448319999992236,
+          0.9481879999984812
+        ],
+        "jacobi": [
+          1.4260919999996986,
+          1.4189210000004095,
+          1.4231869999985065
+        ]
+      }
+    ],
+    "baselineMs": 7.49828399999933,
+    "engineCostMs": 1.538005999998859,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.16320000000450818,
+      "EXECUTION": 0.8642419999978301,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.4893629999969562,
+      "VERIFICATION": 0.021200999999564374
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        7.506665000000794,
+        7.363725999999588,
+        7.49828399999933
+      ]
+    ],
+    "savingMs": 5.960278000000471
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

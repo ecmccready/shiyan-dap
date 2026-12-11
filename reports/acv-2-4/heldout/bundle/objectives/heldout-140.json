@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 140,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "4d-scp"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-140",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 55007140,
+        "size": 169
+      }
+    },
+    "objectiveId": "heldout-140",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-140/0",
+      "mode": "exploit",
+      "size": 169,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid841935-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 6.656656999999996,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-140/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "STUB_ONLY",
+        "evidenceClass": "NONE",
+        "message": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "4d-scp",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "20dc2ae8032e32d1b800ae67188e8d2834ad1338e7b91b24d0c7719055c25526",
+      "invalidated": [],
+      "leafId": "heldout-140/0",
+      "nonConverged": [],
+      "referenceHash": "20dc2ae8032e32d1b800ae67188e8d2834ad1338e7b91b24d0c7719055c25526",
+      "repeatHashes": [
+        "20dc2ae8032e32d1b800ae67188e8d2834ad1338e7b91b24d0c7719055c25526",
+        "20dc2ae8032e32d1b800ae67188e8d2834ad1338e7b91b24d0c7719055c25526",
+        "20dc2ae8032e32d1b800ae67188e8d2834ad1338e7b91b24d0c7719055c25526"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          7.315104000000247,
+          7.265868999999839,
+          7.819040999999743
+        ],
+        "gram-ikj": [
+          7.00632399999995,
+          6.926856999999927,
+          6.946597000000111
+        ],
+        "gram-naive-baseline": [
+          7.018079999999827,
+          7.056256999999732,
+          7.039393999999902
+        ],
+        "gram-transpose": [
+          6.57996299999968,
+          6.616142000000309,
+          6.593728000000283
+        ]
+      }
+    ],
+    "baselineMs": 7.039393999999902,
+    "engineCostMs": 8.106604999999945,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.05190900000025067,
+      "EXECUTION": 6.656656999999996,
+      "LEARNING": 0,
+      "MEMORY": 0.003289000000222586,
+      "PLANNING_COORDINATION": 0.5722909999990407,
+      "VERIFICATION": 0.8224590000004355
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        7.018079999999827,
+        7.056256999999732,
+        7.039393999999902
+      ]
+    ],
+    "savingMs": -1.067211000000043
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

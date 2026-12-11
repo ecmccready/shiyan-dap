@@ -76,6 +76,7 @@ import { ACV2_ALL } from "../acv2-paths"; for (const rel of ACV2_ALL) allowed.ad
 import { ACV21_ALL } from "../acv21-paths"; for (const rel of ACV21_ALL) allowed.add(rel); // agent-runtime family guard: ACV-2.1 Adaptive Economic Convergence (after ACV-2) files, its additive edits and guard edits are checked by check:acv21
 import { ACV22_ALL } from "../acv22-paths"; for (const rel of ACV22_ALL) allowed.add(rel); // agent-runtime family guard: ACV-2.2 Low-Overhead Rational Dispatch (after ACV-2.2) files, its additive edits and guard edits are checked by check:acv22
 import { ACV23_ALL } from "../acv23-paths"; for (const rel of ACV23_ALL) allowed.add(rel); // agent-runtime family guard: ACV-2.3 Low-Overhead Rational Dispatch (after ACV-2.2) files, its additive edits and guard edits are checked by check:acv23
+import { ACV24_ALL } from "../acv24-paths"; for (const rel of ACV24_ALL) allowed.add(rel); // agent-runtime family guard: ACV-2.4 Robust Probe Cap & Full Economic Convergence (after ACV-2.3) files, its additive edits and guard edits are checked by check:acv24
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment B's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1B_FIXTURES.includes(rel)));

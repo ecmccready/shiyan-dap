@@ -1,0 +1,140 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 60,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-060",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 55007060,
+        "size": 2048
+      }
+    },
+    "objectiveId": "heldout-060",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-060/0",
+      "mode": "family-transfer",
+      "size": 2048,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-recursive",
+      "deliveredArm": "fft-radix2-recursive",
+      "deliveredMs": 1.8736600000002,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-060/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "fft-radix2-iterative",
+        "ms": 0.39224300000023504
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "50f518a0776f6c075942e21cd2b0cff6a9db722f7aa67e35ad1f1ad8002e6c04",
+      "invalidated": [],
+      "leafId": "heldout-060/0",
+      "nonConverged": [],
+      "referenceHash": "50f518a0776f6c075942e21cd2b0cff6a9db722f7aa67e35ad1f1ad8002e6c04",
+      "repeatHashes": [
+        "50f518a0776f6c075942e21cd2b0cff6a9db722f7aa67e35ad1f1ad8002e6c04",
+        "50f518a0776f6c075942e21cd2b0cff6a9db722f7aa67e35ad1f1ad8002e6c04",
+        "50f518a0776f6c075942e21cd2b0cff6a9db722f7aa67e35ad1f1ad8002e6c04"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          82.25268800000049,
+          81.9165950000006,
+          81.90572400000019
+        ],
+        "fft-radix2-iterative": [
+          0.39998100000048,
+          0.42452099999991333,
+          0.3839639999996507
+        ],
+        "fft-radix2-recursive": [
+          1.0977179999999862,
+          0.9667049999998198,
+          0.9617029999999431
+        ]
+      }
+    ],
+    "baselineMs": 81.9165950000006,
+    "engineCostMs": 2.9817820000007487,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.019162999999934982,
+      "EXECUTION": 1.8736600000002,
+      "LEARNING": 0.39224300000023504,
+      "MEMORY": 0.0886449999989054,
+      "PLANNING_COORDINATION": 0.3114900000018679,
+      "VERIFICATION": 0.2965809999996054
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        82.25268800000049,
+        81.9165950000006,
+        81.90572400000019
+      ]
+    ],
+    "savingMs": 78.93481299999985
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 64,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-064",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "random",
+        "family": "graph-sp",
+        "kind": "leaf",
+        "seed": 55007064,
+        "size": 4489
+      }
+    },
+    "objectiveId": "heldout-064",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "graph-sp|L|random",
+      "contextConverged": false,
+      "descriptor": "random",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-064/0",
+      "mode": "exploit",
+      "size": 4489,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "bellman-ford-reference",
+      "deliveredArm": "bellman-ford-reference",
+      "deliveredMs": 0.9411720000007335,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-064/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "dijkstra-array",
+        "ms": 25.30167000000074
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "b0d9b68eea9a63568e057b6079cb290457a4fc9b02aa5b95a94de88ebd8f8556",
+      "invalidated": [],
+      "leafId": "heldout-064/0",
+      "nonConverged": [],
+      "referenceHash": "b0d9b68eea9a63568e057b6079cb290457a4fc9b02aa5b95a94de88ebd8f8556",
+      "repeatHashes": [
+        "b0d9b68eea9a63568e057b6079cb290457a4fc9b02aa5b95a94de88ebd8f8556",
+        "b0d9b68eea9a63568e057b6079cb290457a4fc9b02aa5b95a94de88ebd8f8556",
+        "b0d9b68eea9a63568e057b6079cb290457a4fc9b02aa5b95a94de88ebd8f8556"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "bellman-ford-reference": [
+          0.9276650000010704,
+          0.8953860000001441,
+          0.8913919999995414
+        ],
+        "dijkstra-array": [
+          25.120397000000594,
+          25.277766999999585,
+          24.94372199999998
+        ],
+        "dijkstra-binary-heap": [
+          0.8620890000001964,
+          0.8345559999997931,
+          0.8210550000003423
+        ]
+      }
+    ],
+    "baselineMs": 0.8953860000001441,
+    "engineCostMs": 28.19644900000094,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.6363110000002052,
+      "EXECUTION": 0.9411720000007335,
+      "LEARNING": 25.30167000000074,
+      "MEMORY": 0.1268659999986994,
+      "PLANNING_COORDINATION": 1.0274179999978514,
+      "VERIFICATION": 0.1630120000027091
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        0.9276650000010704,
+        0.8953860000001441,
+        0.8913919999995414
+      ]
+    ],
+    "savingMs": -27.301063000000795
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

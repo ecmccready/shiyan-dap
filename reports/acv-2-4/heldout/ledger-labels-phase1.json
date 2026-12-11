@@ -1,0 +1,170 @@
+{
+  "labels": {
+    "CONVERGENCE_CHECK:context convergence test": {
+      "calls": 83,
+      "ms": 1.1762379999947825
+    },
+    "CONVERGENCE_CHECK:regret control": {
+      "calls": 98,
+      "ms": 1.938001999997141
+    },
+    "CONVERGENCE_CHECK:residual checks": {
+      "calls": 16,
+      "ms": 2.6111120000045958
+    },
+    "CONVERGENCE_CHECK:residual checks jacobi": {
+      "calls": 2,
+      "ms": 0.1429630000003499
+    },
+    "CONVERGENCE_CHECK:strategy competition": {
+      "calls": 120,
+      "ms": 3.65433199999552
+    },
+    "EXECUTION:deliver": {
+      "calls": 120,
+      "ms": 674.7798059999944
+    },
+    "LEARNING:generate probe instance": {
+      "calls": 16,
+      "ms": 5.4485960000005775
+    },
+    "LEARNING:probe": {
+      "calls": 45,
+      "ms": 33.16267199999842
+    },
+    "LEARNING:probe jacobi": {
+      "calls": 2,
+      "ms": 1.251305999999886
+    },
+    "LEARNING:probe kmp": {
+      "calls": 2,
+      "ms": 0.2774989999988975
+    },
+    "LEARNING:re-measure": {
+      "calls": 22,
+      "ms": 152.30621700000225
+    },
+    "LEARNING:virtual-silicon characterization (software simulation)": {
+      "calls": 4,
+      "ms": 4.1527610000009645
+    },
+    "LEARNING:virtual-silicon repeat (determinism)": {
+      "calls": 4,
+      "ms": 1.399358000000575
+    },
+    "MEMORY:cache store": {
+      "calls": 84,
+      "ms": 0.21427900000614386
+    },
+    "MEMORY:persist verified memory": {
+      "calls": 1,
+      "ms": 1.4557519999998476
+    },
+    "MEMORY:record": {
+      "calls": 22,
+      "ms": 2.667468000000838
+    },
+    "MEMORY:record experience": {
+      "calls": 104,
+      "ms": 4.953640999992899
+    },
+    "MEMORY:record invalidation": {
+      "calls": 3,
+      "ms": 0.11357200000020384
+    },
+    "MEMORY:record probe": {
+      "calls": 43,
+      "ms": 2.328266999998391
+    },
+    "PLANNING_COORDINATION:cache lookup": {
+      "calls": 121,
+      "ms": 0.22668499999642222
+    },
+    "PLANNING_COORDINATION:characterize (inspect input)": {
+      "calls": 14,
+      "ms": 13.560350999998377
+    },
+    "PLANNING_COORDINATION:compose results": {
+      "calls": 118,
+      "ms": 0.8539190000005021
+    },
+    "PLANNING_COORDINATION:cross-family trait prior": {
+      "calls": 16,
+      "ms": 4.457818999998608
+    },
+    "PLANNING_COORDINATION:governance gate": {
+      "calls": 118,
+      "ms": 5.897193000001977
+    },
+    "PLANNING_COORDINATION:plan (recursive composition)": {
+      "calls": 118,
+      "ms": 0.41603199999525486
+    },
+    "PLANNING_COORDINATION:select strategy": {
+      "calls": 286,
+      "ms": 5.219116000006267
+    },
+    "PLANNING_COORDINATION:substrate dispatch refusal": {
+      "calls": 2,
+      "ms": 0.3703579999983049
+    },
+    "PLANNING_COORDINATION:unattributed-overhead": {
+      "calls": 120,
+      "ms": 17.630563000041178
+    },
+    "PLANNING_COORDINATION:workbench accepts contract": {
+      "calls": 118,
+      "ms": 4.979286999991814
+    },
+    "PLANNING_COORDINATION:workbench issues result contract": {
+      "calls": 118,
+      "ms": 2.259531999993385
+    },
+    "PLANNING_COORDINATION:workspace accepts result": {
+      "calls": 118,
+      "ms": 2.8240609999981245
+    },
+    "PLANNING_COORDINATION:workspace intake": {
+      "calls": 120,
+      "ms": 1.174746999991612
+    },
+    "PLANNING_COORDINATION:workspace issues objective contract": {
+      "calls": 118,
+      "ms": 7.246336999992309
+    },
+    "VERIFICATION:certificate": {
+      "calls": 76,
+      "ms": 26.64727099999763
+    },
+    "VERIFICATION:output hash": {
+      "calls": 120,
+      "ms": 10.611773000002671
+    },
+    "VERIFICATION:probe equivalence vs reference": {
+      "calls": 33,
+      "ms": 0.7014070000005006
+    },
+    "VERIFICATION:re-measure certificate": {
+      "calls": 22,
+      "ms": 10.43887800000104
+    },
+    "VERIFICATION:structural certificate (cache-structural)": {
+      "calls": 1,
+      "ms": 0.1055820000001404
+    },
+    "VERIFICATION:structural certificate (reference-structural)": {
+      "calls": 8,
+      "ms": 0.2059710000025916
+    },
+    "VERIFICATION:structural certificate (settled-structural)": {
+      "calls": 36,
+      "ms": 0.2533599999978833
+    },
+    "VERIFICATION:virtual-silicon vs cpu": {
+      "calls": 8,
+      "ms": 0.09333999999898879
+    }
+  },
+  "objectives": 118,
+  "phase": 1
+}
