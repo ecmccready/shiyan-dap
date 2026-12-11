@@ -30,7 +30,7 @@ export default function Acv27Section() {
     <section id="aethel-node-acv27" data-acv27 className="mt-10 space-y-5 rounded-3xl border border-sky-800 bg-zinc-950/60 p-5 text-sm text-zinc-300">
       <header className="space-y-2">
         <p className="font-mono text-[10px] uppercase tracking-widest text-sky-400">Aethel Node · ACV-2.7</p>
-        <h2 className="text-2xl font-semibold tracking-tight text-white">{ACV27_NAME}: <Pill v={D.verdict} /> ({D.passed} of 24 PASS)</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-white">{ACV27_NAME}: <Pill v={D.verdict} /> {D.verdict === "SEALED_RESIDUAL_MET" ? "(owner-directed residual outcome; 24-check held-out acceptance not run, seeds unopened)" : `(${D.passed} of 24 PASS)`}</h2>
         <p className="text-xs text-zinc-400">{GOVERNING_SCOPE.statement}</p>
         <p className="text-xs text-zinc-400">
           Workspace governs; Workbench executes. Neither requires an external customer to operate. Earlier sections (above) stay unchanged and keep their own verdicts. 4D-SCP STUB · Power: needs real board · Acquisition gate: LOCKED (0 of 5) · Virtual Silicon is software simulation research; energy figures are proxies · CPU only, one machine · Not a customer success certificate · A human decides every commitment, spend and production deployment.

@@ -17,7 +17,7 @@ export type Acv27Economics = Acv27Money & {
   readonly families: readonly { readonly family: string; readonly objectives: number; readonly baselineMs: number; readonly engineMs: number; readonly netPct: number; readonly regretPct: number | null }[];
 };
 export type Acv27Data = {
-  readonly verdict: "MET" | "NOT MET" | "PENDING" | "NOT RUN";
+  readonly verdict: "MET" | "NOT MET" | "PENDING" | "NOT RUN" | "SEALED_RESIDUAL_MET";
   readonly passed: number;
   readonly failed: number;
   readonly pending: number;

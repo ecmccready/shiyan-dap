@@ -13,7 +13,8 @@ import { VerifiedMemory } from "../src/lib/acv2/memory";
 import { Acv27Engine } from "../src/lib/acv27/engine";
 import { CostPredictor } from "../src/lib/aethel-v1/prediction";
 import { ACV2_SUBSTRATE_STATEMENTS, refuseUnavailable, SUBSTRATE_IDS } from "../src/lib/acv2/substrates";
-import { acceptAtWorkbench, acceptAtWorkspace, issueObjectiveContractText, issueResultContract, compactCanonical, governObjective, issueObjectiveContract, serialize, validateObjective } from "../src/lib/acv27/workspace";
+import { authorize as aethelAuthorize, proposalHash as aethelProposalHash, type HumanApproval, type Proposal } from "../src/lib/aethel-v1/governance";
+import { authorizeWithDigest, proposalDigest, acceptAtWorkbench, acceptAtWorkspace, issueObjectiveContractText, issueResultContract, compactCanonical, governObjective, issueObjectiveContract, serialize, validateObjective } from "../src/lib/acv27/workspace";
 import { canonicalLine } from "../src/lib/aethel-v1/sha256";
 import { buildSequence, familiesOf } from "../src/lib/acv27/fixtures";
 import { CONTROL_SEEDS, DEV_PLAN, DEV_SEEDS, ENGINE_CONFIG_BASE, HELDOUT_PLAN, HELDOUT_SEEDS, SEEN_FAMILIES, SMOKE_PLAN, SMOKE_SEEDS, UNSEEN_FAMILIES } from "../src/lib/acv27/protocol";
@@ -303,6 +304,12 @@ t("held-out sequence is deterministic", () => JSON.stringify(buildSequence(HELDO
     const renamed = env.replace(obj.objective.objectiveId, `${obj.objective.objectiveId}X`);
     const forged = env.replace(/"contractHash":"[0-9a-f]{64}"/, `"contractHash":"${"0".repeat(64)}"`);
     return ok && g.allowed === 0 && [allowed, renamed, forged].every((x) => !acceptAtWorkbench(x).ok);
+  });
+  t("ACV-2.7 one-digest governance gate matches aethel-v1 authorize() exactly (digest, decision, reason) for unsigned, agent-written, wrong-action, wrong-proposal and valid human approvals", () => {
+    const p: Proposal = { proposalId: "u9:spend-approval", action: "spend-approval", objectiveId: "u9", proposedBy: "agent:A", summary: "Workspace proposal (spend-approval) from a measured result of 1.250 ms on one machine; not a customer savings claim", humanApprovalRequired: true };
+    const h = proposalDigest(p);
+    const cases: (HumanApproval | null)[] = [null, { approverKind: "human", approverId: "agent:A", action: "spend-approval", proposalHash: h, approvedAtIso: "2026-12-11T00:00:00.000Z" }, { approverKind: "human", approverId: "owner", action: "customer-commitment", proposalHash: h, approvedAtIso: "2026-12-11T00:00:00.000Z" }, { approverKind: "human", approverId: "owner", action: "spend-approval", proposalHash: "0".repeat(64), approvedAtIso: "2026-12-11T00:00:00.000Z" }, { approverKind: "human", approverId: "owner", action: "spend-approval", proposalHash: h, approvedAtIso: "2026-12-11T00:00:00.000Z" }];
+    return h === aethelProposalHash(p) && cases.every((c) => canonicalLine(authorizeWithDigest(p, c, h)) === canonicalLine(aethelAuthorize(p, c)));
   });
 }
 console.log(`acv27 unit tests: ${passed} passed, ${failed} failed`);

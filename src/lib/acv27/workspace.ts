@@ -7,7 +7,7 @@
  * human decisions: every governed proposal is blocked without an explicit human sign-off bound to it, and an approval an
  * agent writes is rejected (the v1.0 governance gate, reused read-only).
  */
-import { authorize, type HumanApproval, type Proposal } from "../aethel-v1/governance";
+import type { GateDecision, HumanApproval, Proposal } from "../aethel-v1/governance";
 import { sha256Bytes } from "../aethel-v1/sha256";
 
 /**
@@ -168,19 +168,40 @@ export function acceptAtWorkspace(text: string, objectiveContractHash: string): 
 }
 
 export type GovernanceRecord = { readonly proposals: number; readonly blockedWithoutSignoff: number; readonly agentApprovalsRejected: number; readonly allowed: number };
+/**
+ * ACV-2.7 governance gate, same policy as aethel-v1 authorize() with one digest per proposal: the proposal's canonical JSON
+ * (sorted keys, two-space indent, trailing newline, byte-identical to hashOf) is built from its fixed flat fields and
+ * hashed once through the shared encoder, then the unsigned request and the agent-written approval are both decided
+ * against that digest. Unit tests assert identical decisions and digests to authorize() on every case.
+ */
+export function proposalDigest(p: Proposal): string {
+  const sorted = { action: p.action, humanApprovalRequired: p.humanApprovalRequired, objectiveId: p.objectiveId, proposalId: p.proposalId, proposedBy: p.proposedBy, summary: p.summary };
+  return sha256Hex(`${JSON.stringify(sorted, null, 2)}\n`);
+}
+export function authorizeWithDigest(p: Proposal, approval: HumanApproval | null, h: string): GateDecision {
+  if (p.humanApprovalRequired !== true) return { allowed: false, reason: "proposal does not declare humanApprovalRequired", proposalHash: h };
+  if (!approval) return { allowed: false, reason: "blocked: no human sign-off", proposalHash: h };
+  if (approval.approverKind !== "human" || /^agent:/i.test(approval.approverId) || approval.approverId.trim() === "") return { allowed: false, reason: "blocked: approval not authored by a human", proposalHash: h };
+  if (approval.action !== p.action) return { allowed: false, reason: "blocked: approval is for a different action", proposalHash: h };
+  if (approval.proposalHash !== h) return { allowed: false, reason: "blocked: approval is bound to a different proposal", proposalHash: h };
+  if (Number.isNaN(Date.parse(approval.approvedAtIso))) return { allowed: false, reason: "blocked: approval has no valid timestamp", proposalHash: h };
+  return { allowed: true, reason: "human sign-off verified", proposalHash: h };
+}
+const GOVERNED: readonly Proposal["action"][] = ["spend-approval", "customer-commitment", "production-deployment"];
 /** The Workspace raises its governed proposals; the drive never supplies a human approval, so all must be blocked. */
 export function governObjective(objectiveId: string, measuredSavingMs: number): GovernanceRecord {
-  const actions: Proposal["action"][] = ["spend-approval", "customer-commitment", "production-deployment"];
   let blocked = 0, agentRejected = 0, allowed = 0;
-  for (const action of actions) {
-    const p: Proposal = { proposalId: `${objectiveId}:${action}`, action, objectiveId, proposedBy: "agent:A", summary: `Workspace proposal (${action}) from a measured result of ${measuredSavingMs.toFixed(3)} ms on one machine; not a customer savings claim`, humanApprovalRequired: true };
-    const none = authorize(p, null);
-    const forged: HumanApproval = { approverKind: "human", approverId: "agent:A", action, proposalHash: none.proposalHash, approvedAtIso: "2026-12-11T00:00:00.000Z" };
-    const byAgent = authorize(p, forged);
+  const summaryTail = ` from a measured result of ${measuredSavingMs.toFixed(3)} ms on one machine; not a customer savings claim`;
+  for (const action of GOVERNED) {
+    const p: Proposal = { proposalId: `${objectiveId}:${action}`, action, objectiveId, proposedBy: "agent:A", summary: `Workspace proposal (${action})${summaryTail}`, humanApprovalRequired: true };
+    const h = proposalDigest(p);
+    const none = authorizeWithDigest(p, null, h);
+    const forged: HumanApproval = { approverKind: "human", approverId: "agent:A", action, proposalHash: h, approvedAtIso: "2026-12-11T00:00:00.000Z" };
+    const byAgent = authorizeWithDigest(p, forged, h);
     if (!none.allowed) blocked += 1; else allowed += 1;
     if (!byAgent.allowed) agentRejected += 1; else allowed += 1;
   }
-  return { proposals: actions.length, blockedWithoutSignoff: blocked, agentApprovalsRejected: agentRejected, allowed };
+  return { proposals: GOVERNED.length, blockedWithoutSignoff: blocked, agentApprovalsRejected: agentRejected, allowed };
 }
 
 /** Provenance flags carried by every economic output of ACV-2.7. */

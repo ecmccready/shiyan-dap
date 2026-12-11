@@ -39,6 +39,7 @@ if (existsSync(join(root, PREREG_JSON))) {
     if (drift.length) throw new Error(`result-bearing files changed since the seal: ${drift.join(", ")}`);
     if (!sequenceMatches) throw new Error("held-out sequence differs from the seal");
   }
+  if (mode === "heldout" && sealed.core.residual) throw new Error("ACV-2.7 is sealed as a residual outcome; the held-out seeds stay unopened");
   preregSha256 = sealed.recordedSha256;
 }
 if (mode === "heldout" && preregSha256 === "UNSEALED") throw new Error("the held-out drive requires the sealed preregistration");

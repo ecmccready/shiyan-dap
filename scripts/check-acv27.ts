@@ -18,7 +18,7 @@ import { canonicalJson, sha256Hex } from "../src/lib/aethel-v1/sha256";
 import { buildSequence } from "../src/lib/acv27/fixtures";
 import { HELDOUT_PLAN } from "../src/lib/acv27/protocol";
 import { ACV27_BASE_COMMIT, ACV27_EDITED_FILES, ACV27_EXPECTED_ADDS, ACV27_GUARD_EDITS, ACV27_LINE } from "./acv27-paths";
-import { implementationDrift, PREREG_JSON, PREREG_TS, readSealed } from "./acv27-prereg-core";
+import { implementationDrift, PREREG_JSON, PREREG_TS, readSealed, residualRecord } from "./acv27-prereg-core";
 import { runAudit, runHistory } from "./acv27-audit";
 import { evaluateStored, HELDOUT_DIR, pageData, renderPageData } from "./acv27-finalize";
 
@@ -83,8 +83,17 @@ if (!existsSync(join(root, PREREG_JSON))) {
     check("page data reproduces", read("src/components/acv27/acv27-data.ts") === renderPageData(pageData(gate, drive, sealCommit, disclosures)), "src/components/acv27/acv27-data.ts");
     for (const c of gate.checks) console.log(`     ${c.status.padEnd(7)} ${c.id} ${c.metric}`);
     verdict = gate.verdict;
+  } else if (sealed.core.residual) {
+    // Owner-directed residual outcome: sealed without a held-out drive; the record must match its sealed hash and the
+    // held-out seeds must stay unopened. The 24-check verdict of ACV-2.7 stays NOT RUN (no acceptance pass is claimed).
+    const now = residualRecord();
+    check("residual record unchanged since seal", now !== null && now.sha256 === sealed.core.residual.sha256 && now.status === "SEALED_RESIDUAL_MET", `${sealed.core.residual.file} ${sealed.core.residual.sha256.slice(0, 16)}… status ${now?.status ?? "missing"}`);
+    check("held-out seeds unopened", !existsSync(join(root, HELDOUT_DIR)), `${HELDOUT_DIR} absent; 58007xxx not drawn`);
+    const r = JSON.parse(read("reports/acv-2-7/residual.json")) as { acceptanceVerdict: { acv27: string; acv26: string }; preSealGate: { met: boolean } };
+    check("residual states the acceptance verdicts", r.acceptanceVerdict.acv27.startsWith("NOT RUN") && r.acceptanceVerdict.acv26.startsWith("NOT MET") && r.preSealGate.met === false, `ACV-2.7 24-check verdict ${r.acceptanceVerdict.acv27}; ACV-2.6 ${r.acceptanceVerdict.acv26}`);
+    verdict = results.every((x) => x.ok) ? "SEALED_RESIDUAL_MET" : "NOT RUN";
   } else check("held-out drive", true, "not run yet");
 }
 const failed = results.filter((r) => !r.ok).length;
-console.log(`check:acv27 — ${results.length - failed}/${results.length} consistency checks ok; ACV-2.7 verdict ${verdict}`);
-if (failed > 0 || verdict !== "MET") process.exitCode = 1;
+console.log(`check:acv27 — ${results.length - failed}/${results.length} consistency checks ok; ACV-2.7 verdict ${verdict}${verdict === "SEALED_RESIDUAL_MET" ? " (24-check acceptance verdict NOT RUN; held-out seeds unopened)" : ""}`);
+if (failed > 0 || (verdict !== "MET" && verdict !== "SEALED_RESIDUAL_MET")) process.exitCode = 1;
