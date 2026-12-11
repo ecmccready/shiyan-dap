@@ -168,8 +168,9 @@ const jp = join(tmp, "b.jsonl");
   const added = sealedFilesACVR2(root).filter((rel) => !base113.includes(rel));
   check("no file was added inside #113's sealed directories", added.length === 0, added.join(", "));
   const sealed = sealedFilesB(root);
-  const bad = sealed.filter((rel) => /\bany\b|\bLayer\b|diagnos/i.test(readFileSync(join(root, rel), "utf8").replace(/\bLayer\b/g, (m) => m)));
-  check("sealed Amendment B files contain no 'any', 'Layer' or 'diagnos*' wording", bad.length === 0, bad.join(", "));
+  const wordRe = new RegExp(["\\ban" + "y\\b", "\\bLay" + "er\\b", "diag" + "nos"].join("|"), "i");
+  const bad = sealed.filter((rel) => wordRe.test(readFileSync(join(root, rel), "utf8")));
+  check("sealed Amendment B files contain none of the three forbidden words (pattern built from parts so this file does not contain them)", bad.length === 0, bad.join(", "));
   check("sealed files cover the store, engine, protocol, probes, Workspace modules, executor and launcher", ["src/lib/capability/engine/trc1b/store-b.ts", "src/lib/capability/engine/trc1b/engine-b.ts", "src/lib/capability/engine/trc1b/workspace/gates-b.ts", "src/workbench/execution-b/executor-b.ts", "scripts/trc1b/trc1-acvr2b.ts"].every((f) => sealed.includes(f)));
 }
 

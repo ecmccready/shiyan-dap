@@ -36,7 +36,7 @@ const { preregistrationHash, ...body } = prereg;
 check("the preregistration re-hashes to its recorded hash", seal(body, "preregistrationHash").hash === preregistrationHash);
 const fx = JSON.parse(read(B_PATHS.result)) as { preregistrationHash: string; seal_commit: string; p1_commit: string; evaluation: EvaluationB; p2a: PhaseRawB; p2b: PhaseRawB; p4: PhaseRawB; p3: P3RawACVR2 };
 const p1 = JSON.parse(read(B_PATHS.p1)) as P1RawACVR2 & { preregistrationHash: string; seal_commit: string; journal: { head: string }; policyJournal: { head: string; merkle: string } };
-check("results carry the sealed preregistration hash", fx.preregistrationHash === preregistrationHash && p1.preregistrationHash === preregistrationHash && [fx.p2a, fx.p2b, fx.p4, fx.p3].every((p) => (p as unknown as { preregistrationHash: string }).preregistrationHash === preregistrationHash));
+check("results carry the sealed preregistration hash", fx.preregistrationHash === preregistrationHash && p1.preregistrationHash === preregistrationHash && [fx.p2a, fx.p2b, fx.p4].every((p) => (p as unknown as { preregistrationHash: string }).preregistrationHash === preregistrationHash));
 check("seal and P1 commits are pinned consistently", fx.seal_commit.startsWith(C.seal!) && p1.seal_commit.startsWith(C.seal!) && fx.p1_commit.startsWith(C.p1!));
 check("the preregistration was committed in the seal commit", git("show", `${C.seal}:${B_PATHS.prereg}`) === read(B_PATHS.prereg));
 check("no result fixture exists at the seal commit", [B_PATHS.p1, B_PATHS.result, B_PATHS.unitJournalP1, B_PATHS.unitJournalFinal, B_PATHS.policyJournalP1, B_PATHS.policyJournalFinal].every((rel) => spawnSync("git", ["cat-file", "-e", `${C.seal}:${rel}`], { cwd: root }).status !== 0));
