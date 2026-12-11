@@ -1,0 +1,1948 @@
+{
+  "baseCommit": "49f98911271303c84ecd3ad7c10d2fb41203c33c",
+  "calibrationReps": 128,
+  "carriedGates": [
+    "A1 full accounting of initial learning: the ledger chain verifies; its CREATE entries itemize every P1 learning cost (key passes, induced sweep runs, calibration, selection, development retention pass) and their sum equals the learning charge used everywhere; it is charged once, in full, to the primary.",
+    "A2 actual measured amortization: one policy version served every one of the N = 88 measured workloads across >= 2 process restarts (policy journal SERVE count = 88, LOAD verified in P2a, P2b and P4), relearns = 0 unless an invalidation occurred (then charged), and the relearn-avoidance, invalidation and tamper probes pass.",
+    "A3 measured break-even volume: the cumulative primary cost (learning, loads and coordination included) falls below the cumulative baseline cost at some measured n <= 88 and stays below through n = 88. Otherwise NOT MET ('not reached within 88').",
+    "A4 strongest-baseline comparison (amortized over the 88 measured workloads, learning charged once): C_primary < C_baseline against BOTH the development-selected baseline and the ex-post strongest of A and B on the 88, each with a paired bootstrap (10,000 resamples) 95% CI of Delta C entirely above zero AND relative improvement >= 5%.",
+    "A5 held-out performance after learning: on the 88 held-out workloads, the primary's per-workload cost (coordination and loads included, learning excluded) is below the development-selected baseline's, bootstrap 95% CI of Delta C entirely above zero.",
+    "A6 unseen-family generalization: on the 28 unseen-family workloads of S1 + S2, Delta C vs the development-selected baseline with the learning and load charges apportioned by workload count (28/88) has a bootstrap 95% CI entirely above zero.",
+    "A7 equivalent correctness: every outcome of every arm (A, B, C, D, E″, E″@d) on S1 + S2 and in P1 equals the oracle; equal correct counts across arms; no E″ unit check failed; no ABSTAIN counted as a success.",
+    "A8 independent reproducibility (P3): a fresh process with no restart reproduces every deterministic output of S1 + S2 (values, depths, actions, decisions, operation counts, Merkle roots, ratios, checks) and the final unit-journal and policy-journal heads.",
+    "A9 discovered stopping depth: over the 88 measured sweeps the primary's depth comes from the persisted learned tau (D and E″ agree), is below max on >= 1 and above zero on >= 1 workload, the learned depths cost less than always-max, and regret vs the per-workload best measured depth is <= 10%.",
+    "A10 decision accounting: every unit decision of the primary is tallied with its predicted cost by action (COMPUTE, REUSE, PROMOTE, CLOSE, TRANSFER, ABSTAIN), every workload has a predicted-vs-actual record, and the predicted-vs-actual accuracy is reported (no accuracy threshold is claimed).",
+    "Noise rule (TRC-1's, unchanged): mean foreign load <= 1.0 core and max <= 2.0 over every measured round of P1, P2a, P2b and P4; a failure makes A3-A6 INSUFFICIENT_EVIDENCE."
+  ],
+  "carriedGatesRule": "A1-A10 are carried forward with IDENTICAL definitions: the texts below are #113's, and the gate values are computed by #113's own evaluator (src/workspace/oversight/gates-acvr2.ts, evaluateACVR2), imported read-only and pinned byte-identical.",
+  "carriedRules113Sha256": {
+    "costRule": "95ce68a4bce8886673700ebbbd7573e9b3d83a2912d6a7c80850fb2023a21a5f",
+    "phasePlan": "63b34c3d66bce2555af32a7b7ac14f97611cc743f66c3310a6da772305d46bd5",
+    "unchangedFromTRC1": "1e2295b704ca058e5c7062b5603189b46c39b692f16cd0317b12d7b85a0fef14",
+    "w1": "5e8283a9ec64f7c8edb5584162de64f1dff2b2a5e3cf55630969d3483981eb1f",
+    "w2": "eb944dfa31beebc4508e123b487f94c7a248c5fa47f0ad61e35cb0955ef8b563",
+    "w3": "d14ea442d0f33c604179ed9b9b0a20e432546b15ce54ab9c47ff515f7fb19a89",
+    "w5": "2803d14d7adf638e2e7f4a31da9a2b7368592c4013c0c836a8f9d67fa6611996"
+  },
+  "carriedRulesNote": "#113's W1, W2, W3, W5, cost rule and phase plan and TRC-1's unchanged rules apply verbatim; they are pinned here by the sha256 of their canonical JSON (the texts live in #113's pinned files).",
+  "directoryMapping": "Directory mapping: #113's sealed check walks src/engine, src/workspace, src/workbench/{execution,workloads,results}, src/lib/capability/engine/trc1a and scripts/experiments and reads every new file there as an added sealed file, so Amendment B adds nothing there: engine, store, protocol, preregistration and probes in src/lib/capability/engine/trc1b/ (Workspace control-plane modules in its workspace/ subfolder: learning orchestration and gates), the Workbench execution plane in src/workbench/execution-b/, the launcher in scripts/trc1b/, checks in scripts/validation/, fixtures in fixtures/capability/trc1-acvr2b/. #113's and TRC-1's files are imported read-only.",
+  "evidenceBoundary": "Evidence boundary: a measured software-runtime result on this shared virtual machine's CPUs (Environment A: 8 logical CPUs; Environment B: taskset 0-3) only. No GPU, FPGA, ASIC or silicon claim. 4D-SCP STUB stays a stub; power needs a real board; energy figures, if shown, are labelled proxies; the acquisition gate stays LOCKED (0 of 5). No clinical content.",
+  "experiment": "Aethel Node — TRC-1 + ACVR-2 Amendment B: sustained break-even and unseen-family amendment (deferred-verification restart, lean verification, per-arm collection)",
+  "importedReadOnly": {
+    "fixtures/capability/trc1-acvr1-journal-final.jsonl": {
+      "identicalToBase": true,
+      "sha256": "9fda227d77bb38b8ab45f24525852e280a66c941da81e32f8a56042554c191da"
+    },
+    "fixtures/capability/trc1-acvr1-journal-p1.jsonl": {
+      "identicalToBase": true,
+      "sha256": "bbdfa1148cfa06647b802ccf2f5da445a454ff958f71b904caf035f2efc0f0e5"
+    },
+    "fixtures/capability/trc1-acvr1-p1.json": {
+      "identicalToBase": true,
+      "sha256": "63a515273505621a47d39ff55ee6eb84651cc74a0ee9c347a50c7298543ef41f"
+    },
+    "fixtures/capability/trc1-acvr1-prereg.json": {
+      "identicalToBase": true,
+      "sha256": "78e2a63266ca58c448289db92f8c86b3fec58c4cce51b70f00aa88b494f46797"
+    },
+    "fixtures/capability/trc1-acvr1.json": {
+      "identicalToBase": true,
+      "sha256": "bda32bb841a254133ca77ab911bf71065056c6a61d15c9838cb5deecae89c4ac"
+    },
+    "scripts/check-trc1-acvr1-tdd.ts": {
+      "identicalToBase": true,
+      "sha256": "8d59d76c8c97aeb2754fc8967748fed5f6e934b3d527038b0b8eefe9a30bb27e"
+    },
+    "scripts/experiments/trc1-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "2de0ef2ac2c1a7a63b61094c72324bee9ad431136f662d02f5201f166642dc3b"
+    },
+    "scripts/trc1-acvr1.ts": {
+      "identicalToBase": true,
+      "sha256": "5e3254f7eaad40f9963359301e774108ba3723c7c3b77b1221004ce04c242108"
+    },
+    "src/engine/acvr2/cost-model.ts": {
+      "identicalToBase": true,
+      "sha256": "0f57ee2a7f5ecee62aa2fb83eca4a5639bef8cd6ebcdac6ead98f51ef5acedff"
+    },
+    "src/engine/acvr2/engine-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "35e1682b8e3211dd761561f7513f2eb5e94ad61ff6a8ffc2365bafefcb1fb8d2"
+    },
+    "src/engine/acvr2/prereg-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "69ce1c8e2fe5a58c793bf15ecc5b867e2b29429561a8a9994e6b5f693cbea2eb"
+    },
+    "src/engine/acvr2/protocol-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "80e0b31047b89545132728c31ee48b7c52b27bf10fa46bac8e5fea4fbd055e3f"
+    },
+    "src/engine/acvr2/smoke-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "cc2b8529325b969730ed9cf8ff372dc7dec0a07438b82cfc9f1e2de01c8787fa"
+    },
+    "src/engine/composition/index.ts": {
+      "identicalToBase": true,
+      "sha256": "a4234fa4ab249816b3da46fadd173cf45d1acaedb1f43028ad99f6796520bb68"
+    },
+    "src/engine/memory/policy-memory.ts": {
+      "identicalToBase": true,
+      "sha256": "5a0005fb7188d926d3e9c40d3075cbe28c1e3e44308193c866d28deeeb8c7b87"
+    },
+    "src/engine/policy/policy.ts": {
+      "identicalToBase": true,
+      "sha256": "ad613d5149863a35cbf1beddf23491134cc1a60ce7827f53183f17b9c34bf12f"
+    },
+    "src/engine/provenance/index.ts": {
+      "identicalToBase": true,
+      "sha256": "7340a5557e945605cfb7fd544bd436c822a79d3d8bcfa10b5c5ba806b02dff9a"
+    },
+    "src/engine/trc1/index.ts": {
+      "identicalToBase": true,
+      "sha256": "ea568637170af1d69d08bf4e7da17c630775fd6a95fb7c096165ab5952bb4a9b"
+    },
+    "src/engine/verification/index.ts": {
+      "identicalToBase": true,
+      "sha256": "f0fef977251f3269c19c6c3eb1a4d24d1813038fe0aa6ddf92c43a82a8dec574"
+    },
+    "src/lib/capability/engine/agent-runtime/dispatch-ar5.ts": {
+      "identicalToBase": true,
+      "sha256": "c6ebb6f3907ed01bf65caf058af4dc3726b39f4a00bd607273e641b6ec9e25da"
+    },
+    "src/lib/capability/engine/hash.ts": {
+      "identicalToBase": true,
+      "sha256": "97119acbd18e386aac9e1b1aa1608e8fcbe129c3d1e27c47878306da17af49e6"
+    },
+    "src/lib/capability/engine/improvement-runtime/backend-air2.ts": {
+      "identicalToBase": true,
+      "sha256": "57cf5381b39e5a25e846c8467c6d0dbff07229f5bbb89579956794c077aa3490"
+    },
+    "src/lib/capability/engine/improvement-runtime/backend-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "84f9ef32109afcf704d5f7664af44d10737ddf2024b62811a7f68b0d5843b13c"
+    },
+    "src/lib/capability/engine/improvement-runtime/protocol-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "6a77871277acf4b742e4a67f2d9c26e3da54dc7c9be04cb80b68942948c6be82"
+    },
+    "src/lib/capability/engine/improvement-runtime/transfer-air2.ts": {
+      "identicalToBase": true,
+      "sha256": "e2db736aafdc7c781eb97c3f2369593efc4eef5621179b2f9a4218369a5bbd10"
+    },
+    "src/lib/capability/engine/improvement-runtime/transfer-air2a.ts": {
+      "identicalToBase": true,
+      "sha256": "5f2c971d1f7b1b264dd392e24c8c1cbdce0fa730253f5ecc7751b510b51f80c3"
+    },
+    "src/lib/capability/engine/trc1/acvr-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "9aeddc14b2d23ac5e282f1aac07f451adf41fd9a067c60e2ac613844459d790e"
+    },
+    "src/lib/capability/engine/trc1/air2a-adapter-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "aacd1a90eeab37c961cac8f47e796540eccdd0b93876c999653a1ced24087521"
+    },
+    "src/lib/capability/engine/trc1/algebra-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "c0179c70047d2e32b9bd8ab0889957a45559a278fe396a3d9d384c1f77013d59"
+    },
+    "src/lib/capability/engine/trc1/arms-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "9b8dad5907e041c42ea8f3f9e338f8441123872fded399b61e5136832c5dd77a"
+    },
+    "src/lib/capability/engine/trc1/compress-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "3d1a20fd56dc48c5da8627f2306e1232bfe57f835aea9b881f9952df44eaf3d7"
+    },
+    "src/lib/capability/engine/trc1/contract-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "324b24e4c5d8274540e4193cc0dcbc05cf6b6d670cd60d35fd662cc1dbe3ddf7"
+    },
+    "src/lib/capability/engine/trc1/evaluate-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "29d75a56432447b8c9d2f718335a16d1533585ba5e3bb73f0e169150bc692300"
+    },
+    "src/lib/capability/engine/trc1/prereg-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "12db499a4350bd35b11d64be0ec312fb949bfb61e0c249cabf253d4c4324df29"
+    },
+    "src/lib/capability/engine/trc1/probes-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "99fa184c51441e5d3fb3aa4bb381872bf9b7b481f4ea54be1975476e08802327"
+    },
+    "src/lib/capability/engine/trc1/protocol-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "7665edb72b102879cd0eb246b881f640acd0dc79d2d6cd7cfb8d3cec392c1b64"
+    },
+    "src/lib/capability/engine/trc1/scp4d-interface-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "8ba51bf3c209801445c10dfca2d2fb3b58fedeb9e1925a304e9975e4caf796ae"
+    },
+    "src/lib/capability/engine/trc1/self-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "8b903b739f873d45fb8d1dafeac8e0fe65cf2ef3d51c433b973935f35e8f95e9"
+    },
+    "src/lib/capability/engine/trc1/taken-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "bb33d2a07f3b59793ab3bce7fceb62cb958b57e8795d303fabc340527c033039"
+    },
+    "src/lib/capability/engine/trc1/tetra-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "b3f0479d80b722f7ebfc24bfb7315ea5f4e9fd38abe1f99ae98b51b6c5d318db"
+    },
+    "src/lib/capability/engine/trc1/v14-adapter-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "79e4590ab1a989d3a398181ce3c34aae4865895fe8b492a11db7358951390b2f"
+    },
+    "src/lib/capability/engine/trc1/workloads-trc1.ts": {
+      "identicalToBase": true,
+      "sha256": "fa25f88bf8e8c60e4e347bc71d5dfdd9ecf5ae37f49c2dc58966a25a125ee4c7"
+    },
+    "src/lib/capability/engine/trc1a/arms-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "569aed2da0d1ffde8d63f0c94aeec0bc7109a730deba52df2b0728f7d93a6c59"
+    },
+    "src/lib/capability/engine/trc1a/learn-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "ced5b1e1074eed085befa90668f5534f0d6f5ccad2f714cd45701557dc62b938"
+    },
+    "src/lib/capability/engine/trc1a/prereg-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "52d1062f3d1c6dc5195c37a2bd0a690bf808002ee64d150684b0fbc776b54677"
+    },
+    "src/lib/capability/engine/trc1a/probes-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "1a90be2ecedef44dba41ec15b25dba83a6643c90be664959db44b33a6bba4ce5"
+    },
+    "src/lib/capability/engine/trc1a/protocol-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "11b2eefa446a4d3cf9c595f4e0105a0068407bec05cb1989794bbe998c475cac"
+    },
+    "src/lib/capability/engine/trc1a/self-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "35a9db5752c0fc2baac41995d08c004e45b62248045a7c75ed8b5db3710cd005"
+    },
+    "src/lib/capability/engine/trc1a/smoke-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "35bfceb9c8d7499bc1ab6da285f1692151efc550d108a1e5574dea21a1bb3e3c"
+    },
+    "src/lib/capability/engine/trc1a/taken-trc1a.ts": {
+      "identicalToBase": true,
+      "sha256": "a71cc80ff33158ebd7ce4418bb8f35447cd86e99820528628515f9e65d140803"
+    },
+    "src/lib/capability/engine/virtual-silicon/benchmark-v14.ts": {
+      "identicalToBase": true,
+      "sha256": "7fcf045bb32847c491ac0d930d17f6f62c4d344b2874929ac177d571cce154cc"
+    },
+    "src/lib/capability/engine/virtual-silicon/estimator-v14.ts": {
+      "identicalToBase": true,
+      "sha256": "80f2684007851fb0723ee9e7955dd8f62c68972f832188a0c2141fbea36367b7"
+    },
+    "src/lib/capability/engine/virtual-silicon/scp-stub.ts": {
+      "identicalToBase": true,
+      "sha256": "389fcf136b16189a9a2659e34fe3f6f2458edd8fb2acb628d90bbd649047a269"
+    },
+    "src/workbench/execution/executor.ts": {
+      "identicalToBase": true,
+      "sha256": "e8a835ed984c0cc1a0e2116bdf9e4396b6dc8e75f11061f50df09f4e8cb894a4"
+    },
+    "src/workbench/results/records.ts": {
+      "identicalToBase": true,
+      "sha256": "02b8b2267cb0b4d52eb3dc4388f4ea64f4fb615abe68aceb258674347472c8e9"
+    },
+    "src/workbench/workloads/recipe.ts": {
+      "identicalToBase": true,
+      "sha256": "205c2c18f0392ab2352de6396b8e2c357b4d97d2b35a6889b57091a32aeb3c06"
+    },
+    "src/workspace/audit/audit-trail.ts": {
+      "identicalToBase": true,
+      "sha256": "e51e4aed06b968f2f5e4d5d22a0be9941be192ef79cf674d8da57421d02a1023"
+    },
+    "src/workspace/economics/amortization.ts": {
+      "identicalToBase": true,
+      "sha256": "6463b168b6f47f7185a51071416d4d5594a0ed0d392bc2f5a4ec4c6e94929e32"
+    },
+    "src/workspace/economics/ledger.ts": {
+      "identicalToBase": true,
+      "sha256": "17d4935c97a52169e83046ea552bd204be53bcbdd8826f3bd04b859cc6271f89"
+    },
+    "src/workspace/orchestration/learn-policy.ts": {
+      "identicalToBase": true,
+      "sha256": "028991bfd99d36c0dbcf1deb8c9c84b7369814d310e1db92ea817adf753a7b20"
+    },
+    "src/workspace/orchestration/plan.ts": {
+      "identicalToBase": true,
+      "sha256": "e50701c7b359f7010630bb429dcf0b76745f7bb00ab16468157d5539aee62e56"
+    },
+    "src/workspace/oversight/gates-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "62ec202c34ab73fd6bff4d6a605159e1d9569e44335e76b66961bb465543ee53"
+    },
+    "src/workspace/oversight/oversight.ts": {
+      "identicalToBase": true,
+      "sha256": "7032ceda5d798dc310049ff1c9f3061245ad8f87906ede41769e0b2836bccae9"
+    },
+    "src/workspace/oversight/probes-acvr2.ts": {
+      "identicalToBase": true,
+      "sha256": "3271b3e16972f74df46694e7dccd78cfe995605026c7b648ff41b32d48cb62c7"
+    }
+  },
+  "mechanisms": "Mechanisms (declared before the seal; real engineering, no change to a gate, threshold, margin, ordering, restart, learning charge or amortization rule): M1 deferred-verification restart (targets A3's cause): at every process start the unit journal is loaded by verifying the sequence numbers, every chain link and every batch hash (which covers the ordered record checksums); each record's own checksum is recomputed at its first admission in that process, inside the primary's measured cost (counted in deferredChecks), so a record altered in the journal is never reused (admission refuses it, the unit is recomputed); the LOAD is still charged in full at the workload where it occurs. M2 lean verification (targets E″'s own overhead on computed units): the independent one-level check of a computed tetrahedral unit runs allocation-free with exactly the same arithmetic, random vector and verdict; the cost-model calibration in P1 uses 128 instead of 512 repetitions per primitive (cheaper learning, still charged in full as CREATE). The algebra kernel used for promotion and the closure fold is TRC-1's matMulTRC1, the baselines' own kernel, unchanged (a faster kernel would favour E″b for a reason unrelated to TRC / ACVR and is deliberately not used). M3 lower-variance measurement for every arm alike: one untimed full garbage collection before each arm, so no arm pays for another arm's garbage. Power (declared, not a mechanism): S2's unseen share is raised so the unseen sample is 42 of N = 88 (#113: 28). Not changed: arms A-D, the served order (S1 positions 1-2, restart, positions 3+, restart, S2), both restarts, the learning charge (once, in full), the amortization over measured workloads only, the A1-A10 definitions, the 5% margin, the 10% depth-regret bound, the stopping depth (still discovered by the learned tau), the noise rule and the paired bootstrap (10,000).",
+  "newGateReference": {
+    "p2b": 0.0000037100058458313175,
+    "p4": 0.0000037847010757136944
+  },
+  "newGates": [
+    "N1 deferred-verification safety (extra): every M1 probe passes: (a) a journal whose record value was altered loads (chain intact) but admission refuses that record (COMPUTE) and never reuses it; (b) an altered record checksum, (c) a dropped batch and (d) two swapped batches are each refused whole at load; (e) the full verifier still verifies the live journal; and deferred checks occurred after each restart (P2b, P4).",
+    "N2 restart load cost (extra): at each restart (P2b, P4) the unit-journal LOAD charge per loaded record is below #113's at the same restart (P2b 0.023006 / 6201, P4 0.027443 / 7251)."
+  ],
+  "originalGatesReevaluation": "TRC-1's G1-G9 stay permanent history; they are re-evaluated on S1 under their original definitions by TRC-1's evaluateTRC1 (through #113's evaluator, unchanged), whole learning charge on S1, and reported as a secondary comparison.",
+  "preregistrationHash": "f7258dbfcf2e35c39f8f5f18669e9e7276e6ea0d9e1fff24046eb220b61cf6c3",
+  "priorPreregistrationHash113": "b0a4cdba3ad3a6996b8b6b9fc792edc8d024e68a5d1a8114ff4f264cef5fb46f",
+  "priorResults": "Prior results, permanent history (unchanged): TRC-1 (#112, merged) NOT MET: ΔC -0.007522, G7 and G8 NOT MET. TRC-1 + ACVR-2 (#113, Amendment A, preregistration b0a4cdba…f46f sealed 2026-12-10 16:28:19 PST) NOT MET: primary E″ C 0.010952 vs B 0.013472, ΔC +0.002520 (18.7%), 95% CI [0.000626, 0.004493] (above zero; margin met); A3 NOT MET (cumulative cost incl. learning first below B at n = 23, above again at n = 24-27, below 28..88; break-even bootstrap CI [7, 58]); A6 NOT MET (unseen families n = 28: ΔC +0.000212 (1.7%), CI [-0.003813, 0.004261]); A1, A2, A4, A5, A7-A10 MET; ledger CREATE 0.072562, LOAD 0.053610 (6 entries, 2 restarts); original-style G1-G9 on S1: G7 and G8 NOT MET.",
+  "sealedAt": "2026-12-11T02:36:11.492Z",
+  "sealedFiles": {
+    "scripts/trc1b/trc1-acvr2b.ts": "ef885b9d296ca5736f106d7e01c144232044bd66a40bb12fbb54da20ebfec42d",
+    "src/lib/capability/engine/trc1b/engine-b.ts": "158e47a3ba034f06d16cdef126c1665d36603c172aca3275c33aea8e3dce61e2",
+    "src/lib/capability/engine/trc1b/prereg-b.ts": "a6ffbdf5aa90cc8cdc2fe482142ffda7d60bec7e9205deb7e9d91e7c212bd52c",
+    "src/lib/capability/engine/trc1b/probes-b.ts": "7be1b20894e0e49798672e8b6f9b49766190a02b3dff125d1adf68a9115a8905",
+    "src/lib/capability/engine/trc1b/protocol-b.ts": "525dee8811db32004cc7ff1d92e61f54b3ae826c78d982fe49acdc5584bb613e",
+    "src/lib/capability/engine/trc1b/smoke-b.ts": "8735c9d8c8ad3b7e01e3143885d691eacd2dffc66a3cc7e4cf17e99532e14929",
+    "src/lib/capability/engine/trc1b/store-b.ts": "9dd41c73579c4ad399f5c9cc7376b5569bd399b2cce0f74427280a19ba6f1e77",
+    "src/lib/capability/engine/trc1b/taken-b.ts": "52fe6d3a8170dbe51ab59b23c3eb9d6e201690897968957b53f1384693404714",
+    "src/lib/capability/engine/trc1b/workspace/gates-b.ts": "5990b54e528d3e7238f4da82eae334265e4e737f515f6c5b6a657ee428792c0e",
+    "src/lib/capability/engine/trc1b/workspace/learn-policy-b.ts": "6da8bca0d5449e09fea813b73b3b2874f55e53671dc9687e0ac190fb34f0488f",
+    "src/workbench/execution-b/executor-b.ts": "d7da644137e812ccd98e9fb76cee91fff92682f34660afdf3f0d13b8b64e6f21"
+  },
+  "seedRule": "Seeds (declared): development 3253xxxx from 32530001; S1 held-out 3254xxxx from 32540001, S1 unseen 3255xxxx from 32550001; S2 held-out 3256xxxx from 32560001, S2 unseen 3257xxxx from 32570001; order 32580101, bootstrap 32580201, verification 32580301, probes 32580401, warm-up 32580501, calibration 32580601, TDD 32580901 (3258xxxx); pre-seal smoke 3259xxxx from 32590001; design-time microbenchmarks 32599xxx (not evidence). Every 3253-3259 number found as an 8-digit window in every revision on every ref up to 49f98911 or in its tree (1568 numbers) is skipped. Prefixes 1406, 1506, 1853, 2207, 2311, 2419, 3107-3109, 3204-3252 (incl. the 32475001 / 32485001 blocks) are never used.",
+  "shortfallAnalysis": "Analysis of #113's recorded data only (no new held-out run; the design is informed by #113's held-out data, which is why Amendment B is tested on fresh held-out seeds sealed before the first run). A3: the cumulative gap was -0.002668 at n = 23, +0.000742 at n = 24 (an unseen markov workload where E″ cost more than B), +0.006893 at n = 25 where the restart-1 LOAD one-off 0.023696 landed (unit journal load with every record checksum recomputed: 6201 records, 0.023006, about 3 us per record; policy memory 0.000690); below again from n = 28. The restart LOAD grows with the journal (P2a 123 records 0.001219, P2b 6201 0.023006, P4 7251 0.027443). A6: periodic-p41 +0.006232 per workload (sd 0.003208), periodic-p997 +0.005345 (sd 0.022267: cold first instances and baseline noise), markov-s960 -0.002137, markov-s820 -0.003126; on markov E″ stops at depth 1, the same structure as B, so it cannot beat B and pays its own overheads (provenance, unit verification, record creation, reconstruct check, journal) on top of an equal closure fold; the unseen comparison also carries the pro-rated learning + loads (0.00143 per unseen workload).",
+  "smokeDisclosure": "Two pre-seal smokes, both on the smoke streams only (seed block 3259, 14 workloads, never the 3253-3258 run seeds), both started by hand on a quiet box, both exit 0. Before them, at 18:26:52 PST on 2026-12-10, a foreign check suite (another run's runrest.sh tree for #113) was paused with SIGSTOP on the owner's priority instruction, and the smoke waiter (smoke-when-quiet.sh, pid 28626) was killed and confirmed dead; foreign CPU measured about 1% busy (99.0% idle) at 18:27:15 PST. smoke-1: 18:27:19-18:27:31 PST at commit d5bedbb8. Mechanics worked (M1 probes 5 of 5, deferred first-admission checks in P2b and P4, P3 reproduction 0 mismatches of 168). Engineering change after smoke-1 (not from held-out data): a microbenchmark of the deferred loader on #113's committed final unit journal (14378 records, 18:32-18:33 PST) measured about 4.0 us per record against about 5.3 us for #113's loader on the same file, so building one frozen record object per journal entry dominated. M1 was refined to keep loaded records as journal tuples until first requested (materialized at that point, inside the primary's measured cost; a snapshot view builds its own copy so the base store is never changed by another arm). The same microbenchmark then measured about 1.5-1.7 us per record (18:34 PST). Commit cb3c7b0c; TDD 31 to 33 checks, all passing. smoke-2: 18:35:14-18:35:25 PST at commit cb3c7b0c, exit 0, same mechanics results. On the 53-record smoke journals the per-record load stays above #113's figure because fixed start-up cost dominates; this was not tuned. No gate, threshold, margin, stream, seed, ordering, restart or learning-charge rule was changed after either smoke. Smoke numbers are not evidence.",
+  "splitRule": "Same phase plan as #113: P1 (Environment A, whole machine, fresh process): calibration, development A / B, key passes and the induced sweep E″b@d, tau and baseline, policy CREATE + APPROVE, E″b's development retention pass; committed. P2a (Environment B, taskset -c 0-3, fresh process): load both journals (M1 loader for units), S1 positions 1-2. P2b (NEW process: restart 1): S1 positions 3+, then TRC-1's contract / depth probes are in P2a and the admission, .self() and M1 probes in P2b. P4 (NEW process: restart 2): S2 (44 workloads), then the policy-memory probes. P3 (fresh process, no restart): S1 then S2 from the P1 journals alone; must reproduce every deterministic output and both final journal heads. Arms A, B, C, D, E (= E″b) and the sweep E″b@0..L on every workload in a seeded random order.",
+  "streams": {
+    "development": [
+      {
+        "L": 5,
+        "count": 1,
+        "family": "subst",
+        "id": "dev-b-subst-k8-L5",
+        "k": 8,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "subst",
+        "id": "dev-b-subst-k11-L5",
+        "k": 11,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "mutsubst",
+        "id": "dev-b-mutsubst-k7-mu015-L5",
+        "k": 7,
+        "mu": 0.015,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "mutsubst",
+        "id": "dev-b-mutsubst-k10-mu008-L5",
+        "k": 10,
+        "mu": 0.008,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "iid",
+        "id": "dev-b-iid-k13-L5",
+        "k": 13,
+        "unseen": false
+      },
+      {
+        "L": 5,
+        "count": 1,
+        "family": "iid",
+        "id": "dev-b-iid-k6-L5",
+        "k": 6,
+        "unseen": false
+      }
+    ],
+    "s1HeldOut": [
+      {
+        "L": 8,
+        "count": 4,
+        "family": "subst",
+        "id": "held-b-subst-k9-L8",
+        "k": 9,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "subst",
+        "id": "held-b-subst-k10-L7",
+        "k": 10,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k10-mu011-L7",
+        "k": 10,
+        "mu": 0.011,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k7-mu004-L8",
+        "k": 7,
+        "mu": 0.004,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k6-mu045-L7",
+        "k": 6,
+        "mu": 0.045,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-b-iid-k21-L7",
+        "k": 21,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "iid",
+        "id": "held-b-iid-k6-L7",
+        "k": 6,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "iid",
+        "id": "held-b-iid-k5-L8",
+        "k": 5,
+        "unseen": false
+      }
+    ],
+    "s1Unseen": [
+      {
+        "L": 7,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p43-k15-L7",
+        "k": 15,
+        "period": 43,
+        "unseen": true
+      },
+      {
+        "L": 8,
+        "count": 3,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p991-k21-L8",
+        "k": 21,
+        "period": 991,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-b-markov-s950-k15-L7",
+        "k": 15,
+        "stay": 0.95,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 3,
+        "family": "markov",
+        "id": "unseen-b-markov-s840-k14-L7",
+        "k": 14,
+        "stay": 0.84,
+        "unseen": true
+      }
+    ],
+    "s2HeldOut": [
+      {
+        "L": 8,
+        "count": 2,
+        "family": "subst",
+        "id": "held-b-subst-k9-L8-s2",
+        "k": 9,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 2,
+        "family": "subst",
+        "id": "held-b-subst-k10-L7-s2",
+        "k": 10,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 2,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k10-mu011-L7-s2",
+        "k": 10,
+        "mu": 0.011,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 2,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k7-mu004-L8-s2",
+        "k": 7,
+        "mu": 0.004,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 2,
+        "family": "mutsubst",
+        "id": "held-b-mutsubst-k6-mu045-L7-s2",
+        "k": 6,
+        "mu": 0.045,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 2,
+        "family": "iid",
+        "id": "held-b-iid-k21-L7-s2",
+        "k": 21,
+        "unseen": false
+      },
+      {
+        "L": 7,
+        "count": 2,
+        "family": "iid",
+        "id": "held-b-iid-k6-L7-s2",
+        "k": 6,
+        "unseen": false
+      },
+      {
+        "L": 8,
+        "count": 2,
+        "family": "iid",
+        "id": "held-b-iid-k5-L8-s2",
+        "k": 5,
+        "unseen": false
+      }
+    ],
+    "s2Unseen": [
+      {
+        "L": 7,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p43-k15-L7-s2",
+        "k": 15,
+        "period": 43,
+        "unseen": true
+      },
+      {
+        "L": 8,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p991-k21-L8-s2",
+        "k": 21,
+        "period": 991,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-b-markov-s950-k15-L7-s2",
+        "k": 15,
+        "stay": 0.95,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-b-markov-s840-k14-L7-s2",
+        "k": 14,
+        "stay": 0.84,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p47-k17-L7-s2",
+        "k": 17,
+        "period": 47,
+        "unseen": true
+      },
+      {
+        "L": 7,
+        "count": 4,
+        "family": "markov",
+        "id": "unseen-b-markov-s880-k12-L7-s2",
+        "k": 12,
+        "stay": 0.88,
+        "unseen": true
+      },
+      {
+        "L": 8,
+        "count": 4,
+        "family": "periodic",
+        "id": "unseen-b-periodic-p983-k20-L8-s2",
+        "k": 20,
+        "period": 983,
+        "unseen": true
+      }
+    ]
+  },
+  "suite": {
+    "bootstrapSeed": 32580201,
+    "calibrationSeed": 32580601,
+    "dev": [
+      {
+        "gen": {
+          "L": 5,
+          "family": "subst",
+          "k": 8,
+          "ruleSeed": 32530001,
+          "seed": 32530002
+        },
+        "id": "dev-b-subst-k8-L5-w1",
+        "position": 0,
+        "stream": "dev-b-subst-k8-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "subst",
+          "k": 11,
+          "ruleSeed": 32530003,
+          "seed": 32530004
+        },
+        "id": "dev-b-subst-k11-L5-w1",
+        "position": 0,
+        "stream": "dev-b-subst-k11-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.015,
+          "ruleSeed": 32530005,
+          "seed": 32530006
+        },
+        "id": "dev-b-mutsubst-k7-mu015-L5-w1",
+        "position": 0,
+        "stream": "dev-b-mutsubst-k7-mu015-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.008,
+          "ruleSeed": 32530007,
+          "seed": 32530008
+        },
+        "id": "dev-b-mutsubst-k10-mu008-L5-w1",
+        "position": 0,
+        "stream": "dev-b-mutsubst-k10-mu008-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "iid",
+          "k": 13,
+          "ruleSeed": 32530009,
+          "seed": 32530010
+        },
+        "id": "dev-b-iid-k13-L5-w1",
+        "position": 0,
+        "stream": "dev-b-iid-k13-L5",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 5,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32530011,
+          "seed": 32530012
+        },
+        "id": "dev-b-iid-k6-L5-w1",
+        "position": 0,
+        "stream": "dev-b-iid-k6-L5",
+        "unseen": false
+      }
+    ],
+    "name": "run",
+    "orderSeed": 32580101,
+    "probeSeeds": [
+      32580401,
+      32580402,
+      32580403,
+      32580404,
+      32580405,
+      32580406,
+      32580407,
+      32580408
+    ],
+    "s1": [
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32540001,
+          "seed": 32540002
+        },
+        "id": "held-b-subst-k9-L8-w1",
+        "position": 0,
+        "stream": "held-b-subst-k9-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32540006,
+          "seed": 32540007
+        },
+        "id": "held-b-subst-k10-L7-w1",
+        "position": 0,
+        "stream": "held-b-subst-k10-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32540011,
+          "seed": 32540012
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k10-mu011-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.004,
+          "ruleSeed": 32540016,
+          "seed": 32540017
+        },
+        "id": "held-b-mutsubst-k7-mu004-L8-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k7-mu004-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32540020,
+          "seed": 32540021
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k6-mu045-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32540025,
+          "seed": 32540026
+        },
+        "id": "held-b-iid-k21-L7-w1",
+        "position": 0,
+        "stream": "held-b-iid-k21-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32540030,
+          "seed": 32540031
+        },
+        "id": "held-b-iid-k6-L7-w1",
+        "position": 0,
+        "stream": "held-b-iid-k6-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32540035,
+          "seed": 32540036
+        },
+        "id": "held-b-iid-k5-L8-w1",
+        "position": 0,
+        "stream": "held-b-iid-k5-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32550001,
+          "seed": 32550002
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p43-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32550006,
+          "seed": 32550007
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p991-k21-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32550010,
+          "seed": 32550011,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-w1",
+        "position": 0,
+        "stream": "unseen-b-markov-s950-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32550015,
+          "seed": 32550016,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-w1",
+        "position": 0,
+        "stream": "unseen-b-markov-s840-k14-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32540001,
+          "seed": 32540003
+        },
+        "id": "held-b-subst-k9-L8-w2",
+        "position": 1,
+        "stream": "held-b-subst-k9-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32540006,
+          "seed": 32540008
+        },
+        "id": "held-b-subst-k10-L7-w2",
+        "position": 1,
+        "stream": "held-b-subst-k10-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32540011,
+          "seed": 32540013
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k10-mu011-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.004,
+          "ruleSeed": 32540016,
+          "seed": 32540018
+        },
+        "id": "held-b-mutsubst-k7-mu004-L8-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k7-mu004-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32540020,
+          "seed": 32540022
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k6-mu045-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32540025,
+          "seed": 32540027
+        },
+        "id": "held-b-iid-k21-L7-w2",
+        "position": 1,
+        "stream": "held-b-iid-k21-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32540030,
+          "seed": 32540032
+        },
+        "id": "held-b-iid-k6-L7-w2",
+        "position": 1,
+        "stream": "held-b-iid-k6-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32540035,
+          "seed": 32540037
+        },
+        "id": "held-b-iid-k5-L8-w2",
+        "position": 1,
+        "stream": "held-b-iid-k5-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32550001,
+          "seed": 32550003
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p43-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32550006,
+          "seed": 32550008
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p991-k21-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32550010,
+          "seed": 32550012,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-w2",
+        "position": 1,
+        "stream": "unseen-b-markov-s950-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32550015,
+          "seed": 32550017,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-w2",
+        "position": 1,
+        "stream": "unseen-b-markov-s840-k14-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32540001,
+          "seed": 32540004
+        },
+        "id": "held-b-subst-k9-L8-w3",
+        "position": 2,
+        "stream": "held-b-subst-k9-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32540006,
+          "seed": 32540009
+        },
+        "id": "held-b-subst-k10-L7-w3",
+        "position": 2,
+        "stream": "held-b-subst-k10-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32540011,
+          "seed": 32540014
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-w3",
+        "position": 2,
+        "stream": "held-b-mutsubst-k10-mu011-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.004,
+          "ruleSeed": 32540016,
+          "seed": 32540019
+        },
+        "id": "held-b-mutsubst-k7-mu004-L8-w3",
+        "position": 2,
+        "stream": "held-b-mutsubst-k7-mu004-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32540020,
+          "seed": 32540023
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-w3",
+        "position": 2,
+        "stream": "held-b-mutsubst-k6-mu045-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32540025,
+          "seed": 32540028
+        },
+        "id": "held-b-iid-k21-L7-w3",
+        "position": 2,
+        "stream": "held-b-iid-k21-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32540030,
+          "seed": 32540033
+        },
+        "id": "held-b-iid-k6-L7-w3",
+        "position": 2,
+        "stream": "held-b-iid-k6-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32540035,
+          "seed": 32540038
+        },
+        "id": "held-b-iid-k5-L8-w3",
+        "position": 2,
+        "stream": "held-b-iid-k5-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32550001,
+          "seed": 32550004
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p43-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32550006,
+          "seed": 32550009
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p991-k21-L8",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32550010,
+          "seed": 32550013,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-w3",
+        "position": 2,
+        "stream": "unseen-b-markov-s950-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32550015,
+          "seed": 32550018,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-w3",
+        "position": 2,
+        "stream": "unseen-b-markov-s840-k14-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32540001,
+          "seed": 32540005
+        },
+        "id": "held-b-subst-k9-L8-w4",
+        "position": 3,
+        "stream": "held-b-subst-k9-L8",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32540006,
+          "seed": 32540010
+        },
+        "id": "held-b-subst-k10-L7-w4",
+        "position": 3,
+        "stream": "held-b-subst-k10-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32540011,
+          "seed": 32540015
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-w4",
+        "position": 3,
+        "stream": "held-b-mutsubst-k10-mu011-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32540020,
+          "seed": 32540024
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-w4",
+        "position": 3,
+        "stream": "held-b-mutsubst-k6-mu045-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32540025,
+          "seed": 32540029
+        },
+        "id": "held-b-iid-k21-L7-w4",
+        "position": 3,
+        "stream": "held-b-iid-k21-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32540030,
+          "seed": 32540034
+        },
+        "id": "held-b-iid-k6-L7-w4",
+        "position": 3,
+        "stream": "held-b-iid-k6-L7",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32550001,
+          "seed": 32550005
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-w4",
+        "position": 3,
+        "stream": "unseen-b-periodic-p43-k15-L7",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32550010,
+          "seed": 32550014,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-w4",
+        "position": 3,
+        "stream": "unseen-b-markov-s950-k15-L7",
+        "unseen": true
+      }
+    ],
+    "s2": [
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32560001,
+          "seed": 32560002
+        },
+        "id": "held-b-subst-k9-L8-s2-w1",
+        "position": 0,
+        "stream": "held-b-subst-k9-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32560004,
+          "seed": 32560005
+        },
+        "id": "held-b-subst-k10-L7-s2-w1",
+        "position": 0,
+        "stream": "held-b-subst-k10-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32560007,
+          "seed": 32560008
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-s2-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k10-mu011-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.004,
+          "ruleSeed": 32560010,
+          "seed": 32560011
+        },
+        "id": "held-b-mutsubst-k7-mu004-L8-s2-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k7-mu004-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32560013,
+          "seed": 32560014
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-s2-w1",
+        "position": 0,
+        "stream": "held-b-mutsubst-k6-mu045-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32560016,
+          "seed": 32560017
+        },
+        "id": "held-b-iid-k21-L7-s2-w1",
+        "position": 0,
+        "stream": "held-b-iid-k21-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32560019,
+          "seed": 32560020
+        },
+        "id": "held-b-iid-k6-L7-s2-w1",
+        "position": 0,
+        "stream": "held-b-iid-k6-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32560022,
+          "seed": 32560023
+        },
+        "id": "held-b-iid-k5-L8-s2-w1",
+        "position": 0,
+        "stream": "held-b-iid-k5-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32570001,
+          "seed": 32570002
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p43-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32570006,
+          "seed": 32570007
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p991-k21-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32570011,
+          "seed": 32570012,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-markov-s950-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32570016,
+          "seed": 32570017,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-markov-s840-k14-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 17,
+          "period": 47,
+          "ruleSeed": 32570021,
+          "seed": 32570022
+        },
+        "id": "unseen-b-periodic-p47-k17-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p47-k17-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 12,
+          "ruleSeed": 32570026,
+          "seed": 32570027,
+          "stay": 0.88
+        },
+        "id": "unseen-b-markov-s880-k12-L7-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-markov-s880-k12-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 20,
+          "period": 983,
+          "ruleSeed": 32570031,
+          "seed": 32570032
+        },
+        "id": "unseen-b-periodic-p983-k20-L8-s2-w1",
+        "position": 0,
+        "stream": "unseen-b-periodic-p983-k20-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "subst",
+          "k": 9,
+          "ruleSeed": 32560001,
+          "seed": 32560003
+        },
+        "id": "held-b-subst-k9-L8-s2-w2",
+        "position": 1,
+        "stream": "held-b-subst-k9-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "subst",
+          "k": 10,
+          "ruleSeed": 32560004,
+          "seed": 32560006
+        },
+        "id": "held-b-subst-k10-L7-s2-w2",
+        "position": 1,
+        "stream": "held-b-subst-k10-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 10,
+          "mu": 0.011,
+          "ruleSeed": 32560007,
+          "seed": 32560009
+        },
+        "id": "held-b-mutsubst-k10-mu011-L7-s2-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k10-mu011-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "mutsubst",
+          "k": 7,
+          "mu": 0.004,
+          "ruleSeed": 32560010,
+          "seed": 32560012
+        },
+        "id": "held-b-mutsubst-k7-mu004-L8-s2-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k7-mu004-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "mutsubst",
+          "k": 6,
+          "mu": 0.045,
+          "ruleSeed": 32560013,
+          "seed": 32560015
+        },
+        "id": "held-b-mutsubst-k6-mu045-L7-s2-w2",
+        "position": 1,
+        "stream": "held-b-mutsubst-k6-mu045-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 21,
+          "ruleSeed": 32560016,
+          "seed": 32560018
+        },
+        "id": "held-b-iid-k21-L7-s2-w2",
+        "position": 1,
+        "stream": "held-b-iid-k21-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "iid",
+          "k": 6,
+          "ruleSeed": 32560019,
+          "seed": 32560021
+        },
+        "id": "held-b-iid-k6-L7-s2-w2",
+        "position": 1,
+        "stream": "held-b-iid-k6-L7-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "iid",
+          "k": 5,
+          "ruleSeed": 32560022,
+          "seed": 32560024
+        },
+        "id": "held-b-iid-k5-L8-s2-w2",
+        "position": 1,
+        "stream": "held-b-iid-k5-L8-s2",
+        "unseen": false
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32570001,
+          "seed": 32570003
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p43-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32570006,
+          "seed": 32570008
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p991-k21-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32570011,
+          "seed": 32570013,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-markov-s950-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32570016,
+          "seed": 32570018,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-markov-s840-k14-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 17,
+          "period": 47,
+          "ruleSeed": 32570021,
+          "seed": 32570023
+        },
+        "id": "unseen-b-periodic-p47-k17-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p47-k17-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 12,
+          "ruleSeed": 32570026,
+          "seed": 32570028,
+          "stay": 0.88
+        },
+        "id": "unseen-b-markov-s880-k12-L7-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-markov-s880-k12-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 20,
+          "period": 983,
+          "ruleSeed": 32570031,
+          "seed": 32570033
+        },
+        "id": "unseen-b-periodic-p983-k20-L8-s2-w2",
+        "position": 1,
+        "stream": "unseen-b-periodic-p983-k20-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32570001,
+          "seed": 32570004
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p43-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32570006,
+          "seed": 32570009
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p991-k21-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32570011,
+          "seed": 32570014,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-markov-s950-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32570016,
+          "seed": 32570019,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-markov-s840-k14-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 17,
+          "period": 47,
+          "ruleSeed": 32570021,
+          "seed": 32570024
+        },
+        "id": "unseen-b-periodic-p47-k17-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p47-k17-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 12,
+          "ruleSeed": 32570026,
+          "seed": 32570029,
+          "stay": 0.88
+        },
+        "id": "unseen-b-markov-s880-k12-L7-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-markov-s880-k12-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 20,
+          "period": 983,
+          "ruleSeed": 32570031,
+          "seed": 32570034
+        },
+        "id": "unseen-b-periodic-p983-k20-L8-s2-w3",
+        "position": 2,
+        "stream": "unseen-b-periodic-p983-k20-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 15,
+          "period": 43,
+          "ruleSeed": 32570001,
+          "seed": 32570005
+        },
+        "id": "unseen-b-periodic-p43-k15-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-periodic-p43-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 21,
+          "period": 991,
+          "ruleSeed": 32570006,
+          "seed": 32570010
+        },
+        "id": "unseen-b-periodic-p991-k21-L8-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-periodic-p991-k21-L8-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 15,
+          "ruleSeed": 32570011,
+          "seed": 32570015,
+          "stay": 0.95
+        },
+        "id": "unseen-b-markov-s950-k15-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-markov-s950-k15-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 14,
+          "ruleSeed": 32570016,
+          "seed": 32570020,
+          "stay": 0.84
+        },
+        "id": "unseen-b-markov-s840-k14-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-markov-s840-k14-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "periodic",
+          "k": 17,
+          "period": 47,
+          "ruleSeed": 32570021,
+          "seed": 32570025
+        },
+        "id": "unseen-b-periodic-p47-k17-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-periodic-p47-k17-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 7,
+          "family": "markov",
+          "k": 12,
+          "ruleSeed": 32570026,
+          "seed": 32570030,
+          "stay": 0.88
+        },
+        "id": "unseen-b-markov-s880-k12-L7-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-markov-s880-k12-L7-s2",
+        "unseen": true
+      },
+      {
+        "gen": {
+          "L": 8,
+          "family": "periodic",
+          "k": 20,
+          "period": 983,
+          "ruleSeed": 32570031,
+          "seed": 32570035
+        },
+        "id": "unseen-b-periodic-p983-k20-L8-s2-w4",
+        "position": 3,
+        "stream": "unseen-b-periodic-p983-k20-L8-s2",
+        "unseen": true
+      }
+    ],
+    "verifySeed": 32580301,
+    "warmupSeed": 32580501
+  },
+  "takenNumbers": {
+    "count": 1568,
+    "sha256": "31ee15b472f1029553f839842f57f12c4fa10145ecf829d727e5e7cce8efe987"
+  },
+  "thresholds": {
+    "bootstrapResamples": 10000,
+    "depthRegretMax": 0.1,
+    "minRelativeMargin": 0.05,
+    "noiseMaxMax": 2,
+    "noiseMeanMax": 1,
+    "sequenceN": 88,
+    "unseenN": 42,
+    "unseenN113": 28
+  },
+  "verdictRule": "Amendment B verdict: MET only if every carried gate A1-A10 (identical definitions, #113's evaluator) and both new gates N1-N2 are MET; NOT MET if at least one is NOT MET; otherwise INSUFFICIENT_EVIDENCE. G1-G9 are re-evaluated original-style on S1 (TRC-1's evaluateTRC1, unchanged) as a secondary comparison and do not enter the verdict.",
+  "workloadContract": {
+    "dim": 4,
+    "kernel": "leaf t -> G_t^E_t mod p (square-and-multiply), E_t = 262145 + 14t",
+    "library": "trc1-leaf-library-v1",
+    "librarySize": 64,
+    "modulus": 67108859,
+    "outcome": "ordered product of the 4^L leaf transformations mod p (a 4x4 matrix)",
+    "schema": "trc1.workload",
+    "version": 1
+  },
+  "workloadContractId": "e0594fedd3341a6a5bf0e73e93f27e7d0b4ed537c1c71f3fd25d3baba10849a6"
+}
