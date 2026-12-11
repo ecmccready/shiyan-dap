@@ -14,6 +14,7 @@ import { I_VIEW } from "../src/components/capability/trc1-acvr2i-data";
 import { THRESHOLDS_I } from "../src/lib/capability/engine/trc1i/protocol-i";
 import { I_VIEW_PATH, iViewFile, iViewInputs } from "./trc1i-post/trc1-acvr2i-view";
 import { TRC1PC_EDITED_FILES, TRC1PC_GUARD_EDITS, TRC1PC_PATHS } from "./trc1-protocol-clarification-paths";
+import { ACV1_PATHS } from "./acv1-paths"; // ACV1 guard: Aethel Node v1.0 / ACV-1 (after the TRC-1 Protocol Clarification)
 import {
   ACCEPTED_NC2_88, EVIDENCE_BOUNDARY, LIMITS, LOCKED_ECONOMIC as L, MULTI_TRY_HISTORY, NC2_FAILED_ON_88, PROTOCOL_CORE, PROTOCOL_RULES, PROTOCOL_SHA256,
   REPLICATION_440, RNC2_RECORD_440, SEALED_AT_PT, SEALED_AT_UTC,
@@ -119,6 +120,7 @@ check("evidence boundary wording is carried (4D-SCP STUB, needs real board, prox
 // 8. Scope: strictly additive, no protected path or fixture touched
 const baseCommit = PROTOCOL_CORE.baseCommit;
 const rows = git("diff", "--name-status", baseCommit, "HEAD").trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
+rows.splice(0, rows.length, ...rows.filter((r) => !ACV1_PATHS.includes(r[1]))); // ACV1 guard: ACV-1's new files are checked by check:acv1
 const added = rows.filter((r) => r[0] === "A").map((r) => r[1]);
 const modified = rows.filter((r) => r[0] !== "A").map((r) => `${r[0]} ${r[1]}`);
 const GUARDS = [...TRC1PC_GUARD_EDITS];
