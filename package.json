@@ -123,6 +123,8 @@
     "check:trc1a-tdd": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trc1a-tdd.ts",
     "trc1-acvr2:view": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/acvr2/trc1-acvr2-view.ts",
     "check:trc1-acvr2": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/validation/check-trc1-acvr2.ts",
+    "trc1-acvr2b": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/trc1b/trc1-acvr2b.ts",
+    "check:trc1-acvr2b-tdd": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/validation/check-trc1-acvr2b-tdd.ts",
     "check:customer-savings": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-customer-savings.ts",
     "check:universal-improvement": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-universal-improvement.ts",
     "engine:run": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/improvement-engine-run.ts",
