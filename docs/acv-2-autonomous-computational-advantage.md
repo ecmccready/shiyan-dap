@@ -59,6 +59,17 @@ The 24 checks (G1–G4 generalization, O1–O4 autonomous optimization, C1–C4 
 
 ACV-1 (#124, MET 20 of 20) and every TRC-1 milestone (#112–#123) are unchanged: their files, fixtures, data, scripts and verdicts are audited by `check:acv2`. ACV-2 edits existing files only additively: two lines in the Workspace page (import and render of the ACV-2 section after ACV-1's), four package scripts, one guard line in each of 24 earlier check scripts and five guard lines in `check-acv1.ts`.
 
-## Results
+## Results (sealed held-out drive, run once)
 
-Recorded after the sealed held-out drive in `reports/acv-2/verdict.json`, rendered on `/workbench/workspace`.
+Seal `bfdc28cfa050954e7df3e4aa4a68d7975947f61f0e4b736a3abf492cefa38802` (2026-12-11 11:15:19 PST, seal commit c7ec4a01). Drive 11:15:32–11:16:07 PST on 240 fresh seeds (51007xxx). Verdict and the per-check metrics are in `reports/acv-2/verdict.json` and on `/workbench/workspace`.
+
+**Verdict: NOT MET** — every check passes except **E3 (breadth across families)**.
+
+| | Frozen reference | Engine (full cost) | Net saving | 95% CI of mean saving per objective |
+| --- | --- | --- | --- | --- |
+| All 237 accepted objectives | 4845.7 ms | 1729.9 ms | 3115.9 ms (64.3%) | [10.10, 16.42] ms; relative [56.7%, 70.9%] |
+| 80 unseen-family objectives | 1738.9 ms | 148.3 ms | 1590.6 ms (91.5%) | [13.74, 26.51] ms |
+
+Per family (single-family objectives): sort 85.2%, conv 40.8%, poly-sq 26.5%, linear-solve 35.5%, spmv 91.0%, fft 96.3%, pattern-match 75.7%; negative: matmul −41.8%, gram −46.5%, graph-sp −15.7%. Break-even at objective 1. Worst-family selection regret: fft 262% (the engine kept the recursive radix-2 transform after a noisy 512-point probe and never re-measured the faster iterative one; see the disclosures in `reports/acv-2/disclosures.json`).
+
+E3 fails on both of its conditions (7 of 10 families positive where 8 are required; worst regret above 10%). Nothing was tuned after the drive.
