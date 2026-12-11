@@ -1,0 +1,142 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 186,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-186",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 52007186,
+        "size": 1764
+      }
+    },
+    "objectiveId": "heldout-186",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-186/0",
+      "mode": "exploit",
+      "size": 1764,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba64",
+      "deliveredArm": "conv-karatsuba64",
+      "deliveredMs": 12.325877999999648,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": {
+        "from": "conv-karatsuba-unsafe",
+        "reason": "reuse gate failed: output differs from the reference",
+        "to": "next verified strategy"
+      },
+      "iterations": null,
+      "leafId": "heldout-186/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "conv-karatsuba-unsafe",
+        "equivalent": false
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "db324bf04c762e980e9ba6b499590004966a5b47216144355cc0b3baa8233058",
+      "invalidated": [
+        "conv-karatsuba-unsafe"
+      ],
+      "leafId": "heldout-186/0",
+      "nonConverged": [],
+      "referenceHash": "db324bf04c762e980e9ba6b499590004966a5b47216144355cc0b3baa8233058",
+      "repeatHashes": [
+        "db324bf04c762e980e9ba6b499590004966a5b47216144355cc0b3baa8233058",
+        "db324bf04c762e980e9ba6b499590004966a5b47216144355cc0b3baa8233058",
+        "db324bf04c762e980e9ba6b499590004966a5b47216144355cc0b3baa8233058"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          11.306492000000617,
+          11.175943000000188,
+          11.168515000000298
+        ],
+        "conv-karatsuba64": [
+          13.6185660000001,
+          12.385084000000461,
+          12.266719000000194
+        ],
+        "conv-schoolbook-baseline": [
+          33.280588999999964,
+          33.436869000000115,
+          33.25975800000015
+        ]
+      }
+    ],
+    "baselineMs": 33.280588999999964,
+    "engineCostMs": 13.379228999999214,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03527899999971851,
+      "EXECUTION": 12.325877999999648,
+      "LEARNING": 0.1485869999987699,
+      "MEMORY": 0.11909600000126375,
+      "PLANNING_COORDINATION": 0.4732240000003003,
+      "VERIFICATION": 0.2771649999995134
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        33.280588999999964,
+        33.436869000000115,
+        33.25975800000015
+      ]
+    ],
+    "savingMs": 19.90136000000075
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

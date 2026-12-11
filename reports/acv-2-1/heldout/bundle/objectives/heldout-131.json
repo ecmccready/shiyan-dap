@@ -1,0 +1,147 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 131,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-131",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "matmul",
+        "kind": "leaf",
+        "seed": 52007131,
+        "size": 127
+      }
+    },
+    "objectiveId": "heldout-131",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-131/0",
+      "mode": "exploit",
+      "size": 127,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-ijk-baseline",
+      "deliveredArm": "mm-ijk-baseline",
+      "deliveredMs": 3.0327700000000277,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": {
+        "from": "mm-ikj-unsafe",
+        "reason": "reuse gate failed: output differs from the reference",
+        "to": "next verified strategy"
+      },
+      "iterations": null,
+      "leafId": "heldout-131/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "mm-ikj-unsafe",
+        "equivalent": false
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "7a606dcf71eddef7b5a8f7e5ddff64c4fcb16b4c30be6c21b33fa9d05eeeacae",
+      "invalidated": [
+        "mm-ikj-unsafe"
+      ],
+      "leafId": "heldout-131/0",
+      "nonConverged": [],
+      "referenceHash": "7a606dcf71eddef7b5a8f7e5ddff64c4fcb16b4c30be6c21b33fa9d05eeeacae",
+      "repeatHashes": [
+        "7a606dcf71eddef7b5a8f7e5ddff64c4fcb16b4c30be6c21b33fa9d05eeeacae",
+        "7a606dcf71eddef7b5a8f7e5ddff64c4fcb16b4c30be6c21b33fa9d05eeeacae",
+        "7a606dcf71eddef7b5a8f7e5ddff64c4fcb16b4c30be6c21b33fa9d05eeeacae"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          3.0690850000000864,
+          3.042699999999968,
+          3.0420420000000377
+        ],
+        "mm-ijk-baseline": [
+          2.9033399999998437,
+          2.7863420000001042,
+          2.8148640000001706
+        ],
+        "mm-ikj": [
+          2.8569440000001123,
+          2.886577999999872,
+          3.6534520000000157
+        ],
+        "mm-transpose": [
+          3.995285999999851,
+          2.9020980000000236,
+          2.66862100000003
+        ]
+      }
+    ],
+    "baselineMs": 2.8148640000001706,
+    "engineCostMs": 4.53733299999999,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.054040000000213695,
+      "EXECUTION": 3.0327700000000277,
+      "LEARNING": 0.14522400000009839,
+      "MEMORY": 0.13132799999971212,
+      "PLANNING_COORDINATION": 0.7411209999997936,
+      "VERIFICATION": 0.43285000000014406
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.9033399999998437,
+        2.7863420000001042,
+        2.8148640000001706
+      ]
+    ],
+    "savingMs": -1.722468999999819
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
