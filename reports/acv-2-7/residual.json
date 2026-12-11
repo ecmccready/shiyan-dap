@@ -1,0 +1,206 @@
+{
+  "acceptanceVerdict": {
+    "acv26": "NOT MET (23 of 24 PASS; E3 breadth 7/10; worst-family regret poly-sq 5.71%)",
+    "acv27": "NOT RUN (held-out seeds 58007xxx unopened)"
+  },
+  "costUnit": "measured CPU wall-clock ms on one shared VM; not dollars and not customer savings",
+  "developmentDrives": [
+    {
+      "box": "foreign suites running",
+      "drive": "dev-0",
+      "engine": "ACV-2.6 engine copied unchanged",
+      "leaveAloneFixedMsPerObjective": 0.793,
+      "leaveAloneObjectives": 11,
+      "planAndVerificationByStepMs": {
+        "PLANNING_COORDINATION:characterize (inspect input)": 12.7,
+        "PLANNING_COORDINATION:governance gate": 12.9,
+        "PLANNING_COORDINATION:select strategy": 12.9,
+        "PLANNING_COORDINATION:unattributed-overhead": 39.4,
+        "PLANNING_COORDINATION:workbench accepts contract": 11.8,
+        "PLANNING_COORDINATION:workbench issues result contract": 5.2,
+        "PLANNING_COORDINATION:workspace accepts result": 7.3,
+        "PLANNING_COORDINATION:workspace issues objective contract": 13.7,
+        "VERIFICATION:certificate": 48.1,
+        "VERIFICATION:output hash": 28.0
+      },
+      "planPlusVerifMs": 203.3,
+      "planningCoordinationMs": 124.4,
+      "regretByFamilyPct": {
+        "conv": 0.99,
+        "gram": 0.02,
+        "linear-solve": 2.9,
+        "matmul": 0.03,
+        "poly-sq": 2.06,
+        "sort": 5.69
+      },
+      "verificationMs": 78.9,
+      "worstRegret": {
+        "family": "sort",
+        "pct": 5.69
+      }
+    },
+    {
+      "box": "foreign suites running",
+      "drive": "dev-2",
+      "engine": "1/64 cold probes, one-certificate repeat tier (later reverted), lean acceptance",
+      "leaveAloneFixedMsPerObjective": 0.642,
+      "leaveAloneObjectives": 10,
+      "planAndVerificationByStepMs": {
+        "PLANNING_COORDINATION:characterize (inspect input)": 10.9,
+        "PLANNING_COORDINATION:governance gate": 12.7,
+        "PLANNING_COORDINATION:select strategy": 12.8,
+        "PLANNING_COORDINATION:unattributed-overhead": 37.6,
+        "PLANNING_COORDINATION:workbench accepts contract": 9.4,
+        "PLANNING_COORDINATION:workbench issues result contract": 5.1,
+        "PLANNING_COORDINATION:workspace accepts result": 5.7,
+        "PLANNING_COORDINATION:workspace issues objective contract": 12.7,
+        "VERIFICATION:certificate": 36.3,
+        "VERIFICATION:output hash": 27.5
+      },
+      "planPlusVerifMs": 181.3,
+      "planningCoordinationMs": 115.3,
+      "regretByFamilyPct": {
+        "conv": 0.64,
+        "gram": 1.8,
+        "linear-solve": 0.05,
+        "matmul": 1.73,
+        "poly-sq": 1.63,
+        "sort": 4.77
+      },
+      "verificationMs": 66.0,
+      "worstRegret": {
+        "family": "sort",
+        "pct": 4.77
+      }
+    },
+    {
+      "box": "quiet box: process groups 227863 300287 348535 417782 SIGSTOP 2026-12-11 14:55:53 PST, SIGCONT 14:56:34 PST",
+      "drive": "dev-4",
+      "engine": "three-observation repeat tier restored, combined contract+governance envelope",
+      "leaveAloneFixedMsPerObjective": 0.76,
+      "leaveAloneObjectives": 10,
+      "planAndVerificationByStepMs": {
+        "PLANNING_COORDINATION:characterize (inspect input)": 12.9,
+        "PLANNING_COORDINATION:cross-family trait prior": 1.7,
+        "PLANNING_COORDINATION:result envelope (compose, issue, accept)": 13.5,
+        "PLANNING_COORDINATION:select strategy": 13.4,
+        "PLANNING_COORDINATION:unattributed-overhead": 41.4,
+        "PLANNING_COORDINATION:workbench accepts envelope": 11.2,
+        "PLANNING_COORDINATION:workspace intake": 2.5,
+        "PLANNING_COORDINATION:workspace issues objective+governance envelope": 31.1,
+        "VERIFICATION:certificate": 50.7,
+        "VERIFICATION:output hash": 27.6
+      },
+      "planPlusVerifMs": 210.6,
+      "planningCoordinationMs": 130.0,
+      "regretByFamilyPct": {
+        "conv": 0.7,
+        "gram": 0.25,
+        "linear-solve": 0.0,
+        "matmul": 0.15,
+        "poly-sq": 2.39,
+        "sort": 4.46
+      },
+      "verificationMs": 80.6,
+      "worstRegret": {
+        "family": "sort",
+        "pct": 4.46
+      }
+    },
+    {
+      "box": "quiet box: process groups 227863 300287 348535 417782 SIGSTOP 2026-12-11 15:22:30 PST, SIGCONT 15:23:08 PST",
+      "drive": "dev-5",
+      "engine": "final tree: plus one-digest governance gate (focused hotspot pass)",
+      "leaveAloneFixedMsPerObjective": 0.584,
+      "leaveAloneObjectives": 17,
+      "planAndVerificationByStepMs": {
+        "PLANNING_COORDINATION:characterize (inspect input)": 13.8,
+        "PLANNING_COORDINATION:cross-family trait prior": 1.5,
+        "PLANNING_COORDINATION:result envelope (compose, issue, accept)": 13.1,
+        "PLANNING_COORDINATION:select strategy": 13.6,
+        "PLANNING_COORDINATION:unattributed-overhead": 40.4,
+        "PLANNING_COORDINATION:workbench accepts envelope": 11.3,
+        "PLANNING_COORDINATION:workspace intake": 2.4,
+        "PLANNING_COORDINATION:workspace issues objective+governance envelope": 25.8,
+        "VERIFICATION:certificate": 51.7,
+        "VERIFICATION:output hash": 27.8
+      },
+      "planPlusVerifMs": 206.7,
+      "planningCoordinationMs": 124.9,
+      "regretByFamilyPct": {
+        "conv": 2.86,
+        "gram": 0.58,
+        "linear-solve": 9.71,
+        "matmul": 1.44,
+        "poly-sq": 0.57,
+        "sort": 4.55
+      },
+      "verificationMs": 81.8,
+      "worstRegret": {
+        "family": "linear-solve",
+        "pct": 9.71
+      }
+    }
+  ],
+  "developmentSeeds": "58009xxx (6 seen families, 240 objectives per drive)",
+  "economicDestinationFromAcv26": {
+    "allFamiliesRegretBelowPct": 6,
+    "familiesNetPositive": "7 of 10",
+    "overall": {
+      "baselineMs": 3804.185,
+      "breakEvenObjective": 31,
+      "engineMs": 1702.63,
+      "meanSavingCiMs": [
+        6.628,
+        11.28
+      ],
+      "objectives": 237,
+      "relativeCiPct": [
+        46.5,
+        62.7
+      ],
+      "relativePct": 55.2
+    },
+    "source": "reports/acv-2-6 (PR #131, sealed 2026-12-11 14:21:47 PST, prereg 5ff8129f994945721f76cb829b9cdb835a4d2937befe5ed2eeccab1a85703d3f)",
+    "unseenFamilies": {
+      "baselineMs": 1137.76,
+      "engineMs": 124.446,
+      "meanSavingCiMs": [
+        8.685,
+        19.238
+      ],
+      "objectives": 75,
+      "relativePct": 89.1
+    },
+    "worstFamilyRegret": {
+      "family": "poly-sq",
+      "pct": 5.71
+    }
+  },
+  "hardware": {
+    "4d-scp": "4D-SCP STUB; power needs real board",
+    "cpu": "live, only substrate timed",
+    "gpu": "NOT_AVAILABLE",
+    "physicalChip": "NOT_ESTABLISHED; acquisition gate LOCKED (0 of 5)",
+    "tpu": "NOT_AVAILABLE",
+    "virtualSilicon": "software simulation only (SOFTWARE_SIMULATION_RESEARCH)"
+  },
+  "heldoutSeeds": "58007xxx unopened (no ACV-2.7 held-out drive)",
+  "invariants": [
+    "ACV-2.6 regret controls unchanged",
+    "three-observation rule before repeat certification",
+    "full-cost accounting: every millisecond timed and charged",
+    "24 acceptance checks and thresholds unchanged",
+    "ACV-1 through ACV-2.6 and TRC-1 unchanged"
+  ],
+  "knownLimitation": "On this shared VM, fixed planning and verification overhead per objective (contracts, governance, certificates, output digests, bookkeeping; measured 0.58-0.79 ms per LEAVE_ALONE objective) exceeds the saving available on sub-millisecond LEAVE_ALONE contexts, so gram, matmul and graph-sp stay net-negative and breadth stays at 7/10. The same contract and governance code runs 5-21 microseconds per call in isolation and 40-130 microseconds inside the drive (cache and garbage-collection pressure from multi-megabyte strategy and evaluator runs).",
+  "milestone": "ACV-2.7 \u2014 Verified Low-Overhead Fast Path & Bounded First-Visit Probing",
+  "preSealGate": {
+    "devRegretMaxPct": 6,
+    "leaveAloneMaxMsPerObjective": 0.2,
+    "met": false,
+    "planPlusVerifMaxMs": 90
+  },
+  "status": "SEALED_RESIDUAL_MET",
+  "statusDefinition": "Owner-directed residual outcome (instruction 2026-12-11): the pre-seal development overhead gate was not met after one focused hotspot pass, so ACV-2.7 does not run a held-out drive. The economic destination is taken from the immutable ACV-2.6 sealed held-out result; the family-breadth shortfall is sealed as a known bounded limitation and further breadth optimization is closed. This is not a 24/24 acceptance pass: ACV-2.6's 24-check verdict stays NOT MET (23/24, E3 breadth 7/10) and ACV-2.7's 24-check verdict is NOT RUN."
+}

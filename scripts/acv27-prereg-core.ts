@@ -4,7 +4,7 @@
  * src/lib/acv27/acv27-prereg.ts) in a dedicated seal commit before the held-out drive; the drive refuses to run if the
  * recorded implementation hashes no longer match, and npm run check:acv27 re-verifies both afterwards.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { canonicalJson, sha256Hex } from "../src/lib/aethel-v1/sha256";
 import { buildSequence, decoyIndices } from "../src/lib/acv27/fixtures";
@@ -14,6 +14,13 @@ import { ACV27_BASE_COMMIT } from "./acv27-paths";
 const root = join(import.meta.dirname, "..");
 export const PREREG_JSON = "reports/acv-2-7/prereg.json";
 export const PREREG_TS = "src/lib/acv27/acv27-prereg.ts";
+/** Owner-directed residual outcome record (written before the seal when the pre-seal development gate is not met). */
+export const RESIDUAL_JSON = "reports/acv-2-7/residual.json";
+export function residualRecord(): { readonly file: string; readonly sha256: string; readonly status: string } | null {
+  if (!existsSync(join(root, RESIDUAL_JSON))) return null;
+  const text = readFileSync(join(root, RESIDUAL_JSON), "utf8");
+  return { file: RESIDUAL_JSON, sha256: sha256Hex(text), status: (JSON.parse(text) as { status: string }).status };
+}
 const NOT_RESULT_BEARING = new Set(["acv27-prereg.ts"]);
 
 /** Files whose content decides the held-out result (library, drive, worker, bundle, rerun, verifier, audit, paths). */
@@ -36,6 +43,7 @@ export function buildPreregCore(sealedAtUtc: string, sealedAtPt: string) {
     checks: ACV27_CHECKS.map((c) => ({ id: c.id, deliverable: c.deliverable, title: c.title, rule: c.rule })),
     verdictRule: "MET only if all 24 checks PASS; a single FAIL gives NOT MET.",
     implementationSha256: implementationHashes(),
+    residual: residualRecord(),
   };
 }
 export function readSealed(): { core: PreregCore; sha256: string; recordedSha256: string } {
