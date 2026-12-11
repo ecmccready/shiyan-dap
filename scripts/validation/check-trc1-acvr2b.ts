@@ -23,6 +23,7 @@ import { TRC1B_EDITED_FILES, TRC1B_FIXTURES, TRC1B_GUARD_EDITS, TRC1B_PATHS } fr
 import { TRC1C_EDITED_FILES, TRC1C_GUARD_EDITS, TRC1C_PATHS } from "../trc1c-amendment-paths"; // TRC-1 + ACVR-2 Amendment C guard
 import { TRC1D_EDITED_FILES, TRC1D_GUARD_EDITS, TRC1D_PATHS } from "../trc1d-amendment-paths"; // TRC-1 + ACVR-2 Amendment D guard
 import { TRC1E_EDITED_FILES, TRC1E_GUARD_EDITS, TRC1E_PATHS } from "../trc1e-amendment-paths"; // TRC-1 + ACVR-2 Amendment E guard
+import { TRC1F_EDITED_FILES, TRC1F_GUARD_EDITS, TRC1F_PATHS } from "../trc1f-amendment-paths"; // TRC-1 + ACVR-2 Amendment F guard
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -61,6 +62,7 @@ const allowed = new Set([...TRC1B_PATHS, ...TRC1B_EDITED_FILES, ...TRC1B_GUARD_E
 for (const rel of [...TRC1C_PATHS, ...TRC1C_EDITED_FILES, ...TRC1C_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment C files are checked by check:trc1-acvr2c
 for (const rel of [...TRC1D_PATHS, ...TRC1D_EDITED_FILES, ...TRC1D_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment D files are checked by check:trc1-acvr2d
 for (const rel of [...TRC1E_PATHS, ...TRC1E_EDITED_FILES, ...TRC1E_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment E files are checked by check:trc1-acvr2e
+for (const rel of [...TRC1F_PATHS, ...TRC1F_EDITED_FILES, ...TRC1F_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment F files are checked by check:trc1-acvr2f
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment B's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1B_FIXTURES.includes(rel)));
