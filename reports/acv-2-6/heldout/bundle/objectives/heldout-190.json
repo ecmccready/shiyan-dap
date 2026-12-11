@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 190,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-190",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 57007190,
+        "size": 190
+      }
+    },
+    "objectiveId": "heldout-190",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-190/0",
+      "mode": "exploit",
+      "size": 190,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 8.850734999999986,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-190/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "49184024883a52a4ab936f1a8d14aed5241b19e5f66821921d6d27d1a05b157b",
+      "invalidated": [],
+      "leafId": "heldout-190/0",
+      "nonConverged": [],
+      "referenceHash": "49184024883a52a4ab936f1a8d14aed5241b19e5f66821921d6d27d1a05b157b",
+      "repeatHashes": [
+        "49184024883a52a4ab936f1a8d14aed5241b19e5f66821921d6d27d1a05b157b",
+        "49184024883a52a4ab936f1a8d14aed5241b19e5f66821921d6d27d1a05b157b",
+        "49184024883a52a4ab936f1a8d14aed5241b19e5f66821921d6d27d1a05b157b"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          10.176593000000139,
+          10.179281999999148,
+          10.171775999999227
+        ],
+        "gram-ikj": [
+          9.521053999998912,
+          9.501302000000578,
+          9.471104000000196
+        ],
+        "gram-naive-baseline": [
+          9.230773999999656,
+          9.24297000000115,
+          9.238984000001437
+        ],
+        "gram-transpose": [
+          8.754308999999921,
+          8.74503200000072,
+          8.848124000000098
+        ]
+      }
+    ],
+    "baselineMs": 9.238984000001437,
+    "engineCostMs": 9.965291000000434,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.033660999999483465,
+      "EXECUTION": 8.850734999999986,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.9745880000009493,
+      "VERIFICATION": 0.10630700000001525
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        9.230773999999656,
+        9.24297000000115,
+        9.238984000001437
+      ]
+    ],
+    "savingMs": -0.7263069999989966
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

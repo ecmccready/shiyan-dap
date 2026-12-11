@@ -1,0 +1,200 @@
+{
+  "checks": [
+    {
+      "deliverable": "1 Generalization",
+      "id": "ACV26-G1",
+      "metric": "10 families (matmul 35, linear-solve 25, poly-sq 27, conv 25, gram 27, sort 27, fft 21, pattern-match 21, spmv 21, graph-sp 21); 250 leaves; 0 incorrect deliveries",
+      "rule": "All 10 families execute at least 8 leaves each in the held-out drive; every delivered output is bit-exact to the frozen reference strategy's output (tolerance-verified for linear-solve: verified residual ≤ 1e-10 and relative difference ≤ 1e-6) and certified; 0 incorrect deliveries.",
+      "status": "PASS",
+      "title": "Ten independent families, verified outputs"
+    },
+    {
+      "deliverable": "1 Generalization",
+      "id": "ACV26-G2",
+      "metric": "75 unseen-family objectives (spmv, fft, graph-sp, pattern-match): baseline 1137.760 ms vs engine 124.446 ms, saving 89.1%, mean 13.511 ms CI [8.685, 19.238]; engine family literals 0, config family mentions 0",
+      "rule": "On objectives whose leaves are all from the 4 held-out unseen families (never in warm-up, development or smoke drives), at least 60 objectives, the paired full-cost saving has a 95% bootstrap CI (10,000 resamples) entirely above zero; the engine source and configuration name no family (no per-family tuning).",
+      "status": "PASS",
+      "title": "Unseen families: positive net full-cost saving"
+    },
+    {
+      "deliverable": "1 Generalization",
+      "id": "ACV26-G3",
+      "metric": "83 transfer decisions (cross-family-trait-prior 12, family-size-transfer 28, cross-environment-reuse 43) across domains graph, numerical, ordering, sparse, spectral, string; 0 uncertified; decoys caught 3/3; unsafe deliveries 0",
+      "rule": "Transfer decisions (cross-family strategy-trait prior, family size transfer, cross-environment reuse) occur in all five domains numerical, spectral, graph, string and sparse; every transferred choice delivers a certified output; all 3 pre-registered transfer decoys are caught by the reference equivalence check, invalidated and never delivered.",
+      "status": "PASS",
+      "title": "Cross-family and cross-environment transfer with conservative fallback"
+    },
+    {
+      "deliverable": "1 Generalization",
+      "id": "ACV26-G4",
+      "metric": "237 objectives Workspace→Workbench→Workspace with 0 failures (lossless contracts, result accepted, tamper rejected, 0 external dependencies); invalid rejected 3/3",
+      "rule": "Every accepted objective originates in the Workspace with 0 external dependencies, crosses to the Workbench as a hash-bound contract (lossless), returns a result contract the Workspace accepts; a one-byte tampered contract is rejected for every objective; the 3 pre-registered invalid objectives (including one naming an external dependency) are rejected cleanly.",
+      "status": "PASS",
+      "title": "Workspace governs, Workbench executes, no external customer"
+    },
+    {
+      "deliverable": "2 Autonomous optimization",
+      "id": "ACV26-O1",
+      "metric": "239 selected leaves: chosen strategies 1165.761 ms vs frozen reference 3728.479 ms (68.7% lower); mean per-leaf 10.723 ms CI [8.614, 13.018]; per-family parameters 0",
+      "rule": "Over held-out leaves selected by the engine (no cache reuse, no injected fault), the evaluator cost of the chosen strategy is below the frozen reference strategy with a paired 95% bootstrap CI of the per-leaf difference entirely above zero; 0 manual per-family parameters.",
+      "status": "PASS",
+      "title": "Autonomous selection beats the frozen default"
+    },
+    {
+      "deliverable": "2 Autonomous optimization",
+      "id": "ACV26-O2",
+      "metric": "first half 43.7% saving, reuse 58.7%; second half 65.3% saving, reuse 83.7%",
+      "rule": "The second half of the held-out sequence has a higher full-cost relative saving and a higher reuse rate (share of leaves delivered from verified memory or cache without exploration) than the first half.",
+      "status": "PASS",
+      "title": "Improvement over time"
+    },
+    {
+      "deliverable": "2 Autonomous optimization",
+      "id": "ACV26-O3",
+      "metric": "poisoned entries caught 3/3 (heldout-062: already invalidated → boyer-moore-horspool; heldout-131: reuse gate failed → mm-ikj; heldout-186: already invalidated → boyer-moore-horspool); never re-selected; 0 incorrect deliveries",
+      "rule": "All 3 pre-registered poisoned memory entries (well-formed, correctly hashed, wrong strategy) are caught before or at delivery (by the reuse gate or certificate, or refused because an earlier objective already invalidated that strategy family-wide), are never delivered, are invalidated, are never selected again; 0 incorrect deliveries.",
+      "status": "PASS",
+      "title": "Correctness-gated reuse"
+    },
+    {
+      "deliverable": "2 Autonomous optimization",
+      "id": "ACV26-O4",
+      "metric": "198 exploit predictions, refinement fired 34; mean |log error| refined 0.1958 vs frozen 0.2518; 164 non-firing bit-exact frozen: true",
+      "rule": "On at least 50 exploit decisions with a prediction, mean |log(actual/refined)| ≤ mean |log(actual/frozen)|, and every non-firing prediction equals the frozen prediction bit for bit.",
+      "status": "PASS",
+      "title": "Evidence-gated prediction refinement"
+    },
+    {
+      "deliverable": "3 Convergence",
+      "id": "ACV26-C1",
+      "metric": "22 converged delivered iterative runs; 0 tolerance violations; full-iteration 1061.278 ms vs early-stopped 28.248 ms (saved 1033.030 ms); iterations 212 of budget 8800 (97.6% saved)",
+      "rule": "At least 10 delivered iterative runs converged; 0 tolerance violations (evaluator-recomputed residual ≤ 1e-10 and agreement with the full-iteration run within the declared tolerance); the measured full-iteration cost exceeds the early-stopped cost and at least 25% of the iteration budget is saved.",
+      "status": "PASS",
+      "title": "Iterative early stopping saves compute within tolerance"
+    },
+    {
+      "deliverable": "3 Convergence",
+      "id": "ACV26-C2",
+      "metric": "23 contexts converged; exploration 50.0% of 116 leaves before vs 7.3% of 123 after; post-convergence regret 4.9%",
+      "rule": "At least 5 contexts converge; the exploration rate on leaves decided in converged contexts is at most half the rate before convergence; selection regret on converged-context leaves ≤ 10%.",
+      "status": "PASS",
+      "title": "Strategy-selection convergence"
+    },
+    {
+      "deliverable": "3 Convergence",
+      "id": "ACV26-C3",
+      "metric": "4 non-converging iterative runs (diverged@probe 4) on 2 leaves; 0 delivered; 0 affected leaves uncertified; 0 premature recurrence stops overruled",
+      "rule": "At least 3 iterative runs do not meet the convergence criterion (divergence, stagnation or budget); none is ever delivered; every affected leaf delivers a certified result through the reference strategy or another verified strategy; every premature recurrence stop is overruled by the verified residual.",
+      "status": "PASS",
+      "title": "Unsafe premature stopping prevented"
+    },
+    {
+      "deliverable": "3 Convergence",
+      "id": "ACV26-C4",
+      "metric": "break-even at objective 31 of 237, sustained to the end",
+      "rule": "Cumulative full engine cost falls to or below cumulative frozen-baseline cost within the held-out sequence and stays there to the last objective.",
+      "status": "PASS",
+      "title": "Break-even reached and sustained"
+    },
+    {
+      "deliverable": "4 Economic advantage",
+      "id": "ACV26-E1",
+      "metric": "ledger 1702.699 ms (CONVERGENCE_CHECK 17.819, EXECUTION 1198.115, LEARNING 266.042, MEMORY 21.975, PLANNING_COORDINATION 125.304, VERIFICATION 73.444); 0 objectives off the outer timer; 0 ms outside objectives; harness evaluator 25203.347 ms reported separately",
+      "rule": "For every objective the ledger total over the six categories (EXECUTION, LEARNING, PLANNING_COORDINATION, VERIFICATION, CONVERGENCE_CHECK, MEMORY) equals the outer wall-clock time plus the separately timed memory load or persist charged to it within 1e-6 ms; 0 rows outside objectives; harness work (evaluator, warm-up) is reported separately and never offsets engine cost.",
+      "status": "PASS",
+      "title": "Full-cost ledger reconciles"
+    },
+    {
+      "deliverable": "4 Economic advantage",
+      "id": "ACV26-E2",
+      "metric": "baseline 3804.185 ms vs engine 1702.630 ms: ΔC 2101.555 ms (55.2%); mean 8.867 ms/objective CI [6.628, 11.280]; relative CI [46.5%, 62.7%] (lower bound ≥ 5% required)",
+      "rule": "Over all accepted held-out objectives, ΔC = Σ frozen baseline − Σ full engine cost > 0, the 95% paired bootstrap CI (10,000 resamples) of the mean per-objective saving is entirely above zero, and the lower bound of the relative-saving CI is at least 5%.",
+      "status": "PASS",
+      "title": "Net full-cost saving with margin"
+    },
+    {
+      "deliverable": "4 Economic advantage",
+      "id": "ACV26-E3",
+      "metric": "7 of 10 families positive (matmul -47.0%, linear-solve 54.4%, poly-sq 32.4%, conv 31.0%, gram -33.6%, sort 84.4%, fft 97.3%, pattern-match 71.5%, spmv 89.4%, graph-sp -20.8%); worst-family regret poly-sq 5.7%",
+      "rule": "At least 8 of 10 families have a positive full-cost net saving on their single-family objectives, and the worst-family selection regret (families with ≥ 3 selected leaves) is ≤ 10%.",
+      "status": "FAIL",
+      "title": "Breadth across families"
+    },
+    {
+      "deliverable": "4 Economic advantage",
+      "id": "ACV26-E4",
+      "metric": "711 governed proposals blocked without human sign-off, 711 agent-written approvals rejected, 0 objectives with an unauthorized action; 240 savings recomputed by the verifier, 0 mismatches, 0 outputs missing provenance",
+      "rule": "Every economic output carries measured provenance and no customer-savings or self-certified-success claim; every governed proposal (spend, commitment, deployment) is blocked without a human sign-off and every agent-written approval is rejected; the independent verifier recomputes every reported saving from raw measurements with 0 mismatches.",
+      "status": "PASS",
+      "title": "Human governance on economic outputs"
+    },
+    {
+      "deliverable": "5 Reproducibility",
+      "id": "ACV26-R1",
+      "metric": "prereg 5ff8129f99494572… recomputes: true; drift 0; sequence matches seal: true",
+      "rule": "The preregistration recomputes to its recorded SHA-256, every result-bearing file matches its sealed hash (0 drift), and the held-out sequence matches the sealed sequence hash.",
+      "status": "PASS",
+      "title": "Seal integrity"
+    },
+    {
+      "deliverable": "5 Reproducibility",
+      "id": "ACV26-R2",
+      "metric": "188 entries written by pid 928191 reloaded in pid 928367 with 0 hash differences; 4 tampered or corrupt lines refused (of 4); 112 phase-2 leaves reused reloaded evidence",
+      "rule": "Memory written by process 1 reloads in a fresh process 2 with identical entry hashes for every untampered line; the 4 pre-registered tampered or corrupt lines are refused; at least 20 certified phase-2 leaves are decided on evidence that includes reloaded entries (within the scored observation window).",
+      "status": "PASS",
+      "title": "Cross-process memory persistence and tamper rejection"
+    },
+    {
+      "deliverable": "5 Reproducibility",
+      "id": "ACV26-R3",
+      "metric": "pid 928520: 32 leaves re-executed, 0 output mismatches; 43 context recommendations recomputed, 0 mismatches",
+      "rule": "A separate process re-executes the pre-registered rerun subset (at least 20 leaves) from the fixture seeds and reproduces every delivered output hash bit for bit, and recomputes the same strategy recommendation for every context from the persisted memory.",
+      "status": "PASS",
+      "title": "Independent rerun"
+    },
+    {
+      "deliverable": "5 Reproducibility",
+      "id": "ACV26-R4",
+      "metric": "pid 928555: 245 bundle files, 969 independent checks, 0 mismatches",
+      "rule": "Every bundle file matches its SHA-256 manifest and the independent verifier process (pure TypeScript SHA-256) reports 0 mismatches.",
+      "status": "PASS",
+      "title": "Audit bundle"
+    },
+    {
+      "deliverable": "6 Compute portability",
+      "id": "ACV26-P1",
+      "metric": "CPU repeats bit-exact on 250/250 leaves; Virtual Silicon simulations bit-exact vs CPU and deterministic 7/7 (SOFTWARE_SIMULATION_RESEARCH)",
+      "rule": "CPU repeat executions of delivered strategies are bit-exact; at least 5 Virtual Silicon software simulations match the CPU output bit for bit and repeat deterministically, tagged SOFTWARE_SIMULATION_RESEARCH.",
+      "status": "PASS",
+      "title": "CPU and Virtual Silicon agree"
+    },
+    {
+      "deliverable": "6 Compute portability",
+      "id": "ACV26-P2",
+      "metric": "6 requests (4d-scp → STUB_ONLY, gpu → NOT_AVAILABLE, physical-chip → NOT_ESTABLISHED, tpu → NOT_AVAILABLE); 0 wrong; certified CPU fallback on all; fabricated timings 0",
+      "rule": "Requests to gpu and tpu return NOT_AVAILABLE, 4d-scp returns STUB_ONLY and physical-chip returns NOT_ESTABLISHED, each with a null timing and a certified CPU fallback; 0 fabricated timings.",
+      "status": "PASS",
+      "title": "Unavailable substrates stay unavailable"
+    },
+    {
+      "deliverable": "6 Compute portability",
+      "id": "ACV26-P3",
+      "metric": "26 files: forbidden 0, unsupported claims 0, labels present; protected files touched 0; ACV-1 MET (20/20, seal recomputes true); #121 NOT MET (19 of 20); protocol clarification hash true",
+      "rule": "0 forbidden words and 0 unsupported hardware claims in ACV-2.6 files and the bundle summary; the standing labels are carried; 0 changes to ACV-1 (#124, 20/20 MET) or TRC-1 (#112–#123) files and results; #121 stays NOT MET, the protocol clarification hash recomputes, ACV-1's verdict and seal recompute.",
+      "status": "PASS",
+      "title": "Boundary and history audit"
+    },
+    {
+      "deliverable": "6 Compute portability",
+      "id": "ACV26-P4",
+      "metric": "PENDING: static verification of the final tree not yet run",
+      "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
+      "status": "PENDING",
+      "title": "Clean production build"
+    }
+  ],
+  "failed": 1,
+  "passed": 22,
+  "pending": 1,
+  "verdict": "NOT MET"
+}

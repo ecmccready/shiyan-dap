@@ -1,0 +1,133 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 192,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-192",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "uniform",
+        "family": "sort",
+        "kind": "leaf",
+        "seed": 57007192,
+        "size": 122594
+      }
+    },
+    "objectiveId": "heldout-192",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|L|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-192/0",
+      "mode": "exploit",
+      "size": 122594,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-radix",
+      "deliveredArm": "sort-radix",
+      "deliveredMs": 1.5960699999995995,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-192/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "1e2178010d91e1a4f91ad27c45658da1293befe193ce8c678fc20dbb0e8e5ab1",
+      "invalidated": [],
+      "leafId": "heldout-192/0",
+      "nonConverged": [],
+      "referenceHash": "1e2178010d91e1a4f91ad27c45658da1293befe193ce8c678fc20dbb0e8e5ab1",
+      "repeatHashes": [
+        "1e2178010d91e1a4f91ad27c45658da1293befe193ce8c678fc20dbb0e8e5ab1",
+        "1e2178010d91e1a4f91ad27c45658da1293befe193ce8c678fc20dbb0e8e5ab1",
+        "1e2178010d91e1a4f91ad27c45658da1293befe193ce8c678fc20dbb0e8e5ab1"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          37.81714599999941,
+          38.4667300000001,
+          39.706826999999976
+        ],
+        "sort-radix": [
+          1.5736049999995885,
+          1.5767550000000483,
+          1.5842330000014044
+        ],
+        "sort-typed": [
+          7.542491000000155,
+          7.524780000001556,
+          7.484217999999601
+        ]
+      }
+    ],
+    "baselineMs": 38.4667300000001,
+    "engineCostMs": 2.3014750000002095,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.029573999998319778,
+      "EXECUTION": 1.5960699999995995,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.3509300000023359,
+      "VERIFICATION": 0.32490099999995437
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        37.81714599999941,
+        38.4667300000001,
+        39.706826999999976
+      ]
+    ],
+    "savingMs": 36.16525499999989
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

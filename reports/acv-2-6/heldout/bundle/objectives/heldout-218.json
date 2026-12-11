@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 218,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-218",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 57007218,
+        "size": 204
+      }
+    },
+    "objectiveId": "heldout-218",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-218/0",
+      "mode": "exploit",
+      "size": 204,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid928367-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 11.380186999998841,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-218/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "fa28a924ceb9bb8ba1698d139766b0dd20b3b9eb4a7db853538fb08bd3e97624",
+      "invalidated": [],
+      "leafId": "heldout-218/0",
+      "nonConverged": [],
+      "referenceHash": "fa28a924ceb9bb8ba1698d139766b0dd20b3b9eb4a7db853538fb08bd3e97624",
+      "repeatHashes": [
+        "fa28a924ceb9bb8ba1698d139766b0dd20b3b9eb4a7db853538fb08bd3e97624",
+        "fa28a924ceb9bb8ba1698d139766b0dd20b3b9eb4a7db853538fb08bd3e97624",
+        "fa28a924ceb9bb8ba1698d139766b0dd20b3b9eb4a7db853538fb08bd3e97624"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          12.827956999999515,
+          12.895639000000301,
+          13.291729000000487
+        ],
+        "gram-ikj": [
+          12.299333000000843,
+          12.29327899999953,
+          12.306717999999819
+        ],
+        "gram-naive-baseline": [
+          11.982398000000103,
+          11.924025000000256,
+          11.944413000001077
+        ],
+        "gram-transpose": [
+          11.294820999999502,
+          11.296983000000182,
+          11.27241900000081
+        ]
+      }
+    ],
+    "baselineMs": 11.944413000001077,
+    "engineCostMs": 11.855648999999175,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.028089000001273234,
+      "EXECUTION": 11.380186999998841,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.32505899999705434,
+      "VERIFICATION": 0.12231400000200665
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        11.982398000000103,
+        11.924025000000256,
+        11.944413000001077
+      ]
+    ],
+    "savingMs": 0.08876400000190188
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

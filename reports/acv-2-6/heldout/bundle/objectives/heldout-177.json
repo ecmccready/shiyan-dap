@@ -1,0 +1,60 @@
+{
+  "stage1Objective": {
+    "accepted": false,
+    "error": "objective declares an external dependency; ACV-2.6 objectives run without external parties",
+    "index": 177,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [
+        "third-party-quote"
+      ],
+      "objectiveId": "heldout-177",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "repetitive",
+        "family": "pattern-match",
+        "kind": "leaf",
+        "seed": 57007177,
+        "size": 197638
+      }
+    },
+    "objectiveId": "heldout-177",
+    "phase": 2
+  },
+  "stage2Characterization": [],
+  "stage3Execution": [],
+  "stage4Verification": [],
+  "stage5Economics": {
+    "armRepeatsMs": [],
+    "baselineMs": 0,
+    "engineCostMs": 0.025916999999935797,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0,
+      "EXECUTION": 0,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.025916999999935797,
+      "VERIFICATION": 0
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [],
+    "savingMs": -0.025916999999935797
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": false,
+    "governance": null,
+    "resultAccepted": false,
+    "tamperedContractRejected": null
+  }
+}
