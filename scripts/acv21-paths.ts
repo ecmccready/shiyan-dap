@@ -3,7 +3,7 @@
  * All ACV-2.1 code lives in new directories (src/lib/acv21, src/components/acv21, reports/acv-2-1) and new scripts/acv21-*.ts
  * files. Earlier check scripts import this list so these files do not count against their own milestone rules, with a
  * minimal additive guard (one added line per earlier check script; five in check-acv1.ts, see ACV21_ACV1_GUARD). No
- * earlier milestone file, fixture, engine, generated data or document is edited. Base: origin/main 329d8c7f (#125 merged). ACV-2.1 makes no guard edits: its effects on earlier checks are declared in ACV21_EXPECTED_EFFECTS instead.
+ * earlier milestone file, fixture, engine, generated data or document is edited. Base: origin/main 329d8c7f (#125 merged). Guard edits follow the ACV-2 pattern: one added line per earlier check script that carries an ACV-2 guard (check-acv1.ts carries five), plus five in check-acv2.ts.
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -48,7 +48,34 @@ export const ACV21_EXPECTED_ADDS: Readonly<Record<string, number>> = { "package.
 /** Matches every line ACV-2.1 adds to an existing file. */
 export const ACV21_LINE = /acv21|Acv21|ACV21/;
 /** Earlier check scripts edited with additive guard lines (one each; check-acv1.ts carries five, all ACV21 guard lines). */
-export const ACV21_GUARD_EDITS: readonly string[] = [];
+export const ACV21_GUARD_EDITS: readonly string[] = [
+  "scripts/check-acv1.ts",
+  "scripts/check-agent-runtime.ts",
+  "scripts/check-virtual-silicon-v0.4.ts",
+  "scripts/check-virtual-silicon-v0.5.ts",
+  "scripts/check-virtual-silicon-v0.6.ts",
+  "scripts/check-virtual-silicon-v0.7.ts",
+  "scripts/check-virtual-silicon-v0.8.ts",
+  "scripts/check-virtual-silicon-v0.9.ts",
+  "scripts/check-virtual-silicon-v1.0.ts",
+  "scripts/check-virtual-silicon-v1.1.ts",
+  "scripts/check-virtual-silicon-v1.1a.ts",
+  "scripts/check-virtual-silicon-v1.2.ts",
+  "scripts/check-virtual-silicon-v1.2a.ts",
+  "scripts/check-virtual-silicon-v1.3.ts",
+  "scripts/check-virtual-silicon-v1.3a.ts",
+  "scripts/check-virtual-silicon-v1.4.ts",
+  "scripts/validation/check-trc1-acvr2.ts",
+  "scripts/validation/check-trc1-acvr2b.ts",
+  "scripts/validation/check-trc1-acvr2c.ts",
+  "scripts/trc1d-post/check-trc1-acvr2d.ts",
+  "scripts/trc1e-post/check-trc1-acvr2e.ts",
+  "scripts/trc1f-post/check-trc1-acvr2f.ts",
+  "scripts/trc1g-post/check-trc1-acvr2g.ts",
+  "scripts/trc1h-post/check-trc1-acvr2h.ts",
+  "scripts/trc1i-post/check-trc1-acvr2i.ts",
+  "scripts/check-acv2.ts",
+];
 /** Every path ACV-2.1 creates or edits (used by the guards of earlier checks). */
 export const ACV21_ALL: readonly string[] = [...ACV21_PATHS, ...ACV21_EDITED_FILES, ...ACV21_GUARD_EDITS];
 /** Guard for check:acv1 (whose diff pins count from ACV-1's base): drop ACV-2.1's added lines and ACV-2.1's paths from its inputs. */
@@ -63,3 +90,9 @@ export const ACV21_EXPECTED_EFFECTS: readonly { readonly check: string; readonly
 ];
 export const ACV21_SPOT_CHECKED: readonly string[] = ["check:acv1 (exit 0, MET)", "check:trc1-protocol-clarification (unchanged vs main)", "check:trc1-acvr2i (unchanged vs main)", "check:agent-runtime (exit 0)", "check:virtual-silicon-v1.2 (exit 0)", "check:virtual-silicon-v1.4 (exit 0)", "check:tetrahedral-cluster (exit 0)"];
 export const ACV21_NOT_TRIALED_NOTE = "Pre-seal discipline: only key guards were spot-checked; slow unrelated legacy suites (agent-runtime-ar6*, improvement-runtime-*) were not re-run.";
+/** Guard for check:acv2 (whose diff pins count from ACV-2's base): add ACV-2.1's declared lines, drop ACV-2.1 lines and paths from its inputs. */
+export const ACV21_ACV2_GUARD = {
+  addExpected: (adds: Readonly<Record<string, number>>): void => { for (const [k, v] of Object.entries(ACV21_EXPECTED_ADDS)) (adds as Record<string, number>)[k] = (adds[k] ?? 0) + v; },
+  dropLines: (lines: string[]): void => { lines.splice(0, lines.length, ...lines.filter((l) => !ACV21_LINE.test(l))); },
+  dropPaths: (touched: string[]): void => { touched.splice(0, touched.length, ...touched.filter((t) => !ACV21_ALL.includes(t.split(" (")[0]) || t.endsWith("(lines removed)"))); },
+};

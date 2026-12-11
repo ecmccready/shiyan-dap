@@ -40,7 +40,7 @@ const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/pa
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv21Section")), "import and render of Acv21Section only");
 for (const f of ACV21_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
-  const max = f === "scripts/check-acv1.ts" ? 5 : 1;
+  const max = f === "scripts/check-acv1.ts" || f === "scripts/check-acv2.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV21_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV21 guard lines`);
 }
 // 6: audits on the final tree.
