@@ -22,6 +22,7 @@ import { implementationDrift, PREREG_JSON, PREREG_TS, readSealed } from "./acv25
 import { runAudit, runHistory } from "./acv25-audit";
 import { evaluateStored, HELDOUT_DIR, pageData, renderPageData } from "./acv25-finalize";
 import { ACV26_ACV25_GUARD } from "./acv26-paths"; ACV26_ACV25_GUARD.addExpected(ACV25_EXPECTED_ADDS); // ACV26 guard: ACV-2.6 adds its own declared lines (checked by check:acv26)
+import { ACV27_ACV25_GUARD } from "./acv27-paths"; ACV27_ACV25_GUARD.addExpected(ACV25_EXPECTED_ADDS); // ACV27 guard: ACV-2.7 adds its own declared lines (checked by check:acv27)
 
 const root = join(import.meta.dirname, "..");
 const git = (...a: string[]) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
@@ -37,13 +38,16 @@ for (const f of ACV25_EDITED_FILES) {
 }
 const pkgAdded = git("diff", "-U0", base, "--", "package.json").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV26_ACV25_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
+ACV27_ACV25_GUARD.dropLines(pkgAdded); // ACV27 guard: ACV-2.7 package.json lines are checked by check:acv27
 check("package.json lines", pkgAdded.length === 4 && pkgAdded.every((l) => /"(check:acv25|acv25:drive|acv25:verify|acv25:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV26_ACV25_GUARD.dropLines(pageAdded); // ACV26 guard: ACV-2.6 page lines are checked by check:acv26
+ACV27_ACV25_GUARD.dropLines(pageAdded); // ACV27 guard: ACV-2.7 page lines are checked by check:acv27
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv25Section")), "import and render of Acv25Section only");
 for (const f of ACV25_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
   ACV26_ACV25_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
+  ACV27_ACV25_GUARD.dropLines(lines); // ACV27 guard: ACV-2.7 guard lines are checked by check:acv27
   const max = f === "scripts/check-acv1.ts" || f === "scripts/check-acv2.ts" || f === "scripts/check-acv21.ts" || f === "scripts/check-acv22.ts" || f === "scripts/check-acv23.ts" || f === "scripts/check-acv24.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV25_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV25 guard lines`);
 }
@@ -52,6 +56,7 @@ const audit = runAudit(existsSync(join(root, HELDOUT_DIR, "drive-result.json")) 
 check("wording and boundary audit", audit.forbiddenHits.length === 0 && audit.unsupportedClaims.length === 0 && audit.fabricatedTimings === 0 && Object.values(audit.requiredLabels).every(Boolean) && audit.engineFamilyLiterals.length === 0 && audit.configFamilyMentions.length === 0, `${audit.filesScanned} files; forbidden ${audit.forbiddenHits.length}; unsupported claims ${audit.unsupportedClaims.length}; fabricated timings ${audit.fabricatedTimings}; engine family literals ${audit.engineFamilyLiterals.length}; ${[...audit.forbiddenHits, ...audit.unsupportedClaims].slice(0, 5).join(" | ")}`);
 const history = runHistory();
 ACV26_ACV25_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
+ACV27_ACV25_GUARD.dropPaths(history.protectedTouched as string[]); // ACV27 guard: ACV-2.7 paths are audited by check:acv27
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET" && history.acv1Verdict === "MET" && history.acv1Passed === 20 && history.acv1PreregOk, `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; ACV-1 ${history.acv1Verdict} ${history.acv1Passed}/20 seal ${history.acv1PreregOk}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";
