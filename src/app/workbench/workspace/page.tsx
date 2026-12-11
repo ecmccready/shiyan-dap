@@ -26,6 +26,7 @@ import Acv2Section from "@/components/acv2/Acv2Section";
 import Acv21Section from "@/components/acv21/Acv21Section";
 import Acv22Section from "@/components/acv22/Acv22Section";
 import Acv23Section from "@/components/acv23/Acv23Section";
+import Acv24Section from "@/components/acv24/Acv24Section";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -82,6 +83,7 @@ export default function WorkspacePage() {
         <Acv21Section />
         <Acv22Section />
         <Acv23Section />
+        <Acv24Section />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
