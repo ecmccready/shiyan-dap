@@ -3,9 +3,9 @@ import type { Acv2Data } from "./acv2-data-types";
 
 export const ACV2_DATA: Acv2Data = {
   "verdict": "NOT MET",
-  "passed": 22,
+  "passed": 23,
   "failed": 1,
-  "pending": 1,
+  "pending": 0,
   "prereg": {
     "sha256": "bfdc28cfa050954e7df3e4aa4a68d7975947f61f0e4b736a3abf492cefa38802",
     "sealedAtPt": "2026-12-11 11:15:19 PST",
@@ -334,8 +334,8 @@ export const ACV2_DATA: Acv2Data = {
       "deliverable": "6 Compute portability",
       "title": "Clean production build",
       "rule": "tsc --noEmit reports 0 errors on the source tree, eslint 0 errors on new and touched files, next build exits 0, and all unit tests pass, on the final tree.",
-      "status": "PENDING",
-      "metric": "PENDING: static verification of the final tree not yet run"
+      "status": "PASS",
+      "metric": "tsc 0 errors; eslint 0 errors on 54 files; next build exit 0; unit tests 160/160 (tree 12a61f34548d)"
     }
   ],
   "disclosures": [
