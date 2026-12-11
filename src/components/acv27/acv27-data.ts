@@ -6,7 +6,7 @@ export const ACV27_DATA: Acv27Data = {
   passed: 0,
   failed: 0,
   pending: 24,
-  prereg: { sha256: null, sealedAtPt: null, sealCommit: null },
+  prereg: { sha256: "e2c8e50598a86acb3e242e9ba1c66e6c57c54851e0e18924c747d4e3309fd87b", sealedAtPt: "2026-12-11 15:26:08 PST", sealCommit: "20f9a8eaf09f5bd304bab6531fdec72ba3dc2477" },
   run: { objectives: 0, seeds: "58007xxx (unopened)", startedPt: null, finishedPt: null, processes: null, quietBox: null },
   economics: null,
   checks: [],
