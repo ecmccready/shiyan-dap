@@ -1,0 +1,4481 @@
+[
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-000",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2272655496,
+      "size": 98
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-001",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1013939548,
+      "size": 1596
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-002",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1661159116,
+      "size": 14574
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-003",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 1583525722,
+          "size": 93
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 1077083692,
+              "size": 170
+            },
+            {
+              "distribution": "uniform",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 726358549,
+              "size": 5903
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-3"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-3"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-004",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3652141122,
+      "size": 218
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-005",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1058896138,
+      "size": 1509
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-006",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3254964612,
+      "size": 241
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-007",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3938964582,
+      "size": 187
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-008",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3737802351,
+      "size": 1170
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-009",
+    "workload": {
+      "children": [
+        {
+          "distribution": "few-unique",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 488417973,
+          "size": 33096
+        },
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 413970024,
+          "size": 115
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-9"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-010",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1245931129,
+      "size": 1316
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-011",
+    "workload": {
+      "family": "int-fft",
+      "kind": "leaf",
+      "seed": 1,
+      "size": 64
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-012",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2183998523,
+      "size": 194955
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-013",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2644772141,
+      "size": 1134
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-014",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1759136461,
+      "size": 203
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-015",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 1081487548,
+          "size": 194
+        },
+        {
+          "children": [
+            {
+              "distribution": "few-unique",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 2755550628,
+              "size": 128637
+            },
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 248824676,
+              "size": 224
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-15"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-15"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "gpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-016",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 155818372,
+      "size": 1906
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-017",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 676119776,
+      "size": 4181
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-018",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2120861598,
+      "size": 388
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-019",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 870644634,
+      "size": 52
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-020",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1087032591,
+      "size": 227253
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": "executor-crash",
+    "objectiveId": "acv1-heldout-021",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 1944514159,
+          "size": 349
+        },
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 1895691,
+          "size": 523
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-21"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-022",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2609041726,
+      "size": 34396
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-023",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1944378788,
+      "size": 1292
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-024",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 773497588,
+      "size": 12353
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-025",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 4044421891,
+      "size": 116
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-026",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1667227477,
+      "size": 137
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-027",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 3973081885,
+          "size": 618
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 1889732928,
+              "size": 99
+            },
+            {
+              "distribution": "uniform",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 4055876894,
+              "size": 4782
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-27"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-27"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-028",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 2420718087,
+      "size": 249
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-029",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 329232161,
+      "size": 202
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-030",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 2087321007,
+      "size": 235
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-031",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3876031718,
+      "size": 52
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-032",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1644939500,
+      "size": 1856
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-033",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 3611633456,
+          "size": 116
+        },
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 1281576293,
+          "size": 35847
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-33"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-034",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3947825020,
+      "size": 102
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-035",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 203754784,
+      "size": 197
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-036",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3974859282,
+      "size": 228603
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-037",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3746199817,
+      "size": 46
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-038",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 2548219635,
+      "size": 90
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-039",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 2999441782,
+          "size": 1314
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 1189917830,
+              "size": 195
+            },
+            {
+              "distribution": "few-unique",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 2397941560,
+              "size": 225783
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-39"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-39"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-040",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 10351125,
+      "size": 567
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-041",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 305808931,
+      "size": 696
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-042",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1586538945,
+      "size": 221
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-043",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3904005313,
+      "size": 89
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-044",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 271454751,
+      "size": 222
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-045",
+    "workload": {
+      "children": [
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 4283504693,
+          "size": 55912
+        },
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 3829869597,
+          "size": 15182
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-45"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-046",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1254766382,
+      "size": 200478
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-047",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1394154581,
+      "size": 211
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-048",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 845332163,
+      "size": 1527
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-049",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1105912311,
+      "size": 194
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-050",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1014499116,
+      "size": 215016
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-051",
+    "workload": {
+      "children": [
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 4032073222,
+          "size": 146655
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 3649829806,
+              "size": 41
+            },
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 2917984619,
+              "size": 191
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-51"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-51"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-052",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 920813488,
+      "size": 157
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-053",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2366861671,
+      "size": 1595
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-054",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1593934928,
+      "size": 1213
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-055",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 4164201598,
+      "size": 693
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-056",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1662170279,
+      "size": 130
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-057",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 2471990229,
+          "size": 201
+        },
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 489256793,
+          "size": 634
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-57"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-058",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 330622581,
+      "size": 77
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-059",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 230196343,
+      "size": 218
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-060",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1658557955,
+      "size": 1232
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-061",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 4005426296,
+      "size": 1781
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-062",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1876311601,
+      "size": 77183
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-063",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 2342872710,
+          "size": 485
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 1405230586,
+              "size": 91
+            },
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 965262678,
+              "size": 99
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-63"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-63"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-064",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3707352639,
+      "size": 177985
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-065",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3383093909,
+      "size": 161354
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-066",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2464860766,
+      "size": 8949
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-067",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2456910550,
+      "size": 206287
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-068",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1695270246,
+      "size": 154
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-069",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 3009213402,
+          "size": 34
+        },
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 3538676242,
+          "size": 70811
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-69"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-070",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 4225298187,
+      "size": 507
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-071",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3874744259,
+      "size": 35
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-072",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 991784031,
+      "size": 88
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-073",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1670725654,
+      "size": 7137
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-074",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3258046674,
+      "size": 52591
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-075",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 967236192,
+          "size": 701
+        },
+        {
+          "children": [
+            {
+              "distribution": "few-unique",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 507874013,
+              "size": 209618
+            },
+            {
+              "distribution": "nearly-sorted",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 372460678,
+              "size": 73184
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-75"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-75"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-076",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 902772558,
+      "size": 11624
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "tpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-077",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3081260141,
+      "size": 144420
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-078",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1145248156,
+      "size": 189
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-079",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1182154799,
+      "size": 51128
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-080",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1937333522,
+      "size": 203711
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-081",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 3901787228,
+          "size": 1511
+        },
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 3464559316,
+          "size": 249
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-81"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-082",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2338496245,
+      "size": 1628
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-083",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 303690179,
+      "size": 79
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-084",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3945089920,
+      "size": 33
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-085",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3705626119,
+      "size": 58425
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-086",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3874717902,
+      "size": 715
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-087",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 488483493,
+          "size": 120
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 3370414655,
+              "size": 121
+            },
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 3318095103,
+              "size": 1166
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-87"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-87"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-088",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2905922107,
+      "size": 1426
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-089",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2986632268,
+      "size": 757
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-090",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1642407448,
+      "size": 1995
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-091",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3384112278,
+      "size": 215303
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-092",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 1501529145,
+      "size": 654
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-093",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 334428271,
+          "size": 162
+        },
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 139283919,
+          "size": 1924
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-93"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-094",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 365110889,
+      "size": 1992
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-095",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 2539454398,
+      "size": 36
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-096",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 89149575,
+      "size": 1729
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-097",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3112327714,
+      "size": 214499
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-098",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1349488177,
+      "size": 198674
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-099",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 2800591376,
+          "size": 222
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 2012115057,
+              "size": 1309
+            },
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 2539027696,
+              "size": 50
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-99"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-99"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-100",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3366088273,
+      "size": 194
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-101",
+    "workload": {
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1,
+      "size": 10000000
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-102",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 889735186,
+      "size": 243
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-103",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3684218129,
+      "size": 215502
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-104",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1861054706,
+      "size": 195
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-105",
+    "workload": {
+      "children": [
+        {
+          "distribution": "nearly-sorted",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 1128960427,
+          "size": 207147
+        },
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 3726707452,
+          "size": 75
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-105"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-106",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2526459465,
+      "size": 33585
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-107",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2734397022,
+      "size": 77640
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-108",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1406887431,
+      "size": 14929
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-109",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2733662205,
+      "size": 49522
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-110",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2923984898,
+      "size": 1671
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-111",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 3117654607,
+          "size": 43
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 2408644060,
+              "size": 552
+            },
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 4050708882,
+              "size": 1565
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-111"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-111"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-112",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 2842523454,
+      "size": 48
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-113",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3393402902,
+      "size": 670
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-114",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 349411492,
+      "size": 13470
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-115",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1150174869,
+      "size": 239
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-116",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1786303868,
+      "size": 10632
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-117",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 2882796043,
+          "size": 210
+        },
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 1496835208,
+          "size": 4640
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-117"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-118",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 638802068,
+      "size": 97
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-119",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1896435365,
+      "size": 95
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-120",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1529136922,
+      "size": 46
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-121",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1239326422,
+      "size": 117
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "4d-scp"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-122",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 3196474239,
+      "size": 235
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-123",
+    "workload": {
+      "children": [
+        {
+          "distribution": "nearly-sorted",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 4152719865,
+          "size": 125973
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 3450714418,
+              "size": 107
+            },
+            {
+              "family": "modp-poly-square",
+              "kind": "leaf",
+              "seed": 1312009319,
+              "size": 894
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-123"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-123"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-124",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2533580620,
+      "size": 61042
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-125",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3702354083,
+      "size": 549
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-126",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3757323132,
+      "size": 196
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-127",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 883991669,
+      "size": 640
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-128",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 25374452,
+      "size": 1143
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-129",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-poly-square",
+          "kind": "leaf",
+          "seed": 3657296943,
+          "size": 1776
+        },
+        {
+          "distribution": "few-unique",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 3864851098,
+          "size": 48978
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-129"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-130",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 2144379396,
+      "size": 106
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-131",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 193745419,
+      "size": 177
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-132",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 773098026,
+      "size": 119
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-133",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2552251547,
+      "size": 41095
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-134",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 543654917,
+      "size": 38
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-135",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-poly-square",
+          "kind": "leaf",
+          "seed": 2982628306,
+          "size": 1864
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 374317956,
+              "size": 1348
+            },
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 9135845,
+              "size": 1299
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-135"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-135"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-136",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3276688322,
+      "size": 188
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-137",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 2957626284,
+      "size": 554
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-138",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1248027399,
+      "size": 124889
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-139",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3614450293,
+      "size": 182
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-140",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3262926922,
+      "size": 163
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": "executor-crash",
+    "objectiveId": "acv1-heldout-141",
+    "workload": {
+      "children": [
+        {
+          "distribution": "nearly-sorted",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 4105528275,
+          "size": 122873
+        },
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 2080635734,
+          "size": 44
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-141"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-142",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1313602846,
+      "size": 253
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-143",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 1821691876,
+      "size": 211
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-144",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 1268835943,
+      "size": 240
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-145",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3860808524,
+      "size": 85
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-146",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 169880954,
+      "size": 120
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-147",
+    "workload": {
+      "children": [
+        {
+          "distribution": "nearly-sorted",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 2438990301,
+          "size": 192441
+        },
+        {
+          "children": [
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 1613601792,
+              "size": 237
+            },
+            {
+              "family": "int-gram",
+              "kind": "leaf",
+              "seed": 3228988608,
+              "size": 197
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-147"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-147"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-148",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3047850014,
+      "size": 329
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-149",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1589634482,
+      "size": 56291
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-150",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 1914308173,
+      "size": 106
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-151",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3816233190,
+      "size": 891
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-152",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 3053750531,
+      "size": 78084
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-153",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 2201149758,
+          "size": 1851
+        },
+        {
+          "family": "int-gram",
+          "kind": "leaf",
+          "seed": 69229211,
+          "size": 86
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-153"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-154",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3605557623,
+      "size": 1137
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-155",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 2318393172,
+      "size": 170
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-156",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3864150596,
+      "size": 1346
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-157",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 4230722718,
+      "size": 39
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-158",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 1120890533,
+      "size": 234
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-159",
+    "workload": {
+      "children": [
+        {
+          "distribution": "uniform",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 3909607005,
+          "size": 43265
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 3489704442,
+              "size": 1251
+            },
+            {
+              "distribution": "uniform",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 1062812160,
+              "size": 210416
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-159"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-159"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-160",
+    "workload": {
+      "distribution": "nearly-sorted",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 2363779705,
+      "size": 13728
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-161",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2531431791,
+      "size": 135
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-162",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2326793078,
+      "size": 1546
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-163",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3911734664,
+      "size": 55
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-164",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 2391757402,
+      "size": 187
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-165",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 1681963950,
+          "size": 830
+        },
+        {
+          "family": "modp-poly-square",
+          "kind": "leaf",
+          "seed": 3296872498,
+          "size": 151
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-165"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-166",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2407928801,
+      "size": 707
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "declared",
+    "customerRef": "fixture-customer-3",
+    "declaredCurrentCost": "customer-stated figure",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-167",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2898583206,
+      "size": 707
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-168",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 4011451048,
+      "size": 1609
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-169",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 39119405,
+      "size": 10940
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-170",
+    "workload": {
+      "distribution": "few-unique",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 730402856,
+      "size": 56428
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-171",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-poly-square",
+          "kind": "leaf",
+          "seed": 3976332136,
+          "size": 856
+        },
+        {
+          "children": [
+            {
+              "distribution": "nearly-sorted",
+              "family": "int-sort",
+              "kind": "leaf",
+              "seed": 3403771481,
+              "size": 4042
+            },
+            {
+              "family": "int-gram",
+              "kind": "leaf",
+              "seed": 1251214170,
+              "size": 55
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-171"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-171"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-172",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 20203565,
+      "size": 73
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-173",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 4216686802,
+      "size": 41
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-174",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 3087924975,
+      "size": 186
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-175",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 3428149172,
+      "size": 98
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-176",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 465727881,
+      "size": 168
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-177",
+    "workload": {
+      "children": [
+        {
+          "family": "int-matmul",
+          "kind": "leaf",
+          "seed": 162188226,
+          "size": 238
+        },
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 802239823,
+          "size": 201
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-177"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-178",
+    "workload": {
+      "distribution": "uniform",
+      "family": "int-sort",
+      "kind": "leaf",
+      "seed": 1759380450,
+      "size": 165002
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-179",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 3784853756,
+      "size": 246
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-180",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 3379450111,
+      "size": 161
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "physical-chip"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-181",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 166864239,
+      "size": 211
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-182",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 510403382,
+      "size": 111
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-183",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 3498297770,
+          "size": 153
+        },
+        {
+          "children": [
+            {
+              "family": "modp-convolution",
+              "kind": "leaf",
+              "seed": 214668164,
+              "size": 625
+            },
+            {
+              "family": "int-matmul",
+              "kind": "leaf",
+              "seed": 509635494,
+              "size": 114
+            }
+          ],
+          "kind": "composite",
+          "label": "stage-183"
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-183"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-184",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 4109194393,
+      "size": 664
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-185",
+    "workload": {
+      "family": "int-gram",
+      "kind": "leaf",
+      "seed": 2798262216,
+      "size": 161
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": true,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-186",
+    "workload": {
+      "family": "int-matmul",
+      "kind": "leaf",
+      "seed": 3176317400,
+      "size": 193
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-187",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 2386878202,
+      "size": 692
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-0",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-188",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 1538537824,
+      "size": 1165
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-1",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-189",
+    "workload": {
+      "children": [
+        {
+          "family": "modp-convolution",
+          "kind": "leaf",
+          "seed": 882707829,
+          "size": 101
+        },
+        {
+          "distribution": "nearly-sorted",
+          "family": "int-sort",
+          "kind": "leaf",
+          "seed": 3608833549,
+          "size": 231365
+        }
+      ],
+      "kind": "composite",
+      "label": "pipeline-189"
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-2",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-190",
+    "workload": {
+      "family": "modp-poly-square",
+      "kind": "leaf",
+      "seed": 1999545042,
+      "size": 1960
+    }
+  },
+  {
+    "constraints": {
+      "correctness": "bit-exact",
+      "hardwareCharacterization": false,
+      "maxCpuMs": 5000,
+      "preferredTarget": "cpu"
+    },
+    "currentApproach": "family-baseline-strategy",
+    "currentCostBasis": "measured-at-intake",
+    "customerRef": "fixture-customer-3",
+    "desiredOutcome": "lower-cost-same-output",
+    "injection": null,
+    "objectiveId": "acv1-heldout-191",
+    "workload": {
+      "family": "modp-convolution",
+      "kind": "leaf",
+      "seed": 993402210,
+      "size": 1797
+    }
+  }
+]

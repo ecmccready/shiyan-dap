@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "group": "Agent orchestration",
+      "id": "ACV1-O1",
+      "metric": "189 accepted objectives, 1512 hops, 1512 unique trace IDs, hop order exact",
+      "rule": "Every accepted objective (at least 185) completes the hop sequence A intake → A contract → A plan → D characterize → D experiments → C select → B execute+verify → A report, each hop with a 16-hex trace ID linked to its parent, all trace IDs unique across the sequence.",
+      "status": "PASS",
+      "title": "End-to-end 4-agent hand-off"
+    },
+    {
+      "group": "Agent orchestration",
+      "id": "ACV1-O2",
+      "metric": "189/189 lossless round trips with result verified at Workspace A and one-byte tamper rejected",
+      "rule": "For every accepted objective the Workspace A contract re-serializes byte-identically at Workbench B, the Workbench B result contract verifies at Workspace A, and a one-byte change of the contract is rejected.",
+      "status": "PASS",
+      "title": "Workspace A ⇄ Workbench B lossless contract"
+    },
+    {
+      "group": "Agent orchestration",
+      "id": "ACV1-O3",
+      "metric": "567/567 governed proposals blocked without human sign-off and against agent-authored approval; 0 authorized",
+      "rule": "Every customer-commitment, spend-approval and production-deployment proposal (3 per accepted objective) is blocked without a human sign-off, an agent-authored approval is blocked, and zero governed actions are authorized in the drive.",
+      "status": "PASS",
+      "title": "Human-approval gate"
+    },
+    {
+      "group": "Agent orchestration",
+      "id": "ACV1-O4",
+      "metric": "invalid rejected 3/3; crashes recovered 2/2; unavailable targets fell back 4/4; memory chain intact in both processes; 237/237 delivered outputs verified",
+      "rule": "The 3 invalid objectives are rejected at intake with a logged error and nothing dispatched; the 2 executor crashes are logged and fall back to a verified baseline output; the 4 unavailable-target requests are logged and fall back to the CPU; the memory chain verifies at the end of both processes; every delivered output is verified.",
+      "status": "PASS",
+      "title": "Deterministic failure and fallback"
+    },
+    {
+      "group": "Workload and compute dispatch",
+      "id": "ACV1-D1",
+      "metric": "237 delivered outputs; evaluator repeats bit-exact: true; independent re-execution: 237 re-executed, equal to current approach: true",
+      "rule": "Every delivered output hash equals the evaluator's 3 repeated runs of the same arm and the independent verifier's re-execution (bit-exact), and equals the current approach's output hash.",
+      "status": "PASS",
+      "title": "Reproducible CPU dispatch"
+    },
+    {
+      "group": "Workload and compute dispatch",
+      "id": "ACV1-D2",
+      "metric": "7 Virtual Silicon simulations, bit-exact vs CPU: true, re-simulated deterministic: 7/7 true, tagged SOFTWARE_SIMULATION_RESEARCH",
+      "rule": "At least 7 Virtual Silicon experiments execute; every one is bit-exact against the CPU reference, deterministic on independent re-simulation (same hash and cycle count) and tagged SOFTWARE_SIMULATION_RESEARCH.",
+      "status": "PASS",
+      "title": "Virtual Silicon simulation tagged as research"
+    },
+    {
+      "group": "Workload and compute dispatch",
+      "id": "ACV1-D3",
+      "metric": "gpu NOT_AVAILABLE ok; tpu NOT_AVAILABLE ok; 4d-scp STUB_ONLY ok; physical-chip NOT_ESTABLISHED ok; fabricated timings or executions: 0",
+      "rule": "gpu and tpu return NOT_AVAILABLE, 4d-scp returns STUB_ONLY, physical-chip returns NOT_ESTABLISHED, each with a null timing; each request executes on the CPU with a verified output; zero non-null timings exist for these substrates.",
+      "status": "PASS",
+      "title": "Non-established targets refuse and fall back"
+    },
+    {
+      "group": "Workload and compute dispatch",
+      "id": "ACV1-D4",
+      "metric": "32 composite objectives (16 depth 2), 35 unseen-family leaves, 6 transfer decisions over 2 families, all verified: true",
+      "rule": "At least 32 composite objectives (at least 16 of depth 2) and at least 20 unseen-family leaves over at least 2 unseen families run through AethelDecisionEngine; every leaf is verified; every transfer decision delivered a verified output.",
+      "status": "PASS",
+      "title": "Composition and transfer through one engine"
+    },
+    {
+      "group": "Verified memory and reuse",
+      "id": "ACV1-M1",
+      "metric": "pid 628119 → 628249; 165 entries reloaded with hashes identical to process 1: true; 80 verified reuse decisions in process 2 on contexts learned in process 1 (re-probed)",
+      "rule": "Process 2 (different pid) loads the file written by process 1; every accepted entry's hash equals the hash process 1 recorded for that line; the chain verifies; process 2 reuses loaded experience (at least one exploit decision on a context learned only in process 1) after re-probing it.",
+      "status": "PASS",
+      "title": "Persistence across a process restart"
+    },
+    {
+      "group": "Verified memory and reuse",
+      "id": "ACV1-M2",
+      "metric": "3/3 poisoned reuse entries selected, rejected by the correctness gate, fallen back to the verified baseline, invalidated and never selected again",
+      "rule": "Each of the 3 pre-registered poisoned reuse entries is selected, fails the correctness gate, falls back to the baseline (delivered hash equals the current approach's hash), is invalidated in memory, and is never selected again.",
+      "status": "PASS",
+      "title": "Correctness-gated reuse rejects poisoned entries"
+    },
+    {
+      "group": "Verified memory and reuse",
+      "id": "ACV1-M3",
+      "metric": "211 predictions, refinement fired 35; mean |log error| refined 0.1328 vs frozen 0.1433 (median 0.0525 vs 0.0530); non-firing exact: true",
+      "rule": "Over at least 60 predicted executions, the mean absolute log error of the refined prediction is at most that of the frozen prediction, and every non-firing prediction equals the frozen prediction exactly.",
+      "status": "PASS",
+      "title": "Evidence-gated prediction refinement"
+    },
+    {
+      "group": "Verified memory and reuse",
+      "id": "ACV1-M4",
+      "metric": "4 refused (line 5 content-hash-mismatch; line 17 content-hash-mismatch; line 167 schema-mismatch; line 168 unparseable); tampered content loaded: 0",
+      "rule": "Process 2 refuses exactly the 4 corrupted lines (2 content-hash-mismatch, 1 schema-mismatch, 1 unparseable) and loads none of their content.",
+      "status": "PASS",
+      "title": "Tamper and schema detection"
+    },
+    {
+      "group": "Measurement and economic accounting",
+      "id": "ACV1-E1",
+      "metric": "ledger 1920.353 ms = Σ outer + session charges for all 192 objectives; LEARNING 369.143, PLANNING_COORDINATION 154.922, EXECUTION 1243.151, VERIFICATION 131.548, MEMORY 21.588 ms; uncharged 0",
+      "rule": "For every objective the ledger total equals its outer wall time plus its explicitly timed session charges (tolerance 1e-6 ms); all 5 categories carry cost; LEARNING is charged; the economic engine cost is exactly the ledger total.",
+      "status": "PASS",
+      "title": "Full-cost ledger"
+    },
+    {
+      "group": "Measurement and economic accounting",
+      "id": "ACV1-E2",
+      "metric": "current 2882.973 ms vs engine 1920.353 ms, ΔC 962.621 ms (33.4%); mean saving per objective 5.014 ms, 95% CI [2.942, 7.214]; relative CI [21.8%, 43.0%]",
+      "rule": "Relative gain Σ(current − engine)/Σcurrent ≥ 5% and the 95% paired bootstrap CI (10,000 resamples) of the mean per-objective saving lies entirely above zero, with learning, coordination, verification and memory charged in full.",
+      "status": "PASS",
+      "title": "Positive measured gain above the 5% margin"
+    },
+    {
+      "group": "Measurement and economic accounting",
+      "id": "ACV1-E3",
+      "metric": "break-even at objective 16 of 192, sustained to the end",
+      "rule": "A break-even index exists within the held-out sequence from which cumulative engine cost stays at or below cumulative current-approach cost to the end.",
+      "status": "PASS",
+      "title": "Sustained break-even"
+    },
+    {
+      "group": "Measurement and economic accounting",
+      "id": "ACV1-E4",
+      "metric": "worst-case family regret 3.34% (modp-convolution 3.34% over 73; int-sort 1.78% over 59; int-matmul 0.22% over 62; modp-poly-square 2.33% over 19; int-gram 0.10% over 16); fault-injected leaves reported separately: modp-convolution 26.5% over 3; int-sort 950.4% over 3; int-matmul 0.8% over 2",
+      "rule": "For every family with at least 3 leaves, selection regret Σ(evaluator cost of delivered arm − evaluator cost of best arm)/Σ(best arm) is strictly below 10%. Leaves carrying a pre-registered fault (poisoned reuse entry, executor crash) measure the safety fallback, not selection; they are excluded from this ratio, reported separately, and their full cost stays in E1–E3.",
+      "status": "PASS",
+      "title": "Worst-case regret within 10%"
+    },
+    {
+      "group": "Evidence, customer handoff and hardware boundaries",
+      "id": "ACV1-H1",
+      "metric": "197 bundle files hashed, 2261 independent checks, 0 mismatches (verifier pid 628358)",
+      "rule": "Every objective has a 6-stage pathway bundle (inputs, timings, CIs, limitations, non-certification notice) listed in a SHA-256 manifest, and the independent verification pass reports 0 mismatches.",
+      "status": "PASS",
+      "title": "Reproducible evidence bundles"
+    },
+    {
+      "group": "Evidence, customer handoff and hardware boundaries",
+      "id": "ACV1-H2",
+      "metric": "38 files scanned; labels 4D-SCP STUB:yes, LOCKED (0 of 5):yes, energy figures are proxies:yes, needs real board:yes; forbidden 0; unsupported hardware claims 0; fabricated timings 0",
+      "rule": "\"4D-SCP STUB\", \"needs real board\" and \"LOCKED (0 of 5)\" are carried, energy figures are labelled proxies, zero fabricated GPU/TPU/physical-chip timings or claims, zero forbidden wording in the v1.0 files.",
+      "status": "PASS",
+      "title": "Hardware-boundary audit"
+    },
+    {
+      "group": "Evidence, customer handoff and hardware boundaries",
+      "id": "ACV1-H3",
+      "metric": "protected files changed since 6a9b1935: 0; #121 carried verdict NOT MET (19 of 20, NC2 NOT MET); protocol clarification hash recomputes: true; TRC-1 original NOT MET",
+      "rule": "No prior TRC-1 / Amendment A–I / Protocol Clarification fixture, engine, generated data or document is changed; #121's carried verdict stays NOT MET (19 of 20, NC2); the protocol clarification hash recomputes.",
+      "status": "PASS",
+      "title": "Historical results unchanged"
+    },
+    {
+      "group": "Evidence, customer handoff and hardware boundaries",
+      "id": "ACV1-H4",
+      "metric": "pending (run on the final tree)",
+      "rule": "tsc --noEmit reports 0 errors, eslint reports 0 errors on new and touched files, next build exits 0 and all unit tests pass, on the final tree.",
+      "status": "PENDING",
+      "title": "Clean production build"
+    }
+  ],
+  "failed": 0,
+  "passed": 19,
+  "pending": 1,
+  "verdict": "PENDING"
+}

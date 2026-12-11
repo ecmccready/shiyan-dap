@@ -1,0 +1,236 @@
+{
+  "objectiveId": "acv1-heldout-059",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "1d621b5d8e7ff4687c20babf4cd8d61aaf14b88b8726ea53340785f2af798f90",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": false,
+        "maxCpuMs": 5000,
+        "preferredTarget": "cpu"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-3",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-059",
+      "workload": {
+        "family": "int-matmul",
+        "kind": "leaf",
+        "seed": 230196343,
+        "size": 218
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "correctness-gated-reuse",
+        "arithmeticIntensity": 18.166666666666668,
+        "bytesEstimate": 570288,
+        "context": "int-matmul|L",
+        "family": "int-matmul",
+        "kernelClass": "dense-linear-algebra",
+        "leafId": "acv1-heldout-059/0",
+        "opsEstimate": 10360232,
+        "sizeClass": "L",
+        "transferSource": null
+      }
+    ],
+    "experiments": []
+  },
+  "stage3Execution": {
+    "errors": [],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "mm-transpose",
+          "conditionalBaselineMs": null,
+          "context": "int-matmul|L",
+          "frozenPredictionMs": 13.675508999999977,
+          "leafId": "acv1-heldout-059/0",
+          "mode": "exploit",
+          "refinedPredictionMs": 13.675508999999977,
+          "refinementFired": false,
+          "reuse": true,
+          "runArms": [
+            "mm-transpose"
+          ],
+          "transferFrom": null
+        },
+        "deliveredArm": "mm-transpose",
+        "deliveredHash": "761cb6a1ad89e46c05347e0d24fb49bccd81688e41c95fbfad39cf6bfde6dc2d",
+        "deliveredMs": 13.840791000000536,
+        "fallback": null,
+        "family": "int-matmul",
+        "invalidated": [],
+        "leafId": "acv1-heldout-059/0",
+        "probeChecks": [
+          {
+            "arm": "mm-transpose",
+            "equivalent": true,
+            "ms": 0.002959999999802676
+          }
+        ],
+        "runs": [
+          {
+            "arm": "mm-transpose",
+            "certificateMs": 1.1155439999993177,
+            "certificatePass": true,
+            "ms": 13.840791000000536,
+            "outputHash": "761cb6a1ad89e46c05347e0d24fb49bccd81688e41c95fbfad39cf6bfde6dc2d"
+          }
+        ],
+        "size": 218,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "cpu",
+        "verified": true
+      }
+    ],
+    "refusals": [],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "dbd7cc4bd361012e"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "dbd7cc4bd361012e",
+        "traceId": "02fe6dd4c57b0e99"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "02fe6dd4c57b0e99",
+        "traceId": "8c376f098819c535"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "8c376f098819c535",
+        "traceId": "ac1b1d37748ade53"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "ac1b1d37748ade53",
+        "traceId": "73b485a765b01a49"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "73b485a765b01a49",
+        "traceId": "02c1c4a5140ef3f9"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "02c1c4a5140ef3f9",
+        "traceId": "a4f4f9a77deb7a65"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "a4f4f9a77deb7a65",
+        "traceId": "faae433339657978"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "mm-blocked32": 15.529420000000755,
+          "mm-ijk-baseline": 14.514756999999918,
+          "mm-ikj": 15.058006999999634,
+          "mm-transpose": 13.801436000000649
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 14.514756999999918,
+        "deliveredArm": "mm-transpose",
+        "deliveredArmEvaluatorMs": 13.801436000000649,
+        "leafId": "acv1-heldout-059/0",
+        "oracleArm": "mm-transpose",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 14.514756999999918,
+    "engineCostMs": 15.608259000000544,
+    "ledger": {
+      "EXECUTION": 13.840791000000536,
+      "LEARNING": 0,
+      "MEMORY": 0.047492000000602275,
+      "PLANNING_COORDINATION": 0.6014720000002853,
+      "VERIFICATION": 1.1185039999991204
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": -1.0935020000006261,
+    "savingRelative": -0.0753372584880775
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-059-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-059-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-059-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}

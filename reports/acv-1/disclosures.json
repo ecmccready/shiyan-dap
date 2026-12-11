@@ -1,0 +1,9 @@
+[
+  "Seal commit 9dffe12f3fd8d3b9a6a794cb5fe1e05400d9a5b5 at 2026-12-11 05:44:36 PST, before the held-out drive (started 05:44:45 PST). The held-out drive ran once; nothing was tuned after it.",
+  "Quiet box: the six long-running background suites on the shared machine (process groups 131606, 171277, 227863, 300287, 348535, 417782, each ./fullsuite.sh) were paused with SIGSTOP at 05:44:42 PST and resumed with SIGCONT at 05:45:15 PST; the drive ran 05:44:45-05:45:15 PST. The same was done for the pre-seal smoke run (05:44:08-05:44:20 PST).",
+  "Development before the seal used only the smoke seeds (41006000-41006023) and the development seeds (41009001-41009198): debug runs, dev-1 (N=96, E2 FAIL: CI crossed zero) and dev-2 (N=192, 19/19 evaluated PASS). Design changes between them are listed in docs/aethel-node-v1-acv1.md.",
+  "Pre-seal quiet smoke (24 objectives): 11 PASS, 8 FAIL, 1 PENDING; the failures are the count thresholds sized for the 192-objective held-out sequence (and a 24-objective E2 CI that crossed zero); it validated the pipeline only.",
+  "Timings are CPU wall-clock milliseconds on one shared virtual machine; the 1-minute load average was 2.12 at drive start (decaying from the paused suites) and 2.38 at the end.",
+  "Earlier checks: one declared expected effect (check:trc1-protocol-clarification pins its own page and package line counts); 22 earlier checks fail identically on origin/main; 27 were not trialed (listed in scripts/acv1-paths.ts).",
+  "TRC-1 through the Protocol Clarification (#123) are unchanged: #121 stays NOT MET (19 of 20, NC2 NOT MET), the TRC-1 original verdict stays NOT MET, and no overall MET is claimed for prior work."
+]

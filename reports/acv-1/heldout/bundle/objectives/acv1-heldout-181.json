@@ -1,0 +1,266 @@
+{
+  "objectiveId": "acv1-heldout-181",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "c121558d1bbaebd1cf0b9d9c354899f45c74e60537b7605c5b81618bbd26aa2d",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": false,
+        "maxCpuMs": 5000,
+        "preferredTarget": "physical-chip"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-1",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-181",
+      "workload": {
+        "family": "int-matmul",
+        "kind": "leaf",
+        "seed": 166864239,
+        "size": 211
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "correctness-gated-reuse",
+        "arithmeticIntensity": 17.583333333333332,
+        "bytesEstimate": 534252,
+        "context": "int-matmul|L",
+        "family": "int-matmul",
+        "kernelClass": "dense-linear-algebra",
+        "leafId": "acv1-heldout-181/0",
+        "opsEstimate": 9393931,
+        "sizeClass": "L",
+        "transferSource": null
+      }
+    ],
+    "experiments": [
+      {
+        "boundary": "Experiment descriptor prepared only. No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU.",
+        "evidenceClass": "NONE",
+        "executed": false,
+        "leafId": null,
+        "simulation": null,
+        "simulationBitExactVsCpu": null,
+        "simulationHash": null,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip"
+      }
+    ]
+  },
+  "stage3Execution": {
+    "errors": [
+      {
+        "agent": "B",
+        "handledBy": "fallback to cpu",
+        "kind": "target-unavailable",
+        "message": "physical-chip: NOT_ESTABLISHED",
+        "objectiveId": "acv1-heldout-181"
+      }
+    ],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "mm-transpose",
+          "conditionalBaselineMs": null,
+          "context": "int-matmul|L",
+          "frozenPredictionMs": 12.399991422574203,
+          "leafId": "acv1-heldout-181/0",
+          "mode": "exploit",
+          "refinedPredictionMs": 12.399991422574203,
+          "refinementFired": false,
+          "reuse": true,
+          "runArms": [
+            "mm-transpose"
+          ],
+          "transferFrom": null
+        },
+        "deliveredArm": "mm-transpose",
+        "deliveredHash": "80447c015519e2267e87d61a9278b3f9f8785d26f086e37335fcc2fd98b320ff",
+        "deliveredMs": 12.435069000001022,
+        "fallback": null,
+        "family": "int-matmul",
+        "invalidated": [],
+        "leafId": "acv1-heldout-181/0",
+        "probeChecks": [
+          {
+            "arm": "mm-transpose",
+            "equivalent": true,
+            "ms": 0.0028640000000450527
+          }
+        ],
+        "runs": [
+          {
+            "arm": "mm-transpose",
+            "certificateMs": 0.9234660000001895,
+            "certificatePass": true,
+            "ms": 12.435069000001022,
+            "outputHash": "80447c015519e2267e87d61a9278b3f9f8785d26f086e37335fcc2fd98b320ff"
+          }
+        ],
+        "size": 211,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "physical-chip",
+        "verified": true
+      }
+    ],
+    "refusals": [
+      {
+        "code": "NOT_ESTABLISHED",
+        "evidenceClass": "NONE",
+        "message": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip",
+        "timingMs": null
+      }
+    ],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "ec1d049ea6398268"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "ec1d049ea6398268",
+        "traceId": "96bc11cd1102e582"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "96bc11cd1102e582",
+        "traceId": "92028912cbd459c6"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "92028912cbd459c6",
+        "traceId": "008929eff6c931e9"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "008929eff6c931e9",
+        "traceId": "17fc89ac7a85baa7"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "17fc89ac7a85baa7",
+        "traceId": "5b082db4d15804ca"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "5b082db4d15804ca",
+        "traceId": "833765aa9748582d"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "833765aa9748582d",
+        "traceId": "b3652f554b98896b"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "mm-blocked32": 13.988053999999465,
+          "mm-ijk-baseline": 13.123202000000674,
+          "mm-ikj": 13.505828000001202,
+          "mm-transpose": 12.58096100000148
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 13.123202000000674,
+        "deliveredArm": "mm-transpose",
+        "deliveredArmEvaluatorMs": 12.58096100000148,
+        "leafId": "acv1-heldout-181/0",
+        "oracleArm": "mm-transpose",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 13.123202000000674,
+    "engineCostMs": 14.150378999998793,
+    "ledger": {
+      "EXECUTION": 12.435069000001022,
+      "LEARNING": 0,
+      "MEMORY": 0.04881299999942712,
+      "PLANNING_COORDINATION": 0.7401669999981095,
+      "VERIFICATION": 0.9263300000002346
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": -1.0271769999981188,
+    "savingRelative": -0.0782718272566456
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-181-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-181-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-181-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}

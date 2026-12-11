@@ -1,0 +1,279 @@
+{
+  "objectiveId": "acv1-heldout-122",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "69ed400dba4ae967b3af13e0fac24b496508af04a011a5044f8fe65d41fb7b97",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": false,
+        "maxCpuMs": 5000,
+        "preferredTarget": "4d-scp"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-2",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-122",
+      "workload": {
+        "family": "int-gram",
+        "kind": "leaf",
+        "seed": 3196474239,
+        "size": 235
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse",
+      "cross-environment-transfer"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "cross-environment-transfer",
+        "arithmeticIntensity": 29.375,
+        "bytesEstimate": 441800,
+        "context": "int-gram|L",
+        "family": "int-gram",
+        "kernelClass": "dense-linear-algebra",
+        "leafId": "acv1-heldout-122/0",
+        "opsEstimate": 12977875,
+        "sizeClass": "L",
+        "transferSource": "int-matmul"
+      }
+    ],
+    "experiments": [
+      {
+        "boundary": "Experiment descriptor prepared only. 4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU.",
+        "evidenceClass": "NONE",
+        "executed": false,
+        "leafId": null,
+        "simulation": null,
+        "simulationBitExactVsCpu": null,
+        "simulationHash": null,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp"
+      }
+    ]
+  },
+  "stage3Execution": {
+    "errors": [
+      {
+        "agent": "B",
+        "handledBy": "fallback to cpu",
+        "kind": "target-unavailable",
+        "message": "4d-scp: STUB_ONLY",
+        "objectiveId": "acv1-heldout-122"
+      }
+    ],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "gram-transpose",
+          "conditionalBaselineMs": 18.026574159143266,
+          "context": "int-gram|L",
+          "frozenPredictionMs": null,
+          "leafId": "acv1-heldout-122/0",
+          "mode": "transfer-explore",
+          "refinedPredictionMs": null,
+          "refinementFired": false,
+          "reuse": false,
+          "runArms": [
+            "gram-transpose"
+          ],
+          "transferFrom": "int-matmul|L|mm-transpose"
+        },
+        "deliveredArm": "gram-transpose",
+        "deliveredHash": "b87d1e10689eae764fd03577efd3ad69d99327d40d8a506debc51ab01e6b6cdb",
+        "deliveredMs": 17.230565000000297,
+        "fallback": null,
+        "family": "int-gram",
+        "invalidated": [],
+        "leafId": "acv1-heldout-122/0",
+        "probeChecks": [
+          {
+            "arm": "gram-transpose",
+            "equivalent": true,
+            "ms": 0.04718400000001566
+          },
+          {
+            "arm": "gram-naive-baseline",
+            "equivalent": true,
+            "ms": 0.00181399999974019
+          }
+        ],
+        "runs": [
+          {
+            "arm": "gram-transpose",
+            "certificateMs": 1.2660659999996824,
+            "certificatePass": true,
+            "ms": 17.230565000000297,
+            "outputHash": "b87d1e10689eae764fd03577efd3ad69d99327d40d8a506debc51ab01e6b6cdb"
+          },
+          {
+            "arm": "gram-naive-baseline",
+            "certificateMs": 1.2512220000003254,
+            "certificatePass": true,
+            "ms": 18.222345000000132,
+            "outputHash": "b87d1e10689eae764fd03577efd3ad69d99327d40d8a506debc51ab01e6b6cdb"
+          }
+        ],
+        "size": 235,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "4d-scp",
+        "verified": true
+      }
+    ],
+    "refusals": [
+      {
+        "code": "STUB_ONLY",
+        "evidenceClass": "NONE",
+        "message": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp",
+        "timingMs": null
+      }
+    ],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "79c34922bdf0aa5c"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "79c34922bdf0aa5c",
+        "traceId": "66566afd1390e552"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "66566afd1390e552",
+        "traceId": "5d64673e92b8e79a"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "5d64673e92b8e79a",
+        "traceId": "64e607ff9775bbd1"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "64e607ff9775bbd1",
+        "traceId": "374f3bcffb61d0ff"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "374f3bcffb61d0ff",
+        "traceId": "a0116d4a7b757951"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "a0116d4a7b757951",
+        "traceId": "fa64b30eb9e1e15a"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "fa64b30eb9e1e15a",
+        "traceId": "ca24c64b7047814a"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "gram-blocked32": 19.65141100000028,
+          "gram-ikj": 18.927258000000165,
+          "gram-naive-baseline": 18.23646000000008,
+          "gram-transpose": 17.243572999999742
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 18.23646000000008,
+        "deliveredArm": "gram-transpose",
+        "deliveredArmEvaluatorMs": 17.243572999999742,
+        "leafId": "acv1-heldout-122/0",
+        "oracleArm": "gram-transpose",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 18.23646000000008,
+    "engineCostMs": 39.4287019999997,
+    "ledger": {
+      "EXECUTION": 17.230565000000297,
+      "LEARNING": 18.222345000000132,
+      "MEMORY": 0.07820799999990413,
+      "PLANNING_COORDINATION": 1.331297999999606,
+      "VERIFICATION": 2.5662859999997636
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": -21.192241999999624,
+    "savingRelative": -1.1620809082464212
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-122-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-122-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-122-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}
