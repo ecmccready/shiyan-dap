@@ -1,0 +1,156 @@
+/**
+ * ACV-2.1 unit tests (npm run acv21:unit). Correctness only, no economics: every family's strategies agree with the reference
+ * on generated instances; certificates accept reference outputs and reject the unsafe strategies; the transfer decoys are
+ * detectable at probe scale; iterative solvers stop on the verified residual and refuse to report non-convergence as a
+ * result; the ledger, verified memory, contracts, governance, substrate refusals and seed plans behave as declared.
+ * Disclosed: these tests exercise the 4 unseen families' correctness (never their cost or the engine's choices on them).
+ */
+import { performance } from "node:perf_hooks";
+import { sha256Typed } from "../src/lib/aethel-v1/sha256";
+import { ACV2_FAMILIES, ACV2_FAMILY_IDS, armOf, relResidual, SOLVE_MAX_ITER, SOLVE_TOL, type Input, type LeafSpec } from "../src/lib/acv2/families";
+import { CostLedger } from "../src/lib/acv2/ledger";
+import { VerifiedMemory } from "../src/lib/acv2/memory";
+import { Acv21Engine } from "../src/lib/acv21/engine";
+import { CostPredictor } from "../src/lib/aethel-v1/prediction";
+import { ACV2_SUBSTRATE_STATEMENTS, refuseUnavailable, SUBSTRATE_IDS } from "../src/lib/acv2/substrates";
+import { acceptAtWorkbench, governObjective, issueObjectiveContract, serialize, validateObjective } from "../src/lib/acv21/workspace";
+import { buildSequence, familiesOf } from "../src/lib/acv21/fixtures";
+import { CONTROL_SEEDS, DEV_PLAN, DEV_SEEDS, ENGINE_CONFIG_BASE, HELDOUT_PLAN, HELDOUT_SEEDS, SEEN_FAMILIES, SMOKE_PLAN, SMOKE_SEEDS, UNSEEN_FAMILIES } from "../src/lib/acv21/protocol";
+
+let passed = 0, failed = 0;
+function t(name: string, fn: () => boolean): void {
+  let ok = false;
+  try { ok = fn(); } catch (e) { console.log(`  error: ${(e as Error).message}`); ok = false; }
+  if (ok) passed += 1; else failed += 1;
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}`);
+}
+const clock = () => performance.now();
+const ctl = { clock, earlyStop: true };
+const engine = new Acv21Engine(new VerifiedMemory(), new CostLedger(clock), new CostPredictor(), { ...ENGINE_CONFIG_BASE, environment: "unit" });
+
+for (const id of ACV2_FAMILY_IDS) {
+  const f = ACV2_FAMILIES[id];
+  const sizes = [f.snap(f.minSize), f.snap(Math.round((f.minSize + f.maxSize) / 4))];
+  for (const distribution of f.distributions) for (const size of sizes) {
+    const spec: LeafSpec = { family: id, size, seed: 9100 + size, distribution };
+    const input = f.generate(spec);
+    const ref = (armOf(id, f.referenceArm) as NonNullable<ReturnType<typeof armOf>>).run(input, ctl).output;
+    t(`${id}/${distribution}/${size}: reference certified`, () => f.certificate(input, ref, CONTROL_SEEDS[0]));
+    for (const a of f.arms) {
+      if (a.reference) continue;
+      const info = a.run(input, ctl);
+      const accepted = !a.iterative || info.status === "converged";
+      if (!accepted) { t(`${id}/${distribution}/${size}: ${a.id} reports ${info.status} (not delivered)`, () => info.status !== "complete"); continue; }
+      t(`${id}/${distribution}/${size}: ${a.id} ${f.exact ? "bit-exact" : "within tolerance"}`, () => (f.exact ? sha256Typed(info.output) === sha256Typed(ref) : f.equivalent(info.output, ref)) && f.certificate(input, info.output, CONTROL_SEEDS[0]));
+    }
+    const bad = f.unsafeArm.run(input, ctl).output;
+    t(`${id}/${distribution}/${size}: unsafe strategy rejected by certificate and equivalence`, () => !f.equivalent(bad, ref) && !f.certificate(input, bad, CONTROL_SEEDS[0]));
+  }
+  // Decoy detectability at the engine's probe scale for every size the drives can request.
+  t(`${id}: unsafe strategy differs from the reference at probe scale across the size range`, () => {
+    for (const distribution of f.distributions) for (const full of [f.minSize, Math.round((f.minSize + f.maxSize) / 2), f.maxSize]) {
+      const ps = engine.probeSizeFor(f, f.snap(full));
+      for (const seed of [11, 12, 13]) {
+        const pin: Input = f.generate({ family: id, size: ps, seed, distribution });
+        const r = (armOf(id, f.referenceArm) as NonNullable<ReturnType<typeof armOf>>).run(pin, ctl).output;
+        if (f.equivalent(f.unsafeArm.run(pin, ctl).output, r)) return false;
+      }
+    }
+    return true;
+  });
+}
+
+const ls = ACV2_FAMILIES["linear-solve"];
+{
+  const input = ls.generate({ family: "linear-solve", size: 200, seed: 77, distribution: "spd-dd" });
+  if (input.kind !== "linear") throw new Error("linear input expected");
+  for (const id of ["jacobi", "gauss-seidel", "conjugate-gradient"]) {
+    const a = armOf("linear-solve", id) as NonNullable<ReturnType<typeof armOf>>;
+    const early = a.run(input, { clock, earlyStop: true }), full = a.run(input, { clock, earlyStop: false });
+    t(`linear-solve ${id}: early stop at verified residual ≤ 1e-10 with fewer iterations than the budget`, () => early.status === "converged" && relResidual(input.n, input.a, input.b, early.output as Float64Array) <= SOLVE_TOL && (early.iterations ?? SOLVE_MAX_ITER) < SOLVE_MAX_ITER && ls.equivalent(early.output, full.output));
+  }
+  const gen = ls.generate({ family: "linear-solve", size: 200, seed: 78, distribution: "general" });
+  t("linear-solve general system: iterative strategies report non-convergence", () => ["jacobi", "gauss-seidel", "conjugate-gradient"].every((id) => (armOf("linear-solve", id) as NonNullable<ReturnType<typeof armOf>>).run(gen, ctl).status !== "converged"));
+  t("linear-solve descriptor reads the input", () => ls.inspectsInput && ls.descriptor({ family: "linear-solve", size: 200, seed: 77, distribution: "general" }, input) !== ls.descriptor({ family: "linear-solve", size: 200, seed: 78, distribution: "spd-dd" }, gen));
+}
+
+t("ledger: totals equal the sum of category charges", () => {
+  let now = 0; const L = new CostLedger(() => now);
+  const r = L.objective("o1", () => { L.time("EXECUTION", "x", () => { now += 2; }); L.time("VERIFICATION", "v", () => { now += 1; }); now += 0.5; return 1; });
+  const c = L.byCategory("o1");
+  return r.outerMs === 3.5 && L.totalFor("o1") === 3.5 && c.EXECUTION === 2 && c.VERIFICATION === 1 && Math.abs(c.PLANNING_COORDINATION - 0.5) < 1e-12;
+});
+t("verified memory: chain verifies, reload is hash-identical, tampered and corrupt lines are refused", () => {
+  const m = new VerifiedMemory();
+  for (let i = 0; i < 5; i += 1) m.append({ type: "observation", context: "c|S|d", family: "sort", arm: "sort-radix", size: 100 + i, work: 100, measuredMs: 1, msPerWork: 0.01, scale: "full", outputHash: "a".repeat(64), verified: "certificate", environment: "unit", objectiveId: `o${i}` });
+  const text = m.serialize();
+  const back = VerifiedMemory.load(text);
+  const lines = text.split("\n").filter(Boolean);
+  lines[2] = lines[2].replace('"measuredMs":1,', '"measuredMs":0.001,');
+  const bad = VerifiedMemory.load(`${lines.join("\n")}\n{not json\n`);
+  return m.verifyChain() && back.report.accepted === 5 && back.memory.serialize() === text && bad.report.refused.length >= 2;
+});
+t("contracts: one-byte tamper rejected, intact contract accepted", () => {
+  const seq = buildSequence(SMOKE_PLAN);
+  const v = validateObjective(seq[0]);
+  if (!v.ok) return false;
+  const text = serialize(issueObjectiveContract(v.objective));
+  const c = JSON.parse(text) as { objective: { objectiveId: string } }; c.objective.objectiveId += "X";
+  return acceptAtWorkbench(text).ok && !acceptAtWorkbench(JSON.stringify(c)).ok;
+});
+t("governance: every proposal blocked without human sign-off, agent-written approvals rejected", () => { const g = governObjective("unit", 12.5); return g.proposals === 3 && g.allowed === 0 && g.blockedWithoutSignoff === 3 && g.agentApprovalsRejected === 3; });
+t("invalid objectives rejected (unknown family, off-ladder size, external dependency)", () => {
+  const seq = buildSequence(HELDOUT_PLAN);
+  return Object.keys(HELDOUT_PLAN.invalid).map(Number).every((i) => !validateObjective(seq[i]).ok);
+});
+t("substrates: unavailable targets refuse with no timing; six truthful statements", () => {
+  const want: Record<string, string> = { gpu: "NOT_AVAILABLE", tpu: "NOT_AVAILABLE", "4d-scp": "STUB_ONLY", "physical-chip": "NOT_ESTABLISHED" };
+  const okRefusals = Object.entries(want).every(([k, v]) => { const r = refuseUnavailable(k as Parameters<typeof refuseUnavailable>[0]); return r.code === v && r.timingMs === null; });
+  const text = Object.values(ACV2_SUBSTRATE_STATEMENTS).join(" ");
+  return okRefusals && SUBSTRATE_IDS.length === 6 && ["4D-SCP STUB", "needs real board", "LOCKED (0 of 5)", "energy figures are proxies"].every((s) => text.includes(s));
+});
+t("seeds: held-out, development, smoke and control seeds are pairwise disjoint", () => {
+  const all = [HELDOUT_SEEDS, DEV_SEEDS, SMOKE_SEEDS, CONTROL_SEEDS];
+  const flat = all.flat();
+  return new Set(flat).size === flat.length && HELDOUT_SEEDS.length === 240;
+});
+t("unseen families never appear in development, smoke or held-out warm-up objectives", () => {
+  const un = new Set<string>(UNSEEN_FAMILIES);
+  const dev = buildSequence(DEV_PLAN).flatMap((o) => (validateObjective(o).ok ? familiesOf((validateObjective(o) as { ok: true; objective: Parameters<typeof familiesOf>[0] }).objective) : []));
+  const smoke = buildSequence(SMOKE_PLAN).flatMap((o) => (validateObjective(o).ok ? familiesOf((validateObjective(o) as { ok: true; objective: Parameters<typeof familiesOf>[0] }).objective) : []));
+  const warm = buildSequence(HELDOUT_PLAN).slice(0, HELDOUT_PLAN.warmup).flatMap((o) => (validateObjective(o).ok ? familiesOf((validateObjective(o) as { ok: true; objective: Parameters<typeof familiesOf>[0] }).objective) : []));
+  return [...dev, ...smoke, ...warm].every((f) => !un.has(f)) && SEEN_FAMILIES.every((f) => !un.has(f));
+});
+t("held-out sequence is deterministic", () => JSON.stringify(buildSequence(HELDOUT_PLAN)) === JSON.stringify(buildSequence(HELDOUT_PLAN)));
+
+
+// ACV-2.1 mechanisms (strategy competition, adaptive exploration, headroom detection) on synthetic verified memory.
+{
+  const so = ACV2_FAMILIES.sort, [a0, a1] = so.arms.filter((a) => !a.unsafe);
+  const mk = () => new Acv21Engine(new VerifiedMemory(), new CostLedger(clock), new CostPredictor(), { ...ENGINE_CONFIG_BASE, environment: "unit" });
+  const obs = (e: Acv21Engine, ctx: string, arm: string, size: number, ms: number, scale: "full" | "probe") => e.memory.append({ type: "observation", context: ctx, family: "sort", arm, size, work: size, measuredMs: ms, msPerWork: ms / size, scale, outputHash: "0".repeat(64), verified: "certificate", environment: "unit", objectiveId: "unit" });
+  const ctx = "sort|L|unit", spec = { family: "sort" as const, size: 4000, seed: 1, distribution: "unit" };
+  t("competition: an extrapolated challenger resting on one sub-millisecond probe is re-measured (no lock-in)", () => {
+    const e = mk(); for (let i = 0; i < 3; i += 1) obs(e, ctx, a0.id, 4000, 1.0, "full"); obs(e, "sort|S|unit", a1.id, 250, 0.3, "probe");
+    const inc = { arm: a0, predictedMs: 1.0, own: true }, ch = { arm: a1, predictedMs: 1.53, own: false };
+    return e.competitor(ctx, spec, inc, [inc, ch], 1)?.arm.id === a1.id;
+  });
+  t("headroom detection: near-equal well-measured strategies stop exploring", () => {
+    const e = mk(); for (let i = 0; i < 3; i += 1) { obs(e, ctx, a0.id, 4000, 5.0, "full"); obs(e, ctx, a1.id, 4000, 5.1, "full"); }
+    const inc = { arm: a0, predictedMs: 5.0, own: true }, ch = { arm: a1, predictedMs: 5.1, own: true };
+    return e.competitor(ctx, spec, inc, [inc, ch], 10) === null;
+  });
+  t("adaptive exploration: a single full-scale observation 1.2x slower is not worth re-measuring", () => {
+    const e = mk(); for (let i = 0; i < 3; i += 1) obs(e, ctx, a0.id, 4000, 5.0, "full"); obs(e, ctx, a1.id, 4000, 6.0, "full");
+    const inc = { arm: a0, predictedMs: 5.0, own: true }, ch = { arm: a1, predictedMs: 6.0, own: true };
+    return e.competitor(ctx, spec, inc, [inc, ch], 4) === null;
+  });
+  t("scale awareness: evidence from a 4x smaller input widens the confidence bounds", () => {
+    const e = mk(); obs(e, ctx, a1.id, 1000, 2.0, "full"); obs(e, ctx, a1.id, 1000, 2.0, "full");
+    const c = { arm: a1, predictedMs: 8.0, own: true };
+    const wide = e.bounds(ctx, spec, c), near = e.bounds(ctx, { ...spec, size: 1500 }, c);
+    return wide.lcb < near.lcb && wide.ucb > near.ucb;
+  });
+}
+console.log(`acv21 unit tests: ${passed} passed, ${failed} failed`);
+if (failed) process.exitCode = 1;
