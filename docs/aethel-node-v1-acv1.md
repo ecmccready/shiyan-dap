@@ -114,6 +114,45 @@ MET only if all 20 checks PASS; a single FAIL gives NOT MET.
 6. `npm run check:acv1` re-verifies the seal, the absence of implementation drift, the bundle manifest, that the 20 checks
    re-evaluate to the stored verdict, the audits and the exact additive edits.
 
+## Result of the sealed held-out drive: ACV-1 **MET** (20 of 20 PASS)
+
+- Pre-registration SHA-256 `dfd88cdda1ef3954db0ec862027af6ac38d256bc18dd3c42f29845952870135f`, sealed 2026-12-11 05:44:36 PST in seal commit `9dffe12f3fd8d3b9a6a794cb5fe1e05400d9a5b5`.
+- Held-out drive: 192 objectives, run once, 05:44:45–05:45:15 PST, process 1 pid 628119, process 2 pid 628249, verifier pid 628358; results committed in `e43a24ec`. Static verification of that tree: tsc 0, eslint 0 over 62 files, next build exit 0, unit tests 24/24.
+- Quiet box: process groups 131606, 171277, 227863, 300287, 348535, 417782 (each `./fullsuite.sh`) paused with SIGSTOP at 05:44:42 PST and resumed with SIGCONT at 05:45:15 PST.
+
+| Check | Title | Status | Measured |
+| --- | --- | --- | --- |
+| ACV1-O1 | End-to-end 4-agent hand-off | PASS | 189 accepted objectives, 1512 hops, 1512 unique trace IDs, hop order exact |
+| ACV1-O2 | Workspace A ⇄ Workbench B lossless contract | PASS | 189/189 lossless round trips with result verified at Workspace A and one-byte tamper rejected |
+| ACV1-O3 | Human-approval gate | PASS | 567/567 governed proposals blocked without human sign-off and against agent-authored approval; 0 authorized |
+| ACV1-O4 | Deterministic failure and fallback | PASS | invalid rejected 3/3; crashes recovered 2/2; unavailable targets fell back 4/4; memory chain intact in both processes; 237/237 delivered outputs verified |
+| ACV1-D1 | Reproducible CPU dispatch | PASS | 237 delivered outputs; evaluator repeats bit-exact: true; independent re-execution: 237 re-executed, equal to current approach: true |
+| ACV1-D2 | Virtual Silicon simulation tagged as research | PASS | 7 Virtual Silicon simulations, bit-exact vs CPU: true, re-simulated deterministic: 7/7 true, tagged SOFTWARE_SIMULATION_RESEARCH |
+| ACV1-D3 | Non-established targets refuse and fall back | PASS | gpu NOT_AVAILABLE ok; tpu NOT_AVAILABLE ok; 4d-scp STUB_ONLY ok; physical-chip NOT_ESTABLISHED ok; fabricated timings or executions: 0 |
+| ACV1-D4 | Composition and transfer through one engine | PASS | 32 composite objectives (16 depth 2), 35 unseen-family leaves, 6 transfer decisions over 2 families, all verified: true |
+| ACV1-M1 | Persistence across a process restart | PASS | pid 628119 → 628249; 165 entries reloaded with hashes identical to process 1: true; 80 verified reuse decisions in process 2 on contexts learned in process 1 (re-probed) |
+| ACV1-M2 | Correctness-gated reuse rejects poisoned entries | PASS | 3/3 poisoned reuse entries selected, rejected by the correctness gate, fallen back to the verified baseline, invalidated and never selected again |
+| ACV1-M3 | Evidence-gated prediction refinement | PASS | 211 predictions, refinement fired 35; mean |log error| refined 0.1328 vs frozen 0.1433 (median 0.0525 vs 0.0530); non-firing exact: true |
+| ACV1-M4 | Tamper and schema detection | PASS | 4 refused (line 5 content-hash-mismatch; line 17 content-hash-mismatch; line 167 schema-mismatch; line 168 unparseable); tampered content loaded: 0 |
+| ACV1-E1 | Full-cost ledger | PASS | ledger 1920.353 ms = Σ outer + session charges for all 192 objectives; LEARNING 369.143, PLANNING_COORDINATION 154.922, EXECUTION 1243.151, VERIFICATION 131.548, MEMORY 21.588 ms; uncharged 0 |
+| ACV1-E2 | Positive measured gain above the 5% margin | PASS | current 2882.973 ms vs engine 1920.353 ms, ΔC 962.621 ms (33.4%); mean saving per objective 5.014 ms, 95% CI [2.942, 7.214]; relative CI [21.8%, 43.0%] |
+| ACV1-E3 | Sustained break-even | PASS | break-even at objective 16 of 192, sustained to the end |
+| ACV1-E4 | Worst-case regret within 10% | PASS | worst-case family regret 3.34% (modp-convolution 3.34% over 73; int-sort 1.78% over 59; int-matmul 0.22% over 62; modp-poly-square 2.33% over 19; int-gram 0.10% over 16); fault-injected leaves reported separately: modp-convolution 26.5% over 3; int-sort 950.4% over 3; int-matmul 0.8% over 2 |
+| ACV1-H1 | Reproducible evidence bundles | PASS | 197 bundle files hashed, 2261 independent checks, 0 mismatches (verifier pid 628358) |
+| ACV1-H2 | Hardware-boundary audit | PASS | 38 files scanned; labels 4D-SCP STUB:yes, LOCKED (0 of 5):yes, energy figures are proxies:yes, needs real board:yes; forbidden 0; unsupported hardware claims 0; fabricated timings 0 |
+| ACV1-H3 | Historical results unchanged | PASS | protected files changed since 6a9b1935: 0; #121 carried verdict NOT MET (19 of 20, NC2 NOT MET); protocol clarification hash recomputes: true; TRC-1 original NOT MET |
+| ACV1-H4 | Clean production build | PASS | tsc 0 errors; eslint 0 errors over 62 files; next build exit 0; unit tests 24/24 (tree e43a24ec) |
+
+### Economics (full cost, measured CPU ms on one machine)
+
+Current approach 2882.973 ms vs Aethel Node 1920.353 ms; ΔC 962.621 ms (33.4%). Mean saving per objective 5.014 ms,
+95% paired bootstrap CI [2.942, 7.214] ms (10,000 resamples, seed 41008004); relative CI [21.8%, 43.0%]. Ledger:
+EXECUTION 1243.151, LEARNING 369.143, PLANNING_COORDINATION 154.922, VERIFICATION 131.548, MEMORY 21.588 ms; nothing
+uncharged. Break-even at objective 16, sustained. Worst-case family regret 3.34% (bound 10%). These are engineering
+measurements, not a customer savings claim.
+
+Disclosures are in `reports/acv-1/disclosures.json` and on the page.
+
 ## Development disclosures (before the seal)
 
 - debug runs (smoke seeds only, repeated between about 04:30 and 04:38 PST; the held-out mode refuses to run without the seal): wiring runs; fixed the sort context to include the declared distribution,
