@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 151,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-151",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "poly-sq",
+        "kind": "leaf",
+        "seed": 51007159,
+        "size": 591
+      }
+    },
+    "objectiveId": "heldout-151",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "poly-sq|S|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "poly-sq",
+      "leafId": "heldout-151/0",
+      "mode": "exploit",
+      "size": 591,
+      "transfer": {
+        "detail": "evidence for square-karatsuba32 reloaded from a previous process (cpu-node-v24.22.3-pid698735-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "square-karatsuba32",
+      "deliveredArm": "square-karatsuba32",
+      "deliveredMs": 3.502875000000131,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-151/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "square-karatsuba32",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "952c5a03f4459058d03a662a98f504483cdcd1eb33217b0e13a5dd569989c9b0",
+      "invalidated": [],
+      "leafId": "heldout-151/0",
+      "nonConverged": [],
+      "referenceHash": "952c5a03f4459058d03a662a98f504483cdcd1eb33217b0e13a5dd569989c9b0",
+      "repeatHashes": [
+        "952c5a03f4459058d03a662a98f504483cdcd1eb33217b0e13a5dd569989c9b0",
+        "952c5a03f4459058d03a662a98f504483cdcd1eb33217b0e13a5dd569989c9b0",
+        "952c5a03f4459058d03a662a98f504483cdcd1eb33217b0e13a5dd569989c9b0"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "square-karatsuba32": [
+          3.5219730000007985,
+          3.4864989999996396,
+          3.5029240000003483
+        ],
+        "square-karatsuba64": [
+          3.599409999999807,
+          3.7038579999998547,
+          3.658175999999912
+        ],
+        "square-schoolbook-baseline": [
+          3.636159000000589,
+          3.7276819999997315,
+          3.7299540000003617
+        ]
+      }
+    ],
+    "baselineMs": 3.7276819999997315,
+    "engineCostMs": 4.0924099999992904,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.004702000000179396,
+      "EXECUTION": 3.502875000000131,
+      "LEARNING": 0.035067000000708504,
+      "MEMORY": 0.0586780000003273,
+      "PLANNING_COORDINATION": 0.3892599999971935,
+      "VERIFICATION": 0.10182800000075076
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        3.636159000000589,
+        3.7276819999997315,
+        3.7299540000003617
+      ]
+    ],
+    "savingMs": -0.36472799999955896
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "acv1Passed": 20,
+  "acv1PreregOk": true,
+  "acv1Verdict": "MET",
+  "baseCommit": "f4a58a74bfe10f2d2d83b9d3565c4f3eccdf385d",
+  "protectedTouched": [],
+  "protocolClarificationHashOk": true,
+  "trc1OriginalVerdict": "NOT MET",
+  "trc1iCarried": "19 of 20",
+  "trc1iVerdict": "NOT MET"
+}

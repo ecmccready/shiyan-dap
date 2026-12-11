@@ -1,0 +1,142 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 62,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-062",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "nearly-sorted",
+        "family": "sort",
+        "kind": "leaf",
+        "seed": 51007064,
+        "size": 226570
+      }
+    },
+    "objectiveId": "heldout-062",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|L|nearly-sorted",
+      "contextConverged": false,
+      "descriptor": "nearly-sorted",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-062/0",
+      "mode": "exploit",
+      "size": 226570,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-radix",
+      "deliveredArm": "sort-radix",
+      "deliveredMs": 3.033590000000004,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": {
+        "from": "sort-typed-unsafe",
+        "reason": "reuse gate failed: output differs from the reference",
+        "to": "next verified strategy"
+      },
+      "iterations": null,
+      "leafId": "heldout-062/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "sort-typed-unsafe",
+        "equivalent": false
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "70acaf2636cb5888aa1979e95e1ac03453f8334d404c758062982c225427fc9b",
+      "invalidated": [
+        "sort-typed-unsafe"
+      ],
+      "leafId": "heldout-062/0",
+      "nonConverged": [],
+      "referenceHash": "70acaf2636cb5888aa1979e95e1ac03453f8334d404c758062982c225427fc9b",
+      "repeatHashes": [
+        "70acaf2636cb5888aa1979e95e1ac03453f8334d404c758062982c225427fc9b",
+        "70acaf2636cb5888aa1979e95e1ac03453f8334d404c758062982c225427fc9b",
+        "70acaf2636cb5888aa1979e95e1ac03453f8334d404c758062982c225427fc9b"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          21.636546000000635,
+          22.306926000000203,
+          21.870616000000155
+        ],
+        "sort-radix": [
+          2.950437999999849,
+          3.268590000000586,
+          4.000826000000416
+        ],
+        "sort-typed": [
+          3.5235810000003767,
+          3.465711000000738,
+          3.3809049999999843
+        ]
+      }
+    ],
+    "baselineMs": 21.870616000000155,
+    "engineCostMs": 6.026456999999937,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.005286000000523927,
+      "EXECUTION": 3.033590000000004,
+      "LEARNING": 0.21464300000025105,
+      "MEMORY": 0.08057500000086293,
+      "PLANNING_COORDINATION": 0.5131859999983135,
+      "VERIFICATION": 2.1791769999999815
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        21.636546000000635,
+        22.306926000000203,
+        21.870616000000155
+      ]
+    ],
+    "savingMs": 15.844159000000218
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

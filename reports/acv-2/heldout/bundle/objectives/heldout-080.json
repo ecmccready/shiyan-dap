@@ -1,0 +1,158 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 80,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-080",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "dna",
+        "family": "pattern-match",
+        "kind": "leaf",
+        "seed": 51007082,
+        "size": 193347
+      }
+    },
+    "objectiveId": "heldout-080",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|dna",
+      "contextConverged": false,
+      "descriptor": "dna",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-080/0",
+      "mode": "cold-probe",
+      "size": 193347,
+      "transfer": {
+        "detail": "lowest declared work won in 9 of 9 contexts of other families; probing 3 of 3 strategies",
+        "kind": "cross-family-trait-prior"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.3540979999997944,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-080/0",
+      "probeSize": 12085,
+      "probes": [
+        {
+          "accepted": true,
+          "arm": "naive-scan-reference",
+          "equivalent": true,
+          "ms": 0.08617899999990186,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "kmp",
+          "equivalent": true,
+          "ms": 0.08845800000017334,
+          "status": "complete"
+        },
+        {
+          "accepted": true,
+          "arm": "boyer-moore-horspool",
+          "equivalent": true,
+          "ms": 0.029398000000583124,
+          "status": "complete"
+        }
+      ],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "cfb8a7f693f7b2577bc272931101e984351554338e6021a4ff07a10ac7d3aa56",
+      "invalidated": [],
+      "leafId": "heldout-080/0",
+      "nonConverged": [],
+      "referenceHash": "cfb8a7f693f7b2577bc272931101e984351554338e6021a4ff07a10ac7d3aa56",
+      "repeatHashes": [
+        "cfb8a7f693f7b2577bc272931101e984351554338e6021a4ff07a10ac7d3aa56",
+        "cfb8a7f693f7b2577bc272931101e984351554338e6021a4ff07a10ac7d3aa56",
+        "cfb8a7f693f7b2577bc272931101e984351554338e6021a4ff07a10ac7d3aa56"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          0.3477049999983137,
+          0.3572700000004261,
+          0.34357900000031805
+        ],
+        "kmp": [
+          1.3036640000009356,
+          1.3109949999998207,
+          1.3068100000000413
+        ],
+        "naive-scan-reference": [
+          1.2621020000005956,
+          1.2317279999988386,
+          1.2593159999996715
+        ]
+      }
+    ],
+    "baselineMs": 1.2593159999996715,
+    "engineCostMs": 1.6805110000004788,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0,
+      "EXECUTION": 0.3540979999997944,
+      "LEARNING": 0.32554500000151165,
+      "MEMORY": 0.0896439999978611,
+      "PLANNING_COORDINATION": 0.8659540000007837,
+      "VERIFICATION": 0.045270000000527943
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.2621020000005956,
+        1.2317279999988386,
+        1.2593159999996715
+      ]
+    ],
+    "savingMs": -0.42119500000080734
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

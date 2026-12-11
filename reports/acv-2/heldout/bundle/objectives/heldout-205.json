@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 205,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "physical-chip"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-205",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 51007214,
+        "size": 512
+      }
+    },
+    "objectiveId": "heldout-205",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|S|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-205/0",
+      "mode": "exploit",
+      "size": 512,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-recursive",
+      "deliveredArm": "fft-radix2-recursive",
+      "deliveredMs": 0.2578480000011041,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-205/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_ESTABLISHED",
+        "evidenceClass": "NONE",
+        "message": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "physical-chip",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "43dbcba5014734251cff4e7f8f6cda2142814bc8f74da5835323fe1e660086c9",
+      "invalidated": [],
+      "leafId": "heldout-205/0",
+      "nonConverged": [],
+      "referenceHash": "43dbcba5014734251cff4e7f8f6cda2142814bc8f74da5835323fe1e660086c9",
+      "repeatHashes": [
+        "43dbcba5014734251cff4e7f8f6cda2142814bc8f74da5835323fe1e660086c9",
+        "43dbcba5014734251cff4e7f8f6cda2142814bc8f74da5835323fe1e660086c9",
+        "43dbcba5014734251cff4e7f8f6cda2142814bc8f74da5835323fe1e660086c9"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          5.166009000000486,
+          5.129725999999209,
+          5.129247999999279
+        ],
+        "fft-radix2-iterative": [
+          0.09082799999850977,
+          0.07135500000003958,
+          0.058860000001004664
+        ],
+        "fft-radix2-recursive": [
+          0.2346639999996114,
+          0.2260949999999866,
+          0.21980699999949138
+        ]
+      }
+    ],
+    "baselineMs": 5.129725999999209,
+    "engineCostMs": 0.7101939999993192,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.00802800000019488,
+      "EXECUTION": 0.2578480000011041,
+      "LEARNING": 0,
+      "MEMORY": 0.03390100000069651,
+      "PLANNING_COORDINATION": 0.3716419999982463,
+      "VERIFICATION": 0.03877499999907741
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        5.166009000000486,
+        5.129725999999209,
+        5.129247999999279
+      ]
+    ],
+    "savingMs": 4.41953199999989
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
