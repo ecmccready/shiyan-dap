@@ -23,6 +23,7 @@ import { D_VIEW_PATH, dViewFile, dViewInputs } from "./trc1-acvr2d-view";
 import { TRC1D_EDITED_FILES, TRC1D_FIXTURES, TRC1D_GUARD_EDITS, TRC1D_PATHS } from "../trc1d-amendment-paths";
 import { TRC1E_EDITED_FILES, TRC1E_GUARD_EDITS, TRC1E_PATHS } from "../trc1e-amendment-paths"; // TRC-1 + ACVR-2 Amendment E guard
 import { TRC1F_EDITED_FILES, TRC1F_GUARD_EDITS, TRC1F_PATHS } from "../trc1f-amendment-paths"; // TRC-1 + ACVR-2 Amendment F guard
+import { TRC1G_EDITED_FILES, TRC1G_GUARD_EDITS, TRC1G_PATHS } from "../trc1g-amendment-paths"; // TRC-1 + ACVR-2 Amendment G guard
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -64,6 +65,7 @@ const changed = git("diff", "--name-only", BASE_COMMIT_D, "--").split("\n").filt
 const allowed = new Set([...TRC1D_PATHS, ...TRC1D_EDITED_FILES, ...TRC1D_GUARD_EDITS]);
 for (const rel of [...TRC1E_PATHS, ...TRC1E_EDITED_FILES, ...TRC1E_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment E files are checked by check:trc1-acvr2e
 for (const rel of [...TRC1F_PATHS, ...TRC1F_EDITED_FILES, ...TRC1F_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment F files are checked by check:trc1-acvr2f
+for (const rel of [...TRC1G_PATHS, ...TRC1G_EDITED_FILES, ...TRC1G_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment G files are checked by check:trc1-acvr2g
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment D's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1D_FIXTURES.includes(rel)));
