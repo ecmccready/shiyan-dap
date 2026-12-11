@@ -20,6 +20,7 @@ import { SMOKE_DISCLOSURE_C } from "../../src/lib/capability/engine/trc1c/smoke-
 import { evaluateC, type EnterpriseRawC, type EvaluationC } from "../../src/lib/capability/engine/trc1c/workspace/gates-c";
 import { C_VIEW_PATH, cViewFile, cViewInputs } from "../trc1c-post/trc1-acvr2c-view";
 import { TRC1C_EDITED_FILES, TRC1C_FIXTURES, TRC1C_GUARD_EDITS, TRC1C_PATHS } from "../trc1c-amendment-paths";
+import { TRC1D_EDITED_FILES, TRC1D_GUARD_EDITS, TRC1D_PATHS } from "../trc1d-amendment-paths"; // TRC-1 + ACVR-2 Amendment D guard
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -57,6 +58,7 @@ const o = (JSON.parse(read("fixtures/capability/trc1-acvr1.json")) as { evaluati
 check("TRC-1's original result is intact: NOT MET, ΔC -0.007522", o.verdict === "NOT MET" && o.primary.dC !== null && o.primary.dC.toFixed(6) === "-0.007522");
 const changed = git("diff", "--name-only", BASE_COMMIT_C, "--").split("\n").filter(Boolean).filter((rel) => rel !== "tsconfig.tsbuildinfo");
 const allowed = new Set([...TRC1C_PATHS, ...TRC1C_EDITED_FILES, ...TRC1C_GUARD_EDITS]);
+for (const rel of [...TRC1D_PATHS, ...TRC1D_EDITED_FILES, ...TRC1D_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment D files are checked by check:trc1-acvr2d
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment C's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1C_FIXTURES.includes(rel)));

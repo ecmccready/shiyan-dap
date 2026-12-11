@@ -1,2 +1,7 @@
 /** Pre-seal smoke disclosure for Amendment D (written after the last smoke, before the seal; sealed with the preregistration). */
-export const SMOKE_DISCLOSURE_D = "PENDING";
+export const SMOKE_DISCLOSURE_D =
+  "One pre-seal smoke on the smoke streams only (seed block 3273, 18 workloads including 4 POWER S3 workloads in P5; enterprise track on the two committed unit-journal-p1.jsonl files, 8 packets), started by hand on a quiet box, exit 0. " +
+  "Before it, at 21:11:00 PST on 2026-12-10, two foreign check suites were paused with SIGSTOP (#114's fullsuite.sh process group 64230 and #115's fullsuite.sh process group 107994; load average then 1.23) and resumed with SIGCONT at 21:11:17 PST right after the smoke; both are paused again for the sealed drive and resumed right after it. No waiter of this run was alive. " +
+  "smoke-1: 21:11:03-21:11:17 PST at commit 0978f682. Mechanics worked: every run correct, D1 ran one minor collection before every arm (48 in P5 = 4 workloads x 12 arms), D3 history carried across all three restarts, P3 reproduction of S1 + S2, policy probes 6 of 6, enterprise outputs identical across arms with 6 of 6 tamper probes refused and PE3 reproduced, DP1 computed over the merged S1 + S2 + S3 sequence (18 smoke workloads). " +
+  "Gates that cannot pass on a smoke by construction stayed NOT MET (A2 and NC2 need 88 workloads; EW2 needs at least 10 packets; N2 per-record load on small journals). " +
+  "No gate, threshold, margin, stream, seed, ordering, restart, learning-charge or refinement rule was changed after the smoke. Smoke numbers are not evidence.";
