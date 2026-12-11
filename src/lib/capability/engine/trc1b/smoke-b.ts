@@ -1,2 +1,9 @@
 /** Pre-seal smoke disclosure for Amendment B (written after the last smoke, before the seal; sealed with the preregistration). */
-export const SMOKE_DISCLOSURE_B = "PENDING";
+export const SMOKE_DISCLOSURE_B =
+  "Two pre-seal smokes, both on the smoke streams only (seed block 3259, 14 workloads, never the 3253-3258 run seeds), both started by hand on a quiet box, both exit 0. " +
+  "Before them, at 18:26:52 PST on 2026-12-10, a foreign check suite (another run's runrest.sh tree for #113) was paused with SIGSTOP on the owner's priority instruction, and the smoke waiter (smoke-when-quiet.sh, pid 28626) was killed and confirmed dead; foreign CPU measured about 1% busy (99.0% idle) at 18:27:15 PST. " +
+  "smoke-1: 18:27:19-18:27:31 PST at commit d5bedbb8. Mechanics worked (M1 probes 5 of 5, deferred first-admission checks in P2b and P4, P3 reproduction 0 mismatches of 168). " +
+  "Engineering change after smoke-1 (not from held-out data): a microbenchmark of the deferred loader on #113's committed final unit journal (14378 records, 18:32-18:33 PST) measured about 4.0 us per record against about 5.3 us for #113's loader on the same file, so building one frozen record object per journal entry dominated. " +
+  "M1 was refined to keep loaded records as journal tuples until first requested (materialized at that point, inside the primary's measured cost; a snapshot view builds its own copy so the base store is never changed by another arm). The same microbenchmark then measured about 1.5-1.7 us per record (18:34 PST). Commit cb3c7b0c; TDD 31 to 33 checks, all passing. " +
+  "smoke-2: 18:35:14-18:35:25 PST at commit cb3c7b0c, exit 0, same mechanics results. On the 53-record smoke journals the per-record load stays above #113's figure because fixed start-up cost dominates; this was not tuned. " +
+  "No gate, threshold, margin, stream, seed, ordering, restart or learning-charge rule was changed after either smoke. Smoke numbers are not evidence.";
