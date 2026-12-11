@@ -1,0 +1,149 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 65,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-065",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "general",
+        "family": "linear-solve",
+        "kind": "leaf",
+        "seed": 56007065,
+        "size": 270
+      }
+    },
+    "objectiveId": "heldout-065",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "linear-solve|M|non-dominant-nonsymmetric",
+      "contextConverged": false,
+      "descriptor": "non-dominant-nonsymmetric",
+      "domain": "numerical",
+      "family": "linear-solve",
+      "leafId": "heldout-065/0",
+      "mode": "exploit",
+      "size": 270,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "direct-lu-reference",
+      "deliveredArm": "direct-lu-reference",
+      "deliveredMs": 8.653571999999258,
+      "deliveredStatus": "complete",
+      "excluded": [
+        {
+          "arm": "gauss-seidel",
+          "reason": "did not converge at calibration scale (diverged)"
+        }
+      ],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-065/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ec446af46b42497ed256df15ff2d3be85f980aea5a484cc229a4f0764863609d",
+      "invalidated": [],
+      "leafId": "heldout-065/0",
+      "nonConverged": [
+        {
+          "arm": "gauss-seidel",
+          "scale": "probe",
+          "status": "diverged"
+        }
+      ],
+      "referenceHash": "ec446af46b42497ed256df15ff2d3be85f980aea5a484cc229a4f0764863609d",
+      "repeatHashes": [
+        "ec446af46b42497ed256df15ff2d3be85f980aea5a484cc229a4f0764863609d",
+        "ec446af46b42497ed256df15ff2d3be85f980aea5a484cc229a4f0764863609d",
+        "ec446af46b42497ed256df15ff2d3be85f980aea5a484cc229a4f0764863609d"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conjugate-gradient": [
+          9.77097700000013,
+          9.758225999999922,
+          9.759253000000172
+        ],
+        "direct-lu-reference": [
+          8.66283199999998,
+          8.549261000000115,
+          8.729788000000553
+        ],
+        "gauss-seidel": [
+          9.213619000000108,
+          9.212605999999141,
+          9.212819999998828
+        ],
+        "jacobi": [
+          9.697693000000072,
+          9.760250999999698,
+          9.687577999999121
+        ]
+      }
+    ],
+    "baselineMs": 8.66283199999998,
+    "engineCostMs": 9.913730000000214,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.2885260000020935,
+      "EXECUTION": 8.653571999999258,
+      "LEARNING": 0.3074849999993603,
+      "MEMORY": 0.04935999999906926,
+      "PLANNING_COORDINATION": 0.5745440000009694,
+      "VERIFICATION": 0.04024299999946379
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        8.66283199999998,
+        8.549261000000115,
+        8.729788000000553
+      ]
+    ],
+    "savingMs": -1.2508980000002339
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

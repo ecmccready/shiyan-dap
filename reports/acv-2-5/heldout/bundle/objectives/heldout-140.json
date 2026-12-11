@@ -1,0 +1,144 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 140,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "4d-scp"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-140",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "grid",
+        "family": "graph-sp",
+        "kind": "leaf",
+        "seed": 56007141,
+        "size": 4225
+      }
+    },
+    "objectiveId": "heldout-140",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "graph-sp|L|grid",
+      "contextConverged": false,
+      "descriptor": "grid",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-140/0",
+      "mode": "exploit",
+      "size": 4225,
+      "transfer": {
+        "detail": "evidence for dijkstra-binary-heap reloaded from a previous process (cpu-node-v24.22.3-pid891717-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "dijkstra-binary-heap",
+      "deliveredArm": "dijkstra-binary-heap",
+      "deliveredMs": 0.7478070000001935,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-140/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "STUB_ONLY",
+        "evidenceClass": "NONE",
+        "message": "4D-SCP STUB: the RTL research prototype is not executed by this build. Power: needs real board. Acquisition gate LOCKED (0 of 5). Requests return STUB_ONLY with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "STUB_ONLY",
+        "substrate": "4d-scp",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "4d-scp",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "a8afdd83d4a9464eff7b9dce6ffbd56af5e580fcd4d2fb5efe6b2594f2de9941",
+      "invalidated": [],
+      "leafId": "heldout-140/0",
+      "nonConverged": [],
+      "referenceHash": "a8afdd83d4a9464eff7b9dce6ffbd56af5e580fcd4d2fb5efe6b2594f2de9941",
+      "repeatHashes": [
+        "a8afdd83d4a9464eff7b9dce6ffbd56af5e580fcd4d2fb5efe6b2594f2de9941",
+        "a8afdd83d4a9464eff7b9dce6ffbd56af5e580fcd4d2fb5efe6b2594f2de9941",
+        "a8afdd83d4a9464eff7b9dce6ffbd56af5e580fcd4d2fb5efe6b2594f2de9941"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "bellman-ford-reference": [
+          2.090827999999874,
+          2.0618460000000596,
+          2.0028830000001108
+        ],
+        "dijkstra-array": [
+          19.699495999999726,
+          20.454667999999856,
+          21.8805940000002
+        ],
+        "dijkstra-binary-heap": [
+          0.7299700000003213,
+          0.7191170000000966,
+          0.7022130000000288
+        ]
+      }
+    ],
+    "baselineMs": 2.0618460000000596,
+    "engineCostMs": 1.7627189999998336,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.02968700000019453,
+      "EXECUTION": 0.7478070000001935,
+      "LEARNING": 0,
+      "MEMORY": 0.03892499999983556,
+      "PLANNING_COORDINATION": 0.8195849999992788,
+      "VERIFICATION": 0.1267150000003312
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.090827999999874,
+        2.0618460000000596,
+        2.0028830000001108
+      ]
+    ],
+    "savingMs": 0.29912700000022596
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

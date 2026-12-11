@@ -1,0 +1,137 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 210,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-210",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "poly-sq",
+        "kind": "leaf",
+        "seed": 56007211,
+        "size": 595
+      }
+    },
+    "objectiveId": "heldout-210",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "poly-sq|S|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "poly-sq",
+      "leafId": "heldout-210/0",
+      "mode": "exploit",
+      "size": 595,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "square-schoolbook-baseline",
+      "deliveredArm": "square-schoolbook-baseline",
+      "deliveredMs": 3.80023699999947,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-210/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "square-schoolbook-baseline",
+        "ms": 3.80023699999947
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "4b9606a29414cf57a1cd9e0cc4318d367cf20be4082b84071a90754d8dc1af8c",
+      "invalidated": [],
+      "leafId": "heldout-210/0",
+      "nonConverged": [],
+      "referenceHash": "4b9606a29414cf57a1cd9e0cc4318d367cf20be4082b84071a90754d8dc1af8c",
+      "repeatHashes": [
+        "4b9606a29414cf57a1cd9e0cc4318d367cf20be4082b84071a90754d8dc1af8c",
+        "4b9606a29414cf57a1cd9e0cc4318d367cf20be4082b84071a90754d8dc1af8c",
+        "4b9606a29414cf57a1cd9e0cc4318d367cf20be4082b84071a90754d8dc1af8c"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "square-karatsuba32": [
+          3.6408360000004905,
+          3.5727200000001176,
+          3.511238000000958
+        ],
+        "square-karatsuba64": [
+          3.6784999999999854,
+          3.665871999999581,
+          3.6839710000003834
+        ],
+        "square-schoolbook-baseline": [
+          3.794781000000512,
+          3.7566679999999906,
+          3.7945610000006127
+        ]
+      }
+    ],
+    "baselineMs": 3.7945610000006127,
+    "engineCostMs": 4.455376000001706,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.07468899999912537,
+      "EXECUTION": 3.80023699999947,
+      "LEARNING": 0.03449200000068231,
+      "MEMORY": 0.055296000002272194,
+      "PLANNING_COORDINATION": 0.39468200000010256,
+      "VERIFICATION": 0.09598000000005413
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        3.794781000000512,
+        3.7566679999999906,
+        3.7945610000006127
+      ]
+    ],
+    "savingMs": -0.6608150000010937
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

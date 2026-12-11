@@ -1,0 +1,214 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 97,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-097",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "uniform",
+            "family": "sort",
+            "kind": "leaf",
+            "seed": 2694608545,
+            "size": 96000
+          },
+          {
+            "distribution": "grid",
+            "family": "graph-sp",
+            "kind": "leaf",
+            "seed": 3900872688,
+            "size": 4489
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline sort + graph-sp"
+      }
+    },
+    "objectiveId": "heldout-097",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "sort|M|uniform",
+      "contextConverged": false,
+      "descriptor": "uniform",
+      "domain": "ordering",
+      "family": "sort",
+      "leafId": "heldout-097/0",
+      "mode": "exploit",
+      "size": 96000,
+      "transfer": null
+    },
+    {
+      "context": "graph-sp|L|grid",
+      "contextConverged": false,
+      "descriptor": "grid",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-097/1",
+      "mode": "family-transfer",
+      "size": 4489,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (2 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "sort-radix",
+      "deliveredArm": "sort-radix",
+      "deliveredMs": 1.2581669999999576,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "dijkstra-binary-heap",
+      "deliveredArm": "dijkstra-binary-heap",
+      "deliveredMs": 0.7881820000002335,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-097/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ac262827a5801633fe8536fff7fe5f9a17e2e808a15f3ee3dc2f38ccafddcbd3",
+      "invalidated": [],
+      "leafId": "heldout-097/0",
+      "nonConverged": [],
+      "referenceHash": "ac262827a5801633fe8536fff7fe5f9a17e2e808a15f3ee3dc2f38ccafddcbd3",
+      "repeatHashes": [
+        "ac262827a5801633fe8536fff7fe5f9a17e2e808a15f3ee3dc2f38ccafddcbd3",
+        "ac262827a5801633fe8536fff7fe5f9a17e2e808a15f3ee3dc2f38ccafddcbd3",
+        "ac262827a5801633fe8536fff7fe5f9a17e2e808a15f3ee3dc2f38ccafddcbd3"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "979f0010c02a3c7b05e1c2ef14bcc5ad2cc5d8157dcce8fced36f41616ab0fc2",
+      "invalidated": [],
+      "leafId": "heldout-097/1",
+      "nonConverged": [],
+      "referenceHash": "979f0010c02a3c7b05e1c2ef14bcc5ad2cc5d8157dcce8fced36f41616ab0fc2",
+      "repeatHashes": [
+        "979f0010c02a3c7b05e1c2ef14bcc5ad2cc5d8157dcce8fced36f41616ab0fc2",
+        "979f0010c02a3c7b05e1c2ef14bcc5ad2cc5d8157dcce8fced36f41616ab0fc2",
+        "979f0010c02a3c7b05e1c2ef14bcc5ad2cc5d8157dcce8fced36f41616ab0fc2"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "sort-comparator-baseline": [
+          29.80632499999956,
+          30.85748599999897,
+          32.247277000000395
+        ],
+        "sort-radix": [
+          1.2397519999994984,
+          1.249510999999984,
+          1.2606649999997899
+        ],
+        "sort-typed": [
+          5.7648690000005445,
+          5.776474000000235,
+          5.636673999999402
+        ]
+      },
+      {
+        "bellman-ford-reference": [
+          2.9853220000004512,
+          3.0367500000011205,
+          2.935429999999542
+        ],
+        "dijkstra-array": [
+          22.96739300000081,
+          22.3794969999999,
+          22.280479000000923
+        ],
+        "dijkstra-binary-heap": [
+          0.8271740000000136,
+          0.7809399999987363,
+          0.7725460000001476
+        ]
+      }
+    ],
+    "baselineMs": 33.84280799999942,
+    "engineCostMs": 3.8765459999995073,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.056846999998015235,
+      "EXECUTION": 2.046349000000191,
+      "LEARNING": 0,
+      "MEMORY": 0.08663799999885669,
+      "PLANNING_COORDINATION": 0.5826860000033776,
+      "VERIFICATION": 1.1040259999990667
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        29.80632499999956,
+        30.85748599999897,
+        32.247277000000395
+      ],
+      [
+        2.9853220000004512,
+        3.0367500000011205,
+        2.935429999999542
+      ]
+    ],
+    "savingMs": 29.966261999999915
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

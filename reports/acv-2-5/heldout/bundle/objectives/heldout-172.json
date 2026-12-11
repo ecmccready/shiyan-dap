@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 172,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-172",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "default",
+            "family": "matmul",
+            "kind": "leaf",
+            "seed": 4112207277,
+            "size": 114
+          },
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 567899440,
+            "size": 1729
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline matmul + spmv"
+      }
+    },
+    "objectiveId": "heldout-172",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-172/0",
+      "mode": "exploit",
+      "size": 114,
+      "transfer": null
+    },
+    {
+      "context": "spmv|L|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-172/1",
+      "mode": "exploit",
+      "size": 1729,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-transpose",
+      "deliveredArm": "mm-transpose",
+      "deliveredMs": 2.14529500000026,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-172/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.09129200000006676,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-172/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+      "invalidated": [],
+      "leafId": "heldout-172/0",
+      "nonConverged": [],
+      "referenceHash": "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+      "repeatHashes": [
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+      "invalidated": [],
+      "leafId": "heldout-172/1",
+      "nonConverged": [],
+      "referenceHash": "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+      "repeatHashes": [
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          2.202444999999898,
+          2.209436000000096,
+          2.204006999999365
+        ],
+        "mm-ijk-baseline": [
+          2.0818450000006123,
+          2.059118000000126,
+          2.0629030000000057
+        ],
+        "mm-ikj": [
+          2.069647999999688,
+          2.0445819999995365,
+          2.0804500000003827
+        ],
+        "mm-transpose": [
+          1.9742499999993015,
+          1.9988350000003265,
+          1.9716600000001563
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.07436499999948865,
+          0.07003500000064378,
+          0.07450400000016089
+        ],
+        "spmv-csr": [
+          0.13174900000012713,
+          0.11814899999990303,
+          0.11886700000013661
+        ],
+        "spmv-dense-reference": [
+          12.930436999999984,
+          22.63084600000002,
+          21.81859500000064
+        ]
+      }
+    ],
+    "baselineMs": 23.881498000000647,
+    "engineCostMs": 3.2421110000004774,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.07942999999977474,
+      "EXECUTION": 2.236587000000327,
+      "LEARNING": 0,
+      "MEMORY": 0.046511999999893305,
+      "PLANNING_COORDINATION": 0.7097339999991163,
+      "VERIFICATION": 0.16984800000136602
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.0818450000006123,
+        2.059118000000126,
+        2.0629030000000057
+      ],
+      [
+        12.930436999999984,
+        22.63084600000002,
+        21.81859500000064
+      ]
+    ],
+    "savingMs": 20.63938700000017
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

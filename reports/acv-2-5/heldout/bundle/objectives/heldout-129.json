@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 129,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-129",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 56007129,
+        "size": 1024
+      }
+    },
+    "objectiveId": "heldout-129",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-129/0",
+      "mode": "exploit",
+      "size": 1024,
+      "transfer": {
+        "detail": "evidence for fft-radix2-iterative reloaded from a previous process (cpu-node-v24.22.3-pid891717-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.18972600000006423,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-129/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "fft-radix2-iterative",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "17498086cc87f9ce26644e056aad27b4346e4265e4eed8d1bf8edf970152a442",
+      "invalidated": [],
+      "leafId": "heldout-129/0",
+      "nonConverged": [],
+      "referenceHash": "17498086cc87f9ce26644e056aad27b4346e4265e4eed8d1bf8edf970152a442",
+      "repeatHashes": [
+        "17498086cc87f9ce26644e056aad27b4346e4265e4eed8d1bf8edf970152a442",
+        "17498086cc87f9ce26644e056aad27b4346e4265e4eed8d1bf8edf970152a442",
+        "17498086cc87f9ce26644e056aad27b4346e4265e4eed8d1bf8edf970152a442"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          22.644424000000072,
+          20.57544000000007,
+          20.66378099999997
+        ],
+        "fft-radix2-iterative": [
+          0.2052730000000338,
+          0.1772880000000896,
+          0.17390999999997803
+        ],
+        "fft-radix2-recursive": [
+          0.5579439999999067,
+          0.6066970000001675,
+          0.5190450000000055
+        ]
+      }
+    ],
+    "baselineMs": 20.66378099999997,
+    "engineCostMs": 0.8715629999999237,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.038919000000078086,
+      "EXECUTION": 0.18972600000006423,
+      "LEARNING": 0.028823999999985972,
+      "MEMORY": 0.0409429999999702,
+      "PLANNING_COORDINATION": 0.4897899999996298,
+      "VERIFICATION": 0.08336100000019542
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        22.644424000000072,
+        20.57544000000007,
+        20.66378099999997
+      ]
+    ],
+    "savingMs": 19.792218000000048
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

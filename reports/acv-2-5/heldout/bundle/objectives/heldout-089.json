@@ -1,0 +1,140 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 89,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-089",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "fft",
+        "kind": "leaf",
+        "seed": 56007089,
+        "size": 1024
+      }
+    },
+    "objectiveId": "heldout-089",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "fft|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "spectral",
+      "family": "fft",
+      "leafId": "heldout-089/0",
+      "mode": "family-transfer",
+      "size": 1024,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "fft-radix2-iterative",
+      "deliveredArm": "fft-radix2-iterative",
+      "deliveredMs": 0.19945000000006985,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-089/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "fft-radix2-iterative",
+        "ms": 0.19945000000006985
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "ce100b294a64386f7005048343aeac69413ac51f2343a5cd00a8fd2027a2b38d",
+      "invalidated": [],
+      "leafId": "heldout-089/0",
+      "nonConverged": [],
+      "referenceHash": "ce100b294a64386f7005048343aeac69413ac51f2343a5cd00a8fd2027a2b38d",
+      "repeatHashes": [
+        "ce100b294a64386f7005048343aeac69413ac51f2343a5cd00a8fd2027a2b38d",
+        "ce100b294a64386f7005048343aeac69413ac51f2343a5cd00a8fd2027a2b38d",
+        "ce100b294a64386f7005048343aeac69413ac51f2343a5cd00a8fd2027a2b38d"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "dft-naive-reference": [
+          20.545356000000538,
+          20.57953499999894,
+          20.522837000000436
+        ],
+        "fft-radix2-iterative": [
+          0.1949239999994461,
+          0.17021399999975984,
+          0.2097300000004907
+        ],
+        "fft-radix2-recursive": [
+          0.5421299999998155,
+          0.4808869999997114,
+          0.4723040000008041
+        ]
+      }
+    ],
+    "baselineMs": 20.545356000000538,
+    "engineCostMs": 0.6201029999992898,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.01966299999912735,
+      "EXECUTION": 0.19945000000006985,
+      "LEARNING": 0,
+      "MEMORY": 0.036687999998321175,
+      "PLANNING_COORDINATION": 0.2899809999998979,
+      "VERIFICATION": 0.07432100000187347
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        20.545356000000538,
+        20.57953499999894,
+        20.522837000000436
+      ]
+    ],
+    "savingMs": 19.92525300000125
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

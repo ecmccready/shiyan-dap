@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 179,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-179",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "default",
+            "family": "matmul",
+            "kind": "leaf",
+            "seed": 4112207277,
+            "size": 114
+          },
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 567899440,
+            "size": 1729
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline matmul + spmv"
+      }
+    },
+    "objectiveId": "heldout-179",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-179/0",
+      "mode": "exploit",
+      "size": 114,
+      "transfer": null
+    },
+    {
+      "context": "spmv|L|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-179/1",
+      "mode": "cache-reuse",
+      "size": 1729,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-transpose",
+      "deliveredArm": "mm-transpose",
+      "deliveredMs": 2.052896999999575,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-179/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-179/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+      "invalidated": [],
+      "leafId": "heldout-179/0",
+      "nonConverged": [],
+      "referenceHash": "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+      "repeatHashes": [
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947",
+        "9bdeadec42ada7cba4aac503d65f2c6b35e92307124e6a7fe2f2d5be3e72d947"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+      "invalidated": [],
+      "leafId": "heldout-179/1",
+      "nonConverged": [],
+      "referenceHash": "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+      "repeatHashes": [
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964",
+        "740aa5bbf20948a03c60aca1e356dfa63ead6f6cafe9a1437cb7db54f2ab4964"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          2.28635100000065,
+          2.2310950000000958,
+          2.2134550000000672
+        ],
+        "mm-ijk-baseline": [
+          2.0278129999996963,
+          1.9948560000002544,
+          1.9893240000001242
+        ],
+        "mm-ikj": [
+          2.065690000000359,
+          2.0683390000003783,
+          2.036383000000569
+        ],
+        "mm-transpose": [
+          1.9794790000005378,
+          1.9784980000003998,
+          1.981050999999752
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.06987200000003213,
+          0.07053499999983615,
+          0.0760630000004312
+        ],
+        "spmv-csr": [
+          0.13702699999976176,
+          0.12027099999977509,
+          0.12677699999949255
+        ],
+        "spmv-dense-reference": [
+          18.00033799999983,
+          19.40430600000036,
+          19.820384999999987
+        ]
+      }
+    ],
+    "baselineMs": 21.399162000000615,
+    "engineCostMs": 2.596457000000555,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.03719199999977718,
+      "EXECUTION": 2.052896999999575,
+      "LEARNING": 0,
+      "MEMORY": 0,
+      "PLANNING_COORDINATION": 0.4561700000003839,
+      "VERIFICATION": 0.050198000000818865
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.0278129999996963,
+        1.9948560000002544,
+        1.9893240000001242
+      ],
+      [
+        18.00033799999983,
+        19.40430600000036,
+        19.820384999999987
+      ]
+    ],
+    "savingMs": 18.80270500000006
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
