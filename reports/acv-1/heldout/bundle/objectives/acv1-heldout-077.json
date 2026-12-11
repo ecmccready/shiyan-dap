@@ -1,0 +1,267 @@
+{
+  "objectiveId": "acv1-heldout-077",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "86ee36d1e6d8ac578b7f9bb8cf47fb494b9b921a042516d44167c95ba374b275",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": false,
+        "maxCpuMs": 5000,
+        "preferredTarget": "tpu"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-1",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-077",
+      "workload": {
+        "distribution": "few-unique",
+        "family": "int-sort",
+        "kind": "leaf",
+        "seed": 3081260141,
+        "size": 144420
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "correctness-gated-reuse",
+        "arithmeticIntensity": 2.142488877760377,
+        "bytesEstimate": 1155360,
+        "context": "int-sort|L|few-unique",
+        "family": "int-sort",
+        "kernelClass": "ordering",
+        "leafId": "acv1-heldout-077/0",
+        "opsEstimate": 2475345.949809229,
+        "sizeClass": "L",
+        "transferSource": null
+      }
+    ],
+    "experiments": [
+      {
+        "boundary": "Experiment descriptor prepared only. No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed.",
+        "evidenceClass": "NONE",
+        "executed": false,
+        "leafId": null,
+        "simulation": null,
+        "simulationBitExactVsCpu": null,
+        "simulationHash": null,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu"
+      }
+    ]
+  },
+  "stage3Execution": {
+    "errors": [
+      {
+        "agent": "B",
+        "handledBy": "fallback to cpu",
+        "kind": "target-unavailable",
+        "message": "tpu: NOT_AVAILABLE",
+        "objectiveId": "acv1-heldout-077"
+      }
+    ],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "sort-radix",
+          "conditionalBaselineMs": null,
+          "context": "int-sort|L|few-unique",
+          "frozenPredictionMs": 2.9517606606446893,
+          "leafId": "acv1-heldout-077/0",
+          "mode": "exploit",
+          "refinedPredictionMs": 2.736147742226401,
+          "refinementFired": true,
+          "reuse": true,
+          "runArms": [
+            "sort-radix"
+          ],
+          "transferFrom": null
+        },
+        "deliveredArm": "sort-radix",
+        "deliveredHash": "c33f4f19827fd1a398726aa623cba70196ad4a7e0588b94aeb28c6b8f0cd0d8a",
+        "deliveredMs": 2.8036999999994805,
+        "fallback": null,
+        "family": "int-sort",
+        "invalidated": [],
+        "leafId": "acv1-heldout-077/0",
+        "probeChecks": [
+          {
+            "arm": "sort-radix",
+            "equivalent": true,
+            "ms": 0.005175999999664782
+          }
+        ],
+        "runs": [
+          {
+            "arm": "sort-radix",
+            "certificateMs": 0.9842210000006162,
+            "certificatePass": true,
+            "ms": 2.8036999999994805,
+            "outputHash": "c33f4f19827fd1a398726aa623cba70196ad4a7e0588b94aeb28c6b8f0cd0d8a"
+          }
+        ],
+        "size": 144420,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "tpu",
+        "verified": true
+      }
+    ],
+    "refusals": [
+      {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: no device node (/dev/accel0, /dev/vfio/0).",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      }
+    ],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "f7fd180c9b73849f"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "f7fd180c9b73849f",
+        "traceId": "dae15f93dd05220d"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "dae15f93dd05220d",
+        "traceId": "9f1451b1d169e38b"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "9f1451b1d169e38b",
+        "traceId": "4df45aba0ab97798"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "4df45aba0ab97798",
+        "traceId": "939b2a35ef1e6750"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "939b2a35ef1e6750",
+        "traceId": "3ff9f98424f56a51"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "3ff9f98424f56a51",
+        "traceId": "94a3b05408c1c3b0"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "94a3b05408c1c3b0",
+        "traceId": "0f2c4f54ce6a2fcd"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "sort-comparator-baseline": 28.20782599999984,
+          "sort-radix": 2.777273000000605,
+          "sort-typed": 3.148588999999447
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 28.20782599999984,
+        "deliveredArm": "sort-radix",
+        "deliveredArmEvaluatorMs": 2.777273000000605,
+        "leafId": "acv1-heldout-077/0",
+        "oracleArm": "sort-radix",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 28.20782599999984,
+    "engineCostMs": 4.835912999999891,
+    "ledger": {
+      "EXECUTION": 2.8036999999994805,
+      "LEARNING": 0,
+      "MEMORY": 0.06173300000045856,
+      "PLANNING_COORDINATION": 0.9810829999996713,
+      "VERIFICATION": 0.989397000000281
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": 23.37191299999995,
+    "savingRelative": 0.8285613006830119
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment",
+      "pilot-proposal"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-077-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-077-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-077-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}

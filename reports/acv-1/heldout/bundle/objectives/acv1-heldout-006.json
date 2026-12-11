@@ -1,0 +1,255 @@
+{
+  "objectiveId": "acv1-heldout-006",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "9f4834e3bbf8e56e0014fd1175db74067724c614ad3ee37964784a5feaa14afe",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": true,
+        "maxCpuMs": 5000,
+        "preferredTarget": "cpu"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-2",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-006",
+      "workload": {
+        "family": "int-matmul",
+        "kind": "leaf",
+        "seed": 3254964612,
+        "size": 241
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "correctness-gated-reuse",
+        "arithmeticIntensity": 20.083333333333332,
+        "bytesEstimate": 696972,
+        "context": "int-matmul|L",
+        "family": "int-matmul",
+        "kernelClass": "dense-linear-algebra",
+        "leafId": "acv1-heldout-006/0",
+        "opsEstimate": 13997521,
+        "sizeClass": "L",
+        "transferSource": null
+      }
+    ],
+    "experiments": [
+      {
+        "boundary": "A deterministic software simulation of a 4x4 output-stationary systolic array running on the CPU. Cycle counts are simulator model counts and energy figures are proxies; neither is a hardware measurement. No synthesis was run.",
+        "evidenceClass": "SOFTWARE_SIMULATION_RESEARCH",
+        "executed": true,
+        "leafId": "acv1-heldout-006/0",
+        "simulation": {
+          "cycles": 352,
+          "energyProxyNote": "dimensionless proxy: 1 unit per MAC plus 0.25 per PE-cycle; not a measured or modelled joule figure",
+          "energyProxyUnits": 5504,
+          "macs": 4096,
+          "model": "output-stationary-systolic-4x4",
+          "tiles": 16
+        },
+        "simulationBitExactVsCpu": true,
+        "simulationHash": "bb31c3876870860c3f3d428671b57973db0e3eef8a59b4f00a7c450b72fece19",
+        "status": "SIMULATION_ONLY",
+        "substrate": "virtual-silicon"
+      }
+    ]
+  },
+  "stage3Execution": {
+    "errors": [],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "mm-transpose",
+          "conditionalBaselineMs": null,
+          "context": "int-matmul|L",
+          "frozenPredictionMs": 18.476731448985763,
+          "leafId": "acv1-heldout-006/0",
+          "mode": "exploit",
+          "refinedPredictionMs": 18.476731448985763,
+          "refinementFired": false,
+          "reuse": true,
+          "runArms": [
+            "mm-transpose"
+          ],
+          "transferFrom": null
+        },
+        "deliveredArm": "mm-transpose",
+        "deliveredHash": "7f958eefefd30a654d9513527b6acb73e2d773b02ccae1ab53fd6ca5e4355e97",
+        "deliveredMs": 18.592469999999935,
+        "fallback": null,
+        "family": "int-matmul",
+        "invalidated": [],
+        "leafId": "acv1-heldout-006/0",
+        "probeChecks": [
+          {
+            "arm": "mm-transpose",
+            "equivalent": true,
+            "ms": 0.003973999999971056
+          }
+        ],
+        "runs": [
+          {
+            "arm": "mm-transpose",
+            "certificateMs": 1.1830429999999978,
+            "certificatePass": true,
+            "ms": 18.592469999999935,
+            "outputHash": "7f958eefefd30a654d9513527b6acb73e2d773b02ccae1ab53fd6ca5e4355e97"
+          }
+        ],
+        "size": 241,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "cpu",
+        "verified": true
+      }
+    ],
+    "refusals": [],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "8a95164feb112d6b"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "8a95164feb112d6b",
+        "traceId": "ccc75ebf519e2cbb"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "ccc75ebf519e2cbb",
+        "traceId": "240a5c17adf1b4ed"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "240a5c17adf1b4ed",
+        "traceId": "75584e53361fedac"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "75584e53361fedac",
+        "traceId": "65e9b62ebd7a4639"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "65e9b62ebd7a4639",
+        "traceId": "28eda1963dc49f26"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "28eda1963dc49f26",
+        "traceId": "0801b478c1e10ca2"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "0801b478c1e10ca2",
+        "traceId": "50ef3b89397c9ecc"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "mm-blocked32": 21.088662000000113,
+          "mm-ijk-baseline": 20.96791600000006,
+          "mm-ikj": 20.11361899999997,
+          "mm-transpose": 18.667085999999927
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 20.96791600000006,
+        "deliveredArm": "mm-transpose",
+        "deliveredArmEvaluatorMs": 18.667085999999927,
+        "leafId": "acv1-heldout-006/0",
+        "oracleArm": "mm-transpose",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 20.96791600000006,
+    "engineCostMs": 21.663348000000042,
+    "ledger": {
+      "EXECUTION": 18.592469999999935,
+      "LEARNING": 0,
+      "MEMORY": 0.058140000000094005,
+      "PLANNING_COORDINATION": 1.8257210000000441,
+      "VERIFICATION": 1.187016999999969
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": -0.6954319999999825,
+    "savingRelative": -0.03316648159025344
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-006-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-006-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-006-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}

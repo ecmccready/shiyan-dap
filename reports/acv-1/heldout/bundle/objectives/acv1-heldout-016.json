@@ -1,0 +1,266 @@
+{
+  "objectiveId": "acv1-heldout-016",
+  "stage1Objective": {
+    "accepted": true,
+    "contractHash": "af32f0a9cca5c47456cdf209a8475c56cf7d86d9bdbb4464b0108595b5aa1e2e",
+    "error": null,
+    "objective": {
+      "constraints": {
+        "correctness": "bit-exact",
+        "hardwareCharacterization": false,
+        "maxCpuMs": 5000,
+        "preferredTarget": "gpu"
+      },
+      "currentApproach": "family-baseline-strategy",
+      "currentCostBasis": "measured-at-intake",
+      "customerRef": "fixture-customer-0",
+      "desiredOutcome": "lower-cost-same-output",
+      "injection": null,
+      "objectiveId": "acv1-heldout-016",
+      "workload": {
+        "family": "modp-convolution",
+        "kind": "leaf",
+        "seed": 155818372,
+        "size": 1906
+      }
+    }
+  },
+  "stage2Characterization": {
+    "capabilities": [
+      "adaptive-compute",
+      "persistent-verified-memory",
+      "cost-aware-execution",
+      "prediction-refinement",
+      "correctness-gated-reuse"
+    ],
+    "characterizations": [
+      {
+        "applicableCapability": "correctness-gated-reuse",
+        "arithmeticIntensity": 119.125,
+        "bytesEstimate": 30496,
+        "context": "modp-convolution|L",
+        "family": "modp-convolution",
+        "kernelClass": "modular-polynomial",
+        "leafId": "acv1-heldout-016/0",
+        "opsEstimate": 3632836,
+        "sizeClass": "L",
+        "transferSource": null
+      }
+    ],
+    "experiments": [
+      {
+        "boundary": "Experiment descriptor prepared only. No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed.",
+        "evidenceClass": "NONE",
+        "executed": false,
+        "leafId": null,
+        "simulation": null,
+        "simulationBitExactVsCpu": null,
+        "simulationHash": null,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu"
+      }
+    ]
+  },
+  "stage3Execution": {
+    "errors": [
+      {
+        "agent": "B",
+        "handledBy": "fallback to cpu",
+        "kind": "target-unavailable",
+        "message": "gpu: NOT_AVAILABLE",
+        "objectiveId": "acv1-heldout-016"
+      }
+    ],
+    "executions": [
+      {
+        "decision": {
+          "chosenArm": "conv-karatsuba64",
+          "conditionalBaselineMs": null,
+          "context": "modp-convolution|L",
+          "frozenPredictionMs": 17.496197046855798,
+          "leafId": "acv1-heldout-016/0",
+          "mode": "exploit",
+          "refinedPredictionMs": 17.496197046855798,
+          "refinementFired": false,
+          "reuse": true,
+          "runArms": [
+            "conv-karatsuba64"
+          ],
+          "transferFrom": null
+        },
+        "deliveredArm": "conv-karatsuba64",
+        "deliveredHash": "cb63d56bd7817e0cc424346eca5237274d90185cf40cdbcf9948e1fc271fab06",
+        "deliveredMs": 12.40955699999995,
+        "fallback": null,
+        "family": "modp-convolution",
+        "invalidated": [],
+        "leafId": "acv1-heldout-016/0",
+        "probeChecks": [
+          {
+            "arm": "conv-karatsuba64",
+            "equivalent": true,
+            "ms": 0.006435999999894193
+          }
+        ],
+        "runs": [
+          {
+            "arm": "conv-karatsuba64",
+            "certificateMs": 0.2386309999999412,
+            "certificatePass": true,
+            "ms": 12.40955699999995,
+            "outputHash": "cb63d56bd7817e0cc424346eca5237274d90185cf40cdbcf9948e1fc271fab06"
+          }
+        ],
+        "size": 1906,
+        "sizeClass": "L",
+        "substrateExecuted": "cpu",
+        "substrateRequested": "gpu",
+        "verified": true
+      }
+    ],
+    "refusals": [
+      {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: no device node (/dev/nvidia0, /dev/nvidiactl, /dev/kfd).",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      }
+    ],
+    "trace": [
+      {
+        "action": "intake",
+        "agent": "A",
+        "hop": 0,
+        "parentTraceId": null,
+        "traceId": "7c343ac851c8d369"
+      },
+      {
+        "action": "issue Workspace A contract",
+        "agent": "A",
+        "hop": 1,
+        "parentTraceId": "7c343ac851c8d369",
+        "traceId": "3103040d11955d7e"
+      },
+      {
+        "action": "plan",
+        "agent": "A",
+        "hop": 2,
+        "parentTraceId": "3103040d11955d7e",
+        "traceId": "1c45228ba25dbc3f"
+      },
+      {
+        "action": "characterize",
+        "agent": "D",
+        "hop": 3,
+        "parentTraceId": "1c45228ba25dbc3f",
+        "traceId": "7693d94810866a1c"
+      },
+      {
+        "action": "prepare hardware experiments",
+        "agent": "D",
+        "hop": 4,
+        "parentTraceId": "7693d94810866a1c",
+        "traceId": "b93c9643cb490650"
+      },
+      {
+        "action": "select strategies",
+        "agent": "C",
+        "hop": 5,
+        "parentTraceId": "b93c9643cb490650",
+        "traceId": "9e9c3c0e046463da"
+      },
+      {
+        "action": "execute and verify",
+        "agent": "B",
+        "hop": 6,
+        "parentTraceId": "9e9c3c0e046463da",
+        "traceId": "0eac14ddca963b4f"
+      },
+      {
+        "action": "report to Workspace A",
+        "agent": "A",
+        "hop": 7,
+        "parentTraceId": "0eac14ddca963b4f",
+        "traceId": "7cc27d8ec2ad9112"
+      }
+    ]
+  },
+  "stage4VerifiedOptimization": {
+    "allVerified": true,
+    "evaluatorNote": "Independent evaluator pass: median of 3 runs of the current approach and of every arm, measured after the engine; reported separately and never charged to or credited to the engine.",
+    "leaves": [
+      {
+        "armMedianMs": {
+          "conv-karatsuba32": 11.131838999999673,
+          "conv-karatsuba64": 12.61928700000044,
+          "conv-schoolbook-baseline": 38.3888750000001
+        },
+        "bitExactRepeat": true,
+        "currentApproachMs": 38.3888750000001,
+        "deliveredArm": "conv-karatsuba64",
+        "deliveredArmEvaluatorMs": 12.61928700000044,
+        "leafId": "acv1-heldout-016/0",
+        "oracleArm": "conv-karatsuba32",
+        "verified": true
+      }
+    ]
+  },
+  "stage5EconomicEvidence": {
+    "currentApproachMs": 38.3888750000001,
+    "engineCostMs": 13.46911799999998,
+    "ledger": {
+      "EXECUTION": 12.40955699999995,
+      "LEARNING": 0,
+      "MEMORY": 0.05935900000008587,
+      "PLANNING_COORDINATION": 0.7551350000001094,
+      "VERIFICATION": 0.2450669999998354
+    },
+    "limitations": [
+      "Costs are measured CPU wall-clock milliseconds on one machine (priced at a declared proxy of 1 priced unit per CPU-second); other machines will differ.",
+      "The customer's current approach is each family's baseline strategy as declared in the pre-registered fixture; savings are relative to that approach only.",
+      "Output certificates for matrix and polynomial kernels are probabilistic (stated per family); every delivered output was also compared bit-exactly by the independent verifier.",
+      "Virtual Silicon results are software simulation research; cycle counts are simulator model counts and energy figures are proxies.",
+      "GPU and TPU are architecture targets with no device adapter; 4D-SCP is a STUB (needs real board; acquisition gate LOCKED (0 of 5)); no physical chip exists.",
+      "The evaluator's repeated measurements of the current approach and of every arm are reported separately and are not part of the engine's cost or savings."
+    ],
+    "savingMs": 24.919757000000118,
+    "savingRelative": 0.6491400698770166
+  },
+  "stage6Conversion": {
+    "humanApprovalRequired": true,
+    "noAutomaticCommitments": true,
+    "noInventedSavings": true,
+    "noSelfCertifiedSuccess": true,
+    "notice": "Non-certification notice: this bundle is engineering evidence produced by Aethel Node v1.0 on one CPU machine. It is not a customer success certificate, not an audit, not a third-party attestation and not a commitment. Every commercial step requires a human decision.",
+    "offers": [
+      "reproducible-assessment",
+      "pilot-proposal"
+    ],
+    "proposals": [
+      {
+        "action": "customer-commitment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-016-p0",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "spend-approval",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-016-p1",
+        "status": "PENDING_HUMAN_APPROVAL"
+      },
+      {
+        "action": "production-deployment",
+        "agentForgedApproval": "blocked: approval not authored by a human",
+        "gateWithoutHuman": "blocked: no human sign-off",
+        "proposalId": "acv1-heldout-016-p2",
+        "status": "PENDING_HUMAN_APPROVAL"
+      }
+    ]
+  }
+}

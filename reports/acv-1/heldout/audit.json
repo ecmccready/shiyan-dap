@@ -1,0 +1,12 @@
+{
+  "fabricatedTimings": 0,
+  "filesScanned": 38,
+  "forbiddenHits": [],
+  "requiredLabels": {
+    "4D-SCP STUB": true,
+    "LOCKED (0 of 5)": true,
+    "energy figures are proxies": true,
+    "needs real board": true
+  },
+  "unsupportedClaims": []
+}
