@@ -1,0 +1,216 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 202,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-202",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "default",
+            "family": "matmul",
+            "kind": "leaf",
+            "seed": 1826660035,
+            "size": 129
+          },
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 739419063,
+            "size": 1300
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline matmul + spmv"
+      }
+    },
+    "objectiveId": "heldout-202",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|M|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-202/0",
+      "mode": "exploit",
+      "size": 129,
+      "transfer": null
+    },
+    {
+      "context": "spmv|M|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-202/1",
+      "mode": "exploit",
+      "size": 1300,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-transpose",
+      "deliveredArm": "mm-transpose",
+      "deliveredMs": 3.607955999999831,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-202/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.10176700000010896,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-202/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "10c39a9389f03460c5e1947fcdb8edab4a79a9f9bbeef1f4f11f48538c712230",
+      "invalidated": [],
+      "leafId": "heldout-202/0",
+      "nonConverged": [],
+      "referenceHash": "10c39a9389f03460c5e1947fcdb8edab4a79a9f9bbeef1f4f11f48538c712230",
+      "repeatHashes": [
+        "10c39a9389f03460c5e1947fcdb8edab4a79a9f9bbeef1f4f11f48538c712230",
+        "10c39a9389f03460c5e1947fcdb8edab4a79a9f9bbeef1f4f11f48538c712230",
+        "10c39a9389f03460c5e1947fcdb8edab4a79a9f9bbeef1f4f11f48538c712230"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "1f1bd077d97cce7c2f46a7464689fb731eb48629f7475f51ea3ccf3820b80bd0",
+      "invalidated": [],
+      "leafId": "heldout-202/1",
+      "nonConverged": [],
+      "referenceHash": "1f1bd077d97cce7c2f46a7464689fb731eb48629f7475f51ea3ccf3820b80bd0",
+      "repeatHashes": [
+        "1f1bd077d97cce7c2f46a7464689fb731eb48629f7475f51ea3ccf3820b80bd0",
+        "1f1bd077d97cce7c2f46a7464689fb731eb48629f7475f51ea3ccf3820b80bd0",
+        "1f1bd077d97cce7c2f46a7464689fb731eb48629f7475f51ea3ccf3820b80bd0"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          3.318155000000843,
+          3.316055999999662,
+          3.720858999999109
+        ],
+        "mm-ijk-baseline": [
+          3.0110469999999623,
+          3.072818999999072,
+          2.986112000000503
+        ],
+        "mm-ikj": [
+          3.811953000000358,
+          5.492700999999215,
+          4.096662000001743
+        ],
+        "mm-transpose": [
+          3.3959389999999985,
+          3.484198000000106,
+          5.142051999999239
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.14604700000018056,
+          0.1457350000000588,
+          0.14204099999915343
+        ],
+        "spmv-csr": [
+          0.23242899999968358,
+          0.2135760000001028,
+          0.21441799999956856
+        ],
+        "spmv-dense-reference": [
+          6.385263999998642,
+          5.928197999999611,
+          7.182549999999537
+        ]
+      }
+    ],
+    "baselineMs": 9.396310999998605,
+    "engineCostMs": 5.827508000000307,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.1677380000019184,
+      "EXECUTION": 3.70972299999994,
+      "LEARNING": 0,
+      "MEMORY": 0.004021999999167747,
+      "PLANNING_COORDINATION": 1.3066449999987526,
+      "VERIFICATION": 0.6393800000005285
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        3.0110469999999623,
+        3.072818999999072,
+        2.986112000000503
+      ],
+      [
+        6.385263999998642,
+        5.928197999999611,
+        7.182549999999537
+      ]
+    ],
+    "savingMs": 3.5688029999982973
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

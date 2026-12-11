@@ -1,0 +1,140 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 6,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-006",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 53007006,
+        "size": 1579
+      }
+    },
+    "objectiveId": "heldout-006",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|L|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-006/0",
+      "mode": "family-transfer",
+      "size": 1579,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba64",
+      "deliveredArm": "conv-karatsuba64",
+      "deliveredMs": 12.11567100000002,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-006/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "conv-karatsuba32",
+        "ms": 10.96672199999989
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "583757340e5649ee1c96adf6191afeeaab1834a7aafb01c63e9b7e6dda4cc954",
+      "invalidated": [],
+      "leafId": "heldout-006/0",
+      "nonConverged": [],
+      "referenceHash": "583757340e5649ee1c96adf6191afeeaab1834a7aafb01c63e9b7e6dda4cc954",
+      "repeatHashes": [
+        "583757340e5649ee1c96adf6191afeeaab1834a7aafb01c63e9b7e6dda4cc954",
+        "583757340e5649ee1c96adf6191afeeaab1834a7aafb01c63e9b7e6dda4cc954",
+        "583757340e5649ee1c96adf6191afeeaab1834a7aafb01c63e9b7e6dda4cc954"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          10.983016000000134,
+          10.914121999999907,
+          10.896469999999908
+        ],
+        "conv-karatsuba64": [
+          12.004969999999958,
+          12.230781999999863,
+          12.110651000000189
+        ],
+        "conv-schoolbook-baseline": [
+          26.42174,
+          26.51085400000011,
+          26.933328999999958
+        ]
+      }
+    ],
+    "baselineMs": 26.51085400000011,
+    "engineCostMs": 24.59439499999985,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.0276330000000371,
+      "EXECUTION": 12.11567100000002,
+      "LEARNING": 10.96672199999989,
+      "MEMORY": 0.17890399999998863,
+      "PLANNING_COORDINATION": 0.8261660000000575,
+      "VERIFICATION": 0.47929899999985537
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        26.42174,
+        26.51085400000011,
+        26.933328999999958
+      ]
+    ],
+    "savingMs": 1.916459000000259
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

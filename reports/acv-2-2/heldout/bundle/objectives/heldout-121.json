@@ -1,0 +1,144 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 121,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-121",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "gram",
+        "kind": "leaf",
+        "seed": 53007121,
+        "size": 177
+      }
+    },
+    "objectiveId": "heldout-121",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "gram|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "gram",
+      "leafId": "heldout-121/0",
+      "mode": "exploit",
+      "size": 177,
+      "transfer": {
+        "detail": "evidence for gram-transpose reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "gram-transpose",
+      "deliveredArm": "gram-transpose",
+      "deliveredMs": 7.72109500000002,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-121/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "gram-transpose",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "7647e2c9cb4a7932a51066a3cf0fb72101a4e07dc8bcf6d22489461f76e8bf3a",
+      "invalidated": [],
+      "leafId": "heldout-121/0",
+      "nonConverged": [],
+      "referenceHash": "7647e2c9cb4a7932a51066a3cf0fb72101a4e07dc8bcf6d22489461f76e8bf3a",
+      "repeatHashes": [
+        "7647e2c9cb4a7932a51066a3cf0fb72101a4e07dc8bcf6d22489461f76e8bf3a",
+        "7647e2c9cb4a7932a51066a3cf0fb72101a4e07dc8bcf6d22489461f76e8bf3a",
+        "7647e2c9cb4a7932a51066a3cf0fb72101a4e07dc8bcf6d22489461f76e8bf3a"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "gram-blocked32": [
+          8.470676999999966,
+          8.55683399999998,
+          8.607867999999996
+        ],
+        "gram-ikj": [
+          9.644553999999971,
+          8.542606999999975,
+          8.491923999999983
+        ],
+        "gram-naive-baseline": [
+          8.161799999999971,
+          8.143416000000002,
+          9.184972000000016
+        ],
+        "gram-transpose": [
+          7.660779000000048,
+          7.728031999999985,
+          7.724410000000034
+        ]
+      }
+    ],
+    "baselineMs": 8.161799999999971,
+    "engineCostMs": 9.669840999999991,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.11677399999996396,
+      "EXECUTION": 7.72109500000002,
+      "LEARNING": 0.06285400000001573,
+      "MEMORY": 0.07011100000005399,
+      "PLANNING_COORDINATION": 0.8632659999999248,
+      "VERIFICATION": 0.835741000000013
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        8.161799999999971,
+        8.143416000000002,
+        9.184972000000016
+      ]
+    ],
+    "savingMs": -1.50804100000002
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 128,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-128",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 53007128,
+        "size": 508
+      }
+    },
+    "objectiveId": "heldout-128",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|S|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-128/0",
+      "mode": "exploit",
+      "size": 508,
+      "transfer": {
+        "detail": "evidence for conv-karatsuba32 reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba32",
+      "deliveredArm": "conv-karatsuba32",
+      "deliveredMs": 1.2463889999999083,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-128/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "conv-karatsuba32",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "7e6ac2be06ce39e3c6d1bebcefe00234b1433ac8ca5d807e3009a93fa3465035",
+      "invalidated": [],
+      "leafId": "heldout-128/0",
+      "nonConverged": [],
+      "referenceHash": "7e6ac2be06ce39e3c6d1bebcefe00234b1433ac8ca5d807e3009a93fa3465035",
+      "repeatHashes": [
+        "7e6ac2be06ce39e3c6d1bebcefe00234b1433ac8ca5d807e3009a93fa3465035",
+        "7e6ac2be06ce39e3c6d1bebcefe00234b1433ac8ca5d807e3009a93fa3465035",
+        "7e6ac2be06ce39e3c6d1bebcefe00234b1433ac8ca5d807e3009a93fa3465035"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          1.2605939999998554,
+          1.2423550000000887,
+          1.2293159999999261
+        ],
+        "conv-karatsuba64": [
+          1.3446920000001228,
+          1.3495769999999538,
+          1.3516190000000279
+        ],
+        "conv-schoolbook-baseline": [
+          2.7452939999998307,
+          2.7699609999999666,
+          2.7652780000000803
+        ]
+      }
+    ],
+    "baselineMs": 2.7652780000000803,
+    "engineCostMs": 2.0561139999999796,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.035251000000016575,
+      "EXECUTION": 1.2463889999999083,
+      "LEARNING": 0.054205999999794585,
+      "MEMORY": 0.0683200000000852,
+      "PLANNING_COORDINATION": 0.5683320000000549,
+      "VERIFICATION": 0.08361600000012004
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        2.7452939999998307,
+        2.7699609999999666,
+        2.7652780000000803
+      ]
+    ],
+    "savingMs": 0.7091640000001007
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

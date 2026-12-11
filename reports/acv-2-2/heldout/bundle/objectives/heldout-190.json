@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 190,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "tpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-190",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "uniform",
+        "family": "spmv",
+        "kind": "leaf",
+        "seed": 53007190,
+        "size": 1563
+      }
+    },
+    "objectiveId": "heldout-190",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "spmv|M|uniform",
+      "contextConverged": true,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-190/0",
+      "mode": "exploit",
+      "size": 1563,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.08158300000104646,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-190/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No TPU provider or device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No TPU result or TPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "tpu",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "tpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "6193bd6f5f5e84392c8077bf4ffa7f7b7aeb32d09f6ecfbb279c4e363da60f3c",
+      "invalidated": [],
+      "leafId": "heldout-190/0",
+      "nonConverged": [],
+      "referenceHash": "6193bd6f5f5e84392c8077bf4ffa7f7b7aeb32d09f6ecfbb279c4e363da60f3c",
+      "repeatHashes": [
+        "6193bd6f5f5e84392c8077bf4ffa7f7b7aeb32d09f6ecfbb279c4e363da60f3c",
+        "6193bd6f5f5e84392c8077bf4ffa7f7b7aeb32d09f6ecfbb279c4e363da60f3c",
+        "6193bd6f5f5e84392c8077bf4ffa7f7b7aeb32d09f6ecfbb279c4e363da60f3c"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "spmv-coo": [
+          0.06551399999989371,
+          0.06741900000088208,
+          0.06607099999928323
+        ],
+        "spmv-csr": [
+          0.1318619999983639,
+          0.11658900000111316,
+          0.11082600000008824
+        ],
+        "spmv-dense-reference": [
+          16.421218999999837,
+          15.79143600000134,
+          20.419232000000193
+        ]
+      }
+    ],
+    "baselineMs": 16.421218999999837,
+    "engineCostMs": 0.9966949999998178,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.02710099999967497,
+      "EXECUTION": 0.08158300000104646,
+      "LEARNING": 0,
+      "MEMORY": 0.0017539999989821808,
+      "PLANNING_COORDINATION": 0.7924729999995179,
+      "VERIFICATION": 0.09378400000059628
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        16.421218999999837,
+        15.79143600000134,
+        20.419232000000193
+      ]
+    ],
+    "savingMs": 15.42452400000002
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
