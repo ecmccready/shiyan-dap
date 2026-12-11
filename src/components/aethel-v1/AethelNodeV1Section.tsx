@@ -3,17 +3,18 @@
  * Aethel Node — Autonomous Compute-to-Silicon v1.0 (ACV-1) on the existing Workspace control plane, rendered after the
  * TRC-1 Protocol Clarification section. Added evidence only: nothing of the route's content is removed or moved, and
  * every link leads back into the customer pipeline (Commercial Entry → Workspace A → Workbench B → Proof → Acceptance →
- * Paid conversion → Workspace A). The hand-off panel issues a real Workspace A objective contract in the browser, sends
- * it to Workbench B (/api/aethel-v1/handoff) and verifies the returned result contract here. Numbers in the acceptance
+ * Paid conversion → Workspace A). The hand-off panel issues a real Workspace A objective contract, hands it to Workbench B
+ * (src/lib/aethel-v1/workbench-b.ts, running in this browser on the CPU) and verifies the returned result contract here. Numbers in the acceptance
  * and economics panels come from src/components/aethel-v1/acv1-data.ts, generated from the sealed held-out drive.
  */
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SUBSTRATE_IDS, SUBSTRATES } from "@/lib/aethel-v1/compute-abstraction";
 import { acceptAtWorkspaceA, issueObjectiveContract, serializeContract, type ObjectiveContract } from "@/lib/aethel-v1/handoff";
 import { NON_CERTIFICATION_NOTICE, PATHWAY_LIMITATIONS } from "@/lib/aethel-v1/pathway";
 import { ACV1_NAME, ACV1_PRODUCT } from "@/lib/aethel-v1/acv1-protocol";
 import type { CustomerObjective } from "@/lib/aethel-v1/types";
+import { WorkbenchB, type WorkbenchBResponse } from "@/lib/aethel-v1/workbench-b";
 import { ACV1_DATA as D } from "./acv1-data";
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
@@ -40,27 +41,16 @@ const FAMILY_CHOICES = [
 ] as const;
 const TARGETS = ["cpu", "gpu", "tpu", "virtual-silicon", "4d-scp", "physical-chip"] as const;
 
-type HandoffResponse = {
-  readonly ok: boolean;
-  readonly error: string | null;
-  readonly resultContract: string | null;
-  readonly trace: readonly { readonly hop: number; readonly agent: string; readonly action: string; readonly traceId: string }[];
-  readonly executions: readonly { readonly leafId: string; readonly mode: string; readonly deliveredArm: string; readonly substrate: string; readonly verified: boolean; readonly fallback: boolean }[];
-  readonly refusals: readonly { readonly substrate: string; readonly code: string; readonly timingMs: null; readonly message: string }[];
-  readonly experiments: readonly { readonly substrate: string; readonly executed: boolean; readonly evidenceClass: string; readonly bitExactVsCpu: boolean | null }[];
-  readonly proposals: readonly { readonly proposalId: string; readonly action: string; readonly allowed: boolean; readonly status: string }[];
-  readonly ledgerMs: Readonly<Record<string, number>>;
-};
-
 function HandoffPanel() {
   const [family, setFamily] = useState<(typeof FAMILY_CHOICES)[number]["id"]>("int-sort");
   const [size, setSize] = useState(20000);
   const [seed, setSeed] = useState(1);
   const [target, setTarget] = useState<(typeof TARGETS)[number]>("cpu");
   const [contract, setContract] = useState<ObjectiveContract | null>(null);
-  const [response, setResponse] = useState<HandoffResponse | null>(null);
+  const [response, setResponse] = useState<WorkbenchBResponse | null>(null);
   const [verifiedAtA, setVerifiedAtA] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const bench = useRef<WorkbenchB | null>(null);
 
   const issue = () => {
     const objective: CustomerObjective = {
@@ -77,12 +67,12 @@ function HandoffPanel() {
     setResponse(null);
     setVerifiedAtA(null);
   };
-  const send = async () => {
+  const send = () => {
     if (!contract) return;
     setBusy(true);
     try {
-      const r = await fetch("/api/aethel-v1/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ contract: serializeContract(contract) }) });
-      const body = (await r.json()) as HandoffResponse;
+      if (!bench.current) bench.current = new WorkbenchB("browser-sandbox");
+      const body = bench.current.handle(serializeContract(contract));
       setResponse(body);
       if (body.resultContract) {
         const check = acceptAtWorkspaceA(body.resultContract, contract.contractHash);
@@ -98,7 +88,7 @@ function HandoffPanel() {
   return (
     <section className="space-y-3 rounded-2xl border border-emerald-800 bg-emerald-950/20 p-4 text-xs" data-aethel-handoff>
       <h3 className="text-lg font-semibold text-white">Workspace A ⇄ Workbench B hand-off (live, CPU)</h3>
-      <p>Workspace A issues a hashed objective contract in this browser; Workbench B verifies it, runs Agents A–D and returns a hashed result contract that is verified here. The server memory is an ephemeral sandbox, not acceptance evidence. Governed actions come back PENDING_HUMAN_APPROVAL.</p>
+      <p>Workspace A issues a hashed objective contract in this browser; Workbench B verifies it, runs Agents A–D on this browser&apos;s CPU and returns a hashed result contract that is verified here. Its memory is an ephemeral sandbox, not acceptance evidence. Governed actions come back PENDING_HUMAN_APPROVAL.</p>
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1">Workload
           <select className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1" value={family} onChange={(e) => { const f = FAMILY_CHOICES.find((c) => c.id === e.target.value) ?? FAMILY_CHOICES[0]; setFamily(f.id); setSize(f.size); }}>
@@ -126,7 +116,7 @@ function HandoffPanel() {
             {response.experiments.filter((x) => x.executed).map((x, i) => <li key={`x${i}`}>Virtual Silicon experiment: {x.evidenceClass}, bit-exact vs CPU {String(x.bitExactVsCpu)}</li>)}
             {response.proposals.map((p) => <li key={p.proposalId}>{p.action}: {p.status} (authorized without a human: {String(p.allowed)})</li>)}
           </ul>
-          <p>Charged (ms): {Object.entries(response.ledgerMs).map(([k, v]) => `${k} ${v.toFixed(3)}`).join(" · ")}</p>
+          <p>Charged (ms): {Object.entries(response.ledgerMs ?? {}).map(([k, v]) => `${k} ${v.toFixed(3)}`).join(" · ")}</p>
           <p>Next in the pipeline: <Link className={linkClass} href="/workbench/proof">Proof</Link> → <Link className={linkClass} href="/workbench/acceptance">Acceptance</Link> → <Link className={linkClass} href="/workbench/convert">Paid conversion</Link> (a human decision) → <Link className={linkClass} href="/workspace">Workspace A</Link>.</p>
         </div>
       )}

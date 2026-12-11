@@ -19,6 +19,7 @@ import { TAKEN_OFFSETS_BY_BLOCK } from "../src/lib/aethel-v1/taken-acv1";
 import { armOf, contextOf, FAMILIES, FAMILY_IDS, isPrime, MOD_P } from "../src/lib/aethel-v1/workloads";
 import { ACV1_CHECKS, CONTROL_SEEDS, DEV_PLAN, DEV_SEEDS, ENGINE_CONFIG_BASE, HELDOUT_PLAN, HELDOUT_SEEDS, SMOKE_PLAN, SMOKE_SEEDS } from "../src/lib/aethel-v1/acv1-protocol";
 import type { CustomerObjective } from "../src/lib/aethel-v1/types";
+import { WorkbenchB } from "../src/lib/aethel-v1/workbench-b";
 
 let passed = 0, failed = 0;
 function test(name: string, fn: () => void) {
@@ -174,9 +175,20 @@ test("handoff: lossless round trip; one changed byte rejected; result bound to i
   const c = issueObjectiveContract(o);
   const text = serializeContract(c);
   assert.ok(!acceptAtWorkbenchB(text.replace('"size": 100', '"size": 101')).ok);
-  const rc = issueResultContract(c.contractHash, { objectiveId: "unit-1", accepted: true, error: null, planHash: null, deliveredHashes: [], verified: true, engineCostMs: 0, traceIds: [], proposals: [] });
+  const rc = issueResultContract(c.contractHash, { objectiveId: "unit-1", accepted: true, error: null, planHash: null, deliveredHashes: [], verified: true, chargedBeforeReportMs: 0, traceIds: [], proposals: [] });
   assert.ok(acceptAtWorkspaceA(serializeContract(rc), c.contractHash).ok);
   assert.ok(!acceptAtWorkspaceA(serializeContract(rc), "0".repeat(64)).ok);
+});
+test("Workbench B helper: verified contract runs, result verifies at Workspace A, tampered contract refused, proposals pending", () => {
+  const bench = new WorkbenchB("unit");
+  const c = issueObjectiveContract(objective("wb-1", { kind: "leaf", family: "int-matmul", size: 24, seed: 3 }, { constraints: { correctness: "bit-exact", maxCpuMs: 5000, preferredTarget: "virtual-silicon", hardwareCharacterization: true } }));
+  const r = bench.handle(serializeContract(c));
+  assert.ok(r.ok && r.resultContract && acceptAtWorkspaceA(r.resultContract, c.contractHash).ok);
+  assert.ok(r.executions.every((x) => x.verified && x.substrate === "cpu") && r.proposals.length === 3 && r.proposals.every((p) => !p.allowed && p.status === "PENDING_HUMAN_APPROVAL"));
+  assert.ok(r.ledgerMs !== null && Object.values(r.ledgerMs).reduce((a, b) => a + b, 0) > 0);
+  assert.ok(r.experiments.some((x) => x.substrate === "virtual-silicon" && x.executed && x.bitExactVsCpu === true));
+  const bad = bench.handle(serializeContract(c).replace('"size": 24', '"size": 25'));
+  assert.ok(!bad.ok && bad.error === "contract hash does not verify" && bad.resultContract === null);
 });
 test("objective validation: valid accepted; invalid family, size, declared cost, target and correctness rejected", () => {
   const o = objective("unit-2", { kind: "leaf", family: "int-matmul", size: 20, seed: 1 });

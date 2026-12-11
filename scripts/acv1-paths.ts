@@ -1,6 +1,6 @@
 /**
  * Aethel Node v1.0 / ACV-1: its new files, its additive edits of existing files and its guard edits. All v1.0 code lives
- * in new directories (src/lib/aethel-v1, src/components/aethel-v1, src/app/api/aethel-v1, reports/acv-1) and new
+ * in new directories (src/lib/aethel-v1, src/components/aethel-v1, reports/acv-1) and new
  * scripts/acv1-*.ts files. Earlier check scripts import this list so these files do not count against their own
  * milestone rules, with the same minimal additive guard pattern as the TRC-1 Protocol Clarification (an import plus one
  * line removing or allowing these paths). No earlier milestone file, fixture, engine, generated data or document is
@@ -20,7 +20,7 @@ function listUnder(rel: string): string[] {
 }
 
 export const ACV1_BASE_COMMIT = "6a9b1935";
-export const ACV1_SOURCE_DIRS: readonly string[] = ["src/lib/aethel-v1", "src/components/aethel-v1", "src/app/api/aethel-v1", "reports/acv-1"];
+export const ACV1_SOURCE_DIRS: readonly string[] = ["src/lib/aethel-v1", "src/components/aethel-v1", "reports/acv-1"];
 export const ACV1_SCRIPTS: readonly string[] = [
   "scripts/acv1-paths.ts",
   "scripts/acv1-drive.ts",

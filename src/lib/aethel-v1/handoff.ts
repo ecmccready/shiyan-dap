@@ -3,7 +3,7 @@
  * contract; Workbench B (the execution bench) accepts it only if its hash verifies, plans it, and returns a result
  * contract that Workspace A verifies in turn. Both directions are canonical JSON with an embedded SHA-256, so a hand-off
  * round-trips losslessly and a changed byte is detected. Isomorphic: used by the /workbench/workspace section in the
- * browser, by the /api/aethel-v1/handoff route and by the acceptance drive.
+ * browser through the Workbench B helper (workbench-b.ts) and by the acceptance drive.
  */
 import { canonicalJson, hashOf } from "./sha256";
 import type { CustomerObjective } from "./types";
@@ -20,7 +20,8 @@ export type ResultSummary = {
   readonly planHash: string | null;
   readonly deliveredHashes: readonly string[];
   readonly verified: boolean;
-  readonly engineCostMs: number;
+  /** Ledger charges of this objective up to issuing this result (the final full-cost total, with the outer-timer residual, is in the ledger). */
+  readonly chargedBeforeReportMs: number;
   readonly traceIds: readonly string[];
   readonly proposals: readonly { readonly proposalId: string; readonly action: string; readonly status: "PENDING_HUMAN_APPROVAL" }[];
 };

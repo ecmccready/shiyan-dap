@@ -175,7 +175,7 @@ export function runObjective(engine: AethelDecisionEngine, raw: unknown, data?: 
   }));
   const result = engine.ledger.time("PLANNING_COORDINATION", "workbench B → workspace A result", () => {
     const rc: ResultContract = issueResultContract(handoff.c.contractHash, {
-      objectiveId: id, accepted: true, error: null, planHash: plan.planHash, deliveredHashes: executions.map((e) => e.deliveredHash), verified: executions.every((e) => e.verified), engineCostMs: 0,
+      objectiveId: id, accepted: true, error: null, planHash: plan.planHash, deliveredHashes: executions.map((e) => e.deliveredHash), verified: executions.every((e) => e.verified), chargedBeforeReportMs: engine.ledger.totalFor(id),
       traceIds: tracer.hops.map((h) => h.traceId), proposals: proposals.map((p) => ({ proposalId: p.proposal.proposalId, action: p.proposal.action, status: "PENDING_HUMAN_APPROVAL" as const })),
     });
     return { rc, back: acceptAtWorkspaceA(serializeContract(rc), handoff.c.contractHash) };

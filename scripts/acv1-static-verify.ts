@@ -4,7 +4,7 @@
  * names the exact commit it verified. Writes reports/acv-1/static.json.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { canonicalJson } from "../src/lib/aethel-v1/sha256";
 import { ACV1_EDITED_FILES, ACV1_GUARD_EDITS, ACV1_PATHS } from "./acv1-paths";
@@ -16,6 +16,9 @@ if (dirty.length) throw new Error(`tree not clean: ${dirty.join("; ")}`);
 const treeCommit = git("rev-parse", "HEAD");
 const run = (cmd: string, args: string[]) => spawnSync(cmd, args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
 
+// tsc runs on the source tree: earlier build output (.next, rebuildable) is removed first so stale generated route types
+// do not count; next build below regenerates it.
+rmSync(join(root, ".next"), { recursive: true, force: true });
 const tsc = run("npx", ["tsc", "--noEmit", "-p", "."]);
 const tscErrors = ((tsc.stdout ?? "") + (tsc.stderr ?? "")).split("\n").filter((l) => /error TS\d+/.test(l)).length;
 const lintFiles = [...new Set([...ACV1_PATHS, ...ACV1_EDITED_FILES, ...ACV1_GUARD_EDITS])].filter((f) => /\.(ts|tsx)$/.test(f) && existsSync(join(root, f)));
