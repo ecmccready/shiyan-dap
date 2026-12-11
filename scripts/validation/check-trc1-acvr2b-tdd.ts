@@ -84,6 +84,17 @@ const jp = join(tmp, "b.jsonl");
   const l = StoreB.loadDeferred(jp, envB);
   const full = verifyJournalTRC1A(readFileSync(jp, "utf8"));
   check("M1: the deferred loader accepts the journal with the same records, batches and head as the full verifier", l.ok && l.records === new Set(full.records.map((r) => r.provenance)).size && l.batches === full.batches && l.head === full.head && l.deferred === l.records);
+  {
+    const lz = StoreB.loadDeferred(jp, envB);
+    const order = verifyChainDeferredB(readFileSync(jp, "utf8")).records;
+    const p0 = order.find((r) => r.level > 0)!.provenance;
+    const vw = lz.store.view();
+    const viaView = vw.get(p0)!;
+    const viaBase = lz.store.get(p0)!;
+    check("M1 lazy: loaded records stay journal tuples until requested; a view's request builds a view-private record and leaves the base store unchanged", lz.store.size === lz.records && viaView !== viaBase && viaView.checksum === viaBase.checksum && lz.store.get(p0) === viaBase && vw.get(p0) === viaView);
+    const ent = lz.store.entries();
+    check("M1 lazy: entries() materializes every record in journal order with the loader's insertion order", ent.length === lz.records && ent.every((r, i) => lz.store.addedAt(r.provenance) === i));
+  }
   const rec = l.store.entries().find((r) => r.level > 0)!;
   const a1 = admitB(rec, rec.provenance, run, l.store.memo), a2 = admitB(rec, rec.provenance, run, l.store.memo);
   check("M1: a loaded record's first admission recomputes its checksum (deferred check) and later ones do not", a1.action === "REUSE" && a1.deferredCheck && !a1.recomputedChecksum && a2.action === "REUSE" && !a2.deferredCheck);

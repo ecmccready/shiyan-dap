@@ -12,6 +12,8 @@
  * separate deferredChecks counter, not in ops.hash, because whether a record arrives by load or by computation depends
  * on where the restarts fall). A record whose content was altered in the journal is therefore never reused: admission
  * refuses it (A2) and the unit is recomputed. The full verifier (verifyJournalTRC1A, unchanged) still runs in the probes.
+ * Loaded records stay journal tuples until first requested (materialized then; a snapshot view builds its own copy so
+ * the base store is never changed by another arm).
  * Software-runtime evidence on CPUs only.
  */
 import { hash } from "node:crypto";
@@ -59,7 +61,8 @@ export function admitB(rec: RecordTRC1A | undefined, provenance: string, running
 
 export interface StoreLikeB extends StoreLikeTRC1A { readonly memo: CheckMemoB }
 export type LoadResultB = { readonly ok: boolean; readonly reasons: string[]; readonly store: StoreB; readonly batches: number; readonly head: string; readonly records: number; readonly deferred: number };
-type BatchLine = { seq: number; prev: string; label: string; env: EnvTRC1; records: [string, number, string, string, string][]; hash: string };
+type RecordTupleB = [string, number, string, string, string];
+type BatchLine = { seq: number; prev: string; label: string; env: EnvTRC1; records: RecordTupleB[]; hash: string };
 
 export class StoreB implements StoreLikeB {
   readonly env: EnvTRC1;
@@ -67,13 +70,41 @@ export class StoreB implements StoreLikeB {
   private readonly envText: string;
   private readonly map = new Map<string, RecordTRC1A>();
   private readonly order = new Map<string, number>();
+  /** M1: loaded records not yet requested in this process stay as their journal tuples (materialized on first get). */
+  private readonly lazy = new Map<string, number>();
+  private lazyTuples: RecordTupleB[] = [];
+  private lazyEnvs: EnvTRC1[] = [];
+  private lazyOrder: number[] = [];
   counter = 0;
   private pending: RecordTRC1A[] = [];
   seq = 0;
   head = "genesis";
   constructor(env: EnvTRC1) { this.env = env; this.envText = envTextTRC1A(env); }
-  get size(): number { return this.map.size; }
-  get(provenance: string): RecordTRC1A | undefined { return this.map.get(provenance); }
+  get size(): number { return this.map.size + this.lazy.size; }
+  get(provenance: string): RecordTRC1A | undefined {
+    const r = this.map.get(provenance);
+    if (r !== undefined) return r;
+    const i = this.lazy.get(provenance);
+    return i === undefined ? undefined : this.materialize(provenance, i);
+  }
+  private build(provenance: string, i: number): RecordTRC1A {
+    const t = this.lazyTuples[i]!;
+    const r: RecordTRC1A = Object.freeze({ provenance, level: t[1], valueHex: t[2], env: this.lazyEnvs[i]!, contract: t[3], verified: true, checksum: t[4] });
+    arrivedByLoad.add(r);
+    return r;
+  }
+  private materialize(provenance: string, i: number): RecordTRC1A {
+    const r = this.build(provenance, i);
+    this.map.set(provenance, r); this.order.set(provenance, this.lazyOrder[i]!); this.lazy.delete(provenance);
+    return r;
+  }
+  /** For snapshot views: the base record if materialized, else a view-private copy built from the tuple (the base store is not changed, so one arm never does work for another). */
+  peek(provenance: string): RecordTRC1A | undefined {
+    const r = this.map.get(provenance);
+    if (r !== undefined) return r;
+    const i = this.lazy.get(provenance);
+    return i === undefined ? undefined : this.build(provenance, i);
+  }
   makeRecord(provenance: string, level: number, value: MatTRC1, verified: boolean): RecordTRC1A {
     const valueHex = valueHexTRC1A(value);
     const rec: RecordTRC1A = Object.freeze({ provenance, level, valueHex, env: this.env, contract: CONTRACT_ID, verified, checksum: sha(`rec1a|${provenance}|${level}|${this.envText}|${CONTRACT_ID}|${verified ? 1 : 0}|${valueHex}`) });
@@ -81,7 +112,7 @@ export class StoreB implements StoreLikeB {
     return rec;
   }
   put(r: RecordTRC1A): boolean {
-    if (!r.verified || !Object.isFrozen(r) || this.map.has(r.provenance)) return false;
+    if (!r.verified || !Object.isFrozen(r) || this.map.has(r.provenance) || this.lazy.has(r.provenance)) return false;
     this.map.set(r.provenance, r);
     this.order.set(r.provenance, this.counter); this.counter += 1;
     this.pending.push(r);
@@ -96,27 +127,29 @@ export class StoreB implements StoreLikeB {
     this.seq += 1; this.head = h; this.pending = [];
     return { bytes: Buffer.byteLength(line), head: h, records: recs.length };
   }
-  entries(): RecordTRC1A[] { return [...this.map.values()]; }
-  addedAt(provenance: string): number | undefined { return this.order.get(provenance); }
+  entries(): RecordTRC1A[] { for (const [p, i] of [...this.lazy]) this.materialize(p, i); return [...this.map.values()].sort((a, b) => this.order.get(a.provenance)! - this.order.get(b.provenance)!); }
+  addedAt(provenance: string): number | undefined { const o = this.order.get(provenance); if (o !== undefined) return o; const i = this.lazy.get(provenance); return i === undefined ? undefined : this.lazyOrder[i]; }
   view(): ViewB { return new ViewB(this, this.counter); }
   /** Deferred-verification load (M1): sequence, chain links and batch hashes now; each record's checksum at its first admission. */
   static loadDeferred(path: string, running: EnvTRC1): LoadResultB {
     const empty = new StoreB(running);
     if (!existsSync(path)) return { ok: false, reasons: ["journal missing"], store: empty, batches: 0, head: "genesis", records: 0, deferred: 0 };
-    const v = verifyChainDeferredB(readFileSync(path, "utf8"));
+    const v = verifyChainTuplesB(readFileSync(path, "utf8"));
     if (!v.ok) return { ok: false, reasons: v.reasons, store: empty, batches: v.batches, head: v.head, records: 0, deferred: 0 };
     const store = new StoreB(running);
-    for (const r of v.records) { if (store.map.has(r.provenance)) continue; store.map.set(r.provenance, r); store.order.set(r.provenance, store.counter); store.counter += 1; }
+    store.lazyTuples = v.tuples; store.lazyEnvs = v.envs; store.lazyOrder = new Array<number>(v.tuples.length);
+    for (let i = 0; i < v.tuples.length; i += 1) { const p = v.tuples[i]![0]; if (store.lazy.has(p)) continue; store.lazy.set(p, i); store.lazyOrder[i] = store.counter; store.counter += 1; }
     store.seq = v.batches; store.head = v.head;
     return { ok: true, reasons: [], store, batches: v.batches, head: v.head, records: store.size, deferred: store.size };
   }
 }
 
-/** Load-time verification of M1: consecutive sequence from 0, every prev link, every batch hash over the ordered record checksums. Record content checks are deferred to first admission. */
-export function verifyChainDeferredB(text: string): { ok: boolean; reasons: string[]; batches: number; head: string; records: RecordTRC1A[] } {
+/** Load-time verification of M1: consecutive sequence from 0, every prev link, every batch hash over the ordered record checksums. Record content checks are deferred to first admission; records stay journal tuples. */
+export function verifyChainTuplesB(text: string): { ok: boolean; reasons: string[]; batches: number; head: string; tuples: RecordTupleB[]; envs: EnvTRC1[] } {
   const reasons: string[] = [];
-  const records: RecordTRC1A[] = [];
-  const envs = new Map<string, EnvTRC1>();
+  const tuples: RecordTupleB[] = [];
+  const envs: EnvTRC1[] = [];
+  const envByText = new Map<string, EnvTRC1>();
   let prev = "genesis";
   let seq = 0;
   for (const line of text.split("\n")) {
@@ -124,22 +157,28 @@ export function verifyChainDeferredB(text: string): { ok: boolean; reasons: stri
     let b: BatchLine;
     try { b = JSON.parse(line) as BatchLine; } catch { reasons.push(`batch ${seq} is not JSON`); break; }
     const et = envTextTRC1A(b.env);
-    if (!envs.has(et)) envs.set(et, b.env);
-    const env = envs.get(et)!;
+    if (!envByText.has(et)) envByText.set(et, b.env);
+    const env = envByText.get(et)!;
     if (b.seq !== seq) reasons.push(`batch ${seq}: sequence ${b.seq}`);
     if (b.prev !== prev) reasons.push(`batch ${seq}: chain link broken`);
     const sums = new Array<string>(b.records.length);
     for (let i = 0; i < b.records.length; i += 1) sums[i] = b.records[i]![4];
     if (batchHashTRC1A(b.seq, b.prev, b.label, et, sums) !== b.hash) reasons.push(`batch ${seq}: hash does not recompute`);
     if (reasons.length) break;
-    for (const [provenance, level, valueHex, contract, checksum] of b.records) {
-      const r: RecordTRC1A = Object.freeze({ provenance, level, valueHex, env, contract, verified: true, checksum });
-      arrivedByLoad.add(r);
-      records.push(r);
-    }
+    for (const t of b.records) { tuples.push(t); envs.push(env); }
     prev = b.hash; seq += 1;
   }
-  return { ok: reasons.length === 0, reasons, batches: seq, head: prev, records };
+  return { ok: reasons.length === 0, reasons, batches: seq, head: prev, tuples, envs };
+}
+/** The same verification, materializing every record (used by the probes and the TDD). */
+export function verifyChainDeferredB(text: string): { ok: boolean; reasons: string[]; batches: number; head: string; records: RecordTRC1A[] } {
+  const v = verifyChainTuplesB(text);
+  const records = v.tuples.map(([provenance, level, valueHex, contract, checksum], i) => {
+    const r: RecordTRC1A = Object.freeze({ provenance, level, valueHex, env: v.envs[i]!, contract, verified: true, checksum });
+    arrivedByLoad.add(r);
+    return r;
+  });
+  return { ok: v.ok, reasons: v.reasons, batches: v.batches, head: v.head, records };
 }
 
 /** Copy-on-write snapshot view (the fixed-depth sweep E″b@d): admits only records retained before the snapshot; writes and checksum verdicts stay local (a sweep arm never pre-pays a deferred check for the primary). */
@@ -147,12 +186,16 @@ export class ViewB implements StoreLikeB {
   readonly env: EnvTRC1;
   readonly memo: CheckMemoB;
   private readonly local: StoreB;
+  private readonly cache = new Map<string, RecordTRC1A>();
   constructor(private readonly base: StoreB, private readonly at: number) { this.env = base.env; this.local = new StoreB(base.env); this.memo = new CheckMemoB(base.memo); }
   get(provenance: string): RecordTRC1A | undefined {
     const l = this.local.get(provenance);
     if (l) return l;
     const i = this.base.addedAt(provenance);
-    return i !== undefined && i < this.at ? this.base.get(provenance) : undefined;
+    if (i === undefined || i >= this.at) return undefined;
+    let c = this.cache.get(provenance);
+    if (c === undefined) { c = this.base.peek(provenance)!; this.cache.set(provenance, c); }
+    return c;
   }
   put(r: RecordTRC1A): boolean { return this.get(r.provenance) ? false : this.local.put(r); }
   makeRecord(provenance: string, level: number, value: MatTRC1, verified: boolean): RecordTRC1A { const r = this.local.makeRecord(provenance, level, value, verified); if (verified) this.memo.add(r); return r; }
