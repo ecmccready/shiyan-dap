@@ -35,4 +35,11 @@ software simulation research. 4D-SCP STUB (power: needs real board). The physica
 gate LOCKED (0 of 5). Costs are measured CPU milliseconds on one shared VM; they are not customer savings. Commitments and
 spending remain human decisions.
 
+## Held-out result (sealed, run once)
+
+NOT MET: 23 of 24 checks PASS (P4 after static verification); E3 failed on breadth (7 of 10 families net-positive; 8
+required). Worst-family regret 7.4% (sort), below the 10% limit. graph-sp lost 221.8%, mainly from one exploration-debt
+run of a slow strategy (59.81 ms) that the rule did not cap by cost; matmul and gram stayed negative. See
+`reports/acv-2-2/disclosures.json`.
+
 Results: `reports/acv-2-2/` (verdict, preregistration, held-out evidence). Check: `npm run check:acv22`.
