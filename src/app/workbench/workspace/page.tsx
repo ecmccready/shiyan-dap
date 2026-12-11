@@ -11,6 +11,7 @@ import ImprovementRuntimeAmendmentA from "@/components/capability/ImprovementRun
 import CrossEnvironmentTransfer from "@/components/capability/CrossEnvironmentTransfer";
 import CrossEnvironmentTransferAmendmentA from "@/components/capability/CrossEnvironmentTransferAmendmentA";
 import TetrahedralRecursiveCompositionTRC1 from "@/components/capability/TetrahedralRecursiveCompositionTRC1";
+import TetrahedralACVR2Section from "@/components/capability/TetrahedralACVR2Section";
 
 export default function WorkspacePage() {
   const hydrated = useHydrated();
@@ -52,6 +53,7 @@ export default function WorkspacePage() {
         <CrossEnvironmentTransfer />
         <CrossEnvironmentTransferAmendmentA />
         <TetrahedralRecursiveCompositionTRC1 />
+        <TetrahedralACVR2Section />
         <nav className="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
           <Link className="underline" href="/workbench/history">History</Link>
           <Link className="underline" href="/workbench">Workbench</Link>
