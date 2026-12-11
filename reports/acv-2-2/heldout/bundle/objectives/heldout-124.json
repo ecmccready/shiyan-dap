@@ -1,0 +1,139 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 124,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-124",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "poly-sq",
+        "kind": "leaf",
+        "seed": 53007124,
+        "size": 1992
+      }
+    },
+    "objectiveId": "heldout-124",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "poly-sq|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "poly-sq",
+      "leafId": "heldout-124/0",
+      "mode": "exploit",
+      "size": 1992,
+      "transfer": {
+        "detail": "evidence for square-karatsuba32 reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "square-karatsuba32",
+      "deliveredArm": "square-karatsuba32",
+      "deliveredMs": 12.044276999999965,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-124/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": {
+        "arm": "square-karatsuba32",
+        "equivalent": true
+      },
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "0f81d60202bf0ba3d32fee267c514890b746b7e13eb9385d56b8085599b99540",
+      "invalidated": [],
+      "leafId": "heldout-124/0",
+      "nonConverged": [],
+      "referenceHash": "0f81d60202bf0ba3d32fee267c514890b746b7e13eb9385d56b8085599b99540",
+      "repeatHashes": [
+        "0f81d60202bf0ba3d32fee267c514890b746b7e13eb9385d56b8085599b99540",
+        "0f81d60202bf0ba3d32fee267c514890b746b7e13eb9385d56b8085599b99540",
+        "0f81d60202bf0ba3d32fee267c514890b746b7e13eb9385d56b8085599b99540"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "square-karatsuba32": [
+          11.775015000000053,
+          12.532264999999938,
+          11.936607999999978
+        ],
+        "square-karatsuba64": [
+          12.958808999999974,
+          13.066137000000026,
+          12.851912999999968
+        ],
+        "square-schoolbook-baseline": [
+          43.52616999999998,
+          41.80372999999997,
+          42.53936599999997
+        ]
+      }
+    ],
+    "baselineMs": 42.53936599999997,
+    "engineCostMs": 13.364220000000046,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.0683489999998983,
+      "EXECUTION": 12.044276999999965,
+      "LEARNING": 0.05026799999996001,
+      "MEMORY": 0.15176499999995485,
+      "PLANNING_COORDINATION": 0.7146150000002081,
+      "VERIFICATION": 0.33494600000005903
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        43.52616999999998,
+        41.80372999999997,
+        42.53936599999997
+      ]
+    ],
+    "savingMs": 29.175145999999927
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

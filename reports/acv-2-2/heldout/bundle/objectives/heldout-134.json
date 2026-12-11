@@ -1,0 +1,141 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 134,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-134",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "matmul",
+        "kind": "leaf",
+        "seed": 53007134,
+        "size": 213
+      }
+    },
+    "objectiveId": "heldout-134",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "matmul|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "matmul",
+      "leafId": "heldout-134/0",
+      "mode": "exploit",
+      "size": 213,
+      "transfer": {
+        "detail": "evidence for mm-transpose reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "mm-transpose",
+      "deliveredArm": "mm-transpose",
+      "deliveredMs": 13.416508000000022,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-134/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "13beb3a9e3449a8e2e40d066a5f1d7a0bcb018804fe9547f643bae3bd69f8ff7",
+      "invalidated": [],
+      "leafId": "heldout-134/0",
+      "nonConverged": [],
+      "referenceHash": "13beb3a9e3449a8e2e40d066a5f1d7a0bcb018804fe9547f643bae3bd69f8ff7",
+      "repeatHashes": [
+        "13beb3a9e3449a8e2e40d066a5f1d7a0bcb018804fe9547f643bae3bd69f8ff7",
+        "13beb3a9e3449a8e2e40d066a5f1d7a0bcb018804fe9547f643bae3bd69f8ff7",
+        "13beb3a9e3449a8e2e40d066a5f1d7a0bcb018804fe9547f643bae3bd69f8ff7"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "mm-blocked32": [
+          14.332032000000027,
+          14.369597999999996,
+          14.337798999999904
+        ],
+        "mm-ijk-baseline": [
+          13.535871999999927,
+          13.583630999999968,
+          13.496887000000015
+        ],
+        "mm-ikj": [
+          13.940672999999833,
+          13.984527999999955,
+          13.944381000000021
+        ],
+        "mm-transpose": [
+          12.932056999999986,
+          12.816523999999845,
+          12.777385000000095
+        ]
+      }
+    ],
+    "baselineMs": 13.535871999999927,
+    "engineCostMs": 15.40006799999992,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.11277500000005602,
+      "EXECUTION": 13.416508000000022,
+      "LEARNING": 0,
+      "MEMORY": 0.0036519999998745334,
+      "PLANNING_COORDINATION": 0.7218210000000909,
+      "VERIFICATION": 1.1453119999998762
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        13.535871999999927,
+        13.583630999999968,
+        13.496887000000015
+      ]
+    ],
+    "savingMs": -1.8641959999999926
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

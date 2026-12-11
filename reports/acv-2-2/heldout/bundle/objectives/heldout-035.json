@@ -1,0 +1,140 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 35,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-035",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 53007035,
+        "size": 901
+      }
+    },
+    "objectiveId": "heldout-035",
+    "phase": 1
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|M|default",
+      "contextConverged": false,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-035/0",
+      "mode": "family-transfer",
+      "size": 901,
+      "transfer": {
+        "detail": "measured cost per unit of declared work extrapolated from other contexts of the family (3 strategies)",
+        "kind": "family-size-transfer"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba64",
+      "deliveredArm": "conv-karatsuba64",
+      "deliveredMs": 4.1984480000000985,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-035/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": {
+        "accepted": true,
+        "arm": "conv-karatsuba32",
+        "ms": 3.728299999999763
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "214b0341d28c81640b3547e4bcf9e8bc55b5e9a2bd8995943599db3b13bd4b5a",
+      "invalidated": [],
+      "leafId": "heldout-035/0",
+      "nonConverged": [],
+      "referenceHash": "214b0341d28c81640b3547e4bcf9e8bc55b5e9a2bd8995943599db3b13bd4b5a",
+      "repeatHashes": [
+        "214b0341d28c81640b3547e4bcf9e8bc55b5e9a2bd8995943599db3b13bd4b5a",
+        "214b0341d28c81640b3547e4bcf9e8bc55b5e9a2bd8995943599db3b13bd4b5a",
+        "214b0341d28c81640b3547e4bcf9e8bc55b5e9a2bd8995943599db3b13bd4b5a"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          3.699902000000293,
+          3.641798999999992,
+          3.666078999999627
+        ],
+        "conv-karatsuba64": [
+          4.091384999999718,
+          4.047516999999971,
+          4.404789000000164
+        ],
+        "conv-schoolbook-baseline": [
+          8.793766999999207,
+          8.665179000000535,
+          8.584674000000632
+        ]
+      }
+    ],
+    "baselineMs": 8.665179000000535,
+    "engineCostMs": 8.693645000000288,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.018834999999853608,
+      "EXECUTION": 4.1984480000000985,
+      "LEARNING": 3.728299999999763,
+      "MEMORY": 0.1132499999994252,
+      "PLANNING_COORDINATION": 0.3796340000008058,
+      "VERIFICATION": 0.25517800000034185
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        8.793766999999207,
+        8.665179000000535,
+        8.584674000000632
+      ]
+    ],
+    "savingMs": -0.028465999999752967
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

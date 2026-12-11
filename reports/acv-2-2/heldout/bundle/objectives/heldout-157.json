@@ -1,0 +1,214 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 157,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "cpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-157",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "children": [
+          {
+            "distribution": "dna",
+            "family": "pattern-match",
+            "kind": "leaf",
+            "seed": 15300254,
+            "size": 250669
+          },
+          {
+            "distribution": "uniform",
+            "family": "spmv",
+            "kind": "leaf",
+            "seed": 680928625,
+            "size": 1711
+          }
+        ],
+        "kind": "composite",
+        "label": "pipeline pattern-match + spmv"
+      }
+    },
+    "objectiveId": "heldout-157",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "pattern-match|M|dna",
+      "contextConverged": false,
+      "descriptor": "dna",
+      "domain": "string",
+      "family": "pattern-match",
+      "leafId": "heldout-157/0",
+      "mode": "exploit",
+      "size": 250669,
+      "transfer": null
+    },
+    {
+      "context": "spmv|L|uniform",
+      "contextConverged": false,
+      "descriptor": "uniform",
+      "domain": "sparse",
+      "family": "spmv",
+      "leafId": "heldout-157/1",
+      "mode": "exploit",
+      "size": 1711,
+      "transfer": {
+        "detail": "evidence for spmv-coo reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "boyer-moore-horspool",
+      "deliveredArm": "boyer-moore-horspool",
+      "deliveredMs": 0.8588549999994939,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-157/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    },
+    {
+      "chosenArm": "spmv-coo",
+      "deliveredArm": "spmv-coo",
+      "deliveredMs": 0.08369200000015553,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-157/1",
+      "probeSize": null,
+      "probes": [],
+      "refusal": null,
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "cpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "c414656144e7e5b5c90c932516b97f49dd745b95a2785f28cc49cc68cbd85a48",
+      "invalidated": [],
+      "leafId": "heldout-157/0",
+      "nonConverged": [],
+      "referenceHash": "c414656144e7e5b5c90c932516b97f49dd745b95a2785f28cc49cc68cbd85a48",
+      "repeatHashes": [
+        "c414656144e7e5b5c90c932516b97f49dd745b95a2785f28cc49cc68cbd85a48",
+        "c414656144e7e5b5c90c932516b97f49dd745b95a2785f28cc49cc68cbd85a48",
+        "c414656144e7e5b5c90c932516b97f49dd745b95a2785f28cc49cc68cbd85a48"
+      ]
+    },
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "f6e1568257ab5a08dfb2398c75fed2d30853392f0c670a8503a796b4a882b468",
+      "invalidated": [],
+      "leafId": "heldout-157/1",
+      "nonConverged": [],
+      "referenceHash": "f6e1568257ab5a08dfb2398c75fed2d30853392f0c670a8503a796b4a882b468",
+      "repeatHashes": [
+        "f6e1568257ab5a08dfb2398c75fed2d30853392f0c670a8503a796b4a882b468",
+        "f6e1568257ab5a08dfb2398c75fed2d30853392f0c670a8503a796b4a882b468",
+        "f6e1568257ab5a08dfb2398c75fed2d30853392f0c670a8503a796b4a882b468"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "boyer-moore-horspool": [
+          0.8540269999994052,
+          0.8340790000002016,
+          0.8167999999996027
+        ],
+        "kmp": [
+          1.660331000000042,
+          1.6722799999997733,
+          1.6098990000000413
+        ],
+        "naive-scan-reference": [
+          1.7596039999998538,
+          1.657230000000709,
+          1.6241070000005493
+        ]
+      },
+      {
+        "spmv-coo": [
+          0.12394899999981135,
+          0.07289700000001176,
+          0.07844199999999546
+        ],
+        "spmv-csr": [
+          0.1353930000004766,
+          0.12302399999953195,
+          0.11939700000039011
+        ],
+        "spmv-dense-reference": [
+          10.80850399999963,
+          10.658656999999948,
+          15.727461999999832
+        ]
+      }
+    ],
+    "baselineMs": 12.465734000000339,
+    "engineCostMs": 2.1485069999998814,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.06471800000053918,
+      "EXECUTION": 0.9425469999996494,
+      "LEARNING": 0,
+      "MEMORY": 0.09265200000027107,
+      "PLANNING_COORDINATION": 0.7104330000001937,
+      "VERIFICATION": 0.338156999999228
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.7596039999998538,
+        1.657230000000709,
+        1.6241070000005493
+      ],
+      [
+        10.80850399999963,
+        10.658656999999948,
+        15.727461999999832
+      ]
+    ],
+    "savingMs": 10.317227000000457
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

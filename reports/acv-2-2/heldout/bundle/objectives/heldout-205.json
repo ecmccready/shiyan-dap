@@ -1,0 +1,144 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 205,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "physical-chip"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-205",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "default",
+        "family": "conv",
+        "kind": "leaf",
+        "seed": 53007206,
+        "size": 2043
+      }
+    },
+    "objectiveId": "heldout-205",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "conv|L|default",
+      "contextConverged": true,
+      "descriptor": "default",
+      "domain": "numerical",
+      "family": "conv",
+      "leafId": "heldout-205/0",
+      "mode": "exploit",
+      "size": 2043,
+      "transfer": {
+        "detail": "evidence for conv-karatsuba32 reloaded from a previous process (cpu-node-v24.22.3-pid773042-phase2)",
+        "kind": "cross-environment-reuse"
+      }
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "conv-karatsuba32",
+      "deliveredArm": "conv-karatsuba32",
+      "deliveredMs": 16.02302299999974,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-205/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_ESTABLISHED",
+        "evidenceClass": "NONE",
+        "message": "No fabricated Aethel processor exists. No physical power savings and no production silicon advantage are demonstrated. Requests return NOT_ESTABLISHED with a null timing and fall back to the CPU. Device probe: not probed.",
+        "ok": false,
+        "status": "NOT_ESTABLISHED",
+        "substrate": "physical-chip",
+        "timingMs": null
+      },
+      "remeasured": null,
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "physical-chip",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "8bfc3939e5a4158fff72da924eabd9ac278e36dab2b7eac76bc73f0e11d3046e",
+      "invalidated": [],
+      "leafId": "heldout-205/0",
+      "nonConverged": [],
+      "referenceHash": "8bfc3939e5a4158fff72da924eabd9ac278e36dab2b7eac76bc73f0e11d3046e",
+      "repeatHashes": [
+        "8bfc3939e5a4158fff72da924eabd9ac278e36dab2b7eac76bc73f0e11d3046e",
+        "8bfc3939e5a4158fff72da924eabd9ac278e36dab2b7eac76bc73f0e11d3046e",
+        "8bfc3939e5a4158fff72da924eabd9ac278e36dab2b7eac76bc73f0e11d3046e"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "conv-karatsuba32": [
+          11.726871000000756,
+          11.378426999999647,
+          12.039359999998851
+        ],
+        "conv-karatsuba64": [
+          13.050860999999713,
+          13.18610500000068,
+          12.81945000000087
+        ],
+        "conv-schoolbook-baseline": [
+          45.718746000000465,
+          45.82586300000003,
+          44.14427500000056
+        ]
+      }
+    ],
+    "baselineMs": 45.718746000000465,
+    "engineCostMs": 17.08439299999918,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.05830400000195368,
+      "EXECUTION": 16.02302299999974,
+      "LEARNING": 0,
+      "MEMORY": 0.003259999999499996,
+      "PLANNING_COORDINATION": 0.6421199999949749,
+      "VERIFICATION": 0.35768600000301376
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        45.718746000000465,
+        45.82586300000003,
+        44.14427500000056
+      ]
+    ],
+    "savingMs": 28.634353000001283
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}

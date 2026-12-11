@@ -1,0 +1,145 @@
+{
+  "stage1Objective": {
+    "accepted": true,
+    "error": null,
+    "index": 150,
+    "objective": {
+      "baseline": "frozen-reference-strategy",
+      "constraints": {
+        "correctness": "bit-exact-or-declared-tolerance",
+        "preferredTarget": "gpu"
+      },
+      "desiredOutcome": "lower-full-cost-same-verified-output",
+      "externalDependencies": [],
+      "objectiveId": "heldout-150",
+      "originator": "workspace-autonomous",
+      "workload": {
+        "distribution": "random",
+        "family": "graph-sp",
+        "kind": "leaf",
+        "seed": 53007150,
+        "size": 6084
+      }
+    },
+    "objectiveId": "heldout-150",
+    "phase": 2
+  },
+  "stage2Characterization": [
+    {
+      "context": "graph-sp|L|random",
+      "contextConverged": false,
+      "descriptor": "random",
+      "domain": "graph",
+      "family": "graph-sp",
+      "leafId": "heldout-150/0",
+      "mode": "exploit",
+      "size": 6084,
+      "transfer": null
+    }
+  ],
+  "stage3Execution": [
+    {
+      "chosenArm": "bellman-ford-reference",
+      "deliveredArm": "bellman-ford-reference",
+      "deliveredMs": 1.1533110000000306,
+      "deliveredStatus": "complete",
+      "excluded": [],
+      "fallback": null,
+      "iterations": null,
+      "leafId": "heldout-150/0",
+      "probeSize": null,
+      "probes": [],
+      "refusal": {
+        "code": "NOT_AVAILABLE",
+        "evidenceClass": "NONE",
+        "message": "No GPU device adapter exists in this build. Requests return NOT_AVAILABLE with a null timing and fall back to the CPU. No GPU result or GPU timing is claimed. Device probe: not probed.",
+        "ok": false,
+        "status": "ARCHITECTURE_TARGET",
+        "substrate": "gpu",
+        "timingMs": null
+      },
+      "remeasured": {
+        "accepted": true,
+        "arm": "dijkstra-array",
+        "ms": 59.814878000000135
+      },
+      "reuseGate": null,
+      "substrateExecuted": "cpu",
+      "substrateRequested": "gpu",
+      "virtualSilicon": null
+    }
+  ],
+  "stage4Verification": [
+    {
+      "certificatePass": true,
+      "deliveredCorrect": true,
+      "deliveredHash": "d58f86268b058b7ddffdbe5f2fd6afa09596fbe1796edc74959c2b5cf889cf8d",
+      "invalidated": [],
+      "leafId": "heldout-150/0",
+      "nonConverged": [],
+      "referenceHash": "d58f86268b058b7ddffdbe5f2fd6afa09596fbe1796edc74959c2b5cf889cf8d",
+      "repeatHashes": [
+        "d58f86268b058b7ddffdbe5f2fd6afa09596fbe1796edc74959c2b5cf889cf8d",
+        "d58f86268b058b7ddffdbe5f2fd6afa09596fbe1796edc74959c2b5cf889cf8d",
+        "d58f86268b058b7ddffdbe5f2fd6afa09596fbe1796edc74959c2b5cf889cf8d"
+      ]
+    }
+  ],
+  "stage5Economics": {
+    "armRepeatsMs": [
+      {
+        "bellman-ford-reference": [
+          1.158773999999994,
+          1.1062289999999848,
+          1.1030110000001514
+        ],
+        "dijkstra-array": [
+          59.99523799999997,
+          58.872715999999855,
+          59.87823900000012
+        ],
+        "dijkstra-binary-heap": [
+          1.3258639999999104,
+          1.247382000000016,
+          1.2903379999997924
+        ]
+      }
+    ],
+    "baselineMs": 1.1062289999999848,
+    "engineCostMs": 62.834150000000136,
+    "ledger": {
+      "CONVERGENCE_CHECK": 0.39176499999985026,
+      "EXECUTION": 1.1533110000000306,
+      "LEARNING": 59.814878000000135,
+      "MEMORY": 0.2458230000002004,
+      "PLANNING_COORDINATION": 0.7472099999999955,
+      "VERIFICATION": 0.48116299999992407
+    },
+    "provenance": {
+      "commitmentsAndSpend": "human sign-off required",
+      "customerSavingsClaim": false,
+      "measured": true,
+      "selfCertifiedCustomerSuccess": false,
+      "source": "full-cost ledger (engine) and repeated evaluator measurement of the frozen reference strategy, same machine"
+    },
+    "referenceRepeatsMs": [
+      [
+        1.158773999999994,
+        1.1062289999999848,
+        1.1030110000001514
+      ]
+    ],
+    "savingMs": -61.72792100000015
+  },
+  "stage6Governance": {
+    "contractRoundTripLossless": true,
+    "governance": {
+      "agentApprovalsRejected": 3,
+      "allowed": 0,
+      "blockedWithoutSignoff": 3,
+      "proposals": 3
+    },
+    "resultAccepted": true,
+    "tamperedContractRejected": true
+  }
+}
