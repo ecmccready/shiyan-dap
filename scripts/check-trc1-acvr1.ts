@@ -15,6 +15,7 @@ import { verifyJournalTRC1 } from "../src/lib/capability/engine/trc1/self-trc1";
 import { TRC1_VIEW_PATH, trc1ViewFile } from "../src/lib/capability/engine/trc1/view-trc1";
 import { COMMITS_TRC1 } from "../src/lib/capability/engine/trc1/commits-trc1";
 import { TRC1_EDITED_FILES, TRC1_FIXTURES, TRC1_GUARD_EDITS, TRC1_PATHS } from "./trc1-acvr1-paths";
+import { TRC1B_EDITED_FILES, TRC1B_GUARD_EDITS, TRC1B_PATHS } from "./trc1b-amendment-paths"; // TRC-1 + ACVR-2 Amendment B guard
 
 const root = join(import.meta.dirname, "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -49,6 +50,7 @@ check("the smoke disclosure is sealed and complete", prereg.smokeDisclosure === 
 // 2. Scope: only TRC-1 files, additive edits and guard lines; protected paths untouched
 const changed = git("diff", "--name-only", BASE_COMMIT_TRC1, "--").split("\n").filter(Boolean).filter((rel) => rel !== "tsconfig.tsbuildinfo");
 const allowed = new Set([...TRC1_PATHS, ...TRC1_EDITED_FILES, ...TRC1_GUARD_EDITS]);
+for (const rel of [...TRC1B_PATHS, ...TRC1B_EDITED_FILES, ...TRC1B_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment B files are checked by check:trc1-acvr2b
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff stays inside the TRC-1 files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || rel.startsWith("fixtures/") && !TRC1_PATHS.includes(rel));
