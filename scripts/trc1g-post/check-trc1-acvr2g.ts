@@ -25,6 +25,8 @@ import { SMOKE_DISCLOSURE_G } from "../../src/lib/capability/engine/trc1g/smoke-
 import { evaluateG, type EvaluationG } from "../../src/lib/capability/engine/trc1g/workspace/gates-g";
 import { G_VIEW_PATH, gViewFile, gViewInputs } from "./trc1-acvr2g-view";
 import { TRC1G_EDITED_FILES, TRC1G_EXPECTED_EFFECTS, TRC1G_FIXTURES, TRC1G_GUARD_EDITS, TRC1G_PATHS } from "../trc1g-amendment-paths";
+import { TRC1H_EDITED_FILES, TRC1H_GUARD_EDITS, TRC1H_PATHS } from "../trc1h-amendment-paths"; // TRC-1 + ACVR-2 Amendment H guard (after Amendment G)
+import { TRC1I_EDITED_FILES, TRC1I_GUARD_EDITS, TRC1I_PATHS } from "../trc1i-amendment-paths"; // TRC-1 + ACVR-2 Amendment I guard (after Amendment H)
 
 const root = join(import.meta.dirname, "..", "..");
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
@@ -70,6 +72,8 @@ const o = (JSON.parse(read("fixtures/capability/trc1-acvr1.json")) as { evaluati
 check("TRC-1's original result is intact: NOT MET, ΔC -0.007522", o.verdict === "NOT MET" && o.primary.dC !== null && o.primary.dC.toFixed(6) === "-0.007522");
 const changed = git("diff", "--name-only", BASE_COMMIT_G, "--").split("\n").filter(Boolean).filter((rel) => rel !== "tsconfig.tsbuildinfo");
 const allowed = new Set([...TRC1G_PATHS, ...TRC1G_EDITED_FILES, ...TRC1G_GUARD_EDITS]);
+for (const rel of [...TRC1H_PATHS, ...TRC1H_EDITED_FILES, ...TRC1H_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment H files are checked by check:trc1-acvr2h
+for (const rel of [...TRC1I_PATHS, ...TRC1I_EDITED_FILES, ...TRC1I_GUARD_EDITS]) allowed.add(rel); // TRC-1 + ACVR-2 Amendment I files are checked by check:trc1-acvr2i
 const outside = changed.filter((rel) => !allowed.has(rel));
 check("the diff from the base stays inside Amendment G's files, its additive edits and its guard edits", outside.length === 0, outside.join(", "));
 const protectedHit = changed.filter((rel) => rel.startsWith("src/lib/level4/") || rel.startsWith("hw/scp4d/") || /misdiagnosis|roe/i.test(rel) || /^README|LICENSE|licen[cs]e/i.test(rel) || (rel.startsWith("fixtures/") && !TRC1G_FIXTURES.includes(rel)));
