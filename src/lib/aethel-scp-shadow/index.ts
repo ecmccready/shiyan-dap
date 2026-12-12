@@ -34,6 +34,43 @@ export const SCP_SHADOW_POWER = "needs real board" as const;
 export const SCP_SHADOW_NOTICE =
   "Software-model shadow only. Frame routes come from the frozen aethel.exec/1 port of the sealed ACV-2.8 selector; the round trip compares a software model of each routed path with a direct CPU reference. No 4D-SCP, RTL, FPGA or board ran. 4D-SCP stays STUB_ONLY, CPU is the only live customer execution substrate, timing_ms is null, power needs real board, acquisition gate LOCKED (0 of 5).";
 
+/**
+ * Pure, deterministic recursive clone-and-freeze. Arrays and plain objects are cloned (key order preserved) and every nested object and
+ * array is frozen, so a returned value never aliases mutable state owned by this module or by aethel.exec/1. Primitives pass through.
+ */
+export function deepCloneAndFreeze<T>(value: T): T {
+  const seen = new WeakMap<object, unknown>();
+  const walk = (v: unknown): unknown => {
+    if (v === null || typeof v !== "object") return v;
+    const hit = seen.get(v);
+    if (hit !== undefined) return hit;
+    if (Array.isArray(v)) {
+      const out: unknown[] = [];
+      seen.set(v, out);
+      for (const item of v as readonly unknown[]) out.push(walk(item));
+      return Object.freeze(out);
+    }
+    const out: Record<string, unknown> = {};
+    seen.set(v, out);
+    for (const [k, item] of Object.entries(v as Record<string, unknown>)) out[k] = walk(item);
+    return Object.freeze(out);
+  };
+  return walk(value) as T;
+}
+
+/** Boundary fields carried, verbatim, by every shadow response and every shadow rejection. */
+const SCP_SHADOW_BOUNDARY = deepCloneAndFreeze({
+  advisory: true,
+  executed: false,
+  executed_on: "software-model",
+  substrate: "4d-scp",
+  availability: "STUB_ONLY",
+  timing_ms: null,
+  power: SCP_SHADOW_POWER,
+  acquisition_gate: SCP_SHADOW_ACQUISITION_GATE,
+  customer_execution_substrate: "cpu",
+} as const);
+
 export type ScpShadowPresetId = "alternating" | "bursty" | "sparse-steady" | "phase-shift";
 
 /** Illustrative deterministic preset traces (24 frames, the sealed frames-per-instance). They are not sealed seeds and carry no measurement. */
@@ -93,9 +130,55 @@ export type ScpShadowResponse = {
   readonly shadow_sha256: string;
 };
 
-export type ScpShadowOutcome =
-  | { readonly ok: true; readonly body: ScpShadowResponse }
-  | { readonly ok: false; readonly code: "INVALID_SUBMISSION" | "ROUNDTRIP_MISMATCH"; readonly problems: readonly string[] };
+/** Structured, deeply frozen rejection. Never thrown; carries every mandatory boundary field. */
+export type ScpShadowRejection = {
+  readonly ok: false;
+  readonly status: 400 | 500;
+  readonly code: "INVALID_SUBMISSION" | "ROUNDTRIP_MISMATCH";
+  readonly error: string;
+  readonly problems: readonly string[];
+  readonly contract_version: typeof SCP_SHADOW_CONTRACT_VERSION;
+  readonly advisory: true;
+  readonly executed: false;
+  readonly executed_on: "software-model";
+  readonly substrate: "4d-scp";
+  readonly availability: "STUB_ONLY";
+  readonly timing_ms: null;
+  readonly power: typeof SCP_SHADOW_POWER;
+  readonly acquisition_gate: typeof SCP_SHADOW_ACQUISITION_GATE;
+  readonly customer_execution_substrate: "cpu";
+};
+
+export type ScpShadowOutcome = { readonly ok: true; readonly body: ScpShadowResponse } | ScpShadowRejection;
+
+function shadowReject(code: ScpShadowRejection["code"], status: 400 | 500, problems: readonly string[]): ScpShadowRejection {
+  const list = problems.length > 0 ? problems.slice() : ["submission rejected"];
+  return deepCloneAndFreeze({ ok: false, status, code, error: list[0], problems: list, contract_version: SCP_SHADOW_CONTRACT_VERSION, ...SCP_SHADOW_BOUNDARY } as ScpShadowRejection);
+}
+
+type ShadowRead = { readonly ok: true; readonly request_id: unknown; readonly events: unknown } | { readonly ok: false; readonly problems: readonly string[] };
+
+/** Reads an unknown input without throwing: plain object, only the two known fields, bounded array length. */
+function readShadowInput(input: unknown): ShadowRead {
+  try {
+    if (typeof input !== "object" || input === null || Array.isArray(input)) return { ok: false, problems: ["input must be an object with request_id and events_per_frame"] };
+    const proto: unknown = Object.getPrototypeOf(input);
+    if (proto !== Object.prototype && proto !== null) return { ok: false, problems: ["input must be a plain object"] };
+    const rec = input as Record<string, unknown>;
+    const problems: string[] = [];
+    for (const k of Object.keys(rec)) if (k !== "request_id" && k !== "events_per_frame") problems.push("unknown field: " + k);
+    const ev = rec.events_per_frame;
+    let events: unknown = ev;
+    if (Array.isArray(ev)) {
+      if (ev.length > EXEC_LIMITS.maxFrames) problems.push("events_per_frame must hold " + EXEC_LIMITS.minFrames + ".." + EXEC_LIMITS.maxFrames + " frames");
+      else events = ev.slice();
+    }
+    if (problems.length > 0) return { ok: false, problems };
+    return { ok: true, request_id: rec.request_id, events };
+  } catch {
+    return { ok: false, problems: ["input could not be read as a plain object"] };
+  }
+}
 
 /** Deterministic slot of the j-th event of frame t: an odd stride over 256 slots, so the first e slots of a frame are distinct. */
 function slotOf(t: number, j: number): number {
@@ -153,11 +236,17 @@ export function routedFrame(t: number, events: number, code: SelectorCode): numb
   return code === 0 || code === 3 ? n4ScanFrame(t, events) : k1EventFrame(t, events);
 }
 
-/** Runs the software-model shadow advisory. Same input gives byte-identical output on any JS runtime. */
-export function runScpShadowAdvisory(req: ScpShadowRequest): ScpShadowOutcome {
-  const execBody = { contract_version: EXEC_CONTRACT_VERSION, request_id: req.request_id, events_per_frame: Array.isArray(req.events_per_frame) ? req.events_per_frame.slice() : req.events_per_frame };
+/**
+ * Runs the software-model shadow advisory. Same input gives byte-identical output on any JS runtime. Accepts unknown input and never
+ * throws: null, undefined, primitives, arrays, missing or extra fields and malformed traces return a deeply frozen INVALID_SUBMISSION.
+ * Every return value is a deep clone, recursively frozen.
+ */
+export function runScpShadowAdvisory(input: unknown): ScpShadowOutcome {
+  const read = readShadowInput(input);
+  if (!read.ok) return shadowReject("INVALID_SUBMISSION", 400, read.problems);
+  const execBody = { contract_version: EXEC_CONTRACT_VERSION, request_id: read.request_id, events_per_frame: read.events };
   const advice = adviseEngineSelection(SCP_SHADOW_TENANT, execBody);
-  if (!advice.ok) return { ok: false, code: "INVALID_SUBMISSION", problems: advice.body.problems };
+  if (!advice.ok) return shadowReject("INVALID_SUBMISSION", 400, advice.body.problems);
   const exec = advice.body;
   let compared = 0;
   let mismatches = 0;
@@ -172,7 +261,7 @@ export function runScpShadowAdvisory(req: ScpShadowRequest): ScpShadowOutcome {
     }
     routedTokens.push(got);
   }
-  if (mismatches !== 0) return { ok: false, code: "ROUNDTRIP_MISMATCH", problems: [mismatches + " of " + compared + " tokens differ from the CPU reference"] };
+  if (mismatches !== 0) return shadowReject("ROUNDTRIP_MISMATCH", 500, [mismatches + " of " + compared + " tokens differ from the CPU reference"]);
   const unsigned = {
     contract_version: SCP_SHADOW_CONTRACT_VERSION,
     request_id: exec.request_id,
@@ -205,7 +294,7 @@ export function runScpShadowAdvisory(req: ScpShadowRequest): ScpShadowOutcome {
     evidence: exec.evidence,
     notice: SCP_SHADOW_NOTICE,
   };
-  return { ok: true, body: { ...unsigned, shadow_sha256: sha256Hex(canonicalJson(unsigned)) } };
+  return deepCloneAndFreeze({ ok: true as const, body: { ...unsigned, shadow_sha256: sha256Hex(canonicalJson(unsigned)) } });
 }
 
 /** Parses a comma-separated list of integers for the custom trace input. Returns problems instead of throwing. */

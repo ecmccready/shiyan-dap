@@ -17,6 +17,7 @@ import {
   SCP4D_SHADOW_BASE_COMMIT, SCP4D_SHADOW_EDITED_FILES, SCP4D_SHADOW_GUARD_EDITS, SCP4D_SHADOW_NEW_PATHS, SCP4D_SHADOW_PAGE,
 } from "./scp4d-shadow-paths";
 import { SCP4D_STUB_GUARD } from "./scp4d-stub-paths"; // SCP4D_STUB: exempt only declared aethel.scp-stub/1 paths
+import { SCP4D_STUB_HARDENED_EXCLUDES, SCP4D_STUB_HARDENED_FILES } from "./scp4d-stub-paths"; // SCP4D_STUB: declared hardening files (feat/scp4d-stub-hardening)
 
 const root = resolve(join(import.meta.dirname, ".."));
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
@@ -41,6 +42,7 @@ const added = [...status].filter(([, s]) => s === "A").map(([p]) => p).sort();
 const modified = [...status].filter(([, s]) => s === "M").map(([p]) => p).sort();
 const deleted = [...status].filter(([, s]) => s === "D").map(([p]) => p).sort();
 SCP4D_STUB_GUARD.dropPaths(modified); // SCP4D_STUB: additive edits are checked line by line in scripts/check-scp4d-engine-stub.ts
+modified.splice(0, modified.length, ...modified.filter((p) => !SCP4D_STUB_HARDENED_FILES.includes(p))); // SCP4D_STUB: declared hardening files are checked in scripts/check-scp4d-engine-stub.ts (T1, T11)
 const PROTECTED = ["src/lib/level4/", "hw/scp4d/", "src/app/api/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/scp/", "src/acv/",
   "reports/", "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo"];
 const diffLines = (p: string) => git("diff", "-U0", "origin/main", "--", p).split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---)/.test(l));
@@ -202,6 +204,7 @@ gate("S9", "Pipeline preserved on the Virtual Silicon page", () => {
   const page = read(SCP4D_SHADOW_PAGE).toString();
   const words = /medicare|robotic|semiconductor|commercial|virtual silicon|level 4|4d-scp/i;
   const removed = git("diff", "-U0", "origin/main").split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+  removed.splice(0, removed.length, ...git("diff", "-U0", "origin/main", "--", ".", ...SCP4D_STUB_HARDENED_EXCLUDES).split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"))); // SCP4D_STUB: rewrites tolerated only in the two hardened libs and the stub check
   cond("0 removed lines anywhere in the diff", removed.length === 0, String(removed.length));
   cond("0 removed lines mentioning commercial, Medicare, robotics, semiconductor, Virtual Silicon, Level 4 or 4D-SCP content", removed.filter((l) => words.test(l)).length === 0);
   cond("panel mounted exactly once on the page", (page.match(/<ScpShadowAdvisoryPanel \/>/g) ?? []).length === 1);
