@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 /** Tests pass a writer. The live route uses one that inserts only into shiyan.hw_receipts. */
-export async function handleHwReceipt(request: Request, writer: HwReceiptWriter, env: Record<string, string | undefined> = process.env): Promise<Response> {
+async function handleHwReceipt(request: Request, writer: HwReceiptWriter, env: Record<string, string | undefined> = process.env): Promise<Response> {
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
   const signature = request.headers.get("x-hw-receipt-signature") ?? "";
