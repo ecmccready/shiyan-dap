@@ -89,6 +89,7 @@ ACV24_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV24 guard
 ACV25_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard: ACV-2.5 paths are audited by check:acv25
 ACV26_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
 ACV27_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV27 guard: ACV-2.7 paths are audited by check:acv27
+AETHEL_EXEC_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // AETHEL_EXEC guard: aethel.exec/1 paths are audited by check:aethel-exec
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET", `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";

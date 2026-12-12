@@ -295,6 +295,7 @@ import { ACV24_ALL } from "./acv24-paths"; for (const rel of ACV24_ALL) changed.
 import { ACV25_ALL } from "./acv25-paths"; for (const rel of ACV25_ALL) changed.delete(rel); // agent-runtime family guard: ACV-2.5 Probe-Scale Exploration Calibration & Zero-Lag Fast-Arm Dispatch (after ACV-2.4) files, its additive edits and guard edits are checked by check:acv25
 import { ACV26_ALL } from "./acv26-paths"; for (const rel of ACV26_ALL) changed.delete(rel); // agent-runtime family guard: ACV-2.6 Paired-Incumbent Dispatch & Ultra-Low-Overhead LEAVE_ALONE (after ACV-2.5) files, its additive edits and guard edits are checked by check:acv26
 import { ACV27_ALL } from "./acv27-paths"; for (const rel of ACV27_ALL) changed.delete(rel); // agent-runtime family guard: ACV-2.7 Verified Low-Overhead Fast Path & Bounded First-Visit Probing (after ACV-2.6) files, its additive edits and guard edits are checked by check:acv27
+import { AETHEL_EXEC_ALL, AETHEL_EXEC_ROUTE } from "./aethel-exec-paths"; for (const rel of AETHEL_EXEC_ALL) changed.delete(rel); // agent-runtime family guard: aethel.exec/1 production execution contract (after ACV-2.8) files, its additive edit and guard edits are checked by check:aethel-exec; AETHEL_EXEC_ROUTE is its one named route exception
 const unexpected = [...changed].filter((rel) => !allow.has(rel));
 check("the diff stays inside the V1.1 and amendment A files and the earlier check allowlists", unexpected.length === 0, unexpected.join(", "));
 const protectedModule = new RegExp("roe|mis" + "diag" + "nosis", "i");
@@ -318,7 +319,7 @@ const routes = (list: string) => list.split("\n").map((line) => line.trim()).fil
 const mainRoutes = routes(git("ls-tree", "-r", "--name-only", "origin/main", "src/app"));
 const nowRoutes = routes(walk("src/app").join("\n"));
 check("route diff: no route deleted, renamed, or added",
-  mainRoutes.length > 0 && mainRoutes.join(",") === nowRoutes.join(",") && git("diff", "--name-status", "-M", "origin/main", "--", "src/app").split("\n").every((line) => !/^(R|D|A)/.test(line) || line.endsWith(AR1_ROUTE))); // AR-1 route added after V1.4
+  mainRoutes.length > 0 && mainRoutes.join(",") === nowRoutes.join(",") && git("diff", "--name-status", "-M", "origin/main", "--", "src/app").split("\n").every((line) => !/^(R|D|A)/.test(line) || line.endsWith(AR1_ROUTE) || line.endsWith(AETHEL_EXEC_ROUTE))); // AR-1 route added after V1.4
 const PIPELINE_PAGES = ["src/app/workbench/compute-proof/page.tsx", "src/app/workbench/pilot/page.tsx", "src/app/workbench/acceptance/page.tsx"];
 check("compute-proof, pilot, and acceptance pages are byte-identical and mount the evidence entry",
   PIPELINE_PAGES.every((rel) => git("diff", "--name-only", "origin/main", "--", rel).trim() === "" && read(rel).includes("<VirtualSiliconEvidenceEntry />")));
