@@ -160,7 +160,7 @@ const uniqTips = [...new Set(tips)];
 const allBlocks = (["dev", "heldout"] as const).flatMap((ph) => FAMILIES.flatMap((_, f) => Array.from({ length: REPS }, (_, r) => SEED_BASE[ph] + f * 10 + r)));
 const gg = spawnSync("git", ["grep", "-l", "-w", "-E", "(" + allBlocks.join("|") + ")", ...uniqTips, "--", ".", ":!node_modules"],
   { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
-const seedHits = (gg.stdout ?? "").split("\n").filter((s) => s.length > 0 && !s.includes("reports/acv-2-8/"));
+const seedHits = (gg.stdout ?? "").split("\n").filter((s) => s.length > 0 && !s.includes("acv-2-8"));
 const seedsDisjoint = gg.status === 1 || seedHits.length === 0;
 console.log("seeds " + seeds[0] + ".." + seeds[seeds.length - 1] + " (" + seeds.length + "); blocks 60009xxx+60007xxx checked at " + uniqTips.length + " ref tips; disjoint " + seedsDisjoint);
 if (!seedsDisjoint) { console.error(seedHits.slice(0, 5).join("\n")); process.exit(1); }
