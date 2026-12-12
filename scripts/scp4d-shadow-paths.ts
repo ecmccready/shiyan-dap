@@ -3,6 +3,7 @@
  * additive page mount and its guard edits. Earlier check scripts import this list so these files do not count against their own
  * milestone rules (one added line each, the aethel-exec-paths.ts convention). Checked by scripts/check-scp4d-shadow-wiring.ts.
  */
+import { SCP4D_STUB_ALL } from "./scp4d-stub-paths"; // SCP4D_STUB: declared aethel.scp-stub/1 paths
 export const SCP4D_SHADOW_BASE_COMMIT = "d9134bae";
 export const SCP4D_SHADOW_PAGE = "src/app/workbench/virtual-silicon/page.tsx";
 export const SCP4D_SHADOW_NEW_PATHS: readonly string[] = [
@@ -11,6 +12,7 @@ export const SCP4D_SHADOW_NEW_PATHS: readonly string[] = [
   "docs/scp4d-shadow-wiring-contract.md",
   "scripts/check-scp4d-shadow-wiring.ts",
   "scripts/scp4d-shadow-paths.ts",
+  ...SCP4D_STUB_ALL, // SCP4D_STUB: aethel.scp-stub/1 declared paths (scripts/scp4d-stub-paths.ts)
 ];
 /** The one existing file edited: one import line and one element (plus one blank line) on the Virtual Silicon page. */
 export const SCP4D_SHADOW_EDITED_FILES: readonly string[] = [SCP4D_SHADOW_PAGE];

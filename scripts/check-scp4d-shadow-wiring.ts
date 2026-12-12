@@ -16,6 +16,7 @@ import {
 import {
   SCP4D_SHADOW_BASE_COMMIT, SCP4D_SHADOW_EDITED_FILES, SCP4D_SHADOW_GUARD_EDITS, SCP4D_SHADOW_NEW_PATHS, SCP4D_SHADOW_PAGE,
 } from "./scp4d-shadow-paths";
+import { SCP4D_STUB_GUARD } from "./scp4d-stub-paths"; // SCP4D_STUB: exempt only declared aethel.scp-stub/1 paths
 
 const root = resolve(join(import.meta.dirname, ".."));
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
@@ -39,6 +40,7 @@ for (const p of git("ls-files", "--others", "--exclude-standard").split("\n").fi
 const added = [...status].filter(([, s]) => s === "A").map(([p]) => p).sort();
 const modified = [...status].filter(([, s]) => s === "M").map(([p]) => p).sort();
 const deleted = [...status].filter(([, s]) => s === "D").map(([p]) => p).sort();
+SCP4D_STUB_GUARD.dropPaths(modified); // SCP4D_STUB: additive edits are checked line by line in scripts/check-scp4d-engine-stub.ts
 const PROTECTED = ["src/lib/level4/", "hw/scp4d/", "src/app/api/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/scp/", "src/acv/",
   "reports/", "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo"];
 const diffLines = (p: string) => git("diff", "-U0", "origin/main", "--", p).split("\n").filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---)/.test(l));
@@ -168,9 +170,11 @@ gate("S7", "Isolation of the shadow module and panel", () => {
   const libImports = [...read(LIB).toString().matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1]);
   cond("shadow module imports only ../aethel-exec and ../aethel-v1/sha256", libImports.length > 0 && libImports.every((s) => s === "../aethel-exec" || s === "../aethel-v1/sha256"), libImports.join(", "));
   const panelImports = [...read(PANEL).toString().matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1]);
+  SCP4D_STUB_GUARD.dropImports(panelImports); // SCP4D_STUB: the one declared strip import
   cond("panel imports only next/link, react and @/lib/aethel-scp-shadow", panelImports.every((s) => s === "next/link" || s === "react" || s === "@/lib/aethel-scp-shadow"), panelImports.join(", "));
   const grepL = (() => { try { return git("grep", "--untracked", "-l", "aethel-scp-shadow", "--", "src"); } catch { return ""; } })();
   const outside = grepL.split("\n").filter(Boolean).filter((p) => p !== PANEL);
+  SCP4D_STUB_GUARD.dropPaths(outside); // SCP4D_STUB: aethel.scp-stub/1 delegates to the shadow module
   cond("only the panel imports the shadow module under src", outside.length === 0, outside.join(", ") || "0");
 });
 
