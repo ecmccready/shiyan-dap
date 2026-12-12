@@ -1,0 +1,20 @@
+{
+  "format": "acv-2-8-seal",
+  "kind": "prereg",
+  "status": "PREREG_SEALED_BEFORE_HELDOUT",
+  "sealedResidualsConsulted": false,
+  "files": {
+    "docs/acv/acv-2-8-predictive-prereg.md": "1ccfbe92015e9f774ad1087a7836599ee54fd0adef01ec7e4103915c9ad796b6",
+    "src/acv/acv28-predictive-contract.ts": "fb2e827dc0cc8b603edb24aa399d06d6b3c7d7c49780aefc307641d333db26d4",
+    "scripts/acv-2-8-predictive-drive.ts": "c339f18051f0f4d2f04c69eee9f3b4da93d0e5a65177d4289752d1e79a718aba",
+    "scripts/acv-2-8-predictive-seal.ts": "259f7f977806da927d94d31ba692761aef801038dc1344fdc02074ee360e15ff",
+    "scripts/check-acv-2-8-predictive.ts": "8604bf110d96180964b55ac80197718c6b9ef70de890f9c0f9f6dece73f15fe8",
+    "hw/scp4d/tb/scp4d_acv28_predictive_tb.v": "c60c5fe04d7045fad6e71f666574bfede58d589a4c9c8e1d341b0f8e67fe2cb2",
+    "hw/scp4d/rtl/scp4d_hybrid_ff.v": "ac0bfd060561fad6c786ceeff4b0f45cc9be41250cc8d6721986477bbe74a515",
+    "hw/scp4d/rtl/scp4d_ede_coh.v": "8d1e1b1301f5b8c08de5eb679268a97b42786267e86ce80d68f94a5f11771037",
+    "hw/scp4d/rtl/scp4d_fsd_n_coh.v": "55395503a7cf6b12cfc871a25a60b7447875034099d9eb8ae49d72405a377f49",
+    "reports/acv-2-8/dev/result.json": "e255e0736fa0d1ca379bfe08225334cc54f8bd80b967775f4b1a35205c9127f4"
+  },
+  "sealedAt": "12/12/2026, 07:47:58 PST",
+  "sealSha256": "fa18150d7d70671ad3563ee70a7af796436e9d1b815c7ee7869f3b1c7457c8c6"
+}
