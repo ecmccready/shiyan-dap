@@ -1,0 +1,37 @@
+/**
+ * aethel.scp-stub/1 — 4D-SCP engine-reference stub (after aethel.scp-shadow/1, base origin/main a665ed6c #137): its new files and its
+ * additive edits. scripts/scp4d-shadow-paths.ts spreads SCP4D_STUB_ALL into its declared new paths (one added line), so every earlier
+ * check that already drops declared SCP4D_SHADOW paths drops these too; no earlier gate is relaxed. Checked by
+ * scripts/check-scp4d-engine-stub.ts.
+ */
+export const SCP4D_STUB_BASE_COMMIT = "a665ed6c";
+export const SCP4D_STUB_PANEL = "src/components/virtual-silicon/ScpShadowAdvisoryPanel.tsx";
+export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
+  "src/lib/aethel-scp-stub/index.ts",
+  "src/components/virtual-silicon/ScpEngineReferenceStrip.tsx",
+  "docs/scp4d-engine-reference-stub.md",
+  "scripts/check-scp4d-engine-stub.ts",
+  "scripts/scp4d-stub-paths.ts",
+];
+/** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
+export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
+  SCP4D_STUB_PANEL,
+  "scripts/scp4d-shadow-paths.ts",
+  "scripts/check-scp4d-shadow-wiring.ts",
+];
+/** Lines the stub adds to existing files (the panel mount and the guard lines). */
+export const SCP4D_STUB_LINE = /SCP4D_STUB|scp4d-stub|ScpEngineReferenceStrip/;
+export const SCP4D_STUB_ALL: readonly string[] = [...SCP4D_STUB_NEW_PATHS, ...SCP4D_STUB_EDITED_FILES];
+/** True for a path declared by the stub (new file or additive edit). */
+export function isScp4dStubPath(p: string): boolean {
+  return SCP4D_STUB_ALL.includes(p.split(" (")[0]);
+}
+/** Guard helpers for earlier checks: drop declared stub paths, and the one declared panel import of the strip. */
+export const SCP4D_STUB_GUARD = {
+  dropPaths: (touched: string[]): void => {
+    touched.splice(0, touched.length, ...touched.filter((t) => !isScp4dStubPath(t)));
+  },
+  dropImports: (specifiers: string[]): void => {
+    specifiers.splice(0, specifiers.length, ...specifiers.filter((s) => s !== "./ScpEngineReferenceStrip"));
+  },
+};

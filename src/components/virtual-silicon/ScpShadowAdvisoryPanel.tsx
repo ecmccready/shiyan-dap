@@ -15,6 +15,7 @@ import {
   runScpShadowAdvisory,
   type ScpShadowPresetId,
 } from "@/lib/aethel-scp-shadow";
+import { ScpEngineReferenceStrip } from "./ScpEngineReferenceStrip";
 
 const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
 const CODE_CLASS: Record<0 | 1 | 2 | 3, string> = {
@@ -205,6 +206,7 @@ export function ScpShadowAdvisoryPanel() {
         </>
       ) : null}
 
+      <ScpEngineReferenceStrip />
       <p className="text-xs text-zinc-500">
         Physical FPGA and silicon performance and board power remain unmeasured: needs real board. Promotion out of STUB_ONLY needs the
         four criteria in docs/scp4d-shadow-wiring-contract.md.
