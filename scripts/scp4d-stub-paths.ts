@@ -52,3 +52,5 @@ export const SCP4D_STUB_HARDENED_REWRITES: readonly string[] = [
 ];
 /** git pathspec excludes for removed-line checks: rewrites are tolerated only in SCP4D_STUB_HARDENED_REWRITES. */
 export const SCP4D_STUB_HARDENED_EXCLUDES: readonly string[] = SCP4D_STUB_HARDENED_REWRITES.map((p) => ":(exclude)" + p);
+/** Base of the hardening step (origin/main 9db6eeeb, the merge of PR #138). */
+export const SCP4D_STUB_HARDENING_BASE_COMMIT = "9db6eeeb";

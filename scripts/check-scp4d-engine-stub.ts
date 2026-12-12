@@ -15,7 +15,7 @@ import {
   type ScpEngineEvaluation,
 } from "../src/lib/aethel-scp-stub";
 import {
-  SCP4D_STUB_BASE_COMMIT, SCP4D_STUB_EDITED_FILES, SCP4D_STUB_HARDENED_EXCLUDES, SCP4D_STUB_HARDENED_FILES, SCP4D_STUB_LINE, SCP4D_STUB_NEW_PATHS, SCP4D_STUB_PANEL,
+  SCP4D_STUB_BASE_COMMIT, SCP4D_STUB_HARDENING_BASE_COMMIT, SCP4D_STUB_EDITED_FILES, SCP4D_STUB_HARDENED_EXCLUDES, SCP4D_STUB_HARDENED_FILES, SCP4D_STUB_LINE, SCP4D_STUB_NEW_PATHS, SCP4D_STUB_PANEL,
 } from "./scp4d-stub-paths";
 import { deepCloneAndFreeze } from "../src/lib/aethel-scp-shadow";
 
@@ -88,7 +88,8 @@ const holdsBoundary = (o: Record<string, unknown>) => Object.entries(SCP_ENGINE_
 const bodies: ScpEngineEvaluation[] = [];
 
 gate("T1", "Protected paths untouched; changes limited to the declared paths, strictly additive", () => {
-  cond("base commit is " + SCP4D_STUB_BASE_COMMIT + " (or the branch is already merged into origin/main)", merged || mergeBase.startsWith(SCP4D_STUB_BASE_COMMIT), mergeBase.slice(0, 12) + (merged ? " (merged)" : ""));
+  const hardeningBase = mergeBase.startsWith(SCP4D_STUB_HARDENING_BASE_COMMIT);
+  cond("base commit is " + SCP4D_STUB_BASE_COMMIT + " or the hardening base " + SCP4D_STUB_HARDENING_BASE_COMMIT + " (or the branch is already merged into origin/main)", merged || mergeBase.startsWith(SCP4D_STUB_BASE_COMMIT) || hardeningBase, mergeBase.slice(0, 12) + (merged ? " (merged)" : ""));
   cond("no deleted files", deleted.length === 0, deleted.join(", ") || "0");
   const badAdd = added.filter((p) => !SCP4D_STUB_NEW_PATHS.includes(p));
   cond("added files are only the declared new paths", badAdd.length === 0, badAdd.join(", ") || added.length + " added");
@@ -99,7 +100,10 @@ gate("T1", "Protected paths untouched; changes limited to the declared paths, st
   const removed = git("diff", "-U0", mergeBase, "--", ".", ...SCP4D_STUB_HARDENED_EXCLUDES).split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
   cond("0 removed lines anywhere in the diff outside the two hardened libs and this check (the only declared in-place rewrites)", removed.length === 0, String(removed.length));
   const panel = diffLines(SCP4D_STUB_PANEL);
-  cond("panel diff: exactly the strip import line and the strip element line added", merged || (panel.length === 2 && panel.every((l) => l.startsWith("+") && l.includes("ScpEngineReferenceStrip"))), panel.length + " diff lines");
+  const panelText = readFileSync(SCP4D_STUB_PANEL, "utf8");
+  const stripMounted = (panelText.match(/<ScpEngineReferenceStrip \/>/g) ?? []).length === 1 && panelText.includes('import { ScpEngineReferenceStrip }');
+  cond("panel diff: exactly the strip import line and the strip element line added (on the hardening base: panel unchanged and strip still mounted once)",
+    merged || (panel.length === 2 && panel.every((l) => l.startsWith("+") && l.includes("ScpEngineReferenceStrip"))) || (hardeningBase && panel.length === 0 && stripMounted), panel.length + " diff lines");
   const guard = SCP4D_STUB_EDITED_FILES.filter((p) => p !== SCP4D_STUB_PANEL).flatMap((p) => diffLines(p));
   cond("guard edits add SCP4D_STUB lines only", guard.every((l) => l.startsWith("+") && l.includes("SCP4D_STUB") && SCP4D_STUB_LINE.test(l)), guard.length + " guard lines");
 });
