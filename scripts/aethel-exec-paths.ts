@@ -41,6 +41,7 @@ export const AETHEL_EXEC_GUARD_EDITS: readonly string[] = [
   "scripts/check-acv26.ts",
   "scripts/check-acv27.ts",
   "scripts/check-agent-runtime.ts",
+  "scripts/check-trc1-protocol-clarification.ts",
   "scripts/check-virtual-silicon-v0.4.ts",
   "scripts/check-virtual-silicon-v0.5.ts",
   "scripts/check-virtual-silicon-v0.6.ts",
