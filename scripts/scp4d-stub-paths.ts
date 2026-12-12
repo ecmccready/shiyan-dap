@@ -35,3 +35,20 @@ export const SCP4D_STUB_GUARD = {
     specifiers.splice(0, specifiers.length, ...specifiers.filter((s) => s !== "./ScpEngineReferenceStrip"));
   },
 };
+
+/** Hardening step (feat/scp4d-stub-hardening, base origin/main 9db6eeeb): existing files it may modify. The doc gains a section; the libs and this check are hardened in place. */
+export const SCP4D_STUB_HARDENED_FILES: readonly string[] = [
+  "src/lib/aethel-scp-shadow/index.ts",
+  "src/lib/aethel-scp-stub/index.ts",
+  "docs/scp4d-engine-reference-stub.md",
+  "scripts/check-scp4d-engine-stub.ts",
+  "scripts/scp4d-stub-paths.ts",
+];
+/** The only files whose existing lines the hardening may rewrite (the two libs and the stub check); removals anywhere else still fail. */
+export const SCP4D_STUB_HARDENED_REWRITES: readonly string[] = [
+  "src/lib/aethel-scp-shadow/index.ts",
+  "src/lib/aethel-scp-stub/index.ts",
+  "scripts/check-scp4d-engine-stub.ts",
+];
+/** git pathspec excludes for removed-line checks: rewrites are tolerated only in SCP4D_STUB_HARDENED_REWRITES. */
+export const SCP4D_STUB_HARDENED_EXCLUDES: readonly string[] = SCP4D_STUB_HARDENED_REWRITES.map((p) => ":(exclude)" + p);

@@ -16,20 +16,12 @@
  */
 import { canonicalJson, sha256Hex } from "../aethel-v1/sha256";
 import { ACV28_EVIDENCE, EXEC_CONTRACT_VERSION, EXEC_HARDWARE_STATUS, EXEC_SELECTOR_ID, substrateTable, type ExecSubstrateEntry } from "../aethel-exec";
-import { SCP_SHADOW_CONTRACT_VERSION, runScpShadowAdvisory, type ScpShadowResponse } from "../aethel-scp-shadow";
+import { SCP_SHADOW_CONTRACT_VERSION, deepCloneAndFreeze, runScpShadowAdvisory, type ScpShadowResponse } from "../aethel-scp-shadow";
 
 export const SCP_ENGINE_STUB_VERSION = "aethel.scp-stub/1" as const;
 
-function deepFreeze<T>(value: T): T {
-  if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
-    for (const v of Object.values(value as object)) deepFreeze(v);
-    Object.freeze(value);
-  }
-  return value;
-}
-
 /** Boundary fields carried, verbatim, by the descriptor, every evaluation and every rejection. */
-export const SCP_ENGINE_BOUNDARY = deepFreeze({
+export const SCP_ENGINE_BOUNDARY = deepCloneAndFreeze({
   advisory: true,
   executed: false,
   executed_on: "software-model",
@@ -42,7 +34,7 @@ export const SCP_ENGINE_BOUNDARY = deepFreeze({
 } as const);
 
 /** Sealed ACV-2.7-SCP residual: the immutable historical baseline (dev only; held-out seeds never opened). Cited, never recomputed. */
-export const SCP_HISTORICAL_BASELINE = deepFreeze({
+export const SCP_HISTORICAL_BASELINE = deepCloneAndFreeze({
   milestone: "ACV-2.7-SCP",
   status: "SEALED_RESIDUAL_NOT_MET",
   verdict: "NOT MET",
@@ -74,7 +66,7 @@ export const SCP_HISTORICAL_BASELINE = deepFreeze({
 } as const);
 
 /** Sealed ACV-2.8 Predictive Selection (MET) plus the software paths that carry it: the verified engine reference. */
-export const SCP_VERIFIED_REFERENCE = deepFreeze({
+export const SCP_VERIFIED_REFERENCE = deepCloneAndFreeze({
   milestone: ACV28_EVIDENCE.milestone,
   status: ACV28_EVIDENCE.status,
   verdict: "MET",
@@ -109,7 +101,7 @@ export const SCP_VERIFIED_REFERENCE = deepFreeze({
   },
 } as const);
 
-export const SCP_ENGINE_VALUE_PROPOSITION = deepFreeze({
+export const SCP_ENGINE_VALUE_PROPOSITION = deepCloneAndFreeze({
   summary:
     "Measured predictive improvement on the scp4d_hybrid_ff surface in Icarus Verilog software simulation: on sealed held-out seeds the ACV-2.8 predictive selector used 104,866 RTL simulation clocks versus 113,859 for pure N=4 (+7.9% net) and 147,597 for scp4d_hybrid_ff, with 7 of 10 families net-positive and 0 bit mismatches over 257,556 tokens.",
   reuse:
@@ -119,7 +111,7 @@ export const SCP_ENGINE_VALUE_PROPOSITION = deepFreeze({
 } as const);
 
 /** The four conditions that must all be complete and sealed under fresh preregistered gates before 4d-scp can leave STUB_ONLY. */
-export const SCP_PROMOTION_CRITERIA = deepFreeze([
+export const SCP_PROMOTION_CRITERIA = deepCloneAndFreeze([
   "1. Synthesizable RTL for the ACV-2.8 predictive selector, bit-exact in co-simulation (0 mismatches) against the untouched engine pair (scp4d_ede_coh K1 + scp4d_fsd_n_coh N=4, scp4d_hybrid_ff).",
   "2. Physical FPGA board bring-up: real bitstream, host transport, and bit-exact held-out verification on that board.",
   "3. Measured real wall-clock throughput and real board power on that physical board.",
@@ -130,7 +122,7 @@ export const SCP_ENGINE_NOTICE =
   "Engine-reference stub only. Routes come from the frozen aethel.exec/1 port of the sealed ACV-2.8 selector through the aethel.scp-shadow/1 software-model round trip. No 4D-SCP, RTL, FPGA or board ran. 4D-SCP stays STUB_ONLY, CPU is the only live customer execution substrate, timing_ms is null, power needs real board, acquisition gate LOCKED (0 of 5).";
 
 /** Immutable static descriptor of the 4D-SCP engine reference. */
-export const SCP_ENGINE_REFERENCE = deepFreeze({
+export const SCP_ENGINE_REFERENCE = deepCloneAndFreeze({
   contract_version: SCP_ENGINE_STUB_VERSION,
   ...SCP_ENGINE_BOUNDARY,
   historical_baseline: SCP_HISTORICAL_BASELINE,
@@ -153,10 +145,10 @@ export type ScpEngineReference = typeof SCP_ENGINE_REFERENCE & {
   readonly reference_sha256: string;
 };
 
-/** Returns the canonical descriptor with the honest substrate table and a deterministic reference_sha256. Same bytes on every call. */
+/** Returns the canonical descriptor with the honest substrate table and a deterministic reference_sha256. Same bytes on every call; every call returns an independent, recursively frozen deep copy. */
 export function getScpEngineReference(): ScpEngineReference {
   const unsigned = { ...SCP_ENGINE_REFERENCE, substrates: substrateTable(), hardware_status: { ...EXEC_HARDWARE_STATUS } };
-  return deepFreeze({ ...unsigned, reference_sha256: sha256Hex(canonicalJson(unsigned)) });
+  return deepCloneAndFreeze({ ...unsigned, reference_sha256: sha256Hex(canonicalJson(unsigned)) });
 }
 
 export type ScpEngineEvaluationInput = { readonly request_id: string; readonly events_per_frame: readonly number[] };
@@ -176,16 +168,21 @@ export type ScpEngineEvaluation = typeof SCP_ENGINE_BOUNDARY & {
   readonly stub_response_sha256: string;
 };
 
+/** Structured, deeply frozen rejection (flat, like aethel.exec/1 errors). Never thrown; carries every mandatory boundary field. */
 export type ScpEngineRejection = typeof SCP_ENGINE_BOUNDARY & {
+  readonly ok: false;
+  readonly status: 400 | 500;
   readonly contract_version: typeof SCP_ENGINE_STUB_VERSION;
   readonly code: "INVALID_SUBMISSION" | "ROUNDTRIP_MISMATCH" | "BOUNDARY_MISMATCH";
+  readonly error: string;
   readonly problems: readonly string[];
 };
 
-export type ScpEngineOutcome = { readonly ok: true; readonly body: ScpEngineEvaluation } | { readonly ok: false; readonly error: ScpEngineRejection };
+export type ScpEngineOutcome = { readonly ok: true; readonly body: ScpEngineEvaluation } | ScpEngineRejection;
 
-function reject(code: ScpEngineRejection["code"], problems: readonly string[]): ScpEngineOutcome {
-  return { ok: false, error: deepFreeze({ contract_version: SCP_ENGINE_STUB_VERSION, ...SCP_ENGINE_BOUNDARY, code, problems: problems.slice() }) };
+function reject(code: ScpEngineRejection["code"], status: 400 | 500, problems: readonly string[]): ScpEngineRejection {
+  const list = problems.length > 0 ? problems.slice() : ["submission rejected"];
+  return deepCloneAndFreeze({ ok: false, status, contract_version: SCP_ENGINE_STUB_VERSION, ...SCP_ENGINE_BOUNDARY, code, error: list[0], problems: list } as ScpEngineRejection);
 }
 
 /** True when a shadow body carries every mandatory boundary field unchanged. */
@@ -195,11 +192,15 @@ function shadowHoldsBoundary(b: ScpShadowResponse): boolean {
     b.bit_exact === true && b.bit_mismatches === 0 && b.evidence.seal_sha256 === SCP_VERIFIED_REFERENCE.seal_sha256;
 }
 
-/** Evaluates a trace against the engine reference by delegating to aethel.scp-shadow/1. Same input gives byte-identical output. */
-export function evaluateScpEngineReference(input: ScpEngineEvaluationInput): ScpEngineOutcome {
-  const shadow = runScpShadowAdvisory({ request_id: input.request_id, events_per_frame: input.events_per_frame });
-  if (!shadow.ok) return reject(shadow.code, shadow.problems);
-  if (!shadowHoldsBoundary(shadow.body)) return reject("BOUNDARY_MISMATCH", ["shadow response did not carry the mandatory boundary fields"]);
+/**
+ * Evaluates a trace against the engine reference by delegating to aethel.scp-shadow/1. Same input gives byte-identical output.
+ * Accepts unknown input and never throws: null, undefined, primitives, arrays, missing or extra fields and malformed traces return a
+ * deeply frozen INVALID_SUBMISSION. Every return value is a deep clone, recursively frozen.
+ */
+export function evaluateScpEngineReference(input: unknown): ScpEngineOutcome {
+  const shadow = runScpShadowAdvisory(input);
+  if (!shadow.ok) return reject(shadow.code, shadow.status, shadow.problems);
+  if (!shadowHoldsBoundary(shadow.body)) return reject("BOUNDARY_MISMATCH", 500, ["shadow response did not carry the mandatory boundary fields"]);
   const ref = getScpEngineReference();
   const unsigned = {
     contract_version: SCP_ENGINE_STUB_VERSION,
@@ -215,6 +216,5 @@ export function evaluateScpEngineReference(input: ScpEngineEvaluationInput): Scp
     hardware_status: ref.hardware_status,
     notice: SCP_ENGINE_NOTICE,
   };
-  // Top-level freeze only: the shadow body may share read-only constants owned by aethel.exec/1, which this module does not alter.
-  return { ok: true, body: Object.freeze({ ...unsigned, stub_response_sha256: sha256Hex(canonicalJson(unsigned)) }) };
+  return deepCloneAndFreeze({ ok: true as const, body: { ...unsigned, stub_response_sha256: sha256Hex(canonicalJson(unsigned)) } });
 }

@@ -14,7 +14,10 @@ import {
   SCP_ENGINE_BOUNDARY, SCP_ENGINE_REFERENCE, SCP_ENGINE_STUB_VERSION, SCP_PROMOTION_CRITERIA, evaluateScpEngineReference, getScpEngineReference,
   type ScpEngineEvaluation,
 } from "../src/lib/aethel-scp-stub";
-import { SCP4D_STUB_BASE_COMMIT, SCP4D_STUB_EDITED_FILES, SCP4D_STUB_LINE, SCP4D_STUB_NEW_PATHS, SCP4D_STUB_PANEL } from "./scp4d-stub-paths";
+import {
+  SCP4D_STUB_BASE_COMMIT, SCP4D_STUB_EDITED_FILES, SCP4D_STUB_HARDENED_EXCLUDES, SCP4D_STUB_HARDENED_FILES, SCP4D_STUB_LINE, SCP4D_STUB_NEW_PATHS, SCP4D_STUB_PANEL,
+} from "./scp4d-stub-paths";
+import { deepCloneAndFreeze } from "../src/lib/aethel-scp-shadow";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
@@ -89,12 +92,12 @@ gate("T1", "Protected paths untouched; changes limited to the declared paths, st
   cond("no deleted files", deleted.length === 0, deleted.join(", ") || "0");
   const badAdd = added.filter((p) => !SCP4D_STUB_NEW_PATHS.includes(p));
   cond("added files are only the declared new paths", badAdd.length === 0, badAdd.join(", ") || added.length + " added");
-  const badMod = modified.filter((p) => !SCP4D_STUB_EDITED_FILES.includes(p));
-  cond("modified files are only the declared additive edits", badMod.length === 0, badMod.join(", ") || modified.length + " modified");
+  const badMod = modified.filter((p) => !SCP4D_STUB_EDITED_FILES.includes(p) && !SCP4D_STUB_HARDENED_FILES.includes(p));
+  cond("modified files are only the declared additive edits and the declared hardening files", badMod.length === 0, badMod.join(", ") || modified.length + " modified");
   const hit = [...status.keys()].filter((p) => PROTECTED.some((x) => p === x || p.startsWith(x)));
   cond("0 changed paths under Level 4, RTL, API routes (aethel.run/1, aethel.exec/1), aethel-v1, aethel-exec, src/scp, src/acv, reports, fixtures, check-acv-2-7-scp, README, package files, tsbuildinfo", hit.length === 0, hit.join(", ") || "0");
-  const removed = git("diff", "-U0", mergeBase).split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
-  cond("0 removed lines anywhere in the diff", removed.length === 0, String(removed.length));
+  const removed = git("diff", "-U0", mergeBase, "--", ".", ...SCP4D_STUB_HARDENED_EXCLUDES).split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+  cond("0 removed lines anywhere in the diff outside the two hardened libs and this check (the only declared in-place rewrites)", removed.length === 0, String(removed.length));
   const panel = diffLines(SCP4D_STUB_PANEL);
   cond("panel diff: exactly the strip import line and the strip element line added", merged || (panel.length === 2 && panel.every((l) => l.startsWith("+") && l.includes("ScpEngineReferenceStrip"))), panel.length + " diff lines");
   const guard = SCP4D_STUB_EDITED_FILES.filter((p) => p !== SCP4D_STUB_PANEL).flatMap((p) => diffLines(p));
@@ -213,8 +216,8 @@ gate("T6", "Clean delegation to aethel.scp-shadow/1, bit-exact", () => {
 gate("T7", "Input validation fails closed, with boundary fields", () => {
   const bad: [string, number[]][] = [["empty", []], ["1025 frames", new Array(1025).fill(1)], ["257", [257]], ["negative", [-1]], ["fraction", [1.5]], ["NaN", [Number.NaN]]];
   const outs = bad.map(([n, e]) => evaluateScpEngineReference({ request_id: rid(n), events_per_frame: e }));
-  cond("invalid traces rejected with INVALID_SUBMISSION", outs.every((o) => !o.ok && o.error.code === "INVALID_SUBMISSION"), outs.filter((o) => !o.ok).length + "/" + bad.length);
-  cond("every rejection carries the boundary fields", outs.every((o) => !o.ok && holdsBoundary(o.error) && o.error.contract_version === SCP_ENGINE_STUB_VERSION));
+  cond("invalid traces rejected with INVALID_SUBMISSION", outs.every((o) => !o.ok && o.status === 400 && o.code === "INVALID_SUBMISSION"), outs.filter((o) => !o.ok).length + "/" + bad.length);
+  cond("every rejection carries the boundary fields", outs.every((o) => !o.ok && holdsBoundary(o) && o.contract_version === SCP_ENGINE_STUB_VERSION));
   const badId = evaluateScpEngineReference({ request_id: "-bad", events_per_frame: [1] });
   cond("invalid request_id rejected", !badId.ok);
 });
@@ -276,6 +279,114 @@ gate("T10", "Sealed residuals, seals and hardware boundary intact", () => {
     ref.substrates.filter((s) => s.executes_customer_workloads).map((s) => s.id).join() === "cpu", ref.substrates.map((s) => s.id + "=" + s.availability).join(", "));
   cond("hardware_status equals aethel.exec/1 (4D-SCP STUB, needs real board, LOCKED (0 of 5))", JSON.stringify(ref.hardware_status) === JSON.stringify(EXEC_HARDWARE_STATUS) &&
     EXEC_HARDWARE_STATUS.scp4d === "STUB" && EXEC_HARDWARE_STATUS.scp4dPower === "needs real board" && EXEC_HARDWARE_STATUS.acquisitionGate === "LOCKED (0 of 5)");
+});
+
+// ---------------------------------------------------------------- hardening gate (feat/scp4d-stub-hardening)
+/** Paths of every object or array reachable from v that is not frozen. */
+function unfrozen(v: unknown, path = "$", seen = new Set<object>()): string[] {
+  if (v === null || typeof v !== "object" || seen.has(v)) return [];
+  seen.add(v);
+  const out: string[] = Object.isFrozen(v) ? [] : [path];
+  for (const [k, c] of Object.entries(v as Record<string, unknown>)) out.push(...unfrozen(c, path + "." + k, seen));
+  return out;
+}
+/** True when assigning to a property of a frozen object throws TypeError (this module is strict ESM). */
+function mutationThrows(target: unknown, key: string): boolean {
+  try { (target as Record<string, unknown>)[key] = "mutated"; return false; } catch (e) { return e instanceof TypeError; }
+}
+function pushThrows(arr: unknown): boolean {
+  try { (arr as unknown[]).push("mutated"); return false; } catch (e) { return e instanceof TypeError; }
+}
+const throwingGetter = Object.defineProperty({}, "request_id", { enumerable: true, get(): string { throw new Error("getter must not run unguarded"); } });
+const throwingProxy = new Proxy({}, { ownKeys(): never { throw new Error("proxy trap"); }, getPrototypeOf(): never { throw new Error("proxy trap"); } });
+const malformed: [string, unknown][] = [
+  ["null", null], ["undefined", undefined], ["42", 42], ['"bad"', "bad"], ["[]", []], ["{}", {}], ["true", true], ["function", () => 1], ["symbol", Symbol("x")], ["bigint", BigInt(1)],
+  ["request_id null", { request_id: null, events_per_frame: [1] }], ["request_id number", { request_id: 7, events_per_frame: [1] }], ["request_id bad pattern", { request_id: "-bad", events_per_frame: [1] }],
+  ["events null", { request_id: "ok-1", events_per_frame: null }], ["events undefined", { request_id: "ok-1" }], ["events string", { request_id: "ok-1", events_per_frame: "1,2" }], ["events object", { request_id: "ok-1", events_per_frame: { 0: 1, length: 1 } }],
+  ["events [NaN]", { request_id: "ok-1", events_per_frame: [Number.NaN] }], ["events [Infinity]", { request_id: "ok-1", events_per_frame: [Number.POSITIVE_INFINITY] }],
+  ["events [-Infinity]", { request_id: "ok-1", events_per_frame: [Number.NEGATIVE_INFINITY] }], ["events [1.5]", { request_id: "ok-1", events_per_frame: [1.5] }],
+  ["events [-1]", { request_id: "ok-1", events_per_frame: [-1] }], ["events [257]", { request_id: "ok-1", events_per_frame: [257] }], ["events []", { request_id: "ok-1", events_per_frame: [] }],
+  ["events 1025 frames", { request_id: "ok-1", events_per_frame: new Array(1025).fill(1) }], ["events huge sparse length", { request_id: "ok-1", events_per_frame: new Array(4294967295) }],
+  ["events non-numeric", { request_id: "ok-1", events_per_frame: [1, "2"] }], ["events sparse hole", { request_id: "ok-1", events_per_frame: [1, , 3] }], ["events null element", { request_id: "ok-1", events_per_frame: [1, null] }],
+  ["extra field", { request_id: "ok-1", events_per_frame: [1], extra: true }], ["caller tenant field", { request_id: "ok-1", events_per_frame: [1], tenant: "x" }],
+  ["contract_version field", { contract_version: "aethel.exec/1", request_id: "ok-1", events_per_frame: [1] }],
+  ["class instance", new (class Foo { request_id = "ok-1"; events_per_frame = [1]; })()], ["throwing getter", throwingGetter], ["throwing proxy", throwingProxy],
+];
+const SHADOW_BOUNDARY_KEYS: [string, unknown][] = [["advisory", true], ["executed", false], ["executed_on", "software-model"], ["substrate", "4d-scp"], ["availability", "STUB_ONLY"],
+  ["timing_ms", null], ["power", "needs real board"], ["acquisition_gate", "LOCKED (0 of 5)"]];
+const rejectionShape = (o: unknown, extra: [string, unknown][]): boolean => {
+  const r = o as Record<string, unknown>;
+  return typeof o === "object" && o !== null && r.ok === false && r.status === 400 && r.code === "INVALID_SUBMISSION" && typeof r.error === "string" && r.error.length > 0 &&
+    Array.isArray(r.problems) && r.problems.length > 0 && (r.problems as unknown[]).every((p) => typeof p === "string" && p.length > 0) &&
+    [...SHADOW_BOUNDARY_KEYS, ...extra].every(([k, v]) => r[k] === v);
+};
+
+gate("T11", "Hardening: deep copy and deep freeze, defensive copies, non-throwing malformed-input rejections", () => {
+  // deepCloneAndFreeze itself
+  const src = { a: [1, { b: 2 }], c: { d: [3] }, e: null, f: "x" };
+  const cl = deepCloneAndFreeze(src);
+  cond("deepCloneAndFreeze clones (no aliasing), preserves content and key order, freezes every nested object and array",
+    cl !== src && cl.a !== src.a && cl.c !== src.c && cl.c.d !== src.c.d && JSON.stringify(cl) === JSON.stringify(src) && unfrozen(cl).length === 0 && !Object.isFrozen(src) && !Object.isFrozen(src.a));
+  cond("deepCloneAndFreeze passes primitives and null through and is idempotent on content", deepCloneAndFreeze(5) === 5 && deepCloneAndFreeze(null) === null && deepCloneAndFreeze("s") === "s" && JSON.stringify(deepCloneAndFreeze(cl)) === JSON.stringify(cl));
+
+  // recursively frozen outputs
+  const ref1 = getScpEngineReference();
+  const ref2 = getScpEngineReference();
+  const sample = [...SCP_SHADOW_PRESET_IDS.map((id) => ({ name: id, events: SCP_SHADOW_PRESETS[id].events_per_frame.slice() })), traces[SCP_SHADOW_PRESET_IDS.length + 2], traces[traces.length - 1]];
+  const evals = sample.map((t) => evalTrace(t));
+  const shadows = sample.map((t) => runScpShadowAdvisory({ request_id: rid(t.name), events_per_frame: t.events }));
+  cond("SCP_ENGINE_REFERENCE: every nested object and array frozen", unfrozen(SCP_ENGINE_REFERENCE).length === 0, unfrozen(SCP_ENGINE_REFERENCE).slice(0, 3).join(", ") || "0 unfrozen");
+  cond("getScpEngineReference(): every nested object and array frozen (substrates, hardware_status, historical_baseline, verified_reference)", unfrozen(ref1).length === 0, unfrozen(ref1).slice(0, 3).join(", ") || "0 unfrozen");
+  cond("evaluateScpEngineReference() valid: every nested object and array frozen (shadow, frames, summary, by_code, substrates, hardware_status, evidence, historical_baseline, verified_reference)",
+    evals.every((o) => o.ok) && evals.every((o) => unfrozen(o).length === 0), evals.length + " traces");
+  cond("runScpShadowAdvisory() valid: every nested object and array frozen", shadows.every((o) => o.ok) && shadows.every((o) => unfrozen(o).length === 0), shadows.length + " traces");
+
+  // strict-mode mutation attempts and independent copies
+  const e0 = evals[0];
+  const eb = e0.ok ? e0.body : null;
+  const s0 = shadows[0];
+  const sb = s0.ok ? s0.body : null;
+  cond("strict-mode mutation of nested evaluation fields throws TypeError (top level, shadow.frames[0], summary.by_code, substrates[0], hardware_status, evidence, baseline, reference)",
+    eb !== null && [mutationThrows(eb, "advisory"), mutationThrows(eb.shadow, "bit_mismatches"), mutationThrows(eb.shadow.frames[0], "code"), mutationThrows(eb.shadow.summary.by_code, "0"),
+      mutationThrows(eb.substrates[0], "availability"), mutationThrows(eb.hardware_status, "scp4d"), mutationThrows(eb.shadow.evidence, "seal_sha256"),
+      mutationThrows(eb.historical_baseline.dev, "clocks_hybrid"), mutationThrows(eb.verified_reference.heldout, "bit_mismatches"), pushThrows(eb.shadow.frames), pushThrows(eb.substrates)].every(Boolean));
+  cond("strict-mode mutation of shadow, reference and constants throws TypeError", sb !== null && [mutationThrows(sb, "timing_ms"), mutationThrows(sb.frames[0], "route"), mutationThrows(sb.summary, "frames"), pushThrows(sb.frames),
+    mutationThrows(ref1, "availability"), mutationThrows(ref1.substrates[0], "availability"), mutationThrows(ref1.hardware_status, "scp4dPower"), mutationThrows(SCP_ENGINE_REFERENCE.historical_baseline, "status"),
+    mutationThrows(SCP_ENGINE_REFERENCE.verified_reference.heldout, "clocks_predictive"), pushThrows(SCP_ENGINE_REFERENCE.promotion_criteria), pushThrows(SCP_ENGINE_REFERENCE.lineage)].every(Boolean));
+  const again = evalTrace(sample[0]);
+  const againShadow = runScpShadowAdvisory({ request_id: rid(sample[0].name), events_per_frame: sample[0].events });
+  cond("consecutive calls return independent defensive copies with identical bytes (reference, evaluation, shadow)",
+    ref1 !== ref2 && ref1.substrates !== ref2.substrates && ref1.hardware_status !== ref2.hardware_status && JSON.stringify(ref1) === JSON.stringify(ref2) &&
+    e0.ok && again.ok && e0.body !== again.body && e0.body.shadow !== again.body.shadow && e0.body.shadow.frames !== again.body.shadow.frames && e0.body.substrates !== again.body.substrates &&
+    JSON.stringify(e0) === JSON.stringify(again) && s0.ok && againShadow.ok && s0.body !== againShadow.body && s0.body.frames !== againShadow.body.frames && JSON.stringify(s0) === JSON.stringify(againShadow));
+  cond("returned values do not alias the static descriptor or aethel.exec/1 evidence and hardware status",
+    ref1.historical_baseline !== SCP_ENGINE_REFERENCE.historical_baseline && ref1.hardware_status !== EXEC_HARDWARE_STATUS && e0.ok && e0.body.shadow.evidence !== ACV28_EVIDENCE &&
+    e0.body.historical_baseline !== SCP_ENGINE_REFERENCE.historical_baseline && e0.body.hardware_status !== EXEC_HARDWARE_STATUS && JSON.stringify(ACV28_EVIDENCE) === JSON.stringify(e0.body.shadow.evidence));
+  const caller = [3, 40, 2, 44];
+  const callerIn = { request_id: "ok-1", events_per_frame: caller };
+  evaluateScpEngineReference(callerIn);
+  cond("caller input is neither frozen nor mutated", !Object.isFrozen(caller) && !Object.isFrozen(callerIn) && JSON.stringify(caller) === "[3,40,2,44]" && callerIn.events_per_frame === caller);
+
+  // malformed input: never throws, structured frozen rejection with every boundary field
+  let thrown = 0;
+  const stubRes: [string, unknown][] = [];
+  const shadowRes: [string, unknown][] = [];
+  for (const [n, v] of malformed) {
+    try { stubRes.push([n, evaluateScpEngineReference(v)]); } catch { thrown++; }
+    try { shadowRes.push([n, runScpShadowAdvisory(v)]); } catch { thrown++; }
+  }
+  cond("evaluateScpEngineReference() and runScpShadowAdvisory() never throw on " + malformed.length + " malformed inputs (null, undefined, primitives, arrays, missing, wrong-typed, out-of-range, extra fields, throwing getter and proxy)", thrown === 0 && stubRes.length === malformed.length && shadowRes.length === malformed.length, thrown + " threw");
+  const badStub = stubRes.filter(([, o]) => !rejectionShape(o, [["contract_version", SCP_ENGINE_STUB_VERSION], ["live_customer_substrate", "cpu"], ["executed_on", "software-model"]])).map(([n]) => n);
+  cond("every stub rejection: ok false, status 400, INVALID_SUBMISSION, non-empty error and problems, all boundary fields incl. live_customer_substrate cpu", badStub.length === 0, badStub.join(", ") || stubRes.length + "/" + stubRes.length);
+  const badShadow = shadowRes.filter(([, o]) => !rejectionShape(o, [["contract_version", SCP_SHADOW_CONTRACT_VERSION], ["customer_execution_substrate", "cpu"]])).map(([n]) => n);
+  cond("every shadow rejection: ok false, status 400, INVALID_SUBMISSION, non-empty error and problems, all boundary fields incl. customer_execution_substrate cpu", badShadow.length === 0, badShadow.join(", ") || shadowRes.length + "/" + shadowRes.length);
+  const loose = [...stubRes, ...shadowRes].filter(([, o]) => unfrozen(o).length > 0).map(([n]) => n);
+  cond("every rejection (stub and shadow) is recursively frozen, and mutating its problems or fields throws TypeError", loose.length === 0 && stubRes.every(([, o]) => mutationThrows(o, "ok") && pushThrows((o as { problems: unknown }).problems)) &&
+    shadowRes.every(([, o]) => mutationThrows(o, "code") && pushThrows((o as { problems: unknown }).problems)), loose.join(", ") || "0 unfrozen");
+  const a = evaluateScpEngineReference({ request_id: "ok-1", events_per_frame: [1], extra: true });
+  const b = evaluateScpEngineReference({ request_id: "ok-1", events_per_frame: [1], extra: true });
+  cond("rejections are deterministic and independent copies", a !== b && !a.ok && !b.ok && a.problems !== b.problems && JSON.stringify(a) === JSON.stringify(b) && a.problems.some((p) => p.includes("extra")));
+  cond("a valid submission right after malformed ones still evaluates (no shared mutable state)", (() => { const o = evaluateScpEngineReference({ request_id: "ok-1", events_per_frame: [3, 40, 2, 44] }); return o.ok && o.body.bit_mismatches === 0 && o.body.availability === "STUB_ONLY" && o.body.timing_ms === null; })());
 });
 
 let failed = 0;

@@ -92,3 +92,27 @@ This step satisfies none of the four and claims none of them.
 Physical FPGA and silicon performance and board power remain unmeasured: "needs real board". CPU stays live, GPU and TPU stay NOT_AVAILABLE,
 Virtual Silicon stays software simulation only, 4D-SCP stays STUB_ONLY, Physical chip stays NOT_ESTABLISHED, and the acquisition gate stays
 LOCKED (0 of 5).
+
+## 8. Hardening (feat/scp4d-stub-hardening)
+
+This section addresses the review note on the engine-reference interface: nested evaluation data was mutable and malformed input was not handled
+explicitly. It changes no number, seal, route or boundary field.
+
+- **Recursive deep-freeze.** `deepCloneAndFreeze<T>(value: T): T` (exported from src/lib/aethel-scp-shadow) is a pure, deterministic recursive clone
+  that freezes every nested object and array. It is applied to SCP_ENGINE_REFERENCE at module initialization and to every return value of
+  getScpEngineReference(), evaluateScpEngineReference() and runScpShadowAdvisory(), for both ok true and ok false.
+- **Defensive deep copy.** Every call returns an independent copy, so a caller can neither mutate the module's constants nor alias state owned
+  by aethel.exec/1. In strict mode, writing to or pushing onto any nested field throws TypeError. Caller input is read, never frozen or mutated.
+- **Non-throwing validation.** evaluateScpEngineReference(input: unknown) and runScpShadowAdvisory(input: unknown) never throw. null, undefined,
+  primitives, arrays, a missing or wrong-typed request_id, a missing or malformed events_per_frame (non-array, empty, more than 1024 frames,
+  NaN, Infinity, floats, negatives, values above 256, non-numeric elements), unknown extra fields, class instances and objects that throw while being read
+  all return a deeply frozen rejection: ok false, status 400, code INVALID_SUBMISSION, a non-empty error string and non-empty problems, plus every
+  boundary field of section 2 (and live_customer_substrate "cpu" on stub responses, customer_execution_substrate "cpu" on shadow responses).
+- **Rejection shape.** Rejections are flat (ok, status, code, error, problems, contract_version and the boundary fields), like aethel.exec/1 errors.
+  This replaces the nested `error` object that PR #138 returned from the stub; nothing under src consumed it.
+- **Enforced by** gate T11 in scripts/check-scp4d-engine-stub.ts.
+
+Unchanged by the hardening: the shadow and stub paths are not a customer execution API, CPU remains the sole customer workload execution substrate,
+4d-scp stays STUB_ONLY, timing_ms stays null, the acquisition gate stays LOCKED (0 of 5), and physical board performance and power stay
+unmeasured ("needs real board"). This positions the engine reference for later production-grade customer utility work (readiness audit, workload
+integration, telemetry, tenant controls, hardware promotion evidence, commercial packaging) without claiming any of it.
