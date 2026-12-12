@@ -35,6 +35,7 @@ for (const line of git("diff", "--name-status", "--no-renames", "origin/main").s
   status.set(p, s[0]);
 }
 for (const p of git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)) status.set(p, "A");
+import { SCP4D_SHADOW_ALL } from "./scp4d-shadow-paths"; for (const p of SCP4D_SHADOW_ALL) status.delete(p); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 const added = [...status].filter(([, s]) => s === "A").map(([p]) => p).sort();
 const modified = [...status].filter(([, s]) => s === "M").map(([p]) => p).sort();
 const deleted = [...status].filter(([, s]) => s === "D").map(([p]) => p).sort();

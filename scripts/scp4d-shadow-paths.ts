@@ -15,7 +15,46 @@ export const SCP4D_SHADOW_NEW_PATHS: readonly string[] = [
 /** The one existing file edited: one import line and one element (plus one blank line) on the Virtual Silicon page. */
 export const SCP4D_SHADOW_EDITED_FILES: readonly string[] = [SCP4D_SHADOW_PAGE];
 /** Earlier check scripts that gained SCP4D_SHADOW guard lines only (filled in from the before/after check runs). */
-export const SCP4D_SHADOW_GUARD_EDITS: readonly string[] = [];
+export const SCP4D_SHADOW_GUARD_EDITS: readonly string[] = [
+  "scripts/check-acv1.ts",
+  "scripts/check-acv2.ts",
+  "scripts/check-acv21.ts",
+  "scripts/check-acv22.ts",
+  "scripts/check-acv23.ts",
+  "scripts/check-acv24.ts",
+  "scripts/check-acv25.ts",
+  "scripts/check-acv26.ts",
+  "scripts/check-acv27.ts",
+  "scripts/check-aethel-exec.ts",
+  "scripts/check-agent-runtime.ts",
+  "scripts/check-trc1-protocol-clarification.ts",
+  "scripts/check-virtual-silicon-v0.1.ts",
+  "scripts/check-virtual-silicon-v0.2.ts",
+  "scripts/check-virtual-silicon-v0.4.ts",
+  "scripts/check-virtual-silicon-v0.5.ts",
+  "scripts/check-virtual-silicon-v0.6.ts",
+  "scripts/check-virtual-silicon-v0.7.ts",
+  "scripts/check-virtual-silicon-v0.8.ts",
+  "scripts/check-virtual-silicon-v0.9.ts",
+  "scripts/check-virtual-silicon-v0.ts",
+  "scripts/check-virtual-silicon-v1.0.ts",
+  "scripts/check-virtual-silicon-v1.1.ts",
+  "scripts/check-virtual-silicon-v1.1a.ts",
+  "scripts/check-virtual-silicon-v1.2.ts",
+  "scripts/check-virtual-silicon-v1.2a.ts",
+  "scripts/check-virtual-silicon-v1.3.ts",
+  "scripts/check-virtual-silicon-v1.3a.ts",
+  "scripts/check-virtual-silicon-v1.4.ts",
+  "scripts/trc1d-post/check-trc1-acvr2d.ts",
+  "scripts/trc1e-post/check-trc1-acvr2e.ts",
+  "scripts/trc1f-post/check-trc1-acvr2f.ts",
+  "scripts/trc1g-post/check-trc1-acvr2g.ts",
+  "scripts/trc1h-post/check-trc1-acvr2h.ts",
+  "scripts/trc1i-post/check-trc1-acvr2i.ts",
+  "scripts/validation/check-trc1-acvr2.ts",
+  "scripts/validation/check-trc1-acvr2b.ts",
+  "scripts/validation/check-trc1-acvr2c.ts",
+];
 /** Lines the shadow wiring adds to files that earlier checks pin by line (page mount and guard lines). */
 export const SCP4D_SHADOW_LINE = /SCP4D_SHADOW|scp4d-shadow|ScpShadowAdvisoryPanel/;
 export const SCP4D_SHADOW_ALL: readonly string[] = [...SCP4D_SHADOW_NEW_PATHS, ...SCP4D_SHADOW_EDITED_FILES, ...SCP4D_SHADOW_GUARD_EDITS];

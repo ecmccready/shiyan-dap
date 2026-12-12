@@ -53,6 +53,7 @@ ACV25_ACV1_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines
 ACV26_ACV1_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
 ACV27_ACV1_GUARD.dropLines(pkgAdded); // ACV27 guard: ACV-2.7 package.json lines are checked by check:acv27
 AETHEL_EXEC_ACV1_GUARD.dropLines(pkgAdded); // AETHEL_EXEC guard: aethel.exec/1 package.json line is checked by check:aethel-exec
+import { SCP4D_SHADOW_GUARD } from "./scp4d-shadow-paths"; SCP4D_SHADOW_GUARD.dropLines(pkgAdded); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("package.json lines", pkgAdded.every((l) => /"(check:acv1|acv1:drive|acv1:verify|acv1:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV2_ACV1_GUARD.dropLines(pageAdded); // ACV2 guard: ACV-2 page lines are checked by check:acv2
@@ -75,6 +76,7 @@ for (const f of ACV1_GUARD_EDITS) {
   ACV26_ACV1_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
   ACV27_ACV1_GUARD.dropLines(lines); // ACV27 guard: ACV-2.7 guard lines are checked by check:acv27
   AETHEL_EXEC_ACV1_GUARD.dropLines(lines); // AETHEL_EXEC guard: aethel.exec/1 guard lines are checked by check:aethel-exec
+  SCP4D_SHADOW_GUARD.dropLines(lines); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
   check(`guard ${f}`, lines.length <= 2 && lines.every((l) => l.startsWith("+") && l.includes("ACV1")), `${lines.length} added lines, all ACV1 guard lines`);
 }
 // 6: audits on the final tree.
@@ -90,6 +92,7 @@ ACV25_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard
 ACV26_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
 ACV27_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // ACV27 guard: ACV-2.7 paths are audited by check:acv27
 AETHEL_EXEC_ACV1_GUARD.dropPaths(history.protectedTouched as string[]); // AETHEL_EXEC guard: aethel.exec/1 paths are audited by check:aethel-exec
+SCP4D_SHADOW_GUARD.dropPaths(history.protectedTouched as string[]); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET", `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";

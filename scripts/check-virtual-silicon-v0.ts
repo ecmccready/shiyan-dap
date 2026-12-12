@@ -377,6 +377,7 @@ const importers: string[] = [];
 for (const rel of [...walk("src/app").filter((item) => routeFile.test(item)), ...walk("src/lib/level4")]) {
   if (importEngine.test(read(rel))) importers.push(rel);
 }
+import { SCP4D_SHADOW_PAGE, SCP4D_SHADOW_LINE } from "./scp4d-shadow-paths"; if (importers.includes(SCP4D_SHADOW_PAGE) && !importEngine.test(read(SCP4D_SHADOW_PAGE).split("\n").filter((l) => !SCP4D_SHADOW_LINE.test(l)).join("\n"))) importers.splice(importers.indexOf(SCP4D_SHADOW_PAGE), 1); // agent-runtime family guard (SCP4D_SHADOW): the page only imports the declared aethel.scp-shadow/1 panel (not the virtual-silicon engine); checked by scripts/check-scp4d-shadow-wiring.ts
 check("no production route or Level 4 file imports the virtual-silicon engine or types", importers.length === 0, importers.join(", "));
 
 const page = read("src/app/workbench/virtual-silicon/page.tsx");

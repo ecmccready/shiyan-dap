@@ -51,6 +51,7 @@ ACV25_ACV2_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines
 ACV26_ACV2_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
 ACV27_ACV2_GUARD.dropLines(pkgAdded); // ACV27 guard: ACV-2.7 package.json lines are checked by check:acv27
 AETHEL_EXEC_ACV_GUARD.dropLines(pkgAdded); // AETHEL_EXEC guard: aethel.exec/1 lines and paths are checked by check:aethel-exec
+import { SCP4D_SHADOW_GUARD } from "./scp4d-shadow-paths"; SCP4D_SHADOW_GUARD.dropLines(pkgAdded); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("package.json lines", pkgAdded.length === 4 && pkgAdded.every((l) => /"(check:acv2|acv2:drive|acv2:verify|acv2:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV21_ACV2_GUARD.dropLines(pageAdded); // ACV21 guard: ACV-2.1 page lines are checked by check:acv21
@@ -61,6 +62,7 @@ ACV25_ACV2_GUARD.dropLines(pageAdded); // ACV25 guard: ACV-2.5 page lines are ch
 ACV26_ACV2_GUARD.dropLines(pageAdded); // ACV26 guard: ACV-2.6 page lines are checked by check:acv26
 ACV27_ACV2_GUARD.dropLines(pageAdded); // ACV27 guard: ACV-2.7 page lines are checked by check:acv27
 AETHEL_EXEC_ACV_GUARD.dropLines(pageAdded); // AETHEL_EXEC guard: aethel.exec/1 lines and paths are checked by check:aethel-exec
+SCP4D_SHADOW_GUARD.dropLines(pageAdded); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("page lines", pageAdded.length === 2 && pageAdded.every((l) => l.includes("Acv2Section")), "import and render of Acv2Section only");
 for (const f of ACV2_GUARD_EDITS) {
   const lines = git("diff", "-U0", base, "--", f).split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
@@ -72,6 +74,7 @@ for (const f of ACV2_GUARD_EDITS) {
   ACV26_ACV2_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
   ACV27_ACV2_GUARD.dropLines(lines); // ACV27 guard: ACV-2.7 guard lines are checked by check:acv27
   AETHEL_EXEC_ACV_GUARD.dropLines(lines); // AETHEL_EXEC guard: aethel.exec/1 lines and paths are checked by check:aethel-exec
+  SCP4D_SHADOW_GUARD.dropLines(lines); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
   const max = f === "scripts/check-acv1.ts" ? 5 : 1;
   check(`guard ${f}`, lines.length >= 1 && lines.length <= max && lines.every((l) => l.startsWith("+") && ACV2_LINE.test(l)), `${lines.length} added lines (max ${max}), all ACV2 guard lines`);
 }
@@ -87,6 +90,7 @@ ACV25_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV25 guard
 ACV26_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV26 guard: ACV-2.6 paths are audited by check:acv26
 ACV27_ACV2_GUARD.dropPaths(history.protectedTouched as string[]); // ACV27 guard: ACV-2.7 paths are audited by check:acv27
 AETHEL_EXEC_ACV_GUARD.dropPaths(history.protectedTouched as string[]); // AETHEL_EXEC guard: aethel.exec/1 lines and paths are checked by check:aethel-exec
+SCP4D_SHADOW_GUARD.dropPaths(history.protectedTouched as string[]); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("history audit", history.protectedTouched.length === 0 && history.trc1iVerdict === "NOT MET" && history.protocolClarificationHashOk && history.trc1OriginalVerdict === "NOT MET" && history.acv1Verdict === "MET" && history.acv1Passed === 20 && history.acv1PreregOk, `protected touched ${history.protectedTouched.length} ${history.protectedTouched.slice(0, 5).join(", ")}; ACV-1 ${history.acv1Verdict} ${history.acv1Passed}/20 seal ${history.acv1PreregOk}; #121 ${history.trc1iVerdict} (${history.trc1iCarried}); PC hash ${history.protocolClarificationHashOk}`);
 
 let verdict = "NOT RUN";

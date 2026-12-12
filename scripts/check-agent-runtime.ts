@@ -213,6 +213,7 @@ const tierWord = new RegExp(`\\b${String.fromCharCode(76, 97, 121, 101, 114)}s?\
 const wording = AR1_TEXT_FILES.filter((rel) => tierWord.test(read(rel)) || /\bpatients?\b/i.test(read(rel)) || /\bdiagnos(is|es|e|tic)\b/i.test(read(rel)));
 check("no forbidden tier word (the V1.1 rule) and no patient or diagnostic wording in any AR-1 file", wording.length === 0, wording.join(", "));
 const vsAdded = git("diff", AR1_BASE, "--", "src/app/workbench/virtual-silicon/page.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
+import { SCP4D_SHADOW_GUARD as SCP4D_SHADOW_PAGE_GUARD } from "./scp4d-shadow-paths"; SCP4D_SHADOW_PAGE_GUARD.dropLines(vsAdded); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 check("/workbench/virtual-silicon only gained the AR-1 link (no line removed; V0-V1.4 sections untouched)",
   vsAdded.every((line) => line.startsWith("+")) && vsAdded.some((line) => line.includes('href="/workbench/agent-runtime"')) && vsAdded.length === 2);
 const entryLines = git("diff", AR1_BASE, "--", "src/components/capability/VirtualSiliconEvidenceEntry.tsx").split("\n").filter((line) => /^[-+](?![-+])/.test(line));
@@ -258,6 +259,7 @@ import { ACV25_ALL } from "./acv25-paths"; for (const rel of ACV25_ALL) changed.
 import { ACV26_ALL } from "./acv26-paths"; for (const rel of ACV26_ALL) changed.delete(rel); // agent-runtime family guard: ACV-2.6 Paired-Incumbent Dispatch & Ultra-Low-Overhead LEAVE_ALONE (after ACV-2.5) files, its additive edits and guard edits are checked by check:acv26
 import { ACV27_ALL } from "./acv27-paths"; for (const rel of ACV27_ALL) changed.delete(rel); // agent-runtime family guard: ACV-2.7 Verified Low-Overhead Fast Path & Bounded First-Visit Probing (after ACV-2.6) files, its additive edits and guard edits are checked by check:acv27
 import { AETHEL_EXEC_ALL } from "./aethel-exec-paths"; for (const rel of AETHEL_EXEC_ALL) changed.delete(rel); // agent-runtime family guard: aethel.exec/1 production execution contract (after ACV-2.8) files, its additive edit and guard edits are checked by check:aethel-exec
+import { SCP4D_SHADOW_ALL } from "./scp4d-shadow-paths"; for (const rel of SCP4D_SHADOW_ALL) changed.delete(rel); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 const AR1_FILES = [...AR1_PATHS];
 const SHARED = ["src/app/workbench/virtual-silicon/page.tsx", "src/components/capability/VirtualSiliconEvidenceEntry.tsx", "package.json"];
 /** Earlier checks that gained the AR-1 paths in their allowlists or a range pin (listed in the report). */

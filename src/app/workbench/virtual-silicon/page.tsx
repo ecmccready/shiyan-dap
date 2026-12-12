@@ -167,7 +167,6 @@ export default function VirtualSiliconPage() {
         <VirtualSiliconV14Section />
 
         <ScpShadowAdvisoryPanel />
-
         <WiringStatus />
         <LicensingNotice />
 
