@@ -38,6 +38,7 @@ import { ACV24_ACV1_GUARD, ACV24_EXPECTED_ADDS } from "./acv24-paths"; for (cons
 import { ACV25_ACV1_GUARD, ACV25_EXPECTED_ADDS } from "./acv25-paths"; for (const [k, v] of Object.entries(ACV25_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV25 guard: ACV-2.5 adds its own declared lines (checked by check:acv25)
 import { ACV26_ACV1_GUARD, ACV26_EXPECTED_ADDS } from "./acv26-paths"; for (const [k, v] of Object.entries(ACV26_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV26 guard: ACV-2.6 adds its own declared lines (checked by check:acv26)
 import { ACV27_ACV1_GUARD, ACV27_EXPECTED_ADDS } from "./acv27-paths"; for (const [k, v] of Object.entries(ACV27_EXPECTED_ADDS)) expectedAdds[k] += v; // ACV27 guard: ACV-2.7 adds its own declared lines (checked by check:acv27)
+import { AETHEL_EXEC_ACV1_GUARD, AETHEL_EXEC_EXPECTED_ADDS } from "./aethel-exec-paths"; for (const [k, v] of Object.entries(AETHEL_EXEC_EXPECTED_ADDS)) expectedAdds[k] += v; // AETHEL_EXEC guard: aethel.exec/1 adds its own declared lines (checked by check:aethel-exec)
 for (const f of ACV1_EDITED_FILES) {
   const [add, del] = git("diff", "--numstat", base, "--", f).split("\t");
   check(`edit ${f}`, Number(add) === expectedAdds[f] && del === "0", `+${add} −${del} (declared +${expectedAdds[f]})`);
@@ -51,6 +52,7 @@ ACV24_ACV1_GUARD.dropLines(pkgAdded); // ACV24 guard: ACV-2.4 package.json lines
 ACV25_ACV1_GUARD.dropLines(pkgAdded); // ACV25 guard: ACV-2.5 package.json lines are checked by check:acv25
 ACV26_ACV1_GUARD.dropLines(pkgAdded); // ACV26 guard: ACV-2.6 package.json lines are checked by check:acv26
 ACV27_ACV1_GUARD.dropLines(pkgAdded); // ACV27 guard: ACV-2.7 package.json lines are checked by check:acv27
+AETHEL_EXEC_ACV1_GUARD.dropLines(pkgAdded); // AETHEL_EXEC guard: aethel.exec/1 package.json line is checked by check:aethel-exec
 check("package.json lines", pkgAdded.every((l) => /"(check:acv1|acv1:drive|acv1:verify|acv1:unit)"/.test(l)), pkgAdded.map((l) => (l.match(/"([^"]+)":/) ?? ["", "?"])[1]).join(", "));
 const pageAdded = git("diff", "-U0", base, "--", "src/app/workbench/workspace/page.tsx").split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
 ACV2_ACV1_GUARD.dropLines(pageAdded); // ACV2 guard: ACV-2 page lines are checked by check:acv2
@@ -72,6 +74,7 @@ for (const f of ACV1_GUARD_EDITS) {
   ACV25_ACV1_GUARD.dropLines(lines); // ACV25 guard: ACV-2.5 guard lines are checked by check:acv25
   ACV26_ACV1_GUARD.dropLines(lines); // ACV26 guard: ACV-2.6 guard lines are checked by check:acv26
   ACV27_ACV1_GUARD.dropLines(lines); // ACV27 guard: ACV-2.7 guard lines are checked by check:acv27
+  AETHEL_EXEC_ACV1_GUARD.dropLines(lines); // AETHEL_EXEC guard: aethel.exec/1 guard lines are checked by check:aethel-exec
   check(`guard ${f}`, lines.length <= 2 && lines.every((l) => l.startsWith("+") && l.includes("ACV1")), `${lines.length} added lines, all ACV1 guard lines`);
 }
 // 6: audits on the final tree.

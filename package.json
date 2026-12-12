@@ -207,6 +207,7 @@
     "check:transfer-feature-selected": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-transfer-feature-selected.ts",
     "check:trajectory-adapter": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-trajectory-adapter.ts",
     "check:isaaclab-robotics": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-isaaclab-robotics.ts",
+    "check:aethel-exec": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-aethel-exec.ts",
     "isaaclab:evidence": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/isaaclab-evidence.ts",
     "isaaclab:diagnosis": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/isaaclab-diagnosis.ts",
     "isaaclab:followup": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/isaaclab-followup-evidence.ts",
