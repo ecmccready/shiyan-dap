@@ -116,3 +116,138 @@ Unchanged by the hardening: the shadow and stub paths are not a customer executi
 4d-scp stays STUB_ONLY, timing_ms stays null, the acquisition gate stays LOCKED (0 of 5), and physical board performance and power stay
 unmeasured ("needs real board"). This positions the engine reference for later production-grade customer utility work (readiness audit, workload
 integration, telemetry, tenant controls, hardware promotion evidence, commercial packaging) without claiming any of it.
+
+## 9. Response schema and compatibility policy (aethel.scp-stub/1)
+
+This section formally documents the value returned by `evaluateScpEngineReference(input: unknown)` in
+`src/lib/aethel-scp-stub/index.ts` as merged in PR #139 (head `1e9e947d`). It is documentation only: no code, number, seal, route or
+boundary field changes. Field names, types and literals below are taken from that source and from live calls of the merged module.
+
+Every return value is a deep clone that is recursively frozen (section 8). The return type is
+`ScpEngineOutcome = { readonly ok: true; readonly body: ScpEngineEvaluation } | ScpEngineRejection`.
+
+### 9.1 Common boundary fields (present on `body` of `ok: true` and on every rejection)
+
+| Field | Type | Literal |
+|---|---|---|
+| `advisory` | `true` | `true` |
+| `executed` | `false` | `false` |
+| `executed_on` | `"software-model"` | `"software-model"` |
+| `substrate` | `"4d-scp"` | `"4d-scp"` |
+| `availability` | `"STUB_ONLY"` | `"STUB_ONLY"` |
+| `timing_ms` | `null` | `null` |
+| `power` | `"needs real board"` | `"needs real board"` |
+| `acquisition_gate` | `"LOCKED (0 of 5)"` | `"LOCKED (0 of 5)"` |
+| `live_customer_substrate` | `"cpu"` | `"cpu"` |
+
+### 9.2 Success: `ok: true`
+
+Top level: exactly two fields, `ok: true` (literal) and `body: ScpEngineEvaluation`.
+
+| `body` field | Type | Value / notes |
+|---|---|---|
+| `contract_version` | `"aethel.scp-stub/1"` | `"aethel.scp-stub/1"` |
+| `request_id` | `string` | Echo of the submitted `request_id`. |
+| boundary fields | see 9.1 | All nine, verbatim. |
+| `reference_sha256` | `string` | SHA-256 (hex) of the canonical JSON of the unsigned engine reference; equals `getScpEngineReference().reference_sha256`. |
+| `historical_baseline` | object | Sealed ACV-2.7-SCP residual: `milestone`, `status` `"SEALED_RESIDUAL_NOT_MET"`, `verdict` `"NOT MET"`, `seal_path`, `seal_sha256` `7fd9f779…`, `result_path`, `engine`, `selector`, `evidence_class`, `dev` (sealed dev figures), `heldout_opened` `false`, `immutable` `true`, `note`. |
+| `verified_reference` | object | Sealed ACV-2.8 Predictive Selection: `milestone`, `status` `"SEALED_MET"`, `verdict` `"MET"`, `seal_path`, `seal_sha256` `902f03ad…`, `result_path`, `engine`, `selector`, `evidence_class`, `heldout` (sealed held-out figures, including `clocks_hybrid_ff`), `cost_unit`, `software_paths` (`exec`, `shadow`, `stub`). |
+| `bit_exact` | `true` | `true` |
+| `bit_mismatches` | `0` | `0` |
+| `shadow` | `ScpShadowResponse` | The aethel.scp-shadow/1 body (see 9.4). |
+| `substrates` | `readonly ExecSubstrateEntry[]` | Honest substrate table (6 entries: `cpu`, `gpu`, `tpu`, `virtual-silicon`, `4d-scp`, `physical-chip`); each entry has `id`, `name`, `status`, `availability`, `evidence_class`, `executes_customer_workloads`, `executed_in_this_advisory` `false`, `timing_ms` `null`, `boundary`. |
+| `hardware_status` | object | `cpu` `"live"`, `gpu` `"NOT_AVAILABLE"`, `tpu` `"NOT_AVAILABLE"`, `virtualSilicon` `"software simulation only"`, `scp4d` `"STUB"`, `scp4dPower` `"needs real board"`, `physicalChip` `"NOT_ESTABLISHED"`, `acquisitionGate` `"LOCKED (0 of 5)"`. |
+| `notice` | `string` | `SCP_ENGINE_NOTICE`. |
+| `stub_response_sha256` | `string` | SHA-256 (hex) of the canonical JSON of `body` without this field. |
+
+Illustrative success (input `{ request_id: "eval-1", events_per_frame: [3, 40, 2, 44] }`; nested objects abbreviated):
+
+```json
+{
+  "ok": true,
+  "body": {
+    "contract_version": "aethel.scp-stub/1",
+    "request_id": "eval-1",
+    "advisory": true,
+    "executed": false,
+    "executed_on": "software-model",
+    "substrate": "4d-scp",
+    "availability": "STUB_ONLY",
+    "timing_ms": null,
+    "power": "needs real board",
+    "acquisition_gate": "LOCKED (0 of 5)",
+    "live_customer_substrate": "cpu",
+    "reference_sha256": "<64 hex>",
+    "historical_baseline": { "...": "sealed ACV-2.7-SCP, NOT MET" },
+    "verified_reference": { "...": "sealed ACV-2.8, MET" },
+    "bit_exact": true,
+    "bit_mismatches": 0,
+    "shadow": { "contract_version": "aethel.scp-shadow/1", "...": "see 9.4" },
+    "substrates": [ "... 6 entries ..." ],
+    "hardware_status": { "cpu": "live", "...": "..." },
+    "notice": "Engine-reference stub only. ...",
+    "stub_response_sha256": "<64 hex>"
+  }
+}
+```
+
+### 9.3 Rejection: flat `ok: false`
+
+Rejections are flat (`ScpEngineRejection`): no nested `error` object, no `body`. Never thrown.
+
+| Field | Type | Value / notes |
+|---|---|---|
+| `ok` | `false` | `false` |
+| `status` | `400 \| 500` | `400` for `INVALID_SUBMISSION`; `500` for `ROUNDTRIP_MISMATCH` and `BOUNDARY_MISMATCH`. |
+| `contract_version` | `"aethel.scp-stub/1"` | `"aethel.scp-stub/1"` |
+| boundary fields | see 9.1 | All nine, verbatim. |
+| `code` | `"INVALID_SUBMISSION" \| "ROUNDTRIP_MISMATCH" \| "BOUNDARY_MISMATCH"` | Malformed input always yields `INVALID_SUBMISSION`. |
+| `error` | `string` | Non-empty; equals `problems[0]`. |
+| `problems` | `readonly string[]` | Non-empty list of problem strings. |
+
+Exact `INVALID_SUBMISSION` returned for input `null` (field order as emitted):
+
+```json
+{
+  "ok": false,
+  "status": 400,
+  "contract_version": "aethel.scp-stub/1",
+  "advisory": true,
+  "executed": false,
+  "executed_on": "software-model",
+  "substrate": "4d-scp",
+  "availability": "STUB_ONLY",
+  "timing_ms": null,
+  "power": "needs real board",
+  "acquisition_gate": "LOCKED (0 of 5)",
+  "live_customer_substrate": "cpu",
+  "code": "INVALID_SUBMISSION",
+  "error": "input must be an object with request_id and events_per_frame",
+  "problems": [
+    "input must be an object with request_id and events_per_frame"
+  ]
+}
+```
+
+Malformed inputs covered (gate T11, 35 cases): `null`, `undefined`, primitives, arrays, missing or wrong-typed `request_id`, missing or
+malformed `events_per_frame` (non-array, empty, more than 1024 frames, NaN, Infinity, floats, negatives, values above 256, non-numeric
+elements), unknown extra fields, class instances, and objects that throw while being read.
+
+### 9.4 Nested `shadow` body (aethel.scp-shadow/1), on `ok: true` only
+
+`contract_version` `"aethel.scp-shadow/1"`, `request_id`, `advisory` `true`, `executed` `false`, `executed_on` `"software-model"`,
+`substrate` `"4d-scp"`, `availability` `"STUB_ONLY"`, `timing_ms` `null`, `power` `"needs real board"`, `acquisition_gate` `"LOCKED (0 of 5)"`,
+`customer_execution_substrate` `"cpu"`, `exec_contract_version` `"aethel.exec/1"`, `exec_tenant` `"shadow-preview"`, `selector`,
+`request_sha256`, `response_sha256`, `frames` (each `{ index: number, events: number, code: 0 | 1 | 2 | 3, route: string, label: string }`),
+`summary` (`{ frames: number, by_code: { "0", "1", "2", "3": number } }`), `roundtrip` (`{ method: string, slots_per_frame: number,
+tokens_compared: number }`), `bit_exact` `true`, `bit_mismatches` `0`, `roundtrip_sha256`, `substrates`, `hardware_status`, `evidence`
+(sealed ACV-2.8 evidence reference), `notice`, `shadow_sha256`. All `*_sha256` fields are lowercase 64-character hex strings.
+
+### 9.5 Compatibility policy
+
+- The flat `INVALID_SUBMISSION` rejection form (retaining schema `aethel.scp-stub/1`), as documented in 9.3, is the stable contract for this
+  internal stub. It supersedes the nested `error` object that PR #138 returned; nothing under `src` consumed the nested form.
+- External consumers, if and when this schema is ever exposed, should treat the schema documented in this section as authoritative.
+  Any future change to field names, types or boundary literals requires a new contract version.
+- The stub/shadow path is not a customer execution API. `CPU` remains the sole customer workload execution substrate, `4D-SCP` remains
+  `STUB_ONLY`, the acquisition gate remains `LOCKED (0 of 5)`, and physical board performance and power remain `"needs real board"`.
