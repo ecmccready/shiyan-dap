@@ -121,6 +121,7 @@ check("evidence boundary wording is carried (4D-SCP STUB, needs real board, prox
 const baseCommit = PROTOCOL_CORE.baseCommit;
 const rows = git("diff", "--name-status", baseCommit, "HEAD").trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
 rows.splice(0, rows.length, ...rows.filter((r) => !ACV1_PATHS.includes(r[1]))); // ACV1 guard: ACV-1's new files are checked by check:acv1
+import { SCP4D_SHADOW_ALL } from "./scp4d-shadow-paths"; rows.splice(0, rows.length, ...rows.filter((r) => !SCP4D_SHADOW_ALL.includes(r[1]) || TRC1PC_GUARD_EDITS.includes(r[1]) || EDITED.includes(r[1]))); // agent-runtime family guard (SCP4D_SHADOW): aethel.scp-shadow/1 4D-SCP software-model shadow wiring (after aethel.exec/1) files, its page mount and guard edits are checked by scripts/check-scp4d-shadow-wiring.ts
 const added = rows.filter((r) => r[0] === "A").map((r) => r[1]);
 const modified = rows.filter((r) => r[0] !== "A").map((r) => `${r[0]} ${r[1]}`);
 const GUARDS = [...TRC1PC_GUARD_EDITS];

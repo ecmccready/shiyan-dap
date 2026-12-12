@@ -8,6 +8,7 @@ import { VirtualSiliconV11Section } from "@/components/capability/VirtualSilicon
 import { VirtualSiliconV12Section } from "@/components/capability/VirtualSiliconV12Section";
 import { VirtualSiliconV13Section } from "@/components/capability/VirtualSiliconV13Section";
 import { VirtualSiliconV14Section } from "@/components/capability/VirtualSiliconV14Section";
+import { ScpShadowAdvisoryPanel } from "@/components/virtual-silicon/ScpShadowAdvisoryPanel";
 import LicensingNotice from "@/components/LicensingNotice";
 import { WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
@@ -165,6 +166,7 @@ export default function VirtualSiliconPage() {
 
         <VirtualSiliconV14Section />
 
+        <ScpShadowAdvisoryPanel />
         <WiringStatus />
         <LicensingNotice />
 
