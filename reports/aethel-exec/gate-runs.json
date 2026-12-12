@@ -1,0 +1,333 @@
+{
+  "contract": "aethel.exec/1",
+  "base_commit": "355f0aba5e7ff9bc14b51eb7b81d017a25822e7c",
+  "tree_commit": "19c4e5ba34826e3033142d9799b4c0682646b5f3",
+  "note": "Baseline runs used a clean clone at origin/main 355f0aba; after runs used this branch. Same node_modules (hard-linked from a checkout with the identical package-lock.json).",
+  "G0_baseline_and_G10_after": {
+    "rule": "Exit code and the list of failing condition names must be identical before and after for every compared check.",
+    "compared": 34,
+    "identical": 34,
+    "passing_on_both": 8,
+    "failing_on_both_pre_existing": 26,
+    "checks": [
+      {
+        "check": "check:acv1",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 1,
+        "after_fail_conditions": 1,
+        "identical": true
+      },
+      {
+        "check": "check:acv2",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:acv21",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:acv22",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:acv23",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 3,
+        "after_fail_conditions": 3,
+        "identical": true
+      },
+      {
+        "check": "check:acv24",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:acv25",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 3,
+        "after_fail_conditions": 3,
+        "identical": true
+      },
+      {
+        "check": "check:acv26",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:acv27",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 1,
+        "after_fail_conditions": 1,
+        "identical": true
+      },
+      {
+        "check": "check:agent-runtime",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2b",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2c",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2d",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2e",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2f",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2g",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2h",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 7,
+        "after_fail_conditions": 7,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-acvr2i",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 6,
+        "after_fail_conditions": 6,
+        "identical": true
+      },
+      {
+        "check": "check:trc1-protocol-clarification",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 5,
+        "after_fail_conditions": 5,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.4",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.5",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.6",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.7",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.8",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v0.9",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.0",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 4,
+        "after_fail_conditions": 4,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.1",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.1a",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.2",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.2a",
+        "base_exit": 0,
+        "after_exit": 0,
+        "base_fail_conditions": 0,
+        "after_fail_conditions": 0,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.3",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.3a",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      },
+      {
+        "check": "check:virtual-silicon-v1.4",
+        "base_exit": 1,
+        "after_exit": 1,
+        "base_fail_conditions": 2,
+        "after_fail_conditions": 2,
+        "identical": true
+      }
+    ],
+    "standalone": [
+      {
+        "script": "scripts/check-acv-2-8-predictive.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      },
+      {
+        "script": "scripts/check-scp-boundary.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      },
+      {
+        "script": "scripts/check-tenant-boundary.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      },
+      {
+        "script": "scripts/check-run-contract.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      },
+      {
+        "script": "scripts/check-deterministic-proof.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      },
+      {
+        "script": "scripts/check-experience-store.ts",
+        "base_exit": 0,
+        "after_exit": 0
+      }
+    ],
+    "acv1_summary": {
+      "after": "check:acv1 — 41/42 consistency checks ok; ACV-1 verdict MET",
+      "base": "check:acv1 — 41/42 consistency checks ok; ACV-1 verdict MET"
+    },
+    "virtual_silicon_v1_2_after": "PASS check-virtual-silicon-v1.2 (36 checks)"
+  },
+  "G12_static_and_build": {
+    "tsc_noEmit_errors": 0,
+    "tsc_exit": 0,
+    "eslint_new_files_exit": 0,
+    "eslint_all_touched_ts_files_exit": 0,
+    "next_build_exit": 0,
+    "route_in_build": "ƒ /api/v1/exec/advise"
+  },
+  "not_run": "Checks outside the 34 compared (legacy capability, tetrahedral, agent-runtime ar2+, improvement-runtime, trc1 *-tdd, transfer/robotics suites) are unaffected by these files: none of them is edited and none diffs against origin/main in the compared way; the baseline sweep of those was started but not completed within the session."
+}

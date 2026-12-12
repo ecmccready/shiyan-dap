@@ -1,0 +1,341 @@
+{
+  "contract": "aethel.exec/1",
+  "base": "355f0aba5e7ff9bc14b51eb7b81d017a25822e7c",
+  "gates": [
+    {
+      "id": "G1",
+      "title": "Protected paths untouched",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "base commit is 355f0aba",
+          "pass": true,
+          "detail": "355f0aba5e7ff9bc14b51eb7b81d017a25822e7c"
+        },
+        {
+          "name": "no deleted files",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "modified files are only package.json and declared guard edits",
+          "pass": true,
+          "detail": "35 modified"
+        },
+        {
+          "name": "added files only under the declared new paths",
+          "pass": true,
+          "detail": "12 added"
+        },
+        {
+          "name": "0 changed paths under Level 4, RTL, aethel-v1, acv2, src/scp, src/acv, sealed reports, fixtures, docs/acv, src/core",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "guard edits are AETHEL_EXEC lines only; the one rewritten line only appends the named route exception",
+          "pass": true,
+          "detail": "72 guard diff lines"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Selector equivalence with the sealed RTL selector codes",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "dev + held-out frames reproduced exactly",
+          "pass": true,
+          "detail": "1440/1440"
+        },
+        {
+          "name": "instances reproduced exactly",
+          "pass": true,
+          "detail": "60/60"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Constants parity with the sealed ACV-2.8 contract",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "EXEC_MECHANISMS equals sealed MECHANISMS",
+          "pass": true,
+          "detail": "{\"kReplay\":12,\"lookaheadDepth\":16,\"denseEvents\":16,\"maxPeriod\":8,\"escapeEvents\":16}"
+        },
+        {
+          "name": "EXEC_HARDWARE_STATUS equals sealed HARDWARE_STATUS",
+          "pass": true,
+          "detail": "{\"cpu\":\"live\",\"gpu\":\"NOT_AVAILABLE\",\"tpu\":\"NOT_AVAILABLE\",\"virtualSilicon\":\"software simulation only\",\"scp4d\":\"STUB\",\"scp4dPower\":\"needs real board\",\"physicalChip\":\"NOT_ESTABLISHED\",\"acquisitionGate\":\"LOCKED (0 of 5)\"}"
+        },
+        {
+          "name": "engine and selector ids equal the sealed ids",
+          "pass": true,
+          "detail": "scp4d_hybrid_ff / acv28-predictive-tb-selector"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Determinism and purity",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "100 repeated calls per recorded trace give identical bytes",
+          "pass": true,
+          "detail": "60/60 traces x 100 calls"
+        },
+        {
+          "name": "0 clock, randomness, environment, filesystem or network uses in src/lib/aethel-exec",
+          "pass": true,
+          "detail": "6 modules scanned"
+        },
+        {
+          "name": "runtime imports limited to ./*, aethel-v1/sha256 and aethel-v1/compute-abstraction (no src/scp, Level 4, src/acv, app routes)",
+          "pass": true,
+          "detail": "11 imports"
+        },
+        {
+          "name": "route imports only next/server, core/tenant-auth and lib/aethel-exec",
+          "pass": true,
+          "detail": "next/server, ../../../../../core/tenant-auth, ../../../../../lib/aethel-exec/advise, ../../../../../lib/aethel-exec/exec-contract"
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "Input validation fails closed",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "invalid vectors rejected with 400 INVALID_SUBMISSION",
+          "pass": true,
+          "detail": "24/24 rejected"
+        },
+        {
+          "name": "boundary-valid vectors accepted",
+          "pass": true,
+          "detail": "3/3 accepted"
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "title": "Tenant boundary on POST /api/v1/exec/advise",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "unconfigured auth gives 503 AUTH_NOT_CONFIGURED",
+          "pass": true,
+          "detail": "503"
+        },
+        {
+          "name": "malformed tenant config gives 503",
+          "pass": true,
+          "detail": "503"
+        },
+        {
+          "name": "missing bearer gives 401 UNAUTHENTICATED",
+          "pass": true,
+          "detail": "401"
+        },
+        {
+          "name": "unknown key gives 401",
+          "pass": true,
+          "detail": "401"
+        },
+        {
+          "name": "non-bearer scheme gives 401",
+          "pass": true,
+          "detail": "401"
+        },
+        {
+          "name": "auth is checked before the body (bad key + bad JSON gives 401)",
+          "pass": true,
+          "detail": "401"
+        },
+        {
+          "name": "valid key + valid body gives 200 with server-derived tenant",
+          "pass": true,
+          "detail": "200 tenant=acme"
+        },
+        {
+          "name": "x-tenant-id header is ignored",
+          "pass": true,
+          "detail": "acme"
+        },
+        {
+          "name": "body tenant field gives 400 INVALID_SUBMISSION",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "name": "body tenant_id field gives 400",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "name": "invalid JSON gives 400 INVALID_JSON",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "name": "out-of-bounds payload gives 400 INVALID_SUBMISSION",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "name": "oversized body gives 400 PAYLOAD_TOO_LARGE",
+          "pass": true,
+          "detail": "400"
+        },
+        {
+          "name": "tenant B gets its own tenant and no tenant A data (stateless: identical advisory apart from tenant)",
+          "pass": true,
+          "detail": "globex"
+        }
+      ]
+    },
+    {
+      "id": "G7",
+      "title": "Honest substrate table",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "exactly six substrates in SUBSTRATE_IDS order",
+          "pass": true,
+          "detail": "cpu,gpu,tpu,virtual-silicon,4d-scp,physical-chip"
+        },
+        {
+          "name": "status, evidence class and boundary copied from SUBSTRATES",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "availability: cpu LIVE, gpu/tpu NOT_AVAILABLE, virtual-silicon SIMULATION_ONLY, 4d-scp STUB_ONLY, physical-chip NOT_ESTABLISHED",
+          "pass": true,
+          "detail": "cpu=LIVE, gpu=NOT_AVAILABLE, tpu=NOT_AVAILABLE, virtual-silicon=SIMULATION_ONLY, 4d-scp=STUB_ONLY, physical-chip=NOT_ESTABLISHED"
+        },
+        {
+          "name": "cpu is the only substrate that executes customer workloads",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "every timing_ms is null and nothing executed in this advisory",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "required labels present",
+          "pass": true,
+          "detail": "5/5"
+        }
+      ]
+    },
+    {
+      "id": "G8",
+      "title": "No unsupported claims; cited numbers equal the sealed result",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "executed_on is software-model and every claim flag is false",
+          "pass": true,
+          "detail": "{\"timings_reported\":false,\"power_measured\":false,\"board_run\":false,\"physical_chip\":false,\"performance_measured_by_this_call\":false}"
+        },
+        {
+          "name": "0 power, board, chip, GPU or TPU result claims in the response",
+          "pass": true,
+          "detail": "0 hits"
+        },
+        {
+          "name": "every cited number equals reports/acv-2-8",
+          "pass": true,
+          "detail": "15/15 equal"
+        }
+      ]
+    },
+    {
+      "id": "G9",
+      "title": "Sealed evidence intact",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "12 ACV-2.8 sealed file hashes match",
+          "pass": true,
+          "detail": "12/12"
+        },
+        {
+          "name": "seal hash recomputes",
+          "pass": true,
+          "detail": "902f03adf9448dc9b43a9395b972ee8364e9e7376ec4e361091de09f0153628d"
+        },
+        {
+          "name": "26 ACV-1 hash-pinned implementation files unchanged",
+          "pass": true,
+          "detail": "26/26"
+        },
+        {
+          "name": "ACV-2.7-SCP residual seal 7fd9f779... unchanged",
+          "pass": true,
+          "detail": "7fd9f779927413e25168e3a27c1a2d9836e3b6631890948c25b24ea170988da2"
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "title": "Route pin",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "0 page.tsx added, modified, renamed or deleted",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "exactly one added file under src/app: the named AETHEL_EXEC_ROUTE",
+          "pass": true,
+          "detail": "src/app/api/v1/exec/advise/route.ts"
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "title": "Pipeline preserved",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "0 changes to existing pages, components or libraries (Commercial Entry, Workspace A, Workbench B, proof, acceptance, conversion)",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "0 removed lines mentioning commercial, Medicare, robotics or semiconductor content",
+          "pass": true,
+          "detail": "0"
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "title": "No new performance claim",
+      "pass": true,
+      "conditions": [
+        {
+          "name": "no new sealed result or seed block (reports only under reports/aethel-exec/)",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "contract doc states it makes no new measurement and cites the ACV-2.8 seal",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "failed": 0
+}
