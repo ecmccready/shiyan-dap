@@ -1,13 +1,14 @@
 /**
  * ACV-2.7-SCP executable contract (a priori).
  *
- * Gates are fixed before a run. The preregistration is docs/acv/acv-2-7-scp-prereg.md.
- * The engine under test is scp4d_hybrid_ff, in stub / software-simulation mode only.
+ * Gates are fixed before a run (owner turn t175u). The preregistration is docs/acv/acv-2-7-scp-prereg.md.
+ * The executable is scp4d_hybrid_ff (v0.1.30, PERCENT 8, HOLD 1) in Icarus Verilog software simulation,
+ * driven by scripts/acv-2-7-scp-drive.ts through hw/scp4d/tb/scp4d_acv27_scp_tb.v.
  *
  * Boundaries:
- * - Self-contained. It imports nothing, so it is unwired from Level 4 (src/lib/level4/**) and from app routes.
+ * - Pure and self-contained. It imports nothing, so it is unwired from Level 4 (src/lib/level4/**) and from app routes.
  * - It does not read or import the sealed ACV-2.7 residual (commit 20f9a8ea).
- * - runAcvScpExec is a stub. It fabricates no measurement; every measurement is null until a sealed future run supplies it.
+ * - It fabricates no measurement. A null measurement is NOT_MEASURED and can never PASS.
  * - Hardware: CPU live; GPU/TPU NOT_AVAILABLE; Virtual Silicon software simulation only; 4D-SCP STUB (power needs a real board);
  *   physical chip NOT_ESTABLISHED; acquisition gate LOCKED (0 of 5).
  */
@@ -18,37 +19,23 @@ export const ACV_SCP_ENGINE_ID = "scp4d_hybrid_ff" as const;
 export type GateId = "C1" | "C2" | "E3" | "P4" | "hybridIntegrity";
 export type GateStatus = "PASS" | "FAIL" | "NOT_MEASURED";
 
-/** A priori thresholds. Changing these after a run exists invalidates the run. */
+/** A priori thresholds (t175u). Changing these after a run exists invalidates the run. */
 export const GATES = {
-  C1: {
-    minConvergedIterativeRuns: 10,
-    maxToleranceViolations: 0,
-    maxResidual: 1e-10,
-    minBudgetSavedFraction: 0.25,
-  },
-  C2: {
-    minConvergedContexts: 5,
-    maxExploreRatioAfterOverBefore: 0.5,
-    maxConvergedRegret: 0.1,
-  },
-  E3: {
-    minNetPositiveFamilies: 8,
-    totalFamilies: 10,
-    maxWorstFamilyRegret: 0.06,
-    minLeavesForRegret: 3,
-    minObservationsBeforeRepeatCertification: 3,
-  },
+  C1: { minEarlyStops: 1 },
+  C2: { maxWorstFamilyRegret: 0.1 },
+  E3: { minFamiliesPositive: 7, totalFamilies: 10 },
   P4: {
+    maxForbiddenPathMutations: 0,
     maxTscErrors: 0,
     maxEslintErrors: 0,
-    requiredNextBuildExitCode: 0,
-    maxUnitTestFailures: 0,
+    maxWordingHits: 0,
   },
   hybridIntegrity: {
     engineId: ACV_SCP_ENGINE_ID,
     fan: 4,
     percent: 8,
     hold: 1,
+    minHybridRuns: 1,
     minTokensCompared: 1,
     maxBitMismatches: 0,
     maxLevel4Imports: 0,
@@ -77,36 +64,32 @@ export const HARDWARE_STATUS: HardwareStatus = {
   acquisitionGate: "LOCKED (0 of 5)",
 };
 
-/** A measurement is a number, or null when it has not been measured. */
+/** A measurement is a value, or null when it has not been measured. */
 export type Measured<T> = T | null;
 
 export interface C1Measurements {
-  convergedIterativeRuns: Measured<number>;
-  toleranceViolations: Measured<number>;
-  maxObservedResidual: Measured<number>;
-  fullIterationCostExceedsEarlyStopCost: Measured<boolean>;
-  budgetSavedFraction: Measured<number>;
+  /** Hybrid frames run on the K1 engine with fewer events than D: the frame ends without a full D scan. */
+  earlyStops: Measured<number>;
 }
 
 export interface C2Measurements {
-  convergedContexts: Measured<number>;
-  exploreRatioAfterOverBefore: Measured<number>;
-  convergedRegret: Measured<number>;
+  /** Max over families of (hybrid cost - per-instance best fixed engine cost) / best fixed engine cost. */
+  worstFamilyRegret: Measured<number>;
 }
 
 export interface E3Measurements {
-  netPositiveFamilies: Measured<number>;
+  /** Families whose hybrid full cost is below the current approach (pure N=4 full scan). */
+  familiesPositive: Measured<number>;
   familiesMeasured: Measured<number>;
-  worstFamilyRegret: Measured<number>;
   fullCostAccountingIntact: Measured<boolean>;
-  observationsBeforeRepeatCertification: Measured<number>;
 }
 
 export interface P4Measurements {
+  forbiddenPathMutations: Measured<number>;
+  boundaryCheckPass: Measured<boolean>;
   tscErrors: Measured<number>;
   eslintErrors: Measured<number>;
-  nextBuildExitCode: Measured<number>;
-  unitTestFailures: Measured<number>;
+  wordingHits: Measured<number>;
 }
 
 export interface HybridIntegrityMeasurements {
@@ -114,12 +97,14 @@ export interface HybridIntegrityMeasurements {
   fan: number;
   percent: number;
   hold: number;
-  rtlFileEdited: boolean;
+  realExecution: Measured<boolean>;
+  hybridRuns: Measured<number>;
+  rtlUnchanged: Measured<boolean>;
   tokensCompared: Measured<number>;
   bitMismatches: Measured<number>;
-  repeatRunHashesIdentical: Measured<boolean>;
-  level4Imports: number;
-  apiRoutesCallingEngine: number;
+  repeatDigestIdentical: Measured<boolean>;
+  level4Imports: Measured<number>;
+  apiRoutesCallingEngine: Measured<number>;
   powerMeasured: boolean;
   boardRunClaimed: boolean;
   physicalChipClaimed: boolean;
@@ -151,13 +136,13 @@ export interface GateEvaluation {
   met: boolean;
 }
 
-export type RunMode = "STUB_AWAITING_SEALED_RUN";
+export type RunMode = "STUB_AWAITING_SEALED_RUN" | "WIRED_HYBRID_FF_RUN";
 
 export interface AcvScpExecResult {
   id: typeof ACV_SCP_ID;
   engine: typeof ACV_SCP_ENGINE_ID;
   mode: RunMode;
-  stub: true;
+  stub: boolean;
   note: string;
   sealedResidualConsulted: false;
   measurements: AcvScpMeasurements;
@@ -165,37 +150,32 @@ export interface AcvScpExecResult {
   met: boolean;
 }
 
-function show(v: number | boolean | null): string {
-  return v === null ? "not measured" : String(v);
+function cond(name: string, status: GateStatus, detail: string): GateCondition {
+  return { name, status, detail };
 }
 
 function atLeast(name: string, value: Measured<number>, min: number): GateCondition {
-  if (value === null) return { name, status: "NOT_MEASURED", detail: `needs >= ${min}; not measured` };
-  return { name, status: value >= min ? "PASS" : "FAIL", detail: `needs >= ${min}; got ${value}` };
+  if (value === null) return cond(name, "NOT_MEASURED", `needs >= ${min}; not measured`);
+  return cond(name, value >= min ? "PASS" : "FAIL", `needs >= ${min}; got ${value}`);
 }
 
 function atMost(name: string, value: Measured<number>, max: number): GateCondition {
-  if (value === null) return { name, status: "NOT_MEASURED", detail: `needs <= ${max}; not measured` };
-  return { name, status: value <= max ? "PASS" : "FAIL", detail: `needs <= ${max}; got ${value}` };
-}
-
-function below(name: string, value: Measured<number>, limit: number): GateCondition {
-  if (value === null) return { name, status: "NOT_MEASURED", detail: `needs < ${limit}; not measured` };
-  return { name, status: value < limit ? "PASS" : "FAIL", detail: `needs < ${limit}; got ${value}` };
+  if (value === null) return cond(name, "NOT_MEASURED", `needs <= ${max}; not measured`);
+  return cond(name, value <= max ? "PASS" : "FAIL", `needs <= ${max}; got ${value}`);
 }
 
 function isTrue(name: string, value: Measured<boolean>): GateCondition {
-  if (value === null) return { name, status: "NOT_MEASURED", detail: "needs true; not measured" };
-  return { name, status: value ? "PASS" : "FAIL", detail: `needs true; got ${show(value)}` };
+  if (value === null) return cond(name, "NOT_MEASURED", "needs true; not measured");
+  return cond(name, value ? "PASS" : "FAIL", `needs true; got ${String(value)}`);
 }
 
 function equalsMeasured(name: string, value: Measured<number>, expected: number): GateCondition {
-  if (value === null) return { name, status: "NOT_MEASURED", detail: `needs ${expected}; not measured` };
-  return { name, status: value === expected ? "PASS" : "FAIL", detail: `needs ${expected}; got ${value}` };
+  if (value === null) return cond(name, "NOT_MEASURED", `needs ${expected}; not measured`);
+  return cond(name, value === expected ? "PASS" : "FAIL", `needs ${expected}; got ${value}`);
 }
 
 function equals<T extends string | number | boolean>(name: string, value: T, expected: T): GateCondition {
-  return { name, status: value === expected ? "PASS" : "FAIL", detail: `needs ${String(expected)}; got ${String(value)}` };
+  return cond(name, value === expected ? "PASS" : "FAIL", `needs ${String(expected)}; got ${String(value)}`);
 }
 
 /** FAIL beats NOT_MEASURED beats PASS. */
@@ -216,90 +196,65 @@ function hardwareMatches(h: HardwareStatus): boolean {
 
 /** Scores measurements against the a priori gates. met is true only when all five gates are PASS. */
 export function evaluateGates(m: AcvScpMeasurements): GateEvaluation {
-  const c1 = GATES.C1;
-  const c2 = GATES.C2;
-  const e3 = GATES.E3;
-  const p4 = GATES.P4;
   const hi = GATES.hybridIntegrity;
   const h = m.hybridIntegrity;
-
   const gates: GateResult[] = [
-    gate("C1", [
-      atLeast("converged iterative runs", m.C1.convergedIterativeRuns, c1.minConvergedIterativeRuns),
-      atMost("tolerance violations", m.C1.toleranceViolations, c1.maxToleranceViolations),
-      atMost("max evaluator-recomputed residual", m.C1.maxObservedResidual, c1.maxResidual),
-      isTrue("full-iteration cost exceeds early-stop cost", m.C1.fullIterationCostExceedsEarlyStopCost),
-      atLeast("iteration budget saved", m.C1.budgetSavedFraction, c1.minBudgetSavedFraction),
-    ]),
-    gate("C2", [
-      atLeast("converged contexts", m.C2.convergedContexts, c2.minConvergedContexts),
-      atMost("explore rate after / before", m.C2.exploreRatioAfterOverBefore, c2.maxExploreRatioAfterOverBefore),
-      atMost("converged-context regret", m.C2.convergedRegret, c2.maxConvergedRegret),
-    ]),
+    gate("C1", [atLeast("early stops on the wired hybrid path", m.C1.earlyStops, GATES.C1.minEarlyStops)]),
+    gate("C2", [atMost("worst-family regret", m.C2.worstFamilyRegret, GATES.C2.maxWorstFamilyRegret)]),
     gate("E3", [
-      atLeast("net-positive families", m.E3.netPositiveFamilies, e3.minNetPositiveFamilies),
-      equalsMeasured("families measured", m.E3.familiesMeasured, e3.totalFamilies),
-      below("worst-family regret", m.E3.worstFamilyRegret, e3.maxWorstFamilyRegret),
+      atLeast("families positive under full cost", m.E3.familiesPositive, GATES.E3.minFamiliesPositive),
+      equalsMeasured("families measured", m.E3.familiesMeasured, GATES.E3.totalFamilies),
       isTrue("full-cost accounting intact", m.E3.fullCostAccountingIntact),
-      atLeast("observations before repeat certification", m.E3.observationsBeforeRepeatCertification, e3.minObservationsBeforeRepeatCertification),
     ]),
     gate("P4", [
-      atMost("tsc errors", m.P4.tscErrors, p4.maxTscErrors),
-      atMost("eslint errors", m.P4.eslintErrors, p4.maxEslintErrors),
-      equalsMeasured("next build exit code", m.P4.nextBuildExitCode, p4.requiredNextBuildExitCode),
-      atMost("unit test failures", m.P4.unitTestFailures, p4.maxUnitTestFailures),
+      atMost("forbidden path mutations", m.P4.forbiddenPathMutations, GATES.P4.maxForbiddenPathMutations),
+      isTrue("check-scp-boundary PASS", m.P4.boundaryCheckPass),
+      atMost("tsc errors", m.P4.tscErrors, GATES.P4.maxTscErrors),
+      atMost("eslint errors", m.P4.eslintErrors, GATES.P4.maxEslintErrors),
+      atMost("P3 wording hits", m.P4.wordingHits, GATES.P4.maxWordingHits),
     ]),
     gate("hybridIntegrity", [
       equals("engine id", h.engineId, hi.engineId),
       equals("FAN", h.fan, hi.fan),
       equals("PERCENT", h.percent, hi.percent),
       equals("HOLD", h.hold, hi.hold),
-      equals("RTL file edited", h.rtlFileEdited, false),
+      isTrue("real scp4d_hybrid_ff execution (not a stub)", h.realExecution),
+      atLeast("hybrid runs", h.hybridRuns, hi.minHybridRuns),
+      isTrue("RTL file unchanged from origin/main", h.rtlUnchanged),
       atLeast("tokens compared against direct reference", h.tokensCompared, hi.minTokensCompared),
       atMost("bit mismatches", h.bitMismatches, hi.maxBitMismatches),
-      isTrue("repeat-run output hashes identical", h.repeatRunHashesIdentical),
-      atMost("imports of or from Level 4", h.level4Imports, hi.maxLevel4Imports),
-      equals("API routes calling the engine", h.apiRoutesCallingEngine, 0),
+      isTrue("repeat-run digest identical", h.repeatDigestIdentical),
+      atMost("Level 4 imports in the ACV-2.7-SCP surface", h.level4Imports, hi.maxLevel4Imports),
+      atMost("API routes calling the engine", h.apiRoutesCallingEngine, 0),
       equals("power measured", h.powerMeasured, false),
       equals("board run claimed", h.boardRunClaimed, false),
       equals("physical chip claimed", h.physicalChipClaimed, false),
       equals("hardware status matches boundary", hardwareMatches(h.hardware), true),
     ]),
   ];
-
   return { gates, met: gates.every((g) => g.status === "PASS") };
 }
 
-/** Measurements for the stub: nothing is measured, and static boundary facts are the declared ones. */
+/** Nothing measured; static boundary facts are the declared ones. */
 export function emptyMeasurements(): AcvScpMeasurements {
   return {
-    C1: {
-      convergedIterativeRuns: null,
-      toleranceViolations: null,
-      maxObservedResidual: null,
-      fullIterationCostExceedsEarlyStopCost: null,
-      budgetSavedFraction: null,
-    },
-    C2: { convergedContexts: null, exploreRatioAfterOverBefore: null, convergedRegret: null },
-    E3: {
-      netPositiveFamilies: null,
-      familiesMeasured: null,
-      worstFamilyRegret: null,
-      fullCostAccountingIntact: null,
-      observationsBeforeRepeatCertification: null,
-    },
-    P4: { tscErrors: null, eslintErrors: null, nextBuildExitCode: null, unitTestFailures: null },
+    C1: { earlyStops: null },
+    C2: { worstFamilyRegret: null },
+    E3: { familiesPositive: null, familiesMeasured: null, fullCostAccountingIntact: null },
+    P4: { forbiddenPathMutations: null, boundaryCheckPass: null, tscErrors: null, eslintErrors: null, wordingHits: null },
     hybridIntegrity: {
       engineId: ACV_SCP_ENGINE_ID,
       fan: 4,
       percent: 8,
       hold: 1,
-      rtlFileEdited: false,
+      realExecution: null,
+      hybridRuns: null,
+      rtlUnchanged: null,
       tokensCompared: null,
       bitMismatches: null,
-      repeatRunHashesIdentical: null,
-      level4Imports: 0,
-      apiRoutesCallingEngine: 0,
+      repeatDigestIdentical: null,
+      level4Imports: null,
+      apiRoutesCallingEngine: null,
       powerMeasured: false,
       boardRunClaimed: false,
       physicalChipClaimed: false,
@@ -309,21 +264,23 @@ export function emptyMeasurements(): AcvScpMeasurements {
 }
 
 /**
- * Stub execution of ACV-2.7-SCP with scp4d_hybrid_ff.
- * It runs nothing and measures nothing. A sealed future run must supply the measurements.
- * met is computed by evaluateGates, so the stub cannot report MET.
+ * Scores ACV-2.7-SCP. With no measurements it is a stub and cannot report MET.
+ * With measurements from the wired scp4d_hybrid_ff run, met comes only from evaluateGates.
  */
-export function runAcvScpExec(): AcvScpExecResult {
-  const measurements = emptyMeasurements();
-  const evaluation = evaluateGates(measurements);
+export function runAcvScpExec(measurements: AcvScpMeasurements | null = null): AcvScpExecResult {
+  const m = measurements ?? emptyMeasurements();
+  const evaluation = evaluateGates(m);
+  const wired = measurements !== null;
   return {
     id: ACV_SCP_ID,
     engine: ACV_SCP_ENGINE_ID,
-    mode: "STUB_AWAITING_SEALED_RUN",
-    stub: true,
-    note: "Stub execution. No run has been made and no measurement is fabricated. Awaiting a sealed future run.",
+    mode: wired ? "WIRED_HYBRID_FF_RUN" : "STUB_AWAITING_SEALED_RUN",
+    stub: !wired,
+    note: wired
+      ? "Scored from measurements of the wired scp4d_hybrid_ff run (Icarus software simulation)."
+      : "Stub execution. No run has been made and no measurement is fabricated.",
     sealedResidualConsulted: false,
-    measurements,
+    measurements: m,
     evaluation,
     met: evaluation.met,
   };
