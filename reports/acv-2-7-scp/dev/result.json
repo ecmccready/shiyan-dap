@@ -1,0 +1,1271 @@
+{
+  "format": "acv-2-7-scp-run",
+  "phase": "dev",
+  "finishedAt": "12/12/2026, 07:16:26 PST",
+  "engine": "scp4d_hybrid_ff",
+  "percent": 8,
+  "hold": 1,
+  "D": 256,
+  "frames": 24,
+  "reps": 3,
+  "costUnit": "RTL clocks from reset release through done (testbench counter), every engine overhead included: clear, frame-0 buffer, selector, switches, eof",
+  "currentApproach": "pure N=4 full scan (scp4d_fsd_n_coh)",
+  "regretOracle": "per-instance min(pure K1, pure N=4)",
+  "fmaxMhzForEstimate": 39.474205017089844,
+  "seeds": {
+    "first": 59009100,
+    "last": 59009192,
+    "count": 30,
+    "refTipsChecked": 197,
+    "disjoint": true
+  },
+  "quietBox": {
+    "pgids": [
+      300287,
+      348535,
+      417782
+    ],
+    "stopped": "12/12/2026, 07:15:34 PST",
+    "resumed": "12/12/2026, 07:15:49 PST"
+  },
+  "sealedResidualConsulted": false,
+  "totals": {
+    "hybrid": 147528,
+    "k1": 325470,
+    "n4": 113886,
+    "netSavingVsCurrent": -0.2954006638217165
+  },
+  "worstRegretFamily": "alternating",
+  "families": [
+    {
+      "family": "sparse-steady",
+      "clocks": {
+        "hybrid": 1485,
+        "k1": 1404,
+        "n4": 5160,
+        "bestFixedPerInstance": 1404
+      },
+      "netSavingVsCurrent": 0.7122093023255814,
+      "positive": true,
+      "regret": 0.057692307692307696,
+      "estUs": {
+        "hybrid": 37.61950365706133,
+        "n4": 130.71827533362725,
+        "k1": 35.56753073031253
+      },
+      "simWallMs": {
+        "hybrid": 72.17548600000009,
+        "k1": 51.790900999998485,
+        "n4": 99.55721600000106
+      }
+    },
+    {
+      "family": "light-steady",
+      "clocks": {
+        "hybrid": 4975,
+        "k1": 4864,
+        "n4": 5852,
+        "bestFixedPerInstance": 4864
+      },
+      "netSavingVsCurrent": 0.1498632946001367,
+      "positive": true,
+      "regret": 0.022820723684210526,
+      "estUs": {
+        "hybrid": 126.03167050092937,
+        "n4": 148.24871070782686,
+        "k1": 123.21970760131065
+      },
+      "simWallMs": {
+        "hybrid": 177.70880899999975,
+        "k1": 105.45828900000015,
+        "n4": 137.1378220000006
+      }
+    },
+    {
+      "family": "medium-steady",
+      "clocks": {
+        "hybrid": 8702,
+        "k1": 17974,
+        "n4": 8474,
+        "bestFixedPerInstance": 8474
+      },
+      "netSavingVsCurrent": -0.026905829596412557,
+      "positive": false,
+      "regret": 0.026905829596412557,
+      "estUs": {
+        "hybrid": 220.44775813046982,
+        "n4": 214.67183433665838,
+        "k1": 455.3353257454682
+      },
+      "simWallMs": {
+        "hybrid": 257.5745599999991,
+        "k1": 273.61245299999973,
+        "n4": 157.4512880000002
+      }
+    },
+    {
+      "family": "half-steady",
+      "clocks": {
+        "hybrid": 14514,
+        "k1": 45879,
+        "n4": 14055,
+        "bestFixedPerInstance": 14055
+      },
+      "netSavingVsCurrent": -0.03265741728922092,
+      "positive": false,
+      "regret": 0.03265741728922092,
+      "estUs": {
+        "hybrid": 367.68314887447013,
+        "n4": 356.05530228956025,
+        "k1": 1162.2526655099775
+      },
+      "simWallMs": {
+        "hybrid": 405.6498169999977,
+        "k1": 606.4307779999981,
+        "n4": 285.3182179999967
+      }
+    },
+    {
+      "family": "dense-steady",
+      "clocks": {
+        "hybrid": 21370,
+        "k1": 78809,
+        "n4": 20641,
+        "bestFixedPerInstance": 20641
+      },
+      "netSavingVsCurrent": -0.03531805629572211,
+      "positive": false,
+      "regret": 0.03531805629572211,
+      "estUs": {
+        "hybrid": 541.3661906743438,
+        "n4": 522.8984343336047,
+        "k1": 1996.4683257301995
+      },
+      "simWallMs": {
+        "hybrid": 590.7136219999993,
+        "k1": 1007.4042330000011,
+        "n4": 345.33783100000073
+      }
+    },
+    {
+      "family": "ramp-up",
+      "clocks": {
+        "hybrid": 13706,
+        "k1": 44269,
+        "n4": 13733,
+        "bestFixedPerInstance": 13733
+      },
+      "netSavingVsCurrent": 0.0019660671375518824,
+      "positive": true,
+      "regret": -0.0019660671375518824,
+      "estUs": {
+        "hybrid": 347.21408560517347,
+        "n4": 347.89807658075637,
+        "k1": 1121.4665369659583
+      },
+      "simWallMs": {
+        "hybrid": 397.6654570000028,
+        "k1": 604.6920489999975,
+        "n4": 244.96986099999776
+      }
+    },
+    {
+      "family": "ramp-down",
+      "clocks": {
+        "hybrid": 14308,
+        "k1": 44104,
+        "n4": 13700,
+        "bestFixedPerInstance": 13700
+      },
+      "netSavingVsCurrent": -0.04437956204379562,
+      "positive": false,
+      "regret": 0.04437956204379562,
+      "estUs": {
+        "hybrid": 362.4645510607633,
+        "n4": 347.06208761059946,
+        "k1": 1117.2865921151736
+      },
+      "simWallMs": {
+        "hybrid": 412.1748030000017,
+        "k1": 574.9814630000001,
+        "n4": 244.43529500000295
+      }
+    },
+    {
+      "family": "alternating",
+      "clocks": {
+        "hybrid": 39796,
+        "k1": 38624,
+        "n4": 12604,
+        "bestFixedPerInstance": 12604
+      },
+      "netSavingVsCurrent": -2.1574103459219294,
+      "positive": false,
+      "regret": 2.1574103459219294,
+      "estUs": {
+        "hybrid": 1008.1520320110523,
+        "n4": 319.2971206017515,
+        "k1": 978.4617570709338
+      },
+      "simWallMs": {
+        "hybrid": 928.4531279999974,
+        "k1": 538.4543989999984,
+        "n4": 239.10545300000013
+      }
+    },
+    {
+      "family": "bursty",
+      "clocks": {
+        "hybrid": 15842,
+        "k1": 15359,
+        "n4": 7951,
+        "bestFixedPerInstance": 7951
+      },
+      "netSavingVsCurrent": -0.9924537793988177,
+      "positive": false,
+      "regret": 0.9924537793988177,
+      "estUs": {
+        "hybrid": 401.32537167351217,
+        "n4": 201.422675809626,
+        "k1": 389.0895331103064
+      },
+      "simWallMs": {
+        "hybrid": 410.11826199999996,
+        "k1": 245.08292100000108,
+        "n4": 149.22066100000666
+      }
+    },
+    {
+      "family": "phase-shift",
+      "clocks": {
+        "hybrid": 12830,
+        "k1": 34184,
+        "n4": 11716,
+        "bestFixedPerInstance": 11716
+      },
+      "netSavingVsCurrent": -0.09508364629566404,
+      "positive": false,
+      "regret": 0.09508364629566404,
+      "estUs": {
+        "hybrid": 325.0223783973716,
+        "n4": 296.80141740480167,
+        "k1": 865.9832410861848
+      },
+      "simWallMs": {
+        "hybrid": 359.90364999999656,
+        "k1": 520.5464189999948,
+        "n4": 214.79789399999936
+      }
+    }
+  ],
+  "instances": [
+    {
+      "family": "sparse-steady",
+      "seed": 59009100,
+      "tokens": 72,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 500,
+        "k1": 473,
+        "n4": 1721
+      },
+      "wallMs": {
+        "hybrid": 25.65971399999944,
+        "k1": 15.864542999999685,
+        "n4": 32.666425999999774
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "b1e68e430bbb04e6943354c91aa1093e8b12d0cc4180758abdb20f0c5f6dfaed"
+    },
+    {
+      "family": "sparse-steady",
+      "seed": 59009101,
+      "tokens": 71,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 495,
+        "k1": 468,
+        "n4": 1720
+      },
+      "wallMs": {
+        "hybrid": 23.248998000000938,
+        "k1": 18.994704999999158,
+        "n4": 33.52444900000046
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "e56c429b0beb4e067e43a8eb5a741beeb5350621f25597090a26f99572d6c8c8"
+    },
+    {
+      "family": "sparse-steady",
+      "seed": 59009102,
+      "tokens": 70,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 490,
+        "k1": 463,
+        "n4": 1719
+      },
+      "wallMs": {
+        "hybrid": 23.266773999999714,
+        "k1": 16.931652999999642,
+        "n4": 33.36634100000083
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "a69a66d5c30a2fdd84cd11baf0b32205766ad23ac78e11194eb65336a6a1aa24"
+    },
+    {
+      "family": "light-steady",
+      "seed": 59009110,
+      "tokens": 302,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 1660,
+        "k1": 1623,
+        "n4": 1951
+      },
+      "wallMs": {
+        "hybrid": 70.0779220000004,
+        "k1": 41.8641690000004,
+        "n4": 53.66571000000113
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "67c9f0c22b6f4a1762e4df33b756fbd82e0ccbedd24f361f4eb96cb0be89fd5b"
+    },
+    {
+      "family": "light-steady",
+      "seed": 59009111,
+      "tokens": 301,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 1655,
+        "k1": 1618,
+        "n4": 1950
+      },
+      "wallMs": {
+        "hybrid": 59.28960199999892,
+        "k1": 32.611526000000595,
+        "n4": 44.34027799999967
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "52f85fa465ff9b4006186a844ab2f62056619b2522164076191a3fb9a183266f"
+    },
+    {
+      "family": "light-steady",
+      "seed": 59009112,
+      "tokens": 302,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 1660,
+        "k1": 1623,
+        "n4": 1951
+      },
+      "wallMs": {
+        "hybrid": 48.341285000000425,
+        "k1": 30.982593999999153,
+        "n4": 39.1318339999998
+      },
+      "earlyStops": 24,
+      "k1Frames": 24,
+      "fsdFrames": 0,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "4c5f60230bf4c1056cb4a650fe87afe94190bd38043e562b501d9bc0a18d1863"
+    },
+    {
+      "family": "medium-steady",
+      "seed": 59009120,
+      "tokens": 1176,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 2901,
+        "k1": 5993,
+        "n4": 2825
+      },
+      "wallMs": {
+        "hybrid": 86.104143999999,
+        "k1": 105.66245999999956,
+        "n4": 52.52444900000046
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "aa117731fe400efe9ed3b5ae40dbf3ae4fe2d72c3fea53c4731d760df808fda8"
+    },
+    {
+      "family": "medium-steady",
+      "seed": 59009121,
+      "tokens": 1176,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 2901,
+        "k1": 5993,
+        "n4": 2825
+      },
+      "wallMs": {
+        "hybrid": 85.92104500000096,
+        "k1": 83.65621699999974,
+        "n4": 52.53576500000054
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "a0021429cb534754bda6b30b2adcfef3e408fe392c41b8af09cb0f25002fab88"
+    },
+    {
+      "family": "medium-steady",
+      "seed": 59009122,
+      "tokens": 1175,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 2900,
+        "k1": 5988,
+        "n4": 2824
+      },
+      "wallMs": {
+        "hybrid": 85.54937099999916,
+        "k1": 84.29377600000043,
+        "n4": 52.39107399999921
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "baa5c4f1bcbbe8dcd5bc24e1ee8e9f8e50102976b74761228666478a939cc140"
+    },
+    {
+      "family": "half-steady",
+      "seed": 59009130,
+      "tokens": 3032,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4834,
+        "k1": 15273,
+        "n4": 4681
+      },
+      "wallMs": {
+        "hybrid": 134.44684100000086,
+        "k1": 208.80456100000083,
+        "n4": 123.37128799999846
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "1d27210497fd93345fae6a01ce1db6f7f7834f5303325f73e075c47a2139d684"
+    },
+    {
+      "family": "half-steady",
+      "seed": 59009131,
+      "tokens": 3032,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4834,
+        "k1": 15273,
+        "n4": 4681
+      },
+      "wallMs": {
+        "hybrid": 135.63752499999828,
+        "k1": 198.06408799999917,
+        "n4": 81.7575739999993
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "d0f3e7cefae1c17dd56c120ef3f9b798ba0423d7833d8b15a46a2b8ae903c781"
+    },
+    {
+      "family": "half-steady",
+      "seed": 59009132,
+      "tokens": 3044,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4846,
+        "k1": 15333,
+        "n4": 4693
+      },
+      "wallMs": {
+        "hybrid": 135.56545099999857,
+        "k1": 199.5621289999981,
+        "n4": 80.18935599999895
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "a4744cbd3dfb51d1134c531e80130e4019c118025d7edf5b5765dd8e42233d81"
+    },
+    {
+      "family": "dense-steady",
+      "seed": 59009140,
+      "tokens": 5231,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 7123,
+        "k1": 26268,
+        "n4": 6880
+      },
+      "wallMs": {
+        "hybrid": 193.48836500000107,
+        "k1": 338.5913330000003,
+        "n4": 113.37927200000195
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "09d57366e92ffac64527667597f77cee85e1bcf835bc53a34339c6fa9ead7501"
+    },
+    {
+      "family": "dense-steady",
+      "seed": 59009141,
+      "tokens": 5231,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 7123,
+        "k1": 26268,
+        "n4": 6880
+      },
+      "wallMs": {
+        "hybrid": 198.82889699999942,
+        "k1": 329.2754480000003,
+        "n4": 118.59151500000007
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "54b25de020ba66179c50376ad6b887c579ecde20298a323b54aabe74221754a7"
+    },
+    {
+      "family": "dense-steady",
+      "seed": 59009142,
+      "tokens": 5232,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 7124,
+        "k1": 26273,
+        "n4": 6881
+      },
+      "wallMs": {
+        "hybrid": 198.39635999999882,
+        "k1": 339.5374520000005,
+        "n4": 113.36704399999871
+      },
+      "earlyStops": 0,
+      "k1Frames": 0,
+      "fsdFrames": 24,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "8aaddf0403b37ba4635ec4dc388589673c28330cc17861f0f645f3c794d58ff3"
+    },
+    {
+      "family": "ramp-up",
+      "seed": 59009150,
+      "tokens": 2928,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4568,
+        "k1": 14753,
+        "n4": 4577
+      },
+      "wallMs": {
+        "hybrid": 132.28528899999947,
+        "k1": 212.06756200000018,
+        "n4": 79.72895399999834
+      },
+      "earlyStops": 3,
+      "k1Frames": 3,
+      "fsdFrames": 21,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "3b86187ba9a3b988336b3ad29f670ae2f36b20c10f60a8d351f96d00b1882f27"
+    },
+    {
+      "family": "ramp-up",
+      "seed": 59009151,
+      "tokens": 2930,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4570,
+        "k1": 14763,
+        "n4": 4579
+      },
+      "wallMs": {
+        "hybrid": 134.03899300000194,
+        "k1": 199.3972419999991,
+        "n4": 82.51582400000188
+      },
+      "earlyStops": 3,
+      "k1Frames": 3,
+      "fsdFrames": 21,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "ed3e8f959d73b55f0131189787b97c68c4b39cc06c6cb6fc53c136037e4c2569"
+    },
+    {
+      "family": "ramp-up",
+      "seed": 59009152,
+      "tokens": 2928,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4568,
+        "k1": 14753,
+        "n4": 4577
+      },
+      "wallMs": {
+        "hybrid": 131.34117500000139,
+        "k1": 193.22724499999822,
+        "n4": 82.72508299999754
+      },
+      "earlyStops": 3,
+      "k1Frames": 3,
+      "fsdFrames": 21,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "2b27546f3ff0dfbc10b95f17de6d7a81477405ac656d4d601c56e51b2028876f"
+    },
+    {
+      "family": "ramp-down",
+      "seed": 59009160,
+      "tokens": 2915,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4768,
+        "k1": 14688,
+        "n4": 4564
+      },
+      "wallMs": {
+        "hybrid": 147.31706699999995,
+        "k1": 188.44991300000038,
+        "n4": 80.720147
+      },
+      "earlyStops": 2,
+      "k1Frames": 2,
+      "fsdFrames": 22,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "53f28aaab707ffa75c066b827d68346c0cfe8ce40874d321634e771df7af2f07"
+    },
+    {
+      "family": "ramp-down",
+      "seed": 59009161,
+      "tokens": 2910,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4747,
+        "k1": 14663,
+        "n4": 4559
+      },
+      "wallMs": {
+        "hybrid": 131.37593299999935,
+        "k1": 192.81632799999716,
+        "n4": 81.64652800000113
+      },
+      "earlyStops": 2,
+      "k1Frames": 2,
+      "fsdFrames": 22,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "960330ec237a4e2d752278f60f6ccf45988d0519596ef358aef7b24e3720ba99"
+    },
+    {
+      "family": "ramp-down",
+      "seed": 59009162,
+      "tokens": 2928,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4793,
+        "k1": 14753,
+        "n4": 4577
+      },
+      "wallMs": {
+        "hybrid": 133.4818030000024,
+        "k1": 193.71522200000254,
+        "n4": 82.06862000000183
+      },
+      "earlyStops": 1,
+      "k1Frames": 1,
+      "fsdFrames": 23,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "3d79319cff6514156f4d0ce2e85aec7a98e8d0df2037f0e9ca1657e3b8d4848d"
+    },
+    {
+      "family": "alternating",
+      "seed": 59009170,
+      "tokens": 2551,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 13264,
+        "k1": 12868,
+        "n4": 4200
+      },
+      "wallMs": {
+        "hybrid": 287.2931189999981,
+        "k1": 172.19395099999747,
+        "n4": 77.29582599999776
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "293b0e0a9743da0ec39d38c798b8a58b6b92ec1e21e277259ad3fb2bc4e017c1"
+    },
+    {
+      "family": "alternating",
+      "seed": 59009171,
+      "tokens": 2554,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 13275,
+        "k1": 12883,
+        "n4": 4203
+      },
+      "wallMs": {
+        "hybrid": 287.8630129999983,
+        "k1": 167.15583700000207,
+        "n4": 73.22689000000173
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "603cededf469a09e0b8183e3fee199c856d317bb28ec6e90a22ba6d183e7b49c"
+    },
+    {
+      "family": "alternating",
+      "seed": 59009172,
+      "tokens": 2552,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 13257,
+        "k1": 12873,
+        "n4": 4201
+      },
+      "wallMs": {
+        "hybrid": 353.29699600000095,
+        "k1": 199.10461099999884,
+        "n4": 88.58273700000063
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "3bd8da230510b7af46a471ac2d293f0608d939d39423d1a22a2aab01c5f1e376"
+    },
+    {
+      "family": "bursty",
+      "seed": 59009180,
+      "tokens": 1001,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 5279,
+        "k1": 5118,
+        "n4": 2650
+      },
+      "wallMs": {
+        "hybrid": 152.08308899999975,
+        "k1": 76.2577769999989,
+        "n4": 49.39443800000299
+      },
+      "earlyStops": 21,
+      "k1Frames": 21,
+      "fsdFrames": 3,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "f42fb5f37906a9662feec30344f2ab64c5884135b6d99faed358846bdc4f2a22"
+    },
+    {
+      "family": "bursty",
+      "seed": 59009181,
+      "tokens": 1004,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 5294,
+        "k1": 5133,
+        "n4": 2653
+      },
+      "wallMs": {
+        "hybrid": 121.17246000000159,
+        "k1": 92.91291800000181,
+        "n4": 50.423383000001195
+      },
+      "earlyStops": 21,
+      "k1Frames": 21,
+      "fsdFrames": 3,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "ebb0422d17e3cd2d9adf9607008c97e0e2fdd3b0553085c27290ac9aa8abd034"
+    },
+    {
+      "family": "bursty",
+      "seed": 59009182,
+      "tokens": 999,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 5269,
+        "k1": 5108,
+        "n4": 2648
+      },
+      "wallMs": {
+        "hybrid": 136.86271299999862,
+        "k1": 75.91222600000037,
+        "n4": 49.40284000000247
+      },
+      "earlyStops": 21,
+      "k1Frames": 21,
+      "fsdFrames": 3,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "40b809d28a8fd228679cd02e9632a2a908d64cbd31e412ef0454020d203e35e5"
+    },
+    {
+      "family": "phase-shift",
+      "seed": 59009190,
+      "tokens": 2252,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4263,
+        "k1": 11373,
+        "n4": 3901
+      },
+      "wallMs": {
+        "hybrid": 120.03751999999804,
+        "k1": 208.9457889999976,
+        "n4": 75.71250800000053
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "530e3c989cfc70513feb5c1443388274741ef8ec89fea243c88d3d37209bf9ad"
+    },
+    {
+      "family": "phase-shift",
+      "seed": 59009191,
+      "tokens": 2262,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4289,
+        "k1": 11423,
+        "n4": 3911
+      },
+      "wallMs": {
+        "hybrid": 123.1917829999984,
+        "k1": 159.93325399999958,
+        "n4": 68.11122899999827
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "bebb2ee79896c8fb1f2550e2d8a840efd2c29a225faa72178245dbdc0004599e"
+    },
+    {
+      "family": "phase-shift",
+      "seed": 59009192,
+      "tokens": 2255,
+      "frames": 24,
+      "clocks": {
+        "hybrid": 4278,
+        "k1": 11388,
+        "n4": 3904
+      },
+      "wallMs": {
+        "hybrid": 116.67434700000013,
+        "k1": 151.6673759999976,
+        "n4": 70.97415700000056
+      },
+      "earlyStops": 13,
+      "k1Frames": 13,
+      "fsdFrames": 11,
+      "exact": {
+        "hybrid": true,
+        "k1": true,
+        "n4": true
+      },
+      "repeatDigestIdentical": true,
+      "digest": "eb1a439ba9c7d6623ba6a2da34c5c8a891c7fb583989d6d0b35fab09bb950ff0"
+    }
+  ],
+  "p4": {
+    "forbiddenHits": [],
+    "changedFiles": [
+      "docs/acv/acv-2-7-scp-prereg.md",
+      "hw/scp4d/tb/scp4d_acv27_scp_tb.v",
+      "scripts/acv-2-7-scp-drive.ts",
+      "scripts/acv-2-7-scp-seal.ts",
+      "scripts/check-acv-2-7-scp.ts",
+      "src/acv/scp-exec-contract.ts"
+    ],
+    "boundaryExit": 0,
+    "tscExit": 0,
+    "eslintExit": 0
+  },
+  "measurements": {
+    "C1": {
+      "earlyStops": 299
+    },
+    "C2": {
+      "worstFamilyRegret": 2.15741
+    },
+    "E3": {
+      "familiesPositive": 3,
+      "familiesMeasured": 10,
+      "fullCostAccountingIntact": true
+    },
+    "P4": {
+      "forbiddenPathMutations": 0,
+      "boundaryCheckPass": true,
+      "tscErrors": 0,
+      "eslintErrors": 0,
+      "wordingHits": 0
+    },
+    "hybridIntegrity": {
+      "engineId": "scp4d_hybrid_ff",
+      "fan": 4,
+      "percent": 8,
+      "hold": 1,
+      "realExecution": true,
+      "hybridRuns": 60,
+      "rtlUnchanged": true,
+      "tokensCompared": 193248,
+      "bitMismatches": 0,
+      "repeatDigestIdentical": true,
+      "level4Imports": 0,
+      "apiRoutesCallingEngine": 0,
+      "powerMeasured": false,
+      "boardRunClaimed": false,
+      "physicalChipClaimed": false,
+      "hardware": {
+        "cpu": "live",
+        "gpu": "NOT_AVAILABLE",
+        "tpu": "NOT_AVAILABLE",
+        "virtualSilicon": "software simulation only",
+        "scp4d": "STUB",
+        "scp4dPower": "needs real board",
+        "physicalChip": "NOT_ESTABLISHED",
+        "acquisitionGate": "LOCKED (0 of 5)"
+      }
+    }
+  },
+  "evaluation": {
+    "gates": [
+      {
+        "id": "C1",
+        "status": "PASS",
+        "conditions": [
+          {
+            "name": "early stops on the wired hybrid path",
+            "status": "PASS",
+            "detail": "needs >= 1; got 299"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "status": "FAIL",
+        "conditions": [
+          {
+            "name": "worst-family regret",
+            "status": "FAIL",
+            "detail": "needs <= 0.1; got 2.15741"
+          }
+        ]
+      },
+      {
+        "id": "E3",
+        "status": "FAIL",
+        "conditions": [
+          {
+            "name": "families positive under full cost",
+            "status": "FAIL",
+            "detail": "needs >= 7; got 3"
+          },
+          {
+            "name": "families measured",
+            "status": "PASS",
+            "detail": "needs 10; got 10"
+          },
+          {
+            "name": "full-cost accounting intact",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          }
+        ]
+      },
+      {
+        "id": "P4",
+        "status": "PASS",
+        "conditions": [
+          {
+            "name": "forbidden path mutations",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "check-scp-boundary PASS",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          },
+          {
+            "name": "tsc errors",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "eslint errors",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "P3 wording hits",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          }
+        ]
+      },
+      {
+        "id": "hybridIntegrity",
+        "status": "PASS",
+        "conditions": [
+          {
+            "name": "engine id",
+            "status": "PASS",
+            "detail": "needs scp4d_hybrid_ff; got scp4d_hybrid_ff"
+          },
+          {
+            "name": "FAN",
+            "status": "PASS",
+            "detail": "needs 4; got 4"
+          },
+          {
+            "name": "PERCENT",
+            "status": "PASS",
+            "detail": "needs 8; got 8"
+          },
+          {
+            "name": "HOLD",
+            "status": "PASS",
+            "detail": "needs 1; got 1"
+          },
+          {
+            "name": "real scp4d_hybrid_ff execution (not a stub)",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          },
+          {
+            "name": "hybrid runs",
+            "status": "PASS",
+            "detail": "needs >= 1; got 60"
+          },
+          {
+            "name": "RTL file unchanged from origin/main",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          },
+          {
+            "name": "tokens compared against direct reference",
+            "status": "PASS",
+            "detail": "needs >= 1; got 193248"
+          },
+          {
+            "name": "bit mismatches",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "repeat-run digest identical",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          },
+          {
+            "name": "Level 4 imports in the ACV-2.7-SCP surface",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "API routes calling the engine",
+            "status": "PASS",
+            "detail": "needs <= 0; got 0"
+          },
+          {
+            "name": "power measured",
+            "status": "PASS",
+            "detail": "needs false; got false"
+          },
+          {
+            "name": "board run claimed",
+            "status": "PASS",
+            "detail": "needs false; got false"
+          },
+          {
+            "name": "physical chip claimed",
+            "status": "PASS",
+            "detail": "needs false; got false"
+          },
+          {
+            "name": "hardware status matches boundary",
+            "status": "PASS",
+            "detail": "needs true; got true"
+          }
+        ]
+      }
+    ],
+    "met": false
+  },
+  "met": false,
+  "verdict": "NOT MET"
+}
