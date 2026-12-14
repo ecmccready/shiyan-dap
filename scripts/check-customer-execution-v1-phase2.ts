@@ -46,6 +46,8 @@ const PHASE1_EDITABLE = [
 /** Later phases (additive allowlist; Phase 3 adds files and keeps every Phase 2 check unchanged). */
 const LATER_PHASE_FILES = [
   "src/lib/customer-execution/arm-selection.ts", "docs/customer-execution-v1-phase3.md", "scripts/check-customer-execution-v1-phase3.ts",
+  // Phase 3.1 (statistically sound arm selection)
+  "docs/customer-execution-v1-phase3-1.md", "scripts/check-customer-execution-v1-phase3-1.ts",
 ];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/v1/run/",
