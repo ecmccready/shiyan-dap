@@ -150,11 +150,16 @@ The production software state-compression engine is distinct from 4D-SCP RTL. It
 Install dependencies with `npm ci`. Useful checks include:
 
 ```bash
+npm run lint
+npm run typecheck
+npm run build
 npx tsx scripts/check-scp4d-all.ts
 npm run check:universal-improvement
 npm run check:isaaclab-robotics
 npm run check:virtual-silicon
 ```
+
+Pull requests and pushes to `main` run lint, type checking, and a production build in GitHub Actions.
 
 The SCP suite runs the committed checks and reports failures or drift. A simulator and FPGA tools are needed to reproduce the corresponding hardware-track measurements; without them, checks may validate committed reports rather than rerun hardware simulation or place-and-route.
 
