@@ -36,6 +36,12 @@ const NEW_FILES = [
   "src/app/api/v1/workloads/route.ts", "src/app/api/v1/workloads/[id]/route.ts",
   "db/migrations/008_shiyan_customer_workloads.sql", "docs/customer-execution-v1-phase1.md", "scripts/check-customer-execution-v1.ts",
 ];
+/** Later phases (additive allowlist; Phase 2 adds files and keeps every Phase 1 check unchanged). */
+const LATER_PHASE_FILES = [
+  "src/lib/customer-execution/events.ts", "src/lib/customer-execution/event-store.ts", "src/lib/customer-execution/execute.ts",
+  "src/app/api/v1/workloads/[id]/execute/route.ts", "db/migrations/009_shiyan_customer_workload_events.sql",
+  "docs/customer-execution-v1-phase2.md", "scripts/check-customer-execution-v1-phase2.ts",
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/v1/run/",
   "src/app/api/v1/runs/", "src/app/api/v1/exec/", "reports/", "src/acv/", "fixtures/", "README.md", "package.json",
@@ -255,8 +261,8 @@ async function main() {
   try { changed = git("diff", "--name-only", "origin/main").split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S4", "no protected path changed vs origin/main", touched.length === 0, touched.join(", ") || "0");
-  const outside = changed.filter((p) => !NEW_FILES.includes(p));
-  check("S5", "only the Phase 1 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
+  const outside = changed.filter((p) => !NEW_FILES.includes(p) && !LATER_PHASE_FILES.includes(p));
+  check("S5", "only the Phase 1 (and declared later-phase) files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
 
   const failed = results.filter((x) => !x.pass);
   for (const x of results) console.log((x.pass ? "PASS " : "FAIL ") + x.id + "  " + x.name + (x.detail ? "  [" + x.detail + "]" : ""));

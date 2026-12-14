@@ -1,9 +1,13 @@
 /**
- * Customer Execution v1, Phase 1 — HTTP adapters for the aethel.workload/1 routes. Route files stay thin (HTTP verbs and
- * route config only). Order on every request: tenant authentication first, then storage resolution, then the body.
+ * Customer Execution v1 — HTTP adapters for the aethel.workload/1 routes (Phase 1 submission + retrieval, Phase 2
+ * execute). Route files stay thin (HTTP verbs and route config only). Order on every request: tenant authentication
+ * first, then storage resolution, then the body.
  */
 import { authenticateTenant } from "../../core/tenant-auth";
 import { WORKLOAD_LIMITS } from "./contract";
+import { configuredWorkloadEventStore, type WorkloadEventStore } from "./event-store";
+import type { ExecutionUnavailable } from "./events";
+import { attachExecution, executeWorkload, validateExecuteBody } from "./execute";
 import { getWorkload, listWorkloads, submitWorkload, workloadError, type WorkloadOutcome } from "./service";
 import { configuredWorkloadStore, type WorkloadStore } from "./store";
 
@@ -15,7 +19,12 @@ export const WORKLOAD_RESPONSE_HEADERS = Object.freeze({
   "X-Content-Type-Options": "nosniff",
 });
 
-export type WorkloadRouteDeps = { readonly env?: Env; readonly store?: (tenant: string) => WorkloadStore; readonly now?: () => Date };
+export type WorkloadRouteDeps = {
+  readonly env?: Env;
+  readonly store?: (tenant: string) => WorkloadStore;
+  readonly events?: (tenant: string) => WorkloadEventStore;
+  readonly now?: () => Date;
+};
 
 function respond<B>(outcome: WorkloadOutcome<B>): Response {
   return Response.json(outcome.body, { status: outcome.status, headers: WORKLOAD_RESPONSE_HEADERS });
@@ -52,8 +61,30 @@ export async function handleWorkloadList(request: Request, deps: WorkloadRouteDe
   return respond(await listWorkloads(g.tenant, limit, g.store));
 }
 
+function eventStoreFor(tenant: string, deps: WorkloadRouteDeps): WorkloadEventStore | ExecutionUnavailable {
+  if (deps.events) return deps.events(tenant);
+  const storage = configuredWorkloadEventStore(tenant, deps.env ?? process.env);
+  return storage.ok ? storage.store : { available: false, code: storage.code, reason: storage.error };
+}
+
+/** GET one workload: the unchanged Phase 1 body plus a derived, read-only execution view (Phase 2). */
 export async function handleWorkloadGet(request: Request, id: string, deps: WorkloadRouteDeps = {}): Promise<Response> {
   const g = gate(request, deps);
   if (!g.ok) return g.response;
-  return respond(await getWorkload(id, g.store));
+  const outcome = await getWorkload(id, g.store);
+  if (outcome.status !== 200) return respond(outcome);
+  return respond(await attachExecution(outcome, eventStoreFor(g.tenant, deps)));
+}
+
+/** POST execute (Phase 2): auth, storage, then the optional body; appends one measured, verified CPU run. */
+export async function handleWorkloadExecute(request: Request, id: string, deps: WorkloadRouteDeps = {}): Promise<Response> {
+  const g = gate(request, deps);
+  if (!g.ok) return g.response;
+  const events = eventStoreFor(g.tenant, deps);
+  if ("available" in events) return respond(workloadError(503, events.code, events.reason));
+  let text: string;
+  try { text = await request.text(); } catch { return respond(workloadError(400, "INVALID_JSON", "Unreadable body")); }
+  const checked = validateExecuteBody(text);
+  if (!checked.ok) return respond(workloadError(400, checked.code, "Invalid execute request", { problems: checked.problems }));
+  return respond(await executeWorkload(id, g.store, events, deps.now));
 }
