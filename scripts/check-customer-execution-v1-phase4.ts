@@ -32,6 +32,8 @@ const VIEW = "src/lib/customer-execution/evidence-view.ts";
 const PROOF = "src/app/workbench/proof/page.tsx";
 const ACCEPT = "src/app/workbench/acceptance/page.tsx";
 const ACCEPT_LAYOUT = "src/app/workbench/acceptance/layout.tsx";
+/** Phase 4 base: main after Phase 3.1 (PR #145). Pinned so the check keeps working after Phase 4 lands on main. */
+const P4_BASE = "6664b3c07e66944daac72d47afc2afd309faae91";
 const SAMPLES = "scripts/customer-execution-v1-phase4-responses.json";
 const PHASE4_FILES = [VIEW, PANEL, PROOF, ACCEPT_LAYOUT, SAMPLES, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"];
 const PHASE4_EDITED = ["scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts", "scripts/check-customer-execution-v1-phase3-1.ts"];
@@ -122,7 +124,7 @@ async function main() {
 
   // P — existing journey pages: additive only, original sections intact, panels mounted
   for (const [page, mount] of [[PROOF, "<MeasuredExecutionEvidencePanel />"]] as const) {
-    const before = git("show", "origin/main:" + page).split("\n");
+    const before = git("show", P4_BASE + ":" + page).split("\n");
     const after = readFileSync(join(root, page), "utf8").split("\n");
     let j = 0;
     for (const line of after) if (j < before.length && line === before[j]) j++;
@@ -131,7 +133,7 @@ async function main() {
     check("P2", page + ": only the import and the panel mount lines are added", added.length > 0 && added.every((l) => l === mount || l.startsWith("import { MeasuredExecutionEvidence")), added.join(" | "));
   }
   const proof = readFileSync(join(root, PROOF), "utf8"), accept = readFileSync(join(root, ACCEPT), "utf8"), acceptLayout = readFileSync(join(root, ACCEPT_LAYOUT), "utf8");
-  check("P2a", ACCEPT + ": byte-identical to origin/main (the existing evidence-entry gates keep holding); the summary is mounted by the route layout", git("diff", "--name-only", "origin/main", "--", ACCEPT).trim() === "");
+  check("P2a", ACCEPT + ": byte-identical to the Phase 4 base (the existing evidence-entry gates keep holding); the summary is mounted by the route layout", git("diff", "--name-only", P4_BASE, "--", ACCEPT).trim() === "");
   check("P3", "proof page keeps its sections (proof pack, export, flywheel, platform contract, telemetry, drift review, auto proof, stream harness)", ["High-entropy proof pack", "Export proof pack", "Founder Reference Flywheel (Live)", "Platform contract", "Live telemetry", "Drift review", "Automated proof", "Live middleware", "Auto proof", "Stream harness", "/workbench/flywheel"].every((s) => proof.includes(s)));
   check("P4", "acceptance page keeps its sections (seven-step contract, Run acceptance, the existing evidence entry) and the summary is mounted after them", ["Acceptance: Self() uses approved experience", "Seven-step contract", "Run acceptance", "<VirtualSiliconEvidenceEntry />"].every((s) => accept.includes(s)) && acceptLayout.indexOf("<MeasuredExecutionEvidenceSummary />") > acceptLayout.indexOf("{children}") && acceptLayout.indexOf("{children}") > 0 && /^export default function AcceptanceLayout/m.test(acceptLayout) && (acceptLayout.match(/^export /gm) ?? []).length === 1);
   check("P5", "proof panel mounted in the loaded, loading and error states; after every existing section when loaded", (proof.match(/<MeasuredExecutionEvidencePanel \/>/g) ?? []).length === 3 && proof.lastIndexOf("<MeasuredExecutionEvidencePanel />") > proof.indexOf("Stream harness"));
@@ -152,7 +154,7 @@ async function main() {
     check("S1", f + " has no banned terms", hits.length === 0, hits.join(","));
   }
   let changed: string[] = [];
-  try { changed = git("diff", "--name-only", "origin/main").split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
+  try { changed = git("diff", "--name-only", P4_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (no API route, no server-side customer-execution module, no migration)", touched.length === 0, touched.join(", ") || "0");
   const outside = changed.filter((p) => !PHASE4_FILES.includes(p) && !PHASE4_EDITED.includes(p));
