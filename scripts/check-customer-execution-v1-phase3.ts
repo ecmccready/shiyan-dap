@@ -42,7 +42,7 @@ const PHASE3_FILES = ["src/lib/customer-execution/arm-selection.ts", "docs/custo
 /** Later phases (file-scope allowlist only; not scanned here, each later check scans its own files). */
 const LATER_PHASE_FILES = [
   // Phase 4 (measured evidence on the proof and acceptance pages)
-  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx",
+  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/layout.tsx", "src/app/workbench/acceptance/page.tsx" /* restored to its pre-Phase 4 bytes */,
   "scripts/customer-execution-v1-phase4-responses.json", "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts",
 ];
 const PHASE3_EDITED = [

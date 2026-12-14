@@ -49,7 +49,7 @@ const LATER_PHASE_FILES = [
   // Phase 3.1 (statistically sound arm selection)
   "docs/customer-execution-v1-phase3-1.md", "scripts/check-customer-execution-v1-phase3-1.ts",
   // Phase 4 (measured evidence on the proof and acceptance pages)
-  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx",
+  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/layout.tsx", "src/app/workbench/acceptance/page.tsx" /* restored to its pre-Phase 4 bytes */,
   "scripts/customer-execution-v1-phase4-responses.json", "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts",
 ];
 const PROTECTED = [
