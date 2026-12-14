@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { MeasuredExecutionEvidencePanel } from "@/components/customer-execution/MeasuredExecutionEvidence";
 
 type ProofPack = {
   id: string;
@@ -44,6 +45,7 @@ export default function ProofPage() {
       <div className="min-h-screen bg-black text-white">
         <main className="max-w-3xl mx-auto px-6 py-16">
           <p className="text-red-400">{error}</p>
+          <MeasuredExecutionEvidencePanel />
         </main>
       </div>
     );
@@ -54,6 +56,7 @@ export default function ProofPage() {
       <div className="min-h-screen bg-black text-white">
         <main className="max-w-3xl mx-auto px-6 py-16">
           <p className="text-zinc-400">Loading proof pack…</p>
+          <MeasuredExecutionEvidencePanel />
         </main>
       </div>
     );
@@ -181,6 +184,7 @@ export default function ProofPage() {
             scripts/stream-test-telemetry.ts posts two frames to /api/v1/telemetry. Start the dev server, then run npx tsx scripts/stream-test-telemetry.ts.
           </div>
         </div>
+        <MeasuredExecutionEvidencePanel />
       </main>
     </div>
   );

@@ -1,0 +1,1831 @@
+{
+ "note": "TEST DATA ONLY. Real GET /api/v1/workloads/{id} responses captured from local filesystem-backend runs (test tenant demo-tenant, int-matmul size 64 seed 7) with the code at each commit. No keys are included.",
+ "captured_with": {
+  "phase1_no_runs": "6664b3c0 (main, 0 executes)",
+  "phase2": "52ac5a25 (Phase 2 code, 2 executes)",
+  "phase3_v1": "e395ffaf (Phase 3 code, policy /1, 6 executes)",
+  "phase3_1_v2": "6664b3c0 (Phase 3.1 code, policy /2, 13 executes)"
+ },
+ "phase1_no_runs": {
+  "status": 200,
+  "body": {
+   "contract_version": "aethel.workload/1",
+   "ok": true,
+   "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+   "record_sha256": "e029e1544fd6be02fcabcc45ae62f3fb1874ff688d5c74e550c0f224beddf4f9",
+   "workload": {
+    "contract_version": "aethel.workload/1",
+    "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+    "tenant_id": "demo-tenant",
+    "client_request_id": "demo-mm-64-seed-7",
+    "label": "phase4 capture",
+    "submitted_at": "2026-12-14T22:09:50.470Z",
+    "ownership": {
+     "intelligence": "workspace-a",
+     "execution": "workbench-b",
+     "workload_owner": "client"
+    },
+    "workload": {
+     "family": "int-matmul",
+     "size": 64,
+     "seed": 7,
+     "kernel_class": "dense-linear-algebra",
+     "size_class": "M",
+     "cohort_key": "int-matmul|M"
+    },
+    "lifecycle": {
+     "state": "SUBMITTED",
+     "history": [
+      {
+       "state": "SUBMITTED",
+       "at": "2026-12-14T22:09:50.470Z"
+      }
+     ],
+     "next_step": "predictive-selection"
+    },
+    "evidence": {
+     "spec_sha256": "0b1a5dae911c900e82f3ead52de8b9dbd42520542afcc3d160dc7ed73527a736",
+     "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+     "input_part_sha256": [
+      "a30ec483d1982e676d949cc213435579bfc37cd4a73e858558474a4ce42f0d09",
+      "e079220f1dd4ee315cbae5d0ff2f03430fe2521b8c88991604c050655685320a"
+     ],
+     "input_kind": "matrix-pair",
+     "input_derivation": "input_part_sha256[i] = SHA-256 over the little-endian Int32 bytes of each generated input array (FAMILIES[family].generate); input_sha256 and spec_sha256 = SHA-256 of canonical JSON (sorted keys, 2-space indent, trailing newline)."
+    },
+    "telemetry": {
+     "latency": {
+      "status": "not_measured",
+      "execution_ms": null,
+      "baseline_ms": null,
+      "improvement_ms": null,
+      "improvement_ratio": null,
+      "timing_kind": null
+     },
+     "cost": {
+      "status": "not_measured",
+      "cost_per_workload": null,
+      "currency": null,
+      "metered_cpu_ms": null,
+      "rate_basis": null
+     },
+     "accuracy": {
+      "status": "pending",
+      "input_committed": true,
+      "output_sha256": null,
+      "certificate_passed": null,
+      "verified": null,
+      "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries"
+     },
+     "learning": {
+      "status": "baseline_cohort_member",
+      "cohort_key": "int-matmul|M",
+      "cohort_index": 1,
+      "prior_workload_id": null,
+      "delta_latency_ms": null,
+      "delta_cost": null
+     }
+    },
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": false,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 1 records the workload and its evidence commitments only; nothing has executed. CPU is the only live customer execution substrate. The 4D-SCP shadow runner and engine stub are not a customer or hardware execution API (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    }
+   },
+   "execution": {
+    "available": true,
+    "state": "SUBMITTED",
+    "run_count": 0,
+    "verified_runs": 0,
+    "latest_run": null,
+    "chain": {
+     "length": 0,
+     "head_event_sha256": null,
+     "verified": true
+    },
+    "events": [],
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": false,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 2 executes the stored workload on the server CPU only, with measured wall-clock and metered CPU time and the family correctness certificate. CPU is the only live customer execution substrate. Not a hardware execution API; the 4D-SCP shadow runner and engine stub are not reachable (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    },
+    "arm_comparison": {
+     "status": "no_verified_runs",
+     "policy": "aethel.arm-select/2",
+     "arm_cohort_key": "int-matmul|n=64",
+     "arm_cohort_scope": "same tenant, same family, exact same size (int-sort: same distribution); seeds may differ",
+     "reference_arm": "mm-ijk-baseline",
+     "arms": [
+      {
+       "arm": "mm-ijk-baseline",
+       "arm_role": "reference",
+       "registry_role": "baseline",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 0,
+       "failed_runs": 0,
+       "median_execution_ms": null,
+       "median_metered_cpu_ms": null,
+       "samples_needed": 3,
+       "min_execution_ms": null,
+       "max_execution_ms": null,
+       "min_metered_cpu_ms": null,
+       "max_metered_cpu_ms": null,
+       "speedup_vs_reference_median": null,
+       "overlaps_best": null
+      },
+      {
+       "arm": "mm-ikj",
+       "arm_role": "candidate",
+       "registry_role": "row-stream",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 0,
+       "failed_runs": 0,
+       "median_execution_ms": null,
+       "median_metered_cpu_ms": null,
+       "samples_needed": 3,
+       "min_execution_ms": null,
+       "max_execution_ms": null,
+       "min_metered_cpu_ms": null,
+       "max_metered_cpu_ms": null,
+       "speedup_vs_reference_median": null,
+       "overlaps_best": null
+      },
+      {
+       "arm": "mm-transpose",
+       "arm_role": "candidate",
+       "registry_role": "transpose",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 0,
+       "failed_runs": 0,
+       "median_execution_ms": null,
+       "median_metered_cpu_ms": null,
+       "samples_needed": 3,
+       "min_execution_ms": null,
+       "max_execution_ms": null,
+       "min_metered_cpu_ms": null,
+       "max_metered_cpu_ms": null,
+       "speedup_vs_reference_median": null,
+       "overlaps_best": null
+      },
+      {
+       "arm": "mm-blocked32",
+       "arm_role": "candidate",
+       "registry_role": "blocked",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 0,
+       "failed_runs": 0,
+       "median_execution_ms": null,
+       "median_metered_cpu_ms": null,
+       "samples_needed": 3,
+       "min_execution_ms": null,
+       "max_execution_ms": null,
+       "min_metered_cpu_ms": null,
+       "max_metered_cpu_ms": null,
+       "speedup_vs_reference_median": null,
+       "overlaps_best": null
+      }
+     ],
+     "best_arm": null,
+     "best_arm_basis": "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order",
+     "best_arm_status": "none",
+     "min_samples": 3,
+     "resample_every": 5,
+     "cohort_runs": 0,
+     "spread_note": "min/max are the observed range of verified samples only; overlaps_best compares observed ranges and is not a significance test",
+     "next_selection": {
+      "mode": "explore",
+      "arm": "mm-ijk-baseline",
+      "arm_role": "reference",
+      "cohort_run_number": 1,
+      "reason": "no evidence: reference. No verified run in this arm cohort yet; explore starts with the first eligible arm in registry order (mm-ijk-baseline)"
+     },
+     "substrate": "cpu",
+     "substrate_routing_changed": false,
+     "measurement": "Server CPU measurements only (Vercel serverless node runtime in production, local node in tests): wall-clock execution_ms and metered process CPU ms. Arm choice is a software implementation choice on the CPU; no hardware claim is made."
+    }
+   }
+  },
+  "unauthorized": {
+   "status": 401,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "UNAUTHENTICATED",
+    "error": "Missing or invalid API key"
+   }
+  },
+  "not_found": {
+   "status": 404,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "NOT_FOUND",
+    "error": "No workload with this id"
+   }
+  }
+ },
+ "phase2": {
+  "status": 200,
+  "body": {
+   "contract_version": "aethel.workload/1",
+   "ok": true,
+   "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+   "record_sha256": "6414bc85446fbb170de81822c30ab086d48d77ceea56eeaf62e82d7229d7d6cd",
+   "workload": {
+    "contract_version": "aethel.workload/1",
+    "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+    "tenant_id": "demo-tenant",
+    "client_request_id": "demo-mm-64-seed-7",
+    "label": "phase4 capture",
+    "submitted_at": "2026-12-14T22:09:47.795Z",
+    "ownership": {
+     "intelligence": "workspace-a",
+     "execution": "workbench-b",
+     "workload_owner": "client"
+    },
+    "workload": {
+     "family": "int-matmul",
+     "size": 64,
+     "seed": 7,
+     "kernel_class": "dense-linear-algebra",
+     "size_class": "M",
+     "cohort_key": "int-matmul|M"
+    },
+    "lifecycle": {
+     "state": "SUBMITTED",
+     "history": [
+      {
+       "state": "SUBMITTED",
+       "at": "2026-12-14T22:09:47.795Z"
+      }
+     ],
+     "next_step": "predictive-selection"
+    },
+    "evidence": {
+     "spec_sha256": "0b1a5dae911c900e82f3ead52de8b9dbd42520542afcc3d160dc7ed73527a736",
+     "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+     "input_part_sha256": [
+      "a30ec483d1982e676d949cc213435579bfc37cd4a73e858558474a4ce42f0d09",
+      "e079220f1dd4ee315cbae5d0ff2f03430fe2521b8c88991604c050655685320a"
+     ],
+     "input_kind": "matrix-pair",
+     "input_derivation": "input_part_sha256[i] = SHA-256 over the little-endian Int32 bytes of each generated input array (FAMILIES[family].generate); input_sha256 and spec_sha256 = SHA-256 of canonical JSON (sorted keys, 2-space indent, trailing newline)."
+    },
+    "telemetry": {
+     "latency": {
+      "status": "not_measured",
+      "execution_ms": null,
+      "baseline_ms": null,
+      "improvement_ms": null,
+      "improvement_ratio": null,
+      "timing_kind": null
+     },
+     "cost": {
+      "status": "not_measured",
+      "cost_per_workload": null,
+      "currency": null,
+      "metered_cpu_ms": null,
+      "rate_basis": null
+     },
+     "accuracy": {
+      "status": "pending",
+      "input_committed": true,
+      "output_sha256": null,
+      "certificate_passed": null,
+      "verified": null,
+      "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries"
+     },
+     "learning": {
+      "status": "baseline_cohort_member",
+      "cohort_key": "int-matmul|M",
+      "cohort_index": 1,
+      "prior_workload_id": null,
+      "delta_latency_ms": null,
+      "delta_cost": null
+     }
+    },
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": false,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 1 records the workload and its evidence commitments only; nothing has executed. CPU is the only live customer execution substrate. The 4D-SCP shadow runner and engine stub are not a customer or hardware execution API (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    }
+   },
+   "execution": {
+    "available": true,
+    "state": "VERIFIED",
+    "run_count": 2,
+    "verified_runs": 2,
+    "latest_run": {
+     "run_index": 2,
+     "state": "VERIFIED",
+     "complete": true,
+     "executed": true,
+     "verified": true,
+     "selection": {
+      "substrate": "cpu",
+      "arm": "mm-ijk-baseline",
+      "arm_role": "reference",
+      "reason": "cpu is the only LIVE_EXECUTABLE substrate (SUBSTRATES.cpu.status=LIVE_EXECUTABLE, EXEC_HARDWARE_STATUS.cpu=live); every other substrate is unavailable or stub-only (gpu=ARCHITECTURE_TARGET, tpu=ARCHITECTURE_TARGET, virtual-silicon=SIMULATION_ONLY, 4d-scp=STUB_ONLY, physical-chip=NOT_ESTABLISHED; 4D-SCP STUB, needs real board, acquisition gate LOCKED (0 of 5)). The family reference arm runs; predictive arm selection is a later phase.",
+      "candidates": [
+       {
+        "id": "cpu",
+        "status": "LIVE_EXECUTABLE",
+        "selectable": true
+       },
+       {
+        "id": "gpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "tpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "virtual-silicon",
+        "status": "SIMULATION_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "4d-scp",
+        "status": "STUB_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "physical-chip",
+        "status": "NOT_ESTABLISHED",
+        "selectable": false
+       }
+      ],
+      "routing_changed": false
+     },
+     "execution": {
+      "substrate": "cpu",
+      "arm": "mm-ijk-baseline",
+      "runtime": "node v24.22.3",
+      "timing_kind": "server-wall-clock",
+      "execution_ms": 0.468,
+      "metered_cpu_ms": 1.506,
+      "cpu_user_ms": 1.489,
+      "cpu_system_ms": 0.017,
+      "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+      "input_match": true,
+      "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+      "output_length": 4096
+     },
+     "outcome": {
+      "failure_code": null,
+      "failure_detail": null
+     },
+     "telemetry": {
+      "latency": {
+       "status": "measured",
+       "execution_ms": 0.468,
+       "baseline_ms": 2.886,
+       "baseline_run_index": 1,
+       "improvement_ms": 2.418,
+       "improvement_ratio": 6.1667,
+       "timing_kind": "server-wall-clock"
+      },
+      "cost": {
+       "status": "measured",
+       "cost_per_workload": null,
+       "currency": null,
+       "metered_cpu_ms": 1.506,
+       "rate_basis": null,
+       "note": "no rate configured: cost_per_workload and currency stay null; metered_cpu_ms is the measured CPU time of the execution"
+      },
+      "accuracy": {
+       "status": "verified",
+       "input_committed": true,
+       "input_match": true,
+       "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+       "certificate_passed": true,
+       "certificate_seed": 1013904229,
+       "verified": true,
+       "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries"
+      },
+      "learning": {
+       "status": "measured_vs_prior_run",
+       "cohort_key": "int-matmul|M",
+       "prior_workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+       "prior_run_index": 1,
+       "delta_latency_ms": -2.418,
+       "delta_cost": -3.167,
+       "delta_cost_unit": "metered_cpu_ms"
+      }
+     },
+     "event_sha256": [
+      "c613bf031e0bfcb9f460bfb0385d02bf5725ed54073b728e32750e877a7f807c",
+      "911859957735ce9918d4e0677ece6136e2373bf960aba2eb1ea8a190d427b688",
+      "7f0b891d50dde85da29066dc7bb2d05908558c0ceb89953019558a69e77586de"
+     ]
+    },
+    "chain": {
+     "length": 6,
+     "head_event_sha256": "7f0b891d50dde85da29066dc7bb2d05908558c0ceb89953019558a69e77586de",
+     "verified": true
+    },
+    "events": [
+     {
+      "event_seq": 1,
+      "run_index": 1,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:47.805Z",
+      "event_sha256": "90cef65632ccb9110652d6d94956140075eff17135b73f4b08b918ca3c1b4711",
+      "prev_event_sha256": null
+     },
+     {
+      "event_seq": 2,
+      "run_index": 1,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:47.812Z",
+      "event_sha256": "dc47d5a8d55b696d45c970f6372aa4832171d1d1fb25f21878895bcbea3311b3",
+      "prev_event_sha256": "90cef65632ccb9110652d6d94956140075eff17135b73f4b08b918ca3c1b4711"
+     },
+     {
+      "event_seq": 3,
+      "run_index": 1,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:47.812Z",
+      "event_sha256": "05b800c14dc2bb062170b22d1277b64223dfb7643031c17ba3fe5ae42456a5fb",
+      "prev_event_sha256": "dc47d5a8d55b696d45c970f6372aa4832171d1d1fb25f21878895bcbea3311b3"
+     },
+     {
+      "event_seq": 4,
+      "run_index": 2,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:47.822Z",
+      "event_sha256": "c613bf031e0bfcb9f460bfb0385d02bf5725ed54073b728e32750e877a7f807c",
+      "prev_event_sha256": "05b800c14dc2bb062170b22d1277b64223dfb7643031c17ba3fe5ae42456a5fb"
+     },
+     {
+      "event_seq": 5,
+      "run_index": 2,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:47.824Z",
+      "event_sha256": "911859957735ce9918d4e0677ece6136e2373bf960aba2eb1ea8a190d427b688",
+      "prev_event_sha256": "c613bf031e0bfcb9f460bfb0385d02bf5725ed54073b728e32750e877a7f807c"
+     },
+     {
+      "event_seq": 6,
+      "run_index": 2,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:47.824Z",
+      "event_sha256": "7f0b891d50dde85da29066dc7bb2d05908558c0ceb89953019558a69e77586de",
+      "prev_event_sha256": "911859957735ce9918d4e0677ece6136e2373bf960aba2eb1ea8a190d427b688"
+     }
+    ],
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": true,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 2 executes the stored workload on the server CPU only, with measured wall-clock and metered CPU time and the family correctness certificate. CPU is the only live customer execution substrate. Not a hardware execution API; the 4D-SCP shadow runner and engine stub are not reachable (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    }
+   }
+  },
+  "unauthorized": {
+   "status": 401,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "UNAUTHENTICATED",
+    "error": "Missing or invalid API key"
+   }
+  },
+  "not_found": {
+   "status": 404,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "NOT_FOUND",
+    "error": "No workload with this id"
+   }
+  }
+ },
+ "phase3_v1": {
+  "status": 200,
+  "body": {
+   "contract_version": "aethel.workload/1",
+   "ok": true,
+   "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+   "record_sha256": "6688548d88fd1281596de7c67b3fd85f478c103070782b9e1f8dcafcc5ccb1be",
+   "workload": {
+    "contract_version": "aethel.workload/1",
+    "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+    "tenant_id": "demo-tenant",
+    "client_request_id": "demo-mm-64-seed-7",
+    "label": "phase4 capture",
+    "submitted_at": "2026-12-14T22:09:48.700Z",
+    "ownership": {
+     "intelligence": "workspace-a",
+     "execution": "workbench-b",
+     "workload_owner": "client"
+    },
+    "workload": {
+     "family": "int-matmul",
+     "size": 64,
+     "seed": 7,
+     "kernel_class": "dense-linear-algebra",
+     "size_class": "M",
+     "cohort_key": "int-matmul|M"
+    },
+    "lifecycle": {
+     "state": "SUBMITTED",
+     "history": [
+      {
+       "state": "SUBMITTED",
+       "at": "2026-12-14T22:09:48.700Z"
+      }
+     ],
+     "next_step": "predictive-selection"
+    },
+    "evidence": {
+     "spec_sha256": "0b1a5dae911c900e82f3ead52de8b9dbd42520542afcc3d160dc7ed73527a736",
+     "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+     "input_part_sha256": [
+      "a30ec483d1982e676d949cc213435579bfc37cd4a73e858558474a4ce42f0d09",
+      "e079220f1dd4ee315cbae5d0ff2f03430fe2521b8c88991604c050655685320a"
+     ],
+     "input_kind": "matrix-pair",
+     "input_derivation": "input_part_sha256[i] = SHA-256 over the little-endian Int32 bytes of each generated input array (FAMILIES[family].generate); input_sha256 and spec_sha256 = SHA-256 of canonical JSON (sorted keys, 2-space indent, trailing newline)."
+    },
+    "telemetry": {
+     "latency": {
+      "status": "not_measured",
+      "execution_ms": null,
+      "baseline_ms": null,
+      "improvement_ms": null,
+      "improvement_ratio": null,
+      "timing_kind": null
+     },
+     "cost": {
+      "status": "not_measured",
+      "cost_per_workload": null,
+      "currency": null,
+      "metered_cpu_ms": null,
+      "rate_basis": null
+     },
+     "accuracy": {
+      "status": "pending",
+      "input_committed": true,
+      "output_sha256": null,
+      "certificate_passed": null,
+      "verified": null,
+      "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries"
+     },
+     "learning": {
+      "status": "baseline_cohort_member",
+      "cohort_key": "int-matmul|M",
+      "cohort_index": 1,
+      "prior_workload_id": null,
+      "delta_latency_ms": null,
+      "delta_cost": null
+     }
+    },
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": false,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 1 records the workload and its evidence commitments only; nothing has executed. CPU is the only live customer execution substrate. The 4D-SCP shadow runner and engine stub are not a customer or hardware execution API (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    }
+   },
+   "execution": {
+    "available": true,
+    "state": "VERIFIED",
+    "run_count": 6,
+    "verified_runs": 6,
+    "latest_run": {
+     "run_index": 6,
+     "state": "VERIFIED",
+     "complete": true,
+     "executed": true,
+     "verified": true,
+     "selection": {
+      "substrate": "cpu",
+      "arm": "mm-ijk-baseline",
+      "arm_role": "reference",
+      "reason": "cpu is the only LIVE_EXECUTABLE substrate (SUBSTRATES.cpu.status=LIVE_EXECUTABLE, EXEC_HARDWARE_STATUS.cpu=live); every other substrate is unavailable or stub-only (gpu=ARCHITECTURE_TARGET, tpu=ARCHITECTURE_TARGET, virtual-silicon=SIMULATION_ONLY, 4d-scp=STUB_ONLY, physical-chip=NOT_ESTABLISHED; 4D-SCP STUB, needs real board, acquisition gate LOCKED (0 of 5)). Arm selection within the CPU (aethel.arm-select/1, mode exploit): exploit: mm-ijk-baseline has the lowest median measured execution_ms among eligible arms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (2 verified, median 2.505 ms / 6.407 cpu-ms); mm-ikj (1 verified, median 2.777 ms / 6.905 cpu-ms); mm-transpose (1 verified, median 3.219 ms / 9.325 cpu-ms); mm-blocked32 (1 verified, median 6.926 ms / 11.744 cpu-ms)",
+      "candidates": [
+       {
+        "id": "cpu",
+        "status": "LIVE_EXECUTABLE",
+        "selectable": true
+       },
+       {
+        "id": "gpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "tpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "virtual-silicon",
+        "status": "SIMULATION_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "4d-scp",
+        "status": "STUB_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "physical-chip",
+        "status": "NOT_ESTABLISHED",
+        "selectable": false
+       }
+      ],
+      "routing_changed": false,
+      "substrate_routing_changed": false,
+      "arm_selection": true,
+      "arm_policy": {
+       "policy": "aethel.arm-select/1",
+       "mode": "exploit",
+       "chosen_arm": "mm-ijk-baseline",
+       "reason": "exploit: mm-ijk-baseline has the lowest median measured execution_ms among eligible arms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (2 verified, median 2.505 ms / 6.407 cpu-ms); mm-ikj (1 verified, median 2.777 ms / 6.905 cpu-ms); mm-transpose (1 verified, median 3.219 ms / 9.325 cpu-ms); mm-blocked32 (1 verified, median 6.926 ms / 11.744 cpu-ms)",
+       "arm_cohort_key": "int-matmul|n=64",
+       "arm_cohort_scope": "same tenant, same family, exact same size (int-sort: same distribution); seeds may differ",
+       "reference_arm": "mm-ijk-baseline",
+       "never_eligible": [
+        "mm-ikj-unsafe"
+       ],
+       "evidence_runs": 5,
+       "candidates": [
+        {
+         "arm": "mm-ijk-baseline",
+         "arm_role": "reference",
+         "registry_role": "baseline",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 2,
+         "failed_runs": 0,
+         "median_execution_ms": 2.505,
+         "median_metered_cpu_ms": 6.407
+        },
+        {
+         "arm": "mm-ikj",
+         "arm_role": "candidate",
+         "registry_role": "row-stream",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 1,
+         "failed_runs": 0,
+         "median_execution_ms": 2.777,
+         "median_metered_cpu_ms": 6.905
+        },
+        {
+         "arm": "mm-transpose",
+         "arm_role": "candidate",
+         "registry_role": "transpose",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 1,
+         "failed_runs": 0,
+         "median_execution_ms": 3.219,
+         "median_metered_cpu_ms": 9.325
+        },
+        {
+         "arm": "mm-blocked32",
+         "arm_role": "candidate",
+         "registry_role": "blocked",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 1,
+         "failed_runs": 0,
+         "median_execution_ms": 6.926,
+         "median_metered_cpu_ms": 11.744
+        }
+       ],
+       "exploit_rule": "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order"
+      }
+     },
+     "execution": {
+      "substrate": "cpu",
+      "arm": "mm-ijk-baseline",
+      "runtime": "node v24.22.3",
+      "timing_kind": "server-wall-clock",
+      "execution_ms": 0.441,
+      "metered_cpu_ms": 0.462,
+      "cpu_user_ms": 0.462,
+      "cpu_system_ms": 0,
+      "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+      "input_match": true,
+      "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+      "output_length": 4096,
+      "arm_role": "reference",
+      "host": "local-node"
+     },
+     "outcome": {
+      "failure_code": null,
+      "failure_detail": null
+     },
+     "telemetry": {
+      "latency": {
+       "status": "measured",
+       "execution_ms": 0.441,
+       "baseline_ms": 2.451,
+       "baseline_run_index": 1,
+       "improvement_ms": 2.01,
+       "improvement_ratio": 5.5578,
+       "timing_kind": "server-wall-clock"
+      },
+      "cost": {
+       "status": "measured",
+       "cost_per_workload": null,
+       "currency": null,
+       "metered_cpu_ms": 0.462,
+       "rate_basis": null,
+       "note": "no rate configured: cost_per_workload and currency stay null; metered_cpu_ms is the measured CPU time of the execution"
+      },
+      "accuracy": {
+       "status": "verified",
+       "input_committed": true,
+       "input_match": true,
+       "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+       "certificate_passed": true,
+       "certificate_seed": 3041712673,
+       "verified": true,
+       "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries",
+       "reference_gate": {
+        "reference_arm": "mm-ijk-baseline",
+        "reference_output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+        "reference_source": "self-reference-arm",
+        "reference_run_index": null,
+        "reference_check_ms": null,
+        "output_matches_reference": true,
+        "certificate_passed": true,
+        "passed": true
+       }
+      },
+      "learning": {
+       "status": "measured_vs_prior_run",
+       "cohort_key": "int-matmul|M",
+       "prior_workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+       "prior_run_index": 5,
+       "delta_latency_ms": -2.118,
+       "delta_cost": -7.191,
+       "delta_cost_unit": "metered_cpu_ms"
+      }
+     },
+     "event_sha256": [
+      "db992e8f34db9399406f6ee37c7548cc077aab7beb3affd16b986a6181aed634",
+      "a1c50017594f550fb958d630c6eca5326b02fa96afdcca80e03a1dc42fbb009d",
+      "99b28318f4c63321ecc788f011cd210e7e08650c7cd02061ff00427b105bb552"
+     ]
+    },
+    "chain": {
+     "length": 18,
+     "head_event_sha256": "99b28318f4c63321ecc788f011cd210e7e08650c7cd02061ff00427b105bb552",
+     "verified": true
+    },
+    "events": [
+     {
+      "event_seq": 1,
+      "run_index": 1,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.710Z",
+      "event_sha256": "1fcbfd71845ebc9f5acd1511bdcd2de64215e07f2a81a34d63852ac4ff6352ba",
+      "prev_event_sha256": null
+     },
+     {
+      "event_seq": 2,
+      "run_index": 1,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.716Z",
+      "event_sha256": "7177b63f164feb68207c8ac2087385e4f902cf3330fb0ab164c3b709009de189",
+      "prev_event_sha256": "1fcbfd71845ebc9f5acd1511bdcd2de64215e07f2a81a34d63852ac4ff6352ba"
+     },
+     {
+      "event_seq": 3,
+      "run_index": 1,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.716Z",
+      "event_sha256": "62c82a2cc65e24a886a6184fb807298b2cbf5a226113ab31c84d1c6797d65072",
+      "prev_event_sha256": "7177b63f164feb68207c8ac2087385e4f902cf3330fb0ab164c3b709009de189"
+     },
+     {
+      "event_seq": 4,
+      "run_index": 2,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.728Z",
+      "event_sha256": "4953877f5a8a29230f4f1cbddbb9ba27bef9d7fee855861f1cb984399357a68b",
+      "prev_event_sha256": "62c82a2cc65e24a886a6184fb807298b2cbf5a226113ab31c84d1c6797d65072"
+     },
+     {
+      "event_seq": 5,
+      "run_index": 2,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.732Z",
+      "event_sha256": "951321566ff6be78b6a70390df654aa435392f10578221dc49e7855cfedd327f",
+      "prev_event_sha256": "4953877f5a8a29230f4f1cbddbb9ba27bef9d7fee855861f1cb984399357a68b"
+     },
+     {
+      "event_seq": 6,
+      "run_index": 2,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.732Z",
+      "event_sha256": "61d7900d9259577cafc8274815b4ba297ccd723c77cbabb19121d656d08d4df3",
+      "prev_event_sha256": "951321566ff6be78b6a70390df654aa435392f10578221dc49e7855cfedd327f"
+     },
+     {
+      "event_seq": 7,
+      "run_index": 3,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.737Z",
+      "event_sha256": "1b68d1edc36d6e9c6bebb4238076f66b14b1900a9005204aa07408a7fc07e233",
+      "prev_event_sha256": "61d7900d9259577cafc8274815b4ba297ccd723c77cbabb19121d656d08d4df3"
+     },
+     {
+      "event_seq": 8,
+      "run_index": 3,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.741Z",
+      "event_sha256": "5e6ada9ef25ef1c64e8bffbf7a50b1a37b5032cbe686906b37f201986bf89f4c",
+      "prev_event_sha256": "1b68d1edc36d6e9c6bebb4238076f66b14b1900a9005204aa07408a7fc07e233"
+     },
+     {
+      "event_seq": 9,
+      "run_index": 3,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.741Z",
+      "event_sha256": "41c6ee07e6fee2e74ce2dfedefb245f0517d6b6193fa41da6849b99aa0973c7b",
+      "prev_event_sha256": "5e6ada9ef25ef1c64e8bffbf7a50b1a37b5032cbe686906b37f201986bf89f4c"
+     },
+     {
+      "event_seq": 10,
+      "run_index": 4,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.748Z",
+      "event_sha256": "0b5c045745e88f4c93b37e81a7e94a3683f506d2a837c0760182c3b8b34e77b3",
+      "prev_event_sha256": "41c6ee07e6fee2e74ce2dfedefb245f0517d6b6193fa41da6849b99aa0973c7b"
+     },
+     {
+      "event_seq": 11,
+      "run_index": 4,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.756Z",
+      "event_sha256": "b804bf23b40d1ec35bdc607888074d85c5c414fb0bd84d8916567d22ef5a4763",
+      "prev_event_sha256": "0b5c045745e88f4c93b37e81a7e94a3683f506d2a837c0760182c3b8b34e77b3"
+     },
+     {
+      "event_seq": 12,
+      "run_index": 4,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.756Z",
+      "event_sha256": "26a2844ed5323dd0fda0d5f243eac8fd62225094ab2ff4e1e90a1e1ec8ee0208",
+      "prev_event_sha256": "b804bf23b40d1ec35bdc607888074d85c5c414fb0bd84d8916567d22ef5a4763"
+     },
+     {
+      "event_seq": 13,
+      "run_index": 5,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.762Z",
+      "event_sha256": "f42c55d4fedb319dbc2b45c08fee87080481328bff01082020933c4f361ef840",
+      "prev_event_sha256": "26a2844ed5323dd0fda0d5f243eac8fd62225094ab2ff4e1e90a1e1ec8ee0208"
+     },
+     {
+      "event_seq": 14,
+      "run_index": 5,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.765Z",
+      "event_sha256": "c8641a7e7b80141535f4f712686a3006af70a7d67cec2acc9413774911739c99",
+      "prev_event_sha256": "f42c55d4fedb319dbc2b45c08fee87080481328bff01082020933c4f361ef840"
+     },
+     {
+      "event_seq": 15,
+      "run_index": 5,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.765Z",
+      "event_sha256": "9f335fce531b7563154e0c72f29294ae0d577bba1403dbe8899676fa6d33e6f6",
+      "prev_event_sha256": "c8641a7e7b80141535f4f712686a3006af70a7d67cec2acc9413774911739c99"
+     },
+     {
+      "event_seq": 16,
+      "run_index": 6,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:48.772Z",
+      "event_sha256": "db992e8f34db9399406f6ee37c7548cc077aab7beb3affd16b986a6181aed634",
+      "prev_event_sha256": "9f335fce531b7563154e0c72f29294ae0d577bba1403dbe8899676fa6d33e6f6"
+     },
+     {
+      "event_seq": 17,
+      "run_index": 6,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:48.773Z",
+      "event_sha256": "a1c50017594f550fb958d630c6eca5326b02fa96afdcca80e03a1dc42fbb009d",
+      "prev_event_sha256": "db992e8f34db9399406f6ee37c7548cc077aab7beb3affd16b986a6181aed634"
+     },
+     {
+      "event_seq": 18,
+      "run_index": 6,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:48.773Z",
+      "event_sha256": "99b28318f4c63321ecc788f011cd210e7e08650c7cd02061ff00427b105bb552",
+      "prev_event_sha256": "a1c50017594f550fb958d630c6eca5326b02fa96afdcca80e03a1dc42fbb009d"
+     }
+    ],
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": true,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 2 executes the stored workload on the server CPU only, with measured wall-clock and metered CPU time and the family correctness certificate. CPU is the only live customer execution substrate. Not a hardware execution API; the 4D-SCP shadow runner and engine stub are not reachable (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    },
+    "arm_comparison": {
+     "status": "measured",
+     "policy": "aethel.arm-select/1",
+     "arm_cohort_key": "int-matmul|n=64",
+     "arm_cohort_scope": "same tenant, same family, exact same size (int-sort: same distribution); seeds may differ",
+     "reference_arm": "mm-ijk-baseline",
+     "arms": [
+      {
+       "arm": "mm-ijk-baseline",
+       "arm_role": "reference",
+       "registry_role": "baseline",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 3,
+       "failed_runs": 0,
+       "median_execution_ms": 2.451,
+       "median_metered_cpu_ms": 5.161,
+       "speedup_vs_reference_median": 1
+      },
+      {
+       "arm": "mm-ikj",
+       "arm_role": "candidate",
+       "registry_role": "row-stream",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 1,
+       "failed_runs": 0,
+       "median_execution_ms": 2.777,
+       "median_metered_cpu_ms": 6.905,
+       "speedup_vs_reference_median": 0.8826
+      },
+      {
+       "arm": "mm-transpose",
+       "arm_role": "candidate",
+       "registry_role": "transpose",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 1,
+       "failed_runs": 0,
+       "median_execution_ms": 3.219,
+       "median_metered_cpu_ms": 9.325,
+       "speedup_vs_reference_median": 0.7614
+      },
+      {
+       "arm": "mm-blocked32",
+       "arm_role": "candidate",
+       "registry_role": "blocked",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 1,
+       "failed_runs": 0,
+       "median_execution_ms": 6.926,
+       "median_metered_cpu_ms": 11.744,
+       "speedup_vs_reference_median": 0.3539
+      }
+     ],
+     "best_arm": "mm-ijk-baseline",
+     "best_arm_basis": "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order",
+     "next_selection": {
+      "mode": "exploit",
+      "arm": "mm-ijk-baseline",
+      "arm_role": "reference",
+      "reason": "exploit: mm-ijk-baseline has the lowest median measured execution_ms among eligible arms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (3 verified, median 2.451 ms / 5.161 cpu-ms); mm-ikj (1 verified, median 2.777 ms / 6.905 cpu-ms); mm-transpose (1 verified, median 3.219 ms / 9.325 cpu-ms); mm-blocked32 (1 verified, median 6.926 ms / 11.744 cpu-ms)"
+     },
+     "substrate": "cpu",
+     "substrate_routing_changed": false,
+     "measurement": "Server CPU measurements only (Vercel serverless node runtime in production, local node in tests): wall-clock execution_ms and metered process CPU ms. Arm choice is a software implementation choice on the CPU; no hardware claim is made."
+    }
+   }
+  },
+  "unauthorized": {
+   "status": 401,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "UNAUTHENTICATED",
+    "error": "Missing or invalid API key"
+   }
+  },
+  "not_found": {
+   "status": 404,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "NOT_FOUND",
+    "error": "No workload with this id"
+   }
+  }
+ },
+ "phase3_1_v2": {
+  "status": 200,
+  "body": {
+   "contract_version": "aethel.workload/1",
+   "ok": true,
+   "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+   "record_sha256": "97c1c2d9bc4ef6d6a7300b3ab66fb422362049502216d460b06d16b8de631036",
+   "workload": {
+    "contract_version": "aethel.workload/1",
+    "workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+    "tenant_id": "demo-tenant",
+    "client_request_id": "demo-mm-64-seed-7",
+    "label": "phase4 capture",
+    "submitted_at": "2026-12-14T22:09:49.606Z",
+    "ownership": {
+     "intelligence": "workspace-a",
+     "execution": "workbench-b",
+     "workload_owner": "client"
+    },
+    "workload": {
+     "family": "int-matmul",
+     "size": 64,
+     "seed": 7,
+     "kernel_class": "dense-linear-algebra",
+     "size_class": "M",
+     "cohort_key": "int-matmul|M"
+    },
+    "lifecycle": {
+     "state": "SUBMITTED",
+     "history": [
+      {
+       "state": "SUBMITTED",
+       "at": "2026-12-14T22:09:49.606Z"
+      }
+     ],
+     "next_step": "predictive-selection"
+    },
+    "evidence": {
+     "spec_sha256": "0b1a5dae911c900e82f3ead52de8b9dbd42520542afcc3d160dc7ed73527a736",
+     "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+     "input_part_sha256": [
+      "a30ec483d1982e676d949cc213435579bfc37cd4a73e858558474a4ce42f0d09",
+      "e079220f1dd4ee315cbae5d0ff2f03430fe2521b8c88991604c050655685320a"
+     ],
+     "input_kind": "matrix-pair",
+     "input_derivation": "input_part_sha256[i] = SHA-256 over the little-endian Int32 bytes of each generated input array (FAMILIES[family].generate); input_sha256 and spec_sha256 = SHA-256 of canonical JSON (sorted keys, 2-space indent, trailing newline)."
+    },
+    "telemetry": {
+     "latency": {
+      "status": "not_measured",
+      "execution_ms": null,
+      "baseline_ms": null,
+      "improvement_ms": null,
+      "improvement_ratio": null,
+      "timing_kind": null
+     },
+     "cost": {
+      "status": "not_measured",
+      "cost_per_workload": null,
+      "currency": null,
+      "metered_cpu_ms": null,
+      "rate_basis": null
+     },
+     "accuracy": {
+      "status": "pending",
+      "input_committed": true,
+      "output_sha256": null,
+      "certificate_passed": null,
+      "verified": null,
+      "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries"
+     },
+     "learning": {
+      "status": "baseline_cohort_member",
+      "cohort_key": "int-matmul|M",
+      "cohort_index": 1,
+      "prior_workload_id": null,
+      "delta_latency_ms": null,
+      "delta_cost": null
+     }
+    },
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": false,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 1 records the workload and its evidence commitments only; nothing has executed. CPU is the only live customer execution substrate. The 4D-SCP shadow runner and engine stub are not a customer or hardware execution API (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    }
+   },
+   "execution": {
+    "available": true,
+    "state": "VERIFIED",
+    "run_count": 13,
+    "verified_runs": 13,
+    "latest_run": {
+     "run_index": 13,
+     "state": "VERIFIED",
+     "complete": true,
+     "executed": true,
+     "verified": true,
+     "selection": {
+      "substrate": "cpu",
+      "arm": "mm-transpose",
+      "arm_role": "candidate",
+      "reason": "cpu is the only LIVE_EXECUTABLE substrate (SUBSTRATES.cpu.status=LIVE_EXECUTABLE, EXEC_HARDWARE_STATUS.cpu=live); every other substrate is unavailable or stub-only (gpu=ARCHITECTURE_TARGET, tpu=ARCHITECTURE_TARGET, virtual-silicon=SIMULATION_ONLY, 4d-scp=STUB_ONLY, physical-chip=NOT_ESTABLISHED; 4D-SCP STUB, needs real board, acquisition gate LOCKED (0 of 5)). Arm selection within the CPU (aethel.arm-select/2, mode exploit): exploit (settled, every eligible arm has >= 3 verified samples): mm-transpose has the lowest median measured execution_ms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (3 verified, median 2.602 ms [0.448..3.603] / 7.585 cpu-ms); mm-ikj (3 verified, median 2.86 ms [0.414..3.262] / 5.271 cpu-ms); mm-transpose (3 verified, median 0.444 ms [0.411..5.281] / 0.74 cpu-ms); mm-blocked32 (3 verified, median 3.874 ms [0.402..7.115] / 7.112 cpu-ms)",
+      "candidates": [
+       {
+        "id": "cpu",
+        "status": "LIVE_EXECUTABLE",
+        "selectable": true
+       },
+       {
+        "id": "gpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "tpu",
+        "status": "ARCHITECTURE_TARGET",
+        "selectable": false
+       },
+       {
+        "id": "virtual-silicon",
+        "status": "SIMULATION_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "4d-scp",
+        "status": "STUB_ONLY",
+        "selectable": false
+       },
+       {
+        "id": "physical-chip",
+        "status": "NOT_ESTABLISHED",
+        "selectable": false
+       }
+      ],
+      "routing_changed": false,
+      "substrate_routing_changed": false,
+      "arm_selection": true,
+      "arm_policy": {
+       "policy": "aethel.arm-select/2",
+       "mode": "exploit",
+       "chosen_arm": "mm-transpose",
+       "reason": "exploit (settled, every eligible arm has >= 3 verified samples): mm-transpose has the lowest median measured execution_ms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (3 verified, median 2.602 ms [0.448..3.603] / 7.585 cpu-ms); mm-ikj (3 verified, median 2.86 ms [0.414..3.262] / 5.271 cpu-ms); mm-transpose (3 verified, median 0.444 ms [0.411..5.281] / 0.74 cpu-ms); mm-blocked32 (3 verified, median 3.874 ms [0.402..7.115] / 7.112 cpu-ms)",
+       "arm_cohort_key": "int-matmul|n=64",
+       "arm_cohort_scope": "same tenant, same family, exact same size (int-sort: same distribution); seeds may differ",
+       "reference_arm": "mm-ijk-baseline",
+       "never_eligible": [
+        "mm-ikj-unsafe"
+       ],
+       "evidence_runs": 12,
+       "candidates": [
+        {
+         "arm": "mm-ijk-baseline",
+         "arm_role": "reference",
+         "registry_role": "baseline",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 3,
+         "failed_runs": 0,
+         "median_execution_ms": 2.602,
+         "median_metered_cpu_ms": 7.585,
+         "samples_needed": 0,
+         "min_execution_ms": 0.448,
+         "max_execution_ms": 3.603,
+         "min_metered_cpu_ms": 0.458,
+         "max_metered_cpu_ms": 9.494
+        },
+        {
+         "arm": "mm-ikj",
+         "arm_role": "candidate",
+         "registry_role": "row-stream",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 3,
+         "failed_runs": 0,
+         "median_execution_ms": 2.86,
+         "median_metered_cpu_ms": 5.271,
+         "samples_needed": 0,
+         "min_execution_ms": 0.414,
+         "max_execution_ms": 3.262,
+         "min_metered_cpu_ms": 0.434,
+         "max_metered_cpu_ms": 6.276
+        },
+        {
+         "arm": "mm-transpose",
+         "arm_role": "candidate",
+         "registry_role": "transpose",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 3,
+         "failed_runs": 0,
+         "median_execution_ms": 0.444,
+         "median_metered_cpu_ms": 0.74,
+         "samples_needed": 0,
+         "min_execution_ms": 0.411,
+         "max_execution_ms": 5.281,
+         "min_metered_cpu_ms": 0.424,
+         "max_metered_cpu_ms": 28.746
+        },
+        {
+         "arm": "mm-blocked32",
+         "arm_role": "candidate",
+         "registry_role": "blocked",
+         "eligible": true,
+         "excluded_reason": null,
+         "verified_samples": 3,
+         "failed_runs": 0,
+         "median_execution_ms": 3.874,
+         "median_metered_cpu_ms": 7.112,
+         "samples_needed": 0,
+         "min_execution_ms": 0.402,
+         "max_execution_ms": 7.115,
+         "min_metered_cpu_ms": 0.41,
+         "max_metered_cpu_ms": 12.573
+        }
+       ],
+       "exploit_rule": "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order",
+       "cohort_run_number": 13,
+       "min_samples": 3,
+       "resample_every": 5,
+       "resample_rule": "fewest verified samples among eligible arms; tie -> registry order",
+       "best_arm_status": "settled"
+      }
+     },
+     "execution": {
+      "substrate": "cpu",
+      "arm": "mm-transpose",
+      "runtime": "node v24.22.3",
+      "timing_kind": "server-wall-clock",
+      "execution_ms": 1.87,
+      "metered_cpu_ms": 1.881,
+      "cpu_user_ms": 1.725,
+      "cpu_system_ms": 0.156,
+      "input_sha256": "1233aef6f6f8b7fcd0811f187a56f201b628fbf4b53005b86fbf88082b26c5f2",
+      "input_match": true,
+      "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+      "output_length": 4096,
+      "arm_role": "candidate",
+      "host": "local-node"
+     },
+     "outcome": {
+      "failure_code": null,
+      "failure_detail": null
+     },
+     "telemetry": {
+      "latency": {
+       "status": "measured",
+       "execution_ms": 1.87,
+       "baseline_ms": 2.602,
+       "baseline_run_index": 1,
+       "improvement_ms": 0.732,
+       "improvement_ratio": 1.3914,
+       "timing_kind": "server-wall-clock"
+      },
+      "cost": {
+       "status": "measured",
+       "cost_per_workload": null,
+       "currency": null,
+       "metered_cpu_ms": 1.881,
+       "rate_basis": null,
+       "note": "no rate configured: cost_per_workload and currency stay null; metered_cpu_ms is the measured CPU time of the execution"
+      },
+      "accuracy": {
+       "status": "verified",
+       "input_committed": true,
+       "input_match": true,
+       "output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+       "certificate_passed": true,
+       "certificate_seed": 147926522,
+       "verified": true,
+       "certificate_note": "Freivalds, 6 rounds of 0/1 vectors over Z/2^32 (false accept at most 2^-6 per wrong output in the worst case) plus 8 exactly recomputed entries",
+       "reference_gate": {
+        "reference_arm": "mm-ijk-baseline",
+        "reference_output_sha256": "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6",
+        "reference_source": "stored-verified-reference-run",
+        "reference_run_index": 1,
+        "reference_check_ms": null,
+        "output_matches_reference": true,
+        "certificate_passed": true,
+        "passed": true
+       }
+      },
+      "learning": {
+       "status": "measured_vs_prior_run",
+       "cohort_key": "int-matmul|M",
+       "prior_workload_id": "wl-c30e4f29463035a2ca5d2f7bc7ed56d9",
+       "prior_run_index": 12,
+       "delta_latency_ms": 1.468,
+       "delta_cost": 1.471,
+       "delta_cost_unit": "metered_cpu_ms"
+      }
+     },
+     "event_sha256": [
+      "478cd37b2953f831c7a14a1c9c64e48ade45be50ae157ea88b7cb64e10beb614",
+      "927123f0ad6aef1849c51233fb8fa7958d9a1d2998a29fcaeffb159fef846237",
+      "4e75bbbadc50a0c937794696f3b2d2b0b24bd04c00164146687f29457338b946"
+     ]
+    },
+    "chain": {
+     "length": 39,
+     "head_event_sha256": "4e75bbbadc50a0c937794696f3b2d2b0b24bd04c00164146687f29457338b946",
+     "verified": true
+    },
+    "events": [
+     {
+      "event_seq": 1,
+      "run_index": 1,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.615Z",
+      "event_sha256": "252bf22734a7da9d76a18286c0255ca33304f30d94963b51ea4018bdcbbaa169",
+      "prev_event_sha256": null
+     },
+     {
+      "event_seq": 2,
+      "run_index": 1,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.622Z",
+      "event_sha256": "527bc77b6de12c445851fb693ecc863421505e99d1105f7d6a16dff91e7463c9",
+      "prev_event_sha256": "252bf22734a7da9d76a18286c0255ca33304f30d94963b51ea4018bdcbbaa169"
+     },
+     {
+      "event_seq": 3,
+      "run_index": 1,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.622Z",
+      "event_sha256": "13849c2afe416db8a17c382abb59474d48fe5dcbb4c3338f246cfe72cdf1d620",
+      "prev_event_sha256": "527bc77b6de12c445851fb693ecc863421505e99d1105f7d6a16dff91e7463c9"
+     },
+     {
+      "event_seq": 4,
+      "run_index": 2,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.636Z",
+      "event_sha256": "03dec57015dd0d7d4f9669021245e11971dd2c59d4084d7e07c009a46c3e2616",
+      "prev_event_sha256": "13849c2afe416db8a17c382abb59474d48fe5dcbb4c3338f246cfe72cdf1d620"
+     },
+     {
+      "event_seq": 5,
+      "run_index": 2,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.642Z",
+      "event_sha256": "27cf02a320ee53b35addeb965220537b210c9925d602f5be284ee420a1a5eba5",
+      "prev_event_sha256": "03dec57015dd0d7d4f9669021245e11971dd2c59d4084d7e07c009a46c3e2616"
+     },
+     {
+      "event_seq": 6,
+      "run_index": 2,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.642Z",
+      "event_sha256": "1dd903563f7edee60f5f37562b15b8656ffd79c05b85294f8b04e5fbf75d4189",
+      "prev_event_sha256": "27cf02a320ee53b35addeb965220537b210c9925d602f5be284ee420a1a5eba5"
+     },
+     {
+      "event_seq": 7,
+      "run_index": 3,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.647Z",
+      "event_sha256": "104f8988a727e8afb5dc33e2a2d5f9e10e8fa23f29d0b5abce4799a3822b22bc",
+      "prev_event_sha256": "1dd903563f7edee60f5f37562b15b8656ffd79c05b85294f8b04e5fbf75d4189"
+     },
+     {
+      "event_seq": 8,
+      "run_index": 3,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.654Z",
+      "event_sha256": "91ad7b50c32e458c202b5db94c9f170fc6d5d16182299edad5ad0c80eb5dad66",
+      "prev_event_sha256": "104f8988a727e8afb5dc33e2a2d5f9e10e8fa23f29d0b5abce4799a3822b22bc"
+     },
+     {
+      "event_seq": 9,
+      "run_index": 3,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.654Z",
+      "event_sha256": "b82a705372dbc73a4140fa62f7ebf584f78585ab64942bdbbae98b590080bb1e",
+      "prev_event_sha256": "91ad7b50c32e458c202b5db94c9f170fc6d5d16182299edad5ad0c80eb5dad66"
+     },
+     {
+      "event_seq": 10,
+      "run_index": 4,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.661Z",
+      "event_sha256": "438285f2e6ffd0f326b09067e888e5aa1410f187a3ea44a475d4a76d3df1e11e",
+      "prev_event_sha256": "b82a705372dbc73a4140fa62f7ebf584f78585ab64942bdbbae98b590080bb1e"
+     },
+     {
+      "event_seq": 11,
+      "run_index": 4,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.669Z",
+      "event_sha256": "7aa7545d21c2d911af21ebffb1d3a2b47c5804474fbff12ec9f81f69c5759898",
+      "prev_event_sha256": "438285f2e6ffd0f326b09067e888e5aa1410f187a3ea44a475d4a76d3df1e11e"
+     },
+     {
+      "event_seq": 12,
+      "run_index": 4,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.669Z",
+      "event_sha256": "cb7ef512eabae5d281ae28d25d7ef481dfa074444f74c9a39fc0c099e42caaae",
+      "prev_event_sha256": "7aa7545d21c2d911af21ebffb1d3a2b47c5804474fbff12ec9f81f69c5759898"
+     },
+     {
+      "event_seq": 13,
+      "run_index": 5,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.675Z",
+      "event_sha256": "2896652c115a4ca93e182fa34782604db46fb93524405a02552d16c82114507b",
+      "prev_event_sha256": "cb7ef512eabae5d281ae28d25d7ef481dfa074444f74c9a39fc0c099e42caaae"
+     },
+     {
+      "event_seq": 14,
+      "run_index": 5,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.680Z",
+      "event_sha256": "4b4376a0f7f472441aaa43650196c58fb8c8753064feb04d987f68533a5161c0",
+      "prev_event_sha256": "2896652c115a4ca93e182fa34782604db46fb93524405a02552d16c82114507b"
+     },
+     {
+      "event_seq": 15,
+      "run_index": 5,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.680Z",
+      "event_sha256": "8bcff6cb47c5b8cd967d36d03ee645e9d2be54da922cd97951b46845deaff104",
+      "prev_event_sha256": "4b4376a0f7f472441aaa43650196c58fb8c8753064feb04d987f68533a5161c0"
+     },
+     {
+      "event_seq": 16,
+      "run_index": 6,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.689Z",
+      "event_sha256": "26b13b0cde11ed4a278d33e2fd17ce5cd8b40716305e7c4843e045a9684e809c",
+      "prev_event_sha256": "8bcff6cb47c5b8cd967d36d03ee645e9d2be54da922cd97951b46845deaff104"
+     },
+     {
+      "event_seq": 17,
+      "run_index": 6,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.693Z",
+      "event_sha256": "085ddada1351cda2495dee2fb7a500bfe1e6bd631fbac6949a590512be808a93",
+      "prev_event_sha256": "26b13b0cde11ed4a278d33e2fd17ce5cd8b40716305e7c4843e045a9684e809c"
+     },
+     {
+      "event_seq": 18,
+      "run_index": 6,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.693Z",
+      "event_sha256": "918437444270e779b263bd4bf9990391ca850a4a474b2a61959d491f8073146f",
+      "prev_event_sha256": "085ddada1351cda2495dee2fb7a500bfe1e6bd631fbac6949a590512be808a93"
+     },
+     {
+      "event_seq": 19,
+      "run_index": 7,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.700Z",
+      "event_sha256": "976d5efaf7b7ff2f2a07c068db5f042b9572b859ee5e34991481e0612379041e",
+      "prev_event_sha256": "918437444270e779b263bd4bf9990391ca850a4a474b2a61959d491f8073146f"
+     },
+     {
+      "event_seq": 20,
+      "run_index": 7,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.702Z",
+      "event_sha256": "8a54ddaf789d89437667d5e4fff744a6f699f29d67664757d4a77e0890308b18",
+      "prev_event_sha256": "976d5efaf7b7ff2f2a07c068db5f042b9572b859ee5e34991481e0612379041e"
+     },
+     {
+      "event_seq": 21,
+      "run_index": 7,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.702Z",
+      "event_sha256": "5a05d148f1f2b319571788ddb32c40bf44215a5fe507b11a702913ddaed42309",
+      "prev_event_sha256": "8a54ddaf789d89437667d5e4fff744a6f699f29d67664757d4a77e0890308b18"
+     },
+     {
+      "event_seq": 22,
+      "run_index": 8,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.711Z",
+      "event_sha256": "56d6ffdc37dc3ed4d9bc7feb3654b215f72267ebddf1109126726fd9a316dacb",
+      "prev_event_sha256": "5a05d148f1f2b319571788ddb32c40bf44215a5fe507b11a702913ddaed42309"
+     },
+     {
+      "event_seq": 23,
+      "run_index": 8,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.717Z",
+      "event_sha256": "6ba100e1731d8ae57be6a52d199bf965650f9feee19cdca1065aaa150fe41dce",
+      "prev_event_sha256": "56d6ffdc37dc3ed4d9bc7feb3654b215f72267ebddf1109126726fd9a316dacb"
+     },
+     {
+      "event_seq": 24,
+      "run_index": 8,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.717Z",
+      "event_sha256": "5b5002b4740ecf9c1f75ff8e1f63912ea72260d2c21e7b90b234a3a7d8f62f09",
+      "prev_event_sha256": "6ba100e1731d8ae57be6a52d199bf965650f9feee19cdca1065aaa150fe41dce"
+     },
+     {
+      "event_seq": 25,
+      "run_index": 9,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.727Z",
+      "event_sha256": "ac1527dd221f3c80a4484990f3d60a3e67b3ba640971fbbdf39e64b2e026b7c2",
+      "prev_event_sha256": "5b5002b4740ecf9c1f75ff8e1f63912ea72260d2c21e7b90b234a3a7d8f62f09"
+     },
+     {
+      "event_seq": 26,
+      "run_index": 9,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.729Z",
+      "event_sha256": "9f442e2f22ce3014e2dd39bdce0bd00c0f041fcf2c4dbc5a8831e580dafe95bb",
+      "prev_event_sha256": "ac1527dd221f3c80a4484990f3d60a3e67b3ba640971fbbdf39e64b2e026b7c2"
+     },
+     {
+      "event_seq": 27,
+      "run_index": 9,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.729Z",
+      "event_sha256": "485be99254b50da2923634f9b08983b7a849de3c7fb07f56631a41deb5c2a87a",
+      "prev_event_sha256": "9f442e2f22ce3014e2dd39bdce0bd00c0f041fcf2c4dbc5a8831e580dafe95bb"
+     },
+     {
+      "event_seq": 28,
+      "run_index": 10,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.737Z",
+      "event_sha256": "7bef5d141cebd91d979ae3c1d8349e44969f6c8f11de092d37fc5c0858a2104a",
+      "prev_event_sha256": "485be99254b50da2923634f9b08983b7a849de3c7fb07f56631a41deb5c2a87a"
+     },
+     {
+      "event_seq": 29,
+      "run_index": 10,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.738Z",
+      "event_sha256": "bcb9732d97be4575dcc7d42327283d4c2c770bc80262ddd378868cabcd8446fe",
+      "prev_event_sha256": "7bef5d141cebd91d979ae3c1d8349e44969f6c8f11de092d37fc5c0858a2104a"
+     },
+     {
+      "event_seq": 30,
+      "run_index": 10,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.738Z",
+      "event_sha256": "250ca1636c4ba2a583174c64a9b292e2459f1504b3ddcc68e38b37ebc70623aa",
+      "prev_event_sha256": "bcb9732d97be4575dcc7d42327283d4c2c770bc80262ddd378868cabcd8446fe"
+     },
+     {
+      "event_seq": 31,
+      "run_index": 11,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.748Z",
+      "event_sha256": "65e0e948e9f6635e0961267656de13a0d34c829034789d59adb7c5863784bac6",
+      "prev_event_sha256": "250ca1636c4ba2a583174c64a9b292e2459f1504b3ddcc68e38b37ebc70623aa"
+     },
+     {
+      "event_seq": 32,
+      "run_index": 11,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.750Z",
+      "event_sha256": "a0db2b910924f961b5edee933456b307e63ac761ff6a68cb93726081c0ba4cba",
+      "prev_event_sha256": "65e0e948e9f6635e0961267656de13a0d34c829034789d59adb7c5863784bac6"
+     },
+     {
+      "event_seq": 33,
+      "run_index": 11,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.750Z",
+      "event_sha256": "49669efc659bb0aeaf4627af9d3f80d9c70aa81f26a0b4ca5bd1b5acb53b7990",
+      "prev_event_sha256": "a0db2b910924f961b5edee933456b307e63ac761ff6a68cb93726081c0ba4cba"
+     },
+     {
+      "event_seq": 34,
+      "run_index": 12,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.760Z",
+      "event_sha256": "91540737576f1074d486a125ee17dc1025162cccffd6ffc76521068da1d769ad",
+      "prev_event_sha256": "49669efc659bb0aeaf4627af9d3f80d9c70aa81f26a0b4ca5bd1b5acb53b7990"
+     },
+     {
+      "event_seq": 35,
+      "run_index": 12,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.761Z",
+      "event_sha256": "8de75eb4e92d13f8317aa1c3e20cfdfc82cc0117aa591b97c022c527c50363a5",
+      "prev_event_sha256": "91540737576f1074d486a125ee17dc1025162cccffd6ffc76521068da1d769ad"
+     },
+     {
+      "event_seq": 36,
+      "run_index": 12,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.761Z",
+      "event_sha256": "a90b2f0aaab49e94c7070a92c40adadf3d0f143615a407b6e6059195dd52e653",
+      "prev_event_sha256": "8de75eb4e92d13f8317aa1c3e20cfdfc82cc0117aa591b97c022c527c50363a5"
+     },
+     {
+      "event_seq": 37,
+      "run_index": 13,
+      "state": "SELECTED",
+      "at": "2026-12-14T22:09:49.773Z",
+      "event_sha256": "478cd37b2953f831c7a14a1c9c64e48ade45be50ae157ea88b7cb64e10beb614",
+      "prev_event_sha256": "a90b2f0aaab49e94c7070a92c40adadf3d0f143615a407b6e6059195dd52e653"
+     },
+     {
+      "event_seq": 38,
+      "run_index": 13,
+      "state": "EXECUTED",
+      "at": "2026-12-14T22:09:49.775Z",
+      "event_sha256": "927123f0ad6aef1849c51233fb8fa7958d9a1d2998a29fcaeffb159fef846237",
+      "prev_event_sha256": "478cd37b2953f831c7a14a1c9c64e48ade45be50ae157ea88b7cb64e10beb614"
+     },
+     {
+      "event_seq": 39,
+      "run_index": 13,
+      "state": "VERIFIED",
+      "at": "2026-12-14T22:09:49.775Z",
+      "event_sha256": "4e75bbbadc50a0c937794696f3b2d2b0b24bd04c00164146687f29457338b946",
+      "prev_event_sha256": "927123f0ad6aef1849c51233fb8fa7958d9a1d2998a29fcaeffb159fef846237"
+     }
+    ],
+    "boundary": {
+     "execution_substrate": "cpu",
+     "live_customer_substrate": "cpu",
+     "cpu_status": "LIVE_EXECUTABLE",
+     "executed": true,
+     "scp4d": "STUB_ONLY",
+     "scp4d_power": "needs real board",
+     "physical_board": "needs real board",
+     "acquisition_gate": "LOCKED (0 of 5)",
+     "shadow_runner_exposed": false,
+     "hardware_execution_api": false,
+     "notice": "Phase 2 executes the stored workload on the server CPU only, with measured wall-clock and metered CPU time and the family correctness certificate. CPU is the only live customer execution substrate. Not a hardware execution API; the 4D-SCP shadow runner and engine stub are not reachable (4D-SCP STUB_ONLY; power: needs real board; acquisition gate LOCKED (0 of 5))."
+    },
+    "arm_comparison": {
+     "status": "measured",
+     "policy": "aethel.arm-select/2",
+     "arm_cohort_key": "int-matmul|n=64",
+     "arm_cohort_scope": "same tenant, same family, exact same size (int-sort: same distribution); seeds may differ",
+     "reference_arm": "mm-ijk-baseline",
+     "arms": [
+      {
+       "arm": "mm-ijk-baseline",
+       "arm_role": "reference",
+       "registry_role": "baseline",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 3,
+       "failed_runs": 0,
+       "median_execution_ms": 2.602,
+       "median_metered_cpu_ms": 7.585,
+       "samples_needed": 0,
+       "min_execution_ms": 0.448,
+       "max_execution_ms": 3.603,
+       "min_metered_cpu_ms": 0.458,
+       "max_metered_cpu_ms": 9.494,
+       "speedup_vs_reference_median": 1,
+       "overlaps_best": true
+      },
+      {
+       "arm": "mm-ikj",
+       "arm_role": "candidate",
+       "registry_role": "row-stream",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 3,
+       "failed_runs": 0,
+       "median_execution_ms": 2.86,
+       "median_metered_cpu_ms": 5.271,
+       "samples_needed": 0,
+       "min_execution_ms": 0.414,
+       "max_execution_ms": 3.262,
+       "min_metered_cpu_ms": 0.434,
+       "max_metered_cpu_ms": 6.276,
+       "speedup_vs_reference_median": 0.9098,
+       "overlaps_best": true
+      },
+      {
+       "arm": "mm-transpose",
+       "arm_role": "candidate",
+       "registry_role": "transpose",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 4,
+       "failed_runs": 0,
+       "median_execution_ms": 1.157,
+       "median_metered_cpu_ms": 1.311,
+       "samples_needed": 0,
+       "min_execution_ms": 0.411,
+       "max_execution_ms": 5.281,
+       "min_metered_cpu_ms": 0.424,
+       "max_metered_cpu_ms": 28.746,
+       "speedup_vs_reference_median": 2.2489,
+       "overlaps_best": true
+      },
+      {
+       "arm": "mm-blocked32",
+       "arm_role": "candidate",
+       "registry_role": "blocked",
+       "eligible": true,
+       "excluded_reason": null,
+       "verified_samples": 3,
+       "failed_runs": 0,
+       "median_execution_ms": 3.874,
+       "median_metered_cpu_ms": 7.112,
+       "samples_needed": 0,
+       "min_execution_ms": 0.402,
+       "max_execution_ms": 7.115,
+       "min_metered_cpu_ms": 0.41,
+       "max_metered_cpu_ms": 12.573,
+       "speedup_vs_reference_median": 0.6717,
+       "overlaps_best": true
+      }
+     ],
+     "best_arm": "mm-transpose",
+     "best_arm_basis": "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order",
+     "best_arm_status": "settled",
+     "min_samples": 3,
+     "resample_every": 5,
+     "cohort_runs": 13,
+     "spread_note": "min/max are the observed range of verified samples only; overlaps_best compares observed ranges and is not a significance test",
+     "next_selection": {
+      "mode": "exploit",
+      "arm": "mm-transpose",
+      "arm_role": "candidate",
+      "cohort_run_number": 14,
+      "reason": "exploit (settled, every eligible arm has >= 3 verified samples): mm-transpose has the lowest median measured execution_ms (lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order); mm-ijk-baseline (3 verified, median 2.602 ms [0.448..3.603] / 7.585 cpu-ms); mm-ikj (3 verified, median 2.86 ms [0.414..3.262] / 5.271 cpu-ms); mm-transpose (4 verified, median 1.157 ms [0.411..5.281] / 1.311 cpu-ms); mm-blocked32 (3 verified, median 3.874 ms [0.402..7.115] / 7.112 cpu-ms)"
+     },
+     "substrate": "cpu",
+     "substrate_routing_changed": false,
+     "measurement": "Server CPU measurements only (Vercel serverless node runtime in production, local node in tests): wall-clock execution_ms and metered process CPU ms. Arm choice is a software implementation choice on the CPU; no hardware claim is made."
+    }
+   }
+  },
+  "unauthorized": {
+   "status": 401,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "UNAUTHENTICATED",
+    "error": "Missing or invalid API key"
+   }
+  },
+  "not_found": {
+   "status": 404,
+   "body": {
+    "contract_version": "aethel.workload/1",
+    "ok": false,
+    "code": "NOT_FOUND",
+    "error": "No workload with this id"
+   }
+  }
+ }
+}

@@ -39,6 +39,12 @@ const MM64_SEED7_OUTPUT = "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84
 const PHASE3_FILES = ["src/lib/customer-execution/arm-selection.ts", "docs/customer-execution-v1-phase3.md", "scripts/check-customer-execution-v1-phase3.ts",
   // Phase 3.1 (statistically sound arm selection)
   "docs/customer-execution-v1-phase3-1.md", "scripts/check-customer-execution-v1-phase3-1.ts"];
+/** Later phases (file-scope allowlist only; not scanned here, each later check scans its own files). */
+const LATER_PHASE_FILES = [
+  // Phase 4 (measured evidence on the proof and acceptance pages)
+  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx",
+  "scripts/customer-execution-v1-phase4-responses.json", "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts",
+];
 const PHASE3_EDITED = [
   "src/lib/customer-execution/events.ts", "src/lib/customer-execution/execute.ts", "src/lib/customer-execution/http.ts",
   "src/lib/customer-execution/index.ts", "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts",
@@ -305,7 +311,7 @@ async function main() {
     try { changed = git("diff", "--name-only", "origin/main").split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
     const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
     check("S4", "no protected path changed vs origin/main (incl. every migration, Phase 1 record/store/contract/service, event-store, routes)", touched.length === 0, touched.join(", ") || "0");
-    const outside = changed.filter((p) => !PHASE3_FILES.includes(p) && !PHASE3_EDITED.includes(p));
+    const outside = changed.filter((p) => !PHASE3_FILES.includes(p) && !PHASE3_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
     check("S5", "only the declared Phase 3 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
     const migrations = readdirSync(join(root, "db/migrations"));
     check("S6", "no new migration (no 010); arm evidence lives inside event_json", !migrations.some((m) => m.startsWith("010")), migrations.filter((m) => /^0(0[89]|10)/.test(m)).join(","));
