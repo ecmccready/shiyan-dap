@@ -9,7 +9,9 @@ import { WorkloadDuplicateError, WorkloadIntegrityError, type StoredWorkload, ty
 export type WorkloadErrorCode =
   | "UNAUTHENTICATED" | "AUTH_NOT_CONFIGURED" | "STORAGE_NOT_CONFIGURED" | "STORE_UNAVAILABLE"
   | "INVALID_JSON" | "PAYLOAD_TOO_LARGE" | "INVALID_SUBMISSION" | "INVALID_ID" | "INVALID_QUERY"
-  | "NOT_FOUND" | "DUPLICATE_WORKLOAD" | "INTEGRITY_FAILED";
+  | "NOT_FOUND" | "DUPLICATE_WORKLOAD" | "INTEGRITY_FAILED"
+  // Phase 2 (POST /api/v1/workloads/{id}/execute)
+  | "INVALID_REQUEST" | "EXECUTION_CONFLICT" | "RUN_LIMIT_REACHED";
 
 export type WorkloadErrorBody = {
   readonly contract_version: typeof WORKLOAD_CONTRACT_VERSION;
