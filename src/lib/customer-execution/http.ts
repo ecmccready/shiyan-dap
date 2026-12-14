@@ -67,16 +67,16 @@ function eventStoreFor(tenant: string, deps: WorkloadRouteDeps): WorkloadEventSt
   return storage.ok ? storage.store : { available: false, code: storage.code, reason: storage.error };
 }
 
-/** GET one workload: the unchanged Phase 1 body plus a derived, read-only execution view (Phase 2). */
+/** GET one workload: the unchanged Phase 1 body plus a derived, read-only execution view (Phase 2) with the Phase 3 per-arm comparison. */
 export async function handleWorkloadGet(request: Request, id: string, deps: WorkloadRouteDeps = {}): Promise<Response> {
   const g = gate(request, deps);
   if (!g.ok) return g.response;
   const outcome = await getWorkload(id, g.store);
   if (outcome.status !== 200) return respond(outcome);
-  return respond(await attachExecution(outcome, eventStoreFor(g.tenant, deps)));
+  return respond(await attachExecution(outcome, eventStoreFor(g.tenant, deps), g.store));
 }
 
-/** POST execute (Phase 2): auth, storage, then the optional body; appends one measured, verified CPU run. */
+/** POST execute (Phase 2, arm selection Phase 3): auth, storage, then the optional body; appends one measured, verified CPU run. */
 export async function handleWorkloadExecute(request: Request, id: string, deps: WorkloadRouteDeps = {}): Promise<Response> {
   const g = gate(request, deps);
   if (!g.ok) return g.response;

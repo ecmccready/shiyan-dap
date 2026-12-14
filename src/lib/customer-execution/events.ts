@@ -8,8 +8,13 @@
  * Each event carries event_seq (1-based, contiguous per workload), run_index, the workload's record_sha256 and the
  * SHA-256 of the previous event (prev_event_sha256), so the whole history is one verifiable chain. The current lifecycle
  * state and the latest run telemetry are derived from the chain on read; nothing is stored twice.
+ *
+ * Phase 3 (measured CPU arm selection, ./arm-selection.ts) adds optional fields inside event_json only: selection.arm_policy,
+ * selection.substrate_routing_changed / arm_selection, execution.arm_role / host, accuracy.reference_gate and the
+ * REFERENCE_MISMATCH failure code. Phase 2 events without them still parse, hash and verify unchanged.
  */
 import { hashOf } from "../aethel-v1/sha256";
+import type { ArmComparison, ArmSelectionRecord } from "./arm-selection";
 import { WORKLOAD_CONTRACT_VERSION } from "./contract";
 import { frozenCopy, workloadBoundary, type WorkloadBoundary } from "./record";
 
@@ -23,10 +28,16 @@ export type SubstrateCandidate = { readonly id: string; readonly status: string;
 export type SelectionPayload = {
   readonly substrate: "cpu";
   readonly arm: string;
-  readonly arm_role: "reference";
+  /** "reference" = the family reference (baseline) arm; "candidate" = another checked registry arm (Phase 3). */
+  readonly arm_role: "reference" | "candidate";
   readonly reason: string;
   readonly candidates: readonly SubstrateCandidate[];
+  /** Substrate routing (Phase 2 field, unchanged meaning): always false; CPU is the only live substrate. */
   readonly routing_changed: false;
+  /** Phase 3 only (absent on Phase 2 events). */
+  readonly substrate_routing_changed?: false;
+  readonly arm_selection?: true;
+  readonly arm_policy?: ArmSelectionRecord;
 };
 
 export type ExecutionPayload = {
@@ -42,6 +53,22 @@ export type ExecutionPayload = {
   readonly input_match: true;
   readonly output_sha256: string;
   readonly output_length: number;
+  /** Phase 3 only (absent on Phase 2 events). */
+  readonly arm_role?: "reference" | "candidate";
+  readonly host?: "vercel-serverless" | "local-node";
+};
+
+/** Phase 3 correctness gate: certificate AND output equal to the reference arm's output for the identical input. */
+export type ReferenceGate = {
+  readonly reference_arm: string;
+  readonly reference_output_sha256: string | null;
+  readonly reference_source: "self-reference-arm" | "stored-verified-reference-run" | "recomputed-reference-arm";
+  readonly reference_run_index: number | null;
+  /** Wall-clock ms of the untimed-for-the-arm reference recomputation (only when reference_source is recomputed-reference-arm). */
+  readonly reference_check_ms: number | null;
+  readonly output_matches_reference: boolean | null;
+  readonly certificate_passed: boolean;
+  readonly passed: boolean;
 };
 
 export type RunTelemetry = {
@@ -63,7 +90,7 @@ export type RunTelemetry = {
     readonly note: string;
   };
   readonly accuracy: {
-    readonly status: "verified" | "certificate_failed" | "integrity_failed";
+    readonly status: "verified" | "certificate_failed" | "reference_mismatch" | "integrity_failed";
     readonly input_committed: true;
     readonly input_match: boolean;
     readonly output_sha256: string | null;
@@ -71,6 +98,8 @@ export type RunTelemetry = {
     readonly certificate_seed: number | null;
     readonly verified: boolean;
     readonly certificate_note: string;
+    /** Phase 3 only (absent on Phase 2 events). */
+    readonly reference_gate?: ReferenceGate;
   };
   readonly learning: {
     readonly status: "first_measured_run_in_cohort" | "measured_vs_prior_run" | "not_measured";
@@ -86,7 +115,7 @@ export type RunTelemetry = {
 export type OutcomePayload = {
   readonly verified: boolean;
   readonly executed: boolean;
-  readonly failure_code: "INTEGRITY_FAILED" | "CERTIFICATE_FAILED" | null;
+  readonly failure_code: "INTEGRITY_FAILED" | "CERTIFICATE_FAILED" | "REFERENCE_MISMATCH" | null;
   readonly failure_detail: string | null;
   readonly telemetry: RunTelemetry;
 };
@@ -205,6 +234,8 @@ export type ExecutionView = {
   readonly chain: { readonly length: number; readonly head_event_sha256: string | null; readonly verified: true };
   readonly events: readonly EventSummary[];
   readonly boundary: ExecutionBoundary;
+  /** Phase 3: per-arm measured comparison for this workload's arm cohort (same tenant only). */
+  readonly arm_comparison?: ArmComparison;
 };
 
 export type ExecutionUnavailable = { readonly available: false; readonly code: "STORE_UNAVAILABLE" | "STORAGE_NOT_CONFIGURED"; readonly reason: string };
@@ -236,7 +267,7 @@ export function runsOf(events: readonly StoredEvent[]): RunView[] {
 }
 
 /** Derived, read-only view of a workload's (already chain-verified) events. */
-export function executionView(events: readonly StoredEvent[]): ExecutionView {
+export function executionView(events: readonly StoredEvent[], armComparison?: ArmComparison): ExecutionView {
   const runs = runsOf(events);
   const latest = runs.length ? runs[runs.length - 1] : null;
   return frozenCopy<ExecutionView>({
@@ -251,5 +282,6 @@ export function executionView(events: readonly StoredEvent[]): ExecutionView {
       event_sha256: s.event_sha256, prev_event_sha256: s.event.prev_event_sha256,
     })),
     boundary: executionBoundary(runs.some((r) => r.executed)),
+    ...(armComparison ? { arm_comparison: armComparison } : {}),
   });
 }

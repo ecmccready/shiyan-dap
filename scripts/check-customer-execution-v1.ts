@@ -41,6 +41,8 @@ const LATER_PHASE_FILES = [
   "src/lib/customer-execution/events.ts", "src/lib/customer-execution/event-store.ts", "src/lib/customer-execution/execute.ts",
   "src/app/api/v1/workloads/[id]/execute/route.ts", "db/migrations/009_shiyan_customer_workload_events.sql",
   "docs/customer-execution-v1-phase2.md", "scripts/check-customer-execution-v1-phase2.ts",
+  // Phase 3 (measured CPU arm selection)
+  "src/lib/customer-execution/arm-selection.ts", "docs/customer-execution-v1-phase3.md", "scripts/check-customer-execution-v1-phase3.ts",
 ];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/v1/run/",

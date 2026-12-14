@@ -12,6 +12,13 @@
  * Reuses (read-only imports, nothing modified): FAMILIES / generators / certificates (src/lib/aethel-v1/workloads.ts),
  * SIZE_LIMITS (src/lib/aethel-v1/decision-engine.ts), SUBSTRATES (src/lib/aethel-v1/compute-abstraction.ts),
  * EXEC_HARDWARE_STATUS (src/lib/aethel-exec/evidence-ref.ts). No routing change.
+ *
+ * Phase 3 — measured CPU arm selection: before each run, Workspace A picks one of the family's checked CPU arms from this
+ * tenant's measured, verified runs of the same arm cohort (./arm-selection.ts, policy aethel.arm-select/1) and records
+ * the policy, mode, per-arm stats and reason in the SELECTED event. The chosen arm's output must pass the family
+ * certificate AND equal the reference arm's output for the identical input (correctness gate); otherwise the run is
+ * FAILED with REFERENCE_MISMATCH (or CERTIFICATE_FAILED) and the arm is excluded from that arm cohort for good.
+ * The substrate stays cpu; substrate_routing_changed is false.
  */
 import { EXEC_HARDWARE_STATUS } from "../aethel-exec/evidence-ref";
 import { SUBSTRATE_IDS, SUBSTRATES } from "../aethel-v1/compute-abstraction";
@@ -21,12 +28,16 @@ import { FAMILIES, type WorkloadInput } from "../aethel-v1/workloads";
 import { WORKLOAD_CONTRACT_VERSION, WORKLOAD_ID_PATTERN, type WorkloadSpec } from "./contract";
 import {
   EventChainError, EXECUTION_LIMITS, executionBoundary, executionView, runsOf, verifyChain,
-  type ExecutionBoundary, type ExecutionPayload, type ExecutionUnavailable, type ExecutionView, type OutcomePayload, type RunTelemetry,
+  type ExecutionBoundary, type ExecutionPayload, type ExecutionUnavailable, type ExecutionView, type OutcomePayload, type ReferenceGate, type RunTelemetry,
   type RunView, type SelectionPayload, type StoredEvent, type WorkloadEvent,
 } from "./events";
 import { WorkloadEventConflictError, type WorkloadEventStore } from "./event-store";
 import { frozenCopy, type WorkloadRecord } from "./record";
 import { workloadError, type WorkloadOutcome, type WorkloadSuccessBody } from "./service";
+import {
+  armCohortKeyOf, armComparison, armSamples, armSelectionRecord, armStats, chooseArm, cohortMapOf,
+  type ArmComparison, type ArmSelectionRecord,
+} from "./arm-selection";
 import { WorkloadIntegrityError, type StoredWorkload, type WorkloadStore } from "./store";
 
 export const COST_NOTE = "no rate configured: cost_per_workload and currency stay null; metered_cpu_ms is the measured CPU time of the execution";
@@ -44,22 +55,32 @@ function inputParts(input: WorkloadInput): Int32Array[] {
   }
 }
 
-/** Recorded selection. CPU is chosen because it is the only LIVE_EXECUTABLE substrate; nothing is routed differently. */
-export function cpuSelection(spec: WorkloadSpec): SelectionPayload {
+/**
+ * Recorded selection. CPU is chosen because it is the only LIVE_EXECUTABLE substrate; nothing is routed differently.
+ * Without a policy this is exactly the Phase 2 selection (reference arm); with one (Phase 3) the chosen CPU arm and the
+ * policy record are added.
+ */
+export function cpuSelection(spec: WorkloadSpec, policy?: ArmSelectionRecord): SelectionPayload {
   const candidates = SUBSTRATE_IDS.map((id) => ({ id, status: SUBSTRATES[id].status, selectable: SUBSTRATES[id].status === "LIVE_EXECUTABLE" && id === "cpu" }));
   const others = candidates.filter((c) => c.id !== "cpu").map((c) => c.id + "=" + c.status).join(", ");
   return {
     substrate: "cpu",
-    arm: FAMILIES[spec.family].baselineArm,
-    arm_role: "reference",
+    arm: policy ? policy.chosen_arm : FAMILIES[spec.family].baselineArm,
+    arm_role: policy && policy.chosen_arm !== FAMILIES[spec.family].baselineArm ? "candidate" : "reference",
     reason:
       "cpu is the only LIVE_EXECUTABLE substrate (SUBSTRATES.cpu.status=" + SUBSTRATES.cpu.status + ", EXEC_HARDWARE_STATUS.cpu=" + EXEC_HARDWARE_STATUS.cpu +
       "); every other substrate is unavailable or stub-only (" + others + "; 4D-SCP " + EXEC_HARDWARE_STATUS.scp4d + ", " + EXEC_HARDWARE_STATUS.scp4dPower +
-      ", acquisition gate " + EXEC_HARDWARE_STATUS.acquisitionGate + "). The family reference arm runs; predictive arm selection is a later phase.",
+      ", acquisition gate " + EXEC_HARDWARE_STATUS.acquisitionGate + ")." +
+      (policy
+        ? " Arm selection within the CPU (" + policy.policy + ", mode " + policy.mode + "): " + policy.reason
+        : " The family reference arm runs; predictive arm selection is a later phase."),
     candidates,
     routing_changed: false,
+    ...(policy ? { substrate_routing_changed: false as const, arm_selection: true as const, arm_policy: policy } : {}),
   };
 }
+
+const hostKind = (): "vercel-serverless" | "local-node" => (process.env.VERCEL ? "vercel-serverless" : "local-node");
 
 export type CertifiedRun =
   | { readonly ok: true; readonly execution: ExecutionPayload; readonly certificatePassed: boolean; readonly certificateSeed: number }
@@ -73,7 +94,9 @@ export const certificateSeedFor = (spec: WorkloadSpec, runIndex: number): number
  * server's CPU and checks the family certificate. compute is for tests only (e.g. a deliberately wrong arm); the HTTP
  * route always runs the family reference arm.
  */
-export function runCertified(spec: WorkloadSpec, evidence: WorkloadRecord["evidence"], runIndex: number, compute?: (input: WorkloadInput) => Int32Array): CertifiedRun {
+export function runCertified(
+  spec: WorkloadSpec, evidence: WorkloadRecord["evidence"], runIndex: number, compute?: (input: WorkloadInput) => Int32Array, armId?: string,
+): CertifiedRun {
   const [lo, hi] = SIZE_LIMITS[spec.family];
   if (!Number.isInteger(spec.size) || spec.size < lo || spec.size > hi) return { ok: false, code: "INTEGRITY_FAILED", detail: "stored size outside SIZE_LIMITS", recomputedInputSha: null };
   const family = FAMILIES[spec.family];
@@ -84,8 +107,9 @@ export function runCertified(spec: WorkloadSpec, evidence: WorkloadRecord["evide
   if (inputSha !== evidence.input_sha256 || JSON.stringify(parts) !== JSON.stringify(evidence.input_part_sha256) || input.kind !== evidence.input_kind || specSha !== evidence.spec_sha256) {
     return { ok: false, code: "INTEGRITY_FAILED", detail: "regenerated input does not reproduce the stored input commitment (input_sha256 / spec_sha256)", recomputedInputSha: inputSha };
   }
-  const arm = family.arms.find((a) => a.id === family.baselineArm);
-  if (!arm) return { ok: false, code: "INTEGRITY_FAILED", detail: "reference arm missing", recomputedInputSha: inputSha };
+  const wanted = armId ?? family.baselineArm;
+  const arm = wanted === family.unsafeArm.id ? undefined : family.arms.find((a) => a.id === wanted && a.role !== "unsafe");
+  if (!arm) return { ok: false, code: "INTEGRITY_FAILED", detail: "arm " + wanted + " is not a selectable registry arm", recomputedInputSha: inputSha };
   const run = compute ?? arm.run;
   const cpu0 = process.cpuUsage();
   const t0 = performance.now();
@@ -111,8 +135,38 @@ export function runCertified(spec: WorkloadSpec, evidence: WorkloadRecord["evide
       input_match: true,
       output_sha256: sha256Typed(output),
       output_length: output.length,
+      ...(armId !== undefined ? { arm_role: arm.id === family.baselineArm ? "reference" as const : "candidate" as const, host: hostKind() } : {}),
     },
   };
+}
+
+/**
+ * Correctness gate (Phase 3). The reference output for the identical input is, in order of preference:
+ *   - the run's own output when the reference arm ran (self-reference-arm);
+ *   - the output_sha256 of an earlier VERIFIED reference-arm run of this same workload (stored-verified-reference-run;
+ *     same stored spec, same regenerated input, chain-verified evidence);
+ *   - otherwise the reference arm is recomputed now on the regenerated input (recomputed-reference-arm). That time is
+ *     recorded separately as reference_check_ms and is never counted in the chosen arm's execution_ms.
+ */
+export function referenceGate(spec: WorkloadSpec, run: Extract<CertifiedRun, { ok: true }>, priorRuns: readonly RunView[]): ReferenceGate {
+  const family = FAMILIES[spec.family];
+  const ref = family.baselineArm;
+  const x = run.execution;
+  if (x.arm === ref) {
+    return { reference_arm: ref, reference_output_sha256: x.output_sha256, reference_source: "self-reference-arm", reference_run_index: null, reference_check_ms: null, output_matches_reference: true, certificate_passed: run.certificatePassed, passed: run.certificatePassed };
+  }
+  const stored = priorRuns.find((r) => r.verified && r.execution !== null && r.execution.arm === ref && r.execution.input_sha256 === x.input_sha256);
+  if (stored && stored.execution) {
+    const match = stored.execution.output_sha256 === x.output_sha256;
+    return { reference_arm: ref, reference_output_sha256: stored.execution.output_sha256, reference_source: "stored-verified-reference-run", reference_run_index: stored.run_index, reference_check_ms: null, output_matches_reference: match, certificate_passed: run.certificatePassed, passed: run.certificatePassed && match };
+  }
+  const refArm = family.arms.find((a) => a.id === ref);
+  if (!refArm) return { reference_arm: ref, reference_output_sha256: null, reference_source: "recomputed-reference-arm", reference_run_index: null, reference_check_ms: null, output_matches_reference: null, certificate_passed: run.certificatePassed, passed: false };
+  const t0 = performance.now();
+  const refOut = sha256Typed(refArm.run(family.generate(spec)));
+  const ms = round3(performance.now() - t0);
+  const match = refOut === x.output_sha256;
+  return { reference_arm: ref, reference_output_sha256: refOut, reference_source: "recomputed-reference-arm", reference_run_index: null, reference_check_ms: ms, output_matches_reference: match, certificate_passed: run.certificatePassed, passed: run.certificatePassed && match };
 }
 
 type MeasuredPrior = { readonly workloadId: string; readonly runIndex: number; readonly at: string; readonly executionMs: number; readonly meteredCpuMs: number };
@@ -131,7 +185,7 @@ export function priorVerifiedInCohort(tenantEvents: readonly StoredEvent[], coho
   return best;
 }
 
-function telemetryFor(record: WorkloadRecord, run: CertifiedRun, priorRuns: readonly RunView[], cohortPrior: MeasuredPrior | null): RunTelemetry {
+function telemetryFor(record: WorkloadRecord, run: CertifiedRun, priorRuns: readonly RunView[], cohortPrior: MeasuredPrior | null, gate?: ReferenceGate): RunTelemetry {
   const family = FAMILIES[record.workload.family];
   const cohort = record.workload.cohort_key;
   if (!run.ok) {
@@ -146,7 +200,8 @@ function telemetryFor(record: WorkloadRecord, run: CertifiedRun, priorRuns: read
   // Baseline: the first verified run of this same workload (identical input), when one exists.
   const baseline = priorRuns.find((r) => r.verified && r.telemetry !== null && typeof r.telemetry.latency.execution_ms === "number");
   const baselineMs = baseline?.telemetry?.latency.execution_ms ?? null;
-  const usePrior = run.certificatePassed ? cohortPrior : null;
+  const verified = run.certificatePassed && (gate ? gate.passed : true);
+  const usePrior = verified ? cohortPrior : null;
   return {
     latency: {
       status: "measured", execution_ms: x.execution_ms,
@@ -157,12 +212,13 @@ function telemetryFor(record: WorkloadRecord, run: CertifiedRun, priorRuns: read
     },
     cost: { status: "measured", cost_per_workload: null, currency: null, metered_cpu_ms: x.metered_cpu_ms, rate_basis: null, note: COST_NOTE },
     accuracy: {
-      status: run.certificatePassed ? "verified" : "certificate_failed", input_committed: true, input_match: true,
+      status: !run.certificatePassed ? "certificate_failed" : verified ? "verified" : "reference_mismatch", input_committed: true, input_match: true,
       output_sha256: x.output_sha256, certificate_passed: run.certificatePassed, certificate_seed: run.certificateSeed,
-      verified: run.certificatePassed, certificate_note: family.certificateNote,
+      verified, certificate_note: family.certificateNote,
+      ...(gate ? { reference_gate: gate } : {}),
     },
     learning: {
-      status: !run.certificatePassed ? "not_measured" : usePrior ? "measured_vs_prior_run" : "first_measured_run_in_cohort",
+      status: !verified ? "not_measured" : usePrior ? "measured_vs_prior_run" : "first_measured_run_in_cohort",
       cohort_key: cohort,
       prior_workload_id: usePrior ? usePrior.workloadId : null,
       prior_run_index: usePrior ? usePrior.runIndex : null,
@@ -213,9 +269,45 @@ async function verifiedEvents(stored: StoredWorkload, events: WorkloadEventStore
   return list;
 }
 
+/** TEST ONLY: replaces the computation of a chosen arm (e.g. a deliberately wrong arm). The HTTP route never passes it. */
+export type TestArmCompute = (armId: string) => ((input: WorkloadInput) => Int32Array) | undefined;
+
+const specOf = (record: WorkloadRecord): WorkloadSpec => record.workload.distribution
+  ? { family: record.workload.family, size: record.workload.size, seed: record.workload.seed, distribution: record.workload.distribution }
+  : { family: record.workload.family, size: record.workload.size, seed: record.workload.seed };
+
+type TenantEvidence = { readonly records: ReadonlyMap<string, StoredWorkload>; readonly events: readonly StoredEvent[] };
+
+/** Arm stats for this record's arm cohort from the tenant's own records and chain-verified events. */
+function armEvidenceFor(record: WorkloadRecord, tenant: TenantEvidence, extra: readonly StoredEvent[] = []) {
+  const cohortOf = cohortMapOf([...tenant.records.values()].map((w) => w.record));
+  cohortOf.set(record.workload_id, armCohortKeyOf(record.workload));
+  const tenantEvents = [...tenant.events, ...extra];
+  const key = armCohortKeyOf(record.workload);
+  const samples = armSamples(tenantEvents, cohortOf, key);
+  return { key, samples, stats: armStats(record.workload.family, samples) };
+}
+
+/**
+ * The tenant's own records and events (this tenant's stores only). Each workload's events are chain-verified against
+ * its stored record before they count as evidence (fails closed).
+ */
+async function tenantEvidence(store: WorkloadStore, events: WorkloadEventStore): Promise<TenantEvidence> {
+  const [records, all] = await Promise.all([store.list(), events.listTenant()]);
+  const byId = new Map(records.map((w) => [w.record.workload_id, w] as const));
+  const byWorkload = new Map<string, StoredEvent[]>();
+  for (const e of all) byWorkload.set(e.event.workload_id, [...(byWorkload.get(e.event.workload_id) ?? []), e]);
+  for (const [workloadId, list] of byWorkload) {
+    const stored = byId.get(workloadId);
+    if (!stored) throw new EventChainError("events without a workload record");
+    verifyChain([...list].sort((x, y) => x.event.event_seq - y.event.event_seq), stored.record.tenant_id, workloadId, stored.record_sha256);
+  }
+  return { records: byId, events: all };
+}
+
 /** POST execute. Tenant already authenticated; another tenant's id is indistinguishable from an unknown id (404). */
 export async function executeWorkload(
-  id: unknown, store: WorkloadStore, events: WorkloadEventStore, now: () => Date = () => new Date(),
+  id: unknown, store: WorkloadStore, events: WorkloadEventStore, now: () => Date = () => new Date(), testCompute?: TestArmCompute,
 ): Promise<WorkloadOutcome<WorkloadExecuteBody>> {
   if (typeof id !== "string" || !WORKLOAD_ID_PATTERN.test(id)) return workloadError(400, "INVALID_ID", "workload_id must match " + WORKLOAD_ID_PATTERN.source);
   try {
@@ -227,19 +319,26 @@ export async function executeWorkload(
     if (priorRuns.length >= EXECUTION_LIMITS.maxRunsPerWorkload) {
       return workloadError(409, "RUN_LIMIT_REACHED", "This workload already has " + EXECUTION_LIMITS.maxRunsPerWorkload + " runs", { workload_id: id });
     }
-    const tenantEvents = await events.listTenant();
+    const tenant = await tenantEvidence(store, events);
+    const tenantEvents = tenant.events;
     const runIndex = priorRuns.length + 1;
-    const spec: WorkloadSpec = record.workload.distribution
-      ? { family: record.workload.family, size: record.workload.size, seed: record.workload.seed, distribution: record.workload.distribution }
-      : { family: record.workload.family, size: record.workload.size, seed: record.workload.seed };
+    const spec = specOf(record);
     const selectedAt = now().toISOString();
-    const selection = cpuSelection(spec);
-    const run = runCertified(spec, record.evidence, runIndex);
+    const evidence = armEvidenceFor(record, tenant);
+    const choice = chooseArm(spec.family, evidence.stats);
+    const policy = armSelectionRecord(spec.family, evidence.key, evidence.stats, choice, evidence.samples.length);
+    const selection = cpuSelection(spec, policy);
+    const run = runCertified(spec, record.evidence, runIndex, testCompute?.(choice.arm), choice.arm);
+    const gate = run.ok ? referenceGate(spec, run, priorRuns) : undefined;
     const doneAt = now().toISOString();
-    const telemetry = telemetryFor(record, run, priorRuns, priorVerifiedInCohort(tenantEvents, record.workload.cohort_key));
-    const outcome: OutcomePayload = run.ok
-      ? { verified: run.certificatePassed, executed: true, failure_code: run.certificatePassed ? null : "CERTIFICATE_FAILED", failure_detail: run.certificatePassed ? null : "family correctness certificate rejected the output", telemetry }
-      : { verified: false, executed: false, failure_code: "INTEGRITY_FAILED", failure_detail: run.detail, telemetry };
+    const telemetry = telemetryFor(record, run, priorRuns, priorVerifiedInCohort(tenantEvents, record.workload.cohort_key), gate);
+    const outcome: OutcomePayload = !run.ok
+      ? { verified: false, executed: false, failure_code: "INTEGRITY_FAILED", failure_detail: run.detail, telemetry }
+      : !run.certificatePassed
+        ? { verified: false, executed: true, failure_code: "CERTIFICATE_FAILED", failure_detail: "family correctness certificate rejected the output of arm " + run.execution.arm + "; arm excluded from arm cohort " + evidence.key, telemetry }
+        : gate && !gate.passed
+          ? { verified: false, executed: true, failure_code: "REFERENCE_MISMATCH", failure_detail: "output of arm " + run.execution.arm + " does not equal the reference arm output (" + gate.reference_source + "); arm excluded from arm cohort " + evidence.key, telemetry }
+          : { verified: true, executed: true, failure_code: null, failure_detail: null, telemetry };
 
     const base = { contract_version: WORKLOAD_CONTRACT_VERSION, kind: "workload-event" as const, tenant_id: record.tenant_id, workload_id: id, record_sha256: stored.record_sha256, cohort_key: record.workload.cohort_key, run_index: runIndex };
     const drafts: DistributiveOmit<WorkloadEvent, "event_seq" | "prev_event_sha256">[] = [{ ...base, at: selectedAt, state: "SELECTED", selection }];
@@ -261,7 +360,8 @@ export async function executeWorkload(
         workload_id: id, problems: [run.detail],
       });
     }
-    const view = executionView(all);
+    const after = armEvidenceFor(record, tenant, appended);
+    const view = executionView(all, armComparison(spec.family, after.key, after.stats));
     const runs = runsOf(all);
     return frozenCopy({
       status: 201,
@@ -276,14 +376,19 @@ export async function executeWorkload(
  * served and execution says so explicitly; a broken chain fails closed (422).
  */
 export async function attachExecution(
-  outcome: WorkloadOutcome<WorkloadSuccessBody>, events: WorkloadEventStore | ExecutionUnavailable,
+  outcome: WorkloadOutcome<WorkloadSuccessBody>, events: WorkloadEventStore | ExecutionUnavailable, store?: WorkloadStore,
 ): Promise<WorkloadOutcome<WorkloadWithExecutionBody>> {
   if (outcome.status !== 200 || !outcome.body.ok) return outcome as WorkloadOutcome<never>;
   const body = outcome.body;
   if ("available" in events) return frozenCopy({ status: 200, body: { ...body, execution: events } });
   try {
     const list = await verifiedEvents({ record: body.workload, record_sha256: body.record_sha256 }, events);
-    return frozenCopy({ status: 200, body: { ...body, execution: executionView(list) } });
+    let comparison: ArmComparison | undefined;
+    if (store) {
+      const ev = armEvidenceFor(body.workload, await tenantEvidence(store, events));
+      comparison = armComparison(body.workload.workload.family, ev.key, ev.stats);
+    }
+    return frozenCopy({ status: 200, body: { ...body, execution: executionView(list, comparison) } });
   } catch (error) {
     if (error instanceof WorkloadIntegrityError || error instanceof EventChainError) return eventFailure(error);
     return frozenCopy({ status: 200, body: { ...body, execution: { available: false as const, code: "STORE_UNAVAILABLE" as const, reason: "Workload event storage is unavailable; the submitted record is shown without execution history" } } });
