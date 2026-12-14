@@ -5,7 +5,6 @@ import { saveRun, type PersistedRun } from "@/lib/run-store";
 import { SelfFromApproved } from "@/lib/approved-experience";
 import { compareColdReuse } from "@/lib/causal-proof";
 import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
-import { MeasuredExecutionEvidenceSummary } from "@/components/customer-execution/MeasuredExecutionEvidence";
 
 const CLIENT = "client_acceptance";
 const WF = "safety_v1";
@@ -107,7 +106,6 @@ export default function AcceptancePage() {
         ))}
       </ul>
       <VirtualSiliconEvidenceEntry />
-      <MeasuredExecutionEvidenceSummary />
     </main>
   );
 }

@@ -39,7 +39,7 @@ const PHASE31_FILES = ["docs/customer-execution-v1-phase3-1.md", "scripts/check-
 /** Later phases (file-scope allowlist only; not scanned here, each later check scans its own files). */
 const LATER_PHASE_FILES = [
   // Phase 4 (measured evidence on the proof and acceptance pages)
-  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx",
+  "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/layout.tsx",
   "scripts/customer-execution-v1-phase4-responses.json", "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts",
 ];
 const PHASE31_EDITED = [

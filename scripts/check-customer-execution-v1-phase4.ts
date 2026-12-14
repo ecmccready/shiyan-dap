@@ -31,8 +31,9 @@ const PANEL = "src/components/customer-execution/MeasuredExecutionEvidence.tsx";
 const VIEW = "src/lib/customer-execution/evidence-view.ts";
 const PROOF = "src/app/workbench/proof/page.tsx";
 const ACCEPT = "src/app/workbench/acceptance/page.tsx";
+const ACCEPT_LAYOUT = "src/app/workbench/acceptance/layout.tsx";
 const SAMPLES = "scripts/customer-execution-v1-phase4-responses.json";
-const PHASE4_FILES = [VIEW, PANEL, PROOF, ACCEPT, SAMPLES, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"];
+const PHASE4_FILES = [VIEW, PANEL, PROOF, ACCEPT_LAYOUT, SAMPLES, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"];
 const PHASE4_EDITED = ["scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts", "scripts/check-customer-execution-v1-phase3-1.ts"];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
@@ -120,7 +121,7 @@ async function main() {
   check("K9", "error messages cover 401, 404, 503 and network", errorMessage(401).startsWith("401") && errorMessage(404).startsWith("404") && errorMessage(503).startsWith("503") && errorMessage("network").startsWith("Network error"));
 
   // P — existing journey pages: additive only, original sections intact, panels mounted
-  for (const [page, mount] of [[PROOF, "<MeasuredExecutionEvidencePanel />"], [ACCEPT, "<MeasuredExecutionEvidenceSummary />"]] as const) {
+  for (const [page, mount] of [[PROOF, "<MeasuredExecutionEvidencePanel />"]] as const) {
     const before = git("show", "origin/main:" + page).split("\n");
     const after = readFileSync(join(root, page), "utf8").split("\n");
     let j = 0;
@@ -129,9 +130,10 @@ async function main() {
     check("P1", page + ": every original line still present in the original order (nothing removed or reordered)", j === before.length, j + "/" + before.length);
     check("P2", page + ": only the import and the panel mount lines are added", added.length > 0 && added.every((l) => l === mount || l.startsWith("import { MeasuredExecutionEvidence")), added.join(" | "));
   }
-  const proof = readFileSync(join(root, PROOF), "utf8"), accept = readFileSync(join(root, ACCEPT), "utf8");
+  const proof = readFileSync(join(root, PROOF), "utf8"), accept = readFileSync(join(root, ACCEPT), "utf8"), acceptLayout = readFileSync(join(root, ACCEPT_LAYOUT), "utf8");
+  check("P2a", ACCEPT + ": byte-identical to origin/main (the existing evidence-entry gates keep holding); the summary is mounted by the route layout", git("diff", "--name-only", "origin/main", "--", ACCEPT).trim() === "");
   check("P3", "proof page keeps its sections (proof pack, export, flywheel, platform contract, telemetry, drift review, auto proof, stream harness)", ["High-entropy proof pack", "Export proof pack", "Founder Reference Flywheel (Live)", "Platform contract", "Live telemetry", "Drift review", "Automated proof", "Live middleware", "Auto proof", "Stream harness", "/workbench/flywheel"].every((s) => proof.includes(s)));
-  check("P4", "acceptance page keeps its sections (seven-step contract, Run acceptance, the existing evidence entry) and the summary is mounted after them", ["Acceptance: Self() uses approved experience", "Seven-step contract", "Run acceptance", "<VirtualSiliconEvidenceEntry />"].every((s) => accept.includes(s)) && accept.indexOf("<MeasuredExecutionEvidenceSummary />") > accept.indexOf("<VirtualSiliconEvidenceEntry />"));
+  check("P4", "acceptance page keeps its sections (seven-step contract, Run acceptance, the existing evidence entry) and the summary is mounted after them", ["Acceptance: Self() uses approved experience", "Seven-step contract", "Run acceptance", "<VirtualSiliconEvidenceEntry />"].every((s) => accept.includes(s)) && acceptLayout.indexOf("<MeasuredExecutionEvidenceSummary />") > acceptLayout.indexOf("{children}") && acceptLayout.indexOf("{children}") > 0 && /^export default function AcceptanceLayout/m.test(acceptLayout) && (acceptLayout.match(/^export /gm) ?? []).length === 1);
   check("P5", "proof panel mounted in the loaded, loading and error states; after every existing section when loaded", (proof.match(/<MeasuredExecutionEvidencePanel \/>/g) ?? []).length === 3 && proof.lastIndexOf("<MeasuredExecutionEvidencePanel />") > proof.indexOf("Stream harness"));
   check("P6", "pipeline links back into the journey (Commercial Entry, Workspace A, Workbench B, Proof, Acceptance, Paid conversion, back to Workspace A)", JSON.stringify(PIPELINE_LINKS.map((p) => p.href)) === JSON.stringify(["/", "/workspace", "/workbench", "/workbench/proof", "/workbench/acceptance", "/workbench/convert", "/workspace"]) && panel.includes("<PipelineLinks") && panel.includes("href=\"/workbench/convert\"") && panel.includes("proofPanelHref("));
   check("P7", "boundary strip text and measured label", JSON.stringify(BOUNDARY_LINES) === JSON.stringify(["CPU is the sole live customer execution substrate.", "4D-SCP STUB_ONLY (shadow advisory only, not used in these runs).", "Physical board: \"needs real board\".", "Acquisition gate: LOCKED (0 of 5)."]) && MEASURED_LABEL === "Measured on server CPU (Vercel serverless)" && panel.includes("<BoundaryStrip"));
@@ -141,7 +143,7 @@ async function main() {
   // S — static scope rules
   const banned: [RegExp, string][] = [[/\bLayer\b/, "Layer"], [/diagnos/i, "diagnos*"], [/:\s*any\b|<any>|\bas any\b/, "any"], [/\b(GPU|FPGA|ASIC)\b/, "GPU/FPGA/ASIC"], [/silicon/i, "silicon"]];
   const boundaryLine = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
-  for (const f of [VIEW, PANEL, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"]) {
+  for (const f of [VIEW, PANEL, ACCEPT_LAYOUT, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"]) {
     let text = "";
     try { text = readFileSync(join(root, f), "utf8"); } catch { check("S1", f + " exists", false); continue; }
     let scan = (f.startsWith("scripts/") ? text.replace(/const banned[^\n]*\n/, "") : text).split("VirtualSiliconEvidenceEntry").join("ExistingEntry");

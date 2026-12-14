@@ -11,9 +11,9 @@ The pipeline stays primary. The new panels are added evidence only. No existing 
 | Page | Component | Placement |
 | --- | --- | --- |
 | /workbench/proof (Proof step) | `MeasuredExecutionEvidencePanel` (section id `measured-execution-evidence`) | Appended after the last existing block in each of the page's three render states (error, loading, loaded), so the panel stays usable even if `/api/metamorphic` fails. |
-| /workbench/acceptance (Acceptance step) | `MeasuredExecutionEvidenceSummary` | Appended after the existing `VirtualSiliconEvidenceEntry` block at the end of the page. It links to the full panel on the proof step and then names the next step: Paid conversion (a human decision), then back to Workspace A. |
+| /workbench/acceptance (Acceptance step) | `MeasuredExecutionEvidenceSummary` | Mounted by a new route layout, `src/app/workbench/acceptance/layout.tsx`, which renders the unchanged page and then the summary. The summary therefore appears after the existing `VirtualSiliconEvidenceEntry` block at the end of the page, while `page.tsx` stays byte-identical, as the existing evidence-entry checks require. It links to the full panel on the proof step and then names the next step: Paid conversion (a human decision), then back to Workspace A. |
 
-Page edits are additive only: proof +4 lines (1 import, 3 mounts) and acceptance +2 lines (1 import, 1 mount). The check script compares every original line, in order, against `origin/main`.
+Page edits are additive only. The proof page gains +4 lines (1 import, 3 mounts), and the check script compares every original line, in order, against `origin/main`. The acceptance page is byte-identical to `origin/main`.
 
 ## Security model for the tenant key
 
