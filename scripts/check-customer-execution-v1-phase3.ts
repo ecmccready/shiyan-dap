@@ -36,7 +36,9 @@ const keyHash = (k: string) => createHash("sha256").update(k).digest("hex");
 const keyEnv = JSON.stringify({ acme: keyHash(KEYS.acme), globex: keyHash(KEYS.globex) });
 const MM64_SEED7_OUTPUT = "92f4c50fcf2866df3e3562bf4a86ce9c29fc0aeea99243bc34b84f49b9cb15a6";
 
-const PHASE3_FILES = ["src/lib/customer-execution/arm-selection.ts", "docs/customer-execution-v1-phase3.md", "scripts/check-customer-execution-v1-phase3.ts"];
+const PHASE3_FILES = ["src/lib/customer-execution/arm-selection.ts", "docs/customer-execution-v1-phase3.md", "scripts/check-customer-execution-v1-phase3.ts",
+  // Phase 3.1 (statistically sound arm selection)
+  "docs/customer-execution-v1-phase3-1.md", "scripts/check-customer-execution-v1-phase3-1.ts"];
 const PHASE3_EDITED = [
   "src/lib/customer-execution/events.ts", "src/lib/customer-execution/execute.ts", "src/lib/customer-execution/http.ts",
   "src/lib/customer-execution/index.ts", "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts",
@@ -52,12 +54,19 @@ const PROTECTED = [
 const submitBody = (requestId: string, workload: Json) =>
   JSON.stringify({ contract_version: WORKLOAD_CONTRACT_VERSION, client_request_id: requestId, workload, label: null });
 
-/** Independent re-statement of the documented policy, applied to the stats recorded in the SELECTED event. */
-function expectedChoice(candidates: Json[], reference: string): { mode: string; arm: string } {
+/**
+ * Independent re-statement of the documented policy, applied to the stats recorded in the SELECTED event.
+ * Phase 3.1: events recorded under aethel.arm-select/2 are re-checked against /2 (min_samples / scheduled resample).
+ */
+function expectedChoice(candidates: Json[], reference: string, policy: Json = {}): { mode: string; arm: string } {
   const eligible = candidates.filter((c) => c.eligible === true);
   if (!eligible.length) return { mode: "reference-fallback", arm: reference };
   const unexplored = eligible.find((c) => c.verified_samples === 0);
   if (unexplored) return { mode: "explore", arm: String(unexplored.arm) };
+  if (policy.policy === "aethel.arm-select/2") {
+    const few = eligible.reduce((a, c) => (Number(c.verified_samples) < Number(a.verified_samples) ? c : a), eligible[0]);
+    if (eligible.some((c) => Number(c.verified_samples) < 3) || Number(policy.cohort_run_number) % 5 === 0) return { mode: "resample", arm: String(few.arm) };
+  }
   let best = eligible[0];
   for (const c of eligible) if (Number(c.median_execution_ms) < Number(best.median_execution_ms)) best = c;
   return { mode: "exploit", arm: String(best.arm) };
@@ -87,6 +96,8 @@ async function main() {
       return { status: res.status, json: obj(await res.json()) };
     };
     const policyOf = (run: Json) => obj(obj(run.selection).arm_policy);
+    // Phase 3.1: after exploration, /1 exploits; /2 first resamples (min_samples) until every eligible arm has 3 verified samples.
+    const postExplore = (p: Json) => (p.policy === "aethel.arm-select/2" ? p.mode === "resample" : p.mode === "exploit");
     const mmArms = selectableArms("int-matmul").map((a) => a.id);
 
     // E — explore sequence then exploit, int-matmul size 64 seed 7 (the live production spec)
@@ -98,13 +109,13 @@ async function main() {
     const armsRun = runs.map((r) => String(obj(r.execution).arm));
     const modes = runs.map((r) => String(policyOf(r).mode));
     check("E1", "runs 1-4 explore every selectable arm once in registry order, reference first", JSON.stringify(armsRun.slice(0, 4)) === JSON.stringify(mmArms) && modes.slice(0, 4).every((m) => m === "explore"), armsRun.join(","));
-    check("E2", "runs 5-6 exploit (every eligible arm has a verified sample)", modes[4] === "exploit" && modes[5] === "exploit", modes.join(","));
+    check("E2", "runs 5-6 exploit (every eligible arm has a verified sample)", postExplore(policyOf(runs[4])) && postExplore(policyOf(runs[5])), modes.join(","));
     check("E3", "every run is VERIFIED with output_sha256 = 92f4c50f… (identical to the reference output)", runs.every((r) => r.state === "VERIFIED" && obj(r.execution).output_sha256 === MM64_SEED7_OUTPUT));
     check("E4", "run 1 reason says no evidence: reference", String(policyOf(runs[0]).reason).startsWith("no evidence: reference"), String(policyOf(runs[0]).reason).slice(0, 60));
     let deterministic = true;
     for (const r of runs) {
       const p = policyOf(r);
-      const want = expectedChoice(arr(p.candidates), FAMILIES["int-matmul"].baselineArm);
+      const want = expectedChoice(arr(p.candidates), FAMILIES["int-matmul"].baselineArm, p);
       if (want.mode !== p.mode || want.arm !== p.chosen_arm || p.chosen_arm !== obj(r.execution).arm || obj(r.selection).arm !== p.chosen_arm) deterministic = false;
     }
     check("E5", "every recorded choice equals the policy re-applied to the recorded per-arm stats (deterministic, cites measured samples)", deterministic);
@@ -125,7 +136,7 @@ async function main() {
     const g2 = gate(r2);
     const ref2 = sha256Typed(FAMILIES["int-matmul"].arms[0].run(FAMILIES["int-matmul"].generate({ family: "int-matmul", size: 64, seed: 8 })));
     const okSource = obj(r2.execution).arm === FAMILIES["int-matmul"].baselineArm ? g2.reference_source === "self-reference-arm" : g2.reference_source === "recomputed-reference-arm" && num(g2.reference_check_ms);
-    check("G4", "same arm cohort, new seed: exploit from the cohort's evidence; reference recomputed (timed separately) when no stored reference exists", policyOf(r2).mode === "exploit" && okSource && g2.reference_output_sha256 === ref2 && r2.state === "VERIFIED", String(obj(r2.execution).arm) + " " + String(g2.reference_source));
+    check("G4", "same arm cohort, new seed: exploit from the cohort's evidence; reference recomputed (timed separately) when no stored reference exists", postExplore(policyOf(r2)) && okSource && g2.reference_output_sha256 === ref2 && r2.state === "VERIFIED", String(obj(r2.execution).arm) + " " + String(g2.reference_source));
 
     // X — wrong-output arm injected TEST ONLY: gated, FAILED, excluded for good
     const storeA = new FileWorkloadStore("acme", process.env), eventsA = new FileWorkloadEventStore("acme", process.env);
@@ -139,7 +150,7 @@ async function main() {
     check("X2", "gate fields on the failed run: output does not match the reference", gate(xr2).passed === false && gate(xr2).output_matches_reference === false);
     const later: Json[] = [];
     for (let i = 0; i < 5; i++) later.push(obj(obj((await executeWorkload(id3, storeA, eventsA, undefined, wrong)).body).run));
-    check("X3", "mm-ikj is never chosen again in that arm cohort; later runs explore the rest, then exploit", later.every((r) => obj(r.execution).arm !== "mm-ikj" && r.state === "VERIFIED") && String(policyOf(later[2]).mode) === "exploit", later.map((r) => String(obj(r.execution).arm)).join(","));
+    check("X3", "mm-ikj is never chosen again in that arm cohort; later runs explore the rest, then exploit", later.every((r) => obj(r.execution).arm !== "mm-ikj" && r.state === "VERIFIED") && postExplore(policyOf(later[2])), later.map((r) => String(obj(r.execution).arm)).join(","));
     const exc = arr(policyOf(later[0]).candidates).find((c) => c.arm === "mm-ikj");
     check("X4", "recorded candidates show mm-ikj excluded with the recorded failure", exc !== undefined && exc.eligible === false && String(exc.excluded_reason).includes("excluded permanently"));
     check("X5", "the exclusion is per arm cohort: size 64 still has mm-ikj eligible", arr(obj((await get(KEYS.acme, id1)).json.execution).arm_comparison ? obj(obj((await get(KEYS.acme, id1)).json.execution).arm_comparison).arms : []).find((c) => c.arm === "mm-ikj")?.eligible === true);
@@ -190,7 +201,7 @@ async function main() {
       const rs: Json[] = [];
       for (let i = 0; i <= arms.length; i++) rs.push(obj((await execute(KEYS.globex, id)).json.run));
       const outs = new Set(rs.map((r) => String(obj(r.execution).output_sha256)));
-      check("F-" + fam, fam + ": explores " + arms.join(",") + " then exploits; all VERIFIED, one output hash", JSON.stringify(rs.slice(0, arms.length).map((r) => obj(r.execution).arm)) === JSON.stringify(arms) && policyOf(rs[arms.length]).mode === "exploit" && rs.every((r) => r.state === "VERIFIED") && outs.size === 1, rs.map((r) => String(obj(r.execution).arm)).join(","));
+      check("F-" + fam, fam + ": explores " + arms.join(",") + " then exploits; all VERIFIED, one output hash", JSON.stringify(rs.slice(0, arms.length).map((r) => obj(r.execution).arm)) === JSON.stringify(arms) && postExplore(policyOf(rs[arms.length])) && rs.every((r) => r.state === "VERIFIED") && outs.size === 1, rs.map((r) => String(obj(r.execution).arm)).join(","));
     }
 
     // I — tenant isolation: globex starts its own int-matmul|n=64 cohort from the reference arm

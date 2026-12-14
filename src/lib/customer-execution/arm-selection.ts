@@ -19,6 +19,17 @@
  *   3. exploit: otherwise choose the eligible arm with the lowest median measured execution_ms over its VERIFIED samples;
  *      a tie goes to registry order.
  *   4. reference-fallback: if no arm is eligible, the reference arm runs so the output stays checkable.
+ *
+ * Phase 3.1 — policy aethel.arm-select/2 (chooseArmV2; new SELECTED events record it, /1 events stay valid evidence):
+ *   cohort_run_number = completed executed runs in the arm cohort (verified + gate-failed, any policy version) + 1.
+ *   1. reference-fallback when no arm is eligible.
+ *   2. explore: first eligible arm with 0 verified samples (registry order).
+ *   3. resample (trigger min_samples): while any eligible arm has < MIN_SAMPLES verified samples, the eligible arm with the
+ *      fewest verified samples (tie -> registry order). best_arm is "provisional" during this phase.
+ *   4. resample (trigger scheduled): once settled, when cohort_run_number % RESAMPLE_EVERY === 0, the eligible arm with the
+ *      fewest verified samples (tie -> registry order).
+ *   5. exploit: lowest median execution_ms among eligible arms (tie -> registry order); best_arm is "settled".
+ * Excluded and unsafe arms are never resampled (they are not eligible).
  */
 import { FAMILIES, type FamilyId } from "../aethel-v1/workloads";
 import type { WorkloadSpec } from "./contract";
@@ -30,9 +41,19 @@ export const ARM_COHORT_SCOPE = "same tenant, same family, exact same size (int-
 export const ARM_MEASUREMENT_NOTE: string =
   "Server CPU measurements only (Vercel serverless node runtime in production, local node in tests): wall-clock execution_ms and metered process CPU ms. " +
   "Arm choice is a software implementation choice on the CPU; no hardware claim is made.";
+export const ARM_SELECTION_POLICY_V2 = "aethel.arm-select/2" as const;
+/** A winner is "settled" only when every eligible arm has at least this many verified samples. */
+export const MIN_SAMPLES = 3;
+/** Scheduled resample cadence over the arm cohort's run number (cohort-based, like selection itself). */
+export const RESAMPLE_EVERY = 5;
+export const RESAMPLE_RULE = "fewest verified samples among eligible arms; tie -> registry order" as const;
+export const SPREAD_NOTE = "min/max are the observed range of verified samples only; overlaps_best compares observed ranges and is not a significance test" as const;
 export const EXPLOIT_RULE = "lowest median execution_ms among eligible arms with >= 1 verified sample; tie -> registry order" as const;
 
-export type ArmSelectionMode = "explore" | "exploit" | "reference-fallback";
+export type ArmSelectionMode = "explore" | "exploit" | "resample" | "reference-fallback";
+export type ArmPolicyVersion = typeof ARM_SELECTION_POLICY | typeof ARM_SELECTION_POLICY_V2;
+export type ResampleTrigger = "min_samples" | "scheduled";
+export type BestArmStatus = "provisional" | "settled" | "none";
 export type GateFailureCode = "CERTIFICATE_FAILED" | "REFERENCE_MISMATCH";
 
 export type ArmStat = {
@@ -45,6 +66,12 @@ export type ArmStat = {
   readonly failed_runs: number;
   readonly median_execution_ms: number | null;
   readonly median_metered_cpu_ms: number | null;
+  /** Phase 3.1 (absent in /1 records). */
+  readonly samples_needed?: number;
+  readonly min_execution_ms?: number | null;
+  readonly max_execution_ms?: number | null;
+  readonly min_metered_cpu_ms?: number | null;
+  readonly max_metered_cpu_ms?: number | null;
 };
 
 export type ArmChoice = {
@@ -52,10 +79,13 @@ export type ArmChoice = {
   readonly arm: string;
   readonly arm_role: "reference" | "candidate";
   readonly reason: string;
+  /** Phase 3.1 only. */
+  readonly trigger?: ResampleTrigger;
+  readonly cohort_run_number?: number;
 };
 
 export type ArmSelectionRecord = {
-  readonly policy: typeof ARM_SELECTION_POLICY;
+  readonly policy: ArmPolicyVersion;
   readonly mode: ArmSelectionMode;
   readonly chosen_arm: string;
   readonly reason: string;
@@ -66,16 +96,29 @@ export type ArmSelectionRecord = {
   readonly evidence_runs: number;
   readonly candidates: readonly ArmStat[];
   readonly exploit_rule: typeof EXPLOIT_RULE;
+  /** Phase 3.1 (aethel.arm-select/2) only. */
+  readonly trigger?: ResampleTrigger;
+  readonly cohort_run_number?: number;
+  readonly min_samples?: number;
+  readonly resample_every?: number;
+  readonly resample_rule?: typeof RESAMPLE_RULE;
+  readonly best_arm_status?: BestArmStatus;
 };
 
 export type ArmComparison = {
   readonly status: "measured" | "no_verified_runs";
-  readonly policy: typeof ARM_SELECTION_POLICY;
+  readonly policy: ArmPolicyVersion;
   readonly arm_cohort_key: string;
   readonly arm_cohort_scope: typeof ARM_COHORT_SCOPE;
   readonly reference_arm: string;
-  readonly arms: readonly (ArmStat & { readonly speedup_vs_reference_median: number | null })[];
+  readonly arms: readonly (ArmStat & { readonly speedup_vs_reference_median: number | null; readonly overlaps_best?: boolean | null })[];
   readonly best_arm: string | null;
+  /** Phase 3.1: "settled" only when every eligible arm has >= MIN_SAMPLES verified samples. */
+  readonly best_arm_status?: BestArmStatus;
+  readonly min_samples?: number;
+  readonly resample_every?: number;
+  readonly cohort_runs?: number;
+  readonly spread_note?: typeof SPREAD_NOTE;
   readonly best_arm_basis: typeof EXPLOIT_RULE;
   readonly next_selection: ArmChoice;
   readonly substrate: "cpu";
@@ -150,6 +193,11 @@ export function armStats(family: FamilyId, samples: readonly ArmSample[]): ArmSt
       failed_runs: failures.length,
       median_execution_ms: median(ok.map((s) => s.executionMs as number)),
       median_metered_cpu_ms: median(ok.map((s) => s.cpuMs as number)),
+      samples_needed: Math.max(0, MIN_SAMPLES - ok.length),
+      min_execution_ms: ok.length ? Math.min(...ok.map((s) => s.executionMs as number)) : null,
+      max_execution_ms: ok.length ? Math.max(...ok.map((s) => s.executionMs as number)) : null,
+      min_metered_cpu_ms: ok.length ? Math.min(...ok.map((s) => s.cpuMs as number)) : null,
+      max_metered_cpu_ms: ok.length ? Math.max(...ok.map((s) => s.cpuMs as number)) : null,
     };
   });
 }
@@ -195,21 +243,103 @@ export function armSelectionRecord(family: FamilyId, armCohortKey: string, stats
   });
 }
 
-/** Per-arm comparison for the execution view: measured medians, best arm and speedup vs the reference median. */
+/** Completed executed runs of the arm cohort (verified + gate-failed), from the derived stats. */
+export const cohortRunsOf = (stats: readonly ArmStat[]): number => stats.reduce((n, s) => n + s.verified_samples + s.failed_runs, 0);
+
+/** "settled" iff there is an eligible arm and every eligible arm has >= MIN_SAMPLES verified samples. */
+export function bestArmStatusOf(stats: readonly ArmStat[]): BestArmStatus {
+  const eligible = stats.filter((s) => s.eligible);
+  if (!eligible.some((s) => s.verified_samples > 0)) return "none";
+  return eligible.every((s) => s.verified_samples >= MIN_SAMPLES) ? "settled" : "provisional";
+}
+
+const describeV2 = (s: ArmStat) =>
+  s.arm + " (" + s.verified_samples + " verified, median " + (s.median_execution_ms ?? "n/a") + " ms [" + (s.min_execution_ms ?? "n/a") + ".." + (s.max_execution_ms ?? "n/a") + "] / " + (s.median_metered_cpu_ms ?? "n/a") + " cpu-ms)";
+
+function fewest(eligible: readonly ArmStat[]): ArmStat {
+  let pick = eligible[0];
+  for (const s of eligible) if (s.verified_samples < pick.verified_samples) pick = s;
+  return pick;
+}
+
+/** Policy aethel.arm-select/2. Pure and deterministic; cohortRunNumber defaults to completed cohort runs + 1. */
+export function chooseArmV2(family: FamilyId, stats: readonly ArmStat[], cohortRunNumber: number = cohortRunsOf(stats) + 1): ArmChoice {
+  const ref = FAMILIES[family].baselineArm;
+  const role = (arm: string) => (arm === ref ? "reference" as const : "candidate" as const);
+  const eligible = stats.filter((s) => s.eligible);
+  const n = cohortRunNumber;
+  if (!eligible.length) {
+    return { mode: "reference-fallback", arm: ref, arm_role: "reference", cohort_run_number: n, reason: "no eligible arm: every selectable arm has a recorded gate failure in this arm cohort; the reference arm runs so the output stays checkable" };
+  }
+  const measured = eligible.filter((s) => s.verified_samples > 0);
+  const unexplored = eligible.find((s) => s.verified_samples === 0);
+  if (unexplored) {
+    return {
+      mode: "explore", arm: unexplored.arm, arm_role: role(unexplored.arm), cohort_run_number: n,
+      reason: measured.length === 0
+        ? "no evidence: reference. No verified run in this arm cohort yet; explore starts with the first eligible arm in registry order (" + unexplored.arm + ")"
+        : "explore: " + unexplored.arm + " has no verified sample yet (first unexplored eligible arm in registry order); measured so far: " + measured.map(describeV2).join("; "),
+    };
+  }
+  if (eligible.some((s) => s.verified_samples < MIN_SAMPLES)) {
+    const pick = fewest(eligible);
+    return {
+      mode: "resample", trigger: "min_samples", arm: pick.arm, arm_role: role(pick.arm), cohort_run_number: n,
+      reason: "resample (min_samples): best arm is provisional until every eligible arm has " + MIN_SAMPLES + " verified samples; " + pick.arm + " has the fewest (" + RESAMPLE_RULE + "); " + eligible.map(describeV2).join("; "),
+    };
+  }
+  if (n % RESAMPLE_EVERY === 0) {
+    const pick = fewest(eligible);
+    return {
+      mode: "resample", trigger: "scheduled", arm: pick.arm, arm_role: role(pick.arm), cohort_run_number: n,
+      reason: "resample (scheduled): cohort run " + n + " is a multiple of " + RESAMPLE_EVERY + "; " + pick.arm + " has the fewest verified samples (" + RESAMPLE_RULE + "); " + eligible.map(describeV2).join("; "),
+    };
+  }
+  let best = eligible[0];
+  for (const s of eligible) if ((s.median_execution_ms as number) < (best.median_execution_ms as number)) best = s;
+  return {
+    mode: "exploit", arm: best.arm, arm_role: role(best.arm), cohort_run_number: n,
+    reason: "exploit (settled, every eligible arm has >= " + MIN_SAMPLES + " verified samples): " + best.arm + " has the lowest median measured execution_ms (" + EXPLOIT_RULE + "); " + eligible.map(describeV2).join("; "),
+  };
+}
+
+export function armSelectionRecordV2(family: FamilyId, armCohortKey: string, stats: readonly ArmStat[], choice: ArmChoice, evidenceRuns: number): ArmSelectionRecord {
+  return frozenCopy({
+    policy: ARM_SELECTION_POLICY_V2, mode: choice.mode, chosen_arm: choice.arm, reason: choice.reason,
+    arm_cohort_key: armCohortKey, arm_cohort_scope: ARM_COHORT_SCOPE, reference_arm: FAMILIES[family].baselineArm,
+    never_eligible: [FAMILIES[family].unsafeArm.id], evidence_runs: evidenceRuns, candidates: [...stats], exploit_rule: EXPLOIT_RULE,
+    ...(choice.trigger ? { trigger: choice.trigger } : {}),
+    cohort_run_number: choice.cohort_run_number ?? cohortRunsOf(stats) + 1,
+    min_samples: MIN_SAMPLES, resample_every: RESAMPLE_EVERY, resample_rule: RESAMPLE_RULE, best_arm_status: bestArmStatusOf(stats),
+  });
+}
+
+/**
+ * Per-arm comparison for the execution view (policy /2): measured medians, observed min/max spread, best arm with its
+ * provisional/settled status, overlaps_best, and speedup vs the reference median (only when both have samples).
+ */
 export function armComparison(family: FamilyId, armCohortKey: string, stats: readonly ArmStat[]): ArmComparison {
   const ref = stats.find((s) => s.arm === FAMILIES[family].baselineArm);
   const refMs = ref?.median_execution_ms ?? null;
   const measured = stats.filter((s) => s.eligible && s.verified_samples > 0);
   let best: ArmStat | null = null;
   for (const s of measured) if (!best || (s.median_execution_ms as number) < (best.median_execution_ms as number)) best = s;
+  const b = best;
+  const overlaps = (s: ArmStat): boolean | null => {
+    if (!b || s.verified_samples === 0 || s.min_execution_ms == null || s.max_execution_ms == null || b.min_execution_ms == null || b.max_execution_ms == null) return null;
+    return s.min_execution_ms <= b.max_execution_ms && b.min_execution_ms <= s.max_execution_ms;
+  };
   return frozenCopy({
     status: stats.some((s) => s.verified_samples > 0) ? "measured" as const : "no_verified_runs" as const,
-    policy: ARM_SELECTION_POLICY, arm_cohort_key: armCohortKey, arm_cohort_scope: ARM_COHORT_SCOPE, reference_arm: FAMILIES[family].baselineArm,
+    policy: ARM_SELECTION_POLICY_V2, arm_cohort_key: armCohortKey, arm_cohort_scope: ARM_COHORT_SCOPE, reference_arm: FAMILIES[family].baselineArm,
     arms: stats.map((s) => ({
       ...s,
       speedup_vs_reference_median: refMs !== null && s.median_execution_ms !== null && s.median_execution_ms > 0 ? Math.round((refMs / s.median_execution_ms) * 10000) / 10000 : null,
+      overlaps_best: overlaps(s),
     })),
-    best_arm: best ? best.arm : null, best_arm_basis: EXPLOIT_RULE, next_selection: chooseArm(family, stats),
+    best_arm: b ? b.arm : null, best_arm_basis: EXPLOIT_RULE, best_arm_status: bestArmStatusOf(stats),
+    min_samples: MIN_SAMPLES, resample_every: RESAMPLE_EVERY, cohort_runs: cohortRunsOf(stats), spread_note: SPREAD_NOTE,
+    next_selection: chooseArmV2(family, stats),
     substrate: "cpu" as const, substrate_routing_changed: false as const, measurement: ARM_MEASUREMENT_NOTE,
   });
 }

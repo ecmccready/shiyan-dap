@@ -19,6 +19,9 @@
  * certificate AND equal the reference arm's output for the identical input (correctness gate); otherwise the run is
  * FAILED with REFERENCE_MISMATCH (or CERTIFICATE_FAILED) and the arm is excluded from that arm cohort for good.
  * The substrate stays cpu; substrate_routing_changed is false.
+ *
+ * Phase 3.1 — new runs are selected with policy aethel.arm-select/2 (chooseArmV2: explore -> min_samples resample ->
+ * settled exploit with a scheduled resample every RESAMPLE_EVERY cohort runs). Runs recorded under /1 stay evidence.
  */
 import { EXEC_HARDWARE_STATUS } from "../aethel-exec/evidence-ref";
 import { SUBSTRATE_IDS, SUBSTRATES } from "../aethel-v1/compute-abstraction";
@@ -35,7 +38,7 @@ import { WorkloadEventConflictError, type WorkloadEventStore } from "./event-sto
 import { frozenCopy, type WorkloadRecord } from "./record";
 import { workloadError, type WorkloadOutcome, type WorkloadSuccessBody } from "./service";
 import {
-  armCohortKeyOf, armComparison, armSamples, armSelectionRecord, armStats, chooseArm, cohortMapOf,
+  armCohortKeyOf, armComparison, armSamples, armSelectionRecordV2, armStats, chooseArmV2, cohortMapOf,
   type ArmComparison, type ArmSelectionRecord,
 } from "./arm-selection";
 import { WorkloadIntegrityError, type StoredWorkload, type WorkloadStore } from "./store";
@@ -325,8 +328,8 @@ export async function executeWorkload(
     const spec = specOf(record);
     const selectedAt = now().toISOString();
     const evidence = armEvidenceFor(record, tenant);
-    const choice = chooseArm(spec.family, evidence.stats);
-    const policy = armSelectionRecord(spec.family, evidence.key, evidence.stats, choice, evidence.samples.length);
+    const choice = chooseArmV2(spec.family, evidence.stats);
+    const policy = armSelectionRecordV2(spec.family, evidence.key, evidence.stats, choice, evidence.samples.length);
     const selection = cpuSelection(spec, policy);
     const run = runCertified(spec, record.evidence, runIndex, testCompute?.(choice.arm), choice.arm);
     const gate = run.ok ? referenceGate(spec, run, priorRuns) : undefined;
