@@ -47,6 +47,8 @@ const LATER_PHASE_FILES = [
   // Phase 6 (submit and run from Workbench B)
   "src/lib/customer-execution/runner-view.ts", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx",
   "src/app/workbench/page.tsx" /* +2 lines: import and mount */, "docs/customer-execution-v1-phase6.md", "scripts/check-customer-execution-v1-phase6.ts",
+  // Phase 6.1 (keep the workload id in the address bar; hint when Run is disabled)
+  "docs/customer-execution-v1-phase6-1.md", "scripts/check-customer-execution-v1-phase6-1.ts",
   "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
 ];
 const PHASE31_EDITED = [

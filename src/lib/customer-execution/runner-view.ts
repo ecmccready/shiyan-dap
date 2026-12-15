@@ -183,3 +183,47 @@ export function stageLinks(workloadId: string): readonly { readonly label: strin
     { label: "Paid conversion: measured cost", href: "/workbench/convert?workload=" + id },
   ];
 }
+
+// ---- Phase 6.1: keep the workload id in the address bar, and explain a disabled Run button ----
+
+/** Query parameter that carries the workload id (and only the id) on /workbench. */
+export const WORKLOAD_QUERY_PARAM = "workload" as const;
+
+/**
+ * Returns the address-bar URL (path + query + hash) with `workload` set to the id when the id is valid, or with `workload`
+ * removed when it is empty or invalid. Every other query parameter and the hash are kept as they are. The result never
+ * contains anything but the workload id in that one parameter; all other pre-existing `workload` values are dropped.
+ */
+export function urlWithWorkloadId(href: string, workloadId: string): string {
+  const u = new URL(href);
+  const id = workloadId.trim();
+  const valid = WORKLOAD_ID_INPUT_PATTERN.test(id);
+  if (u.searchParams.has(WORKLOAD_QUERY_PARAM)) {
+    // Keep the parameter in its original position; collapse duplicates to this one entry.
+    const entries = [...u.searchParams.entries()].filter(([k], i, all) => k !== WORKLOAD_QUERY_PARAM || all.findIndex(([k2]) => k2 === WORKLOAD_QUERY_PARAM) === i);
+    u.search = "";
+    for (const [k, v] of entries) {
+      if (k === WORKLOAD_QUERY_PARAM) { if (valid) u.searchParams.append(k, id); }
+      else u.searchParams.append(k, v);
+    }
+  } else if (valid) u.searchParams.append(WORKLOAD_QUERY_PARAM, id);
+  return u.pathname + u.search + u.hash;
+}
+
+export const RUN_NEEDS_ID_HINT = "Enter or submit a workload id (wl- followed by 32 hex characters) to run." as const;
+export const RUN_NEEDS_KEY_HINT = "Enter your tenant API key above before running; without it the run is refused (401)." as const;
+export const RUN_ID_HINT_ID = "run-your-workload-id-hint" as const;
+export const RUN_KEY_HINT_ID = "run-your-workload-key-hint" as const;
+
+export type RunHint = { readonly kind: "needs-id" | "needs-key"; readonly id: string; readonly text: string } | null;
+
+/**
+ * Hint shown next to the Run button. When the id is not valid, Run is disabled and the id hint is shown (also while busy).
+ * When the id is valid but the key field is empty, a soft key hint is shown and Run stays enabled (the existing 401 handling
+ * and the key check before any request are unchanged). Otherwise no hint.
+ */
+export function runHintOf(idOk: boolean, keyEntered: boolean): RunHint {
+  if (!idOk) return { kind: "needs-id", id: RUN_ID_HINT_ID, text: RUN_NEEDS_ID_HINT };
+  if (!keyEntered) return { kind: "needs-key", id: RUN_KEY_HINT_ID, text: RUN_NEEDS_KEY_HINT };
+  return null;
+}

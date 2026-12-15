@@ -9,8 +9,12 @@
  * or analytics, and Clear wipes it. It is sent only as an Authorization: Bearer header to the existing same-origin endpoints
  * (POST /api/v1/workloads, POST /api/v1/workloads/{id}/execute, GET /api/v1/workloads/{id}) with cache no-store and
  * credentials omitted. Forms never submit natively. Links carry the workload id only. Buttons are disabled while a request
- * is in flight (plus a ref guard against double clicks), and one click runs at most RUNNER_MAX_RUNS_PER_CLICK runs,
- * sequentially, stopping on the first error. No payment, invoice or billing record is created.
+ * is in flight (plus a ref guard against double clicks). Phase 6.1: after a successful submit (201 or 409 duplicate) and when a
+ * valid id is typed, the address bar is updated with window.history.replaceState so it carries ?workload=<id> and a reload keeps
+ * the id; only the id is written there, never the key, with no new history entry and no Next.js navigation or refetch. When the
+ * id is cleared or invalid, `workload` is removed. While Run is disabled because the id is not valid, a visible hint next to the
+ * button says why (aria-describedby). One click runs at most RUNNER_MAX_RUNS_PER_CLICK runs, sequentially, stopping on the first
+ * error. No payment, invoice or billing record is created.
  */
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
@@ -18,7 +22,7 @@ import { COST_BOUNDARY_LINES, MEASURED_COST_LABEL, NO_RATE_CONFIGURED, costViewO
 import { NOT_RECORDED, PIPELINE_LINKS, TENANT_KEY_INPUT_PATTERN, WORKLOAD_ID_INPUT_PATTERN, errorMessage, evidenceRequest } from "@/lib/customer-execution/evidence-view";
 import {
   RUNNER_MAX_RUNS_PER_CLICK, RUNNER_PANEL_ID, buildSubmission, defaultClientRequestId, executeRequest, runSequentially, runSummaryOf,
-  runnerErrorMessage, stageLinks, submitOutcomeOf, submitRequest, type RunStep, type RunSummary, type SubmitOptions,
+  runnerErrorMessage, runHintOf, stageLinks, submitOutcomeOf, submitRequest, urlWithWorkloadId, type RunStep, type RunSummary, type SubmitOptions,
 } from "@/lib/customer-execution/runner-view";
 
 const fmt = (v: number | null, unit = "") => (v === null ? NOT_RECORDED : String(v) + unit);
@@ -54,6 +58,7 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
   const requestId = typedRequestId ?? defaultClientRequestId(family, size, seed, distribution);
   const workloadId = typedId ?? (WORKLOAD_ID_INPUT_PATTERN.test(urlId) ? urlId : "");
   const idOk = WORKLOAD_ID_INPUT_PATTERN.test(workloadId.trim());
+  const runHint = runHintOf(idOk, tenantKey.length > 0);
   const latest = runs.length ? runs[runs.length - 1] : null;
 
   async function guarded(task: () => Promise<void>) {
@@ -64,6 +69,19 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
     inFlight.current = true;
     setBusy(true);
     try { await task(); } finally { inFlight.current = false; setBusy(false); }
+  }
+
+  /** Phase 6.1: mirror the current workload id into the address bar (id only; replaceState, so no history entry or navigation). */
+  function syncUrlWorkload(id: string) {
+    const next = urlWithWorkloadId(window.location.href, id);
+    const current = window.location.pathname + window.location.search + window.location.hash;
+    if (next !== current) window.history.replaceState(window.history.state, "", next);
+  }
+
+  /** Typing an id: it becomes the shown id (overriding ?workload=), and the address bar follows it. */
+  function changeWorkloadId(value: string) {
+    setTypedId(value);
+    syncUrlWorkload(value);
   }
 
   async function refresh(id: string): Promise<void> {
@@ -89,6 +107,7 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
       } catch { outcome = submitOutcomeOf("network", null); }
       if (outcome.kind === "error") { setError(outcome.message); return; }
       setTypedId(outcome.workloadId);
+      syncUrlWorkload(outcome.workloadId);
       setRuns([]);
       setNotice(outcome.message);
       await refresh(outcome.workloadId);
@@ -175,7 +194,7 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
         <div className="text-xs text-zinc-400">2. Run it on the server CPU</div>
         <label className="block text-xs">
           Workload id
-          <input className={input} value={workloadId} onChange={(e) => setTypedId(e.target.value)} placeholder="wl-…" autoComplete="off" spellCheck={false} />
+          <input className={input} value={workloadId} onChange={(e) => changeWorkloadId(e.target.value)} placeholder="wl-…" autoComplete="off" spellCheck={false} />
         </label>
         <div className="flex flex-wrap items-center gap-2">
           <label className="text-xs">
@@ -184,8 +203,9 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
               {Array.from({ length: RUNNER_MAX_RUNS_PER_CLICK }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
-          <button type="button" disabled={busy || !idOk} onClick={run} className={btn}>{busy ? "Working…" : runCount === 1 ? "Run once" : "Run " + runCount + " times"}</button>
+          <button type="button" disabled={busy || !idOk} onClick={run} aria-describedby={runHint ? runHint.id : undefined} className={btn}>{busy ? "Working…" : runCount === 1 ? "Run once" : "Run " + runCount + " times"}</button>
           <button type="button" onClick={clear} disabled={busy} className="rounded border border-zinc-600 px-3 py-1 text-xs disabled:opacity-50">Clear</button>
+          {runHint ? <span id={runHint.id} data-run-hint={runHint.kind} className={runHint.kind === "needs-id" ? "text-[11px] text-amber-300" : "text-[11px] text-zinc-500"}>{runHint.text}</span> : null}
         </div>
         <p className="text-[11px] text-zinc-500">At most {RUNNER_MAX_RUNS_PER_CLICK} runs per click, one after another, stopping on the first error. The server also caps the number of runs per workload.</p>
       </div>

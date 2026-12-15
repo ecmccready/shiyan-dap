@@ -46,6 +46,11 @@ const PHASE6_EDITED = [
   PAGE, "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts",
 ];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  // Phase 6.1 (keep the workload id in the address bar; hint when Run is disabled)
+  "docs/customer-execution-v1-phase6-1.md", "scripts/check-customer-execution-v1-phase6-1.ts",
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/lib/aethel-scp-shadow/", "src/lib/aethel-scp-stub/",
@@ -207,7 +212,11 @@ async function main() {
   const view = readFileSync(join(root, VIEW), "utf8");
   check("P3", "key input: type=password, autoComplete=off, no name attribute; forms prevent native submit; Clear wipes the key",
     /type="password"/.test(panel) && !/\sname=/.test(panel) && (panel.match(/autoComplete="off"/g) ?? []).length >= 5 && panel.includes("e.preventDefault()") && /function clear\(\)\s*\{\s*setTenantKey\(""\)/.test(panel));
-  check("P4", "key held in React state only: no browser storage, cookies, console, URL writes", !/localStorage|sessionStorage|document\.cookie|console\.|history\.(push|replace)State|location\.href\s*=/.test(panel + view) && panel.includes('useState("")'));
+  // P4 narrowed by Phase 6.1: the panel may write the address bar with history.replaceState, but only to carry the workload id
+  // (urlWithWorkloadId); storage, cookies, console, pushState and location.href writes stay forbidden.
+  check("P4", "key held in React state only: no browser storage, cookies, console, pushState or location.href writes; the only address-bar write is the id-only replaceState (Phase 6.1)",
+    !/localStorage|sessionStorage|document\.cookie|console\.|history\.pushState|location\.href\s*=/.test(panel + view) && panel.includes('useState("")') &&
+    (panel.match(/history\.replaceState\(/g) ?? []).length <= 1 && ((panel.match(/history\.replaceState\(/g) ?? []).length === 0 || (panel.includes("urlWithWorkloadId(window.location.href, id)") && !/replaceState\([^)]*(tenantKey|key)/.test(panel))));
   check("P5", "requests only via the builders (submit, execute, evidence GET): exactly 3 fetch calls, no literal URL", (panel.match(/fetch\(/g) ?? []).length === 3 && panel.includes("submitRequest(") && panel.includes("executeRequest(") && panel.includes("evidenceRequest(") && !/fetch\(["'\x60]/.test(panel));
   check("P6", "no double submit or loop: ref guard + disabled while in flight; run count select capped at RUNNER_MAX_RUNS_PER_CLICK; runs via runSequentially",
     panel.includes("if (inFlight.current) return;") && (panel.match(/disabled=\{busy/g) ?? []).length >= 3 && panel.includes("length: RUNNER_MAX_RUNS_PER_CLICK }") && panel.includes("runSequentially(runCount"));
@@ -236,7 +245,7 @@ async function main() {
   check("S1b", PAGE + " added lines have no banned terms and no 4D-SCP import", !banned.some(([re]) => re.test(pageAdded)) && !/scp/i.test(pageAdded));
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (Phase 1–5 modules and pages, workbench layout, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
-  const outside = changed.filter((p) => !PHASE6_FILES.includes(p) && !PHASE6_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE6_FILES.includes(p) && !PHASE6_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S3", "only the declared Phase 6 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
 
   const failed = results.filter((x) => !x.pass);
