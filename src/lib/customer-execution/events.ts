@@ -236,7 +236,29 @@ export type ExecutionView = {
   readonly boundary: ExecutionBoundary;
   /** Phase 3: per-arm measured comparison for this workload's arm cohort (same tenant only). */
   readonly arm_comparison?: ArmComparison;
+  /** Phase 5: read-time sum of measured CPU time over this workload's VERIFIED runs (derived; stored events are unchanged). */
+  readonly measured_cpu: MeasuredCpuSummary;
 };
+
+export const MEASURED_CPU_BASIS = "sum of metered_cpu_ms over this workload's VERIFIED runs only; FAILED and incomplete runs are excluded" as const;
+export type MeasuredCpuSummary = {
+  readonly verified_runs_metered: number;
+  readonly metered_cpu_ms_total: number;
+  readonly unit: "metered_cpu_ms";
+  readonly basis: typeof MEASURED_CPU_BASIS;
+};
+
+/** Phase 5: measured CPU time of the verified runs (no rate, no estimate; the rate is applied at read time by cost.ts). */
+export function measuredCpuOf(runs: readonly RunView[]): MeasuredCpuSummary {
+  let count = 0, total = 0;
+  for (const r of runs) {
+    const ms = r.verified && r.execution ? r.execution.metered_cpu_ms : null;
+    if (typeof ms !== "number" || !Number.isFinite(ms) || ms < 0) continue;
+    count += 1;
+    total += ms;
+  }
+  return { verified_runs_metered: count, metered_cpu_ms_total: Math.round(total * 1000) / 1000, unit: "metered_cpu_ms", basis: MEASURED_CPU_BASIS };
+}
 
 export type ExecutionUnavailable = { readonly available: false; readonly code: "STORE_UNAVAILABLE" | "STORAGE_NOT_CONFIGURED"; readonly reason: string };
 
@@ -283,5 +305,6 @@ export function executionView(events: readonly StoredEvent[], armComparison?: Ar
     })),
     boundary: executionBoundary(runs.some((r) => r.executed)),
     ...(armComparison ? { arm_comparison: armComparison } : {}),
+    measured_cpu: measuredCpuOf(runs),
   });
 }
