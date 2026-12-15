@@ -42,6 +42,9 @@ const LATER_PHASE_FILES = [
   // Phase 5 (measured cost on the Paid conversion step)
   "src/lib/customer-execution/cost.ts", "src/components/customer-execution/MeasuredCostEvidence.tsx", "src/app/workbench/convert/layout.tsx",
   "docs/customer-execution-v1-phase5.md", "scripts/check-customer-execution-v1-phase5.ts",
+  // Phase 6 (submit and run from Workbench B)
+  "src/lib/customer-execution/runner-view.ts", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx",
+  "src/app/workbench/page.tsx" /* +2 lines: import and mount */, "docs/customer-execution-v1-phase6.md", "scripts/check-customer-execution-v1-phase6.ts",
   "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
 ];
 const PROTECTED = [
