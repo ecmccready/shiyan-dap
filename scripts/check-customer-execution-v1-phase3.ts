@@ -52,6 +52,9 @@ const LATER_PHASE_FILES = [
   "src/app/workbench/page.tsx" /* +2 lines: import and mount */, "docs/customer-execution-v1-phase6.md", "scripts/check-customer-execution-v1-phase6.ts",
   // Phase 6.1 (keep the workload id in the address bar; hint when Run is disabled)
   "docs/customer-execution-v1-phase6-1.md", "scripts/check-customer-execution-v1-phase6-1.ts",
+  "docs/customer-execution-v1-phase7.md", "scripts/check-customer-execution-v1-phase7.ts",
+  "src/lib/customer-execution-operator/operator-view.ts", "src/lib/customer-execution-operator/operator-read.ts", "src/app/ops/customer-execution/page.tsx",
+  "src/app/ops/customer-execution/actions.ts", "src/components/customer-execution/OperatorWorkloadsPanel.tsx",
 ];
 const PHASE3_EDITED = [
   "src/lib/customer-execution/events.ts", "src/lib/customer-execution/execute.ts", "src/lib/customer-execution/http.ts",
