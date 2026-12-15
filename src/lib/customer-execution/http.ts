@@ -8,6 +8,7 @@ import { WORKLOAD_LIMITS } from "./contract";
 import { configuredWorkloadEventStore, type WorkloadEventStore } from "./event-store";
 import type { ExecutionUnavailable } from "./events";
 import { attachExecution, executeWorkload, validateExecuteBody } from "./execute";
+import { costRateConfig } from "./cost";
 import { getWorkload, listWorkloads, submitWorkload, workloadError, type WorkloadOutcome } from "./service";
 import { configuredWorkloadStore, type WorkloadStore } from "./store";
 
@@ -67,13 +68,19 @@ function eventStoreFor(tenant: string, deps: WorkloadRouteDeps): WorkloadEventSt
   return storage.ok ? storage.store : { available: false, code: storage.code, reason: storage.error };
 }
 
-/** GET one workload: the unchanged Phase 1 body plus a derived, read-only execution view (Phase 2) with the Phase 3 per-arm comparison. */
+/**
+ * GET one workload: the unchanged Phase 1 body plus a derived, read-only execution view (Phase 2) with the Phase 3 per-arm
+ * comparison, and (Phase 5) the declared CPU rate config (cost_rate). The rate is server config only; it is served behind
+ * the same tenant authentication and never changes a stored record or event.
+ */
 export async function handleWorkloadGet(request: Request, id: string, deps: WorkloadRouteDeps = {}): Promise<Response> {
   const g = gate(request, deps);
   if (!g.ok) return g.response;
   const outcome = await getWorkload(id, g.store);
   if (outcome.status !== 200) return respond(outcome);
-  return respond(await attachExecution(outcome, eventStoreFor(g.tenant, deps), g.store));
+  const withExecution = await attachExecution(outcome, eventStoreFor(g.tenant, deps), g.store);
+  if (withExecution.status !== 200) return respond(withExecution);
+  return respond({ status: withExecution.status, body: { ...withExecution.body, cost_rate: costRateConfig(deps.env ?? process.env) } });
 }
 
 /** POST execute (Phase 2, arm selection Phase 3): auth, storage, then the optional body; appends one measured, verified CPU run. */
