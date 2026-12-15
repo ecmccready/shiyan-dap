@@ -37,6 +37,13 @@ const P4_BASE = "6664b3c07e66944daac72d47afc2afd309faae91";
 const SAMPLES = "scripts/customer-execution-v1-phase4-responses.json";
 const PHASE4_FILES = [VIEW, PANEL, PROOF, ACCEPT_LAYOUT, SAMPLES, "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts"];
 const PHASE4_EDITED = ["scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts", "scripts/check-customer-execution-v1-phase3-1.ts"];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  // Phase 5 (measured cost on the Paid conversion step)
+  "src/lib/customer-execution/cost.ts", "src/components/customer-execution/MeasuredCostEvidence.tsx", "src/app/workbench/convert/layout.tsx",
+  "docs/customer-execution-v1-phase5.md", "scripts/check-customer-execution-v1-phase5.ts",
+  "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/lib/aethel-scp-shadow/", "src/lib/aethel-scp-stub/",
@@ -155,9 +162,9 @@ async function main() {
   }
   let changed: string[] = [];
   try { changed = git("diff", "--name-only", P4_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
-  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+  const touched = changed.filter((p) => !LATER_PHASE_FILES.includes(p) && PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (no API route, no server-side customer-execution module, no migration)", touched.length === 0, touched.join(", ") || "0");
-  const outside = changed.filter((p) => !PHASE4_FILES.includes(p) && !PHASE4_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE4_FILES.includes(p) && !PHASE4_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S3", "only the declared Phase 4 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
   check("S4", "test data holds no key material", !/Bearer [A-Za-z0-9]|demo-test-tenant-key/.test(readFileSync(join(root, SAMPLES), "utf8")));
 

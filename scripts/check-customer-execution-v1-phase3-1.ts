@@ -41,6 +41,10 @@ const LATER_PHASE_FILES = [
   // Phase 4 (measured evidence on the proof and acceptance pages)
   "src/lib/customer-execution/evidence-view.ts", "src/components/customer-execution/MeasuredExecutionEvidence.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/layout.tsx", "src/app/workbench/acceptance/page.tsx" /* restored to its pre-Phase 4 bytes */,
   "scripts/customer-execution-v1-phase4-responses.json", "docs/customer-execution-v1-phase4.md", "scripts/check-customer-execution-v1-phase4.ts",
+  // Phase 5 (measured cost on the Paid conversion step)
+  "src/lib/customer-execution/cost.ts", "src/components/customer-execution/MeasuredCostEvidence.tsx", "src/app/workbench/convert/layout.tsx",
+  "docs/customer-execution-v1-phase5.md", "scripts/check-customer-execution-v1-phase5.ts",
+  "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
 ];
 const PHASE31_EDITED = [
   "src/lib/customer-execution/arm-selection.ts", "src/lib/customer-execution/execute.ts",
