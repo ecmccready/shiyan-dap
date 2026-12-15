@@ -4,6 +4,7 @@ import { isTenantAuthConfigured } from "@/core/tenant-auth";
 import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
+import { CustomerWorkloadRunner } from "@/components/customer-execution/CustomerWorkloadRunner";
 
 export const dynamic = 'force-dynamic';
 
@@ -298,6 +299,7 @@ export default function WorkbenchDashboardPage() {
           scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: &quot;DRIFT_EXCEEDED&quot;. Both can include auto_proof.
         </div>
       </div>
+      <CustomerWorkloadRunner />
     </main>
   );
 }
