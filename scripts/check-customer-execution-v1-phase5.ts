@@ -46,6 +46,12 @@ const PHASE5_EDITED = [
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts",
 ];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  // Phase 6 (submit and run from Workbench B)
+  "src/lib/customer-execution/runner-view.ts", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx",
+  "src/app/workbench/page.tsx" /* +2 lines: import and mount */, "docs/customer-execution-v1-phase6.md", "scripts/check-customer-execution-v1-phase6.ts",
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/lib/aethel-scp-shadow/", "src/lib/aethel-scp-stub/",
@@ -225,7 +231,7 @@ async function main() {
   try { changed = git("diff", "--name-only", P5_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (convert page, Phase 1–4 modules and pages, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
-  const outside = changed.filter((p) => !PHASE5_FILES.includes(p) && !PHASE5_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE5_FILES.includes(p) && !PHASE5_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S3", "only the declared Phase 5 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
   check("S4", "test data holds no key material beyond the throwaway test key", !/Bearer [A-Za-z0-9]{20,}/.test(readFileSync(join(root, DOC), "utf8")));
 
