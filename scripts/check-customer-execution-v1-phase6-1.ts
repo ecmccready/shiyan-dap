@@ -42,6 +42,12 @@ const PHASE61_EDITED = [
   VIEW, PANEL, P6_CHECK, "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts",
 ];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  "docs/customer-execution-v1-phase7.md", "scripts/check-customer-execution-v1-phase7.ts",
+  "src/lib/customer-execution-operator/operator-view.ts", "src/lib/customer-execution-operator/operator-read.ts", "src/app/ops/customer-execution/page.tsx",
+  "src/app/ops/customer-execution/actions.ts", "src/components/customer-execution/OperatorWorkloadsPanel.tsx",
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/lib/aethel-scp-shadow/", "src/lib/aethel-scp-stub/",
@@ -164,7 +170,7 @@ async function main() {
   check("B3", "no payment, invoice or billing write", !/stripe|createInvoice|charge\(|INSERT/i.test(panel + view));
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S1", "no protected path changed (all /workbench pages and layout, server wrapper, Phase 1–5 modules, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
-  const outside = changed.filter((p) => !PHASE61_FILES.includes(p) && !PHASE61_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE61_FILES.includes(p) && !PHASE61_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S2", "only the declared Phase 6.1 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
   const banned: [RegExp, string][] = [[/\bLayer\b/, "Layer"], [/diagnos/i, "diagnos*"], [/:\s*any\b|<any>|\bas any\b/, "any"], [/\b(GPU|FPGA|ASIC)\b/, "GPU/FPGA/ASIC"], [/silicon/i, "silicon"]];
   const boundaryLine = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
