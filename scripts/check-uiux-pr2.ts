@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import { PIPELINE_LINKS } from "../src/lib/customer-execution/evidence-view";
 import { RUNNER_PANEL_ID } from "../src/lib/customer-execution/runner-view";
 import { CUSTOMER_PATH_STEPS } from "../src/components/nav/CustomerPathStrip";
-import { CORE_METRIC, CORE_METRIC_DENOMINATOR, CORE_METRIC_NUMERATOR, CORE_METRIC_UNVERIFIED } from "../src/components/metric/CoreMetric";
+import { CORE_METRIC, CORE_METRIC_DENOMINATOR, CORE_METRIC_NUMERATOR, CORE_METRIC_UNVERIFIED, CORE_PROBLEM, CORE_PROBLEM_LINE } from "../src/components/metric/CoreMetric";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const BASE = "db8c0f128a40701c849822d0918d34212c01db47";
@@ -79,6 +79,10 @@ check("M5", "the metric is on the front page live-proof section, on Workspace A,
   chrome.includes('"/workbench/proof": { step: "proof", header: "Proof", addedEvidence: true, coreMetric: true }') && (chrome.match(/coreMetric: true/g) ?? []).length === 1 &&
   chrome.includes("{route.coreMetric ? <CoreMetric compact /> : null}"));
 
+check("M6", "the metric block leads with the problem statement (compute cost) and frames it as the problem and its measure, not a result",
+  CORE_PROBLEM === "The problem: compute cost." && CORE_PROBLEM_LINE.includes("compute cost problem") && CORE_PROBLEM_LINE.includes("not a result") && CORE_PROBLEM_LINE.includes("savings remain hypotheses") &&
+  metric.indexOf("{CORE_PROBLEM}") > 0 && metric.indexOf("{CORE_PROBLEM}") < metric.indexOf("Our measure: ") && metric.includes("Verified useful outcomes ÷ Total compute cost") && !/\d/.test(CORE_PROBLEM_LINE));
+
 // C — pipeline pages untouched; link fixes
 const untouched = ["src/app/workbench/page.tsx", "src/app/workbench/layout.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/acceptance/layout.tsx",
   "src/app/workbench/convert/page.tsx", "src/app/workbench/convert/layout.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx"];
@@ -109,6 +113,9 @@ const bans: [RegExp, string][] = [[/\bLayer\b/i, "Layer"], [/diagnos/i, "diagnos
 const scanText = (l: string) => l.replace(/href(=|: )"[^"]*"/g, "href");
 const hits = added.filter((l) => !boundary.test(l) && !l.includes("Commercial outcomes, including savings")).flatMap((l) => bans.filter(([re]) => re.test(scanText(l))).map(([, n]) => n + " @ " + l.slice(0, 90)));
 check("W1", "new text has no Layer, diagnos*, any, GPU/FPGA/ASIC, silicon-performance, performance, customer or savings claims", hits.length === 0, hits.join(" | "));
+const savingsClaim = /\bsav(e|es|ed|ing)\s+(up\s+to\s+)?(\d+|X)\s*%|\b(cut|cuts|cutting|reduce|reduces|reduced|reducing|lower|lowers|lowered|slash|slashes)\s+(your\s+|the\s+)?(compute\s+|cloud\s+)?(costs?|spend|bills?)\s+by\b|\b(\d+|X)\s*%\s+(cheaper|less|lower|savings?|off)\b|\b(\d+|X)x\s+(cheaper|lower cost)/i;
+const claimHits = added.filter((l) => savingsClaim.test(scanText(l))).map((l) => l.slice(0, 90));
+check("W3", "new copy makes no achieved-savings claim (no \"save X%\", \"cut costs by\", \"N% cheaper\" style wording)", claimHits.length === 0, claimHits.join(" | "));
 check("W2", "spelling is Shiyan (never Shyan)", !/Shyan/.test(ws + strip + chrome + doc));
 
 // S — scope vs base

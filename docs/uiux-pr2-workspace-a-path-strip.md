@@ -15,6 +15,9 @@ Plan: `/workspace/shiyan-ui-ux-notes/plan.md` §4 (PR 2). Copy follows the owner
 | `/` hero actions | three actions in a wrapping row; "See the proof" wrapped alone on phones | stacked full width on phones, a row from `sm` up |
 
 ## Core metric (owner, 2026-12-16)
+The block leads with the problem statement (owner, 2026-12-16): **"The problem: compute cost. Our measure: verified useful outcomes ÷ total compute cost."** It is stated as the problem
+Shiyan DAP works on and how it is measured, never as achieved savings; `check-uiux-pr2` W3 bans "save X%", "cut costs by" and "N% cheaper" style claims in the new copy.
+
 Shiyan DAP is built around one metric: **Verified useful outcomes / Total compute cost**. PR 2 introduces it as the defining metric, as a definition only.
 - Numerator: verified runs, meaning the hash chain is VERIFIED and the exact outputs were checked against the reference.
 - Denominator: metered CPU time at the configured rate (USD per CPU-second), the same formula as the Phase 8 operator usage statement.
