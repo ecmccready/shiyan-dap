@@ -50,6 +50,9 @@ const LATER_PHASE_FILES = [
   "docs/customer-execution-v1-phase7.md", "scripts/check-customer-execution-v1-phase7.ts",
   "src/lib/customer-execution-operator/operator-view.ts", "src/lib/customer-execution-operator/operator-read.ts", "src/app/ops/customer-execution/page.tsx",
   "src/app/ops/customer-execution/actions.ts", "src/components/customer-execution/OperatorWorkloadsPanel.tsx",
+  "docs/customer-execution-v1-phase8.md", "scripts/check-customer-execution-v1-phase8.ts",
+  "src/lib/customer-execution-operator/usage-statement.ts", "src/lib/customer-execution-operator/statement-read.ts",
+  "src/app/ops/customer-execution/statement-action.ts", "src/components/customer-execution/OperatorUsageStatementPanel.tsx",
   "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
 ];
 const PROTECTED = [

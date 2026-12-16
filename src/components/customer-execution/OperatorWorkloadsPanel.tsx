@@ -6,8 +6,14 @@ import {
   NEAR_CAP_REMAINING, OPERATOR_PANEL_ID, OPERATOR_READ_ONLY_NOTE, OPERATOR_RUN_CAP, formatCost, formatCpuMs,
   type OperatorResult, type OperatorTenantView, type OperatorTotals, type OperatorView,
 } from "@/lib/customer-execution-operator/operator-view";
+import type { StatementRequestInput, StatementResult } from "@/lib/customer-execution-operator/usage-statement";
+import { OperatorUsageStatementPanel } from "./OperatorUsageStatementPanel";
 
-type Props = { readonly unlock: (credential: string) => Promise<OperatorResult> };
+type Props = {
+  readonly unlock: (credential: string) => Promise<OperatorResult>;
+  /** Phase 8: the usage statement action (re-checks the credential on every call). */
+  readonly prepareStatement: (credential: string, request: StatementRequestInput) => Promise<StatementResult>;
+};
 
 function TotalsLine({ t }: { readonly t: OperatorTotals }) {
   return (
@@ -78,7 +84,7 @@ function TenantSection({ v }: { readonly v: OperatorTenantView }) {
  * autocomplete off, no name attribute), sent once as the server action argument and wiped after every attempt. The view
  * stays in React state only: nothing goes to the URL, storage or cookies, and a reload locks the page again.
  */
-export function OperatorWorkloadsPanel({ unlock }: Props) {
+export function OperatorWorkloadsPanel({ unlock, prepareStatement }: Props) {
   const [credential, setCredential] = useState("");
   const [view, setView] = useState<OperatorView | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -144,6 +150,7 @@ export function OperatorWorkloadsPanel({ unlock }: Props) {
           {view.tenants.map((t) => <TenantSection key={t.tenant} v={t} />)}
         </div>
       )}
+      <OperatorUsageStatementPanel prepare={prepareStatement} knownTenants={view ? view.tenants.map((t) => t.tenant) : []} />
       <ul className="mt-10 space-y-0.5 border-t border-zinc-800 pt-4 text-xs text-zinc-500" data-boundary>
         {COST_BOUNDARY_LINES.map((line) => <li key={line}>{line}</li>)}
       </ul>

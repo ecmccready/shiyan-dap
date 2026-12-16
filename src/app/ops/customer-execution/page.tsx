@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { OperatorWorkloadsPanel } from "@/components/customer-execution/OperatorWorkloadsPanel";
 import { operatorGateConfigured } from "@/lib/customer-execution-operator/operator-read";
 import { unlockOperatorView } from "./actions";
+import { prepareUsageStatement } from "./statement-action";
 
 /**
  * Customer Execution v1, Phase 7 — read-only operator page. Not linked from any customer-facing navigation.
@@ -26,7 +27,7 @@ export default async function OperatorCustomerExecutionPage() {
   return (
     <main className="min-h-screen bg-zinc-950 px-6 py-10 text-zinc-100">
       <div className="mx-auto max-w-6xl">
-        <OperatorWorkloadsPanel unlock={unlockOperatorView} />
+        <OperatorWorkloadsPanel unlock={unlockOperatorView} prepareStatement={prepareUsageStatement} />
       </div>
     </main>
   );
