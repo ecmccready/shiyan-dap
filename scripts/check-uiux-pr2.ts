@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import { PIPELINE_LINKS } from "../src/lib/customer-execution/evidence-view";
 import { RUNNER_PANEL_ID } from "../src/lib/customer-execution/runner-view";
 import { CUSTOMER_PATH_STEPS } from "../src/components/nav/CustomerPathStrip";
+import { CORE_METRIC, CORE_METRIC_DENOMINATOR, CORE_METRIC_NUMERATOR, CORE_METRIC_UNVERIFIED } from "../src/components/metric/CoreMetric";
 
 const root = resolve(join(import.meta.dirname, ".."));
 const BASE = "db8c0f128a40701c849822d0918d34212c01db47";
@@ -31,8 +32,10 @@ const START = "src/app/workbench/start/page.tsx";
 const EMERGENCE = "src/app/emergence/page.tsx";
 const LATEST = "src/components/LatestVerified.tsx";
 const DOC = "docs/uiux-pr2-workspace-a-path-strip.md";
+const METRIC = "src/components/metric/CoreMetric.tsx";
+const FRONT = "src/components/front/FrontSections.tsx";
 const SELF = "scripts/check-uiux-pr2.ts";
-const ws = read(WS), strip = read(STRIP), chrome = read(CHROME), layout = read(LAYOUT), page = read(PAGE), door = read(DOOR), doc = read(DOC);
+const ws = read(WS), strip = read(STRIP), chrome = read(CHROME), layout = read(LAYOUT), page = read(PAGE), door = read(DOOR), doc = read(DOC), metric = read(METRIC), front = read(FRONT);
 
 // A — Workspace A
 check("A1", "/workspace is a real server page (no client redirect), with metadata, the shared header and the strip on Workspace A",
@@ -63,6 +66,19 @@ check("B7", "Virtual Silicon appears only as an added-evidence note on proof and
   chrome.includes('header: "Proof", addedEvidence: true') && chrome.includes('header: "Acceptance", addedEvidence: true') && !/convert[^\n]*addedEvidence/.test(chrome) &&
   chrome.includes("only as added evidence") && chrome.includes("SIMULATION_ONLY"));
 
+// M — the core metric (owner, 2026-12-16): Verified useful outcomes / Total compute cost; definition only, never a value
+check("M1", "core metric is named exactly: Verified useful outcomes / Total compute cost", CORE_METRIC === "Verified useful outcomes / Total compute cost");
+check("M2", "numerator = verified runs (hash chain VERIFIED, exact outputs checked); denominator = metered CPU time at the configured rate as in the usage statement",
+  CORE_METRIC_NUMERATOR.includes("hash chain is VERIFIED") && CORE_METRIC_NUMERATOR.includes("exact outputs were checked") &&
+  CORE_METRIC_DENOMINATOR.includes("metered CPU time at the configured rate") && CORE_METRIC_DENOMINATOR.includes("usage statement"));
+check("M3", "unverified runs add cost but never count as outcomes", CORE_METRIC_UNVERIFIED.includes("add to the cost but never count as outcomes") && metric.includes("Unverified runs add cost, never outcomes"));
+check("M4", "the metric component shows no values: no digits in copy, no fetch, no API, no hooks",
+  !/fetch\(|\/api\/|useState|useEffect|"use client"/.test(metric) && !/\d/.test([CORE_METRIC, CORE_METRIC_NUMERATOR, CORE_METRIC_DENOMINATOR, CORE_METRIC_UNVERIFIED].join(" ")) && metric.includes("No value is shown here"));
+check("M5", "the metric is on the front page live-proof section, on Workspace A, and on proof (only)",
+  /export function LiveCpuProof\(\)[\s\S]*?<CoreMetric \/>[\s\S]*?export function DeclareAssetsProof/.test(front) && ws.includes("<CoreMetric />") &&
+  chrome.includes('"/workbench/proof": { step: "proof", header: "Proof", addedEvidence: true, coreMetric: true }') && (chrome.match(/coreMetric: true/g) ?? []).length === 1 &&
+  chrome.includes("{route.coreMetric ? <CoreMetric compact /> : null}"));
+
 // C — pipeline pages untouched; link fixes
 const untouched = ["src/app/workbench/page.tsx", "src/app/workbench/layout.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/acceptance/layout.tsx",
   "src/app/workbench/convert/page.tsx", "src/app/workbench/convert/layout.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx"];
@@ -84,7 +100,7 @@ const missing = [...hrefs].filter((h) => { const p = h.split("#")[0]!.split("?")
 check("L1", "Workspace A and strip links resolve to existing pages (" + hrefs.size + ")", missing.length === 0, missing.join(", "));
 
 // W — wording bans on new text (lines not present in the base versions)
-const scanned = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST];
+const scanned = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT];
 const added: string[] = [];
 for (const rel of scanned) { const base = atBase(rel); for (const l of read(rel).split("\n")) { const t = l.trim(); if (t && !base.includes(t)) added.push(rel + ": " + t); } }
 const boundary = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
@@ -103,14 +119,14 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base db8c0f12 (next.config.ts included)", frozenHit.length === 0, frozenHit.join(", ") || "0");
 check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
-const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, DOC, SELF, "scripts/check-uiux-pr1.ts",
+const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, DOC, SELF, "scripts/check-uiux-pr1.ts",
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
 const outside = changed.filter((p) => !DECLARED.includes(p));
 check("S3", "only the declared PR 2 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
-check("S5", "doc states the base, the behaviour changes and the boundaries", doc.includes("db8c0f12") && doc.includes("PipelineChrome") && doc.includes("/workbench#run-your-workload") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
+check("S5", "doc states the base, the behaviour changes and the boundaries", doc.includes("db8c0f12") && doc.includes("PipelineChrome") && doc.includes("Verified useful outcomes / Total compute cost") && doc.includes("/workbench#run-your-workload") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
 
 const failed = results.filter((r) => !r.pass);
 for (const r of results) console.log((r.pass ? "PASS " : "FAIL ") + r.id + "  " + r.name + (r.detail ? "  [" + r.detail + "]" : ""));

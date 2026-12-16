@@ -14,6 +14,14 @@ Plan: `/workspace/shiyan-ui-ux-notes/plan.md` §4 (PR 2). Copy follows the owner
 | `/workbench/proof`, `/workbench/acceptance`, `/workbench/convert` | no header | shared header, the strip, and on proof and acceptance a Virtual Silicon note: simulation results are added evidence only |
 | `/` hero actions | three actions in a wrapping row; "See the proof" wrapped alone on phones | stacked full width on phones, a row from `sm` up |
 
+## Core metric (owner, 2026-12-16)
+Shiyan DAP is built around one metric: **Verified useful outcomes / Total compute cost**. PR 2 introduces it as the defining metric, as a definition only.
+- Numerator: verified runs, meaning the hash chain is VERIFIED and the exact outputs were checked against the reference.
+- Denominator: metered CPU time at the configured rate (USD per CPU-second), the same formula as the Phase 8 operator usage statement.
+- Unverified runs still use compute, so they add to the cost but never count as outcomes (and they are never charged).
+- No value is shown anywhere; there are no new API calls. Values exist only for real verified runs.
+- Where: `src/components/metric/CoreMetric.tsx`, shown in the front page live-proof block (one added line in `FrontSections.tsx`), on Workspace A, and in compact form on `/workbench/proof` through `PipelineChrome`.
+
 ## What was added
 - `src/components/nav/CustomerPathStrip.tsx`: one reusable, presentational strip: Commercial Entry → Workspace A → Workbench B → Proof → Acceptance → Paid conversion → back to Workspace A.
   The current step is highlighted (`aria-current="step"`). Labels and order match `PIPELINE_LINKS` in the customer-execution evidence view (imported by the check, not edited).
@@ -29,6 +37,9 @@ Plan: `/workspace/shiyan-ui-ux-notes/plan.md` §4 (PR 2). Copy follows the owner
 - New: `scripts/check-uiux-pr2.ts`. Not wired into `package.json` (frozen). Run: `npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-uiux-pr2.ts`.
 - Minimal allowlist updates, and why:
   - Customer Execution Phase 1–8 checks: the PR 2 files are added to their later-phase allowlists (file scope only).
+  - Phase 6.1 protects every path under `src/app/workbench/` and, unlike Phase 4, had no later-phase exclusion on that test. Its S1 line gains the same
+    `&& !LATER_PHASE_FILES.includes(p)` exclusion Phase 4 uses, so only the allowlisted `src/app/workbench/start/page.tsx` (dead-anchor fix) is let through; the Phase 7 and 8
+    allowlist audits accept exactly that form.
   - Phases 7 and 8 hold `src/app/workspace` and `src/app/workbench` byte-identical. They now exclude exactly `src/app/workspace/page.tsx` (the old redirect is replaced by Workspace A on purpose)
     and `src/app/workbench/start/page.tsx` (the dead anchor fix). Everything else under those folders stays byte-identical.
   - `check-uiux-pr1.ts`: S3 and S4 allowlist the PR 2 files (S4 had pinned Workspace A as "untouched until a later PR").

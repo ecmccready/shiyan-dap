@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CoreMetric from "@/components/metric/CoreMetric";
 
 /**
  * Front page sections (UI/UX PR 1). Static copy only: no API calls and no invented figures.
@@ -58,6 +59,7 @@ export function LiveCpuProof() {
         and its measured cost is attached. This page shows no run figures: results appear on Workbench B and in Proof, next
         to the workload that produced them.
       </p>
+      <CoreMetric />
       <ol className="grid list-none gap-3 p-0 sm:grid-cols-5">
         {LIVE_STEPS.map(([name, text], i) => (
           <li key={name} className={card}>

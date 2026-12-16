@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import CustomerPathStrip from "@/components/nav/CustomerPathStrip";
+import CoreMetric from "@/components/metric/CoreMetric";
 import { BOUNDARY_LINES, COMMERCIAL_PATH } from "@/components/front/FrontSections";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function WorkspaceAPage() {
             result against a baseline, and retains verified experience for possible reuse. Workspace A is where the goal is declared
             and where the evidence comes back. Workbench B is where the bounded run happens.
           </p>
+          <CoreMetric />
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href="/workbench#run-your-workload" className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-500 px-5 text-sm font-medium text-black hover:bg-emerald-400">
               Run a workload on Workbench B

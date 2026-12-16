@@ -65,6 +65,7 @@ const LATER_PHASE_FILES = [
   "scripts/check-proof-to-pilot.ts",
   "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
   "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
+  "src/components/metric/CoreMetric.tsx",
 ];
 /** Customer pipeline surfaces, existing customer panels and the whole src/lib/customer-execution folder: byte-identical to the base. */
 const CUSTOMER_PATHS = [

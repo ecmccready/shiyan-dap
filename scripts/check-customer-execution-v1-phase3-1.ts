@@ -62,6 +62,7 @@ const LATER_PHASE_FILES = [
   "scripts/check-proof-to-pilot.ts",
   "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
   "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
+  "src/components/metric/CoreMetric.tsx",
 ];
 const PHASE31_EDITED = [
   "src/lib/customer-execution/arm-selection.ts", "src/lib/customer-execution/execute.ts",
