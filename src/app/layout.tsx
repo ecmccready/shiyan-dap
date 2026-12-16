@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shiyan — one loop",
+  title: "Shiyan DAP",
   description:
-    "A acts, B transitions, z is measured. Intelligence is the reduction of e on B. Grok / Hy4 / Bot only name y.",
+    "Shiyan DAP (Declare, Assets & Proof): measurable computational improvement with verifiable execution.",
 };
 
 export default function RootLayout({

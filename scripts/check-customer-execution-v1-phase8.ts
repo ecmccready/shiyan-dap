@@ -57,12 +57,21 @@ const PROTECTED = [
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/core/", "db/migrations/", "middleware.ts", "src/middleware.ts",
   "next.config.ts", "vercel.json", P7_ACTION, "src/lib/customer-execution-operator/operator-read.ts", "src/lib/customer-execution-operator/operator-view.ts",
 ];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  "src/app/page.tsx", "src/app/layout.tsx", "src/components/SiteHeader.tsx", "src/components/DomainsDropdown.tsx",
+  "src/components/SemiconductorDoor.tsx", "src/components/front/FrontSections.tsx", "src/lib/domains/groups.ts", "docs/uiux-pr1-front-page-nav.md",
+  "scripts/check-uiux-pr1.ts", "scripts/check-semiconductor-nav.ts", "scripts/check-domain-rank.ts", "scripts/check-universal-improvement.ts",
+  "scripts/check-proof-to-pilot.ts",
+];
 /** Customer pipeline surfaces, existing customer panels and the whole src/lib/customer-execution folder: byte-identical to the base. */
 const CUSTOMER_PATHS = [
   "src/app/page.tsx", "src/app/layout.tsx", "src/app/workspace", "src/app/workbench", "src/components/SiteHeader.tsx",
   "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx",
   "src/components/customer-execution/MeasuredCostEvidence.tsx", "src/components/customer-execution/MeasuredExecutionEvidence.tsx",
   "src/lib/customer-execution/",
+  // Later phase, UI/UX PR 1: the front page, root layout and shared header change on purpose; see "docs/uiux-pr1-front-page-nav.md".
+  ":(exclude)" + "src/app/page.tsx", ":(exclude)" + "src/app/layout.tsx", ":(exclude)" + "src/components/SiteHeader.tsx",
 ];
 
 const KEY_A = "phase8-tenant-a-test-key-0123456789";
@@ -302,7 +311,7 @@ async function main() {
   let links = "";
   try { links = git("grep", "-l", "-e", "ops/customer-execution", "--", "src", ":!" + PAGE, ":!" + P7_ACTION, ":!src/lib/customer-execution-operator/operator-view.ts", ":!src/lib/customer-execution-operator/operator-read.ts", ":!" + PANEL); } catch { links = ""; }
   check("B4", "the operator route is still not linked from any customer-facing source", links === "", links);
-  const outside = changed.filter((p) => !PHASE8_FILES.includes(p) && !PHASE8_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE8_FILES.includes(p) && !PHASE8_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("B5", "only the declared Phase 8 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
   let pageDiff = "";
   try { pageDiff = git("diff", "-U0", P8_BASE, "--", PAGE); } catch { pageDiff = ""; }
@@ -323,7 +332,7 @@ async function main() {
 
   // C — earlier checks: allowlist-only edits (every changed line returns unchanged apart from the later-phase exclusion)
   const LATER_EXCLUSION = " && !LATER_PHASE_FILES.includes(p)";
-  const allowLine = (l: string) => PHASE8_FILES.some((f) => l.includes(JSON.stringify(f))) || l === "const LATER_PHASE_FILES = [" || l === "];" ||
+  const allowLine = (l: string) => [...PHASE8_FILES, ...LATER_PHASE_FILES].some((f) => l.includes(JSON.stringify(f))) || l === "const LATER_PHASE_FILES = [" || l === "];" ||
     l === "/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */";
   const restore = (l: string) => l.split(LATER_EXCLUSION).join("").split("[...PHASE7_FILES, ...LATER_PHASE_FILES].some(").join("PHASE7_FILES.some(");
   let cOk = true;

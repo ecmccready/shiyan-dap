@@ -30,13 +30,56 @@ const shownFmax = exactFmax.toFixed(2);
 
 const stage = "min-w-0 break-words rounded-xl border border-zinc-800 p-4";
 
-/** Compute / Silicon lead. Numbers come from the Versa summary fixture. */
+/**
+ * Front page hero (Commercial Entry). The name SemiconductorDoor is kept so existing checks and imports keep working.
+ * The Compute / Silicon reference content that used to open the page now renders lower, inside compute stage 2
+ * (SiliconReference below). Nothing was removed.
+ */
 export default function SemiconductorDoor() {
   return (
-    <section id="compute-silicon" data-silicon="compute-silicon" className="scroll-mt-8 space-y-8">
+    <section id="compute-silicon" data-silicon="compute-silicon" data-front-hero className="scroll-mt-8 space-y-6">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Shiyan DAP · Declare, Assets &amp; Proof</p>
+      <div className="space-y-3">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Compute / Silicon</h1>
+        <p className="text-xl text-zinc-100 sm:text-2xl" data-hero-line>Measurable computational improvement, with proof you can check.</p>
+      </div>
+      <p className="max-w-3xl text-zinc-300">
+        Bring a workload and its correctness requirements. Shiyan DAP establishes a baseline, evaluates candidate strategies,
+        and packages reproducible results for review.
+      </p>
+      <p className="max-w-3xl text-sm text-zinc-400">
+        Aethel Node is a persistent optimization and evidence system: it turns a declared goal into a bounded run, measures the
+        result against a baseline, and retains verified experience for possible reuse.
+      </p>
+      <div className="flex flex-wrap items-center gap-3" data-hero-actions>
+        <Link href="/workbench#run-your-workload" className="inline-flex h-11 items-center rounded-full bg-emerald-500 px-5 text-sm font-medium text-black hover:bg-emerald-400">
+          Run a workload
+        </Link>
+        <Link href="/assess" className="inline-flex h-11 items-center rounded-full border border-zinc-600 px-5 text-sm font-medium text-white hover:border-zinc-400">
+          Start an assessment
+        </Link>
+        <Link href="/workbench/proof" className="inline-flex h-11 items-center px-2 text-sm text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
+          See the proof
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/** The five-stage commercial path (assessment to pilot or license), shown in the customer path section of the front page. */
+export function ComputeJourney() {
+  return <CustomerJourney />;
+}
+
+/**
+ * Compute stage 2 content: the Compute / Silicon reference that previously opened the front page, kept in full.
+ * Numbers come from the Versa summary fixture.
+ */
+export function SiliconReference() {
+  return (
+    <div id="silicon-reference" data-silicon-reference className="scroll-mt-8 space-y-8">
       <div className="space-y-3">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Semiconductor / FPGA · core · Shiyan DAP · Aethel Node</p>
-        <h1 className="text-4xl font-bold tracking-tight">Compute / Silicon</h1>
         <p className="text-lg text-zinc-200">4D-SCP hybrid (v0.1.30 / v0.1.31 Versa).</p>
         <p className="max-w-3xl text-zinc-300" data-moat="software-virtualware-hardware">
           The moat is software → virtualware → hardware.
@@ -47,7 +90,7 @@ export default function SemiconductorDoor() {
 
       <div data-reference-card className="space-y-3 rounded-2xl border border-zinc-700 p-5">
         <p className="text-xs uppercase tracking-widest text-emerald-400">Reference implementation</p>
-        <h2 className="text-xl font-semibold">v0.1.31 Versa UART image</h2>
+        <h4 className="text-xl font-semibold">v0.1.31 Versa UART image</h4>
         <p className="text-sm text-zinc-400">
           Reduced configuration, ADDR_W 8, cfg_D 256. Not the full 35,438-COMB loop.
           Place-and-route on {summary.device}. This is not a commercial chip claim.
@@ -131,7 +174,7 @@ export default function SemiconductorDoor() {
         </Link>
       </div>
 
-      <CustomerJourney />
+
 
       <p className="text-sm text-zinc-500">
         4D-SCP owns representations and operations. Aethel Node orchestrates. Shiyan DAP records and evaluates. 4D-SCP stays unwired from production routes.
@@ -142,7 +185,7 @@ export default function SemiconductorDoor() {
       </p>
 
       <div>
-        <h3 className="text-xl font-semibold">Engineering problem</h3>
+        <h4 className="text-lg font-semibold">Engineering problem</h4>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="text-xs uppercase tracking-wider text-zinc-500">
@@ -164,11 +207,11 @@ export default function SemiconductorDoor() {
       </div>
 
       <div>
-        <h3 className="text-xl font-semibold">From workload to proof package</h3>
+        <h4 className="text-lg font-semibold">From workload to proof package</h4>
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-zinc-300">
           {STEPS.map((step) => <li key={step}>{step}</li>)}
         </ol>
       </div>
-    </section>
+    </div>
   );
 }

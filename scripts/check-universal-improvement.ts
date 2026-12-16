@@ -119,7 +119,7 @@ check("readme points at the page and states the moat",
   readme.includes("(/workbench/universal-improvement)")
   && readme.includes("The moat is the ability to discover, validate, and deploy improvements across different kinds of systems, not the chip optimization itself."));
 check("domain menu lists the page", read("src/lib/domains/groups.ts").includes('href: "/workbench/universal-improvement"'));
-check("workbench header lists the page", read("src/components/SiteHeader.tsx").includes('href: "/workbench/universal-improvement"'));
+check("workbench header lists the page", read("src/components/SiteHeader.tsx").includes("<DomainsDropdown") && read("src/lib/domains/groups.ts").includes('href: "/workbench/universal-improvement"'));
 check("package script is wired", pkg.scripts?.["check:universal-improvement"]?.includes("scripts/check-universal-improvement.ts") === true);
 
 /** Whole-word form of the forbidden tier word, built so this script does not spell it. */

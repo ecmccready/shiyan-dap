@@ -38,6 +38,9 @@ const siliconMenu = [
   { label: "Optimize", href: "/journey/optimize" },
   { label: "Prove", href: "/journey/prove" },
   { label: "Deploy or hand off", href: "/journey/deploy" },
+  { label: "Offer", href: "/workbench/offer" },
+  { label: "Pilot", href: "/workbench/pilot" },
+  { label: "Acquisition agent", href: "/workbench/acquisition" },
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
   { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
@@ -84,17 +87,17 @@ const liveLabels = empty.map((g) => g.label);
 assert.deepEqual(liveLabels.slice(0, 4), [
   "Compute / Silicon",
   "Physical AI / Robotics",
-  "Telemetry / Governance",
+  "Telematics / Governance",
   "Medicare intelligence",
 ]);
-assert.ok(liveLabels.indexOf("Global Misdiagnosis") > 3);
-assert.ok(liveLabels.indexOf("AI / Computational workloads") > liveLabels.indexOf("Global Misdiagnosis"));
+assert.ok(liveLabels.indexOf("Global Health Evidence") > 3);
+assert.ok(liveLabels.indexOf("AI / Computational workloads") > liveLabels.indexOf("Global Health Evidence"));
 assert.deepEqual(empty[0]!.items.map((i) => ({ label: i.label, href: i.href })), siliconMenu);
 assert.deepEqual(empty.map((g) => g.items.map((i) => i.href)), DOMAIN_GROUPS.map((g) => g.items.map((i) => i.href)));
 assert.ok(items(empty).every((i) => i.phi === null));
 const liveLabelSet = new Set(DOMAIN_GROUPS.map((g) => g.label).concat(items(empty).map((i) => i.label)));
 const liveHrefs = new Set(items(empty).map((i) => i.href));
-for (const label of ["Physical AI / Robotics", "Telemetry / Governance", "Medicare intelligence", "Global Misdiagnosis", "AI / Computational workloads"]) {
+for (const label of ["Physical AI / Robotics", "Telematics / Governance", "Medicare intelligence", "Global Health Evidence", "AI / Computational workloads"]) {
   assert.equal(liveLabelSet.has(label), true, label);
 }
 for (const href of restoredHrefs) assert.equal(liveHrefs.has(href), true, href);
