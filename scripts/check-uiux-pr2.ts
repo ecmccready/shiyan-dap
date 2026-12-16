@@ -104,7 +104,7 @@ check("X6", "the reported links still point at those anchors on /workbench/compu
   read("src/components/AdaptiveComputeV03Proof.tsx").includes('href="/workbench/compute-proof#adaptive-compute-v03"') && read("src/components/AdaptiveComputeProof.tsx").includes('href="/workbench/compute-proof#adaptive-compute"'));
 check("X7", "the customer savings table (read from fixtures at request time) is wrapped so a failed read stays local; the rest of the page renders on the server",
   /<CustomerSavingsBoundary>\s*<CustomerSavingsSection \/>\s*<\/CustomerSavingsBoundary>/.test(proofPage) && proofPage.includes('export const dynamic = "force-dynamic"') &&
-  boundaryFile.includes("<Suspense fallback={<Unavailable />}>") && boundaryFile.includes("getDerivedStateFromError") && boundaryFile.includes('id="customer-savings"') &&
+  !boundaryFile.includes('"use client"') && /try \{\s*buildCustomerSavings\(\);\s*\} catch \{\s*return <Unavailable \/>;/.test(boundaryFile) && boundaryFile.includes('id="customer-savings"') &&
   boundaryFile.includes('href="/workbench/virtual-silicon#customer-savings"') && read("src/app/workbench/virtual-silicon/page.tsx").includes("<CustomerSavingsSection />") &&
   !read("src/app/workbench/virtual-silicon/page.tsx").includes("force-dynamic"));
 

@@ -48,9 +48,11 @@ The nearest boundary is the Workbench layout's `Suspense`, so the whole page's s
 every `/workbench/compute-proof#…` link landed nowhere. With no error boundary, the browser-side render also hits the same error.
 `/workbench/virtual-silicon` mounts the same table but is prerendered at build time, where the read works.
 
-**Fix.** A new client component, `CustomerSavingsBoundary` (`Suspense` plus an error boundary), wraps `<CustomerSavingsSection />` on `/workbench/compute-proof`. The edit is purely additive: 3 lines and 1 import, and no line was changed.
-A failed read now stays inside that table. The rest of the page, including the five anchored sections, renders on the server again. The fallback keeps the `#customer-savings` anchor and links to
-the same table on `/workbench/virtual-silicon#customer-savings`. Where the read works (locally, in checks), the table renders exactly as before. The links themselves are unchanged, because
+**Fix.** A new server component, `CustomerSavingsBoundary`, wraps `<CustomerSavingsSection />` on `/workbench/compute-proof`. The edit is purely additive: 3 lines and 1 import, and no line was changed.
+It tries the same fixture read first. If the read fails, it renders a fallback instead of the table, so the rest of the page, including the five anchored sections, renders on the server again.
+The fallback keeps the `#customer-savings` anchor and links to the same table on `/workbench/virtual-silicon#customer-savings`. Where the read works (locally, in checks), the table renders exactly as before.
+Verified locally against a production build, by temporarily hiding `fixtures/capability/virtual-silicon-v0.2.json` (restored right after) to reproduce the production failure. Before the fix, the server HTML was "Loading workbench…" with an error digest and 0 of the 5 anchors. After it, there is no digest, all 5 anchors plus `#customer-savings` are present, and the fallback shows.
+The links themselves are unchanged, because
 their targets are correct. `check-uiux-pr2` X1–X7 assert each anchor is mounted on the page, that the links still point there, and that the boundary is in place.
 The root-cause fix, making the fixtures available to that route (`outputFileTracingIncludes` in `next.config.ts`, or static imports in `customer-savings.ts`), touches a frozen file or a module pinned by the
 Virtual Silicon checks. It is deferred.
