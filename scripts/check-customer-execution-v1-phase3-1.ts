@@ -56,6 +56,10 @@ const LATER_PHASE_FILES = [
   "src/lib/customer-execution-operator/usage-statement.ts", "src/lib/customer-execution-operator/statement-read.ts",
   "src/app/ops/customer-execution/statement-action.ts", "src/components/customer-execution/OperatorUsageStatementPanel.tsx",
   "src/lib/customer-execution/http.ts", "src/lib/customer-execution/events.ts" /* Phase 5: read-time cost_rate and measured_cpu on the GET */,
+  "src/app/page.tsx", "src/app/layout.tsx", "src/components/SiteHeader.tsx", "src/components/DomainsDropdown.tsx",
+  "src/components/SemiconductorDoor.tsx", "src/components/front/FrontSections.tsx", "src/lib/domains/groups.ts", "docs/uiux-pr1-front-page-nav.md",
+  "scripts/check-uiux-pr1.ts", "scripts/check-semiconductor-nav.ts", "scripts/check-domain-rank.ts", "scripts/check-universal-improvement.ts",
+  "scripts/check-proof-to-pilot.ts",
 ];
 const PHASE31_EDITED = [
   "src/lib/customer-execution/arm-selection.ts", "src/lib/customer-execution/execute.ts",

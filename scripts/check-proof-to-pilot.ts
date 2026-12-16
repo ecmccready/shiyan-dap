@@ -157,11 +157,12 @@ check("compute-proof reuses the derived reference card",
 const siliconGroup = DOMAIN_GROUPS[0];
 check("Compute / Silicon stays the first dropdown group, keeps the capability standard, and ends with the Universal Improvement Engine",
   siliconGroup?.label === "Compute / Silicon"
-  && siliconGroup.items.length === 10
-  && siliconGroup.items[8]?.href === "/workbench/capability-standard"
-  && siliconGroup.items[9]?.href === "/workbench/universal-improvement"
-  && siliconGroup.items[9]?.label === "Universal Improvement Engine"
-  && siliconGroup.items.every((item) => !item.href.startsWith("/workbench/robotics") && item.href !== "/workbench/offer" && item.href !== "/workbench/pilot"));
+  && siliconGroup.items.length === 13
+  && siliconGroup.items[11]?.href === "/workbench/capability-standard"
+  && siliconGroup.items[12]?.href === "/workbench/universal-improvement"
+  && siliconGroup.items[12]?.label === "Universal Improvement Engine"
+  // UI/UX PR 1: the owner moved Offer, Pilot and Acquisition agent into Compute / Silicon (see "docs/uiux-pr1-front-page-nav.md").
+  && siliconGroup.items.every((item) => !item.href.startsWith("/workbench/robotics")));
 
 const legacyOfferHeadings = ["Live telemetry", "Drift review", "Automated proof", "Live middleware", "Auto proof", "Stream harness"];
 for (const heading of legacyOfferHeadings) {

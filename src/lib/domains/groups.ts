@@ -1,13 +1,13 @@
 import type { DomainGroup } from "./experience-rank";
 
 /**
- * Domain selector. Compute / Silicon is the first group and keeps the
- * semiconductor links, then the capability standard, then the Universal
- * Improvement Engine.
+ * Domain selector (shown as the Verticals menu in the header). Compute / Silicon is the first group and keeps the
+ * semiconductor links and its commercial pages (offer, pilot, acquisition agent), then the capability standard,
+ * then the Universal Improvement Engine.
  * Later groups are routes that already exist as pages.
  * ACA reference and International healthcare have no page, so they are not listed.
  * Telemetry and proof API handlers are not pages, so they are not listed.
- * /workbench/status is listed once, under Telemetry / Governance.
+ * /workbench/status is listed once, under Telematics / Governance.
  */
 export const DOMAIN_GROUPS: DomainGroup[] = [
   {
@@ -19,6 +19,9 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
       { label: "Optimize", href: "/journey/optimize" },
       { label: "Prove", href: "/journey/prove" },
       { label: "Deploy or hand off", href: "/journey/deploy" },
+      { label: "Offer", href: "/workbench/offer" },
+      { label: "Pilot", href: "/workbench/pilot" },
+      { label: "Acquisition agent", href: "/workbench/acquisition" },
       { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
       { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
       { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
@@ -36,14 +39,11 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
     ],
   },
   {
-    label: "Telemetry / Governance",
+    label: "Telematics / Governance",
     items: [
       { label: "Level 4 run", href: "/workbench/autonomous", experience: { reuse: true } },
       { label: "Level 4 status", href: "/workbench/status" },
-      { label: "Offer", href: "/workbench/offer" },
-      { label: "Pilot", href: "/workbench/pilot" },
       { label: "End-to-end proof journey", href: "/workbench/journey" },
-      { label: "Acquisition agent", href: "/workbench/acquisition" },
       { label: "Proof", href: "/workbench/proof" },
       { label: "Result", href: "/workbench/result" },
       { label: "History", href: "/workbench/history" },
@@ -59,11 +59,11 @@ export const DOMAIN_GROUPS: DomainGroup[] = [
     ],
   },
   {
-    label: "Global Misdiagnosis",
+    label: "Global Health Evidence",
     items: [
-      { label: "Diagnostics", href: "/workbench/diagnostic" },
+      { label: "System checks", href: "/workbench/diagnostic" },
       { label: "Safety", href: "/workbench/safety" },
-      { label: "Global · misdiagnosis", href: "/workbench/global" },
+      { label: "Global health evidence", href: "/workbench/global" },
     ],
   },
   {

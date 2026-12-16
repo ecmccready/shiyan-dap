@@ -281,6 +281,9 @@ const siliconMenu = [
   { label: "Optimize", href: "/journey/optimize" },
   { label: "Prove", href: "/journey/prove" },
   { label: "Deploy or hand off", href: "/journey/deploy" },
+  { label: "Offer", href: "/workbench/offer" },
+  { label: "Pilot", href: "/workbench/pilot" },
+  { label: "Acquisition agent", href: "/workbench/acquisition" },
   { label: "Computational Improvement Proof", href: "/workbench/compute-proof" },
   { label: "Reference Data Ledger", href: "/workbench/reference-ledger" },
   { label: "Capability & Evidence Standard", href: "/workbench/capability-standard" },
@@ -293,10 +296,10 @@ check("Compute / Silicon is the first group, keeps the capability standard, and 
   && DOMAIN_GROUPS[0]!.items.map((i) => `${i.label}|${i.href}`).join(" || ") === siliconMenu.map((i) => `${i.label}|${i.href}`).join(" || "));
 check("dropdown group order",
   groupLabels[1] === "Physical AI / Robotics"
-  && groupLabels[2] === "Telemetry / Governance"
+  && groupLabels[2] === "Telematics / Governance"
   && groupLabels[3] === "Medicare intelligence"
-  && groupLabels.indexOf("Global Misdiagnosis") > 3
-  && groupLabels.indexOf("AI / Computational workloads") > groupLabels.indexOf("Global Misdiagnosis")
+  && groupLabels.indexOf("Global Health Evidence") > 3
+  && groupLabels.indexOf("AI / Computational workloads") > groupLabels.indexOf("Global Health Evidence")
   && !groupLabels.includes("ACA reference")
   && !groupLabels.includes("International healthcare"));
 

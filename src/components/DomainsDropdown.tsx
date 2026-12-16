@@ -41,9 +41,10 @@ export default function DomainsDropdown() {
 
   return (
     <label className="flex w-full min-w-0 items-center gap-2 text-sm text-zinc-400 sm:w-auto">
-      <span className="shrink-0">Domains</span>
+      <span className="shrink-0">Verticals</span>
       <select
         data-domain-select
+        aria-label="Verticals menu"
         value={selectedDomain}
         onChange={(e) => {
           const v = e.target.value;
@@ -58,7 +59,7 @@ export default function DomainsDropdown() {
       >
         {selectedDomain === "" && (
           <option value="" disabled>
-            Select domain
+            Select a vertical or page
           </option>
         )}
         {groups.map((g) => (
