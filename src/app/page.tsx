@@ -18,6 +18,7 @@ import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
 import { SCOPE } from "@/lib/domains/pipelines";
 import { ADVANTAGE_LIMIT, RETENTION_SENTENCE, versa } from "@/lib/semiconductor/loop";
+import CustomerPathStrip from "@/components/nav/CustomerPathStrip";
 
 export const metadata: Metadata = {
   title: "Shiyan DAP — Compute / Silicon",
@@ -41,6 +42,7 @@ export default function HomePage() {
         <DeclareAssetsProof />
 
         <section id="customer-path" className="scroll-mt-8 space-y-6">
+          <CustomerPathStrip current="entry" />
           <CustomerPath />
           <ComputeJourney />
         </section>

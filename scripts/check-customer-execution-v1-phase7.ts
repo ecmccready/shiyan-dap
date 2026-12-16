@@ -54,6 +54,8 @@ const LATER_PHASE_FILES = [
   "src/components/SemiconductorDoor.tsx", "src/components/front/FrontSections.tsx", "src/lib/domains/groups.ts", "docs/uiux-pr1-front-page-nav.md",
   "scripts/check-uiux-pr1.ts", "scripts/check-semiconductor-nav.ts", "scripts/check-domain-rank.ts", "scripts/check-universal-improvement.ts",
   "scripts/check-proof-to-pilot.ts",
+  "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
+  "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
 ];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
@@ -70,6 +72,8 @@ const CUSTOMER_PATHS = [
   "src/lib/customer-execution/",
   // Later phase, UI/UX PR 1: the front page, root layout and shared header change on purpose; see "docs/uiux-pr1-front-page-nav.md".
   ":(exclude)" + "src/app/page.tsx", ":(exclude)" + "src/app/layout.tsx", ":(exclude)" + "src/components/SiteHeader.tsx",
+  // Later phase, UI/UX PR 2: Workspace A becomes a real page and the dead start link is fixed; see "docs/uiux-pr2-workspace-a-path-strip.md".
+  ":(exclude)" + "src/app/workspace/page.tsx", ":(exclude)" + "src/app/workbench/start/page.tsx",
 ];
 
 const KEY_A = "phase7-tenant-a-test-key-0123456789";

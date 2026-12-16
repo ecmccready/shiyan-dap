@@ -51,14 +51,14 @@ export default function SemiconductorDoor() {
         Aethel Node is a persistent optimization and evidence system: it turns a declared goal into a bounded run, measures the
         result against a baseline, and retains verified experience for possible reuse.
       </p>
-      <div className="flex flex-wrap items-center gap-3" data-hero-actions>
-        <Link href="/workbench#run-your-workload" className="inline-flex h-11 items-center rounded-full bg-emerald-500 px-5 text-sm font-medium text-black hover:bg-emerald-400">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" data-hero-actions>
+        <Link href="/workbench#run-your-workload" className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-500 px-5 text-sm font-medium text-black hover:bg-emerald-400">
           Run a workload
         </Link>
-        <Link href="/assess" className="inline-flex h-11 items-center rounded-full border border-zinc-600 px-5 text-sm font-medium text-white hover:border-zinc-400">
+        <Link href="/assess" className="inline-flex h-11 items-center justify-center rounded-full border border-zinc-600 px-5 text-sm font-medium text-white hover:border-zinc-400">
           Start an assessment
         </Link>
-        <Link href="/workbench/proof" className="inline-flex h-11 items-center px-2 text-sm text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
+        <Link href="/workbench/proof" className="inline-flex h-11 items-center justify-center px-2 text-sm text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
           See the proof
         </Link>
       </div>

@@ -1,0 +1,118 @@
+/** TEST ONLY. UI/UX PR 2: Workspace A as a real page and the customer path strip.
+ * Workspace A content and links, the strip (steps, order, current step, mounts), the route chrome on Workbench B, proof,
+ * acceptance and convert (header, Virtual Silicon as added evidence only), the start-link and /emergence fixes, the hero
+ * actions on mobile, wording bans on new text, and scope vs base db8c0f12 (no frozen path, no new route, pipeline pages untouched).
+ * Offline; reads files and git only.
+ * Run: npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-uiux-pr2.ts
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { PIPELINE_LINKS } from "../src/lib/customer-execution/evidence-view";
+import { RUNNER_PANEL_ID } from "../src/lib/customer-execution/runner-view";
+import { CUSTOMER_PATH_STEPS } from "../src/components/nav/CustomerPathStrip";
+
+const root = resolve(join(import.meta.dirname, ".."));
+const BASE = "db8c0f128a40701c849822d0918d34212c01db47";
+const read = (rel: string) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "");
+const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+const atBase = (rel: string) => { try { return git("show", BASE + ":" + rel); } catch { return ""; } };
+
+const results: { id: string; name: string; pass: boolean; detail: string }[] = [];
+const check = (id: string, name: string, pass: boolean, detail = "") => { results.push({ id, name, pass, detail }); };
+
+const WS = "src/app/workspace/page.tsx";
+const STRIP = "src/components/nav/CustomerPathStrip.tsx";
+const CHROME = "src/components/nav/PipelineChrome.tsx";
+const LAYOUT = "src/app/layout.tsx";
+const PAGE = "src/app/page.tsx";
+const DOOR = "src/components/SemiconductorDoor.tsx";
+const START = "src/app/workbench/start/page.tsx";
+const EMERGENCE = "src/app/emergence/page.tsx";
+const LATEST = "src/components/LatestVerified.tsx";
+const DOC = "docs/uiux-pr2-workspace-a-path-strip.md";
+const SELF = "scripts/check-uiux-pr2.ts";
+const ws = read(WS), strip = read(STRIP), chrome = read(CHROME), layout = read(LAYOUT), page = read(PAGE), door = read(DOOR), doc = read(DOC);
+
+// A — Workspace A
+check("A1", "/workspace is a real server page (no client redirect), with metadata, the shared header and the strip on Workspace A",
+  ws !== "" && !ws.includes('"use client"') && !/router\.replace|redirect\(/.test(ws) && ws.includes("export const metadata") && ws.includes("<SiteHeader") && ws.includes('<CustomerPathStrip current="workspace" />'));
+check("A2", "Workspace A explains Declare (goal, workload, what counts as correct) and run history / reuse of verified experience",
+  ws.includes('id="declare"') && ws.includes('id="history"') && ws.includes("Declare: the goal and the workload") && ws.includes("Run history and reuse of verified experience") && ws.includes("retained for possible reuse"));
+check("A3", "Workspace A links into Workbench B, proof and pilot (and keeps /workspace/channel reachable)",
+  ["/workbench#run-your-workload", "/workbench/proof", "/workbench/pilot", "/workbench/acceptance", "/workbench/convert", "/assess", "/workspace/channel"].every((h) => ws.includes('href="' + h + '"')));
+check("A4", "Workspace A copy follows the framing and shows no figures (no fetch, no API, no numbers in copy)",
+  ws.includes("turns a declared goal into a bounded run") && ws.includes("establishes a baseline, evaluates candidate") && ws.includes("remain hypotheses until demonstrated with external customers") &&
+  ws.includes("This page shows no run figures") && !/fetch\(|\/api\//.test(ws) && !/>[^<{]*\d+\s*(%|x\b|ms\b|s\b)[^<]*</.test(ws));
+check("A5", "Workspace A ends with the seven boundary lines", ws.includes("BOUNDARY_LINES.map") && ws.includes("data-boundary-strip"));
+
+// B — the customer path strip
+const expected = PIPELINE_LINKS.slice(0, 6).map((p) => p.label);
+check("B1", "strip steps match the customer pipeline (Commercial Entry → … → Paid conversion), then back to Workspace A",
+  JSON.stringify(CUSTOMER_PATH_STEPS.map((s) => s.label)) === JSON.stringify(expected) &&
+  CUSTOMER_PATH_STEPS.every((s, i) => s.href.split("#")[0] === PIPELINE_LINKS[i]!.href) && strip.includes("back to Workspace A") && strip.includes('href="/workspace" data-step="back"'));
+check("B2", "strip highlights the current step (aria-current=step) and is presentational only", strip.includes('aria-current={active ? "step" : undefined}') && !/use client|useState|useEffect|fetch\(/.test(strip));
+check("B3", "strip is on the front page path section beside the journey (nothing replaced)", /<section id="customer-path"[\s\S]*<CustomerPathStrip current="entry" \/>\s*<CustomerPath \/>\s*<ComputeJourney \/>/.test(page));
+check("B4", "root layout mounts the pipeline chrome once, before the page", /<PipelineChrome \/>\s*\{children\}/.test(layout) && (layout.match(/<PipelineChrome/g) ?? []).length === 1);
+const routes = [["/workbench", "workbench"], ["/workbench/proof", "proof"], ["/workbench/acceptance", "acceptance"], ["/workbench/convert", "convert"]] as const;
+check("B5", "chrome shows the strip on /workbench, proof, acceptance and convert, on exact paths only", routes.every(([p, s]) => chrome.includes('"' + p + '": { step: "' + s + '"')) && chrome.includes("const route = ROUTES[pathname];") && chrome.includes("if (!route) return null;"));
+check("B6", "proof, acceptance and convert get the shared header; /workbench does not (PR 3)",
+  chrome.includes('"/workbench/proof": { step: "proof", header: "Proof"') && chrome.includes('"/workbench/acceptance": { step: "acceptance", header: "Acceptance"') &&
+  chrome.includes('"/workbench/convert": { step: "convert", header: "Paid conversion"') && chrome.includes('"/workbench": { step: "workbench" }'));
+check("B7", "Virtual Silicon appears only as an added-evidence note on proof and acceptance",
+  chrome.includes('header: "Proof", addedEvidence: true') && chrome.includes('header: "Acceptance", addedEvidence: true') && !/convert[^\n]*addedEvidence/.test(chrome) &&
+  chrome.includes("only as added evidence") && chrome.includes("SIMULATION_ONLY"));
+
+// C — pipeline pages untouched; link fixes
+const untouched = ["src/app/workbench/page.tsx", "src/app/workbench/layout.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/acceptance/layout.tsx",
+  "src/app/workbench/convert/page.tsx", "src/app/workbench/convert/layout.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx"];
+const changedPipeline = untouched.filter((p) => read(p) !== atBase(p));
+check("C1", "Workbench B, proof, acceptance and convert pages and layouts, and the runner, are byte-identical to base", changedPipeline.length === 0, changedPipeline.join(", "));
+check("C2", "/workbench/start points at an anchor that exists (the runner panel on /workbench)",
+  read(START).includes('redirect("/workbench#' + RUNNER_PANEL_ID + '")') && read("src/app/workbench/page.tsx").includes("<CustomerWorkloadRunner />") && read("src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx").includes("id={RUNNER_PANEL_ID}"));
+let deadGuided = "";
+try { deadGuided = git("grep", "-n", "-e", "/workbench#guided-run", "--", "src"); } catch { deadGuided = ""; }
+check("C3", "no link to the missing /workbench#guided-run anchor remains (the real one is /workbench/home#guided-run)", deadGuided.trim() === "", deadGuided.trim());
+const em = read(EMERGENCE).match(/redirect\("([^"]+)"\)/)?.[1] ?? "";
+check("C4", "/emergence redirects to an existing page", em !== "" && existsSync(join(root, "src/app" + (em === "/" ? "" : em) + "/page.tsx")), em);
+check("C5", "hero actions stack on mobile and sit in a row from sm up", door.includes('className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" data-hero-actions'));
+
+// L — links in the new files resolve
+const hrefs = new Set<string>();
+for (const t of [ws, strip]) for (const m of t.matchAll(/href(?:=|: )"(\/[^"]*)"/g)) hrefs.add(m[1]!);
+const missing = [...hrefs].filter((h) => { const p = h.split("#")[0]!.split("?")[0]!; return !existsSync(join(root, p === "/" ? PAGE : "src/app" + p + "/page.tsx")); });
+check("L1", "Workspace A and strip links resolve to existing pages (" + hrefs.size + ")", missing.length === 0, missing.join(", "));
+
+// W — wording bans on new text (lines not present in the base versions)
+const scanned = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST];
+const added: string[] = [];
+for (const rel of scanned) { const base = atBase(rel); for (const l of read(rel).split("\n")) { const t = l.trim(); if (t && !base.includes(t)) added.push(rel + ": " + t); } }
+const boundary = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
+const bans: [RegExp, string][] = [[/\bLayer\b/i, "Layer"], [/diagnos/i, "diagnos*"], [/:\s*any\b|<any>|\bas any\b/, "any"], [/\b(GPU|FPGA|ASIC)\b/, "GPU/FPGA/ASIC"],
+  [/silicon performance/i, "silicon performance"], [/\b(faster|speed-?up|outperform|times quicker)\b/i, "performance claim"], [/our customers|trusted by|customers (report|saw|save)|\bsav(es|ed|ing)\b/i, "customer or savings claim"]];
+const scanText = (l: string) => l.replace(/href(=|: )"[^"]*"/g, "href");
+const hits = added.filter((l) => !boundary.test(l) && !l.includes("Commercial outcomes, including savings")).flatMap((l) => bans.filter(([re]) => re.test(scanText(l))).map(([, n]) => n + " @ " + l.slice(0, 90)));
+check("W1", "new text has no Layer, diagnos*, any, GPU/FPGA/ASIC, silicon-performance, performance, customer or savings claims", hits.length === 0, hits.join(" | "));
+check("W2", "spelling is Shiyan (never Shyan)", !/Shyan/.test(ws + strip + chrome + doc));
+
+// S — scope vs base
+let changed: string[] = [];
+try { changed = git("diff", "--name-only", BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
+const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/core/", "reports/", "src/acv/",
+  "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
+const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
+check("S1", "no frozen path changed vs base db8c0f12 (next.config.ts included)", frozenHit.length === 0, frozenHit.join(", ") || "0");
+check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
+const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, DOC, SELF, "scripts/check-uiux-pr1.ts",
+  "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
+  "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
+  "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
+const outside = changed.filter((p) => !DECLARED.includes(p));
+check("S3", "only the declared PR 2 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
+check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
+check("S5", "doc states the base, the behaviour changes and the boundaries", doc.includes("db8c0f12") && doc.includes("PipelineChrome") && doc.includes("/workbench#run-your-workload") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
+
+const failed = results.filter((r) => !r.pass);
+for (const r of results) console.log((r.pass ? "PASS " : "FAIL ") + r.id + "  " + r.name + (r.detail ? "  [" + r.detail + "]" : ""));
+console.log("\ncheck-uiux-pr2: " + (results.length - failed.length) + "/" + results.length + " PASS" + (failed.length ? " — FAILED" : ""));
+process.exit(failed.length ? 1 : 0);
