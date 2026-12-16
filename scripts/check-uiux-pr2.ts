@@ -34,6 +34,8 @@ const LATEST = "src/components/LatestVerified.tsx";
 const DOC = "docs/uiux-pr2-workspace-a-path-strip.md";
 const METRIC = "src/components/metric/CoreMetric.tsx";
 const FRONT = "src/components/front/FrontSections.tsx";
+const PROOFPAGE = "src/app/workbench/compute-proof/page.tsx";
+const BOUNDARY = "src/components/capability/CustomerSavingsBoundary.tsx";
 const SELF = "scripts/check-uiux-pr2.ts";
 const ws = read(WS), strip = read(STRIP), chrome = read(CHROME), layout = read(LAYOUT), page = read(PAGE), door = read(DOOR), doc = read(DOC), metric = read(METRIC), front = read(FRONT);
 
@@ -83,6 +85,29 @@ check("M6", "the metric block leads with the problem statement (compute cost) an
   CORE_PROBLEM === "The problem: compute cost." && CORE_PROBLEM_LINE.includes("compute cost problem") && CORE_PROBLEM_LINE.includes("not a result") && CORE_PROBLEM_LINE.includes("savings remain hypotheses") &&
   metric.indexOf("{CORE_PROBLEM}") > 0 && metric.indexOf("{CORE_PROBLEM}") < metric.indexOf("Our measure: ") && metric.includes("Verified useful outcomes ÷ Total compute cost") && !/\d/.test(CORE_PROBLEM_LINE));
 
+// X — /workbench/compute-proof section links (owner report): the anchors exist on the target page, and the page no longer fails as a whole
+const proofPage = read(PROOFPAGE), boundaryFile = read(BOUNDARY);
+const ANCHORS: [string, string, string][] = [
+  ["multiscale-aethel-compute", "src/components/capability/MultiscaleComputeHierarchy.tsx", "<MultiscaleComputeHierarchy />"],
+  ["adaptive-compute-v03", "src/components/AdaptiveComputeV03Proof.tsx", "<AdaptiveComputeV03Proof />"],
+  ["tetrahedral-cluster-l2", "src/components/capability/TetrahedralClusterSection.tsx", "<TetrahedralClusterSection />"],
+  ["tetrahedral-cluster-l3", "src/components/capability/TetrahedralLevel3Section.tsx", "<TetrahedralLevel3Section />"],
+  ["adaptive-compute", "src/components/AdaptiveComputeProof.tsx", "<AdaptiveComputeProof />"],
+];
+for (const [id, file, tag] of ANCHORS) {
+  const f = read(file);
+  check("X-" + id, "/workbench/compute-proof#" + id + ": the section with id=\"" + id + "\" is mounted on /workbench/compute-proof", proofPage.includes(tag) && new RegExp("id=\"" + id + "\"").test(f) && (f.match(new RegExp("id=\"" + id + "\"", "g")) ?? []).length === 1);
+}
+const win = read("src/components/capability/VerifiedComputeWin.tsx");
+check("X6", "the reported links still point at those anchors on /workbench/compute-proof",
+  ["multiscale-aethel-compute", "adaptive-compute-v03", "tetrahedral-cluster-l2", "tetrahedral-cluster-l3"].every((id) => win.includes('href="/workbench/compute-proof#' + id + '"')) &&
+  read("src/components/AdaptiveComputeV03Proof.tsx").includes('href="/workbench/compute-proof#adaptive-compute-v03"') && read("src/components/AdaptiveComputeProof.tsx").includes('href="/workbench/compute-proof#adaptive-compute"'));
+check("X7", "the customer savings table (read from fixtures at request time) is wrapped so a failed read stays local; the rest of the page renders on the server",
+  /<CustomerSavingsBoundary>\s*<CustomerSavingsSection \/>\s*<\/CustomerSavingsBoundary>/.test(proofPage) && proofPage.includes('export const dynamic = "force-dynamic"') &&
+  boundaryFile.includes("<Suspense fallback={<Unavailable />}>") && boundaryFile.includes("getDerivedStateFromError") && boundaryFile.includes('id="customer-savings"') &&
+  boundaryFile.includes('href="/workbench/virtual-silicon#customer-savings"') && read("src/app/workbench/virtual-silicon/page.tsx").includes("<CustomerSavingsSection />") &&
+  !read("src/app/workbench/virtual-silicon/page.tsx").includes("force-dynamic"));
+
 // C — pipeline pages untouched; link fixes
 const untouched = ["src/app/workbench/page.tsx", "src/app/workbench/layout.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/acceptance/layout.tsx",
   "src/app/workbench/convert/page.tsx", "src/app/workbench/convert/layout.tsx", "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx"];
@@ -104,7 +129,7 @@ const missing = [...hrefs].filter((h) => { const p = h.split("#")[0]!.split("?")
 check("L1", "Workspace A and strip links resolve to existing pages (" + hrefs.size + ")", missing.length === 0, missing.join(", "));
 
 // W — wording bans on new text (lines not present in the base versions)
-const scanned = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT];
+const scanned = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, PROOFPAGE, BOUNDARY];
 const added: string[] = [];
 for (const rel of scanned) { const base = atBase(rel); for (const l of read(rel).split("\n")) { const t = l.trim(); if (t && !base.includes(t)) added.push(rel + ": " + t); } }
 const boundary = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
@@ -126,7 +151,7 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base db8c0f12 (next.config.ts included)", frozenHit.length === 0, frozenHit.join(", ") || "0");
 check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
-const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, DOC, SELF, "scripts/check-uiux-pr1.ts",
+const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, PROOFPAGE, BOUNDARY, DOC, SELF, "scripts/check-uiux-pr1.ts",
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];

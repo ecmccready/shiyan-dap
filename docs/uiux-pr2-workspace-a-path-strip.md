@@ -36,6 +36,29 @@ Shiyan DAP is built around one metric: **Verified useful outcomes / Total comput
   Acceptance, Paid conversion, Pilot, Assessment, and the existing `/workspace/channel` page.
 - The front page path section gains the strip above the existing customer path and journey (nothing replaced).
 
+## Broken /workbench/compute-proof section links (owner report)
+Reported links: `#multiscale-aethel-compute`, `#adaptive-compute-v03`, `#tetrahedral-cluster-l2`, `#tetrahedral-cluster-l3` (in `VerifiedComputeWin`; "Multiscale Aethel Compute" repeats in 7 capability sections),
+and "Full comparison on Computational Improvement Proof" (`#adaptive-compute-v03` in `AdaptiveComputeV03Proof`, `#adaptive-compute` in `AdaptiveComputeProof`).
+
+**What was wrong.** It was not a missing id. All five ids exist exactly once (`MultiscaleComputeHierarchy`, `AdaptiveComputeV03Proof`, `TetrahedralClusterSection`,
+`TetrahedralLevel3Section`, `AdaptiveComputeProof`), and all five sections are mounted on `/workbench/compute-proof`. On production, that page fails on the server.
+`CustomerSavingsSection` reads its evidence fixtures from disk at request time, and the route is `force-dynamic`. The fixture it needs is not in that route's serverless
+file trace: the local build's trace for this route has no `virtual-silicon-v0.2.json`. The read throws, which the production HTML shows as error digest 885069951 at that exact slot.
+The nearest boundary is the Workbench layout's `Suspense`, so the whole page's server HTML became "Loading workbench…". No section anchor existed when the browser looked for it, so
+every `/workbench/compute-proof#…` link landed nowhere. With no error boundary, the browser-side render also hits the same error.
+`/workbench/virtual-silicon` mounts the same table but is prerendered at build time, where the read works.
+
+**Fix.** A new client component, `CustomerSavingsBoundary` (`Suspense` plus an error boundary), wraps `<CustomerSavingsSection />` on `/workbench/compute-proof`. The edit is purely additive: 3 lines and 1 import, and no line was changed.
+A failed read now stays inside that table. The rest of the page, including the five anchored sections, renders on the server again. The fallback keeps the `#customer-savings` anchor and links to
+the same table on `/workbench/virtual-silicon#customer-savings`. Where the read works (locally, in checks), the table renders exactly as before. The links themselves are unchanged, because
+their targets are correct. `check-uiux-pr2` X1–X7 assert each anchor is mounted on the page, that the links still point there, and that the boundary is in place.
+The root-cause fix, making the fixtures available to that route (`outputFileTracingIncludes` in `next.config.ts`, or static imports in `customer-savings.ts`), touches a frozen file or a module pinned by the
+Virtual Silicon checks. It is deferred.
+
+**Sweep of all `href="/…#anchor"` links in src** (local server, server HTML): 33 distinct targets, and 1 is missing. `/#outside-verification` is linked from 6 Workbench pages (result, safety,
+the system-checks page, global, status, the TRC workspace page). The block lives on `/workbench/home` (`WorkbenchHome`), not on `/`. This predates PR 1, and the link text says "on the homepage".
+It is deferred, because the fix touches 6 pinned Workbench pages and their wording. The list is in `/workspace/shiyan-ui-ux-notes/pr2/anchor-sweep.json`.
+
 ## Checks
 - New: `scripts/check-uiux-pr2.ts`. Not wired into `package.json` (frozen). Run: `npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/check-uiux-pr2.ts`.
 - Minimal allowlist updates, and why:
@@ -43,6 +66,7 @@ Shiyan DAP is built around one metric: **Verified useful outcomes / Total comput
   - Phase 6.1 protects every path under `src/app/workbench/` and, unlike Phase 4, had no later-phase exclusion on that test. Its S1 line gains the same
     `&& !LATER_PHASE_FILES.includes(p)` exclusion Phase 4 uses, so only the allowlisted `src/app/workbench/start/page.tsx` (dead-anchor fix) is let through; the Phase 7 and 8
     allowlist audits accept exactly that form.
+  - The compute-proof fix adds `src/app/workbench/compute-proof/page.tsx` and `CustomerSavingsBoundary.tsx` to the same later-phase lists, and Phases 7 and 8 exclude that one page from their byte-identical check.
   - Phases 7 and 8 hold `src/app/workspace` and `src/app/workbench` byte-identical. They now exclude exactly `src/app/workspace/page.tsx` (the old redirect is replaced by Workspace A on purpose)
     and `src/app/workbench/start/page.tsx` (the dead anchor fix). Everything else under those folders stays byte-identical.
   - `check-uiux-pr1.ts`: S3 and S4 allowlist the PR 2 files (S4 had pinned Workspace A as "untouched until a later PR").

@@ -22,6 +22,7 @@ import LicensingNotice from "@/components/LicensingNotice";
 import LoopStrip from "@/components/LoopStrip";
 import { BusinessArchitecture, CustomerJourney, WiringStatus } from "@/components/ProofToPilot";
 import SiteHeader from "@/components/SiteHeader";
+import { CustomerSavingsBoundary } from "@/components/capability/CustomerSavingsBoundary";
 import { GOVERNS, STANDARD_TITLE } from "@/lib/capability/standard";
 import { versaReferenceCard } from "@/lib/commercial/proof-to-pilot";
 import selfImprovement from "../../../../fixtures/capability/self-improvement-v1.json";
@@ -72,7 +73,9 @@ export default function ComputeProofPage() {
         </p>
       </header>
 
+      <CustomerSavingsBoundary>
       <CustomerSavingsSection />
+      </CustomerSavingsBoundary>
       <VerifiedComputeWin />
       <MultiscaleComputeHierarchy />
       <TetrahedralClusterSection />

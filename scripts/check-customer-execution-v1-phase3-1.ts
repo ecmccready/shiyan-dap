@@ -63,6 +63,7 @@ const LATER_PHASE_FILES = [
   "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
   "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
   "src/components/metric/CoreMetric.tsx",
+  "src/app/workbench/compute-proof/page.tsx", "src/components/capability/CustomerSavingsBoundary.tsx",
 ];
 const PHASE31_EDITED = [
   "src/lib/customer-execution/arm-selection.ts", "src/lib/customer-execution/execute.ts",
