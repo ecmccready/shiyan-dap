@@ -45,6 +45,12 @@ const PHASE7_EDITED = [
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts",
   "scripts/check-customer-execution-v1-phase6.ts", "scripts/check-customer-execution-v1-phase6-1.ts",
 ];
+/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */
+const LATER_PHASE_FILES = [
+  "docs/customer-execution-v1-phase8.md", "scripts/check-customer-execution-v1-phase8.ts",
+  "src/lib/customer-execution-operator/usage-statement.ts", "src/lib/customer-execution-operator/statement-read.ts",
+  "src/app/ops/customer-execution/statement-action.ts", "src/components/customer-execution/OperatorUsageStatementPanel.tsx",
+];
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/core/", "db/migrations/", "middleware.ts", "src/middleware.ts",
@@ -216,7 +222,7 @@ async function main() {
   let links = "";
   try { links = git("grep", "-l", "-e", "ops/customer-execution", "--", "src", ":!" + PAGE, ":!" + ACTION, ":!" + VIEW, ":!" + READ, ":!" + PANEL); } catch { links = ""; }
   check("B4", "the operator route is not linked from any other source file (no customer-facing navigation)", links === "" && OPERATOR_ROUTE === "/ops/customer-execution", links);
-  const outside = changed.filter((p) => !PHASE7_FILES.includes(p) && !PHASE7_EDITED.includes(p));
+  const outside = changed.filter((p) => !PHASE7_FILES.includes(p) && !PHASE7_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S1", "only the declared Phase 7 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
   const banned: [RegExp, string][] = [[/\bLayer\b/, "Layer"], [/diagnos/i, "diagnos*"], [/:\s*any\b|<any>|\bas any\b/, "any"], [/\b(GPU|FPGA|ASIC)\b/, "GPU/FPGA/ASIC"], [/silicon/i, "silicon"]];
   const boundaryLine = /NOT_AVAILABLE|SIMULATION_ONLY|NOT_ESTABLISHED/;
@@ -233,7 +239,7 @@ async function main() {
 
   // C — earlier checks: allowlist-only edits (every removed line returns unchanged apart from the later-phase exclusion)
   const LATER_EXCLUSION = " && !LATER_PHASE_FILES.includes(p)";
-  const allowLine = (l: string) => PHASE7_FILES.some((f) => l.includes(JSON.stringify(f))) || l === "const LATER_PHASE_FILES = [" || l === "];" ||
+  const allowLine = (l: string) => [...PHASE7_FILES, ...LATER_PHASE_FILES].some((f) => l.includes(JSON.stringify(f))) || l === "const LATER_PHASE_FILES = [" || l === "];" ||
     l === "/** Later phases (file-scope allowlist only; each later check scans and protects its own files). */";
   let cOk = true;
   const cDetail: string[] = [];
