@@ -167,6 +167,15 @@ export default function HomePage() {
           </section>
         </section>
 
+        <section id="outside-verification" data-outside-verification-pointer className="max-w-3xl scroll-mt-8 rounded-2xl border border-zinc-800 p-5 text-sm text-zinc-300">
+          <h2 className="text-base font-semibold">What an outside party can verify today</h2>
+          <p className="mt-2 text-xs text-zinc-400">
+            The full block with this name is on the Workbench home:{" "}
+            <Link className="underline" href="/workbench/home#outside-verification">/workbench/home#outside-verification</Link>.
+            It lists the claims an outside party can check today and what is not yet confirmed.
+          </p>
+        </section>
+
         <FrontFooter />
       </main>
     </div>

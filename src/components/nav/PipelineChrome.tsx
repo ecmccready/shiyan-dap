@@ -4,17 +4,19 @@ import { usePathname } from "next/navigation";
 import SiteHeader from "../SiteHeader";
 import CustomerPathStrip, { type PathStep } from "./CustomerPathStrip";
 import CoreMetric from "../metric/CoreMetric";
+import WorkbenchBArrange from "./WorkbenchBArrange";
 
 /**
  * Route chrome for the customer pipeline pages (UI/UX PR 2), mounted once in the root layout.
  * It renders only on these exact paths and adds presentation only; the pages, their layouts and the runner are unchanged:
- * - /workbench: the customer path strip above the page (Workbench B keeps its own layout until PR 3).
+ * - /workbench: the shared header and the customer path strip above the page, plus the Workbench B arrangement
+ *   (runner first, engineering cards under "Platform details"); the page source itself stays unchanged (PR 3).
  * - /workbench/proof, /workbench/acceptance, /workbench/convert: the shared header and the strip, because these pages had no header.
  * Proof and acceptance also carry the Virtual Silicon note: simulation results are added evidence only.
  * Proof also states the core metric (definition only, no values).
  */
 const ROUTES: Record<string, { step: PathStep; header?: string; addedEvidence?: boolean; coreMetric?: boolean }> = {
-  "/workbench": { step: "workbench" },
+  "/workbench": { step: "workbench", header: "Workbench B" },
   "/workbench/proof": { step: "proof", header: "Proof", addedEvidence: true, coreMetric: true },
   "/workbench/acceptance": { step: "acceptance", header: "Acceptance", addedEvidence: true },
   "/workbench/convert": { step: "convert", header: "Paid conversion" },
@@ -37,6 +39,7 @@ export default function PipelineChrome() {
           </p>
         ) : null}
       </div>
+      {route.step === "workbench" ? <WorkbenchBArrange /> : null}
     </div>
   );
 }
