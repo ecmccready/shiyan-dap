@@ -134,6 +134,8 @@ const DECLARED = [...Object.values(ROUTES), HUBS_TS, HUB, VCHROME, LAYOUT, CSS, 
   "scripts/check-uiux-pr1.ts", "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/check-uiux-pr4.ts"];
 // UI/UX PR 6: LATER_PR_FILES entries (see docs/uiux-pr6-headers-mobile.md); each later check scans its own files.
 const LATER_PR_FILES = ["src/components/nav/SiteHeaderChrome.tsx", "scripts/check-uiux-pr6.ts", "docs/uiux-pr6-headers-mobile.md"];
+// Phase 9 BYOB design doc: LATER_PR_FILES entry (see docs/customer-execution-v1-phase9-byob-design.md).
+LATER_PR_FILES.push("docs/customer-execution-v1-phase9-byob-design.md");
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 5 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "Customer Execution phase checks are not edited by PR 5", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));
