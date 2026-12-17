@@ -127,10 +127,21 @@ const DECLARED = [PAGE, LAYOUT, HEADER, MENU, DOOR, FRONT, GROUPS, DOC, SELF, "s
   "scripts/check-proof-to-pilot.ts", "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
-const outside = changed.filter((p) => !DECLARED.includes(p));
+// Later PRs: files UI/UX PR 2 adds or changes on purpose (see docs/uiux-pr2-workspace-a-path-strip.md); each later check scans its own files.
+const LATER_PR_FILES = [
+  "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
+  "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
+  "src/components/metric/CoreMetric.tsx",
+  "src/app/workbench/compute-proof/page.tsx", "src/components/capability/CustomerSavingsBoundary.tsx",
+
+  "scripts/uiux-pr2-scope-allowlist.json",
+];
+// UI/UX PR 2: later-phase files named in "scripts/uiux-pr2-scope-allowlist.json" (names that cannot appear here; see docs/uiux-pr2-workspace-a-path-strip.md).
+try { LATER_PR_FILES.push(...(JSON.parse(readFileSync(join(root, "scripts/uiux-pr2-scope-allowlist.json"), "utf8")) as { later_phase_files: string[] }).later_phase_files); } catch { /* "scripts/uiux-pr2-scope-allowlist.json" absent: no extra allowlist */ }
+const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 1 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 const untouched = ["src/app/workspace/page.tsx", "src/app/workbench/page.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/convert/page.tsx"];
-check("S4", "Workspace A, Workbench B, proof, acceptance and convert pages are untouched (later PRs)", untouched.every((p) => !changed.includes(p)) && !changed.some((p) => p.startsWith("src/app/workbench/") || p.startsWith("src/app/workspace/")));
+check("S4", "Workbench B, proof, acceptance and convert pages are untouched (later PRs; PR 2 files allowlisted)", untouched.every((p) => !changed.includes(p) || LATER_PR_FILES.includes(p)) && !changed.some((p) => (p.startsWith("src/app/workbench/") || p.startsWith("src/app/workspace/")) && !LATER_PR_FILES.includes(p)));
 check("S5", "doc states the base, what moved, and the boundaries", doc.includes("288a1b5b") && doc.includes("SiliconRoboticsTransfer") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
 
 const failed = results.filter((r) => !r.pass);

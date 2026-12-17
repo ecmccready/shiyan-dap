@@ -330,9 +330,28 @@ const entry = read("src/components/capability/VirtualSiliconEvidenceEntry.tsx");
 check("evidence entry is additive: the amendment literal and one amendment line",
   removedLines("src/components/capability/VirtualSiliconEvidenceEntry.tsx").length === 0 && entry.includes(literal("ENTRY_V13A", amendmentV13AEntryData(fixture as unknown as Parameters<typeof amendmentV13AEntryData>[0])))
   && entry.split("\n").filter((line) => line.includes("data-virtual-silicon-evidence-amendment-v13a")).length === 1);
+// UI/UX PR 2 (docs/uiux-pr2-workspace-a-path-strip.md): compute-proof may differ from the base ONLY by these three added lines,
+// which wrap the customer savings table in CustomerSavingsBoundary. Removing exactly those lines must restore the base byte for byte.
+const UIUX_PR2_GUARD_LINES = [
+  'import { CustomerSavingsBoundary } from "@/components/capability/CustomerSavingsBoundary";',
+  "      <CustomerSavingsBoundary>",
+  "      </CustomerSavingsBoundary>",
+];
+const uiuxPr2ComputeProofGuardOnly = (base: string): boolean => {
+  const rel = "src/app/workbench/compute-proof/page.tsx";
+  let before: string;
+  try { before = git("show", base + ":" + rel); } catch { return false; }
+  const now = read(rel).split("\n");
+  for (const want of UIUX_PR2_GUARD_LINES) {
+    const idx = now.indexOf(want);
+    if (idx < 0 || now.indexOf(want, idx + 1) >= 0) return false; // each line present exactly once
+    now.splice(idx, 1);
+  }
+  return now.join("\n") === before;
+};
 const PIPELINE_PAGES = ["src/app/workbench/compute-proof/page.tsx", "src/app/workbench/pilot/page.tsx", "src/app/workbench/acceptance/page.tsx"];
 check("compute-proof, pilot, and acceptance pages are byte-identical and carry the amendment through the existing evidence entry",
-  PIPELINE_PAGES.every((rel) => git("diff", "--name-only", V13A_BASE, "--", rel).trim() === "" && read(rel).includes("<VirtualSiliconEvidenceEntry />")));
+  PIPELINE_PAGES.every((rel) => (git("diff", "--name-only", V13A_BASE, "--", rel).trim() === "" || (rel === "src/app/workbench/compute-proof/page.tsx" && uiuxPr2ComputeProofGuardOnly(V13A_BASE))) && read(rel).includes("<VirtualSiliconEvidenceEntry />")));
 function walk(rel: string): string[] {
   const out: string[] = [];
   for (const name of readdirSync(join(root, rel))) {

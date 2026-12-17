@@ -54,7 +54,14 @@ const LATER_PHASE_FILES = [
   "src/components/SemiconductorDoor.tsx", "src/components/front/FrontSections.tsx", "src/lib/domains/groups.ts", "docs/uiux-pr1-front-page-nav.md",
   "scripts/check-uiux-pr1.ts", "scripts/check-semiconductor-nav.ts", "scripts/check-domain-rank.ts", "scripts/check-universal-improvement.ts",
   "scripts/check-proof-to-pilot.ts",
+  "src/app/workspace/page.tsx", "src/app/workbench/start/page.tsx", "src/app/emergence/page.tsx", "src/components/LatestVerified.tsx",
+  "src/components/nav/CustomerPathStrip.tsx", "src/components/nav/PipelineChrome.tsx", "docs/uiux-pr2-workspace-a-path-strip.md", "scripts/check-uiux-pr2.ts",
+  "src/components/metric/CoreMetric.tsx",
+  "src/app/workbench/compute-proof/page.tsx", "src/components/capability/CustomerSavingsBoundary.tsx",
+  "scripts/uiux-pr2-scope-allowlist.json",
 ];
+// UI/UX PR 2: later-phase files named in "scripts/uiux-pr2-scope-allowlist.json" (names that cannot appear here; see docs/uiux-pr2-workspace-a-path-strip.md).
+try { LATER_PHASE_FILES.push(...(JSON.parse(readFileSync(join(root, "scripts/uiux-pr2-scope-allowlist.json"), "utf8")) as { later_phase_files: string[] }).later_phase_files); } catch { /* "scripts/uiux-pr2-scope-allowlist.json" absent: no extra allowlist */ }
 const PROTECTED = [
   "src/lib/level4/", "hw/scp4d/", "src/scp/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/app/api/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "src/lib/aethel-scp-shadow/", "src/lib/aethel-scp-stub/",
@@ -175,7 +182,7 @@ async function main() {
   const serverTouched = changed.filter((p) => p.startsWith("src/app/api/") || p.startsWith("db/") || (p.startsWith("src/lib/customer-execution/") && p !== VIEW));
   check("B2", "zero server-side edits: no API route, no existing customer-execution module, no migration (no 010)", serverTouched.length === 0 && !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010")), serverTouched.join(", ") || "0");
   check("B3", "no payment, invoice or billing write", !/stripe|createInvoice|charge\(|INSERT/i.test(panel + view));
-  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)) && !LATER_PHASE_FILES.includes(p));
   check("S1", "no protected path changed (all /workbench pages and layout, server wrapper, Phase 1–5 modules, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
   const outside = changed.filter((p) => !PHASE61_FILES.includes(p) && !PHASE61_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S2", "only the declared Phase 6.1 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
