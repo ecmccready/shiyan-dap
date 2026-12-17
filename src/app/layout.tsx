@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PipelineChrome from "@/components/nav/PipelineChrome";
+import SiteHeaderChrome from "@/components/nav/SiteHeaderChrome";
 import VerticalChrome from "@/components/nav/VerticalChrome";
 import PipelineNextStep from "@/components/nav/PipelineNextStep";
 
@@ -32,6 +33,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-black text-white">
+        <SiteHeaderChrome />
         <VerticalChrome />
         <PipelineChrome />
         {children}

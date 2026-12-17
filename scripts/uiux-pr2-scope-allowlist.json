@@ -17,9 +17,13 @@
     "src/components/verticals/VerticalHub.tsx",
     "src/components/verticals/hubs.ts",
     "scripts/check-uiux-pr5.ts",
-    "docs/uiux-pr5-vertical-hubs.md"
+    "docs/uiux-pr5-vertical-hubs.md",
+    "src/components/nav/SiteHeaderChrome.tsx",
+    "scripts/check-uiux-pr6.ts",
+    "docs/uiux-pr6-headers-mobile.md"
   ],
   "_comment_pr3": "UI/UX PR 3 adds its three files here (none of the names is banned; listed here so the PR 2 mechanism covers later PRs in one place). See docs/uiux-pr3-workbench-b.md.",
   "_comment_pr4": "UI/UX PR 4 adds its files here (none of the names is banned). See docs/uiux-pr4-proof-acceptance-convert.md.",
-  "_comment_pr5": "UI/UX PR 5 adds its files here (none of the names is banned). See docs/uiux-pr5-vertical-hubs.md."
+  "_comment_pr5": "UI/UX PR 5 adds its files here (none of the names is banned). See docs/uiux-pr5-vertical-hubs.md.",
+  "_comment_pr6": "UI/UX PR 6 adds its files here (none of the names is banned). See docs/uiux-pr6-headers-mobile.md."
 }

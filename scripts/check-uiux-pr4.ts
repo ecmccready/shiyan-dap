@@ -104,6 +104,8 @@ check("S2", "no route, API handler, layout file or migration added", !changed.so
 const DECLARED = [CHROME, NEXT, LAYOUT, CSS, DOC, SELF, "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/uiux-pr2-scope-allowlist.json"];
 // UI/UX PR 5: later PR files (see docs/uiux-pr5-vertical-hubs.md); each later check scans its own files.
 const LATER_PR_FILES = ["src/components/front/FrontSections.tsx", "src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx", "src/components/nav/VerticalChrome.tsx", "src/components/verticals/VerticalHub.tsx", "src/components/verticals/hubs.ts", "scripts/check-uiux-pr5.ts", "docs/uiux-pr5-vertical-hubs.md", "scripts/check-uiux-pr1.ts"];
+// UI/UX PR 6: LATER_PR_FILES entries (see docs/uiux-pr6-headers-mobile.md).
+LATER_PR_FILES.push("src/components/nav/SiteHeaderChrome.tsx", "scripts/check-uiux-pr6.ts", "docs/uiux-pr6-headers-mobile.md", "scripts/check-uiux-pr5.ts");
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 4 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "Customer Execution phase checks are not edited by PR 4", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));

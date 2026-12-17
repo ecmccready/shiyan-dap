@@ -74,3 +74,71 @@ body:has([data-pipeline-chrome="acceptance"]) .bg-white .text-emerald-700 {
   --foreground: #ffffff;
   color-scheme: dark;
 }
+
+/*
+ * UI/UX PR 6: dark canvas for the remaining pages that receive the shared header chrome, plus mobile layout rules
+ * (390px ergonomic tap targets in the shared header and customer path strip, and horizontal scroll containment for
+ * tables, preformatted blocks and long inline code). Presentation only; appended without altering earlier rules.
+ */
+:root:has(body [data-site-header-chrome="dark"]) {
+  --background: #000000;
+  --foreground: #ffffff;
+  color-scheme: dark;
+}
+
+@media (max-width: 639px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  [data-site-header] > div {
+    padding-block: 0.5rem;
+    row-gap: 0.375rem;
+  }
+  [data-site-header] [data-brand] {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  [data-site-header] [data-primary-nav] {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.25rem;
+  }
+  [data-site-header] [data-primary-nav] a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 0.625rem;
+  }
+  [data-site-header] select {
+    min-height: 38px;
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.875rem;
+  }
+  [data-customer-path-strip] ol {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  [data-customer-path-strip] a {
+    min-height: 36px;
+    scroll-snap-align: start;
+  }
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main pre {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  main code {
+    overflow-wrap: anywhere;
+  }
+}
