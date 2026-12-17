@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PipelineChrome from "@/components/nav/PipelineChrome";
+import PipelineNextStep from "@/components/nav/PipelineNextStep";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-black text-white">
         <PipelineChrome />
         {children}
+        <PipelineNextStep placement="bottom" />
       </body>
     </html>
   );
