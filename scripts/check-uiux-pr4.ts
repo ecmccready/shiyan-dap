@@ -106,6 +106,8 @@ const DECLARED = [CHROME, NEXT, LAYOUT, CSS, DOC, SELF, "scripts/check-uiux-pr2.
 const LATER_PR_FILES = ["src/components/front/FrontSections.tsx", "src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx", "src/components/nav/VerticalChrome.tsx", "src/components/verticals/VerticalHub.tsx", "src/components/verticals/hubs.ts", "scripts/check-uiux-pr5.ts", "docs/uiux-pr5-vertical-hubs.md", "scripts/check-uiux-pr1.ts"];
 // UI/UX PR 6: LATER_PR_FILES entries (see docs/uiux-pr6-headers-mobile.md).
 LATER_PR_FILES.push("src/components/nav/SiteHeaderChrome.tsx", "scripts/check-uiux-pr6.ts", "docs/uiux-pr6-headers-mobile.md", "scripts/check-uiux-pr5.ts");
+// Phase 9 BYOB design doc: LATER_PR_FILES entry (see docs/customer-execution-v1-phase9-byob-design.md).
+LATER_PR_FILES.push("docs/customer-execution-v1-phase9-byob-design.md");
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 4 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "Customer Execution phase checks are not edited by PR 4", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));

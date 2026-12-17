@@ -115,7 +115,9 @@ const newRoutes = changed.filter((p) => /(^|\/)(page|route|layout|template)\.tsx
 check("S2", "no route, API handler, layout or migration added", newRoutes.length === 0 && !changed.some((p) => p.startsWith("db/") || p.startsWith("src/app/api/")), newRoutes.join(", "));
 const DECLARED = [SCHROME, VCHROME, LAYOUT, CSS, DOC, SELF, "scripts/uiux-pr2-scope-allowlist.json",
   "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/check-uiux-pr4.ts", "scripts/check-uiux-pr5.ts"];
-const outside = changed.filter((p) => !DECLARED.includes(p));
+// Phase 9 BYOB design doc: LATER_PR_FILES entry (see docs/customer-execution-v1-phase9-byob-design.md).
+const LATER_PR_FILES = ["docs/customer-execution-v1-phase9-byob-design.md"];
+const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 6 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "Customer Execution phase checks are not edited by PR 6", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));
 const earlier = ["scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/check-uiux-pr4.ts", "scripts/check-uiux-pr5.ts"].flatMap((rel) => {
