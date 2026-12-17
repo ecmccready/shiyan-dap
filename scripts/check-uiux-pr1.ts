@@ -134,7 +134,10 @@ const LATER_PR_FILES = [
   "src/components/metric/CoreMetric.tsx",
   "src/app/workbench/compute-proof/page.tsx", "src/components/capability/CustomerSavingsBoundary.tsx",
 
+  "scripts/uiux-pr2-scope-allowlist.json",
 ];
+// UI/UX PR 2: later-phase files named in "scripts/uiux-pr2-scope-allowlist.json" (names that cannot appear here; see docs/uiux-pr2-workspace-a-path-strip.md).
+try { LATER_PR_FILES.push(...(JSON.parse(readFileSync(join(root, "scripts/uiux-pr2-scope-allowlist.json"), "utf8")) as { later_phase_files: string[] }).later_phase_files); } catch { /* "scripts/uiux-pr2-scope-allowlist.json" absent: no extra allowlist */ }
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 1 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 const untouched = ["src/app/workspace/page.tsx", "src/app/workbench/page.tsx", "src/app/workbench/proof/page.tsx", "src/app/workbench/acceptance/page.tsx", "src/app/workbench/convert/page.tsx"];

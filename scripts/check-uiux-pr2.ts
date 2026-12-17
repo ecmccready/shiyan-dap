@@ -151,7 +151,7 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base db8c0f12 (next.config.ts included)", frozenHit.length === 0, frozenHit.join(", ") || "0");
 check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
-const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, PROOFPAGE, BOUNDARY, DOC, SELF, "scripts/check-uiux-pr1.ts",
+const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, PROOFPAGE, BOUNDARY, DOC, SELF, "scripts/check-uiux-pr1.ts", "scripts/uiux-pr2-scope-allowlist.json", "scripts/check-virtual-silicon-v1.3.ts", "scripts/check-virtual-silicon-v1.3a.ts",
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
