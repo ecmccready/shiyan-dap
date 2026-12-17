@@ -59,3 +59,18 @@ body:has([data-pipeline-chrome="acceptance"]) .bg-white .border-neutral-300 {
 body:has([data-pipeline-chrome="acceptance"]) .bg-white .text-emerald-700 {
   color: #34d399;
 }
+
+/*
+ * UI/UX PR 5: the front page, Workspace A, the pipeline steps and the vertical hubs are dark by design. Under a light
+ * system setting the :root variables above turned the page canvas white and the inherited text near black behind
+ * those pages' own black backgrounds. Scoped to the markers these pages render, the variables stay dark regardless of
+ * the visitor's setting. Other pages keep the existing light and dark behaviour.
+ */
+:root:has(body [data-front-stages]),
+:root:has(body [data-workspace-a]),
+:root:has(body [data-pipeline-chrome]),
+:root:has(body [data-vertical-hub]) {
+  --background: #000000;
+  --foreground: #ffffff;
+  color-scheme: dark;
+}

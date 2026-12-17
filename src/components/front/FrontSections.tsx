@@ -193,15 +193,18 @@ export function StageThree() {
 export function OtherVerticals() {
   const verticals = [
     { name: "Physical AI / Robotics", text: "Long-horizon robotics policies and benchmarks (synthetic fixtures).", links: [
+      { label: "Robotics hub", href: "/robotics" },
       { label: "Robotics", href: "/workbench/robotics" },
       { label: "Benchmark", href: "/workbench/robotics/benchmark" },
     ] },
     { name: "Telematics / Governance", text: "Level 4 runs, status, evidence conditions, and global health evidence pages.", links: [
+      { label: "Telematics hub", href: "/telematics" },
       { label: "Level 4 status", href: "/workbench/status" },
       { label: "Evidence conditions", href: "/workbench/conditions" },
       { label: "Global health evidence", href: "/workbench/global" },
     ] },
     { name: "Medicare", text: "Public-data intelligence over a synthetic fixture.", links: [
+      { label: "Medicare hub", href: "/medicare" },
       { label: "Medicare · Public Data Intelligence", href: "/workbench/medicare" },
     ] },
   ] as const;

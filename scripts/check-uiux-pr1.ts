@@ -122,7 +122,9 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/v1/runs
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base 288a1b5b", frozenHit.length === 0, frozenHit.join(", ") || "0");
-check("S2", "no route, API handler or migration added", !changed.some((p) => /(^|\/)(page|route|layout)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/") || p.startsWith("src/app/api/")));
+// UI/UX PR 5: the three vertical hub routes are added on purpose (see docs/uiux-pr5-vertical-hubs.md).
+const PR5_HUB_ROUTES = ["src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx"];
+check("S2", "no route, API handler or migration added", !changed.some((p) => /(^|\/)(page|route|layout)\.tsx?$/.test(p) && !atBase(p) && !PR5_HUB_ROUTES.includes(p)) && !changed.some((p) => p.startsWith("db/") || p.startsWith("src/app/api/")));
 const DECLARED = [PAGE, LAYOUT, HEADER, MENU, DOOR, FRONT, GROUPS, DOC, SELF, "scripts/check-semiconductor-nav.ts", "scripts/check-domain-rank.ts", "scripts/check-universal-improvement.ts",
   "scripts/check-proof-to-pilot.ts", "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
