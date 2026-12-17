@@ -151,7 +151,9 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src
   "fixtures/", "README.md", "package.json", "package-lock.json", "tsconfig.tsbuildinfo", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base db8c0f12 (next.config.ts included)", frozenHit.length === 0, frozenHit.join(", ") || "0");
-check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
+// UI/UX PR 5: the three vertical hub routes are added on purpose (see docs/uiux-pr5-vertical-hubs.md).
+const PR5_HUB_ROUTES = ["src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx"];
+check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p) && !PR5_HUB_ROUTES.includes(p)) && !changed.some((p) => p.startsWith("db/")));
 const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATEST, METRIC, FRONT, PROOFPAGE, BOUNDARY, DOC, SELF, "scripts/check-uiux-pr1.ts", "scripts/uiux-pr2-scope-allowlist.json", "scripts/check-virtual-silicon-v1.3.ts", "scripts/check-virtual-silicon-v1.3a.ts",
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
@@ -160,6 +162,8 @@ const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATES
 const LATER_PR_FILES = ["src/components/nav/WorkbenchBArrange.tsx", "scripts/check-uiux-pr3.ts", "docs/uiux-pr3-workbench-b.md"];
 // UI/UX PR 4: later PR files (see docs/uiux-pr4-proof-acceptance-convert.md).
 LATER_PR_FILES.push("src/components/nav/PipelineNextStep.tsx", "src/app/globals.css", "scripts/check-uiux-pr4.ts", "docs/uiux-pr4-proof-acceptance-convert.md");
+// UI/UX PR 5: later PR files (see docs/uiux-pr5-vertical-hubs.md).
+LATER_PR_FILES.push("src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx", "src/components/nav/VerticalChrome.tsx", "src/components/verticals/VerticalHub.tsx", "src/components/verticals/hubs.ts", "scripts/check-uiux-pr5.ts", "docs/uiux-pr5-vertical-hubs.md");
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 2 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));

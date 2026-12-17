@@ -98,9 +98,13 @@ const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src
   "fixtures/", "README.md", "package.json", "package-lock.json", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
 const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base 068f2f6e", frozenHit.length === 0, frozenHit.join(", ") || "0");
-check("S2", "no route, API handler, layout file or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
+// UI/UX PR 5: the three vertical hub routes are added on purpose (see docs/uiux-pr5-vertical-hubs.md).
+const PR5_HUB_ROUTES = ["src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx"];
+check("S2", "no route, API handler, layout file or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p) && !PR5_HUB_ROUTES.includes(p)) && !changed.some((p) => p.startsWith("db/")));
 const DECLARED = [CHROME, NEXT, LAYOUT, CSS, DOC, SELF, "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/uiux-pr2-scope-allowlist.json"];
-const outside = changed.filter((p) => !DECLARED.includes(p));
+// UI/UX PR 5: later PR files (see docs/uiux-pr5-vertical-hubs.md); each later check scans its own files.
+const LATER_PR_FILES = ["src/components/front/FrontSections.tsx", "src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx", "src/components/nav/VerticalChrome.tsx", "src/components/verticals/VerticalHub.tsx", "src/components/verticals/hubs.ts", "scripts/check-uiux-pr5.ts", "docs/uiux-pr5-vertical-hubs.md", "scripts/check-uiux-pr1.ts"];
+const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 4 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "Customer Execution phase checks are not edited by PR 4", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));
 check("S5", "doc states the base, the behaviour changes and the boundaries", doc.includes("068f2f6e") && doc.includes("Next step") && doc.includes("added evidence") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
