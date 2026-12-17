@@ -61,9 +61,10 @@ check("B3", "strip is on the front page path section beside the journey (nothing
 check("B4", "root layout mounts the pipeline chrome once, before the page", /<PipelineChrome \/>\s*\{children\}/.test(layout) && (layout.match(/<PipelineChrome/g) ?? []).length === 1);
 const routes = [["/workbench", "workbench"], ["/workbench/proof", "proof"], ["/workbench/acceptance", "acceptance"], ["/workbench/convert", "convert"]] as const;
 check("B5", "chrome shows the strip on /workbench, proof, acceptance and convert, on exact paths only", routes.every(([p, s]) => chrome.includes('"' + p + '": { step: "' + s + '"')) && chrome.includes("const route = ROUTES[pathname];") && chrome.includes("if (!route) return null;"));
-check("B6", "proof, acceptance and convert get the shared header; /workbench does not (PR 3)",
+// UI/UX PR 3 adds the shared header to /workbench (see docs/uiux-pr3-workbench-b.md), so B6 accepts both route-table forms.
+check("B6", "proof, acceptance and convert get the shared header; /workbench did not in PR 2 (PR 3 adds it)",
   chrome.includes('"/workbench/proof": { step: "proof", header: "Proof"') && chrome.includes('"/workbench/acceptance": { step: "acceptance", header: "Acceptance"') &&
-  chrome.includes('"/workbench/convert": { step: "convert", header: "Paid conversion"') && chrome.includes('"/workbench": { step: "workbench" }'));
+  chrome.includes('"/workbench/convert": { step: "convert", header: "Paid conversion"') && (chrome.includes('"/workbench": { step: "workbench" }') || chrome.includes('"/workbench": { step: "workbench", header: "Workbench B" }')));
 check("B7", "Virtual Silicon appears only as an added-evidence note on proof and acceptance",
   chrome.includes('header: "Proof", addedEvidence: true') && chrome.includes('header: "Acceptance", addedEvidence: true') && !/convert[^\n]*addedEvidence/.test(chrome) &&
   chrome.includes("only as added evidence") && chrome.includes("SIMULATION_ONLY"));
@@ -155,7 +156,9 @@ const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATES
   "scripts/check-customer-execution-v1.ts", "scripts/check-customer-execution-v1-phase2.ts", "scripts/check-customer-execution-v1-phase3.ts",
   "scripts/check-customer-execution-v1-phase3-1.ts", "scripts/check-customer-execution-v1-phase4.ts", "scripts/check-customer-execution-v1-phase5.ts", "scripts/check-customer-execution-v1-phase6.ts",
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
-const outside = changed.filter((p) => !DECLARED.includes(p));
+// UI/UX PR 3: later PR files (see docs/uiux-pr3-workbench-b.md); each later check scans its own files.
+const LATER_PR_FILES = ["src/components/nav/WorkbenchBArrange.tsx", "scripts/check-uiux-pr3.ts", "docs/uiux-pr3-workbench-b.md"];
+const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 2 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
 check("S5", "doc states the base, the behaviour changes and the boundaries", doc.includes("db8c0f12") && doc.includes("PipelineChrome") && doc.includes("Verified useful outcomes / Total compute cost") && doc.includes("/workbench#run-your-workload") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
