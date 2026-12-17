@@ -98,7 +98,9 @@ const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWi
 check("S1", "no frozen path changed vs base 372378db", frozenHit.length === 0, frozenHit.join(", ") || "0");
 check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p)) && !changed.some((p) => p.startsWith("db/")));
 const DECLARED = [PAGE, CHROME, ARRANGE, DOC, SELF, PR2CHECK, "scripts/uiux-pr2-scope-allowlist.json"];
-const outside = changed.filter((p) => !DECLARED.includes(p));
+// UI/UX PR 4: later PR files (see docs/uiux-pr4-proof-acceptance-convert.md); each later check scans its own files.
+const LATER_PR_FILES = ["src/components/nav/PipelineNextStep.tsx", "src/app/globals.css", "src/app/layout.tsx", "scripts/check-uiux-pr4.ts", "docs/uiux-pr4-proof-acceptance-convert.md"];
+const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 3 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
 check("S5", "doc states the base, the behaviour changes, the anchor fix and the boundaries", doc.includes("372378db") && doc.includes("Platform details") && doc.includes("/workbench/home#outside-verification") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));

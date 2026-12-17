@@ -24,3 +24,38 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/*
+ * UI/UX PR 4: consistent dark styling on the customer pipeline steps (proof, acceptance, paid conversion), matching
+ * PR 1 to PR 3. Presentation only: the step pages, their layouts and the evidence panels are unchanged, so the light
+ * panels are restyled here, scoped to the route chrome the root layout renders on these exact paths.
+ */
+body:has([data-pipeline-chrome="proof"]),
+body:has([data-pipeline-chrome="acceptance"]),
+body:has([data-pipeline-chrome="convert"]) {
+  background: #000000;
+  color: #ffffff;
+}
+body:has([data-pipeline-chrome="acceptance"]) main .text-neutral-600 {
+  color: #a1a1aa;
+}
+body:has([data-pipeline-chrome="acceptance"]) main .bg-neutral-900 {
+  background-color: #059669;
+  color: #ffffff;
+}
+body:has([data-pipeline-chrome="acceptance"]) main .bg-neutral-900:hover {
+  background-color: #10b981;
+}
+body:has([data-pipeline-chrome="acceptance"]) .bg-white {
+  background-color: #09090b;
+  color: #e4e4e7;
+  border: 1px solid #27272a;
+}
+body:has([data-pipeline-chrome="acceptance"]) .bg-white .text-neutral-600 {
+  color: #a1a1aa;
+}
+body:has([data-pipeline-chrome="acceptance"]) .bg-white .border-neutral-300 {
+  border-color: #27272a;
+}
+body:has([data-pipeline-chrome="acceptance"]) .bg-white .text-emerald-700 {
+  color: #34d399;
+}

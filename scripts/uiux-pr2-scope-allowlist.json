@@ -5,7 +5,12 @@
     "scripts/check-virtual-silicon-v1.3a.ts",
     "src/components/nav/WorkbenchBArrange.tsx",
     "scripts/check-uiux-pr3.ts",
-    "docs/uiux-pr3-workbench-b.md"
+    "docs/uiux-pr3-workbench-b.md",
+    "src/components/nav/PipelineNextStep.tsx",
+    "src/app/globals.css",
+    "scripts/check-uiux-pr4.ts",
+    "docs/uiux-pr4-proof-acceptance-convert.md"
   ],
-  "_comment_pr3": "UI/UX PR 3 adds its three files here (none of the names is banned; listed here so the PR 2 mechanism covers later PRs in one place). See docs/uiux-pr3-workbench-b.md."
+  "_comment_pr3": "UI/UX PR 3 adds its three files here (none of the names is banned; listed here so the PR 2 mechanism covers later PRs in one place). See docs/uiux-pr3-workbench-b.md.",
+  "_comment_pr4": "UI/UX PR 4 adds its files here (none of the names is banned). See docs/uiux-pr4-proof-acceptance-convert.md."
 }

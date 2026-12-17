@@ -158,6 +158,8 @@ const DECLARED = [WS, STRIP, CHROME, LAYOUT, PAGE, DOOR, START, EMERGENCE, LATES
   "scripts/check-customer-execution-v1-phase6-1.ts", "scripts/check-customer-execution-v1-phase7.ts", "scripts/check-customer-execution-v1-phase8.ts"];
 // UI/UX PR 3: later PR files (see docs/uiux-pr3-workbench-b.md); each later check scans its own files.
 const LATER_PR_FILES = ["src/components/nav/WorkbenchBArrange.tsx", "scripts/check-uiux-pr3.ts", "docs/uiux-pr3-workbench-b.md"];
+// UI/UX PR 4: later PR files (see docs/uiux-pr4-proof-acceptance-convert.md).
+LATER_PR_FILES.push("src/components/nav/PipelineNextStep.tsx", "src/app/globals.css", "scripts/check-uiux-pr4.ts", "docs/uiux-pr4-proof-acceptance-convert.md");
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 2 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
