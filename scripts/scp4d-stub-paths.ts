@@ -26,6 +26,12 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/vs-scp-evidence/index.ts", // SCP4D_STUB: later evidence-only suture
   "src/components/proof/VsScpEvidenceCard.tsx", // SCP4D_STUB: later evidence-only suture
   "scripts/check-vs-scp-evidence-suture.ts", // SCP4D_STUB: later evidence-only suture
+  "src/lib/software-models/virtual-silicon-exec.ts", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/software-models/scp4d-processor.ts", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/software-models/cross-validator.ts", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/software-models/index.ts", // SCP4D_STUB: later software-model cross-validation
+  "scripts/check-software-model-cross-validation.ts", // SCP4D_STUB: later software-model cross-validation
+  "docs/software-model-cross-validation.md", // SCP4D_STUB: later software-model cross-validation
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
