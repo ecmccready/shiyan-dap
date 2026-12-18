@@ -52,6 +52,7 @@ export const SCP4D_STUB_HARDENED_FILES: readonly string[] = [
   "scripts/check-scp4d-engine-stub.ts",
   "scripts/scp4d-stub-paths.ts",
   "scripts/uiux-pr2-scope-allowlist.json", // SCP4D_STUB: later scope allowlist entry, added lines only
+  "src/app/layout.tsx", // SCP4D_STUB: later evidence-only suture mount, added lines only
 ];
 /** The only files whose existing lines the hardening may rewrite (the two libs and the stub check); removals anywhere else still fail. */
 export const SCP4D_STUB_HARDENED_REWRITES: readonly string[] = [
