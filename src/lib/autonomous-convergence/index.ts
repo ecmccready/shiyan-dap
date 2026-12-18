@@ -52,3 +52,19 @@ export {
   type ConvergenceTraceEntry,
   type ExecutionSubstrate,
 } from "./loop";
+
+export {
+  CONVERGENCE_EVIDENCE_BOUNDARY_STATEMENT,
+  CONVERGENCE_EVIDENCE_CONTRACT_VERSION,
+  CONVERGENCE_EVIDENCE_LABELS,
+  CONVERGENCE_EVIDENCE_SUBSTRATE,
+  DEFAULT_CONVERGENCE_EVIDENCE_OPTIONS,
+  composeConvergenceEvidence,
+  recomputeConvergenceEvidenceSha256,
+  type ConvergenceEvidenceBundle,
+  type ConvergenceEvidenceOptions,
+  type ConvergenceEvidenceOutcome,
+  type ConvergenceEvidenceRejection,
+  type ConvergenceEvidenceSuccess,
+  type ConvergenceFamilyEvidenceRow,
+} from "./evidence";
