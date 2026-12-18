@@ -17,8 +17,7 @@
  * distinct from physically validated silicon; physical board remains "needs real board".
  */
 import { canonicalJson, hashOf, sha256Typed } from "../aethel-v1/sha256";
-import type { FamilyId, LeafSpec } from "../aethel-v1/types";
-import { FAMILIES, FAMILY_IDS } from "../aethel-v1/workloads";
+import { FAMILIES, FAMILY_IDS, type FamilyId, type LeafSpec } from "../aethel-v1/workloads";
 import {
   CONVERGENCE_BOUNDARY_STATEMENT,
   CrossWorkloadMemory,
@@ -445,7 +444,7 @@ export function runSoftwareModelCrossValidation(
   }
   const batch = runConvergenceBatch({
     tenantId,
-    substrate: "CPU",
+    substrate: "cpu-hosted",
     leaves,
     memory,
   });

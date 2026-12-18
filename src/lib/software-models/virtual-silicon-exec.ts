@@ -10,8 +10,7 @@
  * physical chip remains NOT_ESTABLISHED and physical board remains "needs real board".
  */
 import { hashOf, sha256Typed } from "../aethel-v1/sha256";
-import type { FamilyId, WorkloadInput } from "../aethel-v1/types";
-import { FAMILY_IDS } from "../aethel-v1/workloads";
+import { FAMILY_IDS, type FamilyId, type WorkloadInput } from "../aethel-v1/workloads";
 
 export const VS_EXEC_CONTRACT_VERSION = "aethel.vs-exec/1" as const;
 export const VS_EXEC_COMPONENT_STATUS = "SOFTWARE_EXECUTABLE" as const;
