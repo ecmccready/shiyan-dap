@@ -1,6 +1,14 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/scp4d-hw-proof/oracle.ts",
+    "src/lib/scp4d-hw-proof/exhaustive.ts",
+    "src/lib/scp4d-hw-proof/formal-properties.ts",
+    "src/lib/scp4d-hw-proof/differential.ts",
+    "src/lib/scp4d-hw-proof/bundle.ts",
+    "src/lib/scp4d-hw-proof/index.ts",
+    "scripts/check-scp4d-hw-proof.ts",
+    "docs/scp4d-independent-hardware-proof-spec.md",
     "src/lib/software-models/virtual-silicon-exec.ts",
     "src/lib/software-models/scp4d-processor.ts",
     "src/lib/software-models/cross-validator.ts",
