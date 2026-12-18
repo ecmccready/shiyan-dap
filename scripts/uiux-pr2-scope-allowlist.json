@@ -1,6 +1,12 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/autonomous-convergence/evidence.ts",
+    "src/components/proof/ConvergenceEvidenceCard.tsx",
+    "scripts/check-convergence-evidence-phase2.ts",
+    "src/lib/vs-scp-evidence/index.ts",
+    "src/components/proof/VsScpEvidenceCard.tsx",
+    "scripts/check-vs-scp-evidence-suture.ts",
     "docs/software-native-autonomous-convergence.md",
     "src/lib/autonomous-convergence/barrier-node.ts",
     "src/lib/autonomous-convergence/memory.ts",
