@@ -5,17 +5,13 @@
  * Never returns runner tokens, token hashes, or raw outputs.
  */
 import { TENANT_ID_PATTERN } from "../../core/tenant-auth";
-import { BYOB_PROVENANCE_LABEL, BYOB_RUNNER_ID_PATTERN, toPublicRunnerView, type ByobRunnerPublicView } from "../customer-execution-byob/contract";
+import { BYOB_RUNNER_ID_PATTERN, toPublicRunnerView, type ByobRunnerPublicView } from "../customer-execution-byob/contract";
 import { configuredByobStore, type ByobOperatorSummary, type ByobStore } from "../customer-execution-byob/store";
 
 type Env = Record<string, string | undefined>;
 
-export const BYOB_OPERATOR_PANEL_ID = "operator-byob-panel";
+export { BYOB_OPERATOR_NOTE, BYOB_OPERATOR_PANEL_ID } from "./byob-operator-constants";
 export const BYOB_OPERATOR_READ_FAILED_MESSAGE = "BYOB storage is unavailable (migration 010 may not be applied yet).";
-export const BYOB_OPERATOR_NOTE =
-  "Customer-hosted BYOB CPU runners only. Verified runs carry '" +
-  BYOB_PROVENANCE_LABEL +
-  "', contribute 0 ms to Shiyan-hosted metered CPU, and are excluded from Phase 8 hosted CSV usage statements.";
 
 export type ByobOperatorReadResult =
   | { readonly ok: true; readonly summary: ByobOperatorSummary }

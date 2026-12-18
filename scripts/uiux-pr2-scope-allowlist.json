@@ -39,6 +39,7 @@
     "src/app/api/v1/byob/leases/[leaseId]/submit/route.ts",
     "src/app/api/v1/byob/leases/[leaseId]/abort/route.ts",
     "src/lib/customer-execution-operator/byob-operator.ts",
+    "src/lib/customer-execution-operator/byob-operator-constants.ts",
     "src/app/ops/customer-execution/byob-action.ts",
     "src/components/customer-execution/OperatorByobPanel.tsx",
     "scripts/check-customer-execution-v1-phase9.ts",

@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  BYOB_OPERATOR_NOTE,
-  BYOB_OPERATOR_PANEL_ID,
-  type ByobOperatorReadResult,
-  type ByobOperatorRevokeResult,
+import { BYOB_OPERATOR_NOTE, BYOB_OPERATOR_PANEL_ID } from "@/lib/customer-execution-operator/byob-operator-constants";
+import type {
+  ByobOperatorReadResult,
+  ByobOperatorRevokeResult,
 } from "@/lib/customer-execution-operator/byob-operator";
 import type { ByobOperatorSummary } from "@/lib/customer-execution-byob/store";
 

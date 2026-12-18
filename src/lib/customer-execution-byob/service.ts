@@ -369,7 +369,7 @@ export async function enqueueByobJob(
     targetRunnerId = body.target_runner_id.trim();
   }
 
-  let maxAttempts = BYOB_LIMITS.defaultMaxAttempts;
+  let maxAttempts: number = BYOB_LIMITS.defaultMaxAttempts;
   if (body.max_attempts !== undefined) {
     if (
       typeof body.max_attempts !== "number" ||
@@ -522,7 +522,7 @@ export async function claimByobLease(
     return err(429, "RATE_LIMITED", "Lease claim rate limit exceeded");
   }
 
-  let leaseTtlSeconds = BYOB_LIMITS.defaultLeaseTtlSeconds;
+  let leaseTtlSeconds: number = BYOB_LIMITS.defaultLeaseTtlSeconds;
   if (body !== null && body !== undefined) {
     if (!isPlainObject(body)) {
       return err(400, "INVALID_BODY", "Request body must be a JSON object");
