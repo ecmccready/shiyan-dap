@@ -5,6 +5,8 @@ import { OperatorWorkloadsPanel } from "@/components/customer-execution/Operator
 import { operatorGateConfigured } from "@/lib/customer-execution-operator/operator-read";
 import { unlockOperatorView } from "./actions";
 import { prepareUsageStatement } from "./statement-action";
+import { OperatorByobPanel } from "@/components/customer-execution/OperatorByobPanel";
+import { readByobOperatorSummary, revokeByobRunnerAsOperator } from "./byob-action";
 
 /**
  * Customer Execution v1, Phase 7 — read-only operator page. Not linked from any customer-facing navigation.
@@ -28,6 +30,7 @@ export default async function OperatorCustomerExecutionPage() {
     <main className="min-h-screen bg-zinc-950 px-6 py-10 text-zinc-100">
       <div className="mx-auto max-w-6xl">
         <OperatorWorkloadsPanel unlock={unlockOperatorView} prepareStatement={prepareUsageStatement} />
+        <OperatorByobPanel readSummary={readByobOperatorSummary} revokeRunner={revokeByobRunnerAsOperator} />
       </div>
     </main>
   );

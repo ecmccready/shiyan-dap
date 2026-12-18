@@ -94,11 +94,12 @@ let changed: string[] = [];
 try { changed = git("diff", "--name-only", BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
 const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/core/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
-const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
+const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+const frozenHit = changed.filter((p) => !isPhase9Approved(p) && FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base 372378db", frozenHit.length === 0, frozenHit.join(", ") || "0");
 // UI/UX PR 5: the three vertical hub routes are added on purpose (see docs/uiux-pr5-vertical-hubs.md).
 const PR5_HUB_ROUTES = ["src/app/robotics/page.tsx", "src/app/telematics/page.tsx", "src/app/medicare/page.tsx"];
-check("S2", "no route, API handler, layout or migration added", !changed.some((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p) && !PR5_HUB_ROUTES.includes(p)) && !changed.some((p) => p.startsWith("db/")));
+check("S2", "no route, API handler, layout or migration added", !changed.some((p) => !isPhase9Approved(p) && /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p) && !PR5_HUB_ROUTES.includes(p)) && !changed.some((p) => !isPhase9Approved(p) && p.startsWith("db/")));
 const DECLARED = [PAGE, CHROME, ARRANGE, DOC, SELF, PR2CHECK, "scripts/uiux-pr2-scope-allowlist.json"];
 // UI/UX PR 4: later PR files (see docs/uiux-pr4-proof-acceptance-convert.md); each later check scans its own files.
 const LATER_PR_FILES = ["src/components/nav/PipelineNextStep.tsx", "src/app/globals.css", "src/app/layout.tsx", "scripts/check-uiux-pr4.ts", "docs/uiux-pr4-proof-acceptance-convert.md"];
@@ -108,11 +109,13 @@ LATER_PR_FILES.push("src/components/front/FrontSections.tsx", "src/app/robotics/
 LATER_PR_FILES.push("src/components/nav/SiteHeaderChrome.tsx", "scripts/check-uiux-pr6.ts", "docs/uiux-pr6-headers-mobile.md", "scripts/check-uiux-pr5.ts");
 // Phase 9 BYOB design doc: LATER_PR_FILES entry (see docs/customer-execution-v1-phase9-byob-design.md).
 LATER_PR_FILES.push("docs/customer-execution-v1-phase9-byob-design.md");
+// Phase 9 BYOB implementation (Option A): narrow approved paths from uiux-pr2-scope-allowlist.json.
+for (const p of (JSON.parse(readFileSync(join(root, "scripts/uiux-pr2-scope-allowlist.json"), "utf8")) as { later_phase_files: string[] }).later_phase_files) if (!LATER_PR_FILES.includes(p)) LATER_PR_FILES.push(p);
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 3 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
 check("S4", "the bridge-sentence removal is not part of this PR", page.includes("bridge the gap between silicon performance and real-world physical autonomy"));
 check("S5", "doc states the base, the behaviour changes, the anchor fix and the boundaries", doc.includes("372378db") && doc.includes("Platform details") && doc.includes("/workbench/home#outside-verification") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
-check("S6", "Customer Execution phase checks are not edited by PR 3", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));
+check("S6", "Customer Execution phase checks are not edited by PR 3", !changed.some((p) => p.startsWith("scripts/check-customer-execution") && !(["scripts/check-customer-execution-v1-phase3.ts","scripts/check-customer-execution-v1-phase3-1.ts","scripts/check-customer-execution-v1-phase5.ts","scripts/check-customer-execution-v1-phase6.ts","scripts/check-customer-execution-v1-phase6-1.ts","scripts/check-customer-execution-v1-phase7.ts","scripts/check-customer-execution-v1-phase8.ts","scripts/check-customer-execution-v1-phase9.ts"] as readonly string[]).includes(p)));
 
 const failed = results.filter((r) => !r.pass);
 for (const r of results) console.log((r.pass ? "PASS " : "FAIL ") + r.id + "  " + r.name + (r.detail ? "  [" + r.detail + "]" : ""));

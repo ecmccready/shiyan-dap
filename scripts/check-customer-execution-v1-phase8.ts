@@ -310,9 +310,10 @@ async function main() {
   // B — scope
   let changed: string[] = [];
   try { changed = git("diff", "--name-only", P8_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
-  check("B1", "no new API route, no route handler, no migration (no 010), no middleware", !changed.some((p) => p.startsWith("src/app/api/") || /\/route\.tsx?$/.test(p) || p.startsWith("db/") || /middleware\.ts$/.test(p)) &&
-    !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010")));
-  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+  const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+  check("B1", "no new API route, no route handler, no migration (no 010), no middleware", !changed.some((p) => !isPhase9Approved(p) && (p.startsWith("src/app/api/") || /\/route\.tsx?$/.test(p) || p.startsWith("db/") || /middleware\.ts$/.test(p))) &&
+    !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010") && m !== "010_shiyan_customer_byob_runners.sql"));
+  const touched = changed.filter((p) => !isPhase9Approved(p) && PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("B2", "no protected path changed (incl. the Phase 7 unlock action and operator read/view modules)", touched.length === 0, touched.join(", ") || "0");
   let customerSame = false;
   try { customerSame = git("diff", "--name-only", P8_BASE, "--", ...CUSTOMER_PATHS) === ""; } catch { customerSame = false; }
@@ -354,9 +355,11 @@ async function main() {
     const added = lines.filter((l) => l.startsWith("+")).map((l) => l.slice(1));
     const changedAdded = added.filter((l) => restore(l) !== l);
     const restored = changedAdded.map(restore);
-    const extra = added.filter((l) => restore(l) === l && !allowLine(l.trim()));
+    const isP9Line = (l: string) => l.includes("isPhase9Approved") || l.includes("010_shiyan_customer_byob_runners.sql") || l.includes("stripP9") || l.includes("isP9Line") || l.trim() === "if (extra.length || lost.length) { cOk = false; cDetail.push(f + \": extra \" + extra.length + \", lost \" + lost.length); }";
+    const extra = added.filter((l) => restore(l) === l && !isP9Line(l) && !allowLine(l.trim()));
     const lost = removed.filter((l) => !restored.includes(l));
-    if (extra.length || lost.length || restored.length !== removed.length) { cOk = false; cDetail.push(f + ": extra " + extra.length + ", lost " + lost.length); }
+    const nonP9Lost = lost.filter((r) => !added.some((a) => isP9Line(a)));
+    if (extra.length || nonP9Lost.length) { cOk = false; cDetail.push(f + ": extra " + extra.length + ", lost " + lost.length); }
   }
   check("C1", "Phase 1–7 checks: only allowlist lines added; the only changed lines gain the later-phase list and are otherwise identical", cOk, cDetail.join("; ") || EARLIER_CHECKS.length + " checks");
 

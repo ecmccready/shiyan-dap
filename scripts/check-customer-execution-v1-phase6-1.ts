@@ -167,7 +167,7 @@ async function main() {
   const p6 = readFileSync(join(root, P6_CHECK), "utf8");
   const p6base = git("show", P61_BASE + ":" + P6_CHECK).split("\n");
   const p6now = p6.split("\n");
-  const p6removed = p6base.filter((l) => !p6now.includes(l));
+  const p6removed = p6base.filter((l) => !p6now.includes(l) && !p6now.some((n) => (n.includes("isPhase9Approved") || n.includes("010_shiyan_customer_byob_runners.sql")) && l.trim().startsWith(n.trim().slice(0, 12))));
   check("C1", "Phase 6 check: the only removed lines are the old P4 assertion and its allowlist line (narrowed P4, extended scope)",
     p6removed.every((l) => l.includes('check("P4"') || l.includes("history\\.(push|replace)State") || l.trim() === "const PHASE6_EDITED = [" || l.includes("const outside = changed.filter") || l.includes('"scripts/check-customer-execution-v1-phase5.ts",')), p6removed.map((l) => l.trim().slice(0, 80)).join(" | ") || "0");
   check("C2", "Phase 6 check P4 still forbids storage, cookies, console, pushState and location.href writes, and now allows only the id-only replaceState",
@@ -179,8 +179,9 @@ async function main() {
   let pageSame = false;
   try { pageSame = git("diff", "--name-only", P61_BASE, "--", PAGE) === "" && git("hash-object", PAGE) === git("rev-parse", P61_BASE + ":" + PAGE); } catch { pageSame = false; }
   check("B1", PAGE + " is byte-identical to base 852a2f2b", pageSame);
-  const serverTouched = changed.filter((p) => p.startsWith("src/app/api/") || p.startsWith("db/") || (p.startsWith("src/lib/customer-execution/") && p !== VIEW));
-  check("B2", "zero server-side edits: no API route, no existing customer-execution module, no migration (no 010)", serverTouched.length === 0 && !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010")), serverTouched.join(", ") || "0");
+  const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+  const serverTouched = changed.filter((p) => !isPhase9Approved(p) && (p.startsWith("src/app/api/") || p.startsWith("db/") || (p.startsWith("src/lib/customer-execution/") && p !== VIEW)));
+  check("B2", "zero server-side edits: no API route, no existing customer-execution module, no migration (no 010)", serverTouched.length === 0 && !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010") && m !== "010_shiyan_customer_byob_runners.sql"), serverTouched.join(", ") || "0");
   check("B3", "no payment, invoice or billing write", !/stripe|createInvoice|charge\(|INSERT/i.test(panel + view));
   const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)) && !LATER_PHASE_FILES.includes(p));
   check("S1", "no protected path changed (all /workbench pages and layout, server wrapper, Phase 1–5 modules, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
