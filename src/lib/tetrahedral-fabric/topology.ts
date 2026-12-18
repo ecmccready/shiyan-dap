@@ -223,7 +223,7 @@ export function getTetrahedralTopology(
       }
     }
   }
-  const averageDegree = chipCount === 0 ? 0 : (2 * links.length) / chipCount;
+  const averageDegree = (2 * links.length) / chipCount;
   const chipIds = Array.from({ length: chipCount }, (_, idx) => idx);
   const hierarchy = buildHierarchy(chipIds, 0, "root");
   const core = {
