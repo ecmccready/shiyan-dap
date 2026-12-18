@@ -5,6 +5,7 @@ import PipelineChrome from "@/components/nav/PipelineChrome";
 import SiteHeaderChrome from "@/components/nav/SiteHeaderChrome";
 import VerticalChrome from "@/components/nav/VerticalChrome";
 import PipelineNextStep from "@/components/nav/PipelineNextStep";
+import { VsScpEvidenceCard } from "@/components/proof/VsScpEvidenceCard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,6 +39,7 @@ export default function RootLayout({
         <PipelineChrome />
         {children}
         <PipelineNextStep placement="bottom" />
+        <VsScpEvidenceCard />
       </body>
     </html>
   );
