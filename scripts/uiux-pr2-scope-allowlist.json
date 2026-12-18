@@ -51,12 +51,17 @@
     "scripts/check-customer-execution-v1-phase6-1.ts",
     "scripts/check-customer-execution-v1-phase7.ts",
     "scripts/check-customer-execution-v1-phase8.ts",
-    "scripts/check-uiux-pr1.ts"
+    "scripts/check-uiux-pr1.ts",
+    "scripts/byob-reference-runner.ts",
+    "scripts/pilot-byob-smoke.ts",
+    "scripts/byob-runner-offline-check.ts",
+    "docs/customer-execution-v1-phase9-byob-pilot.md"
   ],
   "_comment_pr3": "UI/UX PR 3 adds its three files here (none of the names is banned; listed here so the PR 2 mechanism covers later PRs in one place). See docs/uiux-pr3-workbench-b.md.",
   "_comment_pr4": "UI/UX PR 4 adds its files here (none of the names is banned). See docs/uiux-pr4-proof-acceptance-convert.md.",
   "_comment_pr5": "UI/UX PR 5 adds its files here (none of the names is banned). See docs/uiux-pr5-vertical-hubs.md.",
   "_comment_pr6": "UI/UX PR 6 adds its files here (none of the names is banned). See docs/uiux-pr6-headers-mobile.md.",
   "_comment_phase9_byob_design": "Customer Execution Phase 9 BYOB design doc adds its design document here (proposal only; no code, endpoint or migration). See docs/customer-execution-v1-phase9-byob-design.md.",
-  "_comment_phase9_byob_impl": "Customer Execution Phase 9 BYOB implementation (Option A owner-approved narrow allowlist): /api/v1/byob/**, unapplied migration 010, src/lib/customer-execution-byob/**, additive /ops/customer-execution BYOB operator controls, and scripts/check-customer-execution-v1-phase9.ts."
+  "_comment_phase9_byob_impl": "Customer Execution Phase 9 BYOB implementation (Option A owner-approved narrow allowlist): /api/v1/byob/**, unapplied migration 010, src/lib/customer-execution-byob/**, additive /ops/customer-execution BYOB operator controls, and scripts/check-customer-execution-v1-phase9.ts.",
+  "_comment_phase9_byob_runner": "Phase 9 BYOB reference outbound runner, offline runner acceptance check, single-tenant pilot smoke script, and pilot runbook (scripts and docs only; no endpoint, migration, or secret)."
 }
