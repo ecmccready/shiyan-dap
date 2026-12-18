@@ -1,6 +1,14 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/tetrahedral-fabric/topology.ts",
+    "src/lib/tetrahedral-fabric/chip-node.ts",
+    "src/lib/tetrahedral-fabric/partitioner.ts",
+    "src/lib/tetrahedral-fabric/coordinator.ts",
+    "src/lib/tetrahedral-fabric/workspace-a-selector.ts",
+    "src/lib/tetrahedral-fabric/index.ts",
+    "scripts/check-tetrahedral-compute-fabric.ts",
+    "docs/replicated-tetrahedral-compute-foundation.md",
     "src/lib/scp4d-hw-proof/oracle.ts",
     "src/lib/scp4d-hw-proof/exhaustive.ts",
     "src/lib/scp4d-hw-proof/formal-properties.ts",

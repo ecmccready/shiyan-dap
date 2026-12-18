@@ -32,6 +32,14 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/software-models/index.ts", // SCP4D_STUB: later software-model cross-validation
   "scripts/check-software-model-cross-validation.ts", // SCP4D_STUB: later software-model cross-validation
   "docs/software-model-cross-validation.md", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/tetrahedral-fabric/topology.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "src/lib/tetrahedral-fabric/chip-node.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "src/lib/tetrahedral-fabric/partitioner.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "src/lib/tetrahedral-fabric/coordinator.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "src/lib/tetrahedral-fabric/workspace-a-selector.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "src/lib/tetrahedral-fabric/index.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "scripts/check-tetrahedral-compute-fabric.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
+  "docs/replicated-tetrahedral-compute-foundation.md", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
   "src/lib/scp4d-hw-proof/oracle.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
   "src/lib/scp4d-hw-proof/exhaustive.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
   "src/lib/scp4d-hw-proof/formal-properties.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
