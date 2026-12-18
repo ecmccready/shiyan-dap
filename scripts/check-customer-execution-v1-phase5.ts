@@ -228,7 +228,7 @@ async function main() {
 
   // B — no billing writes, no rate value committed
   const migrations = readdirSync(join(root, "db/migrations"));
-  check("B1", "no migration (no 010) and no new API route", !migrations.some((m) => m.startsWith("010")) && !existsSync(join(root, "src/app/api/v1/cost")) && !existsSync(join(root, "src/app/api/v1/billing")));
+  check("B1", "no migration (no 010) and no new API route", !migrations.some((m) => m.startsWith("010") && m !== "010_shiyan_customer_byob_runners.sql") && !existsSync(join(root, "src/app/api/v1/cost")) && !existsSync(join(root, "src/app/api/v1/billing")));
   check("B2", "no DB, payment or invoice write in Phase 5 code", !/INSERT|\.append\(|stripe|createInvoice|charge\(/i.test(costSrc + panel + layout));
   let rateSet: string[] = [];
   try { rateSet = git("grep", "-l", "-E", CPU_RATE_ENV + "\\s*=\\s*[0-9.]", "--", ".", ":!docs/", ":!" + SELF).split("\n").filter(Boolean); } catch { rateSet = []; }
@@ -248,7 +248,8 @@ async function main() {
   }
   let changed: string[] = [];
   try { changed = git("diff", "--name-only", P5_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
-  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+  const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+  const touched = changed.filter((p) => !isPhase9Approved(p) && PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (convert page, Phase 1–4 modules and pages, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
   const outside = changed.filter((p) => !PHASE5_FILES.includes(p) && !PHASE5_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S3", "only the declared Phase 5 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");

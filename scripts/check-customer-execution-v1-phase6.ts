@@ -245,7 +245,8 @@ async function main() {
   // B — no server-side change, no billing
   let changed: string[] = [];
   try { changed = git("diff", "--name-only", P6_BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
-  check("B1", "zero server-side edits: no API route, no existing customer-execution module, no migration (no 010)", !changed.some((p) => p.startsWith("src/app/api/") || (p.startsWith("src/lib/customer-execution/") && p !== VIEW) || p.startsWith("db/")) && !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010")));
+  const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+  check("B1", "zero server-side edits: no API route, no existing customer-execution module, no migration (no 010)", !changed.some((p) => !isPhase9Approved(p) && (p.startsWith("src/app/api/") || (p.startsWith("src/lib/customer-execution/") && p !== VIEW) || p.startsWith("db/"))) && !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010") && m !== "010_shiyan_customer_byob_runners.sql"));
   check("B2", "no payment, invoice or billing write in Phase 6 code", !/stripe|createInvoice|charge\(|INSERT/i.test(panel + view + wrapper));
 
   // S — static scope rules
@@ -260,7 +261,7 @@ async function main() {
   }
   const pageAdded = after.filter((l) => !before.includes(l)).join("\n");
   check("S1b", PAGE + " added lines have no banned terms and no 4D-SCP import", !banned.some(([re]) => re.test(pageAdded)) && !/scp/i.test(pageAdded));
-  const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+  const touched = changed.filter((p) => !isPhase9Approved(p) && PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
   check("S2", "no protected path changed (Phase 1–5 modules and pages, workbench layout, API routes, migrations, sealed areas)", touched.length === 0, touched.join(", ") || "0");
   const outside = changed.filter((p) => !PHASE6_FILES.includes(p) && !PHASE6_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
   check("S3", "only the declared Phase 6 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");

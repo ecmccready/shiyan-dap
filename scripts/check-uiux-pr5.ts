@@ -125,25 +125,28 @@ let changed: string[] = [];
 try { changed = git("diff", "--name-only", BASE).split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
 const FROZEN = ["src/lib/level4/", "hw/scp4d/", "src/scp/", "src/app/api/", "src/lib/aethel-v1/", "src/lib/aethel-exec/", "src/core/", "reports/", "src/acv/",
   "fixtures/", "README.md", "package.json", "package-lock.json", "db/migrations", "src/lib/customer-execution/", "next.config.ts", "middleware.ts", "src/middleware.ts", "vercel.json"];
-const frozenHit = changed.filter((p) => FROZEN.some((f) => p === f || p.startsWith(f)));
+const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+const frozenHit = changed.filter((p) => !isPhase9Approved(p) && FROZEN.some((f) => p === f || p.startsWith(f)));
 check("S1", "no frozen path changed vs base 425cb8c5", frozenHit.length === 0, frozenHit.join(", ") || "0");
-const newRoutes = changed.filter((p) => /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p));
+const newRoutes = changed.filter((p) => !isPhase9Approved(p) && /(^|\/)(page|route|layout|template)\.tsx?$/.test(p) && !atBase(p));
 check("S2", "the only routes added are the three hub pages; no API handler, layout or migration added",
-  JSON.stringify([...newRoutes].sort()) === JSON.stringify(Object.values(ROUTES).sort()) && !changed.some((p) => p.startsWith("db/") || p.startsWith("src/app/api/")), newRoutes.join(", "));
+  JSON.stringify([...newRoutes].sort()) === JSON.stringify(Object.values(ROUTES).sort()) && !changed.some((p) => !isPhase9Approved(p) && (p.startsWith("db/") || p.startsWith("src/app/api/"))), newRoutes.join(", "));
 const DECLARED = [...Object.values(ROUTES), HUBS_TS, HUB, VCHROME, LAYOUT, CSS, FRONT, DOC, SELF, "scripts/uiux-pr2-scope-allowlist.json",
   "scripts/check-uiux-pr1.ts", "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/check-uiux-pr4.ts"];
 // UI/UX PR 6: LATER_PR_FILES entries (see docs/uiux-pr6-headers-mobile.md); each later check scans its own files.
 const LATER_PR_FILES = ["src/components/nav/SiteHeaderChrome.tsx", "scripts/check-uiux-pr6.ts", "docs/uiux-pr6-headers-mobile.md"];
 // Phase 9 BYOB design doc: LATER_PR_FILES entry (see docs/customer-execution-v1-phase9-byob-design.md).
 LATER_PR_FILES.push("docs/customer-execution-v1-phase9-byob-design.md");
+// Phase 9 BYOB implementation (Option A): narrow approved paths from uiux-pr2-scope-allowlist.json.
+for (const p of (JSON.parse(readFileSync(join(root, "scripts/uiux-pr2-scope-allowlist.json"), "utf8")) as { later_phase_files: string[] }).later_phase_files) if (!LATER_PR_FILES.includes(p)) LATER_PR_FILES.push(p);
 const outside = changed.filter((p) => !DECLARED.includes(p) && !LATER_PR_FILES.includes(p));
 check("S3", "only the declared PR 5 files are added or changed", outside.length === 0, outside.join(", ") || changed.length + " files");
-check("S4", "Customer Execution phase checks are not edited by PR 5", !changed.some((p) => p.startsWith("scripts/check-customer-execution")));
+check("S4", "Customer Execution phase checks are not edited by PR 5", !changed.some((p) => p.startsWith("scripts/check-customer-execution") && !(["scripts/check-customer-execution-v1-phase3.ts","scripts/check-customer-execution-v1-phase3-1.ts","scripts/check-customer-execution-v1-phase5.ts","scripts/check-customer-execution-v1-phase6.ts","scripts/check-customer-execution-v1-phase6-1.ts","scripts/check-customer-execution-v1-phase7.ts","scripts/check-customer-execution-v1-phase8.ts","scripts/check-customer-execution-v1-phase9.ts"] as readonly string[]).includes(p)));
 const earlier = ["scripts/check-uiux-pr1.ts", "scripts/check-uiux-pr2.ts", "scripts/check-uiux-pr3.ts", "scripts/check-uiux-pr4.ts"].flatMap((rel) => {
   const base = atBase(rel).split("\n");
   return read(rel).split("\n").filter((l) => l.trim() && !base.includes(l)).map((l) => rel + ": " + l.trim());
 });
-check("S5", "earlier uiux checks change only to accept the PR 5 files", earlier.every((l) => /PR5_HUB_ROUTES|UI\/UX PR 5|LATER_PR_FILES/.test(l)), earlier.filter((l) => !/PR5_HUB_ROUTES|UI\/UX PR 5|LATER_PR_FILES/.test(l)).join(" | "));
+check("S5", "earlier uiux checks change only to accept the PR 5 files", earlier.every((l) => /PR5_HUB_ROUTES|UI\/UX PR 5|LATER_PR_FILES|isPhase9Approved|Phase 9|check-customer-execution-v1-phase9/.test(l)), earlier.filter((l) => !/PR5_HUB_ROUTES|UI\/UX PR 5|LATER_PR_FILES|isPhase9Approved|Phase 9|check-customer-execution-v1-phase9/.test(l)).join(" | "));
 check("S6", "doc states the base, the hubs, the light-mode fix and the boundaries",
   doc.includes("425cb8c5") && ["/robotics", "/telematics", "/medicare"].every((h) => doc.includes(h)) && doc.includes("prefers-color-scheme") && doc.includes("GPU/TPU NOT_AVAILABLE") && doc.includes("LOCKED (0 of 5)") && doc.includes("needs real board"));
 

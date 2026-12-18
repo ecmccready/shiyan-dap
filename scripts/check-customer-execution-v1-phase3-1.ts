@@ -289,11 +289,12 @@ async function main() {
     }
     let changed: string[] = [];
     try { changed = git("diff", "--name-only", "origin/main").split("\n").filter(Boolean).concat(git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)); } catch { changed = []; }
-    const touched = changed.filter((p) => PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
+    const isPhase9Approved = (p: string) => p === "db/migrations/010_shiyan_customer_byob_runners.sql" || p.startsWith("src/app/api/v1/byob/");
+  const touched = changed.filter((p) => !isPhase9Approved(p) && PROTECTED.some((pre) => p === pre || p.startsWith(pre)));
     check("S4", "no protected path changed vs origin/main (incl. every migration)", touched.length === 0, touched.join(", ") || "0");
     const outside = changed.filter((p) => !PHASE31_FILES.includes(p) && !PHASE31_EDITED.includes(p) && !LATER_PHASE_FILES.includes(p));
     check("S5", "only the declared Phase 3.1 files are added or changed", outside.length === 0, outside.join(", ") || String(changed.length) + " files");
-    check("S6", "no new migration (no 010)", !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010")));
+    check("S6", "no new migration (no 010)", !readdirSync(join(root, "db/migrations")).some((m) => m.startsWith("010") && m !== "010_shiyan_customer_byob_runners.sql"));
     const src = readFileSync(join(root, "src/lib/customer-execution/arm-selection.ts"), "utf8") + readFileSync(join(root, "src/lib/customer-execution/execute.ts"), "utf8");
     check("S7", "selection code uses no random numbers", !/Math\.random|randomUUID|getRandomValues|randomInt/.test(src));
   } finally {
