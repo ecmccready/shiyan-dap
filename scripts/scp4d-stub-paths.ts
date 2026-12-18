@@ -32,6 +32,13 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/software-models/index.ts", // SCP4D_STUB: later software-model cross-validation
   "scripts/check-software-model-cross-validation.ts", // SCP4D_STUB: later software-model cross-validation
   "docs/software-model-cross-validation.md", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/sierpinski-tetrix/topology.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "src/lib/sierpinski-tetrix/partitioner.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "src/lib/sierpinski-tetrix/coordinator.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "src/lib/sierpinski-tetrix/workspace-a-selector.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "src/lib/sierpinski-tetrix/index.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "scripts/check-sierpinski-tetrix-fabric.ts", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
+  "docs/recursive-sierpinski-tetrix-fabric.md", // SCP4D_STUB: later recursive Sierpinski tetrix compute fabric
   "src/lib/tetrahedral-fabric/topology.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
   "src/lib/tetrahedral-fabric/chip-node.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
   "src/lib/tetrahedral-fabric/partitioner.ts", // SCP4D_STUB: later replicated tetrahedral compute & interconnect foundation
