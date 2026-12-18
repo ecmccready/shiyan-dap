@@ -1,6 +1,8 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "docs/virtual-silicon-4d-scp-evidence-suture-design.md",
+    "scripts/scp4d-stub-paths.ts",
     "scripts/check-virtual-silicon-v1.3.ts",
     "scripts/check-virtual-silicon-v1.3a.ts",
     "src/components/nav/WorkbenchBArrange.tsx",
