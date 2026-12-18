@@ -32,6 +32,14 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/software-models/index.ts", // SCP4D_STUB: later software-model cross-validation
   "scripts/check-software-model-cross-validation.ts", // SCP4D_STUB: later software-model cross-validation
   "docs/software-model-cross-validation.md", // SCP4D_STUB: later software-model cross-validation
+  "src/lib/scp4d-hw-proof/oracle.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/scp4d-hw-proof/exhaustive.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/scp4d-hw-proof/formal-properties.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/scp4d-hw-proof/differential.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/scp4d-hw-proof/bundle.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/scp4d-hw-proof/index.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "scripts/check-scp4d-hw-proof.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "docs/scp4d-independent-hardware-proof-spec.md", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
