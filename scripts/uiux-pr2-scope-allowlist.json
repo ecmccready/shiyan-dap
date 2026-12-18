@@ -1,6 +1,13 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/sierpinski-tetrix/topology.ts",
+    "src/lib/sierpinski-tetrix/partitioner.ts",
+    "src/lib/sierpinski-tetrix/coordinator.ts",
+    "src/lib/sierpinski-tetrix/workspace-a-selector.ts",
+    "src/lib/sierpinski-tetrix/index.ts",
+    "scripts/check-sierpinski-tetrix-fabric.ts",
+    "docs/recursive-sierpinski-tetrix-fabric.md",
     "src/lib/tetrahedral-fabric/topology.ts",
     "src/lib/tetrahedral-fabric/chip-node.ts",
     "src/lib/tetrahedral-fabric/partitioner.ts",
