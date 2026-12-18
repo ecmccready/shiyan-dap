@@ -13,9 +13,13 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "scripts/check-scp4d-engine-stub.ts",
   "scripts/scp4d-stub-paths.ts",
   "docs/virtual-silicon-4d-scp-evidence-suture-design.md", // SCP4D_STUB: later docs-only design doc (owner-approved Option A)
-  "src/lib/vs-scp-evidence/index.ts", // SCP4D_STUB: later evidence-only suture implementation (Gates 1-4 of the design doc)
-  "src/components/proof/VsScpEvidenceCard.tsx", // SCP4D_STUB: later evidence-only suture implementation (Gates 1-4 of the design doc)
-  "scripts/check-vs-scp-evidence-suture.ts", // SCP4D_STUB: later evidence-only suture implementation (Gates 1-4 of the design doc)
+  "docs/software-native-autonomous-convergence.md", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "src/lib/autonomous-convergence/barrier-node.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "src/lib/autonomous-convergence/memory.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "src/lib/autonomous-convergence/decision-engine.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "src/lib/autonomous-convergence/loop.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "src/lib/autonomous-convergence/index.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
+  "scripts/benchmark-cpu-convergence.ts", // SCP4D_STUB: later software-native autonomous convergence foundation
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
