@@ -79,6 +79,12 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/customer-execution-operator/execution-protocol-bridge.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
   "scripts/check-m173-production-persistence.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
   "docs/m173-execution-persistence-operator-bridge.md", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "src/lib/unified-proof-evidence/contract.ts", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
+  "src/lib/unified-proof-evidence/snapshot.ts", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
+  "src/lib/unified-proof-evidence/index.ts", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
+  "src/components/UnifiedProofEvidenceCard.tsx", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
+  "scripts/check-m174-unified-proof-evidence.ts", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
+  "docs/m174-unified-proof-acceptance-evidence.md", // SCP4D_STUB: later M174 unified Proof & Acceptance evidence surface
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
