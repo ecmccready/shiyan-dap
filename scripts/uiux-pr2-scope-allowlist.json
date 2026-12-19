@@ -1,6 +1,17 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/execution-protocol/contract.ts",
+    "src/lib/execution-protocol/cpu-kernels.ts",
+    "src/lib/execution-protocol/characterizer.ts",
+    "src/lib/execution-protocol/adapter.ts",
+    "src/lib/execution-protocol/receipt.ts",
+    "src/lib/execution-protocol/workspace-a-self.ts",
+    "src/lib/execution-protocol/protocol.ts",
+    "src/lib/execution-protocol/certification.ts",
+    "src/lib/execution-protocol/index.ts",
+    "scripts/check-execution-protocol-v1.ts",
+    "docs/aethel-execution-v1-generalization.md",
     "src/lib/v15-virtual-sufficiency/contract.ts",
     "src/lib/v15-virtual-sufficiency/virtual-chip.ts",
     "src/lib/v15-virtual-sufficiency/workloads.ts",
