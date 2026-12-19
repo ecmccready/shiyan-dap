@@ -1,6 +1,13 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/v15-virtual-sufficiency/contract.ts",
+    "src/lib/v15-virtual-sufficiency/virtual-chip.ts",
+    "src/lib/v15-virtual-sufficiency/workloads.ts",
+    "src/lib/v15-virtual-sufficiency/gates.ts",
+    "src/lib/v15-virtual-sufficiency/index.ts",
+    "scripts/check-v15-virtual-sufficiency.ts",
+    "docs/v15-4dscp-virtual-sufficiency-proof.md",
     "src/lib/sierpinski-tetrix/topology.ts",
     "src/lib/sierpinski-tetrix/partitioner.ts",
     "src/lib/sierpinski-tetrix/coordinator.ts",
