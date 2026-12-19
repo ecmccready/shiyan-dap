@@ -55,6 +55,13 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/scp4d-hw-proof/index.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
   "scripts/check-scp4d-hw-proof.ts", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
   "docs/scp4d-independent-hardware-proof-spec.md", // SCP4D_STUB: later 4D-SCP independent hardware proof and synthesis
+  "src/lib/v15-virtual-sufficiency/contract.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "src/lib/v15-virtual-sufficiency/virtual-chip.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "src/lib/v15-virtual-sufficiency/workloads.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "src/lib/v15-virtual-sufficiency/gates.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "src/lib/v15-virtual-sufficiency/index.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "scripts/check-v15-virtual-sufficiency.ts", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
+  "docs/v15-4dscp-virtual-sufficiency-proof.md", // SCP4D_STUB: later V1.5 4D-SCP virtual sufficiency proof
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
