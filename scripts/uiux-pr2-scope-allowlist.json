@@ -1,6 +1,12 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/execution-protocol-store/repository.ts",
+    "src/lib/execution-protocol-store/accounting.ts",
+    "src/lib/execution-protocol-store/limits.ts",
+    "src/lib/customer-execution-operator/execution-protocol-bridge.ts",
+    "scripts/check-m173-production-persistence.ts",
+    "docs/m173-execution-persistence-operator-bridge.md",
     "src/lib/execution-protocol/contract.ts",
     "src/lib/execution-protocol/cpu-kernels.ts",
     "src/lib/execution-protocol/characterizer.ts",

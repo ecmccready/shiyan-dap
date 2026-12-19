@@ -73,6 +73,12 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/execution-protocol/index.ts", // SCP4D_STUB: later aethel.execution/1 core and Generalization v1
   "scripts/check-execution-protocol-v1.ts", // SCP4D_STUB: later aethel.execution/1 core and Generalization v1
   "docs/aethel-execution-v1-generalization.md", // SCP4D_STUB: later aethel.execution/1 core and Generalization v1
+  "src/lib/execution-protocol-store/repository.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "src/lib/execution-protocol-store/accounting.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "src/lib/execution-protocol-store/limits.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "src/lib/customer-execution-operator/execution-protocol-bridge.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "scripts/check-m173-production-persistence.ts", // SCP4D_STUB: later M173 production persistence and operator protocol integration
+  "docs/m173-execution-persistence-operator-bridge.md", // SCP4D_STUB: later M173 production persistence and operator protocol integration
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
