@@ -1,6 +1,15 @@
 {
   "_comment": "UI/UX PR 2 scope allowlist, read by the Customer Execution phase 1-8 checks and check-uiux-pr1. It lists later-phase files whose names cannot be written into those checks because they scan their own source for banned terms. Only these exact paths are allowed; see docs/uiux-pr2-workspace-a-path-strip.md.",
   "later_phase_files": [
+    "src/lib/execution-generalization-v2/contract.ts",
+    "src/lib/execution-generalization-v2/oracles.ts",
+    "src/lib/execution-generalization-v2/workloads.ts",
+    "src/lib/execution-generalization-v2/transfer.ts",
+    "src/lib/execution-generalization-v2/calibration.ts",
+    "src/lib/execution-generalization-v2/verify.ts",
+    "src/lib/execution-generalization-v2/index.ts",
+    "scripts/check-m175-generalization-v2.ts",
+    "docs/m175-cross-family-generalization-v2.md",
     "src/lib/unified-proof-evidence/contract.ts",
     "src/lib/unified-proof-evidence/snapshot.ts",
     "src/lib/unified-proof-evidence/index.ts",
