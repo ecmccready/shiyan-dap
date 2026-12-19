@@ -7,6 +7,7 @@ import VerticalChrome from "@/components/nav/VerticalChrome";
 import PipelineNextStep from "@/components/nav/PipelineNextStep";
 import { VsScpEvidenceCard } from "@/components/proof/VsScpEvidenceCard";
 import { ConvergenceEvidenceCard } from "@/components/proof/ConvergenceEvidenceCard";
+import { UnifiedProofEvidenceCard } from "@/components/UnifiedProofEvidenceCard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,6 +43,7 @@ export default function RootLayout({
         <PipelineNextStep placement="bottom" />
         <VsScpEvidenceCard />
         <ConvergenceEvidenceCard />
+        <UnifiedProofEvidenceCard />
       </body>
     </html>
   );
