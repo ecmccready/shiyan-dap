@@ -20,7 +20,7 @@ export default function CustomerPathStrip({ current, className = "" }: { current
           return (
             <li key={step.key} className="flex items-center gap-1.5">
               {i > 0 ? (
-                <span aria-hidden="true" className="text-[#4a5568]">
+                <span aria-hidden="true" className="text-[#8b96a6]">
                   →
                 </span>
               ) : null}
@@ -41,13 +41,13 @@ export default function CustomerPathStrip({ current, className = "" }: { current
           );
         })}
         <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="text-[#4a5568]">
+          <span aria-hidden="true" className="text-[#8b96a6]">
             →
           </span>
           <Link
             href="/workspace"
             data-step="back"
-            className="inline-flex h-8 items-center rounded-full border border-dashed border-white/[0.1] px-3 text-[#7b8798] transition-colors hover:border-white/[0.2] hover:text-[#f3f5f8]"
+            className="inline-flex h-8 items-center rounded-full border border-dashed border-white/[0.12] px-3 text-[#9aa6b8] transition-colors hover:border-white/[0.22] hover:text-[#f3f5f8]"
           >
             back to Workspace A
           </Link>

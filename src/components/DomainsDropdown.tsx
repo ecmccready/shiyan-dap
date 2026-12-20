@@ -28,14 +28,16 @@ export default function DomainsDropdown() {
   );
   const selectedDomain = domainFor(pathname, search);
   const groups = useRankedDomainGroups();
+  const activeGroup = groups.find((g) => g.items.some((i) => i.href === selectedDomain));
+  const verticalLabel = activeGroup ? activeGroup.label : "Select a vertical";
 
   return (
-    <label className="flex w-full min-w-0 items-center gap-2.5 text-xs text-[#7b8798] sm:w-auto">
+    <label className="flex w-full min-w-0 items-center gap-2.5 text-xs text-[#8b96a6] sm:w-auto">
       <span className="shrink-0 uppercase tracking-wider">Verticals</span>
       <select
         data-domain-select
         aria-label="Verticals menu"
-        value={selectedDomain}
+        value=""
         onChange={(e) => {
           const v = e.target.value;
           if (!v || v.startsWith("planned:")) return;
@@ -46,11 +48,9 @@ export default function DomainsDropdown() {
         }}
         className="h-9 min-w-0 w-full max-w-full flex-1 rounded-full border border-white/[0.1] bg-[#11151c] px-3.5 text-xs text-[#f3f5f8] transition-colors hover:border-white/[0.18] focus:border-[#2dd4bf]/50 focus:outline-none sm:w-auto sm:flex-none sm:text-sm"
       >
-        {selectedDomain === "" && (
-          <option value="" disabled>
-            Select a vertical or page
-          </option>
-        )}
+        <option value="" disabled>
+          {verticalLabel}
+        </option>
         {groups.map((g) => (
           <optgroup key={g.label} label={g.label}>
             {g.items.map((i) => (

@@ -57,7 +57,7 @@ export default function ComputeProofPage() {
         {/* Executive summary band */}
         <header className="space-y-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">
               Stage 04 · Prove
             </span>
             <span className="rounded-full border border-white/[0.12] bg-[#11151c] px-3 py-0.5 font-mono text-[11px] text-[#9aa6b8]">
@@ -76,7 +76,7 @@ export default function ComputeProofPage() {
               Workload → measured baseline → alternatives tested → evidence retained only when it is measured and correct.
               Synthetic fixture only. Level 4 plant untouched. This page does not invoke a new 4D-SCP fit.
             </p>
-            <p className="max-w-3xl text-sm text-[#7b8798]">
+            <p className="max-w-3xl text-sm text-[#8b96a6]">
               Stage 04 Prove of the semiconductor journey. The v0.1.31 Versa image is a reference place-and-route and Icarus simulation artifact; physical board measurement remains pending.
             </p>
           </div>
@@ -92,36 +92,36 @@ export default function ComputeProofPage() {
           {/* Executive summary metric strip */}
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Median Fmax (P&amp;R)</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Median Fmax (P&amp;R)</dt>
               <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]" title={`${card.exactFmax} MHz, the unrounded five-seed median`}>
                 {card.shownFmax} MHz
               </dd>
-              <dd className="mt-1 font-mono text-[11px] text-[#7b8798]">{card.device}</dd>
+              <dd className="mt-1 font-mono text-[11px] text-[#8b96a6]">{card.device}</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Seeds routed</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Seeds routed</dt>
               <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">
                 {card.routes}/{card.seeds}
               </dd>
-              <dd className="mt-1 font-mono text-[11px] text-[#7b8798]">Bit-exact in Icarus</dd>
+              <dd className="mt-1 font-mono text-[11px] text-[#8b96a6]">Bit-exact in Icarus</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">TRELLIS_COMB</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">TRELLIS_COMB</dt>
               <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">{card.shownPct}%</dd>
-              <dd className="mt-1 font-mono text-[11px] text-[#7b8798]">{card.usedLabel}/{card.availLabel}</dd>
+              <dd className="mt-1 font-mono text-[11px] text-[#8b96a6]">{card.usedLabel}/{card.availLabel}</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Evaluator verdict</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Evaluator verdict</dt>
               <dd className={`mt-1.5 font-mono text-lg ${selfImprovement.verdict === "RETAINED" ? "text-[#2dd4bf]" : "text-red-400"}`}>
                 {selfImprovement.verdict}
               </dd>
-              <dd className="mt-1 font-mono text-[11px] text-[#7b8798]">Power: {card.power}</dd>
+              <dd className="mt-1 font-mono text-[11px] text-[#8b96a6]">Power: {card.power}</dd>
             </div>
           </dl>
         </header>
 
         {/* Status-honest customer savings boundary */}
-        <section id="customer-savings" className="scroll-mt-8 space-y-6 border-t border-white/[0.08] pt-10">
+        <section className="scroll-mt-8 space-y-6 border-t border-white/[0.08] pt-10">
           <CustomerSavingsBoundary>
             <CustomerSavingsSection />
           </CustomerSavingsBoundary>
@@ -131,7 +131,7 @@ export default function ComputeProofPage() {
         <section className="space-y-4 rounded-xl border border-white/[0.08] bg-[#11151c] p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7b8798]">Reference implementation</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8b96a6]">Reference implementation</p>
               <h2 className="mt-1 text-xl font-semibold text-[#f3f5f8]">Reference card · v0.1.31 Versa UART image</h2>
             </div>
             <span className="rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-[#9aa6b8]">
@@ -143,7 +143,7 @@ export default function ComputeProofPage() {
             <span className="font-mono text-[#f3f5f8]">{card.source}</span>. Reduced configuration, ADDR_W 8, cfg_D 256.
             Not the full 35,438-COMB loop. This is not a commercial chip claim.
           </p>
-          <p className="text-xs text-[#7b8798]">
+          <p className="text-xs text-[#8b96a6]">
             Displayed median is {card.shownFmax} MHz, rounded to two decimal places from the measured {card.exactFmax} MHz in {card.source}.
             Displayed utilization is {card.shownPct}%, rounded to one decimal place from {card.usedLabel}/{card.availLabel} TRELLIS_COMB.
           </p>
@@ -153,9 +153,9 @@ export default function ComputeProofPage() {
         {/* Progressive disclosure drawers for deep simulation & audit tables */}
         <section className="space-y-4 border-t border-white/[0.08] pt-10">
           <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Progressive disclosure · Full audit trail</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Progressive disclosure · Full audit trail</p>
             <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">Evidence drawers &amp; raw tables</h2>
-            <p className="text-sm text-[#7b8798]">
+            <p className="text-sm text-[#8b96a6]">
               Expand any drawer below to inspect the underlying fixtures, seed tables, multiscale studies, and export commands.
             </p>
           </div>
@@ -199,7 +199,7 @@ acceptance: retain only if measured improvement and correctness preserved`}
                 </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wider text-[#7b8798]">
+                    <thead className="text-xs uppercase tracking-wider text-[#8b96a6]">
                       <tr>
                         <th className="py-2 pr-3 font-medium">Workload</th>
                         <th className="py-2 pr-3 font-medium">ADDR_W</th>
@@ -254,12 +254,12 @@ acceptance: retain only if measured improvement and correctness preserved`}
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs text-[#7b8798]">
+                <p className="text-xs text-[#8b96a6]">
                   Original: 31 full-scan frames, 33 K1 frames, 1 switch. High-churn: 44 full-scan frames, 4 K1 frames, 7 switches.
                   Figures are wall time in µs, rounded from committed cycles / median Fmax in{" "}
                   <span className="font-mono">fixtures/scp/v0130-heldout.json</span>.
                 </p>
-                <p className="text-xs text-[#7b8798]">
+                <p className="text-xs text-[#8b96a6]">
                   Bitstream ready, awaiting physical board: an optional scp4d codec (default off) beside the M3 reader,
                   the Versa UART image checked in Icarus, and a signed receipt route at
                   /api/v1/hw/receipts. Migration 007 is unapplied. The bitstream has not been loaded.
@@ -282,12 +282,12 @@ acceptance: retain only if measured improvement and correctness preserved`}
                 </p>
                 <dl className="grid gap-4 text-sm sm:grid-cols-2">
                   <div className="min-w-0">
-                    <dt className="text-xs uppercase tracking-wider text-[#7b8798]">Baseline</dt>
+                    <dt className="text-xs uppercase tracking-wider text-[#8b96a6]">Baseline</dt>
                     {selfImprovement.baselines.map((item) => (
                       <dd key={item.strategy} className="mt-2 break-words text-[#b6c0ce]">
                         <span className="text-[#f3f5f8]">{item.strategy}</span>{" "}
-                        <span className="font-mono text-xs text-[#7b8798]">{item.design}</span>
-                        <span className="mt-1 block font-mono text-xs text-[#7b8798]">
+                        <span className="font-mono text-xs text-[#8b96a6]">{item.design}</span>
+                        <span className="mt-1 block font-mono text-xs text-[#8b96a6]">
                           cycles {item.cycles_source}
                           <br />
                           median Fmax {item.fmax_mhz_median} MHz from {item.fmax_source}
@@ -296,11 +296,11 @@ acceptance: retain only if measured improvement and correctness preserved`}
                     ))}
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-xs uppercase tracking-wider text-[#7b8798]">Candidate</dt>
+                    <dt className="text-xs uppercase tracking-wider text-[#8b96a6]">Candidate</dt>
                     <dd className="mt-2 break-words text-[#b6c0ce]">
                       <span className="font-mono text-[#f3f5f8]">{selfImprovement.candidate.strategy}</span>{" "}
-                      <span className="font-mono text-xs text-[#7b8798]">{selfImprovement.candidate.design}</span>
-                      <span className="mt-1 block font-mono text-xs text-[#7b8798]">
+                      <span className="font-mono text-xs text-[#8b96a6]">{selfImprovement.candidate.design}</span>
+                      <span className="mt-1 block font-mono text-xs text-[#8b96a6]">
                         {selfImprovement.candidate.source}
                         <br />
                         median Fmax {selfImprovement.candidate.fmax_mhz_median} MHz from {selfImprovement.candidate.fmax_source}
@@ -311,11 +311,11 @@ acceptance: retain only if measured improvement and correctness preserved`}
                 <p className="text-sm text-[#b6c0ce]">
                   Run mode: <span className="font-mono text-[#f3f5f8]">{selfImprovement.run_mode}</span>
                 </p>
-                <p className="text-xs text-[#7b8798]">{selfImprovement.run_mode_reason}</p>
-                <p className="text-xs text-[#7b8798]">{selfImprovement.held_out.note}</p>
+                <p className="text-xs text-[#8b96a6]">{selfImprovement.run_mode_reason}</p>
+                <p className="text-xs text-[#8b96a6]">{selfImprovement.held_out.note}</p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="uppercase tracking-wider text-[#7b8798]">
+                    <thead className="uppercase tracking-wider text-[#8b96a6]">
                       <tr>
                         <th className="py-2 pr-3 font-medium">Workload</th>
                         <th className="py-2 pr-3 font-medium">ADDR_W</th>
@@ -357,13 +357,13 @@ acceptance: retain only if measured improvement and correctness preserved`}
                   {selfImprovement.verdict}
                 </p>
                 <p className="text-sm text-[#b6c0ce]">{selfImprovement.reason}</p>
-                <p className="text-xs text-[#7b8798]">{selfImprovement.ledger.reason}</p>
+                <p className="text-xs text-[#8b96a6]">{selfImprovement.ledger.reason}</p>
                 <p className="text-xs text-[#b6c0ce]">
                   Replay <span className="font-mono text-[#f3f5f8]">{selfImprovement.replay.command}</span>
                   {" · "}
                   check <span className="font-mono text-[#f3f5f8]">{selfImprovement.replay.check}</span>
                 </p>
-                <p className="break-all font-mono text-xs text-[#7b8798]">{selfImprovement.replay.fixture}</p>
+                <p className="break-all font-mono text-xs text-[#8b96a6]">{selfImprovement.replay.fixture}</p>
               </section>
             </div>
           </CalmDisclosure>
@@ -397,7 +397,7 @@ acceptance: retain only if measured improvement and correctness preserved`}
               <section className="space-y-2" data-capability-framework>
                 <h3 className="text-lg font-semibold text-[#f3f5f8]">Capability framework</h3>
                 <p className="text-sm text-[#b6c0ce]">{GOVERNS}</p>
-                <p className="text-sm text-[#7b8798]">
+                <p className="text-sm text-[#8b96a6]">
                   Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability.
                   Reliability governs every other capability.{" "}
                   <Link href="/workbench/capability-standard" className={linkClass}>{STANDARD_TITLE}</Link>
@@ -547,7 +547,7 @@ npx tsx scripts/check-scp-all.ts   # hardware track (unwired)
                 <h3 className="text-base font-semibold text-[#f3f5f8]">Capabilities</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wider text-[#7b8798]">
+                    <thead className="text-xs uppercase tracking-wider text-[#8b96a6]">
                       <tr>
                         <th className="py-2 pr-3 font-medium">Capability</th>
                         <th className="py-2 font-medium">Commercial value / purpose</th>
@@ -585,12 +585,19 @@ npx tsx scripts/check-scp-all.ts   # hardware track (unwired)
           <p className="text-sm">
             <Link href="/workbench/virtual-silicon" className={linkClass}>Aethel Virtual Silicon</Link>
           </p>
-          <VirtualSiliconEvidenceEntry />
+          <CalmDisclosure
+            title="Virtual Silicon simulation citations"
+            meta="Adaptive v4 · BarrierNode v1 · 4D-SCP RTL"
+            badge="SIMULATION_ONLY"
+            tone="simulation"
+          >
+            <VirtualSiliconEvidenceEntry />
+          </CalmDisclosure>
         </section>
 
         <LicensingNotice showTrajectory />
 
-        <footer className="border-t border-white/[0.08] pt-6 font-mono text-xs text-[#7b8798]">
+        <footer className="border-t border-white/[0.08] pt-6 font-mono text-xs text-[#8b96a6]">
           Boundaries: synthetic/fixture data · Level 4 plant authoritative and unmodified ·
           no silicon or board-power claims · no PHI · no clinical claims · no live customer billing on this page.
           Power needs real board.

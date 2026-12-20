@@ -49,8 +49,8 @@ export default function HomePage() {
         <DeclareAssetsProof />
 
         <section id="customer-path" className="scroll-mt-8 space-y-8 border-t border-white/[0.08] pt-12">
+          <CustomerPath showStrip={false} />
           <CustomerPathStrip current="entry" />
-          <CustomerPath />
           <CalmDisclosure
             title="Five-stage commercial journey breakdown"
             meta="Assessment → Pilot or License"
@@ -63,9 +63,9 @@ export default function HomePage() {
 
         <section id="compute-stages" data-front-stages className="scroll-mt-8 space-y-8 border-t border-white/[0.08] pt-12">
           <div className="space-y-2">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Execution &amp; design trajectory</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Execution &amp; design trajectory</p>
             <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">Three compute stages</h2>
-            <p className="max-w-3xl text-sm leading-relaxed text-[#7b8798]">
+            <p className="max-w-3xl text-sm leading-relaxed text-[#8b96a6]">
               Compute / Silicon has a clear status boundary. Stage 1 runs live on server CPU today; Stage 2 is strictly simulation-only virtual silicon and stub work; Stage 3 is planned.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
 
         <section id="research-standards" className="scroll-mt-8 space-y-4 border-t border-white/[0.08] pt-12">
           <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Engine &amp; governance</p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Engine &amp; governance</p>
             <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">Research standards</h2>
           </div>
 
@@ -128,7 +128,7 @@ export default function HomePage() {
                 Know How, Show, Do, and Learn — have minimal read-only research implementations over committed fixtures and do
                 not write into Level 4.
               </p>
-              <p className="text-xs text-[#7b8798]">
+              <p className="text-xs text-[#8b96a6]">
                 Silicon-to-robotics transfer results are on the Universal Improvement Engine page and in the Physical AI / Robotics vertical.
               </p>
               <p className="pt-1 text-sm">
@@ -145,7 +145,7 @@ export default function HomePage() {
             >
               <h3 className="text-lg font-semibold text-[#f3f5f8]">Capability framework</h3>
               <p className="text-sm leading-relaxed text-[#b6c0ce]">{GOVERNS}</p>
-              <p className="text-sm leading-relaxed text-[#7b8798]">
+              <p className="text-sm leading-relaxed text-[#8b96a6]">
                 Five capabilities stay separate: Generalization, Self-improvement, Transfer, Autonomy, and Reliability.
                 Reliability governs every other capability.
               </p>
@@ -169,35 +169,35 @@ export default function HomePage() {
               <section id="measured-improvement" className="max-w-3xl space-y-3">
                 <h3 className="text-base font-semibold text-[#f3f5f8]">Measured improvement</h3>
                 <p className="text-sm text-[#f3f5f8]">{RETENTION_SENTENCE}</p>
-                <p className="text-xs text-[#7b8798]">{ADVANTAGE_LIMIT}</p>
+                <p className="text-xs text-[#8b96a6]">{ADVANTAGE_LIMIT}</p>
                 <p className="text-sm text-[#b6c0ce]">
                   Aethel Node is built to bridge the gap between silicon performance and real-world physical autonomy.
                 </p>
-                <p className="text-sm text-[#7b8798]">
+                <p className="text-sm text-[#8b96a6]">
                   Status: implemented, routed and simulated. Bit-exact. Status: bitstream ready, awaiting physical board. Power: {versa.power}. Not yet physically validated.
                   Becoming the next place-and-route baseline is a design rule, not an automatic rewrite.
                   Design rule. Nothing writes a bitstream measurement into a robotics policy.
                 </p>
-                <p data-robotics-note className="text-sm text-[#7b8798]">
+                <p data-robotics-note className="text-sm text-[#8b96a6]">
                   Status: synthetic. No field metric. Real robot control remains outside the engine.
                   Next-run reuse of these fixtures is planned.
                   Design rule. A synthetic policy result does not open a commercial charge.
                 </p>
-                <p className="text-sm text-[#7b8798]">
+                <p className="text-sm text-[#8b96a6]">
                   Status: implemented for the Level 4 plant. Link only. The plant is not modified.
                   Payment follows measured proof. Medicare intelligence is a public-data fixture. No PHI. Not a clinical claim.
                 </p>
               </section>
 
-              <p className="max-w-3xl text-sm text-[#7b8798]">
+              <p className="max-w-3xl text-sm text-[#8b96a6]">
                 <span className="text-[#f3f5f8]">Verticals menu.</span> Compute / Silicon is first: the semiconductor journey, Computational Improvement Proof, the Reference Data Ledger, the workload offer, the pilot, and the acquisition agent. Physical AI / Robotics, Telematics / Governance, Medicare intelligence, and the other existing workspaces follow in the same menu.
               </p>
 
-              <p className="text-sm text-[#7b8798]">{SCOPE}</p>
+              <p className="text-sm text-[#8b96a6]">{SCOPE}</p>
 
               <section className="space-y-3 border-t border-white/[0.08] pt-5">
                 <h3 className="text-base font-semibold text-[#f3f5f8]">Boundaries</h3>
-                <div className="grid gap-4 text-sm text-[#7b8798] sm:grid-cols-2">
+                <div className="grid gap-4 text-sm text-[#8b96a6] sm:grid-cols-2">
                   <p><span className="text-[#f3f5f8]">Core boundary.</span> Semiconductor computation and verification is the measured core of this stack.</p>
                   <p><span className="text-[#f3f5f8]">Computational boundary.</span> 4D-SCP owns representations and operations. Aethel Node orchestrates. Shiyan DAP records and evaluates. 4D-SCP stays unwired from production routes.</p>
                   <p><span className="text-[#f3f5f8]">Domain boundary.</span> Global health evidence, the ACA reference market, and AI pipelines do not redefine the semiconductor core.</p>
@@ -211,7 +211,7 @@ export default function HomePage() {
                 className="rounded-xl border border-white/[0.08] bg-[#0c0f14] p-4 text-sm text-[#b6c0ce]"
               >
                 <h3 className="text-sm font-semibold text-[#f3f5f8]">What an outside party can verify today</h3>
-                <p className="mt-1.5 text-xs text-[#7b8798]">
+                <p className="mt-1.5 text-xs text-[#8b96a6]">
                   The full block with this name is on the Workbench home:{" "}
                   <Link className="text-[#2dd4bf] underline underline-offset-4" href="/workbench/home#outside-verification">
                     /workbench/home#outside-verification

@@ -23,6 +23,8 @@ function isCurrent(pathname: string, href: string): boolean {
 
 export default function SiteHeader({ section }: { section?: string; brand?: string }) {
   const pathname = usePathname();
+  const showSection = Boolean(section) && !(pathname === "/" && section === "Compute / Silicon");
+
   return (
     <header
       className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#090b0e]/90 backdrop-blur-md"
@@ -37,9 +39,9 @@ export default function SiteHeader({ section }: { section?: string; brand?: stri
           >
             Shiyan DAP
           </Link>
-          {section ? (
+          {showSection ? (
             <span
-              className="hidden truncate border-l border-white/[0.1] pl-3 text-xs tracking-wide text-[#7b8798] md:inline"
+              className="hidden truncate border-l border-white/[0.1] pl-3 text-xs tracking-wide text-[#8b96a6] md:inline"
               data-section
             >
               {section}
@@ -62,7 +64,7 @@ export default function SiteHeader({ section }: { section?: string; brand?: stri
                   "rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm " +
                   (current
                     ? "bg-white/[0.07] text-[#f3f5f8]"
-                    : "text-[#7b8798] hover:bg-white/[0.04] hover:text-[#f3f5f8]")
+                    : "text-[#9aa6b8] hover:bg-white/[0.04] hover:text-[#f3f5f8]")
                 }
               >
                 {n.label}
