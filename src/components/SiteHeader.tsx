@@ -25,10 +25,10 @@ function isCurrent(pathname: string, href: string): boolean {
 export default function SiteHeader({ section }: { section?: string; brand?: string }) {
   const pathname = usePathname();
   return (
-    <header className="border-b border-zinc-800 bg-black/90" data-site-header>
+    <header className="border-b border-zinc-800/80 bg-[#0c0d10]/95" data-site-header>
       <div className="mx-auto flex max-w-6xl min-w-0 flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-baseline gap-3">
-          <Link href="/" className="whitespace-nowrap font-semibold text-white" data-brand>
+          <Link href="/" className="whitespace-nowrap font-semibold tracking-tight text-[#f4f1ea]" data-brand>
             Shiyan DAP
           </Link>
           {section ? <span className="hidden truncate text-sm text-zinc-500 md:inline" data-section>{section}</span> : null}

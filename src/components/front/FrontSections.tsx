@@ -8,7 +8,7 @@ import CoreMetric from "@/components/metric/CoreMetric";
  */
 
 const link = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
-const card = "min-w-0 rounded-xl border border-zinc-800 bg-zinc-950 p-4";
+const card = "min-w-0 rounded-xl border border-zinc-800/80 bg-[#12141a] p-5 shadow-[0_0_0_1px_rgba(244,241,234,0.03)]";
 
 /** The seven boundary lines, shown at the foot of the front page. */
 export const BOUNDARY_LINES = [
@@ -51,7 +51,7 @@ const LIVE_STEPS = [
 
 export function LiveCpuProof() {
   return (
-    <section id="live-proof" data-front-live-proof className="scroll-mt-8 space-y-4 rounded-2xl border border-emerald-900/70 bg-emerald-950/10 p-5">
+    <section id="live-proof" data-front-live-proof className="scroll-mt-8 space-y-5 rounded-2xl border border-emerald-900/50 bg-[#12141a] p-6">
       <p className="text-xs uppercase tracking-widest text-emerald-400">Live today</p>
       <h2 className="text-2xl font-semibold">Verified runs on CPU</h2>
       <p className="max-w-3xl text-zinc-300">
@@ -234,7 +234,7 @@ export function FrontFooter() {
         Shiyan DAP is the product and demonstration environment for Aethel Node. Technology: predictive workload orchestration
         and verifiable execution. Core architecture: Workspace A / Workbench B.
       </p>
-      <ul aria-label="Boundaries" className="flex flex-wrap gap-x-4 gap-y-1 rounded border border-zinc-800 p-3 text-xs text-zinc-400" data-boundary-strip>
+      <ul aria-label="Boundaries" className="flex flex-wrap gap-x-4 gap-y-1 rounded-lg border border-zinc-800 bg-[#12141a] p-3 text-xs text-zinc-400" data-boundary-strip>
         {BOUNDARY_LINES.map((line) => <li key={line}>{line}</li>)}
       </ul>
     </footer>

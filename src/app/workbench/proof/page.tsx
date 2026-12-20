@@ -42,8 +42,8 @@ export default function ProofPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-black text-white">
-        <main className="max-w-3xl mx-auto px-6 py-16">
+      <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
+        <main className="mx-auto max-w-4xl px-6 py-12">
           <p className="text-red-400">{error}</p>
           <MeasuredExecutionEvidencePanel />
         </main>
@@ -53,8 +53,8 @@ export default function ProofPage() {
 
   if (!pack) {
     return (
-      <div className="min-h-screen bg-black text-white">
-        <main className="max-w-3xl mx-auto px-6 py-16">
+      <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
+        <main className="mx-auto max-w-4xl px-6 py-12">
           <p className="text-zinc-400">Loading proof pack…</p>
           <MeasuredExecutionEvidencePanel />
         </main>
@@ -63,8 +63,8 @@ export default function ProofPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <main className="max-w-3xl mx-auto px-6 py-16">
+    <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
+      <main className="mx-auto max-w-4xl px-6 py-12">
         <p className="text-xs uppercase tracking-widest text-emerald-400 mb-4">
           Aethel Node · Proof Pack
         </p>
@@ -75,7 +75,7 @@ export default function ProofPage() {
           Generated from the metamorphic perturbation. The pack is content-hashed and can be validated independently. It records predicted vs emergent observation and whether system identity (Φ) held under drift.
         </p>
 
-        <div className="border border-zinc-800 rounded-xl p-6 bg-zinc-950 space-y-4">
+        <div className="space-y-4 rounded-2xl border border-zinc-800 bg-[#12141a] p-6">
           <div className="flex justify-between">
             <div>
               <div className="text-sm text-zinc-400">Pack</div>
@@ -120,7 +120,7 @@ export default function ProofPage() {
 
         <button
           onClick={exportPack}
-          className="mt-6 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded"
+          className="mt-6 rounded-full bg-emerald-500 px-6 py-2 text-sm font-medium text-black hover:bg-emerald-400"
         >
           Export proof pack
         </button>
