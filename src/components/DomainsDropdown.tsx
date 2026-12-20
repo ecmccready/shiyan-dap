@@ -8,10 +8,6 @@ import { hrefFor, phiSuffix } from "@/lib/domains/experience-rank";
 
 const ROE_HREF = "/workbench/autonomous?roe_drive=1";
 
-/**
- * Preselect the item whose path is the longest prefix of the current path.
- * Items with a query, hash or /api/ path (ROE, guided run, JSON references) are never prefix-matched; ROE matches only when its query is present.
- */
 function domainFor(pathname: string, search: string): string {
   if (pathname === "/workbench/autonomous" && new URLSearchParams(search).get("roe_drive") === "1") return ROE_HREF;
   let best = "";
@@ -22,15 +18,9 @@ function domainFor(pathname: string, search: string): string {
   return best;
 }
 
-/**
- * Adaptive Domains dropdown: the shared Know / Know How / Show / Do menu, ranked and annotated with the best
- * eligible Φ from the verified-experience store (read-only, cached briefly). Selecting an item that accepts a
- * reuse hand-off opens it with ?reuse=<run id>; everything else navigates exactly as before.
- */
 export default function DomainsDropdown() {
   const pathname = usePathname();
   const router = useRouter();
-  // Query string is read on the client only (no Suspense boundary needed on static pages).
   const search = useSyncExternalStore(
     () => () => {},
     () => window.location.search,
@@ -40,8 +30,8 @@ export default function DomainsDropdown() {
   const groups = useRankedDomainGroups();
 
   return (
-    <label className="flex w-full min-w-0 items-center gap-2 text-sm text-zinc-400 sm:w-auto">
-      <span className="shrink-0">Verticals</span>
+    <label className="flex w-full min-w-0 items-center gap-2.5 text-xs text-[#7b8798] sm:w-auto">
+      <span className="shrink-0 uppercase tracking-wider">Verticals</span>
       <select
         data-domain-select
         aria-label="Verticals menu"
@@ -51,11 +41,10 @@ export default function DomainsDropdown() {
           if (!v || v.startsWith("planned:")) return;
           const item = groups.flatMap((g) => g.items).find((i) => i.href === v);
           const target = item ? hrefFor(item) : v;
-          // JSON reference links are route handlers: use a full navigation.
           if (target.startsWith("/api/")) window.location.assign(target);
           else router.push(target);
         }}
-        className="h-10 min-w-0 w-full max-w-full flex-1 rounded-full bg-zinc-900 border border-zinc-700 px-3 text-sm text-white sm:w-auto sm:flex-none"
+        className="h-9 min-w-0 w-full max-w-full flex-1 rounded-full border border-white/[0.1] bg-[#11151c] px-3.5 text-xs text-[#f3f5f8] transition-colors hover:border-white/[0.18] focus:border-[#2dd4bf]/50 focus:outline-none sm:w-auto sm:flex-none sm:text-sm"
       >
         {selectedDomain === "" && (
           <option value="" disabled>
