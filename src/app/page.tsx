@@ -19,6 +19,8 @@ import { ENGINE_LEAD } from "@/lib/commercial/proof-to-pilot";
 import { SCOPE } from "@/lib/domains/pipelines";
 import { ADVANTAGE_LIMIT, RETENTION_SENTENCE, versa } from "@/lib/semiconductor/loop";
 import CustomerPathStrip from "@/components/nav/CustomerPathStrip";
+import NineStageLifecycle from "@/components/presentation/NineStageLifecycle";
+import ExecutionSplit from "@/components/presentation/ExecutionSplit";
 
 export const metadata: Metadata = {
   title: "Shiyan DAP — Compute / Silicon",
@@ -38,6 +40,10 @@ export default function HomePage() {
         <SemiconductorDoor />
 
         <LiveCpuProof />
+
+        <NineStageLifecycle />
+
+        <ExecutionSplit />
 
         <DeclareAssetsProof />
 

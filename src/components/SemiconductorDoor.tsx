@@ -40,8 +40,8 @@ export default function SemiconductorDoor() {
     <section id="compute-silicon" data-silicon="compute-silicon" data-front-hero className="scroll-mt-8 space-y-6">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Shiyan DAP · Declare, Assets &amp; Proof</p>
       <div className="space-y-3">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Compute / Silicon</h1>
-        <p className="text-xl text-zinc-100 sm:text-2xl" data-hero-line>Measurable computational improvement, with proof you can check.</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-[#f4f1ea] sm:text-5xl">Compute / Silicon</h1>
+        <p className="text-xl text-[#f4f1ea] sm:text-2xl" data-hero-line>Measurable computational improvement, with proof you can check.</p>
       </div>
       <p className="max-w-3xl text-zinc-300">
         Bring a workload and its correctness requirements. Shiyan DAP establishes a baseline, evaluates candidate strategies,

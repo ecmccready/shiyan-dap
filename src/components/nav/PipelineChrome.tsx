@@ -7,6 +7,9 @@ import CustomerPathStrip, { type PathStep } from "./CustomerPathStrip";
 import CoreMetric from "../metric/CoreMetric";
 import WorkbenchBArrange from "./WorkbenchBArrange";
 import PipelineNextStep from "./PipelineNextStep";
+import NineStageLifecycle from "@/components/presentation/NineStageLifecycle";
+import TruthBoundaryStrip from "@/components/presentation/TruthBoundaryStrip";
+import ProofAcceptanceArrange from "@/components/presentation/ProofAcceptanceArrange";
 
 /**
  * Route chrome for the customer pipeline pages (UI/UX PR 2), mounted once in the root layout.
@@ -40,6 +43,8 @@ export default function PipelineChrome() {
       {route.header ? <SiteHeader section={route.header} /> : null}
       <div className="mx-auto max-w-6xl space-y-2 border-b border-zinc-900 px-4 py-3 sm:px-6">
         <CustomerPathStrip current={route.step} />
+        <NineStageLifecycle compact />
+        <TruthBoundaryStrip />
         {route.header && route.step !== "workbench" ? <PipelineNextStep placement="top" /> : null}
         {route.coreMetric ? <CoreMetric compact /> : null}
         {route.addedEvidence ? (
@@ -50,6 +55,8 @@ export default function PipelineChrome() {
         ) : null}
       </div>
       {route.step === "workbench" ? <WorkbenchBArrange /> : null}
+      {route.step === "proof" ? <ProofAcceptanceArrange mode="proof" /> : null}
+      {route.step === "acceptance" ? <ProofAcceptanceArrange mode="acceptance" /> : null}
     </div>
   );
 }

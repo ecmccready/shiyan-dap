@@ -86,8 +86,8 @@ export default function AcceptancePage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 p-6">
-      <h1 className="text-xl font-semibold">
+    <main className="mx-auto max-w-3xl space-y-6 p-6 text-[#f4f1ea]">
+      <h1 className="text-3xl font-semibold tracking-tight">
         Acceptance: Self() uses approved experience
       </h1>
       <p className="text-sm text-neutral-600">
@@ -96,11 +96,11 @@ export default function AcceptancePage() {
       </p>
       <button
         onClick={runAcceptance}
-        className="rounded bg-neutral-900 px-4 py-2 text-sm text-white"
+        className="rounded-full bg-emerald-500 px-5 py-2 text-sm font-medium text-black"
       >
         Run acceptance
       </button>
-      <ul className="space-y-1 font-mono text-xs">
+      <ul className="space-y-1 rounded-xl border border-zinc-800 bg-[#12141a] p-4 font-mono text-xs text-zinc-300">
         {log.map((l, i) => (
           <li key={i}>{l}</li>
         ))}
