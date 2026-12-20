@@ -5,8 +5,8 @@
 export default function ExecutionSplit() {
   return (
     <section data-execution-split className="grid gap-3 sm:grid-cols-2">
-      <article className="rounded-xl border border-emerald-900/60 bg-emerald-950/20 p-4">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">Live CPU execution</p>
+      <article className="rounded-xl border border-[#2dd4bf]/25 bg-[#11151c] p-4">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-[#2dd4bf]">Live CPU execution</p>
         <h3 className="mt-2 text-base font-semibold text-zinc-50">Customer records on the server CPU</h3>
         <p className="mt-2 text-sm text-zinc-300">
           CPU is the sole live customer execution substrate. Verified runs, measured CPU time, and cost stay on Workbench B and Proof.
