@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
 import {
   CONVERGENCE_EVIDENCE_BOUNDARY_STATEMENT,
   CONVERGENCE_EVIDENCE_CONTRACT_VERSION,
@@ -22,7 +23,7 @@ import {
 } from "@/lib/autonomous-convergence";
 
 const CARD_PATHS: readonly string[] = ["/workbench/proof", "/workbench/acceptance"];
-const linkClass = "text-emerald-400 underline underline-offset-2 hover:text-emerald-300";
+const linkClass = "text-[#2dd4bf] underline underline-offset-4 transition-colors hover:text-[#5eead4]";
 
 export function ConvergenceEvidenceCard() {
   const pathname = usePathname();
@@ -60,168 +61,163 @@ export function ConvergenceEvidenceCard() {
 
   return (
     <div
-      className="bg-black text-white"
+      className="bg-[#090b0e] text-[#f3f5f8]"
       data-convergence-evidence={outcome ? (outcome.ok ? "bundle" : "rejected") : "pending"}
       data-convergence-evidence-step={step}
     >
-      <section className="mx-auto max-w-3xl space-y-3 px-6 pb-8 text-sm text-zinc-300">
-        <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-950 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-emerald-400">
-                Live software-native CPU evidence · {step} step
+      <section className="mx-auto max-w-5xl px-6 pb-4 text-sm text-[#b6c0ce]">
+        <CalmDisclosure
+          title={`Live CPU Autonomous Convergence Evidence (${CONVERGENCE_EVIDENCE_CONTRACT_VERSION})`}
+          meta={`Live software-native CPU · ${step} step`}
+          badge="CPU_LIVE"
+          tone="verified"
+        >
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="max-w-2xl text-xs leading-relaxed text-[#9aa6b8]">
+                Strictly separated from the SIMULATION_ONLY Virtual Silicon and STUB_ONLY 4D-SCP bundle above. Every
+                run executes on this browser&apos;s live CPU across all 5 integer workload families, verifies outputs
+                with BarrierNode, and records real measured CPU timings.
               </p>
-              <h2 className="text-lg font-semibold text-zinc-100">
-                Live CPU Autonomous Convergence Evidence ({CONVERGENCE_EVIDENCE_CONTRACT_VERSION})
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={runLiveCheck}
-              className="rounded-md border border-emerald-500/50 bg-emerald-950/60 px-3 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-900/60"
-              data-convergence-evidence-rerun
-            >
-              Re-run Live CPU Check{runCount > 0 ? ` (#${runCount})` : ""}
-            </button>
-          </div>
-
-          <p className="text-xs text-zinc-400">
-            Strictly separated from the SIMULATION_ONLY Virtual Silicon and STUB_ONLY 4D-SCP card above.
-            Every run below executes on this browser&apos;s live CPU across all 5 integer workload families,
-            verifies outputs with BarrierNode, and records real measured CPU timings.
-          </p>
-
-          <ul className="flex flex-wrap gap-2 font-mono text-xs" data-convergence-evidence-labels>
-            {labels.map((label) => (
-              <li key={label} className="rounded bg-zinc-800 px-2 py-1 text-zinc-100">
-                {label}
-              </li>
-            ))}
-          </ul>
-
-          {outcome === null ? (
-            <p className="font-mono text-xs text-zinc-400" data-convergence-evidence-loading>
-              Running live CPU convergence check across 5 integer workload families...
-            </p>
-          ) : outcome.ok ? (
-            <>
-              <div
-                className="grid grid-cols-1 gap-3 sm:grid-cols-3"
-                data-convergence-evidence-metrics
+              <button
+                type="button"
+                onClick={runLiveCheck}
+                className="inline-flex h-8 shrink-0 items-center rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/12 px-3.5 text-xs font-medium text-[#2dd4bf] transition-colors hover:border-[#2dd4bf]/60 hover:bg-[#2dd4bf]/20"
+                data-convergence-evidence-rerun
               >
-                <div className="rounded-lg border border-zinc-800 bg-black/60 p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-zinc-400">
-                    Verified useful outcomes / CPU ms
-                  </p>
-                  <p className="mt-1 font-mono text-sm text-emerald-300">
-                    Convergence: {outcome.bundle.convergenceVerifiedPerCpuMs.toFixed(6)}
-                  </p>
-                  <p className="font-mono text-xs text-zinc-400">
-                    Baseline: {outcome.bundle.baselineVerifiedPerCpuMs.toFixed(6)}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-zinc-500">
-                    CPU ms: {outcome.bundle.convergenceTotalCpuMs.toFixed(3)} vs{" "}
-                    {outcome.bundle.baselineTotalCpuMs.toFixed(3)}
-                  </p>
+                Re-run Live CPU Check{runCount > 0 ? ` (#${runCount})` : ""}
+              </button>
+            </div>
+
+            <ul className="flex flex-wrap gap-2 font-mono text-xs" data-convergence-evidence-labels>
+              {labels.map((label) => (
+                <li
+                  key={label}
+                  className="rounded-full border border-white/[0.1] bg-[#0c0f14] px-2.5 py-0.5 text-[11px] text-[#9aa6b8]"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+
+            {outcome === null ? (
+              <p className="font-mono text-xs text-[#8b96a6]" data-convergence-evidence-loading>
+                Running live CPU convergence check across 5 integer workload families...
+              </p>
+            ) : outcome.ok ? (
+              <>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-convergence-evidence-metrics>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-3.5">
+                    <p className="text-[11px] uppercase tracking-wider text-[#8b96a6]">
+                      Verified useful outcomes / CPU ms
+                    </p>
+                    <p className="mt-1 font-mono text-sm text-[#2dd4bf]">
+                      Convergence: {outcome.bundle.convergenceVerifiedPerCpuMs.toFixed(6)}
+                    </p>
+                    <p className="font-mono text-xs text-[#9aa6b8]">
+                      Baseline: {outcome.bundle.baselineVerifiedPerCpuMs.toFixed(6)}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[#8b96a6]">
+                      CPU ms: {outcome.bundle.convergenceTotalCpuMs.toFixed(3)} vs{" "}
+                      {outcome.bundle.baselineTotalCpuMs.toFixed(3)}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-3.5">
+                    <p className="text-[11px] uppercase tracking-wider text-[#8b96a6]">BarrierNode verification</p>
+                    <p className="mt-1 font-mono text-sm text-[#f3f5f8]">
+                      {outcome.bundle.verifiedCount}/{outcome.bundle.totalRuns} verified (
+                      {outcome.bundle.verifiedRatePct.toFixed(1)}%)
+                    </p>
+                    <p className="font-mono text-xs text-[#9aa6b8]">
+                      Tampered probes rejected: {outcome.bundle.tamperedProbesRejected}/
+                      {outcome.bundle.tamperedProbesTotal}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-3.5">
+                    <p className="text-[11px] uppercase tracking-wider text-[#8b96a6]">Cross-workload memory</p>
+                    <p className="mt-1 font-mono text-sm text-[#f3f5f8]">
+                      Transfer-prior decisions: {outcome.bundle.transferPriorDecisions}
+                    </p>
+                    <p className="font-mono text-xs text-[#9aa6b8]">Substrate: {outcome.bundle.substrate}</p>
+                  </div>
                 </div>
 
-                <div className="rounded-lg border border-zinc-800 bg-black/60 p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-zinc-400">
-                    BarrierNode verification
+                <div className="overflow-x-auto" data-convergence-evidence-families>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#f3f5f8]">
+                    Per-family CPU execution &amp; arm selection
                   </p>
-                  <p className="mt-1 font-mono text-sm text-zinc-100">
-                    {outcome.bundle.verifiedCount}/{outcome.bundle.totalRuns} verified (
-                    {outcome.bundle.verifiedRatePct.toFixed(1)}%)
-                  </p>
-                  <p className="font-mono text-xs text-zinc-400">
-                    Tampered probes rejected: {outcome.bundle.tamperedProbesRejected}/
-                    {outcome.bundle.tamperedProbesTotal}
-                  </p>
-                </div>
-
-                <div className="rounded-lg border border-zinc-800 bg-black/60 p-3">
-                  <p className="text-[11px] uppercase tracking-wider text-zinc-400">
-                    Cross-workload memory
-                  </p>
-                  <p className="mt-1 font-mono text-sm text-zinc-100">
-                    Transfer-prior decisions: {outcome.bundle.transferPriorDecisions}
-                  </p>
-                  <p className="font-mono text-xs text-zinc-400">
-                    Substrate: {outcome.bundle.substrate}
-                  </p>
-                </div>
-              </div>
-
-              <div className="overflow-x-auto" data-convergence-evidence-families>
-                <p className="mb-1 font-semibold text-zinc-100">
-                  Per-family CPU execution &amp; arm selection
-                </p>
-                <table className="w-full border-collapse text-left font-mono text-xs">
-                  <thead>
-                    <tr className="border-b border-zinc-800 text-zinc-400">
-                      <th className="py-1.5 pr-3">Family</th>
-                      <th className="py-1.5 pr-3">Verified</th>
-                      <th className="py-1.5 pr-3">Selected Arm</th>
-                      <th className="py-1.5 pr-3">Reason</th>
-                      <th className="py-1.5 pr-3">Baseline ms</th>
-                      <th className="py-1.5">Convergence ms</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {outcome.bundle.familySummaries.map((row) => (
-                      <tr
-                        key={row.family}
-                        className="border-b border-zinc-900 text-zinc-200"
-                        data-convergence-family={row.family}
-                      >
-                        <td className="py-1.5 pr-3">{row.family}</td>
-                        <td className="py-1.5 pr-3">
-                          {row.verifiedCount}/{row.totalRuns}
-                        </td>
-                        <td className="py-1.5 pr-3">{row.selectedArm}</td>
-                        <td className="py-1.5 pr-3">
-                          {row.decisionReason}
-                          {row.transferPriorUsed ? " (prior)" : ""}
-                        </td>
-                        <td className="py-1.5 pr-3">{row.baselineCpuMs.toFixed(3)}</td>
-                        <td className="py-1.5">{row.convergenceCpuMs.toFixed(3)}</td>
+                  <table className="w-full border-collapse text-left font-mono text-xs">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] text-[#8b96a6]">
+                        <th className="py-1.5 pr-3 font-medium">Family</th>
+                        <th className="py-1.5 pr-3 font-medium">Verified</th>
+                        <th className="py-1.5 pr-3 font-medium">Selected Arm</th>
+                        <th className="py-1.5 pr-3 font-medium">Reason</th>
+                        <th className="py-1.5 pr-3 font-medium">Baseline ms</th>
+                        <th className="py-1.5 font-medium">Convergence ms</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {outcome.bundle.familySummaries.map((row) => (
+                        <tr
+                          key={row.family}
+                          className="border-b border-white/[0.06] text-[#b6c0ce]"
+                          data-convergence-family={row.family}
+                        >
+                          <td className="py-1.5 pr-3 text-[#f3f5f8]">{row.family}</td>
+                          <td className="py-1.5 pr-3 text-[#2dd4bf]">
+                            {row.verifiedCount}/{row.totalRuns}
+                          </td>
+                          <td className="py-1.5 pr-3">{row.selectedArm}</td>
+                          <td className="py-1.5 pr-3">
+                            {row.decisionReason}
+                            {row.transferPriorUsed ? " (prior)" : ""}
+                          </td>
+                          <td className="py-1.5 pr-3">{row.baselineCpuMs.toFixed(3)}</td>
+                          <td className="py-1.5">{row.convergenceCpuMs.toFixed(3)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
-              <div className="space-y-1 break-all font-mono text-xs text-zinc-400" data-convergence-evidence-hashes>
-                <p>convergenceTraceHash: {outcome.bundle.convergenceTraceHash}</p>
-                <p>memorySnapshotHash: {outcome.bundle.memorySnapshotHash}</p>
-                <p>
-                  {outcome.bundle.contract} · bundleSha256: {outcome.bundle.bundleSha256}
-                </p>
-              </div>
-            </>
-          ) : (
-            <p className="text-xs text-amber-200" data-convergence-evidence-rejection>
-              Convergence evidence unavailable ({outcome.code}): {outcome.problems.join("; ")}
+                <div
+                  className="space-y-1 break-all font-mono text-xs text-[#8b96a6]"
+                  data-convergence-evidence-hashes
+                >
+                  <p>convergenceTraceHash: {outcome.bundle.convergenceTraceHash}</p>
+                  <p>memorySnapshotHash: {outcome.bundle.memorySnapshotHash}</p>
+                  <p>
+                    {outcome.bundle.contract} · bundleSha256: {outcome.bundle.bundleSha256}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-[#9aa6b8]" data-convergence-evidence-rejection>
+                Convergence evidence unavailable ({outcome.code}): {outcome.problems.join("; ")}
+              </p>
+            )}
+
+            <p className="text-xs text-[#8b96a6]" data-convergence-evidence-boundary>
+              {outcome && outcome.ok
+                ? outcome.bundle.boundaryStatement
+                : CONVERGENCE_EVIDENCE_BOUNDARY_STATEMENT}
             </p>
-          )}
 
-          <p className="text-xs text-zinc-400" data-convergence-evidence-boundary>
-            {outcome && outcome.ok
-              ? outcome.bundle.boundaryStatement
-              : CONVERGENCE_EVIDENCE_BOUNDARY_STATEMENT}
-          </p>
-
-          <p className="text-xs text-zinc-400">
-            The customer journey stays primary:{" "}
-            <Link href="/workspace" className={linkClass}>
-              Workspace A
-            </Link>
-            {" · "}
-            <Link href="/workbench" className={linkClass}>
-              Workbench B
-            </Link>
-          </p>
-        </div>
+            <p className="text-xs text-[#8b96a6]">
+              The customer journey stays primary:{" "}
+              <Link href="/workspace" className={linkClass}>
+                Workspace A
+              </Link>
+              {" · "}
+              <Link href="/workbench" className={linkClass}>
+                Workbench B
+              </Link>
+            </p>
+          </div>
+        </CalmDisclosure>
       </section>
     </div>
   );

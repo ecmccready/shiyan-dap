@@ -104,7 +104,7 @@ export function DeclareAssetsProof() {
   return (
     <section id="declare-assets-proof" data-front-dap className="scroll-mt-8 space-y-6 border-t border-white/[0.08] pt-12">
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">System architecture</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">System architecture</p>
         <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">Declare, Assets &amp; Proof</h2>
         <p className="max-w-3xl text-sm leading-relaxed text-[#b6c0ce]">
           Shiyan DAP is built on two parts: Workspace A, where goals are declared and records are kept, and Workbench B, where
@@ -123,27 +123,29 @@ export function DeclareAssetsProof() {
   );
 }
 
-export function CustomerPath() {
+export function CustomerPath({ showStrip = true }: { showStrip?: boolean }) {
   return (
     <div className="space-y-5" data-front-customer-path>
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Commercial workflow</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Commercial workflow</p>
         <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">The customer path</h2>
       </div>
-      <ol aria-label="Customer pipeline" className="flex list-none flex-wrap items-center gap-2 p-0 text-sm">
-        {CUSTOMER_PIPELINE.map((step, i) => (
-          <li key={step.label} className="flex items-center gap-2">
-            {i > 0 ? <span aria-hidden="true" className="text-[#4a5568]">→</span> : null}
-            <Link
-              href={step.href}
-              className="rounded-full border border-white/[0.1] bg-[#11151c] px-3.5 py-1.5 text-xs text-[#f3f5f8] transition-colors hover:border-[#2dd4bf]/45"
-            >
-              {step.label}
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <p className="max-w-3xl text-sm leading-relaxed text-[#7b8798]">
+      {showStrip ? (
+        <ol aria-label="Customer pipeline" className="flex list-none flex-wrap items-center gap-2 p-0 text-sm">
+          {CUSTOMER_PIPELINE.map((step, i) => (
+            <li key={step.label} className="flex items-center gap-2">
+              {i > 0 ? <span aria-hidden="true" className="text-[#8b96a6]">→</span> : null}
+              <Link
+                href={step.href}
+                className="rounded-full border border-white/[0.1] bg-[#11151c] px-3.5 py-1.5 text-xs text-[#f3f5f8] transition-colors hover:border-[#2dd4bf]/45"
+              >
+                {step.label}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      <p className="max-w-3xl text-sm leading-relaxed text-[#9aa6b8]">
         A customer enters here, declares the goal in Workspace A, runs it on Workbench B, reviews the proof, accepts it, and
         decides on paid conversion. Accepted results return to Workspace A as retained experience. Conversion stays a human decision.
       </p>
@@ -152,7 +154,7 @@ export function CustomerPath() {
         <ol aria-label="Commercial path" className="flex list-none flex-wrap items-center gap-2 p-0 text-sm">
           {COMMERCIAL_PATH.map((step, i) => (
             <li key={step.label} className="flex items-center gap-2">
-              {i > 0 ? <span aria-hidden="true" className="text-[#4a5568]">→</span> : null}
+              {i > 0 ? <span aria-hidden="true" className="text-[#8b96a6]">→</span> : null}
               <Link href={step.href} className={link}>{step.label}</Link>
             </li>
           ))}
@@ -172,7 +174,7 @@ export function FrontWhatYouGet() {
   return (
     <section id="what-you-get" data-front-what-you-get className="scroll-mt-8 space-y-5 border-t border-white/[0.08] pt-12">
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Deliverables</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Deliverables</p>
         <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">What you get</h2>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -182,7 +184,7 @@ export function FrontWhatYouGet() {
           </li>
         ))}
       </ul>
-      <p className="max-w-3xl text-xs leading-relaxed text-[#7b8798]" data-hypothesis-note>
+      <p className="max-w-3xl text-xs leading-relaxed text-[#8b96a6]" data-hypothesis-note>
         Commercial outcomes, including savings, retention and willingness to pay, remain hypotheses until demonstrated with external customers.
       </p>
     </section>
@@ -230,8 +232,8 @@ export function StageThree() {
   return (
     <div className={card} data-stage="3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-[#7b8798]">Stage 3 · PLANNED, NOT BUILT</p>
-        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-[#7b8798]">
+        <p className="font-mono text-xs text-[#8b96a6]">Stage 3 · PLANNED, NOT BUILT</p>
+        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-[#8b96a6]">
           NO BOARD CONNECTED
         </span>
       </div>
@@ -265,17 +267,17 @@ export function OtherVerticals() {
   return (
     <section id="verticals" data-front-verticals className="scroll-mt-8 space-y-5 border-t border-white/[0.08] pt-12">
       <div className="space-y-1.5">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Expansion trajectory</p>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">Expansion trajectory</p>
         <h2 className="text-2xl font-semibold tracking-tight text-[#f3f5f8]">Other verticals</h2>
-        <p className="text-sm text-[#7b8798]">
-          Cleanly separated verticals with their own hubs and pages. Every route stays reachable from the Verticals menu in the header.
+        <p className="text-sm text-[#8b96a6]">
+          Compute / Silicon → Physical AI / Robotics → Telematics / Governance: one recursively improving Aethel Node across cleanly separated verticals with their own hubs and pages.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {verticals.map((v) => (
           <div key={v.name} className={card}>
             <h3 className="text-base font-semibold text-[#f3f5f8]">{v.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#7b8798]">{v.text}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#8b96a6]">{v.text}</p>
             <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
               {v.links.map((l) => <Link key={l.href} className={subtleLink} href={l.href}>{l.label}</Link>)}
             </p>
@@ -288,14 +290,14 @@ export function OtherVerticals() {
 
 export function FrontFooter() {
   return (
-    <footer data-front-footer className="space-y-5 border-t border-white/[0.08] pt-10 text-sm text-[#7b8798]">
+    <footer data-front-footer className="space-y-5 border-t border-white/[0.08] pt-10 text-sm text-[#8b96a6]">
       <p className="max-w-3xl leading-relaxed text-[#b6c0ce]">
         Shiyan DAP is the product and demonstration environment for Aethel Node. Technology: predictive workload orchestration
         and verifiable execution. Core architecture: Workspace A / Workbench B.
       </p>
       <ul
         aria-label="Boundaries"
-        className="flex flex-wrap gap-x-4 gap-y-1.5 rounded-xl border border-white/[0.08] bg-[#11151c] p-4 font-mono text-xs text-[#7b8798]"
+        className="flex flex-wrap gap-x-4 gap-y-1.5 rounded-xl border border-white/[0.08] bg-[#11151c] p-4 font-mono text-xs text-[#8b96a6]"
         data-boundary-strip
       >
         {BOUNDARY_LINES.map((line) => <li key={line}>{line}</li>)}

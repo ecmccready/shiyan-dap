@@ -37,7 +37,7 @@ export function CalmDisclosure({
         <div className="flex min-w-0 items-center gap-3">
           <span
             aria-hidden="true"
-            className="calm-disclosure-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-[#7b8798] transition-transform duration-150"
+            className="calm-disclosure-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-[#8b96a6] transition-transform duration-150"
           >
             ›
           </span>
@@ -51,7 +51,7 @@ export function CalmDisclosure({
           ) : null}
         </div>
         {meta ? (
-          <span className="font-mono text-xs text-[#7b8798]">{meta}</span>
+          <span className="font-mono text-xs text-[#8b96a6]">{meta}</span>
         ) : null}
       </summary>
       <div className="border-t border-white/[0.08] px-5 py-5">{children}</div>

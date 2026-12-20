@@ -39,7 +39,7 @@ export default function SemiconductorDoor() {
   return (
     <section id="compute-silicon" data-silicon="compute-silicon" data-front-hero className="scroll-mt-8 space-y-8">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7b8798]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8b96a6]">
           Shiyan DAP · Declare, Assets &amp; Proof
         </p>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/12 px-3 py-0.5 font-mono text-[11px] text-[#2dd4bf]">
@@ -59,12 +59,13 @@ export default function SemiconductorDoor() {
           Measurable computational improvement, with proof you can check.
         </p>
         <p className="max-w-3xl text-base leading-relaxed text-[#b6c0ce]">
-          Bring a workload and its correctness requirements. Shiyan DAP establishes a baseline, evaluates candidate strategies,
-          and packages reproducible results for review.
+          Bring your workload, design your virtual chip, prove your architecture, and improve it recursively around one
+          measure: <span className="text-[#f3f5f8]">Verified useful outcomes / Total compute cost</span>.
         </p>
-        <p className="max-w-3xl text-sm leading-relaxed text-[#7b8798]">
-          Aethel Node is a persistent optimization and evidence system: it turns a declared goal into a bounded run, measures the
-          result against a baseline, and retains verified experience for possible reuse.
+        <p className="max-w-3xl text-sm leading-relaxed text-[#9aa6b8]">
+          Powered by <span className="text-[#f3f5f8]">Aethel Node</span> — our recursively improving engine across live
+          CPU execution, our Virtual Silicon Foundry, and a Reusable Design Network for enterprises, independent
+          designers, and researchers. No physical board prerequisite. No manufacturing prerequisite.
         </p>
       </div>
 
@@ -98,24 +99,24 @@ export default function SemiconductorDoor() {
       {/* Executive architecture strip: explicit status honesty at a glance */}
       <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
         <div className="bg-[#11151c] p-4">
-          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Live execution</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Live execution</dt>
           <dd className="mt-1.5 font-mono text-sm text-[#2dd4bf]">CPU_LIVE</dd>
-          <dd className="mt-1 text-xs text-[#7b8798]">Sole live customer substrate</dd>
+          <dd className="mt-1 text-xs text-[#8b96a6]">Sole live customer substrate</dd>
         </div>
         <div className="bg-[#11151c] p-4">
-          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Core measure</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Core measure</dt>
           <dd className="mt-1.5 font-mono text-sm text-[#f3f5f8]">Outcomes / Cost</dd>
-          <dd className="mt-1 text-xs text-[#7b8798]">Verified runs per CPU cost</dd>
+          <dd className="mt-1 text-xs text-[#8b96a6]">Verified runs per CPU cost</dd>
         </div>
         <div className="bg-[#11151c] p-4">
-          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Virtual silicon</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Virtual silicon</dt>
           <dd className="mt-1.5 font-mono text-sm text-[#b6c0ce]">SIMULATION_ONLY</dd>
-          <dd className="mt-1 text-xs text-[#7b8798]">Zero physical-board prereq</dd>
+          <dd className="mt-1 text-xs text-[#8b96a6]">Zero physical-board prereq</dd>
         </div>
         <div className="bg-[#11151c] p-4">
-          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Physical hardware</dt>
+          <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Physical hardware</dt>
           <dd className="mt-1.5 font-mono text-sm text-[#b6c0ce]">NOT_ESTABLISHED</dd>
-          <dd className="mt-1 text-xs text-[#7b8798]">Board remains needs real board</dd>
+          <dd className="mt-1 text-xs text-[#8b96a6]">Board remains needs real board</dd>
         </div>
       </dl>
     </section>
@@ -135,7 +136,7 @@ export function SiliconReference() {
   return (
     <div id="silicon-reference" data-silicon-reference className="scroll-mt-8 space-y-6">
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">
           Semiconductor / FPGA · core · Shiyan DAP · Aethel Node
         </p>
         <p className="text-lg font-medium text-[#f3f5f8]">4D-SCP hybrid (v0.1.30 / v0.1.31 Versa).</p>
@@ -148,7 +149,7 @@ export function SiliconReference() {
       <div data-reference-card className="space-y-5 rounded-xl border border-white/[0.08] bg-[#0c0f14] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7b8798]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8b96a6]">
               Simulation &amp; Place-and-Route Reference
             </p>
             <h4 className="mt-1 text-lg font-semibold text-[#f3f5f8]">v0.1.31 Versa UART image</h4>
@@ -165,17 +166,17 @@ export function SiliconReference() {
 
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
           <div className="bg-[#11151c] p-3.5">
-            <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Median Fmax</dt>
+            <dt className="text-[11px] uppercase tracking-wider text-[#8b96a6]">Median Fmax</dt>
             <dd className="mt-1 font-mono text-sm text-[#f3f5f8]" title={`${exactFmax} MHz, the unrounded five-seed median`}>
               {shownFmax} MHz
             </dd>
           </div>
           <div className="bg-[#11151c] p-3.5">
-            <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Routing</dt>
+            <dt className="text-[11px] uppercase tracking-wider text-[#8b96a6]">Routing</dt>
             <dd className="mt-1 font-mono text-sm text-[#f3f5f8]">{routes}/{summary.seeds.length} seeds routed</dd>
           </div>
           <div className="bg-[#11151c] p-3.5">
-            <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">TRELLIS_COMB</dt>
+            <dt className="text-[11px] uppercase tracking-wider text-[#8b96a6]">TRELLIS_COMB</dt>
             <dd className="mt-1 font-mono text-sm text-[#f3f5f8]" title={combAvail > 0 ? `${combUsed}/${combAvail} = ${combRatio}%` : undefined}>
               {combAvail > 0
                 ? `${shownPct}% (${combUsed.toLocaleString("en-US")}/${combAvail.toLocaleString("en-US")})`
@@ -183,7 +184,7 @@ export function SiliconReference() {
             </dd>
           </div>
           <div className="bg-[#11151c] p-3.5">
-            <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Packaged formats</dt>
+            <dt className="text-[11px] uppercase tracking-wider text-[#8b96a6]">Packaged formats</dt>
             <dd className="mt-1 font-mono text-sm text-[#f3f5f8]">.bit, .spi.bit, .svf</dd>
           </div>
         </dl>
@@ -201,7 +202,7 @@ export function SiliconReference() {
           <div className="space-y-6">
             <BusinessArchitecture />
 
-            <div className="space-y-2 text-xs text-[#7b8798]">
+            <div className="space-y-2 text-xs text-[#8b96a6]">
               <p>
                 Displayed median is {shownFmax} MHz, rounded to two decimal places from the measured {exactFmax} MHz in fixtures/scp/versa-bitstream/summary.json. Displayed utilization is {shownPct}%, rounded to one decimal place from {combUsed.toLocaleString("en-US")}/{combAvail.toLocaleString("en-US")} TRELLIS_COMB. The exact values are also on the ledger.
               </p>
@@ -231,7 +232,7 @@ export function SiliconReference() {
                 </p>
               </li>
               <li className={stageCard}>
-                <p className="font-mono text-xs text-[#7b8798]">Hardware</p>
+                <p className="font-mono text-xs text-[#8b96a6]">Hardware</p>
                 <p className="mt-2 text-sm text-[#b6c0ce]">
                   The v0.1.31 Versa image is an FPGA bitstream for {summary.device}. Status: bitstream ready, awaiting physical board.
                   Not yet physically validated. There is no path from an arbitrary RTL upload to an optimized-chip promise.
@@ -244,7 +245,7 @@ export function SiliconReference() {
                 <h4 className="text-sm font-semibold text-[#f3f5f8]">Engineering problem mapping</h4>
                 <div className="mt-3 overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wider text-[#7b8798]">
+                    <thead className="text-xs uppercase tracking-wider text-[#8b96a6]">
                       <tr>
                         <th className="py-2 pr-4 font-medium">Question</th>
                         <th className="py-2 font-medium">Work</th>
@@ -291,7 +292,7 @@ export function SiliconReference() {
         </Link>
       </div>
 
-      <p className="text-xs text-[#7b8798]">
+      <p className="text-xs text-[#8b96a6]">
         4D-SCP owns representations and operations. Aethel Node orchestrates. Shiyan DAP records and evaluates. 4D-SCP stays unwired from production routes.{" "}
         <a className="text-[#b6c0ce] underline underline-offset-4 hover:text-[#f3f5f8]" href="#measured-improvement">Measured improvement</a>.
         Measured silicon evidence feeds robotics policy evaluation. That feed is a design rule.

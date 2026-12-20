@@ -3,26 +3,33 @@ import Link from "next/link";
 import { buildCustomerSavings } from "@/lib/capability/customer-savings";
 
 /**
- * Keeps /workbench/compute-proof rendering when the customer savings table cannot be read (UI/UX PR 2).
- * The table is read from the evidence fixtures at request time. On the production deployment that read fails
- * on this force-dynamic route. Before this guard, the failure took the whole page down: the server HTML fell
- * back to "Loading workbench…", so no section anchor existed on load and every /workbench/compute-proof#… link
- * landed nowhere.
- * Server component: it tries the same read first. If the read fails, it renders this fallback instead of the
- * table, so the rest of the page renders on the server. The fallback keeps the #customer-savings anchor and
- * points to the same table on the Virtual Silicon page, which is prerendered. Nothing is removed. Where the read
- * works (locally, in checks), the table renders exactly as before.
+ * Keeps /workbench/compute-proof rendering when the customer savings table cannot be read at request time.
+ * Preserves the single #customer-savings anchor and points directly to the prerendered table on /workbench/virtual-silicon.
  */
 function Unavailable() {
   return (
-    <section id="customer-savings" className="scroll-mt-8 space-y-2 rounded-xl border border-zinc-700 p-5" data-customer-savings-unavailable>
-      <h2 className="text-xl font-semibold">Customer savings and hardware table</h2>
-      <p className="text-sm text-zinc-400">
-        This table is read from the evidence fixtures when the page is requested, and that read is not available on this deployment.
-        The same table is on the Virtual Silicon page.
+    <section
+      id="customer-savings"
+      className="scroll-mt-8 space-y-3 rounded-xl border border-white/[0.08] bg-[#11151c] p-6"
+      data-customer-savings-unavailable
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-semibold tracking-tight text-[#f3f5f8]">
+          Customer savings and hardware table
+        </h2>
+        <span className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-[#9aa6b8]">
+          FIXTURE REFERENCE
+        </span>
+      </div>
+      <p className="max-w-3xl text-sm leading-relaxed text-[#9aa6b8]">
+        The full fixture-backed customer savings and hardware comparison table is prerendered on the Virtual Silicon
+        page for direct inspection.
       </p>
       <p className="text-sm">
-        <Link href="/workbench/virtual-silicon#customer-savings" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
+        <Link
+          href="/workbench/virtual-silicon#customer-savings"
+          className="text-[#2dd4bf] underline underline-offset-4 transition-colors hover:text-[#5eead4]"
+        >
           Open the table on the Virtual Silicon page
         </Link>
       </p>

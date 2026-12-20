@@ -99,7 +99,7 @@ export default function AcceptancePage() {
       <main className="mx-auto max-w-5xl space-y-10 px-6 py-14">
         <header className="space-y-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b96a6]">
               Acceptance · Seven-Step Contract
             </p>
             <span className="rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/10 px-3 py-0.5 font-mono text-[11px] text-[#2dd4bf]">
@@ -123,19 +123,19 @@ export default function AcceptancePage() {
           {/* Executive summary strip */}
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Contract steps</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Contract steps</dt>
               <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">7</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Workflow</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Workflow</dt>
               <dd className="mt-1.5 font-mono text-sm text-[#f3f5f8]">{WF}</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Safety guard</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Safety guard</dt>
               <dd className="mt-1.5 font-mono text-sm text-[#f3f5f8]">Fail-closed</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Status</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Status</dt>
               <dd className={`mt-1.5 font-mono text-sm ${completed ? "text-[#2dd4bf]" : "text-[#b6c0ce]"}`}>
                 {running ? "RUNNING…" : completed ? "VERIFIED (7/7)" : "READY"}
               </dd>
@@ -150,7 +150,7 @@ export default function AcceptancePage() {
             >
               {running ? "Running acceptance…" : "Run acceptance"}
             </button>
-            <span className="font-mono text-xs text-[#7b8798]">
+            <span className="font-mono text-xs text-[#8b96a6]">
               Client: {CLIENT} · Model: {MODEL}
             </span>
           </div>
@@ -166,7 +166,7 @@ export default function AcceptancePage() {
             defaultOpen={log.length > 0}
           >
             {log.length === 0 ? (
-              <p className="font-mono text-xs text-[#7b8798]">
+              <p className="font-mono text-xs text-[#8b96a6]">
                 No trace recorded yet. Select &ldquo;Run acceptance&rdquo; above to execute the 7-step contract.
               </p>
             ) : (
@@ -182,7 +182,14 @@ export default function AcceptancePage() {
         </section>
 
         <section className="border-t border-white/[0.08] pt-8">
-          <VirtualSiliconEvidenceEntry />
+          <CalmDisclosure
+            title="Virtual Silicon simulation citations"
+            meta="Added simulation evidence · not live CPU execution"
+            badge="SIMULATION_ONLY"
+            tone="simulation"
+          >
+            <VirtualSiliconEvidenceEntry />
+          </CalmDisclosure>
         </section>
       </main>
     </div>
