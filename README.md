@@ -9,41 +9,106 @@ Behind it is **Aethel Node**, our proprietary, recursively improving engine for 
 **Live product:** https://shiyan-dap.vercel.app
 **Repository:** https://github.com/ecmccready/shiyan-dap
 
-## Three capabilities, one platform
+## The thesis: compute cost is a structural problem
+
+Most compute is optimized one silo at a time. The workload is tuned without regard to how it is scheduled. Scheduling is tuned without regard to the architecture that will run it. And silicon architecture is designed years in advance, for an average workload that no real customer actually runs. Each silo can be locally sensible, yet the losses between them compound: work is routed across topologies that were never shaped for it, strategies are chosen from static heuristics, and improvements discovered in one run rarely survive into the next.
+
+Shiyan takes the opposite position. It treats the workload, the execution strategy, and the computational geometry as one continuous system that can declare, compete, verify, remember, and improve itself. Every step is held to independent verification, and every claim is anchored to a single measurable commercial metric:
+
+> **Verified useful outcomes / Total compute cost**
+
+An outcome counts only when it is useful and verified. A cost counts in full. The ratio rewards results that are correct, reproducible, and cheaper to obtain — and it refuses to reward anything that cannot be independently checked.
+
+## Three reinforcing capabilities, one platform
 
 ### 1. Compute Optimization Platform
 
-Enterprises run real `CPU_LIVE` workloads through **Workspace A** (recursive intelligence) and **Workbench B** (verified execution). Each run returns a cryptographically sealed receipt and a measured result in **Verified useful outcomes / Total compute cost**, checked against a declared baseline and correctness criteria. Outcomes are evidence-driven: only reproducible results that meet agreed criteria support a commercial claim.
+Enterprises run real `CPU_LIVE` workloads through **Workspace A** (recursive intelligence) and **Workbench B** (verified execution). Both are carried by one canonical protocol, `aethel.execution/1` (M172), through nine stages:
+
+`DECLARE → CHARACTERIZE → SELECT → EXECUTE → VERIFY → MEASURE → COMMIT → GENERALIZE → RECURSE`
+
+- **Declare and characterize.** A workload arrives with its correctness requirements and is normalized into a canonical profile.
+- **Select and execute.** Workspace A chooses a strategy — cold baseline, generalized prior, or a recursed policy learned from verified receipts — and Workbench B runs it.
+- **Verify and measure.** Results are compared bit-exact against an independent oracle, and verified useful outcomes and total compute cost are recorded against a declared baseline.
+- **Commit, generalize, recurse.** A cryptographically sealed receipt is committed, cross-workload priors are extracted, and Workspace A updates its policy from verified receipts only.
+
+Each run returns a sealed receipt that customers and reviewers can audit on the unified Proof & Acceptance surfaces, [`/workbench/proof`](https://shiyan-dap.vercel.app/workbench/proof) and [`/workbench/acceptance`](https://shiyan-dap.vercel.app/workbench/acceptance). Outcomes are evidence-driven: only reproducible results that meet agreed criteria support a commercial claim.
+
+**Cross-family generalization (M175).** A SHA-256-sealed transfer model, trained only on disjoint training families and frozen before evaluation, transfers strategy selections zero-shot to unseen held-out families and shapes. Every held-out execution is checked bit-for-bit against independent, textbook brute-force reference oracles, and real host CPU timing is measured and reported separately from the deterministic, reproducible certification payload.
 
 ### 2. Virtual Silicon Foundry
 
-Anyone can declare a workload, synthesize competing virtual chip architectures — tetrahedral, recursive Sierpiński tetrix, and dynamic multiscale computational geometry — evolve them recursively head-to-head, and certify the winners against independent reference oracles.
+Anyone can declare a workload and let it define the architecture that should run it.
+
+- **Workload-defined synthesis (M176).** A declared workload deterministically synthesizes competing virtual chip architectures, spanning a flat mesh baseline, tetrahedral clusters, recursive Sierpiński tetrix variants (`vertex_bridged`, `cavity_hubbed`), and hybrid hierarchical tetrix topologies.
+- **Competing Architecture Arena (M176).** Candidates execute partitioned `Int32` workloads across their topology graphs, modeling compute cycles, interconnect hop and congestion cost, cache partition mismatch, and single-fault rerouting recovery. Across generations (`gen 0 → gen 3`), champions evolve strictly by **Verified useful outcomes / Total compute cost**, with elitist, non-regressing progression.
+- **Dynamic computational geometry (M178).** A warp-metric engine reshapes a discrete tetrahedral/tetrix computational metric, `g_ij(x, t)`, around live phase traffic. The metric stays symmetric, bounded, and Cholesky-certified positive-definite, with exact global metric-volume conservation, and execution measurements feed back into the next phase so bottlenecks trigger recalculation.
+- **Five-scale multiscale geometry with learned metric control (M179).** Geometry is coupled across four virtual scales — operation, processing unit, interconnect/memory, and whole chip — and a deterministic, seeded learned metric controller, trained on a training suite, frozen, and evaluated zero-shot on a disjoint held-out suite, proposes metrics that are always projected back onto the bounded, positive-definite, volume-conserved manifold. A fifth scale, physical-board calibration, exists today only as a schema and fail-closed guard.
+
+Every winning architecture is certified against an independent reference oracle for bit-exactness, connectivity, fault recovery, resource-budget compliance, and substrate-boundary integrity.
 
 **No physical board prerequisite. No manufacturing prerequisite.**
 
 ### 3. Reusable Design Network
 
-Verified virtual chip architectures become cryptographically addressed, forkable, commercially licensable assets. Publish a design, let others fork and improve it, and keep a verifiable lineage from every improvement back to its origin.
+Verified virtual chip architectures become cryptographically addressed, forkable, commercially licensable assets (M176). Designs are published with licensing metadata (`SHIYAN-COMMERCIAL-ROYALTY-1.0` / `SHIYAN-OPEN-EVAL-1.0`) and a cryptographic fork-lineage DAG, so every improvement can be traced back to its origin. Persistence is atomic, survives cold restart, and rejects tampering fail-closed.
 
-## How it improves recursively
+**How the three reinforce each other:** the Compute Optimization Platform generates verified execution experience; the Virtual Silicon Foundry turns workloads into architectures that compete and improve; the Reusable Design Network preserves the best verified designs so others can fork, license, and improve them again.
 
-1. A workload is declared with its correctness requirements.
-2. Candidate strategies and architectures compete and are measured.
-3. Independent oracles certify the result, and a sealed receipt records it.
-4. Verified experience is retained and reused only within its proof boundary.
-5. The next generation starts from the best verified design — and improves it again.
+## Systemic architecture: one continuous advance, no disconnection
 
-## Expansion trajectory: one Aethel Node, cleanly separated verticals
+The stack is designed so that each milestone builds directly on the sealed results of the last, without reopening or disconnecting from it.
+
+| Stage of the loop | What happens | Shipped in |
+| --- | --- | --- |
+| **Prove virtual sufficiency** | A virtual chip is shown to execute, hold state, handle I/O, respond to feedback, persist across cold restart, and pass verification — with physical-only domains explicitly left outside virtual certification | V1.5 |
+| **Declare and recurse** | One nine-stage protocol carries live CPU and virtual research providers through the same sealed receipt format; Workspace A learns from verified receipts only | M172 |
+| **Persist and account** | Sealed receipts and versioned policy snapshots persist atomically and are re-verified on read; `CPU_LIVE` and virtual research ledgers are kept strictly separate; resource budgets reject oversized work before it can mutate state | M173 |
+| **Show the evidence** | Unified, read-only Proof & Acceptance evidence keeps live customer execution visibly separate from simulation research evidence | M174, M177 |
+| **Generalize** | Frozen, sealed strategy transfer to unseen families, verified by independent oracles and calibrated on real host CPU | M175 |
+| **Synthesize, compete, and reuse** | Workloads become competing virtual chips; champions evolve recursively; verified designs are published, forked, and licensed | M176 |
+| **Reshape geometry and scale persistence** | Dynamic warp-metric geometry adapts topology to workload phase; injectable Postgres adapters carry sealed execution receipts and the design network registry | M178 |
+| **Learn across scales** | Five-scale multiscale geometry and a learned metric controller extend dynamic geometry, with physical-board calibration explicitly gated | M179 |
+
+**Retention is proof-bounded.** Experience is retained and reused only when it has been verified and committed. Tampered receipts, snapshots, checkpoints, or registry rows are rejected, and a virtual research result can never enter the live customer ledger.
+
+## Commercial-grade prognosis
+
+We would rather state plainly where the platform stands than overstate it.
+
+### Ready to deploy and commercialize today
+
+- **Live CPU workload optimization** through Workspace A and Workbench B under `aethel.execution/1`, measured in Verified useful outcomes / Total compute cost.
+- **Fail-closed tenant isolation:** tenant API keys are stored only as SHA-256 hashes, missing or invalid configuration is refused, and each tenant's data is kept in its own partition.
+- **Sealed receipts and persistence** with tamper detection, cold-restart recovery, and strictly separated live and research ledgers.
+- **Unified Proof & Acceptance evidence** on `/workbench/proof` and `/workbench/acceptance`, linking the sealed chain from M172 through M177.
+- **Virtual Silicon Foundry simulation:** workload-defined synthesis, head-to-head arenas, dynamic and multiscale computational geometry, and learned metric control — all as simulation evidence.
+- **Reusable Design Network:** publication, cryptographic fork lineage, and licensing metadata for verified virtual designs.
+- **Postgres production adapters** for sealed execution receipts and the design network registry (M178), verified by the M178 check.
+
+### Explicitly gated next milestones
+
+| Gate | Current status | What unlocks it |
+| --- | --- | --- |
+| Scale 5 physical-board calibration | `NEEDS_REAL_BOARD`; all four calibration slots (thermal envelope, power delivery impedance, off-chip link latency, clock skew bounds) are `UNMEASURED_NEEDS_REAL_BOARD` | Certified measurements from real physical hardware; fabricated or uncertified readings are rejected fail-closed |
+| Physical chip | `NOT_ESTABLISHED` | Physical silicon establishment |
+| GPU/TPU substrates | `NOT_AVAILABLE` | Substrate integration beyond CPU |
+| Acquisition gate | `LOCKED (0 of 5)` | Meeting the declared acquisition criteria |
+
+**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, and design reuse — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
+
+## The opportunity for others to assimilate
+
+- **Enterprises and compute buyers.** Bring a live CPU workload, run it through verified execution, check outcomes against independent oracles, audit sealed receipts on Proof & Acceptance, and decide on verified economics rather than vendor claims.
+- **Independent chip and architecture designers / IP creators.** Design workload-defined virtual chip architectures, benchmark them head-to-head, have them independently certified, then publish, fork, and license them through the Reusable Design Network — without waiting for a physical board or a foundry tape-out.
+- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M179.
+- **Strategic vertical partners.** Build on Compute / Silicon first, then extend the same verified Aethel Node engine into adjacent verticals as they are developed.
+
+### Expansion trajectory: one Aethel Node, cleanly separated verticals
 
 **Compute / Silicon** (front door and multi-domain generalizer) → **Physical AI / Robotics** → **Telematics / Governance**
 
 Each vertical stays cleanly separated in its own area, while every vertical compounds the same underlying Aethel Node.
-
-## Depth of opportunity for others
-
-- **Enterprises and compute buyers:** Submit live CPU workloads, verify outcomes against independent oracles, audit sealed receipts on [`/workbench/proof`](https://shiyan-dap.vercel.app/workbench/proof) and [`/workbench/acceptance`](https://shiyan-dap.vercel.app/workbench/acceptance), and convert on verified economics.
-- **Independent chip and architecture designers:** Design, benchmark, independently certify, publish, fork, and license workload-defined virtual chip architectures — without waiting for a physical board or a foundry tape-out.
-- **Researchers and builders:** Fork sealed topologies, test multiscale computational geometry and learned metric controllers against reproducible verification gates (V1.5, M172–M179), and contribute verifiable improvements.
 
 ## Reproducible verification
 
