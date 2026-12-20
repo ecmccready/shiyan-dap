@@ -48,11 +48,6 @@ export default function ProofPage() {
           <div className="rounded-xl border border-red-500/30 bg-[#11151c] p-5 text-sm text-red-300">
             {error}
           </div>
-
-      <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
-        <main className="mx-auto max-w-4xl px-6 py-12">
-          <p className="text-red-400">{error}</p>
- main
           <MeasuredExecutionEvidencePanel />
         </main>
       </div>

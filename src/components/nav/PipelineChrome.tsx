@@ -7,8 +7,6 @@ import CustomerPathStrip, { type PathStep } from "./CustomerPathStrip";
 import CoreMetric from "../metric/CoreMetric";
 import WorkbenchBArrange from "./WorkbenchBArrange";
 import PipelineNextStep from "./PipelineNextStep";
-import NineStageLifecycle from "@/components/presentation/NineStageLifecycle";
-import TruthBoundaryStrip from "@/components/presentation/TruthBoundaryStrip";
 import ProofAcceptanceArrange from "@/components/presentation/ProofAcceptanceArrange";
 
 const ROUTES: Record<string, { step: PathStep; header?: string; addedEvidence?: boolean; coreMetric?: boolean }> = {
