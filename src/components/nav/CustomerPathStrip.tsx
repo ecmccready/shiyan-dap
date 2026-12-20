@@ -1,10 +1,5 @@
 import Link from "next/link";
 
-/**
- * The customer path as one strip (UI/UX PR 2): Commercial Entry → Workspace A → Workbench B → Proof → Acceptance →
- * Paid conversion → back to Workspace A. Presentational only: no data, no hooks, no API calls.
- * The current step is highlighted and marked with aria-current="step".
- */
 export type PathStep = "entry" | "workspace" | "workbench" | "proof" | "acceptance" | "convert";
 
 export const CUSTOMER_PATH_STEPS: readonly { key: PathStep; label: string; href: string }[] = [
@@ -19,19 +14,25 @@ export const CUSTOMER_PATH_STEPS: readonly { key: PathStep; label: string; href:
 export default function CustomerPathStrip({ current, className = "" }: { current?: PathStep; className?: string }) {
   return (
     <nav aria-label="Customer path" data-customer-path-strip className={"w-full " + className}>
-      <ol className="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-1 text-xs sm:flex-wrap sm:text-sm">
+      <ol className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-1 text-xs sm:flex-wrap">
         {CUSTOMER_PATH_STEPS.map((step, i) => {
           const active = step.key === current;
           return (
-            <li key={step.key} className="flex items-center gap-1">
-              {i > 0 ? <span aria-hidden className="text-zinc-600">→</span> : null}
+            <li key={step.key} className="flex items-center gap-1.5">
+              {i > 0 ? (
+                <span aria-hidden="true" className="text-[#4a5568]">
+                  →
+                </span>
+              ) : null}
               <Link
                 href={step.href}
                 aria-current={active ? "step" : undefined}
                 data-step={step.key}
                 className={
-                  "inline-flex h-8 items-center rounded-full border px-3 " +
-                  (active ? "border-emerald-500 bg-emerald-500/10 font-medium text-white" : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white")
+                  "inline-flex h-8 items-center rounded-full border px-3 transition-colors " +
+                  (active
+                    ? "border-[#2dd4bf]/40 bg-[#2dd4bf]/12 font-medium text-[#f3f5f8]"
+                    : "border-white/[0.08] bg-[#11151c] text-[#9aa6b8] hover:border-white/[0.16] hover:text-[#f3f5f8]")
                 }
               >
                 {step.label}
@@ -39,9 +40,15 @@ export default function CustomerPathStrip({ current, className = "" }: { current
             </li>
           );
         })}
-        <li className="flex items-center gap-1">
-          <span aria-hidden className="text-zinc-600">→</span>
-          <Link href="/workspace" data-step="back" className="inline-flex h-8 items-center rounded-full border border-dashed border-zinc-800 px-3 text-zinc-500 hover:text-white">
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden="true" className="text-[#4a5568]">
+            →
+          </span>
+          <Link
+            href="/workspace"
+            data-step="back"
+            className="inline-flex h-8 items-center rounded-full border border-dashed border-white/[0.1] px-3 text-[#7b8798] transition-colors hover:border-white/[0.2] hover:text-[#f3f5f8]"
+          >
             back to Workspace A
           </Link>
         </li>

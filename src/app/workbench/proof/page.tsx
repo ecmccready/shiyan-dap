@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MeasuredExecutionEvidencePanel } from "@/components/customer-execution/MeasuredExecutionEvidence";
+import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
 
 type ProofPack = {
   id: string;
@@ -42,9 +43,11 @@ export default function ProofPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
-        <main className="mx-auto max-w-4xl px-6 py-12">
-          <p className="text-red-400">{error}</p>
+      <div className="min-h-screen bg-[#090b0e] text-[#f3f5f8]">
+        <main className="mx-auto max-w-5xl space-y-8 px-6 py-14">
+          <div className="rounded-xl border border-red-500/30 bg-[#11151c] p-5 text-sm text-red-300">
+            {error}
+          </div>
           <MeasuredExecutionEvidencePanel />
         </main>
       </div>
@@ -53,9 +56,11 @@ export default function ProofPage() {
 
   if (!pack) {
     return (
-      <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
-        <main className="mx-auto max-w-4xl px-6 py-12">
-          <p className="text-zinc-400">Loading proof pack…</p>
+      <div className="min-h-screen bg-[#090b0e] text-[#f3f5f8]">
+        <main className="mx-auto max-w-5xl space-y-8 px-6 py-14">
+          <div className="rounded-xl border border-white/[0.08] bg-[#11151c] p-6">
+            <p className="font-mono text-xs text-[#7b8798]">Loading proof pack…</p>
+          </div>
           <MeasuredExecutionEvidencePanel />
         </main>
       </div>
@@ -63,127 +68,155 @@ export default function ProofPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0c0d10] text-[#f4f1ea]">
-      <main className="mx-auto max-w-4xl px-6 py-12">
-        <p className="text-xs uppercase tracking-widest text-emerald-400 mb-4">
-          Aethel Node · Proof Pack
-        </p>
-
-        <h1 className="text-4xl font-semibold mb-6">High-entropy proof pack</h1>
-
-        <p className="text-zinc-300 mb-10">
-          Generated from the metamorphic perturbation. The pack is content-hashed and can be validated independently. It records predicted vs emergent observation and whether system identity (Φ) held under drift.
-        </p>
-
-        <div className="space-y-4 rounded-2xl border border-zinc-800 bg-[#12141a] p-6">
-          <div className="flex justify-between">
-            <div>
-              <div className="text-sm text-zinc-400">Pack</div>
-              <div className="font-mono">{pack.id}</div>
-            </div>
-            <div className="text-right">
-              <div className="text-sm text-zinc-400">Hash</div>
-              <div className="font-mono text-sm">{pack.hash}</div>
-            </div>
+    <div className="min-h-screen bg-[#090b0e] text-[#f3f5f8]">
+      <main className="mx-auto max-w-5xl space-y-10 px-6 py-14">
+        {/* Executive summary band */}
+        <header className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">
+              Aethel Node · Proof Pack
+            </p>
+            <span className="rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/10 px-3 py-0.5 font-mono text-[11px] text-[#2dd4bf]">
+              CPU_LIVE MEASURED EVIDENCE
+            </span>
+            <span className="rounded-full border border-white/[0.1] bg-[#11151c] px-3 py-0.5 font-mono text-[11px] text-[#9aa6b8]">
+              VIRTUAL SILICON: SIMULATION_ONLY BELOW
+            </span>
           </div>
 
-          <div>
-            <div className="text-sm text-zinc-400">Run</div>
-            <div className="font-mono">{pack.run_id}</div>
+          <div className="space-y-2.5">
+            <h1 className="text-3xl font-semibold tracking-tight text-[#f3f5f8] sm:text-4xl">
+              High-entropy proof pack
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#b6c0ce]">
+              Generated from the metamorphic perturbation. The pack is content-hashed and can be validated independently.
+              It records predicted vs emergent observation and whether system identity (Φ) held under drift.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <div className="text-sm text-zinc-400">Predicted</div>
-              <div>{pack.predicted}</div>
+          {/* 4-column executive summary metric strip */}
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-4">
+            <div className="bg-[#11151c] p-4">
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Predicted</dt>
+              <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">{pack.predicted}</dd>
             </div>
-            <div>
-              <div className="text-sm text-zinc-400">Emergent observed</div>
-              <div>{pack.emergent}</div>
+            <div className="bg-[#11151c] p-4">
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Emergent observed</dt>
+              <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">{pack.emergent}</dd>
             </div>
-            <div>
-              <div className="text-sm text-zinc-400">Φ (.self())</div>
-              <div>{pack.phi}</div>
+            <div className="bg-[#11151c] p-4">
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Φ (.self())</dt>
+              <dd className="mt-1.5 font-mono text-lg text-[#f3f5f8]">{pack.phi}</dd>
             </div>
-            <div>
-              <div className="text-sm text-zinc-400">Converged</div>
-              <div className={pack.converged ? "text-emerald-400" : "text-red-400"}>
-                {pack.converged ? "Yes" : "No"}
+            <div className="bg-[#11151c] p-4">
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#7b8798]">Converged</dt>
+              <dd className={`mt-1.5 font-mono text-lg ${pack.converged ? "text-[#2dd4bf]" : "text-red-400"}`}>
+                {pack.converged ? "Yes · VERIFIED" : "No"}
+              </dd>
+            </div>
+          </dl>
+
+          {/* Actions */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              onClick={exportPack}
+              className="inline-flex h-10 items-center rounded-full bg-[#2dd4bf] px-5 text-sm font-medium text-[#061311] transition-colors hover:bg-[#5eead4]"
+            >
+              Export proof pack
+            </button>
+            <Link
+              href="/workbench/flywheel"
+              className="inline-flex h-10 items-center rounded-full border border-white/[0.12] bg-[#11151c] px-5 text-sm text-[#f3f5f8] transition-colors hover:border-white/[0.24] hover:bg-[#161c25]"
+            >
+              Founder Reference Flywheel (Live)
+            </Link>
+            <Link
+              href="/workbench/compute-proof"
+              className="inline-flex h-10 items-center px-3 text-sm text-[#b6c0ce] underline underline-offset-4 transition-colors hover:text-[#f3f5f8]"
+            >
+              Compute proof ledger
+            </Link>
+          </div>
+        </header>
+
+        {/* Progressive disclosure drawers for hashes, raw payloads & API contracts */}
+        <section className="space-y-3 border-t border-white/[0.08] pt-8">
+          <CalmDisclosure
+            title="Cryptographic identifiers &amp; raw proof pack payload"
+            meta={`${pack.id} · ${pack.hash.slice(0, 12)}…`}
+            badge={pack.converged ? "VERIFIED" : "UNVERIFIED"}
+            tone={pack.converged ? "verified" : "neutral"}
+          >
+            <div className="space-y-5">
+              <dl className="grid gap-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Pack ID</dt>
+                  <dd className="mt-1 break-all font-mono text-xs text-[#f3f5f8]">{pack.id}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Run ID</dt>
+                  <dd className="mt-1 break-all font-mono text-xs text-[#f3f5f8]">{pack.run_id}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Content hash (SHA-256)</dt>
+                  <dd className="mt-1 break-all font-mono text-xs text-[#2dd4bf]">{pack.hash}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] uppercase tracking-wider text-[#7b8798]">Created</dt>
+                  <dd className="mt-1 font-mono text-xs text-[#b6c0ce]">
+                    {new Date(pack.created_at).toLocaleString()}
+                  </dd>
+                </div>
+              </dl>
+
+              <pre className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#090b0e] p-4 font-mono text-xs text-[#b6c0ce]">
+                {JSON.stringify(pack, null, 2)}
+              </pre>
+            </div>
+          </CalmDisclosure>
+
+          <CalmDisclosure
+            title="Platform contract, telemetry middleware &amp; stream harness"
+            meta="Extension Architecture v1.1 · /api/v1/telemetry · /api/v1/proof"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#2dd4bf]">Platform contract</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+                  Aethel Node Extension Architecture v1.1. A third-party Workbench produces ExperienceRecord,
+                  VerificationResult, MetamorphicResult, and NextActionProposal without modifying the core engine.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#2dd4bf]">Live telemetry</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+                  POST /api/v1/telemetry with predicted and observed values. The metamorphic engine evaluates Φ under drift.
+                  POST /api/v1/proof hashes and stores the result as an experience record.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#7b8798]">Drift review &amp; Live middleware</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+                  Non-converged runs return <span className="font-mono text-[#f3f5f8]">review_flag: &quot;DRIFT_EXCEEDED&quot;</span>.
+                  Include <span className="font-mono text-[#f3f5f8]">auto_proof: true</span> in the telemetry POST to hash and store
+                  the result automatically and return <span className="font-mono text-[#f3f5f8]">experience_id</span> and hash.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/[0.08] bg-[#0c0f14] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#7b8798]">Stream harness</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+                  <span className="font-mono text-[#f3f5f8]">scripts/stream-test-telemetry.ts</span> posts two frames to{" "}
+                  <span className="font-mono text-[#f3f5f8]">/api/v1/telemetry</span>. Start the dev server, then run{" "}
+                  <span className="font-mono text-[#f3f5f8]">npx tsx scripts/stream-test-telemetry.ts</span>.
+                </p>
               </div>
             </div>
-          </div>
+            <p className="mt-4 font-mono text-xs text-[#7b8798]">
+              Front door: /workbench/journey · Prove the outcome. Then decide.
+            </p>
+          </CalmDisclosure>
+        </section>
 
-          <div className="text-xs text-zinc-500">
-            Created {new Date(pack.created_at).toLocaleString()}
-          </div>
-        </div>
-
-        <button
-          onClick={exportPack}
-          className="mt-6 rounded-full bg-emerald-500 px-6 py-2 text-sm font-medium text-black hover:bg-emerald-400"
-        >
-          Export proof pack
-        </button>
-
-        <Link
-          href="/workbench/flywheel"
-          className="inline-block border border-zinc-700 hover:border-zinc-500 text-white px-6 py-2 rounded mt-4"
-        >
-          Founder Reference Flywheel (Live)
-        </Link>
-
-        <p className="text-xs text-zinc-500 mt-10">
-          Front door: /workbench/journey · Prove the outcome. Then decide.
-        </p>
-
-        <div className="mt-10 border-t border-zinc-800 pt-6">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Platform contract</div>
-          <div className="text-sm text-zinc-400">
-            Aethel Node Extension Architecture v1.1. A third-party Workbench produces ExperienceRecord, VerificationResult, MetamorphicResult, and NextActionProposal without modifying the core engine.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Live telemetry</div>
-          <div className="text-sm text-zinc-400">
-            POST /api/v1/telemetry with predicted and observed values. The metamorphic engine evaluates Φ under drift. POST /api/v1/proof hashes and stores the result as an experience record.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Drift review</div>
-          <div className="text-sm text-zinc-400">
-            When Φ does not converge, the telemetry response includes review_flag: &quot;DRIFT_EXCEEDED&quot;. Flag the runtime for human review.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Automated proof</div>
-          <div className="text-sm text-zinc-400">
-            POST /api/v1/proof hashes the telemetry result and stores it as an experience record. The proof is content-hashed and available for inspection.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Live middleware</div>
-          <div className="text-sm text-zinc-400">
-            /api/v1/telemetry accepts predicted and observed values. The metamorphic engine evaluates Φ under drift. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. /api/v1/proof hashes and stores the result as an experience record.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Auto proof</div>
-          <div className="text-sm text-zinc-400">
-            Include auto_proof: true in the telemetry POST. The route hashes and stores the result as an experience record and returns experience_id and hash.
-          </div>
-        </div>
-
-        <div className="mt-6 border border-zinc-800 rounded-xl p-5 bg-zinc-950">
-          <div className="text-xs uppercase tracking-widest text-emerald-400 mb-2">Stream harness</div>
-          <div className="text-sm text-zinc-400">
-            scripts/stream-test-telemetry.ts posts two frames to /api/v1/telemetry. Start the dev server, then run npx tsx scripts/stream-test-telemetry.ts.
-          </div>
-        </div>
         <MeasuredExecutionEvidencePanel />
       </main>
     </div>

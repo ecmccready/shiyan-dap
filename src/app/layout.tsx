@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0c0d10] text-[#f4f1ea]">
+      <body className="min-h-full flex flex-col bg-[#090b0e] font-sans text-[#f3f5f8] selection:bg-[#2dd4bf]/20 selection:text-[#f3f5f8]">
         <SiteHeaderChrome />
         <VerticalChrome />
         <PipelineChrome />
