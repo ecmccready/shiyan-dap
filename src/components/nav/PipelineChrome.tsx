@@ -7,6 +7,9 @@ import CustomerPathStrip, { type PathStep } from "./CustomerPathStrip";
 import CoreMetric from "../metric/CoreMetric";
 import WorkbenchBArrange from "./WorkbenchBArrange";
 import PipelineNextStep from "./PipelineNextStep";
+import NineStageLifecycle from "@/components/presentation/NineStageLifecycle";
+import TruthBoundaryStrip from "@/components/presentation/TruthBoundaryStrip";
+import ProofAcceptanceArrange from "@/components/presentation/ProofAcceptanceArrange";
 
 const ROUTES: Record<string, { step: PathStep; header?: string; addedEvidence?: boolean; coreMetric?: boolean }> = {
   "/workbench": { step: "workbench", header: "Workbench B" },
@@ -43,6 +46,8 @@ export default function PipelineChrome() {
         </div>
       </div>
       {route.step === "workbench" ? <WorkbenchBArrange /> : null}
+      {route.step === "proof" ? <ProofAcceptanceArrange mode="proof" /> : null}
+      {route.step === "acceptance" ? <ProofAcceptanceArrange mode="acceptance" /> : null}
     </div>
   );
 }
