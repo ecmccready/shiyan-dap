@@ -281,3 +281,10 @@ main .rounded-lg {
   outline: 1px solid rgba(16, 185, 129, 0.28);
   outline-offset: 4px;
 }
+
+/* Workbench B: the customer path is shown once, in the path strip at the top. The repeated
+   "Customer pipeline" line under the "Run your workload" form is hidden from view only;
+   the runner panel source stays unchanged. */
+body:has([data-pipeline-chrome="workbench"]) #run-your-workload > p.text-xs:last-of-type {
+  display: none;
+}

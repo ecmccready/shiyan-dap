@@ -31,9 +31,9 @@ export default function NineStageLifecycle({ compact = false }: { compact?: bool
         {STAGES.map((stage, i) => (
           <li
             key={stage.id}
-            className="min-w-0 rounded-lg border border-zinc-800 bg-zinc-950/80 px-2 py-2"
+            className="min-w-0 rounded-lg border border-white/[0.08] bg-[#11151c] px-2 py-2"
           >
-            <p className="font-mono text-[10px] text-emerald-400">{String(i + 1).padStart(2, "0")}</p>
+            <p className="font-mono text-[10px] text-[#2dd4bf]">{String(i + 1).padStart(2, "0")}</p>
             <p className="mt-1 truncate font-mono text-[11px] font-medium text-zinc-100">{stage.id}</p>
             {compact ? null : <p className="mt-1 truncate text-[10px] text-zinc-500">{stage.plane}</p>}
           </li>

@@ -8,6 +8,7 @@ import JourneyNote from "@/components/JourneyNote";
 import SiteHeader from "@/components/SiteHeader";
 import LicensingNotice from "@/components/LicensingNotice";
 import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
+import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
 import {
   BusinessArchitecture,
   CommercialModel,
@@ -59,7 +60,14 @@ export default function PilotPage() {
         The evidence package is the reference card, the held-out measurement table, and the ledger record.
         Power needs real board. Not yet physically validated.
       </p>
-      <VirtualSiliconEvidenceEntry />
+      <CalmDisclosure
+        title="Virtual Silicon simulation citations"
+        meta="Added simulation evidence · not live CPU execution"
+        badge="SIMULATION_ONLY"
+        tone="simulation"
+      >
+        <VirtualSiliconEvidenceEntry />
+      </CalmDisclosure>
       <p className="text-sm text-zinc-300">
         Available after the workload has a baseline, the improvement is measured, and the correctness requirements still hold.
       </p>
