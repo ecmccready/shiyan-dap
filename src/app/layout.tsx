@@ -8,6 +8,7 @@ import PipelineNextStep from "@/components/nav/PipelineNextStep";
 import { VsScpEvidenceCard } from "@/components/proof/VsScpEvidenceCard";
 import { ConvergenceEvidenceCard } from "@/components/proof/ConvergenceEvidenceCard";
 import { UnifiedProofEvidenceCard } from "@/components/UnifiedProofEvidenceCard";
+import { UnifiedProofEvidenceV2Card } from "@/components/UnifiedProofEvidenceV2Card";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,7 @@ export default function RootLayout({
         <VsScpEvidenceCard />
         <ConvergenceEvidenceCard />
         <UnifiedProofEvidenceCard />
+        <UnifiedProofEvidenceV2Card />
       </body>
     </html>
   );

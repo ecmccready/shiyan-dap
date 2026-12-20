@@ -94,6 +94,12 @@ export const SCP4D_STUB_NEW_PATHS: readonly string[] = [
   "src/lib/execution-generalization-v2/index.ts", // SCP4D_STUB: later M175 cross-family generalization v2 and host CPU calibration
   "scripts/check-m175-generalization-v2.ts", // SCP4D_STUB: later M175 cross-family generalization v2 and host CPU calibration
   "docs/m175-cross-family-generalization-v2.md", // SCP4D_STUB: later M175 cross-family generalization v2 and host CPU calibration
+  "src/lib/unified-proof-evidence-v2/contract.ts", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
+  "src/lib/unified-proof-evidence-v2/snapshot.ts", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
+  "src/lib/unified-proof-evidence-v2/index.ts", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
+  "src/components/UnifiedProofEvidenceV2Card.tsx", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
+  "scripts/check-m177-unified-proof-evidence-v2.ts", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
+  "docs/m177-unified-proof-acceptance-evidence-v2.md", // SCP4D_STUB: later M177 unified Proof & Acceptance evidence v2 surface
 ];
 /** Existing files edited by strictly added lines: the panel mount (2 lines) and SCP4D_STUB guard lines in the shadow path list and check. */
 export const SCP4D_STUB_EDITED_FILES: readonly string[] = [
