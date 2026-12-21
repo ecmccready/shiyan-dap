@@ -31,6 +31,11 @@ const M180_FILES: readonly string[] = [
   "src/lib/autonomous-optimization-proof/index.ts",
   "scripts/check-m180-autonomous-optimization-proof.ts",
   "docs/m180-autonomous-optimization-proof.md",
+  // PR #187: read-only M180 customer evidence on /workbench/proof and /workbench/acceptance.
+  "src/lib/autonomous-optimization-proof/view-model.ts",
+  "src/components/proof/AutonomousOptimizationEvidenceCard.tsx",
+  "scripts/check-m180-proof-acceptance-ui.ts",
+  "src/app/layout.tsx",
 ];
 
 const SEALED_PREFIXES: readonly string[] = [
