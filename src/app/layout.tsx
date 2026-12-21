@@ -10,6 +10,7 @@ import { ConvergenceEvidenceCard } from "@/components/proof/ConvergenceEvidenceC
 import { UnifiedProofEvidenceCard } from "@/components/UnifiedProofEvidenceCard";
 import { UnifiedProofEvidenceV2Card } from "@/components/UnifiedProofEvidenceV2Card";
 import { AutonomousOptimizationEvidenceCard } from "@/components/proof/AutonomousOptimizationEvidenceCard";
+import { EnterpriseOrchestrationEvidenceCard } from "@/components/EnterpriseOrchestrationEvidenceCard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,6 +49,7 @@ export default function RootLayout({
         <UnifiedProofEvidenceCard />
         <UnifiedProofEvidenceV2Card />
         <AutonomousOptimizationEvidenceCard />
+        <EnterpriseOrchestrationEvidenceCard />
       </body>
     </html>
   );
