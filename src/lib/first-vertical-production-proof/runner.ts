@@ -547,7 +547,13 @@ interface M191Service {
   recordHumanCommitmentApproval(actor: M191Actor, input: Record<string, unknown>): Promise<{ approval: { approvalId: string } }>;
   requestExternalCommitment(actor: M191Actor, input: Record<string, unknown>): Promise<{ decision: { outcome: string; executed?: boolean } }>;
   approvePaidConversionAndReturnToWorkspaceA(actor: M191Actor, input: Record<string, unknown>): Promise<{ record?: { stage: string } }>;
-  getEngagement(tenantId: string, engagementId: string): Promise<{ stage: string; proofBundleSha256?: string | null }>;
+  getEngagement(
+    tenantId: string,
+    engagementId: string
+  ): Promise<{
+    stage: string;
+    workbenchExecutionProof?: { proofSha256: string; verified?: boolean } | null;
+  }>;
   getAcquisitionGate(): Promise<{ gateState?: string; verifiedCustomerProofs?: number; verifiedExternalCustomerProofs?: number }>;
   exportEvidenceBundle(): Promise<Record<string, unknown>>;
 }
@@ -598,12 +604,13 @@ async function runM191Live(repoRoot: string, storePath: string, secret: string):
     "request=" + noApproval.decision.outcome + " convert=" + convNoApproval
   );
   const fresh = await svc.getEngagement(TENANT, id);
+  const proofSha256 = fresh.workbenchExecutionProof?.proofSha256 ?? "";
   const approval = await svc.recordHumanCommitmentApproval(admin, {
     engagementId: id,
     approvedBy: "human-approver-01",
     reason: "Controlled verification approval; recorded only.",
     scope: "PAID_CONVERSION",
-    proofBundleSha256: fresh.proofBundleSha256 ?? "",
+    proofBundleSha256: proofSha256,
   });
   const conv = await svc.approvePaidConversionAndReturnToWorkspaceA(op, { engagementId: id, approvalId: approval.approval.approvalId });
   const finalRec = await svc.getEngagement(TENANT, id);

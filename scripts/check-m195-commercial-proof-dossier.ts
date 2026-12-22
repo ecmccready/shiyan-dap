@@ -18,6 +18,7 @@ import {
   type CommercialProofDossier,
 } from "../src/lib/commercial-proof-dossier";
 import { GET, POST } from "../src/app/api/v1/orchestrator/dossier/export/route";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 const repoRoot = path.resolve(__dirname, "..");
 const SECRET = "aethel-m195-controlled-dossier-secret";
@@ -299,23 +300,25 @@ async function main(): Promise<void> {
         if (bannedLayer.test(content) || bannedDiag.test(content)) bannedHits += 1;
         if (rel.endsWith(".ts") && tsAny.test(content)) anyHits += 1;
       }
-      const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
-      assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
-      const untracked = status.filter((l) => l.startsWith("??")).map((l) => l.slice(3));
-      for (const u of untracked) {
-        const allowed =
-          u.startsWith("src/lib/commercial-proof-dossier/") || u.startsWith("src/app/api/v1/orchestrator/dossier/") || EXPECTED_FILES.includes(u);
-        assert(allowed, "Unexpected untracked path: " + u);
+      if (!isMilestoneRegressionMode()) {
+        const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
+        assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
+        const untracked = status.filter((l) => l.startsWith("??")).map((l) => l.slice(3));
+        for (const u of untracked) {
+          const allowed =
+            u.startsWith("src/lib/commercial-proof-dossier/") || u.startsWith("src/app/api/v1/orchestrator/dossier/") || EXPECTED_FILES.includes(u);
+          assert(allowed, "Unexpected untracked path: " + u);
+        }
+        const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        assert(diffNames.filter((l) => !l.endsWith("tsconfig.tsbuildinfo")).every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
       }
-      const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      assert(diffNames.filter((l) => !l.endsWith("tsconfig.tsbuildinfo")).every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
       assert(bannedHits === 0, "Banned terms found in M195 files");
       assert(anyHits === 0, "TypeScript any found in M195 files");
       const hb = d.honestBoundaries;

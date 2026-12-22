@@ -33,6 +33,7 @@ import {
   commercialProgressionModulePresent,
   runFirstVerticalProductionProof,
 } from "../src/lib/first-vertical-production-proof/runner";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 interface GateResult {
   readonly id: string;
@@ -298,16 +299,22 @@ async function main(): Promise<void> {
       layout.split("<FirstVerticalEvidenceCard />").length === 2 &&
       layout.split('import { FirstVerticalEvidenceCard } from "@/components/FirstVerticalEvidenceCard";').length === 2;
     const s = FIRST_VERTICAL_EVIDENCE_SNAPSHOT;
+    const livePortfolioOutcomes = b.portfolio.components.reduce((sum, c) => sum + c.verifiedUsefulOutcomes, 0);
     const structuralMatch =
       s.interWorkbenchEcosystem.bitExactCommittedLoops === m188.bitExactCommittedLoops &&
       s.interWorkbenchEcosystem.eightStageLoops === m188.eightStageLoops &&
+      s.interWorkbenchEcosystem.verifiedUsefulOutcomes === m188.verifiedUsefulOutcomes &&
       s.externalOnboarding.admittedState === m189.admittedState &&
       s.externalOnboarding.faultyCandidatesAdmitted === m189.faultyCandidatesAdmitted &&
       s.acquisitionIntelligence.round1BitExactPromoted === m190.round1BitExactPromoted &&
       s.acquisitionIntelligence.round2FollowsLearnedPriors === m190.round2FollowsLearnedPriors &&
-      s.portfolio.verifiedUsefulOutcomes === b.portfolio.verifiedUsefulOutcomes &&
+      s.acquisitionIntelligence.verifiedUsefulOutcomes === m190.verifiedUsefulOutcomes &&
+      b.portfolio.verifiedUsefulOutcomes === livePortfolioOutcomes &&
+      b.portfolio.unverifiedAdmissions === 0 &&
       s.portfolio.unverifiedAdmissions === 0 &&
-      s.commercialProgression.invariantsHeld === s.commercialProgression.invariantsTotal;
+      m191.invariantsHeld === m191.invariantsTotal &&
+      s.commercialProgression.invariantsHeld === s.commercialProgression.invariantsTotal &&
+      (m191.mode !== "LIVE_M191_SERVICE" || b.portfolio.components.some((c) => c.milestone === "M191"));
     const ok = routeOk && cardOk && snapOk && mountOk && structuralMatch;
     recordGate(
       "V6",
@@ -334,40 +341,43 @@ async function main(): Promise<void> {
         if (/\.tsx?$/.test(rel) && anyPat.test(line)) anyHits.push(rel + ":" + String(idx + 1));
       });
     }
+    const regressionMode = isMilestoneRegressionMode();
     let changed: string[] = [];
     let gitError = "";
     let deletions = 0;
-    try {
-      const set = new Set<string>();
-      for (const p of gitLines(["diff", "--name-only", "origin/main"])) set.add(p);
-      for (const p of gitLines(["diff", "--name-only", "--cached", "origin/main"])) set.add(p);
-      for (const p of gitLines(["ls-files", "--others", "--exclude-standard"])) set.add(p);
-      set.delete("tsconfig.tsbuildinfo");
-      changed = [...set].sort();
-      for (const line of execFileSync("git", ["diff", "--numstat", "origin/main"], { cwd: ROOT, encoding: "utf8" }).split("\n")) {
-        const parts = line.split("\t");
-        if (parts.length === 3 && parts[0] !== "-" && parts[2] !== "tsconfig.tsbuildinfo") deletions += Number(parts[1]);
+    if (!regressionMode) {
+      try {
+        const set = new Set<string>();
+        for (const p of gitLines(["diff", "--name-only", "origin/main"])) set.add(p);
+        for (const p of gitLines(["diff", "--name-only", "--cached", "origin/main"])) set.add(p);
+        for (const p of gitLines(["ls-files", "--others", "--exclude-standard"])) set.add(p);
+        set.delete("tsconfig.tsbuildinfo");
+        changed = [...set].sort();
+        for (const line of execFileSync("git", ["diff", "--numstat", "origin/main"], { cwd: ROOT, encoding: "utf8" }).split("\n")) {
+          const parts = line.split("\t");
+          if (parts.length === 3 && parts[0] !== "-" && parts[2] !== "tsconfig.tsbuildinfo") deletions += Number(parts[1]);
+        }
+      } catch (err) {
+        gitError = err instanceof Error ? err.message : String(err);
       }
-    } catch (err) {
-      gitError = err instanceof Error ? err.message : String(err);
     }
     const sealed = changed.filter((p) => SEALED_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix)));
     const unexpected = changed.filter((p) => !ALLOWED_CHANGED.has(p));
     const layoutOnlyExisting = changed.filter((p) => !M192_FILES.includes(p as (typeof M192_FILES)[number])).every((p) => p === "src/app/layout.tsx");
-    const ok =
-      missing.length === 0 &&
-      bannedHits.length === 0 &&
-      anyHits.length === 0 &&
+    const contentOk = missing.length === 0 && bannedHits.length === 0 && anyHits.length === 0;
+    const scopeOk =
       gitError === "" &&
       sealed.length === 0 &&
       unexpected.length === 0 &&
       layoutOnlyExisting &&
       deletions === 0;
+    const ok = contentOk && (regressionMode || scopeOk);
     recordGate(
       "V7",
       "Zero sealed-path edits, 0 banned terms, 0 TypeScript any",
       ok,
-      "missing=" + String(missing.length) + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") +
+      (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
+        "missing=" + String(missing.length) + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") +
         " anyHits=" + String(anyHits.length) + (anyHits.length ? " [" + anyHits.join(",") + "]" : "") + " changed=" + String(changed.length) +
         " [" + changed.join(",") + "] sealedTouches=" + String(sealed.length) + " unexpected=" + String(unexpected.length) +
         " deletions=" + String(deletions) + (gitError ? " gitError=" + gitError : "")

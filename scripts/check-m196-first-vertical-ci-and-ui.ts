@@ -65,6 +65,7 @@ import {
   MULTISCALE_EVIDENCE_SNAPSHOT,
   multiscaleEvidenceSnapshotIntegrityOk,
 } from "../src/lib/first-vertical-ci-and-ui/snapshot";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 interface GateResult {
   readonly id: string;
@@ -1097,16 +1098,27 @@ async function main(): Promise<void> {
           if (/\.tsx?$/.test(rel) && anyPat.test(line)) anyHits.push(rel + ":" + String(idx + 1));
         });
       }
-      const changed = changedFiles();
+      const regressionMode = isMilestoneRegressionMode();
+      let changed: string[] = [];
       let deletions = 0;
-      for (const line of execFileSync("git", ["diff", "--numstat", "origin/main"], { cwd: ROOT, encoding: "utf8" }).split("\n")) {
-        const parts = line.split("\t");
-        if (parts.length === 3 && parts[0] !== "-" && parts[2] !== "tsconfig.tsbuildinfo") deletions += Number(parts[1]);
+      let gitError = "";
+      if (!regressionMode) {
+        try {
+          changed = changedFiles();
+          for (const line of execFileSync("git", ["diff", "--numstat", "origin/main"], { cwd: ROOT, encoding: "utf8" }).split("\n")) {
+            const parts = line.split("\t");
+            if (parts.length === 3 && parts[0] !== "-" && parts[2] !== "tsconfig.tsbuildinfo") deletions += Number(parts[1]);
+          }
+        } catch (err) {
+          gitError = err instanceof Error ? err.message : String(err);
+        }
       }
       const sealed = changed.filter((p) => SEALED_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix)));
       const unexpected = changed.filter((p) => !ALLOWED_CHANGED.has(p));
-      const layoutDiff = execFileSync("git", ["diff", "--numstat", "origin/main", "--", "src/app/layout.tsx"], { cwd: ROOT, encoding: "utf8" }).trim().split("\t");
-      const layoutTwoLines = layoutDiff.length === 3 && layoutDiff[0] === "2" && layoutDiff[1] === "0";
+      const layout = readFileSync(join(ROOT, "src/app/layout.tsx"), "utf8");
+      const layoutMountedOnce =
+        layout.split("<MultiscaleVirtualChipEvidenceCard />").length === 2 &&
+        layout.split('import { MultiscaleVirtualChipEvidenceCard } from "@/components/MultiscaleVirtualChipEvidenceCard";').length === 2;
       const doc = existsSync(join(ROOT, "docs/m196-first-vertical-ci-and-ui.md")) ? readFileSync(join(ROOT, "docs/m196-first-vertical-ci-and-ui.md"), "utf8") : "";
       const required = [
         "CPU_LIVE",
@@ -1130,27 +1142,27 @@ async function main(): Promise<void> {
       const claims = /\b(GPU|FPGA|ASIC|silicon) (speedup|acceleration|performance)\b|\bachieved savings\b|\bsavings of\b/i;
       const noClaims = files.every((f) => !existsSync(join(ROOT, f)) || !claims.test(readFileSync(join(ROOT, f), "utf8")));
       const metricOk = MULTISCALE_EVIDENCE_SNAPSHOT.coreValueMetric === "Verified useful outcomes / Total compute cost";
-      const ok =
+      const contentOk =
         missing.length === 0 &&
         bannedHits.length === 0 &&
         anyHits.length === 0 &&
-        sealed.length === 0 &&
-        unexpected.length === 0 &&
-        deletions === 0 &&
-        layoutTwoLines &&
+        layoutMountedOnce &&
         statusOk &&
         docOk &&
         noClaims &&
         metricOk;
+      const scopeOk = gitError === "" && sealed.length === 0 && unexpected.length === 0 && deletions === 0;
+      const ok = contentOk && (regressionMode || scopeOk);
       recordGate(
         "R8",
         "Sealed-path (0 edits), banned-term (0), TS any (0), honest-scope self-check",
         ok,
-        "missing=" + String(missing.length) + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") +
+        (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
+          "missing=" + String(missing.length) + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") +
           " anyHits=" + String(anyHits.length) + (anyHits.length ? " [" + anyHits.join(",") + "]" : "") + " changed=" + String(changed.length) +
           " [" + changed.join(",") + "] sealedTouches=" + String(sealed.length) + " unexpected=" + String(unexpected.length) +
-          " deletions=" + String(deletions) + " layoutAdds2Removes0=" + String(layoutTwoLines) + " statusOk=" + String(statusOk) +
-          " docOk=" + String(docOk) + " noUnsupportedClaims=" + String(noClaims) + " | " + BOUNDARY_STRIP
+          " deletions=" + String(deletions) + " layoutMountedOnce=" + String(layoutMountedOnce) + " statusOk=" + String(statusOk) +
+          " docOk=" + String(docOk) + " noUnsupportedClaims=" + String(noClaims) + (gitError ? " gitError=" + gitError : "") + " | " + BOUNDARY_STRIP
       );
     }
   } finally {

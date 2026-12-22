@@ -16,6 +16,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import {
   GET as evaluateGetRoute,
   POST as evaluatePostRoute,
@@ -508,17 +509,19 @@ async function main(): Promise<void> {
         if (bannedLayerRe.test(content) || bannedDiagRe.test(content)) bannedHits += 1;
         if (rel.endsWith(".ts") && tsAnyRe.test(content)) anyHits += 1;
       }
-      const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
-      assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
-      const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      assert(diffNames.every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
+      if (!isMilestoneRegressionMode()) {
+        const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
+        assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
+        const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        assert(diffNames.every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
+      }
       assert(bannedHits === 0, "Banned terms found in M194 files");
       assert(anyHits === 0, "TypeScript any found in M194 files");
       assert(BOUNDARY_STRIP.includes("CPU is the sole live customer execution substrate"), "Boundary strip CPU_LIVE honesty");
