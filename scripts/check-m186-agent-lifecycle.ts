@@ -19,6 +19,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import { GET as handleGetLifecycleRoute } from "../src/app/api/v1/orchestrator/lifecycle/route";
 import { POST as handlePostProvisionRoute } from "../src/app/api/v1/orchestrator/lifecycle/provision/route";
 import { POST as handlePostTransitionRoute } from "../src/app/api/v1/orchestrator/lifecycle/[workbenchId]/transition/route";
@@ -925,17 +926,33 @@ async function main(): Promise<void> {
         }
       }
 
-      const diffOutput = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" });
-      const lines = diffOutput
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      const modifiedTracked = lines.filter((l) => !l.startsWith("??") && !l.endsWith("tsconfig.tsbuildinfo"));
-      assert(
-        modifiedTracked.length === 0,
-        "Strictly additive PR must have 0 modified/deleted tracked files, found: " +
-          modifiedTracked.join(", ")
-      );
+      const regressionMode = isMilestoneRegressionMode();
+      if (!regressionMode) {
+        let diffOutput = "";
+        try {
+          diffOutput = execSync("git status --porcelain", {
+            cwd: repoRoot,
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "pipe"],
+          });
+        } catch (err) {
+          const stderr =
+            err && typeof err === "object" && "stderr" in err
+              ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+              : "";
+          throw new Error("git status --porcelain failed" + (stderr ? ": " + stderr : ""));
+        }
+        const lines = diffOutput
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        const modifiedTracked = lines.filter((l) => !l.startsWith("??") && !l.endsWith("tsconfig.tsbuildinfo"));
+        assert(
+          modifiedTracked.length === 0,
+          "Strictly additive PR must have 0 modified/deleted tracked files, found: " +
+            modifiedTracked.join(", ")
+        );
+      }
       assert(bannedHits === 0, "Found banned terms in M186 files");
       assert(anyHits === 0, "Found TypeScript any in M186 files");
 
@@ -943,8 +960,9 @@ async function main(): Promise<void> {
         id: "L8",
         name: "Repo Hygiene, Banned-Term Scan & Honesty Boundaries",
         pass: true,
-        detail:
-          "0 sealed/prior edits, 0 deletions, 0 banned terms, 0 TS any across all 10 additive M186 files",
+        detail: regressionMode
+          ? "regressionMode=1 prScope=skipped; 0 banned terms, 0 TS any across all 10 additive M186 files"
+          : "0 sealed/prior edits, 0 deletions, 0 banned terms, 0 TS any across all 10 additive M186 files",
       });
     }
 

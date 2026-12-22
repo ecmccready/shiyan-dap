@@ -17,6 +17,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Skip historical M181–M187 single-PR file allowlists; keep functional gates.
+      AETHEL_MILESTONE_REGRESSION: "1"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -39,6 +42,9 @@ jobs:
       # Keep the newly merged orchestration stack in the default regression path.
       # These checks are deterministic offline suites; they do not require customer data,
       # external organizations, live procurement, or production credentials.
+      # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
+      # allowlists (those require origin/main and would reject unrelated later
+      # diffs) while still enforcing every functional M181–M187 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 

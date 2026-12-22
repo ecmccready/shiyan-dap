@@ -10,6 +10,10 @@
  *   F6: Unsafe failover refusal (budget exhausted) + privileged RECOVERY_OPERATOR re-admission
  *   F7: Real CPU_LIVE Run 1 -> crash-restart -> Run 2 warm continuity (5/5 families) + portfolio reconciliation
  *   F8: Repo hygiene & honesty check (0 sealed touches, 0 deletions, 0 banned terms, 0 TS any)
+ *
+ * Usage:
+ *   npx tsx scripts/check-m183-universal-failure-protocol.ts
+ *   AETHEL_MILESTONE_REGRESSION=1 npx tsx scripts/check-m183-universal-failure-protocol.ts
  */
 import { execSync } from "node:child_process";
 import {
@@ -36,6 +40,7 @@ import {
   type PersistedSnapshotFile,
   type Principal,
 } from "../src/lib/universal-failure-protocol";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 interface GateResult {
   readonly gate: string;
@@ -622,20 +627,39 @@ function main(): void {
     // =========================================================================
     // F8: Repo hygiene & honesty check
     // =========================================================================
-    const changedRaw = execSync("git status --porcelain -uall", { cwd: root, encoding: "utf8" });
-    const changedPaths = changedRaw
-      .split("\n")
-      .filter((l) => l.length > 3)
-      .map((l) => l.slice(3).trim());
+    const regressionMode = isMilestoneRegressionMode();
+    let changedPaths: string[] = [];
+    let deletedVsMain: string[] = [];
+    let gitError = "";
+    if (!regressionMode) {
+      try {
+        const changedRaw = execSync("git status --porcelain -uall", {
+          cwd: root,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        changedPaths = changedRaw
+          .split("\n")
+          .filter((l) => l.length > 3)
+          .map((l) => l.slice(3).trim());
 
-    const deletedRaw = execSync("git diff --name-only --diff-filter=D origin/main", {
-      cwd: root,
-      encoding: "utf8",
-    });
-    const deletedVsMain = deletedRaw
-      .split("\n")
-      .map((l) => l.trim())
-      .filter((l) => l.length > 0);
+        const deletedRaw = execSync("git diff --name-only --diff-filter=D origin/main", {
+          cwd: root,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        deletedVsMain = deletedRaw
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+      } catch (err) {
+        const stderr =
+          err && typeof err === "object" && "stderr" in err
+            ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+            : "";
+        gitError = stderr || (err instanceof Error ? err.message : String(err));
+      }
+    }
 
     const sealedTouches = changedPaths.filter((p) =>
       SEALED_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix))
@@ -668,17 +692,19 @@ function main(): void {
       }
     }
 
-    const f8Pass =
+    const contentOk = bannedTermHits === 0 && tsAnyHits === 0;
+    const scopeOk =
+      gitError === "" &&
       sealedTouches.length === 0 &&
       deletedVsMain.length === 0 &&
-      nonM183Changes.length === 0 &&
-      bannedTermHits === 0 &&
-      tsAnyHits === 0;
+      nonM183Changes.length === 0;
+    const f8Pass = contentOk && (regressionMode || scopeOk);
 
     gates.push({
       gate: "F8",
       status: f8Pass ? "PASS" : "FAIL",
       detail:
+        (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
         "sealedTouches=" +
         String(sealedTouches.length) +
         " deletions=" +
@@ -688,7 +714,8 @@ function main(): void {
         " bannedTerms=" +
         String(bannedTermHits) +
         " tsAny=" +
-        String(tsAnyHits),
+        String(tsAnyHits) +
+        (gitError ? " gitError=" + gitError : ""),
     });
 
     const allPass = gates.every((g) => g.status === "PASS");

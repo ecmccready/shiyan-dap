@@ -9,6 +9,7 @@
  *
  * Usage:
  *   npx tsx scripts/check-m185-cloud-persistence-neon.ts
+ *   AETHEL_MILESTONE_REGRESSION=1 npx tsx scripts/check-m185-cloud-persistence-neon.ts
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -42,6 +43,7 @@ import {
   type MultiInstanceHandoffRow,
 } from "../src/lib/cloud-persistence-neon";
 import { verifyContainedReceiptSeal } from "../src/lib/universal-failure-protocol";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 interface GateResult {
   readonly id: string;
@@ -703,25 +705,41 @@ async function main(): Promise<void> {
     // -------------------------------------------------------------------------
     // P8: Repo hygiene & honesty check
     // -------------------------------------------------------------------------
-    const gitStatus = execSync("git status --porcelain -uall", { cwd: repoRoot, encoding: "utf8" });
-    const statusLines = gitStatus
-      .split("\n")
-      .map((l) => l.trimEnd())
-      .filter((l) => l.length > 0);
-
+    const regressionMode = isMilestoneRegressionMode();
     let sealedTouches = 0;
     let deletions = 0;
     let unexpectedEdits = 0;
-    for (const line of statusLines) {
-      const code = line.slice(0, 2);
-      const filePath = line.slice(3).trim();
-      if (filePath === "tsconfig.tsbuildinfo") continue;
-      if (code.includes("D")) deletions += 1;
-      if (SEALED_PROTECTED_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
-        sealedTouches += 1;
-      }
-      if (!M185_ALLOWED_NEW_FILES.includes(filePath)) {
-        unexpectedEdits += 1;
+    let gitError = "";
+    if (!regressionMode) {
+      try {
+        const gitStatus = execSync("git status --porcelain -uall", {
+          cwd: repoRoot,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        const statusLines = gitStatus
+          .split("\n")
+          .map((l) => l.trimEnd())
+          .filter((l) => l.length > 0);
+
+        for (const line of statusLines) {
+          const code = line.slice(0, 2);
+          const filePath = line.slice(3).trim();
+          if (filePath === "tsconfig.tsbuildinfo") continue;
+          if (code.includes("D")) deletions += 1;
+          if (SEALED_PROTECTED_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
+            sealedTouches += 1;
+          }
+          if (!M185_ALLOWED_NEW_FILES.includes(filePath)) {
+            unexpectedEdits += 1;
+          }
+        }
+      } catch (err) {
+        const stderr =
+          err && typeof err === "object" && "stderr" in err
+            ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+            : "";
+        gitError = stderr || (err instanceof Error ? err.message : String(err));
       }
     }
 
@@ -750,17 +768,17 @@ async function main(): Promise<void> {
     }
 
     const p8Pass =
-      sealedTouches === 0 &&
-      deletions === 0 &&
-      unexpectedEdits === 0 &&
       bannedHits === 0 &&
-      anyHits === 0;
+      anyHits === 0 &&
+      (regressionMode ||
+        (gitError === "" && sealedTouches === 0 && deletions === 0 && unexpectedEdits === 0));
 
     results.push({
       id: "P8",
       name: "Repo hygiene, zero sealed-path edits, zero banned terms & zero TS any",
       pass: p8Pass,
       detail:
+        (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
         "sealedTouches=" +
         String(sealedTouches) +
         " deletions=" +
@@ -770,7 +788,8 @@ async function main(): Promise<void> {
         " bannedHits=" +
         String(bannedHits) +
         " anyHits=" +
-        String(anyHits),
+        String(anyHits) +
+        (gitError ? " gitError=" + gitError : ""),
     });
 
     // Print structured report.
