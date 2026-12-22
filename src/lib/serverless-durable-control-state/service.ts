@@ -395,17 +395,22 @@ export class ServerlessDurableControlService {
     let totalVerifiedOutcomes = 0;
     let baselineTotalWallMsRaw = 0;
     let executionWallMsRaw = 0;
+    let workloadGenerationWallMsRaw = 0;
+    let alternateExecutionWallMsRaw = 0;
+    let oracleVerificationWallMsRaw = 0;
     let allBitExactParity = true;
 
     for (let i = 0; i < validated.families.length; i += 1) {
       const familyId = validated.families[i];
       const spec = familySpecFor(familyId);
+      const genStartMs = performance.now();
       const workload = makeWorkload(
         familyId,
         spec.size,
         SEED_BASE + nextSequence * 17 + i,
         "m204"
       );
+      const workloadGenerationWallMs = round3(Math.max(performance.now() - genStartMs, 0.001));
       const baseId = baselineStrategyId(familyId);
       const candidates = candidateStrategyIds(familyId);
       const candidateId = candidates[candidates.length - 1] ?? baseId;
@@ -418,8 +423,13 @@ export class ServerlessDurableControlService {
           ? baseExec
           : executeMeasured(workload, runStrategyId, validated.repeats);
 
+      const verifyStartMs = performance.now();
       const baseVerify = verifyIndependently(workload, baseExec.output);
-      const selectedVerify = verifyIndependently(workload, selectedExec.output);
+      const selectedVerify =
+        selectedExec === baseExec
+          ? baseVerify
+          : verifyIndependently(workload, selectedExec.output);
+      const oracleVerificationWallMs = round3(Math.max(performance.now() - verifyStartMs, 0.001));
       const bitExactParity =
         baseVerify.verified &&
         baseVerify.bitExact &&
@@ -447,6 +457,11 @@ export class ServerlessDurableControlService {
 
       baselineTotalWallMsRaw += baseWallMs;
       executionWallMsRaw += execWallMs;
+      workloadGenerationWallMsRaw += workloadGenerationWallMs;
+      // Hindsight alternate: when the candidate ran, the baseline was also executed
+      // on the host for comparison/parity and is real compute cost.
+      alternateExecutionWallMsRaw += selectedExec === baseExec ? 0 : baseWallMs;
+      oracleVerificationWallMsRaw += oracleVerificationWallMs;
       totalVerifiedOutcomes += verifiedOutcomes;
 
       familyMeasurements.push({
@@ -467,52 +482,34 @@ export class ServerlessDurableControlService {
 
     const baselineTotalWallMs = round3(Math.max(baselineTotalWallMsRaw, 0.001));
     const executionWallMs = round3(Math.max(executionWallMsRaw, 0.001));
-    const totalComputeCostMs = round3(
+    const workloadGenerationWallMs = round3(Math.max(workloadGenerationWallMsRaw, 0.001));
+    const alternateExecutionWallMs = round3(Math.max(alternateExecutionWallMsRaw, 0));
+    const oracleVerificationWallMs = round3(Math.max(oracleVerificationWallMsRaw, 0.001));
+
+    // Provisional net-costed accounting (before the SQL persist, whose wall time is
+    // only known after the write). Used for the persisted EMA priors; the signed
+    // certificate benchmark below is finalized after persist with the full cost.
+    const provisionalTotalComputeCostMs = round3(
       executionWallMs +
+        workloadGenerationWallMs +
+        alternateExecutionWallMs +
+        oracleVerificationWallMs +
         predictorSelectionOverheadMs +
         coordinationOverheadMs +
         stateReloadOverheadMs
     );
-
     const baselineOutcomesPerSec = outcomesPerComputeSecond(
       totalVerifiedOutcomes,
       baselineTotalWallMs
     );
-    const grossSelectedOutcomesPerSec = outcomesPerComputeSecond(
+    const provisionalNetRate = outcomesPerComputeSecond(
       totalVerifiedOutcomes,
-      executionWallMs
-    );
-    const netSelectedOutcomesPerTotalComputeSecond = outcomesPerComputeSecond(
-      totalVerifiedOutcomes,
-      totalComputeCostMs
-    );
-    const grossSelectionRatio = round6(
-      grossSelectedOutcomesPerSec / Math.max(baselineOutcomesPerSec, 0.001)
+      provisionalTotalComputeCostMs
     );
     const netSelectionRatio = round6(
-      netSelectedOutcomesPerTotalComputeSecond / Math.max(baselineOutcomesPerSec, 0.001)
+      provisionalNetRate / Math.max(baselineOutcomesPerSec, 0.001)
     );
     const realizedNetRegret = round6(Math.max(0, 1 - netSelectionRatio));
-
-    const benchmark: NetCostedSelectionBenchmark = {
-      coreValueMetric: CORE_VALUE_METRIC,
-      substrate: "CPU_LIVE",
-      totalVerifiedOutcomes,
-      baselineTotalWallMs,
-      executionWallMs,
-      predictorSelectionOverheadMs,
-      coordinationOverheadMs,
-      stateReloadOverheadMs,
-      totalComputeCostMs,
-      baselineOutcomesPerSec,
-      grossSelectedOutcomesPerSec,
-      netSelectedOutcomesPerTotalComputeSecond,
-      grossSelectionRatio,
-      netSelectionRatio,
-      realizedNetRegret,
-      allBitExactParity,
-      familyMeasurements,
-    };
 
     // 5. Update hash-chained tenant priors and persist atomically to SQL
     const prevPayload = loaded.record?.payload ?? null;
@@ -571,6 +568,7 @@ export class ServerlessDurableControlService {
       stateDigest: finalStateDigest,
     };
 
+    const persistStartMs = performance.now();
     const persisted = await store.persistControlState({
       tenantId: validated.tenantId,
       workspaceId: validated.workspaceId,
@@ -578,6 +576,50 @@ export class ServerlessDurableControlService {
       record: persistedPriorState,
       runtime: validated.runtime,
     });
+    const statePersistOverheadMs = round3(Math.max(performance.now() - persistStartMs, 0.001));
+
+    // Full non-undercounted net-costed benchmark: every host cost of this request.
+    const totalComputeCostMs = round3(
+      provisionalTotalComputeCostMs + statePersistOverheadMs
+    );
+    const grossSelectedOutcomesPerSec = outcomesPerComputeSecond(
+      totalVerifiedOutcomes,
+      executionWallMs
+    );
+    const netSelectedOutcomesPerTotalComputeSecond = outcomesPerComputeSecond(
+      totalVerifiedOutcomes,
+      totalComputeCostMs
+    );
+    const grossSelectionRatio = round6(
+      grossSelectedOutcomesPerSec / Math.max(baselineOutcomesPerSec, 0.001)
+    );
+    const fullCostNetSelectionRatio = round6(
+      netSelectedOutcomesPerTotalComputeSecond / Math.max(baselineOutcomesPerSec, 0.001)
+    );
+    const fullCostRealizedNetRegret = round6(Math.max(0, 1 - fullCostNetSelectionRatio));
+    const benchmark: NetCostedSelectionBenchmark = {
+      coreValueMetric: CORE_VALUE_METRIC,
+      substrate: "CPU_LIVE",
+      totalVerifiedOutcomes,
+      baselineTotalWallMs,
+      executionWallMs,
+      workloadGenerationWallMs,
+      alternateExecutionWallMs,
+      oracleVerificationWallMs,
+      predictorSelectionOverheadMs,
+      coordinationOverheadMs,
+      stateReloadOverheadMs,
+      statePersistOverheadMs,
+      totalComputeCostMs,
+      baselineOutcomesPerSec,
+      grossSelectedOutcomesPerSec,
+      netSelectedOutcomesPerTotalComputeSecond,
+      grossSelectionRatio,
+      netSelectionRatio: fullCostNetSelectionRatio,
+      realizedNetRegret: fullCostRealizedNetRegret,
+      allBitExactParity,
+      familyMeasurements,
+    };
 
     const coldStartHandoff: ColdStartHandoffRecord = {
       instanceId: validated.runtime.instanceId,
@@ -735,8 +777,16 @@ export class ServerlessDurableControlService {
         String(b.predictorSelectionOverheadMs) +
         " + coord " +
         String(b.coordinationOverheadMs) +
+        " + gen " +
+        String(b.workloadGenerationWallMs) +
+        " + alternate " +
+        String(b.alternateExecutionWallMs) +
+        " + oracle " +
+        String(b.oracleVerificationWallMs) +
         " + reload " +
         String(b.stateReloadOverheadMs) +
+        " + persist " +
+        String(b.statePersistOverheadMs) +
         ")",
       "- **Bit-Exact Parity:** " + String(b.allBitExactParity),
       "- **Virtual Silicon Annex:** included=" +

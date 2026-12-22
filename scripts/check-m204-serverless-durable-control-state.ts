@@ -455,9 +455,13 @@ async function main(): Promise<void> {
     const b = (req2Cert as ServerlessDurableControlCertificate).payload.benchmark;
     const expectedTotalMs = round3(
       b.executionWallMs +
+        b.workloadGenerationWallMs +
+        b.alternateExecutionWallMs +
+        b.oracleVerificationWallMs +
         b.predictorSelectionOverheadMs +
         b.coordinationOverheadMs +
-        b.stateReloadOverheadMs
+        b.stateReloadOverheadMs +
+        b.statePersistOverheadMs
     );
     assert(
       Math.abs(b.totalComputeCostMs - expectedTotalMs) < 0.002,
@@ -500,12 +504,20 @@ async function main(): Promise<void> {
         String(b.totalComputeCostMs) +
         " ms (exec=" +
         String(b.executionWallMs) +
+        " + gen=" +
+        String(b.workloadGenerationWallMs) +
+        " + alternate=" +
+        String(b.alternateExecutionWallMs) +
+        " + oracle=" +
+        String(b.oracleVerificationWallMs) +
         " + sel=" +
         String(b.predictorSelectionOverheadMs) +
         " + coord=" +
         String(b.coordinationOverheadMs) +
         " + reload=" +
         String(b.stateReloadOverheadMs) +
+        " + persist=" +
+        String(b.statePersistOverheadMs) +
         "), bitExact=true, low-confidence fallback verified",
     });
   } catch (err) {

@@ -278,9 +278,17 @@ export interface NetCostedSelectionBenchmark {
   readonly totalVerifiedOutcomes: number;
   readonly baselineTotalWallMs: number;
   readonly executionWallMs: number;
+  /** Host wall time spent generating the CPU_LIVE workloads (makeWorkload). */
+  readonly workloadGenerationWallMs: number;
+  /** Baseline execution wall time when the candidate was also executed for hindsight/parity comparison. */
+  readonly alternateExecutionWallMs: number;
+  /** Independent M172 oracle verification wall time. */
+  readonly oracleVerificationWallMs: number;
   readonly predictorSelectionOverheadMs: number;
   readonly coordinationOverheadMs: number;
   readonly stateReloadOverheadMs: number;
+  /** Wall time of the SQL persist of the updated hash-chained priors. */
+  readonly statePersistOverheadMs: number;
   readonly totalComputeCostMs: number;
   readonly baselineOutcomesPerSec: number;
   readonly grossSelectedOutcomesPerSec: number;

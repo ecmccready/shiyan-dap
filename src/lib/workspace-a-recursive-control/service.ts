@@ -283,9 +283,10 @@ function measureCpuLiveStrategyFullCost(
   tag: string
 ): MeasuredStrategyRun {
   ensureJitWarmed();
-  const workload = makeWorkload(familyId, size, seed, tag);
-
+  // Full cost: workload generation (makeWorkload) is host CPU work and is included
+  // in the measured workload wall time alongside execution (zero undercounting).
   const execStart = performance.now();
+  const workload = makeWorkload(familyId, size, seed, tag);
   const exec = executeMeasured(workload, strategyId, repeats);
   const execEnd = performance.now();
   const execWallMs = round3(Math.max(0.001, execEnd - execStart));
