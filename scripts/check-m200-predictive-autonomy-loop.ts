@@ -185,9 +185,17 @@ async function main(): Promise<void> {
       assert(c.forecast.fallbackReason === "LOW_CONFIDENCE", "P3 fallback reason LOW_CONFIDENCE");
     }
 
-    // Verify deterministic fail-closed lockout on prior parity breach & regret budget overrun
-    const syntheticParityRow: PredictiveCycleRecord = {
+    // Verify deterministic fail-closed lockout on prior parity breach & regret budget overrun.
+    // Pin synthetic throughput so lockout reasons do not depend on live CPU_LIVE timing:
+    // forecastNextCycle evaluates empirical confidence before the regret-budget check, and a
+    // live optimized/baseline ratio below 1.0 yields confidence ~0.65 (below 0.7).
+    const timingIndependentCycle0: PredictiveCycleRecord = {
       ...sp.cycleLedger[0],
+      baselineOutcomesPerSec: 1000,
+      optimizedOutcomesPerSec: 1000,
+    };
+    const syntheticParityRow: PredictiveCycleRecord = {
+      ...timingIndependentCycle0,
       allFamiliesBitExact: false,
       parityBreachDetected: true,
     };
@@ -196,7 +204,7 @@ async function main(): Promise<void> {
     assert(parityForecast.fallbackReason === "PRIOR_PARITY_BREACH", "P3 parity lockout reason");
 
     const syntheticRegretRow: PredictiveCycleRecord = {
-      ...sp.cycleLedger[0],
+      ...timingIndependentCycle0,
       parityBreachDetected: false,
       cumulativeMeanRegret: 0.25,
     };
