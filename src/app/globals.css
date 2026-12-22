@@ -288,3 +288,12 @@ main .rounded-lg {
 body:has([data-pipeline-chrome="workbench"]) #run-your-workload > p.text-xs:last-of-type {
   display: none;
 }
+
+/* Physical AI / Robotics workbench (/workbench/robotics and /workbench/robotics/value):
+   the evidence cards use the light tone (white surface, dark body text), but the global
+   heading rule above paints every h1-h4 off-white, which left card headings unreadable.
+   Restore dark headings inside those light cards only. Page-level headings on the dark
+   canvas are outside the cards and stay off-white. Presentation only. */
+[data-robotics-workbench] .bg-white :is(h1, h2, h3, h4, h5, h6) {
+  color: #171717;
+}
