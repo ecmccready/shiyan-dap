@@ -44,7 +44,7 @@ jobs:
       # external organizations, live procurement, or production credentials.
       # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
       # allowlists (those require origin/main and would reject unrelated later
-      # diffs) while still enforcing every functional M181–M190 and P0 gate.
+      # diffs) while still enforcing every functional M181–M196 and P0 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 
@@ -74,6 +74,24 @@ jobs:
 
       - name: Verify M190 acquisition intelligence
         run: npx tsx scripts/check-m190-acquisition-intelligence.ts
+
+      - name: Verify M191 commercial progression
+        run: npx tsx scripts/check-m191-commercial-progression.ts
+
+      - name: Verify M192 first-vertical production proof
+        run: npx tsx scripts/check-m192-first-vertical-production-proof.ts
+
+      - name: Verify M193 first-vertical cloud persistence
+        run: npx tsx scripts/check-m193-first-vertical-cloud-persistence.ts
+
+      - name: Verify M194 multiscale virtual chip
+        run: npx tsx scripts/check-m194-multiscale-virtual-chip.ts
+
+      - name: Verify M195 commercial proof dossier
+        run: npx tsx scripts/check-m195-commercial-proof-dossier.ts
+
+      - name: Verify M196 first-vertical CI and UI
+        run: npx tsx scripts/check-m196-first-vertical-ci-and-ui.ts
 
       - name: Verify P0 unified Workspace A
         run: npx tsx scripts/check-p0-unified-workspace-a.ts

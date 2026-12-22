@@ -19,6 +19,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import { DEFAULT_PROOF_FAMILIES } from "../src/lib/autonomous-optimization-proof/proof";
 import {
   InterWorkbenchCoordinator,
@@ -758,26 +759,28 @@ async function main(): Promise<void> {
       const sql = fs.readFileSync(path.join(repoRoot, expectedFiles[0]), "utf8");
       assert(!/CREATE\s+TABLE\s+(?!IF\s+NOT\s+EXISTS)/i.test(sql) && !/CREATE\s+INDEX\s+(?!IF\s+NOT\s+EXISTS)/i.test(sql), "DDL idempotent");
       assert(!/DROP\s+TABLE|TRUNCATE|DELETE\s+FROM/i.test(sql), "DDL non-destructive");
-      const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
-      assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
-      const untracked = status.filter((l) => l.startsWith("??")).map((l) => l.slice(3));
-      for (const u of untracked) {
-        const allowed =
-          u.startsWith("src/lib/first-vertical-cloud-persistence/") ||
-          u.startsWith("src/app/api/v1/orchestrator/cloud-state/") ||
-          expectedFiles.includes(u);
-        assert(allowed, "Unexpected untracked path: " + u);
+      if (!isMilestoneRegressionMode()) {
+        const status = execSync("git status --porcelain", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        const modifiedTracked = status.filter((l) => !l.startsWith("??") && !l.startsWith("A ") && !l.endsWith("tsconfig.tsbuildinfo"));
+        assert(modifiedTracked.length === 0, "Strictly additive PR must modify 0 tracked files: " + modifiedTracked.join(", "));
+        const untracked = status.filter((l) => l.startsWith("??")).map((l) => l.slice(3));
+        for (const u of untracked) {
+          const allowed =
+            u.startsWith("src/lib/first-vertical-cloud-persistence/") ||
+            u.startsWith("src/app/api/v1/orchestrator/cloud-state/") ||
+            expectedFiles.includes(u);
+          assert(allowed, "Unexpected untracked path: " + u);
+        }
+        const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        assert(diffNames.every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
+        assert(diffNames.every((l) => !l.includes("db/migrations/")), "db/migrations/ untouched");
       }
-      const diffNames = execSync("git diff --name-status origin/main", { cwd: repoRoot, encoding: "utf8" })
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-      assert(diffNames.every((l) => l.startsWith("A")), "Diff vs origin/main must contain only added files: " + diffNames.join(", "));
-      assert(diffNames.every((l) => !l.includes("db/migrations/")), "db/migrations/ untouched");
       assert(bannedHits === 0, "Banned terms found in M193 files");
       assert(anyHits === 0, "TypeScript any found in M193 files");
       assert(BOUNDARY_STRIP.includes("CPU is the sole live customer execution substrate"), "Boundary strip states CPU_LIVE honesty");

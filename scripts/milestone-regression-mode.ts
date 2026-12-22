@@ -1,5 +1,5 @@
 /**
- * Historical M181–M187 suites include single-PR file-allowlist checks against
+ * Historical M181–M196 suites include single-PR file-allowlist checks against
  * origin/main (or another milestone base). Those checks remain strict when a
  * suite is invoked normally.
  *
