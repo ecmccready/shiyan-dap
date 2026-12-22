@@ -6,10 +6,12 @@
  * Usage:
  *   npx tsx scripts/check-m181-multi-workbench-transaction.ts
  *   npx tsx scripts/check-m181-multi-workbench-transaction.ts --json
+ *   AETHEL_MILESTONE_REGRESSION=1 npx tsx scripts/check-m181-multi-workbench-transaction.ts
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import {
   AuditLedger,
   BOUNDARY_STRIP,
@@ -81,9 +83,14 @@ interface Gate {
 
 function gitLines(root: string, args: readonly string[]): string[] {
   try {
-    return execFileSync("git", [...args], { cwd: root, encoding: "utf8" }).split("\n").map((s) => s.trim()).filter(Boolean);
-  } catch {
-    return [];
+    return execFileSync("git", [...args], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).split("\n").map((s) => s.trim()).filter(Boolean);
+  } catch (err) {
+    const stderr = err && typeof err === "object" && "stderr" in err ? String((err as { stderr?: unknown }).stderr ?? "").trim() : "";
+    throw new Error("git " + args.join(" ") + " failed" + (stderr ? ": " + stderr : ""));
   }
 }
 
@@ -433,36 +440,49 @@ function main(): void {
 
   // T8
   {
-    const changed = new Set<string>([
-      ...gitLines(root, ["diff", "--name-only", "origin/main...HEAD"]),
-      ...gitLines(root, ["diff", "--name-only", "HEAD"]),
-      ...gitLines(root, ["ls-files", "--others", "--exclude-standard"]),
-    ]);
-    changed.delete("tsconfig.tsbuildinfo");
+    const regressionMode = isMilestoneRegressionMode();
+    const changed = new Set<string>();
+    let gitError = "";
+    let deletions = 0;
+    if (!regressionMode) {
+      try {
+        for (const p of gitLines(root, ["diff", "--name-only", "origin/main...HEAD"])) changed.add(p);
+        for (const p of gitLines(root, ["diff", "--name-only", "HEAD"])) changed.add(p);
+        for (const p of gitLines(root, ["ls-files", "--others", "--exclude-standard"])) changed.add(p);
+        changed.delete("tsconfig.tsbuildinfo");
+        for (const args of [["diff", "--numstat", "origin/main"], ["diff", "--numstat", "HEAD"]]) {
+          for (const line of gitLines(root, args).filter((l) => !l.endsWith("tsconfig.tsbuildinfo"))) {
+            const d = Number(line.split("\t")[1]);
+            if (!Number.isNaN(d)) deletions += d;
+          }
+        }
+      } catch (err) {
+        gitError = err instanceof Error ? err.message : String(err);
+      }
+    }
     const sealedTouches = [...changed].filter((p) => SEALED_PREFIXES.some((s) => p === s || p.startsWith(s)));
     const unexpected = [...changed].filter((p) => !M181_FILES.includes(p));
     const apiOrMigration = [...changed].filter((p) => p.startsWith("src/app/api/") || p.startsWith("db/"));
-    let deletions = 0;
-    for (const args of [["diff", "--numstat", "origin/main"], ["diff", "--numstat", "HEAD"]]) {
-      for (const line of gitLines(root, args).filter((l) => !l.endsWith("tsconfig.tsbuildinfo"))) {
-        const d = Number(line.split("\t")[1]);
-        if (!Number.isNaN(d)) deletions += d;
-      }
-    }
     const bannedPattern = new RegExp("\\b" + ["la", "yer"].join("") + "\\b|" + ["diag", "nos"].join(""), "i");
     const anyPattern = new RegExp(":\\s*" + ["an", "y"].join("") + "\\b|\\bas\\s+" + ["an", "y"].join("") + "\\b|<\\s*" + ["an", "y"].join("") + "\\s*>");
     const bannedHits: string[] = [];
     const anyHits: string[] = [];
+    const missingFiles: string[] = [];
     for (const rel of M181_FILES) {
       const abs = resolve(root, rel);
-      if (!existsSync(abs)) continue;
+      if (!existsSync(abs)) {
+        missingFiles.push(rel);
+        continue;
+      }
       readFileSync(abs, "utf8").split(/\r?\n/).forEach((line, i) => {
         if (bannedPattern.test(line)) bannedHits.push(rel + ":" + String(i + 1));
         if (rel.endsWith(".ts") && anyPattern.test(line)) anyHits.push(rel + ":" + String(i + 1));
       });
     }
-    const ok = sealedTouches.length === 0 && unexpected.length === 0 && apiOrMigration.length === 0 && deletions === 0 && bannedHits.length === 0 && anyHits.length === 0;
-    gates.push({ gate: "T8", status: ok ? "PASS" : "FAIL", detail: "changed=" + String(changed.size) + " sealedTouches=" + String(sealedTouches.length) + " unexpectedFiles=" + String(unexpected.length) + (unexpected.length ? " [" + unexpected.join(",") + "]" : "") + " apiOrMigration=" + String(apiOrMigration.length) + " deletions=" + String(deletions) + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") + " anyHits=" + String(anyHits.length) });
+    const contentOk = missingFiles.length === 0 && bannedHits.length === 0 && anyHits.length === 0;
+    const scopeOk = gitError === "" && sealedTouches.length === 0 && unexpected.length === 0 && apiOrMigration.length === 0 && deletions === 0;
+    const ok = contentOk && (regressionMode || scopeOk);
+    gates.push({ gate: "T8", status: ok ? "PASS" : "FAIL", detail: (regressionMode ? "regressionMode=1 prScope=skipped " : "") + "changed=" + String(changed.size) + " sealedTouches=" + String(sealedTouches.length) + " unexpectedFiles=" + String(unexpected.length) + (unexpected.length ? " [" + unexpected.join(",") + "]" : "") + " apiOrMigration=" + String(apiOrMigration.length) + " deletions=" + String(deletions) + " missingFiles=" + String(missingFiles.length) + (missingFiles.length ? " [" + missingFiles.join(",") + "]" : "") + " bannedHits=" + String(bannedHits.length) + (bannedHits.length ? " [" + bannedHits.join(",") + "]" : "") + " anyHits=" + String(anyHits.length) + (gitError ? " gitError=" + gitError : "") });
   }
 
   const passed = gates.filter((g) => g.status === "PASS").length;

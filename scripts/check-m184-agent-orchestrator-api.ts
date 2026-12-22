@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { NextRequest } from "next/server";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import {
   AGENT_ORCHESTRATOR_API_CONTRACT,
   createAgentOrchestratorApiRuntime,
@@ -862,32 +863,45 @@ async function main(): Promise<void> {
       }
     }
 
+    const regressionMode = isMilestoneRegressionMode();
     const baseRef = "origin/feat/m183-universal-failure-protocol";
     let sealedTouches = 0;
     let deletions = 0;
-    try {
-      const diffNameStatus = execSync("git diff --name-status " + baseRef, {
-        cwd: repoRoot,
-        encoding: "utf8",
-      }).trim();
-      const lines = diffNameStatus ? diffNameStatus.split("\n") : [];
-      for (const line of lines) {
-        const [status, file] = line.split("\t");
-        if (status.startsWith("D")) deletions += 1;
-        if (file && !m184Files.includes(file)) {
-          sealedTouches += 1;
+    let gitError = "";
+    if (!regressionMode) {
+      try {
+        const diffNameStatus = execSync("git diff --name-status " + baseRef, {
+          cwd: repoRoot,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        }).trim();
+        const lines = diffNameStatus ? diffNameStatus.split("\n") : [];
+        for (const line of lines) {
+          const [status, file] = line.split("\t");
+          if (status.startsWith("D")) deletions += 1;
+          if (file && !m184Files.includes(file)) {
+            sealedTouches += 1;
+          }
         }
+      } catch (err) {
+        const stderr =
+          err && typeof err === "object" && "stderr" in err
+            ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+            : "";
+        gitError = stderr || (err instanceof Error ? err.message : String(err));
       }
-    } catch {
-      // If baseRef is unavailable in an isolated environment, fall back to git status
     }
 
-    const pass = bannedHits === 0 && wildcardHits === 0 && sealedTouches === 0 && deletions === 0;
+    const pass =
+      bannedHits === 0 &&
+      wildcardHits === 0 &&
+      (regressionMode || (gitError === "" && sealedTouches === 0 && deletions === 0));
     results.push({
       id: "A8",
       name: "Repo hygiene & honesty (0 sealed/prior edits, 0 deletions, 0 banned terms, 0 TS wildcards)",
       pass,
       detail:
+        (regressionMode ? "regressionMode=1 prScope=skipped, " : "") +
         "sealedTouches=" +
         sealedTouches +
         ", deletions=" +
@@ -895,7 +909,8 @@ async function main(): Promise<void> {
         ", bannedHits=" +
         bannedHits +
         ", wildcardHits=" +
-        wildcardHits,
+        wildcardHits +
+        (gitError ? ", gitError=" + gitError : ""),
     });
   }
 

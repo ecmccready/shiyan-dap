@@ -5,10 +5,12 @@
  * Offline static gates E1-E6. Any non-PASS gate exits with code 1.
  *
  * Usage: npx tsx scripts/check-m187-live-commercial-evidence.ts
+ *        AETHEL_MILESTONE_REGRESSION=1 npx tsx scripts/check-m187-live-commercial-evidence.ts
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import {
   ALLOWED_ENTERPRISE_EVIDENCE_ROUTES,
   ENTERPRISE_ORCHESTRATION_BOUNDARY_STRIP,
@@ -62,12 +64,20 @@ interface GateResult {
 
 function gitLines(root: string, args: readonly string[]): string[] {
   try {
-    return execFileSync("git", [...args], { cwd: root, encoding: "utf8" })
+    return execFileSync("git", [...args], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    })
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean);
-  } catch {
-    return [];
+  } catch (err) {
+    const stderr =
+      err && typeof err === "object" && "stderr" in err
+        ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+        : "";
+    throw new Error("git " + args.join(" ") + " failed" + (stderr ? ": " + stderr : ""));
   }
 }
 
@@ -279,32 +289,48 @@ function main(): void {
 
   // E6: Sealed-path & diff hygiene check
   {
-    const diffBase = resolveDiffBase(root);
-    const changed = new Set<string>([
-      ...gitLines(root, ["diff", "--name-only", diffBase]),
-      ...gitLines(root, ["ls-files", "--others", "--exclude-standard"]),
-    ]);
-    changed.delete("tsconfig.tsbuildinfo");
+    const regressionMode = isMilestoneRegressionMode();
+    const missingFiles = EXPECTED_FILES.filter((rel) => !existsSync(resolve(root, rel)));
+    let diffBase = "";
+    const changed = new Set<string>();
+    let deletions = 0;
+    let gitError = "";
+    if (!regressionMode) {
+      try {
+        diffBase = resolveDiffBase(root);
+        for (const p of gitLines(root, ["diff", "--name-only", diffBase])) changed.add(p);
+        for (const p of gitLines(root, ["ls-files", "--others", "--exclude-standard"])) changed.add(p);
+        changed.delete("tsconfig.tsbuildinfo");
+        for (const line of gitLines(root, ["diff", "--numstat", diffBase])) {
+          const parts = line.split("\t");
+          if (parts[2] === "tsconfig.tsbuildinfo") continue;
+          const d = Number(parts[1]);
+          if (!Number.isNaN(d)) deletions += d;
+        }
+      } catch (err) {
+        gitError = err instanceof Error ? err.message : String(err);
+      }
+    }
     const sealed = [...changed].filter((p) =>
       SEALED_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix)),
     );
     const unexpected = [...changed].filter((p) => !EXPECTED_FILES.includes(p));
     const apiOrDb = [...changed].filter((p) => p.startsWith("src/app/api/") || p.startsWith("db/"));
-    let deletions = 0;
-    for (const line of gitLines(root, ["diff", "--numstat", diffBase])) {
-      const parts = line.split("\t");
-      if (parts[2] === "tsconfig.tsbuildinfo") continue;
-      const d = Number(parts[1]);
-      if (!Number.isNaN(d)) deletions += d;
-    }
-    const ok =
-      sealed.length === 0 && unexpected.length === 0 && apiOrDb.length === 0 && deletions === 0;
+    const contentOk = missingFiles.length === 0;
+    const scopeOk =
+      gitError === "" &&
+      sealed.length === 0 &&
+      unexpected.length === 0 &&
+      apiOrDb.length === 0 &&
+      deletions === 0;
+    const ok = contentOk && (regressionMode || scopeOk);
     gates.push({
       gate: "E6",
       status: ok ? "PASS" : "FAIL",
       detail:
+        (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
         "base=" +
-        diffBase +
+        (diffBase || (regressionMode ? "skipped" : "unresolved")) +
         " changed=" +
         changed.size +
         " sealedTouches=" +
@@ -315,7 +341,11 @@ function main(): void {
         " apiOrDb=" +
         apiOrDb.length +
         " deletions=" +
-        deletions,
+        deletions +
+        " missingFiles=" +
+        missingFiles.length +
+        (missingFiles.length ? " [" + missingFiles.join(",") + "]" : "") +
+        (gitError ? " gitError=" + gitError : ""),
     });
   }
 

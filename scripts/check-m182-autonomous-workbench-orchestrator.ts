@@ -7,6 +7,7 @@
  * Usage:
  *   npx tsx scripts/check-m182-autonomous-workbench-orchestrator.ts
  *   npx tsx scripts/check-m182-autonomous-workbench-orchestrator.ts --json
+ *   AETHEL_MILESTONE_REGRESSION=1 npx tsx scripts/check-m182-autonomous-workbench-orchestrator.ts
  */
 import { execFileSync } from "node:child_process";
 import {
@@ -38,6 +39,7 @@ import {
   type OrchestrationDecision,
   type OrchestratorFamilyComparison,
 } from "../src/lib/autonomous-workbench-orchestrator";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 const M182_FILES: readonly string[] = [
   "src/lib/autonomous-workbench-orchestrator/contract.ts",
@@ -90,12 +92,20 @@ interface GateResult {
 
 function gitLines(root: string, args: readonly string[]): string[] {
   try {
-    return execFileSync("git", [...args], { cwd: root, encoding: "utf8" })
+    return execFileSync("git", [...args], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    })
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
-  } catch {
-    return [];
+  } catch (err) {
+    const stderr =
+      err && typeof err === "object" && "stderr" in err
+        ? String((err as { stderr?: unknown }).stderr ?? "").trim()
+        : "";
+    throw new Error("git " + args.join(" ") + " failed" + (stderr ? ": " + stderr : ""));
   }
 }
 
@@ -666,8 +676,18 @@ function main(): void {
     // =========================================================================
     // O8: Repo hygiene & honesty check
     // =========================================================================
-    const changedVsMain = gitLines(root, ["diff", "--name-only", "origin/main"]);
-    const deletedVsMain = gitLines(root, ["diff", "--diff-filter=D", "--name-only", "origin/main"]);
+    const regressionMode = isMilestoneRegressionMode();
+    let changedVsMain: string[] = [];
+    let deletedVsMain: string[] = [];
+    let gitError = "";
+    if (!regressionMode) {
+      try {
+        changedVsMain = gitLines(root, ["diff", "--name-only", "origin/main"]);
+        deletedVsMain = gitLines(root, ["diff", "--diff-filter=D", "--name-only", "origin/main"]);
+      } catch (err) {
+        gitError = err instanceof Error ? err.message : String(err);
+      }
+    }
     const sealedTouches = changedVsMain.filter((f) =>
       SEALED_PREFIXES.some((p) => f === p || f.startsWith(p))
     );
@@ -699,17 +719,19 @@ function main(): void {
       }
     }
 
-    const o8Pass =
+    const contentOk = bannedTermHits === 0 && tsAnyHits === 0;
+    const scopeOk =
+      gitError === "" &&
       sealedTouches.length === 0 &&
       deletedVsMain.length === 0 &&
-      nonM182Changes.length === 0 &&
-      bannedTermHits === 0 &&
-      tsAnyHits === 0;
+      nonM182Changes.length === 0;
+    const o8Pass = contentOk && (regressionMode || scopeOk);
 
     gates.push({
       gate: "O8",
       status: o8Pass ? "PASS" : "FAIL",
       detail:
+        (regressionMode ? "regressionMode=1 prScope=skipped " : "") +
         "sealedTouches=" +
         String(sealedTouches.length) +
         " deletions=" +
@@ -719,7 +741,8 @@ function main(): void {
         " bannedTerms=" +
         String(bannedTermHits) +
         " tsAny=" +
-        String(tsAnyHits),
+        String(tsAnyHits) +
+        (gitError ? " gitError=" + gitError : ""),
     });
 
     const allPass = gates.every((g) => g.status === "PASS");

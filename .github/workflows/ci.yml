@@ -16,7 +16,10 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      # Skip historical M181–M187 single-PR file allowlists; keep functional gates.
+      AETHEL_MILESTONE_REGRESSION: "1"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -36,5 +39,32 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Build
+      # Keep the newly merged orchestration stack in the default regression path.
+      # These checks are deterministic offline suites; they do not require customer data,
+      # external organizations, live procurement, or production credentials.
+      # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
+      # allowlists (those require origin/main and would reject unrelated later
+      # diffs) while still enforcing every functional M181–M187 gate.
+      - name: Verify M181 multi-workbench transactions
+        run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
+
+      - name: Verify M182 autonomous workbench orchestration
+        run: npx tsx scripts/check-m182-autonomous-workbench-orchestrator.ts
+
+      - name: Verify M183 universal failure containment
+        run: npx tsx scripts/check-m183-universal-failure-protocol.ts
+
+      - name: Verify M184 agent orchestrator API
+        run: npx tsx scripts/check-m184-agent-orchestrator-api.ts
+
+      - name: Verify M185 cloud persistence adapter
+        run: npx tsx scripts/check-m185-cloud-persistence-neon.ts
+
+      - name: Verify M186 workbench lifecycle
+        run: npx tsx scripts/check-m186-agent-lifecycle.ts
+
+      - name: Verify M187 commercial evidence
+        run: npx tsx scripts/check-m187-live-commercial-evidence.ts
+
+      - name: Production build
         run: npm run build
