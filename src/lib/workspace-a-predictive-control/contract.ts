@@ -14,7 +14,7 @@
  * realized regret budget drops.
  *
  * Every selection is benchmarked as a net-costed process:
- *   totalComputeCostMs = executionWallMs + predictorSelectionOverheadMs + coordinationOverheadMs
+ *   totalComputeCostMs = selectedExecutionWallMs + hindsightEvaluationWallMs + oracleVerificationWallMs + durableStoreIoWallMs + predictorSelectionOverheadMs + coordinationOverheadMs
  *   netVerifiedOutcomesPerTotalComputeSecond = verifiedOutcomes / (totalComputeCostMs / 1000)
  *
  * Strict truth boundaries:
@@ -295,7 +295,20 @@ export interface FamilyLearningDelta {
   readonly updatedConfidenceCalibrationBias: number;
 }
 
+export interface DurableLearningStoreRecord {
+  readonly backedBy: "M202_DURABLE_FEEDBACK_DECISION_STORE";
+  readonly backendKind: "neon-postgres" | "in-memory-transactional-sql";
+  readonly instanceId: string;
+  readonly priorInstanceIds: readonly string[];
+  readonly priorM202Epoch: number;
+  readonly m202Epoch: number;
+  readonly m202FeedbackDigest: string;
+  readonly m202DecisionDigest: string;
+  readonly survivedColdRestart: boolean;
+}
+
 export interface CrossRequestLearningRecord {
+  readonly durableStoreBackedBy: "M202_DURABLE_FEEDBACK_DECISION_STORE";
   readonly priorRequestCount: number;
   readonly requestSequence: number;
   readonly loadedPriorStateDigest: string;
@@ -310,10 +323,15 @@ export interface CrossRequestLearningRecord {
 // ---------------------------------------------------------------------------
 
 export interface CycleNetCostedMetrics {
-  readonly executionWallMs: number;
-  readonly grossComputeCostMs: number;
+  readonly selectedExecutionWallMs: number;
+  readonly hindsightEvaluationWallMs: number;
+  readonly oracleVerificationWallMs: number;
+  readonly durableStoreIoWallMs: number;
   readonly predictorSelectionOverheadMs: number;
   readonly coordinationOverheadMs: number;
+  readonly executionWallMs: number;
+  readonly grossComputeCostMs: number;
+  readonly actualCycleEndToEndWallMs: number;
   readonly totalComputeCostMs: number;
   readonly netSelectedOutcomesPerTotalComputeSecond: number;
   readonly netBaselineOutcomesPerTotalComputeSecond: number;
@@ -324,9 +342,15 @@ export interface CycleNetCostedMetrics {
 }
 
 export interface NetCostedBenchmarkSummary {
-  readonly totalGrossExecutionWallMs: number;
+  readonly totalSelectedExecutionWallMs: number;
+  readonly totalHindsightEvaluationWallMs: number;
+  readonly totalOracleVerificationWallMs: number;
+  readonly totalDurableStoreReloadWallMs: number;
+  readonly totalDurableStorePersistWallMs: number;
+  readonly totalDurableStoreIoWallMs: number;
   readonly totalPredictorSelectionOverheadMs: number;
   readonly totalCoordinationOverheadMs: number;
+  readonly totalGrossExecutionWallMs: number;
   readonly totalComputeCostMs: number;
   readonly overheadShareOfTotalCost: number;
   readonly netSelectedOutcomesPerTotalComputeSecond: number;
@@ -468,6 +492,7 @@ export interface PredictiveControlCertificatePayload {
     readonly includeVirtualSiliconAnnex: boolean;
   };
   readonly workbenchNetworkScope: readonly WorkbenchNetworkScopeEntry[];
+  readonly durableLearningStore: DurableLearningStoreRecord;
   readonly crossRequestLearning: CrossRequestLearningRecord;
   readonly cycles: readonly PredictiveControlCycleRecord[];
   readonly summary: PredictiveControlSummary;

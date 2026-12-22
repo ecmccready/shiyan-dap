@@ -30,7 +30,12 @@ import type {
   ScaleEvaluationRecord,
   ScaleTier,
 } from "../multiscale-virtual-chip/contract";
+import { DurableFeedbackDecisionError } from "../durable-feedback-decisions/contract";
 import { MultiscaleVirtualChipWorkbench } from "../multiscale-virtual-chip/evaluator";
+import {
+  M202DurablePredictiveControlPriorStore,
+  type M202DurablePriorStoreOptions,
+} from "./m202-prior-store";
 import {
   CONTROL_VALID_FAMILIES,
   CONTROL_WORKLOAD_CATALOG,
@@ -49,12 +54,10 @@ import {
   PREDICTIVE_CONTROL_CONTRACT,
   PREDICTIVE_CONTROL_SCHEMA,
   PREDICTIVE_CONTROL_SCOPE_LIMITS,
-  PREDICTOR_PRIOR_STATE_SCHEMA,
   VIRTUAL_SILICON_ALLOWED_STAGES,
   WORKBENCH_NETWORK_SCOPE_MANIFEST,
   WORKSPACE_A_ROLE,
   clamp01,
-  clampRange,
   deepFreeze,
   digestOf,
   hmacSha256Hex,
@@ -69,7 +72,6 @@ import {
   type CrossRequestLearningRecord,
   type CycleNetCostedMetrics,
   type FamilyLearningDelta,
-  type FamilyPredictorPrior,
   type MultiscaleCoordinationOverhead,
   type NetCostedBenchmarkSummary,
   type PreCycleControlDecision,
@@ -88,7 +90,10 @@ import {
 export type PredictiveControlErrorCode =
   | "INVALID_REQUEST"
   | "VERTICAL_SEPARATION_VIOLATION"
-  | "SIGNING_NOT_CONFIGURED";
+  | "SIGNING_NOT_CONFIGURED"
+  | "LEDGER_TAMPER_DETECTED"
+  | "OPTIMISTIC_EPOCH_CONFLICT"
+  | "PERSISTENCE_UNAVAILABLE";
 
 export class PredictiveControlError extends Error {
   readonly code: PredictiveControlErrorCode;
@@ -120,7 +125,6 @@ const DEFAULT_FAMILIES: readonly CpuFamilyId[] = Object.freeze([
   "int-sort",
   "modp-convolution",
 ]);
-const EMA_ALPHA = 0.45;
 
 let jitWarmed = false;
 
@@ -179,26 +183,6 @@ export class InMemoryPredictiveControlPriorStore implements PredictiveControlPri
   }
 }
 
-function sealPriorState(
-  stateWithoutDigest: Omit<TenantPredictorPriorState, "priorStateDigest">
-): TenantPredictorPriorState {
-  const priorStateDigest = digestOf(stateWithoutDigest);
-  return deepFreeze({
-    ...stateWithoutDigest,
-    priorStateDigest,
-  });
-}
-
-function emptyPriorState(tenantId: string): TenantPredictorPriorState {
-  return deepFreeze({
-    schema: PREDICTOR_PRIOR_STATE_SCHEMA,
-    tenantId,
-    requestSequence: 0,
-    prevPriorStateDigest: "GENESIS",
-    familyPriors: {},
-    priorStateDigest: "GENESIS",
-  });
-}
 
 function buildMultiscaleCoordinationOverhead(
   profile: MultiscaleFamilyProfile
@@ -321,6 +305,14 @@ function computeForecastConfidence(
   return clamp01(raw);
 }
 
+interface MeasuredCpuLiveStrategyResult {
+  readonly sample: CpuLiveStrategySample;
+  readonly inputSha256: string;
+  readonly workloadWallMs: number;
+  readonly executionWallMs: number;
+  readonly oracleVerifyWallMs: number;
+}
+
 function measureCpuLiveStrategy(
   familyId: CpuFamilyId,
   size: number,
@@ -328,16 +320,27 @@ function measureCpuLiveStrategy(
   strategyId: string,
   repeats: number,
   tag: string
-): { readonly sample: CpuLiveStrategySample; readonly inputSha256: string } {
+): MeasuredCpuLiveStrategyResult {
   ensureJitWarmed();
+  const wStart = performance.now();
   const workload = makeWorkload(familyId, size, seed, tag);
+  const workloadWallMs = round6(Math.max(0.000001, performance.now() - wStart));
+
   const exec = executeMeasured(workload, strategyId, repeats);
+  const executionWallMs = round6(Math.max(0.000001, exec.totalWallMs));
+
+  const vStart = performance.now();
   const ver = verifyIndependently(workload, exec.output);
+  const oracleVerifyWallMs = round6(Math.max(0.000001, performance.now() - vStart));
+
   const verifiedOutcomes = ver.verified ? repeats : 0;
   const totalComputeCostCpuMs = round3(exec.totalCpuMs);
-  const outcomesPerSec = outcomesPerComputeSecond(verifiedOutcomes, totalComputeCostCpuMs);
+  const outcomesPerSec = outcomesPerComputeSecond(verifiedOutcomes, executionWallMs);
   return {
     inputSha256: workload.inputSha256,
+    workloadWallMs,
+    executionWallMs,
+    oracleVerifyWallMs,
     sample: {
       strategyId,
       substrate: "CPU_LIVE",
@@ -408,6 +411,21 @@ export function renderPredictiveControlMarkdown(cert: PredictiveControlCertifica
       ")",
     "- **Loaded Prior State Digest:** " + codeSpan(crl.loadedPriorStateDigest),
     "- **Updated Prior State Digest:** " + codeSpan(crl.updatedPriorStateDigest),
+    "- **Durable Learning Store:** " +
+      codeSpan(cert.durableLearningStore.backedBy) +
+      " (" +
+      codeSpan(cert.durableLearningStore.backendKind) +
+      ", epoch " +
+      String(cert.durableLearningStore.priorM202Epoch) +
+      " -> " +
+      String(cert.durableLearningStore.m202Epoch) +
+      ", survivedColdRestart=" +
+      codeSpan(String(cert.durableLearningStore.survivedColdRestart)) +
+      ")",
+    "- **M202 Feedback / Decision Digests:** " +
+      codeSpan(cert.durableLearningStore.m202FeedbackDigest) +
+      " / " +
+      codeSpan(cert.durableLearningStore.m202DecisionDigest),
     "",
     "## Net-Costed Selection Process Benchmark (Real Host " + codeSpan("CPU_LIVE") + ")",
     "",
@@ -425,12 +443,21 @@ export function renderPredictiveControlMarkdown(cert: PredictiveControlCertifica
       " (" +
       codeSpan(String(cert.summary.allCyclesBitExact)) +
       ")",
-    "- **Gross Execution Wall Time:** " + String(nb.totalGrossExecutionWallMs) + " ms",
+    "- **Selected Execution Wall Time:** " + String(nb.totalSelectedExecutionWallMs) + " ms",
+    "- **Hindsight Evaluation Wall Time:** " + String(nb.totalHindsightEvaluationWallMs) + " ms",
+    "- **Oracle Verification Wall Time (M172):** " + String(nb.totalOracleVerificationWallMs) + " ms",
+    "- **Durable Store I/O Wall Time (M202 reload + persist):** " +
+      String(nb.totalDurableStoreIoWallMs) +
+      " ms (reload=" +
+      String(nb.totalDurableStoreReloadWallMs) +
+      " ms, persist=" +
+      String(nb.totalDurableStorePersistWallMs) +
+      " ms)",
     "- **Predictor Selection Overhead:** " + String(nb.totalPredictorSelectionOverheadMs) + " ms",
     "- **Coordination Overhead:** " + String(nb.totalCoordinationOverheadMs) + " ms",
-    "- **Total Compute Cost (Execution + Selection + Coordination):** " +
+    "- **Total Compute Cost (Full 6-Component Host Wall Time):** " +
       String(nb.totalComputeCostMs) +
-      " ms (overhead share: " +
+      " ms (non-selected overhead share: " +
       String(nb.overheadShareOfTotalCost) +
       ")",
     "- **Net Baseline:** " + String(nb.netBaselineOutcomesPerTotalComputeSecond) + " outcomes/s",
@@ -456,7 +483,11 @@ export function renderPredictiveControlMarkdown(cert: PredictiveControlCertifica
 
   for (const c of cert.cycles) {
     const ov = round6(
-      c.netCosted.predictorSelectionOverheadMs + c.netCosted.coordinationOverheadMs
+      c.netCosted.hindsightEvaluationWallMs +
+        c.netCosted.oracleVerificationWallMs +
+        c.netCosted.durableStoreIoWallMs +
+        c.netCosted.predictorSelectionOverheadMs +
+        c.netCosted.coordinationOverheadMs
     );
     lines.push(
       "| " +
@@ -514,18 +545,23 @@ export function renderPredictiveControlMarkdown(cert: PredictiveControlCertifica
 
 export class WorkspaceAPredictiveControlService {
   private readonly virtualChipWorkbench = new MultiscaleVirtualChipWorkbench();
-  private readonly priorStore: PredictiveControlPriorStore;
+  readonly durablePriorStore: M202DurablePredictiveControlPriorStore;
 
-  constructor(priorStore?: PredictiveControlPriorStore) {
-    this.priorStore = priorStore ?? new InMemoryPredictiveControlPriorStore();
+  constructor(
+    durablePriorStoreOrOptions?: M202DurablePredictiveControlPriorStore | M202DurablePriorStoreOptions
+  ) {
+    if (durablePriorStoreOrOptions instanceof M202DurablePredictiveControlPriorStore) {
+      this.durablePriorStore = durablePriorStoreOrOptions;
+    } else {
+      this.durablePriorStore = new M202DurablePredictiveControlPriorStore(
+        durablePriorStoreOrOptions
+      );
+    }
   }
 
-  getTenantPriorState(tenantId: string): TenantPredictorPriorState | null {
-    return this.priorStore.get(tenantId);
-  }
-
-  resetTenantPriorState(tenantId?: string): void {
-    this.priorStore.clear(tenantId);
+  async getTenantPriorState(tenantId: string): Promise<TenantPredictorPriorState | null> {
+    const loaded = await this.durablePriorStore.loadTenantPriors(tenantId);
+    return loaded.priorState.requestSequence > 0 ? loaded.priorState : null;
   }
 
   validateInput(input: PredictiveControlRunInput): ValidatedPredictiveControlInput {
@@ -675,13 +711,33 @@ export class WorkspaceAPredictiveControlService {
     };
   }
 
-  runPredictiveControl(input: PredictiveControlRunInput): PredictiveControlRunResult {
+  async runPredictiveControl(
+    input: PredictiveControlRunInput
+  ): Promise<PredictiveControlRunResult> {
     const spec = this.validateInput(input);
     ensureJitWarmed();
 
-    // Load tenant-scoped cross-request predictor priors (strict tenant isolation)
-    const loadedPrior = this.priorStore.get(spec.tenantId) ?? emptyPriorState(spec.tenantId);
-    const nextRequestSequence = loadedPrior.requestSequence + 1;
+    // Load tenant-scoped cross-request predictor priors from M202 DurableFeedbackDecisionStore
+    const reloadStart = performance.now();
+    let loadedM202;
+    try {
+      loadedM202 = await this.durablePriorStore.loadTenantPriors(spec.tenantId);
+    } catch (err: unknown) {
+      if (err instanceof DurableFeedbackDecisionError) {
+        const mappedCode: PredictiveControlErrorCode =
+          err.code === "LEDGER_TAMPER_DETECTED"
+            ? "LEDGER_TAMPER_DETECTED"
+            : err.code === "OPTIMISTIC_EPOCH_CONFLICT"
+              ? "OPTIMISTIC_EPOCH_CONFLICT"
+              : "PERSISTENCE_UNAVAILABLE";
+        throw new PredictiveControlError(mappedCode, err.message, err.httpStatus, {
+          m202Code: err.code,
+        });
+      }
+      throw err;
+    }
+    const durableStoreReloadWallMs = round6(Math.max(0.000001, performance.now() - reloadStart));
+    const loadedPrior = loadedM202.priorState;
 
     // Pre-compute deterministic M194 multiscale profiles per unique family (SIMULATION_ONLY advisory).
     const profileCache = new Map<CpuFamilyId, MultiscaleFamilyProfile>();
@@ -705,6 +761,7 @@ export class WorkspaceAPredictiveControlService {
     const tierCounts: Record<ScaleTier, number> = { CELL: 0, CLUSTER: 0, GLOBAL: 0 };
 
     for (let i = 0; i < spec.cycles; i += 1) {
+      const cycleWallStart = performance.now();
       const cycleIndex = i + 1;
       const familyId = spec.workloadFamilies[i % spec.workloadFamilies.length];
       const size = defaultSizeForFamily(familyId);
@@ -862,15 +919,39 @@ export class WorkspaceAPredictiveControlService {
       priorRatios.push(observedEfficiencyRatioVsBaseline);
 
       const coordEndB = performance.now();
+      const actualCycleEndToEndWallMs = round6(
+        Math.max(0.000001, coordEndB - cycleWallStart)
+      );
 
-      // Net-costed selection process metrics (strictly accounting for predictor + coordination overhead)
+      // Full 6-component wall-clock net-costed accounting (zero undercounting):
+      // Every CPU operation executed on the host during this cycle is accounted for:
+      // selected execution + hindsight alternate execution + M172 oracle verification +
+      // M202 durable store reload share + predictor selection + coordination overhead.
+      const baseFullExecWallMs = round6(baseExec.executionWallMs + baseExec.workloadWallMs);
+      const candFullExecWallMs = round6(candExec.executionWallMs + candExec.workloadWallMs);
+      const selectedExecutionWallMs =
+        selectedExecutionMode === "OPTIMIZED_CANDIDATE"
+          ? candFullExecWallMs
+          : baseFullExecWallMs;
+      const hindsightEvaluationWallMs =
+        selectedExecutionMode === "OPTIMIZED_CANDIDATE"
+          ? baseFullExecWallMs
+          : candFullExecWallMs;
+      const oracleVerificationWallMs = round6(
+        baseExec.oracleVerifyWallMs + candExec.oracleVerifyWallMs
+      );
+      const durableStoreIoWallMs = round6(durableStoreReloadWallMs / spec.cycles);
       const predictorSelectionOverheadMs = round6(Math.max(0.000001, selEnd - selStart));
       const coordinationOverheadMs = round6(
         Math.max(0.000001, coordEndA - coordStartA + (coordEndB - coordStartB))
       );
-      const executionWallMs = round6(executedSample.totalComputeCostCpuMs);
       const totalComputeCostMs = round6(
-        executionWallMs + predictorSelectionOverheadMs + coordinationOverheadMs
+        selectedExecutionWallMs +
+          hindsightEvaluationWallMs +
+          oracleVerificationWallMs +
+          durableStoreIoWallMs +
+          predictorSelectionOverheadMs +
+          coordinationOverheadMs
       );
       const netSelectedOutcomesPerTotalComputeSecond = outcomesPerComputeSecond(
         executedSample.verifiedOutcomes,
@@ -878,10 +959,13 @@ export class WorkspaceAPredictiveControlService {
       );
       const netBaselineOutcomesPerTotalComputeSecond = outcomesPerComputeSecond(
         baseExec.sample.verifiedOutcomes,
-        baseExec.sample.totalComputeCostCpuMs
+        baseFullExecWallMs
       );
       const candidateTotalCostMs = round6(
-        candExec.sample.totalComputeCostCpuMs +
+        candFullExecWallMs +
+          baseFullExecWallMs +
+          oracleVerificationWallMs +
+          durableStoreIoWallMs +
           predictorSelectionOverheadMs +
           coordinationOverheadMs
       );
@@ -914,10 +998,15 @@ export class WorkspaceAPredictiveControlService {
       cumulativeNetRegret = round6(cumulativeNetRegret + netRegret);
 
       const netCosted: CycleNetCostedMetrics = {
-        executionWallMs,
-        grossComputeCostMs: executionWallMs,
+        selectedExecutionWallMs,
+        hindsightEvaluationWallMs,
+        oracleVerificationWallMs,
+        durableStoreIoWallMs,
         predictorSelectionOverheadMs,
         coordinationOverheadMs,
+        executionWallMs: selectedExecutionWallMs,
+        grossComputeCostMs: selectedExecutionWallMs,
+        actualCycleEndToEndWallMs,
         totalComputeCostMs,
         netSelectedOutcomesPerTotalComputeSecond,
         netBaselineOutcomesPerTotalComputeSecond,
@@ -955,16 +1044,19 @@ export class WorkspaceAPredictiveControlService {
       prevControlDigest = controlDigest;
     }
 
-    // Aggregate execution & net-costed benchmark summary
+    // Aggregate execution & full 6-component net-costed benchmark summary
     let optimizedModeCycles = 0;
     let safeFallbackCycles = 0;
     let bitExactVerifiedCycles = 0;
     let totalVerifiedOutcomes = 0;
     let totalBaselineVerifiedOutcomes = 0;
     let totalBaselineComputeCostCpuMs = 0;
-    let totalExecutedComputeCostCpuMs = 0;
+    let totalSelectedExecutionWallMs = 0;
+    let totalHindsightEvaluationWallMs = 0;
+    let totalOracleVerificationWallMs = 0;
     let totalPredictorSelectionOverheadMs = 0;
     let totalCoordinationOverheadMs = 0;
+    let totalBaselineFullExecWallMs = 0;
     let maxRealizedRegret = 0;
 
     for (const c of cycleRecords) {
@@ -979,30 +1071,36 @@ export class WorkspaceAPredictiveControlService {
       totalVerifiedOutcomes += c.executedSample.verifiedOutcomes;
       totalBaselineVerifiedOutcomes += c.baselineSample.verifiedOutcomes;
       totalBaselineComputeCostCpuMs += c.baselineSample.totalComputeCostCpuMs;
-      totalExecutedComputeCostCpuMs += c.netCosted.executionWallMs;
+      totalSelectedExecutionWallMs += c.netCosted.selectedExecutionWallMs;
+      totalHindsightEvaluationWallMs += c.netCosted.hindsightEvaluationWallMs;
+      totalOracleVerificationWallMs += c.netCosted.oracleVerificationWallMs;
       totalPredictorSelectionOverheadMs += c.netCosted.predictorSelectionOverheadMs;
       totalCoordinationOverheadMs += c.netCosted.coordinationOverheadMs;
+      totalBaselineFullExecWallMs +=
+        c.decision.selectedExecutionMode === "OPTIMIZED_CANDIDATE"
+          ? c.netCosted.hindsightEvaluationWallMs
+          : c.netCosted.selectedExecutionWallMs;
       if (c.realizedRegret > maxRealizedRegret) {
         maxRealizedRegret = c.realizedRegret;
       }
     }
 
-    const totalGrossExecutionWallMs = round6(totalExecutedComputeCostCpuMs);
+    totalSelectedExecutionWallMs = round6(totalSelectedExecutionWallMs);
+    totalHindsightEvaluationWallMs = round6(totalHindsightEvaluationWallMs);
+    totalOracleVerificationWallMs = round6(totalOracleVerificationWallMs);
     totalPredictorSelectionOverheadMs = round6(totalPredictorSelectionOverheadMs);
     totalCoordinationOverheadMs = round6(totalCoordinationOverheadMs);
-    const totalComputeCostMs = round6(
-      totalGrossExecutionWallMs + totalPredictorSelectionOverheadMs + totalCoordinationOverheadMs
-    );
+    totalBaselineFullExecWallMs = round6(totalBaselineFullExecWallMs);
     totalBaselineComputeCostCpuMs = round3(totalBaselineComputeCostCpuMs);
-    totalExecutedComputeCostCpuMs = round3(totalExecutedComputeCostCpuMs);
+    const totalExecutedComputeCostCpuMs = round3(totalSelectedExecutionWallMs);
 
     const baselineAggregateOutcomesPerSec = outcomesPerComputeSecond(
       totalBaselineVerifiedOutcomes,
-      totalBaselineComputeCostCpuMs
+      totalBaselineFullExecWallMs
     );
     const executedAggregateOutcomesPerSec = outcomesPerComputeSecond(
       totalVerifiedOutcomes,
-      totalExecutedComputeCostCpuMs
+      totalSelectedExecutionWallMs
     );
     const aggregateEfficiencyRatioVsBaseline =
       baselineAggregateOutcomesPerSec > 0
@@ -1013,6 +1111,76 @@ export class WorkspaceAPredictiveControlService {
     const allCyclesBitExact = bitExactVerifiedCycles === cycleRecords.length;
     const finalControlDigest = prevControlDigest;
 
+    // Persist verified feedback & Workspace A decision into M202 DurableFeedbackDecisionStore
+    // and measure actual persist wall-clock I/O so zero store overhead is omitted.
+    const issuedAtIso = new Date().toISOString();
+    const prePersistTotalCostMs = round6(
+      totalSelectedExecutionWallMs +
+        totalHindsightEvaluationWallMs +
+        totalOracleVerificationWallMs +
+        durableStoreReloadWallMs +
+        totalPredictorSelectionOverheadMs +
+        totalCoordinationOverheadMs
+    );
+    const prePersistNetSelected = outcomesPerComputeSecond(
+      totalVerifiedOutcomes,
+      prePersistTotalCostMs
+    );
+    const prePersistNetRatio =
+      baselineAggregateOutcomesPerSec > 0
+        ? round6(prePersistNetSelected / baselineAggregateOutcomesPerSec)
+        : 0;
+
+    const persistStart = performance.now();
+    let persistedM202;
+    try {
+      persistedM202 = await this.durablePriorStore.persistControlRun({
+        tenantId: spec.tenantId,
+        hydrated: loadedM202.hydrated,
+        cycleRecords,
+        workloadFamilies: spec.workloadFamilies,
+        finalControlDigest,
+        allCyclesBitExact,
+        totalVerifiedOutcomes,
+        totalBaselineWallMs: totalBaselineFullExecWallMs,
+        totalNetComputeCostMs: prePersistTotalCostMs,
+        netBaselineOutcomesPerSec: baselineAggregateOutcomesPerSec,
+        netSelectedOutcomesPerSec: prePersistNetSelected,
+        netSelectionRatio: prePersistNetRatio,
+        minConfidenceThreshold: spec.minConfidenceThreshold,
+        optimizedModeCycles,
+        safeFallbackCycles,
+        recordedAt: issuedAtIso,
+      });
+    } catch (err: unknown) {
+      if (err instanceof DurableFeedbackDecisionError) {
+        const mappedCode: PredictiveControlErrorCode =
+          err.code === "LEDGER_TAMPER_DETECTED"
+            ? "LEDGER_TAMPER_DETECTED"
+            : err.code === "OPTIMISTIC_EPOCH_CONFLICT"
+              ? "OPTIMISTIC_EPOCH_CONFLICT"
+              : "PERSISTENCE_UNAVAILABLE";
+        throw new PredictiveControlError(mappedCode, err.message, err.httpStatus, {
+          m202Code: err.code,
+        });
+      }
+      throw err;
+    }
+    const durableStorePersistWallMs = round6(Math.max(0.000001, performance.now() - persistStart));
+    const totalDurableStoreReloadWallMs = round6(durableStoreReloadWallMs);
+    const totalDurableStorePersistWallMs = round6(durableStorePersistWallMs);
+    const totalDurableStoreIoWallMs = round6(
+      totalDurableStoreReloadWallMs + totalDurableStorePersistWallMs
+    );
+
+    const totalComputeCostMs = round6(
+      totalSelectedExecutionWallMs +
+        totalHindsightEvaluationWallMs +
+        totalOracleVerificationWallMs +
+        totalDurableStoreIoWallMs +
+        totalPredictorSelectionOverheadMs +
+        totalCoordinationOverheadMs
+    );
     const netSelectedOutcomesPerTotalComputeSecond = outcomesPerComputeSecond(
       totalVerifiedOutcomes,
       totalComputeCostMs
@@ -1031,15 +1199,19 @@ export class WorkspaceAPredictiveControlService {
       cycleRecords.length > 0 ? round6(cumulativeNetRegret / cycleRecords.length) : 0;
     const overheadShareOfTotalCost =
       totalComputeCostMs > 0
-        ? round6(
-            (totalPredictorSelectionOverheadMs + totalCoordinationOverheadMs) / totalComputeCostMs
-          )
+        ? round6((totalComputeCostMs - totalSelectedExecutionWallMs) / totalComputeCostMs)
         : 0;
 
     const netCostedBenchmark: NetCostedBenchmarkSummary = {
-      totalGrossExecutionWallMs,
+      totalSelectedExecutionWallMs,
+      totalHindsightEvaluationWallMs,
+      totalOracleVerificationWallMs,
+      totalDurableStoreReloadWallMs,
+      totalDurableStorePersistWallMs,
+      totalDurableStoreIoWallMs,
       totalPredictorSelectionOverheadMs,
       totalCoordinationOverheadMs,
+      totalGrossExecutionWallMs: totalSelectedExecutionWallMs,
       totalComputeCostMs,
       overheadShareOfTotalCost,
       netSelectedOutcomesPerTotalComputeSecond,
@@ -1049,7 +1221,7 @@ export class WorkspaceAPredictiveControlService {
       cumulativeNetRegret: round6(cumulativeNetRegret),
       meanNetRegret,
       coreValueMetric: CORE_VALUE_METRIC,
-      note: "Net-costed selection benchmark computed on real host CPU_LIVE execution with predictorSelectionOverheadMs and coordinationOverheadMs explicitly included in totalComputeCostMs; no fabricated or achieved customer savings claimed.",
+      note: "Full 6-component wall-clock net-costed benchmark on real host CPU_LIVE: totalComputeCostMs sums selectedExecutionWallMs + hindsightEvaluationWallMs + oracleVerificationWallMs + durableStoreIoWallMs + predictorSelectionOverheadMs + coordinationOverheadMs with zero omitted host CPU cost.",
     };
 
     let dominantRecommendedScaleTier: ScaleTier = "CELL";
@@ -1081,94 +1253,25 @@ export class WorkspaceAPredictiveControlService {
       finalControlDigest,
     };
 
-    // Update and persist tenant-scoped cross-request predictor priors
-    const updatedFamilyPriors: Record<string, FamilyPredictorPrior> = {
-      ...loadedPrior.familyPriors,
-    };
+    const updatedPriorState = persistedM202.updatedPriorState;
     const learningDelta: FamilyLearningDelta[] = [];
-
     for (const familyId of spec.workloadFamilies) {
-      const famCycles = cycleRecords.filter((c) => c.workloadFamily === familyId);
-      if (famCycles.length === 0) continue;
-
-      const avgNetSel =
-        famCycles.reduce((a, c) => a + c.netCosted.netSelectedOutcomesPerTotalComputeSecond, 0) /
-        famCycles.length;
-      const avgNetBase =
-        famCycles.reduce((a, c) => a + c.netCosted.netBaselineOutcomesPerTotalComputeSecond, 0) /
-        famCycles.length;
-      const avgNetRatio =
-        famCycles.reduce((a, c) => a + c.netCosted.netSelectionRatio, 0) / famCycles.length;
-      const avgNetRegret =
-        famCycles.reduce((a, c) => a + c.netCosted.netRegret, 0) / famCycles.length;
-      const famAllBitExact = famCycles.every(
-        (c) => c.executedSample.verified && c.executedSample.bitExact
-      );
-
       const prev = loadedPrior.familyPriors[familyId];
-      const priorObs = prev ? prev.observations : 0;
-      const updatedObs = priorObs + famCycles.length;
-
-      const emaNetSelectedOutcomesPerSec = prev
-        ? round6(EMA_ALPHA * avgNetSel + (1 - EMA_ALPHA) * prev.emaNetSelectedOutcomesPerSec)
-        : round6(avgNetSel);
-      const emaNetBaselineOutcomesPerSec = prev
-        ? round6(EMA_ALPHA * avgNetBase + (1 - EMA_ALPHA) * prev.emaNetBaselineOutcomesPerSec)
-        : round6(avgNetBase);
-      const emaNetSelectionRatio = prev
-        ? round6(EMA_ALPHA * avgNetRatio + (1 - EMA_ALPHA) * prev.emaNetSelectionRatio)
-        : round6(avgNetRatio);
-      const emaRealizedNetRegret = prev
-        ? round6(EMA_ALPHA * avgNetRegret + (1 - EMA_ALPHA) * prev.emaRealizedNetRegret)
-        : round6(avgNetRegret);
-
-      const priorBias = prev ? prev.confidenceCalibrationBias : 0;
-      const biasStep = !famAllBitExact
-        ? -0.15
-        : avgNetRatio >= 1.05 && avgNetRegret <= 0.05
-          ? 0.03
-          : avgNetRatio < 0.95
-            ? -0.04
-            : 0.005;
-      const updatedBias = clampRange(priorBias + biasStep, -0.25, 0.15);
-      const preferredMode: ControlExecutionMode =
-        famAllBitExact && emaNetSelectionRatio >= 1.0
-          ? "OPTIMIZED_CANDIDATE"
-          : "BASELINE_SAFE_FALLBACK";
-
-      updatedFamilyPriors[familyId] = {
-        familyId,
-        observations: updatedObs,
-        emaNetSelectedOutcomesPerSec,
-        emaNetBaselineOutcomesPerSec,
-        emaNetSelectionRatio,
-        emaRealizedNetRegret,
-        confidenceCalibrationBias: updatedBias,
-        preferredMode,
-        lastUpdatedRequestSequence: nextRequestSequence,
-      };
-
+      const next = updatedPriorState.familyPriors[familyId];
+      if (!next) continue;
       learningDelta.push({
         familyId,
-        priorObservations: priorObs,
-        updatedObservations: updatedObs,
+        priorObservations: prev ? prev.observations : 0,
+        updatedObservations: next.observations,
         priorEmaNetSelectionRatio: prev ? prev.emaNetSelectionRatio : null,
-        updatedEmaNetSelectionRatio: emaNetSelectionRatio,
-        priorConfidenceCalibrationBias: priorBias,
-        updatedConfidenceCalibrationBias: updatedBias,
+        updatedEmaNetSelectionRatio: next.emaNetSelectionRatio,
+        priorConfidenceCalibrationBias: prev ? prev.confidenceCalibrationBias : 0,
+        updatedConfidenceCalibrationBias: next.confidenceCalibrationBias,
       });
     }
 
-    const updatedPriorState = sealPriorState({
-      schema: PREDICTOR_PRIOR_STATE_SCHEMA,
-      tenantId: spec.tenantId,
-      requestSequence: nextRequestSequence,
-      prevPriorStateDigest: loadedPrior.priorStateDigest,
-      familyPriors: updatedFamilyPriors,
-    });
-    this.priorStore.set(spec.tenantId, updatedPriorState);
-
     const crossRequestLearning: CrossRequestLearningRecord = {
+      durableStoreBackedBy: "M202_DURABLE_FEEDBACK_DECISION_STORE",
       priorRequestCount: loadedPrior.requestSequence,
       requestSequence: updatedPriorState.requestSequence,
       loadedPriorStateDigest: loadedPrior.priorStateDigest,
@@ -1176,7 +1279,7 @@ export class WorkspaceAPredictiveControlService {
       priorsApplied: loadedPrior.requestSequence > 0,
       learningDelta,
       tenantIsolationNote:
-        "Tenant-scoped predictor prior store; cross-tenant prior leakage is structurally impossible.",
+        "Tenant-scoped M202 DurableFeedbackDecisionStore (aethel_m202_feedback_ledger + aethel_m202_decision_records); cross-tenant prior leakage is structurally impossible and 1-byte tamper fails closed.",
     };
 
     let virtualSiliconAnnex: PredictiveControlVirtualSiliconAnnex;
@@ -1212,7 +1315,6 @@ export class WorkspaceAPredictiveControlService {
       };
     }
 
-    const issuedAtIso = new Date().toISOString();
     const certificateId =
       "m203-" +
       digestOf({
@@ -1240,6 +1342,7 @@ export class WorkspaceAPredictiveControlService {
         includeVirtualSiliconAnnex: spec.includeVirtualSiliconAnnex,
       },
       workbenchNetworkScope: WORKBENCH_NETWORK_SCOPE_MANIFEST,
+      durableLearningStore: persistedM202.durableLearningStore,
       crossRequestLearning,
       cycles: cycleRecords,
       summary,
