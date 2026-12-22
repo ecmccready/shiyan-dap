@@ -143,9 +143,9 @@ export const MULTISCALE_EVIDENCE_SNAPSHOT_PAYLOAD: MultiscaleEvidenceSnapshotPay
     ],
   },
   regressionScope: {
-    liveMilestones: ["M188", "M189", "M190", "M191", "M192", "M193", "M194"],
-    m195Dossier: "PENDING_PR_204_MERGE",
-    note: "M195 (PR #204) is not on main at the time of this build; the unified gate covers live M188-M194 and records M195 as pending.",
+    liveMilestones: ["M188", "M189", "M190", "M191", "M192", "M193", "M194", "M195"],
+    m195Dossier: "LIVE",
+    note: "M195 (PR #204) is on main; the unified gate exercises live M188-M195, including the live M195 commercial proof dossier.",
   },
   externalActionsExecuted: 0,
 };

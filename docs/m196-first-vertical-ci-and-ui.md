@@ -26,13 +26,12 @@ Contract: `aethel.first-vertical-ci-and-ui/1`
 | R3 | Live M190 Agent A -> Agent B -> Workspace A recursive priors, fail-closed outreach gate |
 | R4 | Live M191 7-stage Compute Optimization pipeline, commitment gate (executed: false), live M194 SIMULATION_ONLY annex attached in PROOF_EVIDENCE |
 | R5 | Live M193 Instance A -> Instance B cloud handoff for M188-M191, optimistic epoch fencing, 1-byte tamper rejection |
-| R6 | Live M194 CELL -> CLUSTER -> GLOBAL determinism, 1-byte report tamper rejection, snapshot rows match live model |
+| R6 | Live M194 CELL -> CLUSTER -> GLOBAL determinism, 1-byte report tamper rejection, snapshot rows match live model, live M195 dossier verification + tamper rejection |
 | R7 | Snapshot seal integrity, card route gating, 3 closed drawers, banned-term scan |
 | R8 | Sealed-path (0 edits), banned terms (0), TS any (0), honest-scope self-check |
 
-M195 (`src/lib/commercial-proof-dossier/`, PR #204) was not on `main` when this was built, so the gate
-imports only M188-M194 and records M195 as `PENDING_PR_204_MERGE`. R6 reports whether the M195 module is
-present so the dossier check can be added after #204 merges.
+M195 (src/lib/commercial-proof-dossier/, PR #204) merged into main while this PR was in progress, so the
+branch was merged forward with origin/main and R6 now runs the live M195 dossier check.
 
 ## Verification commands
 

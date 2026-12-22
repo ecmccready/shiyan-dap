@@ -51,6 +51,10 @@ import {
   type MultiscaleDifferentiationReport,
 } from "../src/lib/multiscale-virtual-chip";
 import {
+  CommercialProofDossierService,
+  type CommercialProofDossier,
+} from "../src/lib/commercial-proof-dossier";
+import {
   ALLOWED_MULTISCALE_EVIDENCE_ROUTES,
   BOUNDARY_STRIP,
   FIRST_VERTICAL_CI_AND_UI_CONTRACT,
@@ -954,9 +958,43 @@ async function main(): Promise<void> {
         });
 
       const m195Present = existsSync(join(ROOT, "src/lib/commercial-proof-dossier"));
-      const m195Note = m195Present
-        ? "M195 commercial-proof-dossier present on this checkout"
-        : "M195 (PR #204) not on origin/main; regression limited to live M188-M194 (no M195 imports)";
+      let m195Ok = false;
+      let m195Note = "M195 commercial-proof-dossier missing";
+      if (m195Present) {
+        const dsvc = new CommercialProofDossierService();
+        const gen = await dsvc.generateDossier({ tenantId: TENANT, signingSecret: SECRET, includeVirtualSiliconAnnex: true });
+        const d = gen.dossier;
+        const valid = dsvc.verifyDossier(d, SECRET);
+        const tamperedOutcomes = JSON.parse(JSON.stringify(d)) as CommercialProofDossier;
+        (tamperedOutcomes.reconciledSummary as { verifiedUsefulOutcomes: number }).verifiedUsefulOutcomes += 1;
+        const t1 = dsvc.verifyDossier(tamperedOutcomes, SECRET);
+        const wrongSecret = dsvc.verifyDossier(d, "a-different-signing-secret-value");
+        const external = await attempt(() => dsvc.generateDossier({ tenantId: TENANT, signingSecret: SECRET, workloadKind: "EXTERNAL_CUSTOMER" }));
+        const sum = d.reconciledSummary;
+        m195Ok =
+          valid.code === "VERIFIED" &&
+          d.liveSubsystems.join("+") === "M188+M189+M190+M191" &&
+          d.interWorkbenchEvidence.familiesBitExactVerified === 5 &&
+          d.onboardingEvidence.admittedState === "ADMITTED_ACTIVE" &&
+          d.acquisitionEvidence.round1BitExactPromoted === 5 &&
+          d.progressionEvidence.mode === "LIVE_M191_SERVICE" &&
+          d.progressionEvidence.familiesCompletedSevenStages === 5 &&
+          sum.unverifiedAdmissions === 0 &&
+          sum.nonCommittedCharges === 0 &&
+          sum.unauthorizedExternalActions === 0 &&
+          sum.acquisitionGate.note === "Acquisition gate LOCKED (0 of 5)" &&
+          t1.code === "DOSSIER_TAMPER_DETECTED" &&
+          wrongSecret.code === "INVALID_DOSSIER_SIGNATURE" &&
+          external !== "SUCCEEDED";
+        m195Note =
+          "live M195 dossier (PR #204 merged): subsystems " + d.liveSubsystems.join("+") + ", M188 " +
+          String(d.interWorkbenchEvidence.familiesBitExactVerified) + "/5 bit-exact, M189 " + d.onboardingEvidence.admittedState +
+          ", M190 " + String(d.acquisitionEvidence.round1BitExactPromoted) + "/5 promoted, M191 " +
+          String(d.progressionEvidence.familiesCompletedSevenStages) + "/5 seven-stage; reconciled " + String(sum.verifiedUsefulOutcomes) +
+          " outcomes / " + sum.totalComputeCostCpuMs.toFixed(3) + " CPU ms = " + sum.outcomesPerSec.toFixed(6) +
+          " outcomes/s; verify=" + valid.code + "; outcome tamper=" + t1.code + "; wrong secret=" + wrongSecret.code +
+          "; EXTERNAL_CUSTOMER dossier=" + external + "; " + sum.acquisitionGate.note;
+      }
 
       const ok =
         p1 === p2 &&
@@ -969,11 +1007,13 @@ async function main(): Promise<void> {
         tamperByte.code === "MULTISCALE_REPORT_TAMPER" &&
         annexFromTampered === "MULTISCALE_REPORT_TAMPER" &&
         hwMatch &&
-        !m195Present === (MULTISCALE_EVIDENCE_SNAPSHOT.regressionScope.m195Dossier === "PENDING_PR_204_MERGE");
+        m195Present &&
+        m195Ok &&
+        MULTISCALE_EVIDENCE_SNAPSHOT.regressionScope.m195Dossier === "LIVE";
       const base = r1.cpuLivePortfolioBaseline;
       recordGate(
         "R6",
-        "Live M194 CELL -> CLUSTER -> GLOBAL determinism + 1-byte report tamper rejection",
+        "Live M194 CELL -> CLUSTER -> GLOBAL determinism + 1-byte report tamper rejection + live M195 dossier",
         ok,
         "profiles=" + String(r1.multiscaleProfileCount) + " bit-exact CPU_LIVE baselines " + String(bitExactFamilies) +
           "/5 (" + String(base.verifiedOutcomes) + " outcomes / " + base.totalComputeCostCpuMs.toFixed(3) + " CPU ms = " +
