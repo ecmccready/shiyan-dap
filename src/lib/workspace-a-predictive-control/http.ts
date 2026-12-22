@@ -39,8 +39,10 @@ import {
   VIRTUAL_SILICON_ALLOWED_STAGES,
   WORKBENCH_NETWORK_SCOPE_MANIFEST,
   WORKSPACE_A_ROLE,
-  type PredictiveControlPriorStore,
 } from "./contract";
+import type { SqlQueryExecutor } from "../cloud-persistence-neon";
+import type { DurableFeedbackDecisionStore } from "../durable-feedback-decisions/store";
+import { M202DurablePredictiveControlPriorStore } from "./m202-prior-store";
 import { PredictiveControlError, WorkspaceAPredictiveControlService } from "./service";
 
 function baseHeaders(extra: Record<string, string> = {}): Record<string, string> {
@@ -83,7 +85,11 @@ async function readJsonObject(request: Request): Promise<Record<string, unknown>
 
 export interface PredictiveControlRuntimeConfig {
   readonly signingSecret: string | null;
-  readonly priorStore?: PredictiveControlPriorStore;
+  readonly durablePriorStore?: M202DurablePredictiveControlPriorStore;
+  readonly m202Store?: DurableFeedbackDecisionStore;
+  readonly sqlExecutor?: SqlQueryExecutor;
+  readonly databaseUrl?: string | null;
+  readonly instanceId?: string;
 }
 
 export const PREDICTIVE_CONTROL_MANIFEST = Object.freeze({
@@ -145,7 +151,20 @@ export class WorkspaceAPredictiveControlRuntime {
         ? config.signingSecret
         : (process.env.AETHEL_AGENT_TOKEN_SECRET ?? null);
     this.identity = new AgentIdentityRegistry({ signingSecret: secret });
-    this.service = new WorkspaceAPredictiveControlService(config?.priorStore);
+    const dbUrl =
+      config && "databaseUrl" in config
+        ? config.databaseUrl
+        : config?.durablePriorStore || config?.m202Store || config?.sqlExecutor
+          ? null
+          : (process.env.DATABASE_URL ?? null);
+    this.service = config?.durablePriorStore
+      ? new WorkspaceAPredictiveControlService(config.durablePriorStore)
+      : new WorkspaceAPredictiveControlService({
+          store: config?.m202Store,
+          sql: config?.sqlExecutor,
+          databaseUrl: dbUrl,
+          instanceId: config?.instanceId,
+        });
     this.signingSecret = typeof secret === "string" ? secret.trim() : "";
   }
 
@@ -217,7 +236,7 @@ export class WorkspaceAPredictiveControlRuntime {
         : (body.includeVirtualSiliconAnnex as boolean);
 
     try {
-      const result = this.service.runPredictiveControl({
+      const result = await this.service.runPredictiveControl({
         tenantId: targetTenant,
         vertical: body.vertical,
         workloadFamilies,

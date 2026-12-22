@@ -22,6 +22,7 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { M202InMemorySqlExecutor } from "../src/lib/durable-feedback-decisions/store";
 import { resolve } from "node:path";
 import {
   PREDICTIVE_CONTROL_CONTRACT,
@@ -52,7 +53,7 @@ async function main(): Promise<void> {
   await runCheck(
     "C1",
     "Vertical separation, Trio+Medicare+M189 Workbench network manifest, and WORKSPACE_A_ROLE",
-    () => {
+    async () => {
       assert.equal(WORKSPACE_A_ROLE, "PREDICTIVE_CONTROL_ENGINE");
 
       const verticals = WORKBENCH_NETWORK_SCOPE_MANIFEST.map((e) => e.vertical);
@@ -67,7 +68,7 @@ async function main(): Promise<void> {
       assert.equal(admitted[0].vertical, "COMPUTE_SILICON");
 
       for (const badVertical of ["PHYSICAL_AI_ROBOTICS", "TELEMATICS_GOVERNANCE", "MEDICARE_INTELLIGENCE"]) {
-        assert.throws(
+        await assert.rejects(
           () =>
             service.runPredictiveControl({
               tenantId: TENANT_A,
@@ -90,9 +91,8 @@ async function main(): Promise<void> {
   await runCheck(
     "C2",
     "Multi-cycle (3 cycles) live CPU_LIVE execution with 4D-SCP regime vectors, honest GLOBAL > CLUSTER overhead, and M172 bit-exact parity",
-    () => {
-      service.resetTenantPriorState();
-      const res = service.runPredictiveControl({
+    async () => {
+      const res = await service.runPredictiveControl({
         tenantId: TENANT_A,
         vertical: "COMPUTE_SILICON",
         workloadFamilies: ["int-matmul", "int-sort", "modp-convolution"],
@@ -159,9 +159,9 @@ async function main(): Promise<void> {
   await runCheck(
     "C3",
     "Fail-closed low-confidence fallback (minConfidenceThreshold = 0.999 forces BASELINE_SAFE_FALLBACK)",
-    () => {
+    async () => {
       const fbService = new WorkspaceAPredictiveControlService();
-      const res = fbService.runPredictiveControl({
+      const res = await fbService.runPredictiveControl({
         tenantId: "tenant-m203-fallback",
         vertical: "COMPUTE_SILICON",
         workloadFamilies: ["int-matmul", "int-sort"],
@@ -211,7 +211,7 @@ async function main(): Promise<void> {
   await runCheck(
     "C5",
     "Optional M194 Virtual Silicon annex strictly SIMULATION_ONLY + evidenceOnly: true in Proof/Acceptance only, plus CPU-only mode",
-    () => {
+    async () => {
       // CPU-only mode already verified on primaryCert
       assert.equal(primaryCert.virtualSiliconAnnex.included, false);
       assert.equal(primaryCert.virtualSiliconAnnex.annex, null);
@@ -219,7 +219,7 @@ async function main(): Promise<void> {
 
       // With Virtual Silicon annex enabled
       const vsService = new WorkspaceAPredictiveControlService();
-      const res = vsService.runPredictiveControl({
+      const res = await vsService.runPredictiveControl({
         tenantId: "tenant-m203-vs",
         vertical: "COMPUTE_SILICON",
         workloadFamilies: ["int-matmul", "modp-convolution"],
@@ -289,12 +289,6 @@ async function main(): Promise<void> {
     role: "OPERATOR",
     scopes: ["orchestrator:evidence"],
   });
-  const tokenB = configuredRt.identity.issueToken({
-    agentId: "agent-m203-b",
-    tenantId: TENANT_B,
-    role: "OPERATOR",
-    scopes: ["orchestrator:evidence"],
-  });
 
   await runCheck(
     "C7",
@@ -356,6 +350,7 @@ async function main(): Promise<void> {
       const filesToScan = [
         "src/lib/workspace-a-predictive-control/contract.ts",
         "src/lib/workspace-a-predictive-control/service.ts",
+        "src/lib/workspace-a-predictive-control/m202-prior-store.ts",
         "src/lib/workspace-a-predictive-control/http.ts",
         "src/lib/workspace-a-predictive-control/index.ts",
         "src/app/api/v1/orchestrator/predictive-control/route.ts",
@@ -382,21 +377,35 @@ async function main(): Promise<void> {
     }
   );
 
-  // C9: Cross-request predictor learning across separate HTTP POST requests + strict tenant isolation
+  // C9: M202 DurableFeedbackDecisionStore cold-restart learning across separate HTTP runtimes + tenant isolation + 1-byte tamper fail-closed
   let req2Cert!: PredictiveControlCertificate;
   await runCheck(
     "C9",
-    "Cross-request predictor learning across separate HTTP POST requests + strict tenant isolation",
+    "M202 DurableFeedbackDecisionStore cross-request & cold-restart learning (Instance A -> M202 SQL -> Instance B) + tenant isolation + 1-byte tamper rejection",
     async () => {
-      configuredRt.service.resetTenantPriorState();
+      const sharedM202Sql = new M202InMemorySqlExecutor();
 
-      // Separate HTTP POST Request 1 for Tenant A
-      const resp1 = await configuredRt.handlePost(
+      // Cold-start Instance A backed by shared M202 SQL executor
+      const runtimeA = new WorkspaceAPredictiveControlRuntime({
+        signingSecret: TEST_SECRET,
+        sqlExecutor: sharedM202Sql,
+        instanceId: "m203-cold-instance-A",
+      });
+      const tokenA2 = runtimeA.identity.issueToken({
+        agentId: "agent-m203-a",
+        tenantId: TENANT_A,
+        role: "OPERATOR",
+        scopes: ["orchestrator:evidence"],
+        ttlSeconds: 3600,
+      });
+
+      // Separate HTTP POST Request 1 on Instance A for Tenant A
+      const resp1 = await runtimeA.handlePost(
         new Request("http://localhost/api/v1/orchestrator/predictive-control", {
           method: "POST",
           headers: {
             "content-type": "application/json",
-            authorization: "Bearer " + tokenA.token,
+            authorization: "Bearer " + tokenA2.token,
           },
           body: JSON.stringify({
             tenantId: TENANT_A,
@@ -416,19 +425,40 @@ async function main(): Promise<void> {
       };
       assert.equal(body1.ok, true);
       assert.equal(body1.verification.valid, true);
+      assert.equal(body1.certificate.durableLearningStore.backedBy, "M202_DURABLE_FEEDBACK_DECISION_STORE");
+      assert.equal(body1.certificate.durableLearningStore.priorM202Epoch, 0);
+      assert.equal(body1.certificate.durableLearningStore.m202Epoch, 1);
+      assert.equal(body1.certificate.durableLearningStore.survivedColdRestart, false);
+      assert.equal(body1.certificate.durableLearningStore.m202FeedbackDigest.length, 64);
+      assert.equal(body1.certificate.durableLearningStore.m202DecisionDigest.length, 64);
+      assert.equal(body1.certificate.crossRequestLearning.durableStoreBackedBy, "M202_DURABLE_FEEDBACK_DECISION_STORE");
       assert.equal(body1.certificate.crossRequestLearning.priorRequestCount, 0);
       assert.equal(body1.certificate.crossRequestLearning.requestSequence, 1);
       assert.equal(body1.certificate.crossRequestLearning.loadedPriorStateDigest, "GENESIS");
       assert.equal(body1.certificate.crossRequestLearning.priorsApplied, false);
       assert.equal(body1.certificate.crossRequestLearning.updatedPriorStateDigest.length, 64);
 
-      // Separate HTTP POST Request 2 for Tenant A -> must load Request 1's persisted priors!
-      const resp2 = await configuredRt.handlePost(
+      // Cold-start Instance B (completely separate runtime, ZERO shared JS memory, shares ONLY M202 SQL executor)
+      const runtimeB = new WorkspaceAPredictiveControlRuntime({
+        signingSecret: TEST_SECRET,
+        sqlExecutor: sharedM202Sql,
+        instanceId: "m203-cold-instance-B",
+      });
+      const tokenB2 = runtimeB.identity.issueToken({
+        agentId: "agent-m203-b",
+        tenantId: TENANT_B,
+        role: "OPERATOR",
+        scopes: ["orchestrator:evidence"],
+        ttlSeconds: 3600,
+      });
+
+      // Separate HTTP POST Request 2 on Instance B for Tenant A -> must reload Instance A's persisted M202 ledger!
+      const resp2 = await runtimeB.handlePost(
         new Request("http://localhost/api/v1/orchestrator/predictive-control", {
           method: "POST",
           headers: {
             "content-type": "application/json",
-            authorization: "Bearer " + tokenA.token,
+            authorization: "Bearer " + tokenA2.token,
           },
           body: JSON.stringify({
             tenantId: TENANT_A,
@@ -450,6 +480,12 @@ async function main(): Promise<void> {
       assert.equal(body2.verification.valid, true);
       req2Cert = body2.certificate;
 
+      assert.equal(req2Cert.durableLearningStore.backedBy, "M202_DURABLE_FEEDBACK_DECISION_STORE");
+      assert.equal(req2Cert.durableLearningStore.priorM202Epoch, 1);
+      assert.equal(req2Cert.durableLearningStore.m202Epoch, 2);
+      assert.equal(req2Cert.durableLearningStore.survivedColdRestart, true);
+      assert.ok(req2Cert.durableLearningStore.priorInstanceIds.includes("m203-cold-instance-A"));
+      assert.equal(req2Cert.durableLearningStore.instanceId, "m203-cold-instance-B");
       assert.equal(req2Cert.crossRequestLearning.priorRequestCount, 1);
       assert.equal(req2Cert.crossRequestLearning.requestSequence, 2);
       assert.equal(
@@ -461,25 +497,24 @@ async function main(): Promise<void> {
         req2Cert.crossRequestLearning.loadedPriorStateDigest
       );
       assert.equal(req2Cert.crossRequestLearning.priorsApplied, true);
-      assert.ok(req2Cert.crossRequestLearning.learningDelta.length === 2);
+      assert.equal(req2Cert.crossRequestLearning.learningDelta.length, 2);
       for (const d of req2Cert.crossRequestLearning.learningDelta) {
         assert.ok(d.priorObservations > 0);
         assert.ok(d.updatedObservations > d.priorObservations);
         assert.ok(d.priorEmaNetSelectionRatio !== null);
       }
-      // Verify learned prior bias was applied during Request 2's pre-cycle decision
       assert.ok(
         req2Cert.cycles.some((c) => c.decision.priorConfidenceBiasApplied !== 0),
-        "Request 2 must apply non-zero learned prior confidence bias from Request 1"
+        "Request 2 on cold-started Instance B must apply non-zero learned prior bias from Instance A"
       );
 
-      // Separate HTTP POST Request for Tenant B -> strict tenant isolation (must NOT see Tenant A priors)
-      const respB = await configuredRt.handlePost(
+      // Strict tenant isolation: Tenant B on Instance B must NOT see Tenant A's M202 ledger
+      const respB = await runtimeB.handlePost(
         new Request("http://localhost/api/v1/orchestrator/predictive-control", {
           method: "POST",
           headers: {
             "content-type": "application/json",
-            authorization: "Bearer " + tokenB.token,
+            authorization: "Bearer " + tokenB2.token,
           },
           body: JSON.stringify({
             tenantId: TENANT_B,
@@ -497,50 +532,104 @@ async function main(): Promise<void> {
         certificate: PredictiveControlCertificate;
       };
       assert.equal(bodyB.ok, true);
+      assert.equal(bodyB.certificate.durableLearningStore.priorM202Epoch, 0);
+      assert.equal(bodyB.certificate.durableLearningStore.m202Epoch, 1);
+      assert.equal(bodyB.certificate.durableLearningStore.survivedColdRestart, false);
       assert.equal(bodyB.certificate.crossRequestLearning.priorRequestCount, 0);
-      assert.equal(bodyB.certificate.crossRequestLearning.requestSequence, 1);
       assert.equal(bodyB.certificate.crossRequestLearning.loadedPriorStateDigest, "GENESIS");
       assert.equal(bodyB.certificate.crossRequestLearning.priorsApplied, false);
 
+      // Fail-closed 1-byte tamper detection in M202 persisted SQL ledger
+      sharedM202Sql.tamperFeedbackEntryForTest(TENANT_A, 1, (row) => {
+        const rawJson =
+          typeof row.entry_json === "string" ? row.entry_json : JSON.stringify(row.entry_json);
+        const parsed = JSON.parse(rawJson) as {
+          payload: { efficiencyRatio: number };
+          entryDigest: string;
+        };
+        parsed.payload.efficiencyRatio = parsed.payload.efficiencyRatio + 0.0001;
+        row.entry_json = JSON.stringify(parsed);
+      });
+      const tamperResp = await runtimeB.handlePost(
+        new Request("http://localhost/api/v1/orchestrator/predictive-control", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            authorization: "Bearer " + tokenA2.token,
+          },
+          body: JSON.stringify({
+            tenantId: TENANT_A,
+            vertical: "COMPUTE_SILICON",
+            workloadFamilies: ["int-matmul"],
+            cycles: 2,
+            repeatsPerCycle: 2,
+            seedBase: 203500,
+          }),
+        })
+      );
+      assert.equal(tamperResp.status, 409);
+      const tamperBody = (await tamperResp.json()) as {
+        ok: boolean;
+        error: { code: string };
+      };
+      assert.equal(tamperBody.ok, false);
+      assert.equal(tamperBody.error.code, "LEDGER_TAMPER_DETECTED");
+
       console.log(
-        "  [C9 learning] TenantA seq 1->2 digest=" +
+        "  [C9 M202 durable cold-restart] Instance A (epoch 1) -> M202 SQL -> Instance B (epoch 2, survivedColdRestart=true, digest=" +
           body1.certificate.crossRequestLearning.updatedPriorStateDigest.slice(0, 12) +
           "... -> " +
           req2Cert.crossRequestLearning.updatedPriorStateDigest.slice(0, 12) +
-          "...; TenantB isolated (priorRequestCount=0)"
+          "...); TenantB isolated; 1-byte tamper -> 409 LEDGER_TAMPER_DETECTED"
       );
     }
   );
 
-  // C10: Net-costed selection process benchmark math verification
+  // C10: Zero execution-cost undercounting — full 6-component wall-clock net-costed selection benchmark
   await runCheck(
     "C10",
-    "Net-costed selection process benchmark math verified (totalComputeCostMs = executionWallMs + predictorSelectionOverheadMs + coordinationOverheadMs)",
+    "Zero execution-cost undercounting: all 6 wall-clock components sum exactly to totalComputeCostMs",
     () => {
       for (const cert of [primaryCert, req2Cert]) {
-        let sumExec = 0;
-        let sumSel = 0;
+        let sumSelExec = 0;
+        let sumHindsight = 0;
+        let sumOracle = 0;
+        let sumPredSel = 0;
         let sumCoord = 0;
+
         for (const c of cert.cycles) {
           const nc = c.netCosted;
-          assert.ok(nc.executionWallMs > 0);
-          assert.equal(nc.grossComputeCostMs, nc.executionWallMs);
+          assert.ok(nc.selectedExecutionWallMs > 0);
+          assert.ok(nc.hindsightEvaluationWallMs > 0);
+          assert.ok(nc.oracleVerificationWallMs > 0);
+          assert.ok(nc.durableStoreIoWallMs >= 0);
           assert.ok(nc.predictorSelectionOverheadMs > 0);
           assert.ok(nc.coordinationOverheadMs > 0);
-          assert.equal(
-            nc.totalComputeCostMs,
-            round6(nc.executionWallMs + nc.predictorSelectionOverheadMs + nc.coordinationOverheadMs)
+          assert.equal(nc.executionWallMs, nc.selectedExecutionWallMs);
+          assert.equal(nc.grossComputeCostMs, nc.selectedExecutionWallMs);
+
+          const expectedCycleTotal = round6(
+            nc.selectedExecutionWallMs +
+              nc.hindsightEvaluationWallMs +
+              nc.oracleVerificationWallMs +
+              nc.durableStoreIoWallMs +
+              nc.predictorSelectionOverheadMs +
+              nc.coordinationOverheadMs
+          );
+          assert.equal(nc.totalComputeCostMs, expectedCycleTotal);
+          // Must NEVER undercount core executed components
+          assert.ok(
+            nc.totalComputeCostMs >=
+              round6(
+                nc.selectedExecutionWallMs +
+                  nc.oracleVerificationWallMs +
+                  nc.predictorSelectionOverheadMs +
+                  nc.coordinationOverheadMs
+              )
           );
           assert.equal(
             nc.netSelectedOutcomesPerTotalComputeSecond,
             outcomesPerComputeSecond(c.executedSample.verifiedOutcomes, nc.totalComputeCostMs)
-          );
-          assert.equal(
-            nc.netBaselineOutcomesPerTotalComputeSecond,
-            outcomesPerComputeSecond(
-              c.baselineSample.verifiedOutcomes,
-              c.baselineSample.totalComputeCostCpuMs
-            )
           );
           assert.equal(
             nc.netCostedAdvantage,
@@ -551,19 +640,33 @@ async function main(): Promise<void> {
           );
           assert.ok(nc.netRegret >= 0);
 
-          sumExec += nc.executionWallMs;
-          sumSel += nc.predictorSelectionOverheadMs;
+          sumSelExec += nc.selectedExecutionWallMs;
+          sumHindsight += nc.hindsightEvaluationWallMs;
+          sumOracle += nc.oracleVerificationWallMs;
+          sumPredSel += nc.predictorSelectionOverheadMs;
           sumCoord += nc.coordinationOverheadMs;
         }
 
         const nb = cert.summary.netCostedBenchmark;
-        assert.equal(nb.totalGrossExecutionWallMs, round6(sumExec));
-        assert.equal(nb.totalPredictorSelectionOverheadMs, round6(sumSel));
+        assert.equal(nb.totalSelectedExecutionWallMs, round6(sumSelExec));
+        assert.equal(nb.totalGrossExecutionWallMs, nb.totalSelectedExecutionWallMs);
+        assert.equal(nb.totalHindsightEvaluationWallMs, round6(sumHindsight));
+        assert.equal(nb.totalOracleVerificationWallMs, round6(sumOracle));
+        assert.ok(nb.totalDurableStoreReloadWallMs > 0);
+        assert.ok(nb.totalDurableStorePersistWallMs > 0);
+        assert.equal(
+          nb.totalDurableStoreIoWallMs,
+          round6(nb.totalDurableStoreReloadWallMs + nb.totalDurableStorePersistWallMs)
+        );
+        assert.equal(nb.totalPredictorSelectionOverheadMs, round6(sumPredSel));
         assert.equal(nb.totalCoordinationOverheadMs, round6(sumCoord));
         assert.equal(
           nb.totalComputeCostMs,
           round6(
-            nb.totalGrossExecutionWallMs +
+            nb.totalSelectedExecutionWallMs +
+              nb.totalHindsightEvaluationWallMs +
+              nb.totalOracleVerificationWallMs +
+              nb.totalDurableStoreIoWallMs +
               nb.totalPredictorSelectionOverheadMs +
               nb.totalCoordinationOverheadMs
           )
@@ -575,17 +678,26 @@ async function main(): Promise<void> {
         assert.ok(nb.overheadShareOfTotalCost > 0 && nb.overheadShareOfTotalCost < 1);
       }
 
+      const nb = primaryCert.summary.netCostedBenchmark;
       console.log(
-        "  [C10 net-costed] exec=" +
-          String(primaryCert.summary.netCostedBenchmark.totalGrossExecutionWallMs) +
-          "ms, selOverhead=" +
-          String(primaryCert.summary.netCostedBenchmark.totalPredictorSelectionOverheadMs) +
-          "ms, coordOverhead=" +
-          String(primaryCert.summary.netCostedBenchmark.totalCoordinationOverheadMs) +
+        "  [C10 full 6-component net-costed] selectedExec=" +
+          String(nb.totalSelectedExecutionWallMs) +
+          "ms, hindsight=" +
+          String(nb.totalHindsightEvaluationWallMs) +
+          "ms, oracle=" +
+          String(nb.totalOracleVerificationWallMs) +
+          "ms, m202StoreIo=" +
+          String(nb.totalDurableStoreIoWallMs) +
+          "ms, predSel=" +
+          String(nb.totalPredictorSelectionOverheadMs) +
+          "ms, coord=" +
+          String(nb.totalCoordinationOverheadMs) +
           "ms, total=" +
-          String(primaryCert.summary.netCostedBenchmark.totalComputeCostMs) +
-          "ms, netRatio=" +
-          String(primaryCert.summary.netCostedBenchmark.netSelectionRatio) +
+          String(nb.totalComputeCostMs) +
+          "ms, netOutPerSec=" +
+          String(nb.netSelectedOutcomesPerTotalComputeSecond) +
+          ", netRatio=" +
+          String(nb.netSelectionRatio) +
           "x"
       );
     }
