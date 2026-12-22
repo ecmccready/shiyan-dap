@@ -82,7 +82,7 @@ interface WorkbenchRuntimeAccounting {
   nonCommittedChargeMs: number;
 }
 
-interface PersistedCoordinatorState {
+export interface PersistedCoordinatorState {
   readonly schema: typeof COORDINATION_STORE_SCHEMA;
   readonly contract: typeof INTER_WORKBENCH_COORDINATION_CONTRACT;
   readonly tenantId: string;
@@ -1272,7 +1272,10 @@ export class InterWorkbenchCoordinator {
   persistIfConfigured(): void {
     const filePath = this.getStoreFilePath();
     if (!filePath) return;
+    atomicWriteJson(filePath, this.exportPersistedState());
+  }
 
+  exportPersistedState(): PersistedCoordinatorState {
     const ledgersObj: Record<string, string> = {};
     for (const [wbId, ledger] of this.experienceLedgers.entries()) {
       ledgersObj[wbId] = ledger.serialize();
@@ -1302,26 +1305,22 @@ export class InterWorkbenchCoordinator {
       accounting: accObj,
       idempotencyRecords: idempObj,
     };
-    const state: PersistedCoordinatorState = {
+    return {
       ...unsigned,
       storeSha256: hashOf(unsigned),
     };
-    atomicWriteJson(filePath, state);
   }
 
-  static loadFromDisk(storeDir: string, ledgerCapacity = 32): InterWorkbenchCoordinator {
-    const filePath = join(storeDir, "coordination-state.json");
-    if (!existsSync(filePath)) {
-      throw new Error("PERSISTENCE_STORE_NOT_FOUND:" + filePath);
-    }
-    const raw = readFileSync(filePath, "utf8");
-    const parsed = JSON.parse(raw) as PersistedCoordinatorState;
+  hydrateFromPersistedState(parsed: PersistedCoordinatorState): void {
     if (parsed.schema !== COORDINATION_STORE_SCHEMA) {
       throw new Error("PERSISTENCE_COMMITTED_TAMPER:SCHEMA_MISMATCH");
     }
     const { storeSha256, ...unsigned } = parsed;
     if (hashOf(unsigned) !== storeSha256) {
       throw new Error("PERSISTENCE_COMMITTED_TAMPER:STORE_SHA256_MISMATCH");
+    }
+    if (parsed.tenantId !== this.tenantId) {
+      throw new Error("PERSISTENCE_COMMITTED_TAMPER:TENANT_MISMATCH");
     }
 
     const auditCheck = verifyAuditChain(parsed.auditEntries);
@@ -1336,47 +1335,77 @@ export class InterWorkbenchCoordinator {
       }
     }
 
-    const coord = new InterWorkbenchCoordinator({
-      tenantId: parsed.tenantId,
-      storeDir,
-      ledgerCapacity,
-    });
-    coord.registry.loadManifests(parsed.manifests, parsed.failoverCounter);
-    coord.epoch = parsed.epoch;
-    coord.nextLoopSeq = parsed.nextLoopSeq;
-    coord.nextArtifactSeq = parsed.nextArtifactSeq;
+    this.registry.loadManifests(parsed.manifests, parsed.failoverCounter);
+    this.epoch = parsed.epoch;
+    this.nextLoopSeq = parsed.nextLoopSeq;
+    this.nextArtifactSeq = parsed.nextArtifactSeq;
 
-    coord.experienceLedgers.clear();
+    this.experienceLedgers.clear();
     for (const [wbId, serialized] of Object.entries(parsed.experienceLedgers)) {
       const dec = BoundedExperienceLedger.deserialize(serialized);
       if (!dec.ok) {
         throw new Error("PERSISTENCE_COMMITTED_TAMPER:LEDGER_" + wbId + "_" + dec.reason);
       }
-      coord.experienceLedgers.set(wbId, dec.ledger);
+      this.experienceLedgers.set(wbId, dec.ledger);
     }
 
-    coord.discoveryPriors.clear();
+    this.discoveryPriors.clear();
     for (const p of parsed.discoveryPriors) {
-      coord.discoveryPriors.set(p.signature, deepFreeze(p));
+      this.discoveryPriors.set(p.signature, deepFreeze(p));
     }
 
-    coord.artifacts.length = 0;
-    coord.artifacts.push(...parsed.artifacts);
+    this.artifacts.length = 0;
+    this.artifacts.push(...parsed.artifacts);
 
-    coord.auditEntries.length = 0;
-    coord.auditEntries.push(...parsed.auditEntries);
-    coord.auditHead = auditCheck.headSha256;
+    this.auditEntries.length = 0;
+    this.auditEntries.push(...parsed.auditEntries);
+    this.auditHead = auditCheck.headSha256;
 
-    coord.accounting.clear();
+    this.accounting.clear();
     for (const [wbId, acc] of Object.entries(parsed.accounting)) {
-      coord.accounting.set(wbId, { ...acc });
+      this.accounting.set(wbId, { ...acc });
     }
 
-    coord.idempotencyRecords.clear();
+    this.idempotencyRecords.clear();
     for (const [k, v] of Object.entries(parsed.idempotencyRecords)) {
-      coord.idempotencyRecords.set(k, v);
+      this.idempotencyRecords.set(k, v);
     }
+  }
 
+  registerAdmittedExternalWorkbench(input: {
+    readonly workbenchId: string;
+    readonly displayName: string;
+    readonly tenantId: string;
+    readonly budgetMs?: number;
+  }): void {
+    if (input.tenantId !== this.tenantId) {
+      throw new Error("REJECTED_TENANT_ISOLATION");
+    }
+    this.registry.registerAdmittedExternalWorkbench({
+      workbenchId: input.workbenchId,
+      displayName: input.displayName,
+      tenantId: input.tenantId,
+      budgetMs: input.budgetMs ?? 60_000,
+    });
+    this.ensureAccounting(input.workbenchId);
+    this.ensureLedger(input.workbenchId);
+    this.epoch += 1;
+    this.persistIfConfigured();
+  }
+
+  static loadFromDisk(storeDir: string, ledgerCapacity = 32): InterWorkbenchCoordinator {
+    const filePath = join(storeDir, "coordination-state.json");
+    if (!existsSync(filePath)) {
+      throw new Error("PERSISTENCE_STORE_NOT_FOUND:" + filePath);
+    }
+    const raw = readFileSync(filePath, "utf8");
+    const parsed = JSON.parse(raw) as PersistedCoordinatorState;
+    const coord = new InterWorkbenchCoordinator({
+      tenantId: parsed.tenantId,
+      storeDir,
+      ledgerCapacity,
+    });
+    coord.hydrateFromPersistedState(parsed);
     return coord;
   }
 }

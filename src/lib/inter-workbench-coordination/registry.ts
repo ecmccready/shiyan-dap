@@ -288,8 +288,45 @@ export class WorkbenchRegistry {
   findActiveByRole(role: WorkbenchRole, tenantId: string): WorkbenchManifest | null {
     const candidates = [...this.records.values()]
       .filter((r) => r.role === role && r.tenantId === tenantId && r.status === "ACTIVE")
-      .sort((a, b) => a.workbenchId.localeCompare(b.workbenchId));
+      .sort((a, b) => {
+        const defaultIds = Object.values(DEFAULT_WORKBENCH_IDS);
+        const aDefault = defaultIds.includes(a.workbenchId as (typeof defaultIds)[number]) ? 0 : 1;
+        const bDefault = defaultIds.includes(b.workbenchId as (typeof defaultIds)[number]) ? 0 : 1;
+        if (aDefault !== bDefault) return aDefault - bDefault;
+        return a.workbenchId.localeCompare(b.workbenchId);
+      });
     return candidates.length > 0 ? buildManifest(candidates[0]) : null;
+  }
+
+  registerAdmittedExternalWorkbench(input: {
+    readonly workbenchId: string;
+    readonly displayName: string;
+    readonly tenantId: string;
+    readonly budgetMs: number;
+  }): WorkbenchManifest {
+    const existing = this.records.get(input.workbenchId);
+    if (existing) {
+      if (existing.tenantId !== input.tenantId) {
+        throw new Error("TENANT_MISMATCH:" + input.workbenchId);
+      }
+      existing.status = "ACTIVE";
+      return buildManifest(existing);
+    }
+    const rec: MutableWorkbenchRecord = {
+      workbenchId: input.workbenchId,
+      displayName: input.displayName,
+      role: "EXECUTION_OPTIMIZATION",
+      substrate: "CPU_LIVE",
+      evidenceOnly: false,
+      tenantId: input.tenantId,
+      status: "ACTIVE",
+      allowedProducedKinds: ["EXECUTION_RESULT"],
+      allowedConsumedKinds: ["DELEGATION_ENVELOPE", "OPPORTUNITY_PROPOSAL"],
+      budgetMs: input.budgetMs,
+      consumedCpuMs: 0,
+    };
+    this.registerInternal(rec);
+    return buildManifest(rec);
   }
 
   recordCpuCharge(workbenchId: string, cpuMs: number): void {

@@ -10,7 +10,6 @@
  *
  * Reuses M184's fail-closed HMAC-SHA256 bearer identity, RBAC and tenant isolation.
  */
-import os from "node:os";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -294,10 +293,15 @@ export function createAcquisitionIntelligenceRuntime(config: AcquisitionRuntimeC
 
 let activeRuntime: AcquisitionIntelligenceRuntime | null = null;
 
+export function peekActiveAcquisitionIntelligenceRuntime(): AcquisitionIntelligenceRuntime | null {
+  return activeRuntime;
+}
+
 export function getActiveAcquisitionIntelligenceRuntime(): AcquisitionIntelligenceRuntime {
   if (activeRuntime) return activeRuntime;
   const baseDir =
-    process.env.AETHEL_ACQUISITION_STORE_DIR?.trim() || path.join(os.tmpdir(), "aethel-m190-acquisition-intelligence");
+    process.env.AETHEL_ACQUISITION_STORE_DIR?.trim() ||
+    path.join(process.cwd(), ".aethel", "workspace-a", "tenant-alpha", "acquisition");
   activeRuntime = new AcquisitionIntelligenceRuntime({
     storePath: path.join(baseDir, "acquisition-store.json"),
     signingSecret: process.env.AETHEL_AGENT_TOKEN_SECRET?.trim() || null,

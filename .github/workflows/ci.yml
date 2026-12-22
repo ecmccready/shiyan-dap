@@ -16,7 +16,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       # Skip historical M181–M187 single-PR file allowlists; keep functional gates.
       AETHEL_MILESTONE_REGRESSION: "1"
@@ -44,7 +44,7 @@ jobs:
       # external organizations, live procurement, or production credentials.
       # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
       # allowlists (those require origin/main and would reject unrelated later
-      # diffs) while still enforcing every functional M181–M187 gate.
+      # diffs) while still enforcing every functional M181–M190 and P0 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 
@@ -65,6 +65,18 @@ jobs:
 
       - name: Verify M187 commercial evidence
         run: npx tsx scripts/check-m187-live-commercial-evidence.ts
+
+      - name: Verify M188 inter-workbench coordination
+        run: npx tsx scripts/check-m188-inter-workbench-coordination.ts
+
+      - name: Verify M189 external workbench onboarding
+        run: npx tsx scripts/check-m189-external-workbench-onboarding.ts
+
+      - name: Verify M190 acquisition intelligence
+        run: npx tsx scripts/check-m190-acquisition-intelligence.ts
+
+      - name: Verify P0 unified Workspace A
+        run: npx tsx scripts/check-p0-unified-workspace-a.ts
 
       - name: Production build
         run: npm run build

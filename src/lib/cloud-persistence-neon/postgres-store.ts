@@ -14,6 +14,8 @@
  *      and API audit entries across independent instances.
  */
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { Pool, type PoolClient } from "pg";
 import { checkDatabaseUrl } from "../../core/neon-db";
 import { hashOf } from "../autonomous-optimization-proof/contract";
@@ -147,12 +149,94 @@ export class NeonPostgresExecutor implements SqlQueryExecutor {
   }
 }
 
+interface WorkspaceAModuleStoreRow extends Record<string, unknown> {
+  tenant_id: string;
+  workspace_id: string;
+  module_kind: string;
+  committed_epoch: number;
+  store_sha256: string;
+  store_json: unknown;
+  updated_at: string;
+}
+
+interface WorkspaceAIdentityRow extends Record<string, unknown> {
+  tenant_id: string;
+  workspace_id: string;
+  identity_kind: string;
+  identity_id: string;
+  source_module: string;
+  canonical_key: string;
+  record_sha256: string;
+  record_json: unknown;
+  updated_at: string;
+}
+
+interface WorkspaceAEventLedgerRow extends Record<string, unknown> {
+  tenant_id: string;
+  workspace_id: string;
+  seq: number;
+  prev_sha256: string;
+  entry_sha256: string;
+  entry_json: unknown;
+}
+
+interface LifecycleSnapshotMemRow extends Record<string, unknown> {
+  tenant_id: string;
+  lifecycle_epoch: number;
+  audit_head_sha256: string;
+  snapshot_sha256: string;
+  snapshot_json: unknown;
+  updated_at: string;
+}
+
+interface LifecycleAuditMemRow extends Record<string, unknown> {
+  tenant_id: string;
+  seq: number;
+  epoch: number;
+  prev_sha256: string;
+  entry_sha256: string;
+  entry_json: unknown;
+}
+
 interface InMemoryTableState {
   tenantMetadata: Map<string, TenantMetadataRow>;
   ledgerEntries: Map<string, LedgerEntryRow>;
   workbenchSnapshots: Map<string, WorkbenchSnapshotRow>;
   revokedTokens: Map<string, RevokedTokenRow>;
   apiAuditEntries: Map<string, ApiAuditEntryRow>;
+  workspaceModuleStores: Map<string, WorkspaceAModuleStoreRow>;
+  workspaceIdentities: Map<string, WorkspaceAIdentityRow>;
+  workspaceEventLedger: Map<string, WorkspaceAEventLedgerRow>;
+  lifecycleSnapshots: Map<string, LifecycleSnapshotMemRow>;
+  lifecycleAudit: Map<string, LifecycleAuditMemRow>;
+}
+
+export interface InMemoryTransactionalSqlSnapshot {
+  readonly tenantMetadata: readonly TenantMetadataRow[];
+  readonly ledgerEntries: readonly LedgerEntryRow[];
+  readonly workbenchSnapshots: readonly WorkbenchSnapshotRow[];
+  readonly revokedTokens: readonly RevokedTokenRow[];
+  readonly apiAuditEntries: readonly ApiAuditEntryRow[];
+  readonly workspaceModuleStores: readonly WorkspaceAModuleStoreRow[];
+  readonly workspaceIdentities: readonly WorkspaceAIdentityRow[];
+  readonly workspaceEventLedger: readonly WorkspaceAEventLedgerRow[];
+  readonly lifecycleSnapshots: readonly LifecycleSnapshotMemRow[];
+  readonly lifecycleAudit: readonly LifecycleAuditMemRow[];
+}
+
+function emptyTableState(): InMemoryTableState {
+  return {
+    tenantMetadata: new Map(),
+    ledgerEntries: new Map(),
+    workbenchSnapshots: new Map(),
+    revokedTokens: new Map(),
+    apiAuditEntries: new Map(),
+    workspaceModuleStores: new Map(),
+    workspaceIdentities: new Map(),
+    workspaceEventLedger: new Map(),
+    lifecycleSnapshots: new Map(),
+    lifecycleAudit: new Map(),
+  };
 }
 
 function cloneTableState(state: InMemoryTableState): InMemoryTableState {
@@ -172,7 +256,29 @@ function cloneTableState(state: InMemoryTableState): InMemoryTableState {
     apiAuditEntries: new Map(
       Array.from(state.apiAuditEntries.entries()).map(([k, v]) => [k, structuredClone(v)])
     ),
+    workspaceModuleStores: new Map(
+      Array.from(state.workspaceModuleStores.entries()).map(([k, v]) => [k, structuredClone(v)])
+    ),
+    workspaceIdentities: new Map(
+      Array.from(state.workspaceIdentities.entries()).map(([k, v]) => [k, structuredClone(v)])
+    ),
+    workspaceEventLedger: new Map(
+      Array.from(state.workspaceEventLedger.entries()).map(([k, v]) => [k, structuredClone(v)])
+    ),
+    lifecycleSnapshots: new Map(
+      Array.from(state.lifecycleSnapshots.entries()).map(([k, v]) => [k, structuredClone(v)])
+    ),
+    lifecycleAudit: new Map(
+      Array.from(state.lifecycleAudit.entries()).map(([k, v]) => [k, structuredClone(v)])
+    ),
   };
+}
+
+function parseJsonParam(value: unknown): unknown {
+  if (typeof value === "string") {
+    return JSON.parse(value) as unknown;
+  }
+  return structuredClone(value);
 }
 
 interface InjectedQueryFailure {
@@ -182,13 +288,7 @@ interface InjectedQueryFailure {
 
 export class InMemoryTransactionalSqlExecutor implements SqlQueryExecutor {
   readonly backendKind = "in-memory-transactional-sql" as const;
-  private state: InMemoryTableState = {
-    tenantMetadata: new Map(),
-    ledgerEntries: new Map(),
-    workbenchSnapshots: new Map(),
-    revokedTokens: new Map(),
-    apiAuditEntries: new Map(),
-  };
+  private state: InMemoryTableState = emptyTableState();
   private injectedFailure: InjectedQueryFailure | null = null;
   private committedTransactionCount = 0;
   private rolledBackTransactionCount = 0;
@@ -264,6 +364,76 @@ export class InMemoryTransactionalSqlExecutor implements SqlQueryExecutor {
   peekSnapshotRow(tenantId: string, workbenchId: string, epoch: number): WorkbenchSnapshotRow | null {
     const row = this.state.workbenchSnapshots.get(tenantId + ":" + workbenchId + ":" + String(epoch));
     return row ? structuredClone(row) : null;
+  }
+
+  exportSnapshot(): InMemoryTransactionalSqlSnapshot {
+    return {
+      tenantMetadata: Array.from(this.state.tenantMetadata.values()).map((r) => structuredClone(r)),
+      ledgerEntries: Array.from(this.state.ledgerEntries.values()).map((r) => structuredClone(r)),
+      workbenchSnapshots: Array.from(this.state.workbenchSnapshots.values()).map((r) => structuredClone(r)),
+      revokedTokens: Array.from(this.state.revokedTokens.values()).map((r) => structuredClone(r)),
+      apiAuditEntries: Array.from(this.state.apiAuditEntries.values()).map((r) => structuredClone(r)),
+      workspaceModuleStores: Array.from(this.state.workspaceModuleStores.values()).map((r) => structuredClone(r)),
+      workspaceIdentities: Array.from(this.state.workspaceIdentities.values()).map((r) => structuredClone(r)),
+      workspaceEventLedger: Array.from(this.state.workspaceEventLedger.values()).map((r) => structuredClone(r)),
+      lifecycleSnapshots: Array.from(this.state.lifecycleSnapshots.values()).map((r) => structuredClone(r)),
+      lifecycleAudit: Array.from(this.state.lifecycleAudit.values()).map((r) => structuredClone(r)),
+    };
+  }
+
+  importSnapshot(snapshot: InMemoryTransactionalSqlSnapshot): void {
+    const next = emptyTableState();
+    for (const row of snapshot.tenantMetadata) next.tenantMetadata.set(row.tenant_id, structuredClone(row));
+    for (const row of snapshot.ledgerEntries) {
+      next.ledgerEntries.set(row.tenant_id + ":" + String(row.seq), structuredClone(row));
+    }
+    for (const row of snapshot.workbenchSnapshots) {
+      next.workbenchSnapshots.set(
+        row.tenant_id + ":" + row.workbench_id + ":" + String(row.epoch),
+        structuredClone(row)
+      );
+    }
+    for (const row of snapshot.revokedTokens) next.revokedTokens.set(row.token_id, structuredClone(row));
+    for (const row of snapshot.apiAuditEntries) {
+      next.apiAuditEntries.set(row.tenant_id + ":" + String(row.seq), structuredClone(row));
+    }
+    for (const row of snapshot.workspaceModuleStores) {
+      next.workspaceModuleStores.set(
+        row.tenant_id + ":" + row.workspace_id + ":" + row.module_kind,
+        structuredClone(row)
+      );
+    }
+    for (const row of snapshot.workspaceIdentities) {
+      next.workspaceIdentities.set(
+        row.tenant_id + ":" + row.workspace_id + ":" + row.identity_kind + ":" + row.identity_id,
+        structuredClone(row)
+      );
+    }
+    for (const row of snapshot.workspaceEventLedger) {
+      next.workspaceEventLedger.set(
+        row.tenant_id + ":" + row.workspace_id + ":" + String(row.seq),
+        structuredClone(row)
+      );
+    }
+    for (const row of snapshot.lifecycleSnapshots) {
+      next.lifecycleSnapshots.set(row.tenant_id, structuredClone(row));
+    }
+    for (const row of snapshot.lifecycleAudit) {
+      next.lifecycleAudit.set(row.tenant_id + ":" + String(row.seq), structuredClone(row));
+    }
+    this.state = next;
+  }
+
+  tamperWorkspaceModuleStore(
+    tenantId: string,
+    workspaceId: string,
+    moduleKind: string,
+    mutator: (row: WorkspaceAModuleStoreRow) => WorkspaceAModuleStoreRow
+  ): void {
+    const key = tenantId + ":" + workspaceId + ":" + moduleKind;
+    const existing = this.state.workspaceModuleStores.get(key);
+    if (!existing) throw new Error("No Workspace A module store row to tamper for " + key);
+    this.state.workspaceModuleStores.set(key, mutator(structuredClone(existing)));
   }
 
   async query<Row extends Record<string, unknown> = Record<string, unknown>>(
@@ -479,7 +649,233 @@ export class InMemoryTransactionalSqlExecutor implements SqlQueryExecutor {
       return { rows: [], rowCount: 0 };
     }
 
+    if (sql.startsWith("CREATE TABLE IF NOT EXISTS") || sql.startsWith("CREATE INDEX IF NOT EXISTS")) {
+      return { rows: [], rowCount: 0 };
+    }
+
+    if (
+      sql.startsWith("SELECT") &&
+      sql.includes("FROM aethel_m186_lifecycle_snapshots WHERE tenant_id = $1")
+    ) {
+      const tenantId = String(params[0]);
+      const row = target.lifecycleSnapshots.get(tenantId);
+      const rows = row ? [structuredClone(row) as unknown as Row] : [];
+      return { rows, rowCount: rows.length };
+    }
+
+    if (
+      sql.startsWith("SELECT") &&
+      sql.includes("FROM aethel_m186_lifecycle_audit WHERE tenant_id = $1")
+    ) {
+      const tenantId = String(params[0]);
+      const matching = Array.from(target.lifecycleAudit.values())
+        .filter((r) => r.tenant_id === tenantId)
+        .sort((a, b) => a.seq - b.seq)
+        .map((r) => structuredClone(r) as unknown as Row);
+      return { rows: matching, rowCount: matching.length };
+    }
+
+    if (sql.startsWith("INSERT INTO aethel_m186_lifecycle_snapshots")) {
+      const tenantId = String(params[0]);
+      target.lifecycleSnapshots.set(tenantId, {
+        tenant_id: tenantId,
+        lifecycle_epoch: Number(params[1]),
+        audit_head_sha256: String(params[2]),
+        snapshot_sha256: String(params[3]),
+        snapshot_json: parseJsonParam(params[4]),
+        updated_at: String(params[5]),
+      });
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (sql.startsWith("INSERT INTO aethel_m186_lifecycle_audit")) {
+      const tenantId = String(params[0]);
+      const seq = Number(params[1]);
+      const key = tenantId + ":" + String(seq);
+      if (!target.lifecycleAudit.has(key)) {
+        target.lifecycleAudit.set(key, {
+          tenant_id: tenantId,
+          seq,
+          epoch: Number(params[2]),
+          prev_sha256: String(params[3]),
+          entry_sha256: String(params[4]),
+          entry_json: parseJsonParam(params[5]),
+        });
+      }
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (
+      sql.startsWith("SELECT") &&
+      sql.includes("FROM aethel_m185_workspace_a_module_stores WHERE tenant_id = $1 AND workspace_id = $2 AND module_kind = $3")
+    ) {
+      const key = String(params[0]) + ":" + String(params[1]) + ":" + String(params[2]);
+      const row = target.workspaceModuleStores.get(key);
+      const rows = row ? [structuredClone(row) as unknown as Row] : [];
+      return { rows, rowCount: rows.length };
+    }
+
+    if (sql.startsWith("INSERT INTO aethel_m185_workspace_a_module_stores")) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const moduleKind = String(params[2]);
+      const key = tenantId + ":" + workspaceId + ":" + moduleKind;
+      if (target.workspaceModuleStores.has(key)) {
+        throw new CloudPersistenceError(
+          "CONCURRENCY_EPOCH_CONFLICT",
+          "Duplicate initial Workspace A module store insert for " + key,
+          { tenantId, workspaceId, moduleKind }
+        );
+      }
+      target.workspaceModuleStores.set(key, {
+        tenant_id: tenantId,
+        workspace_id: workspaceId,
+        module_kind: moduleKind,
+        committed_epoch: Number(params[3]),
+        store_sha256: String(params[4]),
+        store_json: parseJsonParam(params[5]),
+        updated_at: String(params[6]),
+      });
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (
+      sql.startsWith("UPDATE aethel_m185_workspace_a_module_stores") &&
+      sql.includes("WHERE tenant_id = $1 AND workspace_id = $2 AND module_kind = $3 AND committed_epoch = $4")
+    ) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const moduleKind = String(params[2]);
+      const expectedEpoch = Number(params[3]);
+      const key = tenantId + ":" + workspaceId + ":" + moduleKind;
+      const existing = target.workspaceModuleStores.get(key);
+      if (!existing || existing.committed_epoch !== expectedEpoch) {
+        return { rows: [], rowCount: 0 };
+      }
+      target.workspaceModuleStores.set(key, {
+        tenant_id: tenantId,
+        workspace_id: workspaceId,
+        module_kind: moduleKind,
+        committed_epoch: Number(params[4]),
+        store_sha256: String(params[5]),
+        store_json: parseJsonParam(params[6]),
+        updated_at: String(params[7]),
+      });
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (
+      sql.startsWith("SELECT") &&
+      sql.includes("FROM aethel_m185_workspace_a_identities WHERE tenant_id = $1 AND workspace_id = $2")
+    ) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const matching = Array.from(target.workspaceIdentities.values())
+        .filter((r) => r.tenant_id === tenantId && r.workspace_id === workspaceId)
+        .sort((a, b) => a.canonical_key.localeCompare(b.canonical_key))
+        .map((r) => structuredClone(r) as unknown as Row);
+      return { rows: matching, rowCount: matching.length };
+    }
+
+    if (sql.startsWith("INSERT INTO aethel_m185_workspace_a_identities")) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const identityKind = String(params[2]);
+      const identityId = String(params[3]);
+      const key = tenantId + ":" + workspaceId + ":" + identityKind + ":" + identityId;
+      target.workspaceIdentities.set(key, {
+        tenant_id: tenantId,
+        workspace_id: workspaceId,
+        identity_kind: identityKind,
+        identity_id: identityId,
+        source_module: String(params[4]),
+        canonical_key: String(params[5]),
+        record_sha256: String(params[6]),
+        record_json: parseJsonParam(params[7]),
+        updated_at: String(params[8]),
+      });
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (
+      sql.startsWith("SELECT") &&
+      sql.includes("FROM aethel_m185_workspace_a_event_ledger WHERE tenant_id = $1 AND workspace_id = $2")
+    ) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const matching = Array.from(target.workspaceEventLedger.values())
+        .filter((r) => r.tenant_id === tenantId && r.workspace_id === workspaceId)
+        .sort((a, b) => a.seq - b.seq)
+        .map((r) => structuredClone(r) as unknown as Row);
+      return { rows: matching, rowCount: matching.length };
+    }
+
+    if (sql.startsWith("INSERT INTO aethel_m185_workspace_a_event_ledger")) {
+      const tenantId = String(params[0]);
+      const workspaceId = String(params[1]);
+      const seq = Number(params[2]);
+      const key = tenantId + ":" + workspaceId + ":" + String(seq);
+      if (!target.workspaceEventLedger.has(key)) {
+        target.workspaceEventLedger.set(key, {
+          tenant_id: tenantId,
+          workspace_id: workspaceId,
+          seq,
+          prev_sha256: String(params[3]),
+          entry_sha256: String(params[4]),
+          entry_json: parseJsonParam(params[5]),
+        });
+        return { rows: [], rowCount: 1 };
+      }
+      return { rows: [], rowCount: 0 };
+    }
+
     throw new Error("Unsupported SQL query in InMemoryTransactionalSqlExecutor: " + sql);
+  }
+}
+
+export class DiskBackedTransactionalSqlExecutor implements SqlQueryExecutor {
+  readonly backendKind = "in-memory-transactional-sql" as const;
+  private readonly inner: InMemoryTransactionalSqlExecutor;
+  private readonly snapshotPath: string;
+
+  constructor(snapshotPath: string) {
+    this.snapshotPath = snapshotPath;
+    this.inner = new InMemoryTransactionalSqlExecutor();
+    this.reloadFromDisk();
+  }
+
+  getInner(): InMemoryTransactionalSqlExecutor {
+    return this.inner;
+  }
+
+  reloadFromDisk(): void {
+    if (!fs.existsSync(this.snapshotPath)) return;
+    const parsed = JSON.parse(fs.readFileSync(this.snapshotPath, "utf8")) as InMemoryTransactionalSqlSnapshot;
+    this.inner.importSnapshot(parsed);
+  }
+
+  private flushToDisk(): void {
+    fs.mkdirSync(path.dirname(this.snapshotPath), { recursive: true });
+    const tmpPath = this.snapshotPath + ".tmp." + String(process.pid);
+    fs.writeFileSync(tmpPath, JSON.stringify(this.inner.exportSnapshot()), "utf8");
+    fs.renameSync(tmpPath, this.snapshotPath);
+  }
+
+  async query<Row extends Record<string, unknown> = Record<string, unknown>>(
+    sql: string,
+    params?: readonly unknown[]
+  ): Promise<SqlQueryResult<Row>> {
+    this.reloadFromDisk();
+    const result = await this.inner.query<Row>(sql, params);
+    this.flushToDisk();
+    return result;
+  }
+
+  async transaction<T>(fn: (tx: SqlQueryExecutor) => Promise<T>): Promise<T> {
+    this.reloadFromDisk();
+    const result = await this.inner.transaction(fn);
+    this.flushToDisk();
+    return result;
   }
 }
 
