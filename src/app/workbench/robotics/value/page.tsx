@@ -8,9 +8,9 @@ export default function RoboticsValuePage() {
   const isaac = loadIsaacView();
   const measured = measureJsonl(EXAMPLE_GENERIC_JSONL, "generic", { synthetic: true });
   return (
-    <main className="p-6 max-w-4xl mx-auto">
+    <main className="p-6 max-w-4xl mx-auto" data-robotics-workbench>
       <h1 className="text-2xl font-semibold mb-2">Aethel Node · long-horizon robotics value</h1>
-      <p className="text-sm text-neutral-500 mb-6">
+      <p className="text-sm text-neutral-300 mb-6">
         One verification and optimization architecture applied to whole-body persistent autonomy. Synthetic protocol today. Real robot control remains outside the engine until a hardware adapter is added.
       </p>
 
