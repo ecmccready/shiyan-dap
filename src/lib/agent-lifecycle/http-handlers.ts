@@ -12,7 +12,6 @@
  * CloudOrchestratorInstance so lifecycle state and CPU_LIVE experience
  * snapshots stay coherent across independent instances.
  */
-import os from "node:os";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -24,9 +23,9 @@ import {
 import {
   CloudOrchestratorInstance,
   CloudPersistenceError,
-  InMemoryTransactionalSqlExecutor,
   PostgresOrchestratorCloudStore,
 } from "../cloud-persistence-neon";
+import { resolveWorkspaceASqlExecutor } from "../unified-workspace-a/persistence";
 import {
   AGENT_LIFECYCLE_CONTRACT,
   AGENT_LIFECYCLE_EVIDENCE_SCHEMA,
@@ -43,7 +42,7 @@ import {
 } from "./contract";
 import {
   AgentLifecycleController,
-  AtomicFilesystemLifecycleStore,
+  SqlLifecycleCloudStore,
   type LifecyclePersistenceStore,
   sealLifecycleEvidenceBundle,
 } from "./lifecycle-controller";
@@ -583,18 +582,19 @@ export function createAgentLifecycleRuntime(
 
 let activeLifecycleRuntime: AgentLifecycleRuntime | null = null;
 
+export function peekActiveAgentLifecycleRuntime(): AgentLifecycleRuntime | null {
+  return activeLifecycleRuntime;
+}
+
 export function getActiveAgentLifecycleRuntime(): AgentLifecycleRuntime {
   if (activeLifecycleRuntime) return activeLifecycleRuntime;
   const baseDir =
     process.env.AETHEL_LIFECYCLE_STORE_DIR?.trim() ||
-    path.join(os.tmpdir(), "aethel-m186-agent-lifecycle");
+    path.join(process.cwd(), ".aethel", "workspace-a", "lifecycle-cache");
   const signingSecret = process.env.AETHEL_AGENT_TOKEN_SECRET?.trim() || null;
-  const cloudStore = new PostgresOrchestratorCloudStore(
-    new InMemoryTransactionalSqlExecutor()
-  );
-  const lifecycleStore = new AtomicFilesystemLifecycleStore(
-    path.join(baseDir, "lifecycle-state")
-  );
+  const resolved = resolveWorkspaceASqlExecutor();
+  const cloudStore = new PostgresOrchestratorCloudStore(resolved.executor);
+  const lifecycleStore = new SqlLifecycleCloudStore(resolved.executor);
   activeLifecycleRuntime = new AgentLifecycleRuntime({
     instanceId: process.env.AETHEL_INSTANCE_ID?.trim() || "aethel-lifecycle-default",
     localCacheDir: path.join(baseDir, "orchestrator-cache"),

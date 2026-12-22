@@ -8,7 +8,6 @@
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -1025,11 +1024,15 @@ export function createAgentOrchestratorApiRuntime(
 
 let activeRuntime: AgentOrchestratorApiRuntime | null = null;
 
+export function peekActiveOrchestratorApiRuntime(): AgentOrchestratorApiRuntime | null {
+  return activeRuntime;
+}
+
 export function getActiveOrchestratorApiRuntime(): AgentOrchestratorApiRuntime {
   if (activeRuntime) return activeRuntime;
   const storeDir =
     process.env.AETHEL_ORCHESTRATOR_STORE_DIR?.trim() ||
-    path.join(os.tmpdir(), "aethel-m184-orchestrator");
+    path.join(process.cwd(), ".aethel", "workspace-a", "orchestrator-cache");
   const signingSecret = process.env.AETHEL_AGENT_TOKEN_SECRET?.trim() || null;
   activeRuntime = new AgentOrchestratorApiRuntime({
     storeDir,

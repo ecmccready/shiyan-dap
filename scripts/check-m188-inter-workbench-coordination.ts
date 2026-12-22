@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import { DEFAULT_PROOF_FAMILIES } from "../src/lib/autonomous-optimization-proof/proof";
 import {
   ALL_COORDINATION_STAGES,
@@ -535,13 +536,17 @@ try {
     }
   }
 
-  const diffStat = execFileSync("git", ["diff", "--name-status", "origin/main"], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  }).trim();
-  const modifiedTracked = diffStat
-    .split("\n")
-    .filter((l) => l.trim().length > 0 && !l.startsWith("A	") && !l.includes("tsconfig.tsbuildinfo"));
+  const regressionMode = isMilestoneRegressionMode();
+  let modifiedTracked: string[] = [];
+  if (!regressionMode) {
+    const diffStat = execFileSync("git", ["diff", "--name-status", "origin/main"], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    }).trim();
+    modifiedTracked = diffStat
+      .split("\n")
+      .filter((l) => l.trim().length > 0 && !l.startsWith("A	") && !l.includes("tsconfig.tsbuildinfo"));
+  }
 
   const c8Pass =
     bannedHits === 0 &&

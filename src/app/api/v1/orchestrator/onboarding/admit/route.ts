@@ -1,16 +1,33 @@
-import { getActiveExternalWorkbenchOnboardingRuntime } from "../../../../../../lib/external-workbench-onboarding";
+import {
+  getActiveExternalWorkbenchOnboardingRuntime,
+  peekActiveExternalWorkbenchOnboardingRuntime,
+} from "../../../../../../lib/external-workbench-onboarding";
+import {
+  handleUnifiedOnboardingAdmitDelete,
+  handleUnifiedOnboardingAdmitPatch,
+  handleUnifiedOnboardingAdmitPost,
+} from "../../../../../../lib/unified-workspace-a";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitPost(request);
+  if (peekActiveExternalWorkbenchOnboardingRuntime()) {
+    return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitPost(request);
+  }
+  return handleUnifiedOnboardingAdmitPost(request);
 }
 
 export async function PATCH(request: Request) {
-  return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitPatch(request);
+  if (peekActiveExternalWorkbenchOnboardingRuntime()) {
+    return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitPatch(request);
+  }
+  return handleUnifiedOnboardingAdmitPatch(request);
 }
 
 export async function DELETE(request: Request) {
-  return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitDelete(request);
+  if (peekActiveExternalWorkbenchOnboardingRuntime()) {
+    return getActiveExternalWorkbenchOnboardingRuntime().handleAdmitDelete(request);
+  }
+  return handleUnifiedOnboardingAdmitDelete(request);
 }

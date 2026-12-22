@@ -12,7 +12,6 @@
  *
  * Reuses M184's fail-closed HMAC-SHA256 bearer identity, RBAC and tenant isolation.
  */
-import os from "node:os";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import {
@@ -294,10 +293,15 @@ export function createExternalWorkbenchOnboardingRuntime(
 
 let activeRuntime: ExternalWorkbenchOnboardingRuntime | null = null;
 
+export function peekActiveExternalWorkbenchOnboardingRuntime(): ExternalWorkbenchOnboardingRuntime | null {
+  return activeRuntime;
+}
+
 export function getActiveExternalWorkbenchOnboardingRuntime(): ExternalWorkbenchOnboardingRuntime {
   if (activeRuntime) return activeRuntime;
   const baseDir =
-    process.env.AETHEL_ONBOARDING_STORE_DIR?.trim() || path.join(os.tmpdir(), "aethel-m189-external-workbench-onboarding");
+    process.env.AETHEL_ONBOARDING_STORE_DIR?.trim() ||
+    path.join(process.cwd(), ".aethel", "workspace-a", "tenant-alpha", "onboarding");
   activeRuntime = new ExternalWorkbenchOnboardingRuntime({
     storePath: path.join(baseDir, "onboarding-store.json"),
     signingSecret: process.env.AETHEL_AGENT_TOKEN_SECRET?.trim() || null,
