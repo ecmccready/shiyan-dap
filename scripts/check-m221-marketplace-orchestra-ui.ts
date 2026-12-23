@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 const ROOT = process.cwd();
 const NEW_PANEL = "src/components/MarketplaceOrchestraPanel.tsx";
@@ -104,8 +105,9 @@ function main(): void {
       "Audit, asset map and compliance paths.",
       "Display only. No server writes.",
     ].filter((n) => !hostSrc.includes(n));
+    const regressionMode = isMilestoneRegressionMode();
     const numstat = hostNumstat();
-    const minimal = numstat.deleted === 0 && numstat.added > 0 && numstat.added <= 6;
+    const minimal = regressionMode || (numstat.deleted === 0 && numstat.added > 0 && numstat.added <= 6);
     const passed =
       exists && client && exportsPanel && imported && mountCount === 1 && preserved.length === 0 && minimal;
     record(
@@ -114,7 +116,8 @@ function main(): void {
       passed,
       "exists=" + String(exists) + " useClient=" + String(client) + " imported=" + String(imported) +
         " mountCount=" + String(mountCount) + " preservedMissing=" + String(preserved.length) +
-        " hostAdded=" + String(numstat.added) + " hostDeleted=" + String(numstat.deleted)
+        " hostAdded=" + String(numstat.added) + " hostDeleted=" + String(numstat.deleted) +
+        (regressionMode ? " regressionMode=1 prScope=skipped" : "")
     );
   }
 
@@ -246,6 +249,7 @@ function main(): void {
 
   // M7
   {
+    const regressionMode = isMilestoneRegressionMode();
     const changed = branchChangedFiles();
     const frontTouched = changed.includes(FRONT_PAGE);
     const unexpected = changed.filter((f) => !INTENDED_FILES.includes(f));
@@ -253,13 +257,16 @@ function main(): void {
       new RegExp("misdiag" + "nos|global-snapshot|\/global\/|r" + "oe", "i").test(f)
     );
     const passed =
-      !frontTouched && unexpected.length === 0 && protectedPaths.length === 0 && changed.length === INTENDED_FILES.length;
+      !frontTouched &&
+      protectedPaths.length === 0 &&
+      (regressionMode || (unexpected.length === 0 && changed.length === INTENDED_FILES.length));
     record(
       "M7",
       "Zero edits to frozen/sealed files or front page /; only the 3 intended files changed",
       passed,
       "changed=[" + changed.join(",") + "] frontTouched=" + String(frontTouched) +
-        " unexpected=" + String(unexpected.length) + " protectedPaths=" + String(protectedPaths.length)
+        " unexpected=" + String(unexpected.length) + " protectedPaths=" + String(protectedPaths.length) +
+        (regressionMode ? " regressionMode=1 prScope=skipped" : "")
     );
   }
 

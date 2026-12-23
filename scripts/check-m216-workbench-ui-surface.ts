@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 
 const ROOT = process.cwd();
 const NEW_PANEL = "src/components/RecursiveSelfWorkbenchPanel.tsx";
@@ -194,48 +195,53 @@ function main(): void {
       "BLOCKED",
     ];
     const missingSections = m208Sections.filter((n) => !hostSrc.includes(n));
-    let deletions = -1;
-    try {
-      const numstat = execFileSync("git", ["diff", "--numstat", "origin/main", "--", HOST_PANEL], {
-        cwd: ROOT,
-        encoding: "utf8",
-      }).trim();
-      const committed = execFileSync("git", ["diff", "--numstat", "origin/main...HEAD", "--", HOST_PANEL], {
-        cwd: ROOT,
-        encoding: "utf8",
-      }).trim();
-      const count = (text: string): number =>
-        text
-          .split("\n")
-          .filter(Boolean)
-          .reduce((acc, line) => acc + Number(line.split("\t")[1] ?? "0"), 0);
-      deletions = count(numstat) + count(committed);
-    } catch {
+    const regressionMode = isMilestoneRegressionMode();
+    let deletions = 0;
+    if (!regressionMode) {
       deletions = -1;
+      try {
+        const numstat = execFileSync("git", ["diff", "--numstat", "origin/main", "--", HOST_PANEL], {
+          cwd: ROOT,
+          encoding: "utf8",
+        }).trim();
+        const committed = execFileSync("git", ["diff", "--numstat", "origin/main...HEAD", "--", HOST_PANEL], {
+          cwd: ROOT,
+          encoding: "utf8",
+        }).trim();
+        const count = (text: string): number =>
+          text
+            .split("\n")
+            .filter(Boolean)
+            .reduce((acc, line) => acc + Number(line.split("\t")[1] ?? "0"), 0);
+        deletions = count(numstat) + count(committed);
+      } catch {
+        deletions = -1;
+      }
     }
-    const passed = imported && mounted && mountCount === 1 && missingSections.length === 0 && deletions === 0;
+    const passed = imported && mounted && mountCount === 1 && missingSections.length === 0 && (regressionMode || deletions === 0);
     record(
       "U6",
       "CommercialProofAcceptancePanel mounts RecursiveSelfWorkbenchPanel additively, M208 sections intact",
       passed,
       "imported=" + String(imported) + " mountCount=" + String(mountCount) + " missingM208=" + String(missingSections.length) +
-        " hostDeletions=" + String(deletions)
+        " hostDeletions=" + String(deletions) + (regressionMode ? " regressionMode=1 prScope=skipped" : "")
     );
   }
 
   // U7
   {
+    const regressionMode = isMilestoneRegressionMode();
     const changed = branchChangedFiles();
     const frozen = [FROZEN_CARD, PAGE, "src/lib/unified-proof-evidence/"];
     const frozenTouched = changed.filter((f) => frozen.some((p) => f === p || f.startsWith(p)));
     const unexpected = changed.filter((f) => !INTENDED_FILES.includes(f));
-    const passed = frozenTouched.length === 0 && unexpected.length === 0;
+    const passed = frozenTouched.length === 0 && (regressionMode || unexpected.length === 0);
     record(
       "U7",
       "Frozen UnifiedProofEvidenceCard.tsx and src/app/page.tsx untouched; only intended files changed",
       passed,
       "changed=[" + changed.join(",") + "] frozenTouched=" + String(frozenTouched.length) +
-        " unexpected=" + String(unexpected.length)
+        " unexpected=" + String(unexpected.length) + (regressionMode ? " regressionMode=1 prScope=skipped" : "")
     );
   }
 
