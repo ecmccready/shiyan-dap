@@ -144,6 +144,14 @@ export const PREDICTIVE_TOPOLOGY_VALUE_MANIFEST = Object.freeze({
     "topologySelectionOverheadMs",
     "coordinationOverheadMs",
   ],
+  predictiveSelectionPolicy: {
+    requireBitExactParity: true,
+    requireMedianNetImprovementRatioAbove: 1.0,
+    requireSelectedOutcomesPerSecIncrease: true,
+    requireMedianFullCostReduction: true,
+    requireTotalFullCostReduction: true,
+    otherwise: "BASELINE_RETAINED_FAIL_CLOSED",
+  },
   theoreticalTopologyAnnexPolicy: {
     optionalDefault: false,
     substrate: "SIMULATION_ONLY",

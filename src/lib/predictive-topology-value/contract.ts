@@ -7,7 +7,8 @@
  * calibrated from M202 durable SQL priors and M172 bit-exact oracle outcomes)
  * to measurable customer value (Verified useful outcomes / Total compute cost)
  * with 100% 6-component full-cost accounting and honest fail-closed baseline
- * retention whenever full-cost amortization is not met.
+ * retention whenever full-cost amortization is not met, including when a
+ * median ratio above 1.0 would still raise measured customer workload cost.
  *
  * Optional multiscale Virtual Silicon topology annex (CELL -> CLUSTER -> GLOBAL)
  * is strictly SIMULATION_ONLY, evidenceOnly: true, MATHEMATICAL_MODEL_NOT_PHYSICAL_CLAIM,
@@ -189,6 +190,11 @@ export interface FamilyTopologyValueResult {
   readonly predictionCalibrationError: number;
   readonly predictionSource: TopologyPredictionSource;
   readonly medianFullCostMs: number;
+  readonly baselineMedianFullCostMs: number;
+  readonly selectedMedianFullCostMs: number;
+  readonly baselineTotalFullCostMs: number;
+  readonly selectedTotalFullCostMs: number;
+  readonly customerCostReductionMs: number;
   readonly selectedTopology: CpuLiveTopologyId;
   readonly verdict: FamilyTopologyValueVerdict;
   readonly netRegretProtected: boolean;

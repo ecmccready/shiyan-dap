@@ -36,6 +36,16 @@ Each run returns a sealed receipt that customers and reviewers can audit on the 
 
 **Cross-family generalization (M175).** A SHA-256-sealed transfer model, trained only on disjoint training families and frozen before evaluation, transfers strategy selections zero-shot to unseen held-out families and shapes. Every held-out execution is checked bit-for-bit against independent, textbook brute-force reference oracles, and real host CPU timing is measured and reported separately from the deterministic, reproducible certification payload.
 
+**P0 unified Workspace A.** M188 coordination, M189 external Workbench onboarding, and M190 acquisition intelligence share one canonical identity model and the M185 persistence adapter, so later commercial proofs read the same tenant, workbench, and receipt identities.
+
+**Durable learning and serverless control state (M202–M204).** Verified feedback and decisions persist in a hash-chained M202 ledger. M203 predictive control and M204 serverless-durable control state carry that learning across independent requests and cold starts, with fail-closed tamper detection.
+
+**Full-cost net benchmarking (M203, M205, M206).** Candidate cost includes generation, execution, independent oracle verification, durable-store I/O, selection/control overhead, and coordination. A candidate is kept only when the fully charged result beats the baseline; otherwise the baseline is retained.
+
+**Multi-family repeatable proof (M209).** The same paired `CPU_LIVE` proof now runs across repeatable families (`int-sort`, `int-matmul`, `int-gram`, with `modp-convolution` and `modp-poly-square` also supported), with a 7-point pilot-conversion readiness gate and honest per-family retention.
+
+**Predictive topology selection and verified customer value (M210).** Workspace A scores `LINEAR_BASELINE_TOPOLOGY` against `MIRROR_PREDICTIVE_LOCALITY_TOPOLOGY` before execution, then selects the predictive topology only when bit-exact parity holds **and** the fully charged customer result improves median ratio, median outcomes per second, median full cost, and total full cost. Otherwise the baseline is retained and customer cost is unchanged.
+
 ### 2. Virtual Silicon Foundry
 
 Anyone can declare a workload and let it define the architecture that should run it.
@@ -69,8 +79,36 @@ The stack is designed so that each milestone builds directly on the sealed resul
 | **Synthesize, compete, and reuse** | Workloads become competing virtual chips; champions evolve recursively; verified designs are published, forked, and licensed | M176 |
 | **Reshape geometry and scale persistence** | Dynamic warp-metric geometry adapts topology to workload phase; injectable Postgres adapters carry sealed execution receipts and the design network registry | M178 |
 | **Learn across scales** | Five-scale multiscale geometry and a learned metric controller extend dynamic geometry, with physical-board calibration explicitly gated | M179 |
+| **Unify Workspace A** | Coordination, onboarding, and acquisition intelligence share one identity and persistence model | P0 |
+| **Commercialize the proof path** | Progression stages, a live commercial proof dossier, and Proof & Acceptance UI keep customer evidence auditable | M191, M195, M208 |
+| **Learn durably and charge full cost** | Durable feedback, serverless control state, 8-axis recursive control, and full-cost net benchmarking keep later runs honest | M202–M206 |
+| **Prove across families, then select topology** | Multi-family repeatable proof, then predictive topology selection that reduces customer workload cost only when the fully charged result wins | M209, M210 |
 
 **Retention is proof-bounded.** Experience is retained and reused only when it has been verified and committed. Tampered receipts, snapshots, checkpoints, or registry rows are rejected, and a virtual research result can never enter the live customer ledger.
+
+## Verified M210 demonstration: predictive selection consistency reduces customer workload cost
+
+The M210 gate (`npx tsx scripts/check-m210-predictive-topology-value.ts`) was run repeatedly on real host `CPU_LIVE` across the default repeatable portfolio. Each candidate charge includes all six cost components: workload generation, execution, independent oracle verification, durable-store I/O, topology-selection overhead, and coordination. Five consecutive gate runs all passed `T1–T9`.
+
+**T2 cold-start portfolio, five consecutive gate runs.** `int-sort` selected `MIRROR_PREDICTIVE_LOCALITY_TOPOLOGY` on every run. `int-matmul` and `int-gram` retained `LINEAR_BASELINE_TOPOLOGY` on every T2 run, so selected customer cost stayed equal to baseline cost.
+
+| Gate run | Family | Verdict | Median ratio | Baseline total cost | Selected total cost | Cost reduction | Baseline → selected |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | `int-sort` | `TOPOLOGY_VALUE_VERIFIED` | 7.066x | 60.295 ms | 9.245 ms | 51.050 ms | 298.3 → 2107.5 out/s |
+| 2 | `int-sort` | `TOPOLOGY_VALUE_VERIFIED` | 7.109x | 60.340 ms | 7.664 ms | 52.676 ms | 299.8 → 2131.4 out/s |
+| 3 | `int-sort` | `TOPOLOGY_VALUE_VERIFIED` | 9.629x | 64.771 ms | 7.547 ms | 57.224 ms | 328.0 → 2136.8 out/s |
+| 4 | `int-sort` | `TOPOLOGY_VALUE_VERIFIED` | 6.792x | 61.275 ms | 7.961 ms | 53.314 ms | 294.3 → 2006.7 out/s |
+| 5 | `int-sort` | `TOPOLOGY_VALUE_VERIFIED` | 8.829x | 56.735 ms | 6.910 ms | 49.825 ms | 333.0 → 2528.4 out/s |
+| 1 | `int-matmul` | `BASELINE_RETAINED_FAIL_CLOSED` | 0.829x | 4.209 ms | 4.209 ms | 0.000 ms | 2844.9 → 2844.9 out/s |
+| 1 | `int-gram` | `BASELINE_RETAINED_FAIL_CLOSED` | 0.705x | 2.666 ms | 2.666 ms | 0.000 ms | 4926.1 → 4926.1 out/s |
+
+**T9 cross-run consistency, three independent portfolios inside each gate run.** `int-sort` was consistently predictive-selected in all five gate runs (15 independent portfolios). Across those T9 portfolios, selected `int-sort` total cost stayed between 3.842 ms and 6.791 ms against baseline totals between 50.835 ms and 89.899 ms, with measured reductions from 46.209 ms to 83.108 ms. `int-matmul` was consistently baseline-retained in gate runs 1, 2, 4, and 5. `int-gram` was mixed in runs 1–3 and consistently retained in runs 4–5. Whenever a near-boundary family was retained, selected cost equalled baseline cost. Whenever it was verified, selected cost was lower after full overhead: for example gate run 3 `int-gram` r1 moved 1.801 ms → 1.633 ms (0.168 ms reduction) and `int-matmul` r1 moved 3.113 ms → 3.022 ms (0.091 ms reduction). Gate run 5 `int-gram` r2 recorded a 1.020x median ratio and still retained baseline, because the fully charged customer-cost gate did not clear.
+
+**Calibration.** After the first durable epoch, prediction source became `M202_CALIBRATED_MIRROR_SELF`. In gate run 1, `int-sort` moved from a cold prediction of 4.520x to a calibrated prediction of 11.888x against a durable prior of 13.729x, and the selected topology stayed predictive. For `int-matmul` and `int-gram`, calibrated predictions moved toward the durable prior (1.249x → 1.003x and 1.222x → 1.010x) while fail-closed selection retained baseline when the realized full-cost result did not win.
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+M209 was likewise re-run across consecutive independent gate executions. Representative P2 results: `int-sort` `NET_IMPROVEMENT_VERIFIED` at 8.540x, 9.549x, and 9.242x median, with `int-matmul` and `int-gram` retained fail-closed on those same runs.
 
 ## Commercial-grade prognosis
 
@@ -81,7 +119,9 @@ We would rather state plainly where the platform stands than overstate it.
 - **Live CPU workload optimization** through Workspace A and Workbench B under `aethel.execution/1`, measured in Verified useful outcomes / Total compute cost.
 - **Fail-closed tenant isolation:** tenant API keys are stored only as SHA-256 hashes, missing or invalid configuration is refused, and each tenant's data is kept in its own partition.
 - **Sealed receipts and persistence** with tamper detection, cold-restart recovery, and strictly separated live and research ledgers.
-- **Unified Proof & Acceptance evidence** on `/workbench/proof` and `/workbench/acceptance`, linking the sealed chain from M172 through M177.
+- **Unified Proof & Acceptance evidence** on `/workbench/proof` and `/workbench/acceptance`, with the commercial proof and acceptance panel on the Compute / Silicon front door (M208).
+- **Durable learning and full-cost net benchmarking** through M202–M206, including serverless control state and fail-closed baseline retention.
+- **Multi-family repeatable proof and predictive topology selection** (M209, M210), with customer cost reduced only when the fully charged predictive result wins.
 - **Virtual Silicon Foundry simulation:** workload-defined synthesis, head-to-head arenas, dynamic and multiscale computational geometry, and learned metric control — all as simulation evidence.
 - **Reusable Design Network:** publication, cryptographic fork lineage, and licensing metadata for verified virtual designs.
 - **Postgres production adapters** for sealed execution receipts and the design network registry (M178), verified by the M178 check.
@@ -95,13 +135,13 @@ We would rather state plainly where the platform stands than overstate it.
 | GPU/TPU substrates | `NOT_AVAILABLE` | Substrate integration beyond CPU |
 | Acquisition gate | `LOCKED (0 of 5)` | Meeting the declared acquisition criteria |
 
-**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, and design reuse — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
+**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, design reuse, durable learning, multi-family proof, and predictive topology selection — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
 
 ## The opportunity for others to assimilate
 
 - **Enterprises and compute buyers.** Bring a live CPU workload, run it through verified execution, check outcomes against independent oracles, audit sealed receipts on Proof & Acceptance, and decide on verified economics rather than vendor claims.
 - **Independent chip and architecture designers / IP creators.** Design workload-defined virtual chip architectures, benchmark them head-to-head, have them independently certified, then publish, fork, and license them through the Reusable Design Network — without waiting for a physical board or a foundry tape-out.
-- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M179.
+- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M210.
 - **Strategic vertical partners.** Build on Compute / Silicon first, then extend the same verified Aethel Node engine into adjacent verticals as they are developed.
 
 ### Expansion trajectory: one Aethel Node, cleanly separated verticals
@@ -125,8 +165,18 @@ Every milestone below is backed by a committed, locally runnable check:
 | M177 | Unified Proof & Acceptance evidence v2 | `npx tsx scripts/check-m177-unified-proof-evidence-v2.ts` |
 | M178 | Dynamic computational geometry and Postgres adapters | `npx tsx scripts/check-m178-warp-geometry.ts` |
 | M179 | Multiscale geometry and learned metric controller | `npx tsx scripts/check-m179-multiscale-geometry.ts` |
+| P0 | Unified Workspace A | `npx tsx scripts/check-p0-unified-workspace-a.ts` |
+| M191 | Commercial progression | `npx tsx scripts/check-m191-commercial-progression.ts` |
+| M195 | Commercial proof dossier | `npx tsx scripts/check-m195-commercial-proof-dossier.ts` |
+| M202 | Durable feedback decisions | `npx tsx scripts/check-m202-durable-feedback-decisions.ts` |
+| M204 | Serverless durable control state | `npx tsx scripts/check-m204-serverless-durable-control-state.ts` |
+| M205 | Workspace A 8-axis recursive control | `npx tsx scripts/check-m205-workspace-a-8axis-recursive-control.ts` |
+| M206 | Horizontal telemetry governance and full-cost net proof | `npx tsx scripts/check-m206-horizontal-telemetry-governance.ts` |
+| M208 | Commercial proof and acceptance UI | `npx tsx scripts/check-m208-commercial-proof-acceptance-ui.ts` |
+| M209 | Multi-family repeatable proof | `npx tsx scripts/check-m209-multi-family-repeatable-proof.ts` |
+| M210 | Predictive topology selection and verified customer value | `npx tsx scripts/check-m210-predictive-topology-value.ts` |
 
-Milestone details live in [`docs/`](docs/).
+Milestone details live in [`docs/`](docs/). GitHub Actions `validate` now runs the functional M181–M210 and P0 gates on every pull request.
 
 ## Run locally
 
