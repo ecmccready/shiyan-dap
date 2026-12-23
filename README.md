@@ -2,7 +2,7 @@
 
 **Bring your workload. Design your chip. Prove your architecture. Improve it recursively. Share or commercialize what you create.**
 
-**Compute / Silicon** is Shiyan's first commercial product and front door. It is built around one problem — the compute cost problem — and one measure: **Verified useful outcomes / Total compute cost**.
+**Compute / Silicon** is Shiyan's first commercial vertical and customer front door. The customer brings a workload and an outcome requirement; Shiyan's agent-led workflow coordinates characterization, topology selection, verified execution, full-cost measurement, and evidence delivery. The customer-facing bottleneck is reduced by moving the operational work into the agent system, while acceptance remains grounded in independently verified results. The governing measure is **Verified useful outcomes / Total compute cost**.
 
 Behind it is **Aethel Node**, our proprietary, recursively improving engine for execution, verification, and computational-geometry optimization. One engine, compounding across every vertical we enter.
 
@@ -144,11 +144,13 @@ We would rather state plainly where the platform stands than overstate it.
 - **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M210.
 - **Strategic vertical partners.** Build on Compute / Silicon first, then extend the same verified Aethel Node engine into adjacent verticals as they are developed.
 
-### Expansion trajectory: one Aethel Node, cleanly separated verticals
+### Expansion trajectory: one Aethel Node, three coordinated domains
 
-**Compute / Silicon** (front door and multi-domain generalizer) → **Physical AI / Robotics** → **Telematics / Governance**
+- **Compute / Silicon — first commercial vertical:** workload optimization, predictive topology selection, virtual silicon design, and reusable architecture assets.
+- **Physical AI / Robotics — adjacent industry vertical:** a future application domain for workload-aware compute and verified autonomous execution; this is an expansion direction, not a claim of an already deployed robotics product.
+- **Telemetry / Governance — horizontal capability:** cross-vertical observability, full-cost accounting, verification evidence, policy controls, and auditable operational governance.
 
-Each vertical stays cleanly separated in its own area, while every vertical compounds the same underlying Aethel Node.
+The three domains are not three disconnected products. Compute / Silicon is the commercial entry point; Physical AI / Robotics is an adjacent vertical; Telemetry / Governance is the horizontal evidence and control layer. Each remains bounded by its own workload, tenant, and acceptance criteria while sharing the underlying Aethel Node engine.
 
 ## Reproducible verification
 
