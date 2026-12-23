@@ -116,9 +116,9 @@ function evaluateCandidate(
   const nodes = topology;
   const graph = TOPOLOGY[nodes];
   const scaleFactor = scale === "CELL" ? 1 : scale === "CLUSTER" ? 4 : 16;
-  const compute = (1 + state.arithmeticIntensity * 0.4) * (1 - 0.68 * state.parallelism * (1 - 1 / scaleFactor));
-  const memory = state.workingSetPressure * (1.15 - 0.7 * state.memoryLocality) * (1 + 0.12 * Math.log2(nodes));
-  const communication = state.communicationIntensity * graph.diameter * 0.09
+  const compute = (1 + state.arithmeticIntensity * 0.4) * (1 + state.precisionPressure * 0.18) * (1 - 0.68 * state.parallelism * (1 - 1 / scaleFactor)) / (1 + state.batching * 0.22);
+  const memory = state.workingSetPressure * (1.15 - 0.7 * state.memoryLocality) * (1 + 0.12 * Math.log2(nodes)) * (1 + state.precisionPressure * 0.08) * (1 - state.sparsity * 0.12);
+  const communication = state.communicationIntensity * graph.diameter * 0.09 / (1 + state.batching * 0.12)
     + state.dependencyDensity * graph.links / Math.max(1, nodes * nodes) * 0.8;
   const synchronization = (nodes <= 1 ? 0 : Math.log2(nodes) * 0.035)
     + state.faultTolerance * (nodes > 1 ? 0.025 * graph.degree : 0);
