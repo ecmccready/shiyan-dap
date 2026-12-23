@@ -24,9 +24,7 @@ export type StateAxis = typeof STATE_AXES[number];
 export type ChipScale = "CELL" | "CLUSTER" | "GLOBAL";
 export type TetrahedralTopology = 1 | 2 | 4 | 8;
 
-export interface WorkloadState {
-  readonly [K in StateAxis]: number;
-}
+export type WorkloadState = Readonly<Record<StateAxis, number>>;
 
 export interface CostWeights {
   readonly compute: number;
