@@ -44,7 +44,7 @@ jobs:
       # external organizations, live procurement, or production credentials.
       # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
       # allowlists (those require origin/main and would reject unrelated later
-      # diffs) while still enforcing every functional M181–M210 and P0 gate.
+      # diffs) while still enforcing every functional M181–M212 and P0 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 
@@ -137,6 +137,12 @@ jobs:
 
       - name: Verify M210 predictive topology value
         run: npx tsx scripts/check-m210-predictive-topology-value.ts
+
+      - name: Verify M211 verified experience reuse
+        run: npx tsx scripts/check-m211-verified-experience-reuse.ts
+
+      - name: Verify M212 compute foundry design flywheel
+        run: npx tsx scripts/check-m212-compute-foundry-design-flywheel.ts
 
       - name: Production build
         run: npm run build

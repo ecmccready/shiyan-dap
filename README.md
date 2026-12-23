@@ -46,6 +46,8 @@ Each run returns a sealed receipt that customers and reviewers can audit on the 
 
 **Predictive topology selection and verified customer value (M210).** Workspace A scores `LINEAR_BASELINE_TOPOLOGY` against `MIRROR_PREDICTIVE_LOCALITY_TOPOLOGY` before execution, then selects the predictive topology only when bit-exact parity holds **and** the fully charged customer result improves median ratio, median outcomes per second, median full cost, and total full cost. Otherwise the baseline is retained and customer cost is unchanged.
 
+**Verified experience reuse and cross-tenant anonymized prior compounding (M211).** Only M172 bit-exact, full-cost-verified runs may enter a durable anonymized pool. A brand-new tenant can warm-start from those structural priors on real host `CPU_LIVE`, while a zero-leakage guard and cross-tenant 403 checks keep tenant identity, secrets, and tokens out of the shared pool. Unverified or parity-failed experience is rejected fail-closed.
+
 ### 2. Virtual Silicon Foundry
 
 Anyone can declare a workload and let it define the architecture that should run it.
@@ -65,6 +67,8 @@ Verified virtual chip architectures become cryptographically addressed, forkable
 
 **How the three reinforce each other:** the Compute Optimization Platform generates verified execution experience; the Virtual Silicon Foundry turns workloads into architectures that compete and improve; the Reusable Design Network preserves the best verified designs so others can fork, license, and improve them again.
 
+**Closed-loop compute-to-foundry-to-design-network flywheel (M212).** One cryptographically traceable Compute / Silicon pipeline now joins those three capabilities: Pillar 1 runs real host `CPU_LIVE` predictive topology selection with 6-component full-cost accounting; Pillar 2 feeds that verified anchor into a `SIMULATION_ONLY` multiscale foundry arena (`CELL → CLUSTER → GLOBAL`); Pillar 3 publishes a licensed design asset whose fork lineage persists across cold restart. Foundry and design-network results stay evidence-only and are never mixed into live customer metrics.
+
 ## Systemic architecture: one continuous advance, no disconnection
 
 The stack is designed so that each milestone builds directly on the sealed results of the last, without reopening or disconnecting from it.
@@ -83,6 +87,8 @@ The stack is designed so that each milestone builds directly on the sealed resul
 | **Commercialize the proof path** | Progression stages, a live commercial proof dossier, and Proof & Acceptance UI keep customer evidence auditable | M191, M195, M208 |
 | **Learn durably and charge full cost** | Durable feedback, serverless control state, 8-axis recursive control, and full-cost net benchmarking keep later runs honest | M202–M206 |
 | **Prove across families, then select topology** | Multi-family repeatable proof, then predictive topology selection that reduces customer workload cost only when the fully charged result wins | M209, M210 |
+| **Reuse verified experience** | Anonymized, parity-verified priors compound into a new tenant's warm start without leaking tenant identity | M211 |
+| **Close the three-capability loop** | Live CPU proof, simulated foundry competition, and licensed design publication travel as one hash-chained flywheel | M212 |
 
 **Retention is proof-bounded.** Experience is retained and reused only when it has been verified and committed. Tampered receipts, snapshots, checkpoints, or registry rows are rejected, and a virtual research result can never enter the live customer ledger.
 
@@ -110,6 +116,36 @@ These figures are controlled internal `CPU_LIVE` measurements from this reposito
 
 M209 was likewise re-run across consecutive independent gate executions. Representative P2 results: `int-sort` `NET_IMPROVEMENT_VERIFIED` at 8.540x, 9.549x, and 9.242x median, with `int-matmul` and `int-gram` retained fail-closed on those same runs.
 
+## Verified M211 demonstration: anonymized priors warm-start a new tenant without leakage
+
+The M211 gate (`npx tsx scripts/check-m211-verified-experience-reuse.ts`) was run five consecutive times on current `main`. Every run passed `X1–X8`. Tenant A extracted 3 anonymized fingerprints with 100% M172 parity and 6-component full cost. The zero-leakage guard inspected 22 tokens and found 0 leaks. Cross-tenant access stayed 403. Cold restart preserved pool and tenant digests (`poolEpoch 2→3`, Tenant B epoch `1→2`).
+
+**X4 Tenant B cold-start vs anonymized-pool warm-start, five consecutive gate runs.** Warm-start mean calibration error stayed below cold-start mean error on every run. `int-sort` was `TOPOLOGY_VALUE_VERIFIED` on every run. `int-matmul` and `int-gram` retained `LINEAR_BASELINE_TOPOLOGY` fail-closed on every run.
+
+| Gate run | Cold mean error | Warm mean error | Error reduction | `int-sort` | `int-matmul` | `int-gram` |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 1 | 3.517674 | 0.24247 | 3.275204 | 11.433211x `TOPOLOGY_VALUE_VERIFIED` | 0.914591x `BASELINE_RETAINED_FAIL_CLOSED` | 0.965599x `BASELINE_RETAINED_FAIL_CLOSED` |
+| 2 | 3.566171 | 0.736722 | 2.829449 | 11.657969x `TOPOLOGY_VALUE_VERIFIED` | 0.973742x `BASELINE_RETAINED_FAIL_CLOSED` | 0.985714x `BASELINE_RETAINED_FAIL_CLOSED` |
+| 3 | 4.041404 | 1.17102 | 2.870384 | 13.055639x `TOPOLOGY_VALUE_VERIFIED` | 0.93837x `BASELINE_RETAINED_FAIL_CLOSED` | 0.993056x `BASELINE_RETAINED_FAIL_CLOSED` |
+| 4 | 4.022964 | 1.39726 | 2.625704 | 13.01127x `TOPOLOGY_VALUE_VERIFIED` | 0.965368x `BASELINE_RETAINED_FAIL_CLOSED` | 0.977011x `BASELINE_RETAINED_FAIL_CLOSED` |
+| 5 | 3.629013 | 0.083567 | 3.545446 | 11.824259x `TOPOLOGY_VALUE_VERIFIED` | 0.963043x `BASELINE_RETAINED_FAIL_CLOSED` | 0.974178x `BASELINE_RETAINED_FAIL_CLOSED` |
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M212 demonstration: live CPU proof, simulated foundry, and licensed design reuse in one flywheel
+
+The M212 gate (`npx tsx scripts/check-m212-compute-foundry-design-flywheel.ts`) was run five consecutive times on current `main`. Every run passed `F1–F8`. Pillar 1's best verified `CPU_LIVE` family was `int-sort` on every run. Pillar 2's foundry winner was `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` with arena score `0.635244` on every run. Pillar 3 published a root design and, after cold restart, forked it at `forkDepth=1`. Tenant B isolation stayed 403. Foundry and design-network evidence remained `SIMULATION_ONLY`.
+
+| Gate run | Pillar 1 best family | Best median net ratio | Foundry winner | Arena score | Root design | Fork child |
+| --- | --- | ---: | --- | ---: | --- | --- |
+| 1 | `int-sort` | 8.86182x | `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` | 0.635244 | `ee4bfc41c7c2` | `6d9d4f9c73a3` |
+| 2 | `int-sort` | 9.565264x | `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` | 0.635244 | `7005d93a8b22` | `5a25056a6c01` |
+| 3 | `int-sort` | 9.221358x | `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` | 0.635244 | `414c963b5f11` | `44ad4a89ad4d` |
+| 4 | `int-sort` | 9.533189x | `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` | 0.635244 | `bc2ae8cbc990` | `37abb9ca5c71` |
+| 5 | `int-sort` | 9.211058x | `MULTISCALE_LOCALITY_FABRIC_VIRTUAL` | 0.635244 | `fc7fa789c3bd` | `45097ba522cc` |
+
+These figures are controlled internal measurements from this repository's verification gates. Pillar 1 is live `CPU_LIVE` evidence. Pillar 2 and Pillar 3 foundry/design figures are simulation evidence, not physical-hardware measurements, and they are not a guarantee of customer savings.
+
 ## Commercial-grade prognosis
 
 We would rather state plainly where the platform stands than overstate it.
@@ -122,6 +158,8 @@ We would rather state plainly where the platform stands than overstate it.
 - **Unified Proof & Acceptance evidence** on `/workbench/proof` and `/workbench/acceptance`, with the commercial proof and acceptance panel on the Compute / Silicon front door (M208).
 - **Durable learning and full-cost net benchmarking** through M202–M206, including serverless control state and fail-closed baseline retention.
 - **Multi-family repeatable proof and predictive topology selection** (M209, M210), with customer cost reduced only when the fully charged predictive result wins.
+- **Verified experience reuse** (M211), with anonymized priors compounding into a new tenant warm start and fail-closed rejection of unverified experience.
+- **Closed-loop compute-to-foundry-to-design-network flywheel** (M212), joining live CPU proof, simulated foundry competition, and licensed design publication in one hash-chained record.
 - **Virtual Silicon Foundry simulation:** workload-defined synthesis, head-to-head arenas, dynamic and multiscale computational geometry, and learned metric control — all as simulation evidence.
 - **Reusable Design Network:** publication, cryptographic fork lineage, and licensing metadata for verified virtual designs.
 - **Postgres production adapters** for sealed execution receipts and the design network registry (M178), verified by the M178 check.
@@ -135,18 +173,18 @@ We would rather state plainly where the platform stands than overstate it.
 | GPU/TPU substrates | `NOT_AVAILABLE` | Substrate integration beyond CPU |
 | Acquisition gate | `LOCKED (0 of 5)` | Meeting the declared acquisition criteria |
 
-**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, design reuse, durable learning, multi-family proof, and predictive topology selection — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
+**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, design reuse, durable learning, multi-family proof, predictive topology selection, verified experience reuse, and the closed-loop design flywheel — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
 
 ## The opportunity for others to assimilate
 
 - **Enterprises and compute buyers.** Bring a live CPU workload, run it through verified execution, check outcomes against independent oracles, audit sealed receipts on Proof & Acceptance, and decide on verified economics rather than vendor claims.
 - **Independent chip and architecture designers / IP creators.** Design workload-defined virtual chip architectures, benchmark them head-to-head, have them independently certified, then publish, fork, and license them through the Reusable Design Network — without waiting for a physical board or a foundry tape-out.
-- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M210.
+- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M212.
 - **Strategic vertical partners.** Build on Compute / Silicon first, then extend the same verified Aethel Node engine into adjacent verticals as they are developed.
 
 ### Expansion trajectory: one Aethel Node, three coordinated domains
 
-- **Compute / Silicon — first commercial vertical:** workload optimization, predictive topology selection, virtual silicon design, and reusable architecture assets.
+- **Compute / Silicon — first commercial vertical:** workload optimization, predictive topology selection, verified experience reuse, virtual silicon design, reusable architecture assets, and the closed-loop design flywheel.
 - **Physical AI / Robotics — adjacent industry vertical:** a future application domain for workload-aware compute and verified autonomous execution; this is an expansion direction, not a claim of an already deployed robotics product.
 - **Telemetry / Governance — horizontal capability:** cross-vertical observability, full-cost accounting, verification evidence, policy controls, and auditable operational governance.
 
@@ -177,8 +215,10 @@ Every milestone below is backed by a committed, locally runnable check:
 | M208 | Commercial proof and acceptance UI | `npx tsx scripts/check-m208-commercial-proof-acceptance-ui.ts` |
 | M209 | Multi-family repeatable proof | `npx tsx scripts/check-m209-multi-family-repeatable-proof.ts` |
 | M210 | Predictive topology selection and verified customer value | `npx tsx scripts/check-m210-predictive-topology-value.ts` |
+| M211 | Verified experience reuse and cross-tenant anonymized prior compounding | `npx tsx scripts/check-m211-verified-experience-reuse.ts` |
+| M212 | Closed-loop compute-to-foundry-to-design-network flywheel | `npx tsx scripts/check-m212-compute-foundry-design-flywheel.ts` |
 
-Milestone details live in [`docs/`](docs/). GitHub Actions `validate` now runs the functional M181–M210 and P0 gates on every pull request.
+Milestone details live in [`docs/`](docs/). GitHub Actions `validate` now runs the functional M181–M212 and P0 gates on every pull request.
 
 ## Run locally
 
