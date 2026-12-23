@@ -5,6 +5,7 @@ import { evaluateAcquisitionGate } from "@/lib/trajectory/acquisition-gate";
 import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { CustomerWorkloadRunner } from "@/components/customer-execution/CustomerWorkloadRunner";
+import WorkbenchEmergentCockpitPanel from "@/components/WorkbenchEmergentCockpitPanel";
 
 export const dynamic = 'force-dynamic';
 
@@ -300,6 +301,8 @@ export default function WorkbenchDashboardPage() {
         </div>
       </div>
       <CustomerWorkloadRunner />
+
+      <WorkbenchEmergentCockpitPanel />
     </main>
   );
 }
