@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { RecursiveSelfWorkbenchPanel } from "@/components/RecursiveSelfWorkbenchPanel";
 
 interface PipelineStageView {
   readonly order: number;
@@ -551,6 +552,9 @@ export default function CommercialProofAcceptancePanel() {
           </div>
         ) : null}
       </div>
+
+      {/* M216 additive: live read-only recursive self() Workbench manifest surface */}
+      <RecursiveSelfWorkbenchPanel />
 
       {/* Always-Visible Honesty & Substrate Boundary Strip */}
       <div
