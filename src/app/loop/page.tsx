@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import LoopOrchestraAntPanel from "@/components/LoopOrchestraAntPanel";
 import {
   LoopPlant,
   Namer,
@@ -186,6 +187,8 @@ export default function LoopPage() {
           </Link>
           .
         </p>
+
+        <LoopOrchestraAntPanel />
       </main>
     </div>
   );
