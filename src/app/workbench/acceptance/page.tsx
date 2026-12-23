@@ -6,6 +6,7 @@ import { SelfFromApproved } from "@/lib/approved-experience";
 import { compareColdReuse } from "@/lib/causal-proof";
 import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
 import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
+import CommercialAcceptanceRecursivePanel from "@/components/CommercialAcceptanceRecursivePanel";
 
 const CLIENT = "client_acceptance";
 const WF = "safety_v1";
@@ -191,6 +192,8 @@ export default function AcceptancePage() {
             <VirtualSiliconEvidenceEntry />
           </CalmDisclosure>
         </section>
+
+        <CommercialAcceptanceRecursivePanel />
       </main>
     </div>
   );
