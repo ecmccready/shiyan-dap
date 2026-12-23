@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import WorkbenchTopologyChainPanel from "@/components/WorkbenchTopologyChainPanel";
 import { NETWORK, missingHandoffs } from "@/lib/network/context";
 
 export default function GraphPage() {
@@ -35,6 +36,7 @@ export default function GraphPage() {
           <Link className="underline" href="/workbench/dependencies">Dependencies</Link>
           <Link className="underline" href="/workbench/proof">Safety proof</Link>
         </nav>
+        <WorkbenchTopologyChainPanel surface="graph" />
       </main>
     </div>
   );

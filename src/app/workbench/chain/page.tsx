@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import WorkbenchTopologyChainPanel from "@/components/WorkbenchTopologyChainPanel";
 
 const PATH = [
   ["Network", "independent-check missing", "context, not e"],
@@ -38,6 +39,7 @@ export default function ChainPage() {
           <Link className="underline" href="/workbench/graph">Graph</Link>
           <Link className="underline" href="/workbench/proof">Safety proof</Link>
         </nav>
+        <WorkbenchTopologyChainPanel surface="chain" />
       </main>
     </div>
   );
