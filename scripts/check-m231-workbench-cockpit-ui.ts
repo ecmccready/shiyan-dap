@@ -62,7 +62,15 @@ function branchChangedFiles(): string[] {
 function hostNumstat(): { added: number; deleted: number } {
   let added = 0;
   let deleted = 0;
-  for (const range of [["origin/main"], ["origin/main...HEAD"]]) {
+  // Working tree vs origin/main already includes committed changes, so count
+  // it once; fall back to the committed range only if that diff is unavailable.
+  let ranges: string[][] = [["origin/main"]];
+  try {
+    execFileSync("git", ["diff", "--numstat", "origin/main", "--", HOST_PAGE], { cwd: ROOT, encoding: "utf8" });
+  } catch {
+    ranges = [["origin/main...HEAD"]];
+  }
+  for (const range of ranges) {
     try {
       const text = execFileSync("git", ["diff", "--numstat", ...range, "--", HOST_PAGE], {
         cwd: ROOT,
