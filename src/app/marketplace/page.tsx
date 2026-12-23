@@ -1,6 +1,8 @@
 ﻿
 "use client";
 
+import MarketplaceOrchestraPanel from "@/components/MarketplaceOrchestraPanel";
+
 export default function MarketplacePage() {
   return (
     <div className="min-h-screen bg-black text-white">
@@ -15,6 +17,8 @@ export default function MarketplacePage() {
           <li>Audit, asset map and compliance paths.</li>
         </ul>
         <p className="text-xs text-zinc-500 mt-6">Display only. No server writes.</p>
+
+        <MarketplaceOrchestraPanel />
       </main>
     </div>
   );
