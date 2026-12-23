@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import WorkbenchControlPortablePanel from "@/components/WorkbenchControlPortablePanel";
 
 const RULES = [
   "Only documented actors and relationships can influence policy.",
@@ -39,6 +40,7 @@ export default function ControlPage() {
           <Link className="underline" href="/workbench/diagnostic/reference">Evidence-gate reference</Link>
           <Link className="underline" href="/workbench">Safety proof</Link>
         </nav>
+        <WorkbenchControlPortablePanel />
       </main>
     </div>
   );
