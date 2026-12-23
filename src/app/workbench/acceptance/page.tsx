@@ -7,6 +7,7 @@ import { compareColdReuse } from "@/lib/causal-proof";
 import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
 import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
 import CommercialAcceptanceRecursivePanel from "@/components/CommercialAcceptanceRecursivePanel";
+import ResidualAcceptanceGatePanel from "@/components/ResidualAcceptanceGatePanel";
 
 const CLIENT = "client_acceptance";
 const WF = "safety_v1";
@@ -194,6 +195,8 @@ export default function AcceptancePage() {
         </section>
 
         <CommercialAcceptanceRecursivePanel />
+
+        <ResidualAcceptanceGatePanel />
       </main>
     </div>
   );
