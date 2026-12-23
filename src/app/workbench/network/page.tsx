@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import WorkbenchNetworkInfusionPanel from "@/components/WorkbenchNetworkInfusionPanel";
 import { NETWORK, missingHandoffs } from "@/lib/network/context";
 
 export default function NetworkPage() {
@@ -43,6 +44,7 @@ export default function NetworkPage() {
           <Link className="underline" href="/workbench/control">Control A</Link>
           <Link className="underline" href="/workbench/diagnostic/reference">Evidence-gate reference</Link>
         </nav>
+        <WorkbenchNetworkInfusionPanel />
       </main>
     </div>
   );
