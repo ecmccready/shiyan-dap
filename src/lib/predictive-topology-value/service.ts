@@ -339,8 +339,8 @@ function renderMarkdownReport(dossier: PredictiveTopologyValueDossier): string {
     "",
     "## Per-Family Predictive Topology Selection & Verified CPU_LIVE Value",
     "",
-    "| Family | Prediction Source | Pred Ratio | Realized Med Ratio | Calib Error | Baseline Med (out/s) | Selected Med (out/s) | Med Full Cost (ms) | Selected Topology | Verdict |",
-    "|---|---|---:|---:|---:|---:|---:|---:|---|---|",
+    "| Family | Prediction Source | Pred Ratio | Realized Med Ratio | Calib Error | Baseline Med (out/s) | Selected Med (out/s) | Baseline Med Cost (ms) | Selected Med Cost (ms) | Total Cost Reduction (ms) | Selected Topology | Verdict |",
+    "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
   ];
 
   for (const fam of p.familyResults) {
@@ -360,7 +360,11 @@ function renderMarkdownReport(dossier: PredictiveTopologyValueDossier): string {
         " | " +
         fam.selectedMedianOutPerSec.toFixed(2) +
         " | " +
-        fam.medianFullCostMs.toFixed(3) +
+        fam.baselineMedianFullCostMs.toFixed(3) +
+        " | " +
+        fam.selectedMedianFullCostMs.toFixed(3) +
+        " | " +
+        fam.customerCostReductionMs.toFixed(3) +
         " | " +
         fam.selectedTopology +
         " | " +
@@ -1032,22 +1036,45 @@ export class PredictiveTopologyValueService {
       const medianFullCostMs = round3(
         medianOf(finalizedTrials.map((tr) => tr.candidateCostBreakdown.totalComputeCostMs))
       );
+      const baselineMedianFullCostMs = round3(
+        medianOf(finalizedTrials.map((tr) => tr.baselineTotalComputeCostMs))
+      );
+      const baselineTotalFullCostMs = round3(
+        finalizedTrials.reduce((acc, tr) => acc + tr.baselineTotalComputeCostMs, 0)
+      );
+      const candidateTotalFullCostMs = round3(
+        finalizedTrials.reduce(
+          (acc, tr) => acc + tr.candidateCostBreakdown.totalComputeCostMs,
+          0
+        )
+      );
+      const customerCostReduced =
+        medianNetImprovementRatio > 1.0 &&
+        candidateMedianOutPerSec > baselineMedianOutPerSec &&
+        medianFullCostMs < baselineMedianFullCostMs &&
+        candidateTotalFullCostMs < baselineTotalFullCostMs;
 
       let verdict: FamilyTopologyValueVerdict;
       let selectedTopology: CpuLiveTopologyId;
       let selectedMedianOutPerSec: number;
+      let selectedMedianFullCostMs: number;
+      let selectedTotalFullCostMs: number;
       let netRegretProtected: boolean;
 
       if (!allBitExactParity) {
         verdict = "PARITY_BLOCKED_FAIL_CLOSED";
         selectedTopology = "LINEAR_BASELINE_TOPOLOGY";
         selectedMedianOutPerSec = baselineMedianOutPerSec;
+        selectedMedianFullCostMs = baselineMedianFullCostMs;
+        selectedTotalFullCostMs = baselineTotalFullCostMs;
         netRegretProtected = true;
         parityBlockedFamilies.push(rawFam.familyId);
-      } else if (medianNetImprovementRatio > 1.0) {
+      } else if (customerCostReduced) {
         verdict = "TOPOLOGY_VALUE_VERIFIED";
         selectedTopology = "MIRROR_PREDICTIVE_LOCALITY_TOPOLOGY";
         selectedMedianOutPerSec = candidateMedianOutPerSec;
+        selectedMedianFullCostMs = medianFullCostMs;
+        selectedTotalFullCostMs = candidateTotalFullCostMs;
         netRegretProtected = false;
         verifiedValueFamilies.push(rawFam.familyId);
         if (medianNetImprovementRatio > bestVerifiedMedianNetRatio) {
@@ -1058,9 +1085,15 @@ export class PredictiveTopologyValueService {
         verdict = "BASELINE_RETAINED_FAIL_CLOSED";
         selectedTopology = "LINEAR_BASELINE_TOPOLOGY";
         selectedMedianOutPerSec = baselineMedianOutPerSec;
+        selectedMedianFullCostMs = baselineMedianFullCostMs;
+        selectedTotalFullCostMs = baselineTotalFullCostMs;
         netRegretProtected = true;
         baselineRetainedFamilies.push(rawFam.familyId);
       }
+
+      const customerCostReductionMs = round3(
+        baselineTotalFullCostMs - selectedTotalFullCostMs
+      );
 
       const predictionCalibrationError = round6(
         Math.abs(rawFam.preRunPrediction.predictedNetImprovementRatio - medianNetImprovementRatio)
@@ -1086,6 +1119,11 @@ export class PredictiveTopologyValueService {
         predictionCalibrationError,
         predictionSource: rawFam.preRunPrediction.predictionSource,
         medianFullCostMs,
+        baselineMedianFullCostMs,
+        selectedMedianFullCostMs,
+        baselineTotalFullCostMs,
+        selectedTotalFullCostMs,
+        customerCostReductionMs,
         selectedTopology,
         verdict,
         netRegretProtected,

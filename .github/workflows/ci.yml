@@ -44,7 +44,7 @@ jobs:
       # external organizations, live procurement, or production credentials.
       # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
       # allowlists (those require origin/main and would reject unrelated later
-      # diffs) while still enforcing every functional M181–M203 and P0 gate.
+      # diffs) while still enforcing every functional M181–M210 and P0 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 
@@ -116,6 +116,27 @@ jobs:
 
       - name: Verify P0 unified Workspace A
         run: npx tsx scripts/check-p0-unified-workspace-a.ts
+
+      - name: Verify M204 serverless durable control state
+        run: npx tsx scripts/check-m204-serverless-durable-control-state.ts
+
+      - name: Verify M205 workspace A 8-axis recursive control
+        run: npx tsx scripts/check-m205-workspace-a-8axis-recursive-control.ts
+
+      - name: Verify M206 horizontal telemetry governance
+        run: npx tsx scripts/check-m206-horizontal-telemetry-governance.ts
+
+      - name: Verify M207 commercial launch consolidation
+        run: npx tsx scripts/check-m207-commercial-launch-consolidation.ts
+
+      - name: Verify M208 commercial proof acceptance UI
+        run: npx tsx scripts/check-m208-commercial-proof-acceptance-ui.ts
+
+      - name: Verify M209 multi-family repeatable proof
+        run: npx tsx scripts/check-m209-multi-family-repeatable-proof.ts
+
+      - name: Verify M210 predictive topology value
+        run: npx tsx scripts/check-m210-predictive-topology-value.ts
 
       - name: Production build
         run: npm run build
