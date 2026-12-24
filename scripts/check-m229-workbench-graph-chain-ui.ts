@@ -211,7 +211,12 @@ function main(): void {
       'surface="graph"',
       'surface="chain"',
     ];
-    const missing = required.filter((n) => !panelSrc.includes(n) && !hostAdded.includes(n));
+    // After merge the host origin/main diff is empty, so the surface mounts
+    // already on main would disappear from hostAdded. Regression mode still
+    // requires those mounts on the current host pages.
+    const regressionMode = isMilestoneRegressionMode();
+    const hostMountSrc = regressionMode ? graphSrc + "\n" + chainSrc : hostAdded;
+    const missing = required.filter((n) => !panelSrc.includes(n) && !hostMountSrc.includes(n));
     record(
       "G3",
       "Renders the 4-link topological chain (33a3efb3, 8cd9f51c, M213/M214/M218/M219-M224) and strict vertical separation (COMPUTE_SILICON vs CLINICAL_ERROR_REDUCTION)",
