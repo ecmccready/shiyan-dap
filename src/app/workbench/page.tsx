@@ -8,6 +8,7 @@ import { CustomerWorkloadRunner } from "@/components/customer-execution/Customer
 import WorkbenchEmergentCockpitPanel from "@/components/WorkbenchEmergentCockpitPanel";
 import ComputeSiliconCockpitBanner from "@/components/ComputeSiliconCockpitBanner";
 import ProductionExecutionStackPanel from "@/components/ProductionExecutionStackPanel";
+import VirtualCompetitivenessProofPanel from "@/components/VirtualCompetitivenessProofPanel";
 
 export const dynamic = 'force-dynamic';
 
@@ -309,6 +310,8 @@ export default function WorkbenchDashboardPage() {
       <WorkbenchEmergentCockpitPanel />
 
       <ProductionExecutionStackPanel />
+
+      <VirtualCompetitivenessProofPanel />
     </main>
   );
 }
