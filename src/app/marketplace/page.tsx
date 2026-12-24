@@ -2,6 +2,7 @@
 "use client";
 
 import MarketplaceOrchestraPanel from "@/components/MarketplaceOrchestraPanel";
+import ComputeSiliconMarketplacePanel from "@/components/ComputeSiliconMarketplacePanel";
 
 export default function MarketplacePage() {
   return (
@@ -19,6 +20,7 @@ export default function MarketplacePage() {
         <p className="text-xs text-zinc-500 mt-6">Display only. No server writes.</p>
 
         <MarketplaceOrchestraPanel />
+        <ComputeSiliconMarketplacePanel />
       </main>
     </div>
   );
