@@ -8,6 +8,7 @@ import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSili
 import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
 import CommercialAcceptanceRecursivePanel from "@/components/CommercialAcceptanceRecursivePanel";
 import ResidualAcceptanceGatePanel from "@/components/ResidualAcceptanceGatePanel";
+import ComputeSiliconConversionCard from "@/components/ComputeSiliconConversionCard";
 
 const CLIENT = "client_acceptance";
 const WF = "safety_v1";
@@ -197,6 +198,8 @@ export default function AcceptancePage() {
         <CommercialAcceptanceRecursivePanel />
 
         <ResidualAcceptanceGatePanel />
+
+        <ComputeSiliconConversionCard />
       </main>
     </div>
   );
