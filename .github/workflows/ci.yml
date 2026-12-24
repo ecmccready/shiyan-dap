@@ -44,7 +44,7 @@ jobs:
       # external organizations, live procurement, or production credentials.
       # Job-level AETHEL_MILESTONE_REGRESSION skips historical single-PR file
       # allowlists (those require origin/main and would reject unrelated later
-      # diffs) while still enforcing every functional M181–M221 and P0 gate.
+      # diffs) while still enforcing every functional M181–M252 and P0 gate.
       - name: Verify M181 multi-workbench transactions
         run: npx tsx scripts/check-m181-multi-workbench-transaction.ts
 
@@ -170,6 +170,99 @@ jobs:
 
       - name: Verify M221 marketplace orchestra UI
         run: npx tsx scripts/check-m221-marketplace-orchestra-ui.ts
+
+      - name: Verify M222 topological lineage integrity
+        run: npx tsx scripts/check-m222-topological-lineage-integrity.ts
+
+      - name: Verify M223 portable model parity
+        run: npx tsx scripts/check-m223-portable-model-parity.ts
+
+      - name: Verify M224 orchestra marketplace bridge
+        run: npx tsx scripts/check-m224-orchestra-marketplace-bridge.ts
+
+      - name: Verify M225 emergent recursive self
+        run: npx tsx scripts/check-m225-emergent-recursive-self.ts
+
+      - name: Verify M226 workbench network effect
+        run: npx tsx scripts/check-m226-workbench-network-effect.ts
+
+      - name: Verify M227 workbench network UI
+        run: npx tsx scripts/check-m227-workbench-network-ui.ts
+
+      - name: Verify M228 workbench control UI
+        run: npx tsx scripts/check-m228-workbench-control-ui.ts
+
+      - name: Verify M229 workbench graph chain UI
+        run: npx tsx scripts/check-m229-workbench-graph-chain-ui.ts
+
+      - name: Verify M230 workbench acceptance UI
+        run: npx tsx scripts/check-m230-workbench-acceptance-ui.ts
+
+      - name: Verify M231 workbench cockpit UI
+        run: npx tsx scripts/check-m231-workbench-cockpit-ui.ts
+
+      - name: Verify M232 recursive self optimizer
+        run: npx tsx scripts/check-m232-recursive-self-optimizer.ts
+
+      - name: Verify M233 residual calibration
+        run: npx tsx scripts/check-m233-residual-calibration.ts
+
+      - name: Verify M234 tetrahedral topology warping
+        run: npx tsx scripts/check-m234-tetrahedral-topology-warping.ts
+
+      - name: Verify M235 pareto multiscale optimizer
+        run: npx tsx scripts/check-m235-pareto-multiscale-optimizer.ts
+
+      - name: Verify M236 recursive experiment selector
+        run: npx tsx scripts/check-m236-recursive-experiment-selector.ts
+
+      - name: Verify M237 independent workload validation
+        run: npx tsx scripts/check-m237-independent-workload-validation.ts
+
+      - name: Verify M238 residual virtual chip API
+        run: npx tsx scripts/check-m238-residual-virtual-chip-api.ts
+
+      - name: Verify M239 residual CPU live bridge
+        run: npx tsx scripts/check-m239-residual-cpu-live-bridge.ts
+
+      - name: Verify M240 residual workbench infusion
+        run: npx tsx scripts/check-m240-residual-workbench-infusion.ts
+
+      - name: Verify M241 residual virtual chip UI
+        run: npx tsx scripts/check-m241-residual-virtual-chip-ui.ts
+
+      - name: Verify M242 residual acceptance UI
+        run: npx tsx scripts/check-m242-residual-acceptance-ui.ts
+
+      - name: Verify M243 residual stack audit
+        run: npx tsx scripts/check-m243-residual-stack-audit.ts
+
+      - name: Verify M244 compute silicon commercial
+        run: npx tsx scripts/check-m244-compute-silicon-commercial.ts
+
+      - name: Verify M245 compute silicon commercial API
+        run: npx tsx scripts/check-m245-compute-silicon-commercial-api.ts
+
+      - name: Verify M246 residual drift guardrail
+        run: npx tsx scripts/check-m246-residual-drift-guardrail.ts
+
+      - name: Verify M247 residual drift guardrail API
+        run: npx tsx scripts/check-m247-residual-drift-guardrail-api.ts
+
+      - name: Verify M248 workbench cockpit commercial UI
+        run: npx tsx scripts/check-m248-workbench-cockpit-ui.ts
+
+      - name: Verify M249 workbench proof UI
+        run: npx tsx scripts/check-m249-workbench-proof-ui.ts
+
+      - name: Verify M250 acceptance conversion UI
+        run: npx tsx scripts/check-m250-acceptance-conversion-ui.ts
+
+      - name: Verify M251 loop telemetry UI
+        run: npx tsx scripts/check-m251-loop-telemetry-ui.ts
+
+      - name: Verify M252 marketplace commercial UI
+        run: npx tsx scripts/check-m252-marketplace-ui.ts
 
       - name: Production build
         run: npm run build

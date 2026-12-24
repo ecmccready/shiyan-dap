@@ -409,7 +409,12 @@ async function main(): Promise<void> {
   {
     const changed = branchChangedFiles();
     const unexpected = changed.filter((f) => !INTENDED_FILES.includes(f));
-    const frozen = changed.filter((f) => FROZEN_PATHS.some((p) => f === p || f.startsWith(p)));
+    // README.md is frozen for the original M252 PR scope. Later CI/README
+    // maintenance PRs must update it, so regression mode skips only that
+    // historical README freeze and still rejects Level 4 / sealed paths.
+    const frozen = changed.filter((f) =>
+      FROZEN_PATHS.some((p) => f === p || f.startsWith(p)) && !(regressionMode && f === "README.md"),
+    );
     const protectedPaths = changed.filter((f) =>
       new RegExp("misdiag" + "nos|global-snapshot|\\/global\\/|r" + "oe", "i").test(f),
     );

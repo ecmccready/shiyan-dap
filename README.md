@@ -87,6 +87,26 @@ Verified virtual chip architectures become cryptographically addressed, forkable
 
 **`/marketplace` orchestra evidence packs, portable Grok/Hy4 registry, and ANT (M221).** The `/marketplace` surface mounts a display-only panel over five read-only orchestrator manifests. Existing marketplace copy stays in place. Compute / Silicon remains the commercial first vertical; clinical error-reduction evidence stays separated, non-medical, and clinician-signed.
 
+**Cross-surface topological lineage integrity (M222).** M213, M214, M218, and M219 stay bound to one `CPU_LIVE` lineage certificate, with fail-closed vertical separation, cold-restart durability, and tamper rejection.
+
+**Portable Grok/Hy4 drop-in namer parity (M223).** `grok_bot`, `grok_fast`, and `hy4_deep` keep one portable model reference digest on live `CPU_LIVE`, and calibration drift is rejected fail-closed.
+
+**Orchestra-to-marketplace evidence bridge (M224).** The M219 Know → Know How → Show → Do path signs a Marketplace evidence pack while Compute / Silicon stays the front-page vertical and clinical evidence stays non-medical.
+
+**Emergent recursive `self()` sum-of-the-whole composer (M225).** Five stack pillars compose into one `CPU_LIVE` certificate with cross-pillar links, portable namer parity, and a coordination framing that does not override acceptance gates.
+
+**Workbench network-effect and endogenous ANT infusion (M226).** The 5-actor ANT graph infuses verified edges into Workspace A while M172 bit-exact parity and fail-closed acceptance stay in force.
+
+**Workbench network, control, graph, chain, acceptance, and cockpit surfaces (M227–M231).** Display-only panels mount on `/workbench/network`, `/workbench/control`, `/workbench/graph`, `/workbench/chain`, `/workbench/acceptance`, and `/workbench`, with read-only GET fetches and honest 404 fallback.
+
+**Recursive residual virtual-chip stack (M232–M237).** A deterministic `self()` optimizer, residual calibration, tetrahedral topology warping, constrained Pareto search, Bayesian experiment selection, and independent held-out validation run as `SIMULATION_ONLY` evidence. No measured hardware advantage is claimed.
+
+**Residual virtual-chip APIs, CPU_LIVE bridge, and Workbench infusion (M238–M242).** Read-only manifests, a dual-lane `CPU_LIVE` / `SIMULATION_ONLY` evidence bridge, Workbench network infusion, and residual telemetry on `/workbench/network` and `/workbench/acceptance` keep live customer metrics separate from simulation annexes.
+
+**Residual stack audit, commercial opportunity engine, and drift guardrail (M243–M248).** Cross-module invariance, Compute / Silicon unit economics, a read-only commercial route, multi-workload drift fail-closed fallback, a read-only drift route, and a `/workbench` commercial cockpit banner keep acquisition `LOCKED (0 of 5)` and physical board `"needs real board"`.
+
+**Proof, acceptance, `/loop`, and `/marketplace` commercial surfaces (M249–M252).** Display-only panels mount dual-lane proof and live drift telemetry on `/workbench/proof`, a conversion-readiness card on `/workbench/acceptance`, residual active-learning telemetry on `/loop`, and a Compute / Silicon opportunity shelf on `/marketplace`. Lane 1 stays `UNMEASURED_UNTIL_CUSTOMER_RUN` until a customer run.
+
 ## Systemic architecture: one continuous advance, no disconnection
 
 The stack is designed so that each milestone builds directly on the sealed results of the last, without reopening or disconnecting from it.
@@ -116,6 +136,16 @@ The stack is designed so that each milestone builds directly on the sealed resul
 | **Separate clinical error-reduction evidence** | Know → Know How → Show → Do evidence packs stay isolated from the Compute / Silicon front door | M219 |
 | **Wire `/loop` to the orchestra** | Display-only orchestra, portable model, and ANT panels hand off to `/marketplace` | M220 |
 | **Publish marketplace evidence packs** | Display-only `/marketplace` registry shows orchestra packs, portable model reference, and ANT topology | M221 |
+| **Harden cross-surface lineage** | M213–M219 anchors stay bound to one `CPU_LIVE` lineage certificate | M222 |
+| **Keep namers portable** | Grok/Hy4 drop-in namers share one digest on live `CPU_LIVE` | M223 |
+| **Bridge orchestra evidence to Marketplace** | Signed evidence packs stay vertically separated from Compute / Silicon | M224 |
+| **Compose emergent recursive `self()`** | Five pillars form one sum-of-the-whole `CPU_LIVE` certificate | M225 |
+| **Infuse the Workbench network effect** | Endogenous ANT edges inform Workspace A and never override acceptance | M226 |
+| **Show Workbench evidence surfaces** | Display-only network, control, graph, chain, acceptance, and cockpit panels | M227–M231 |
+| **Optimize residual virtual chips** | Recursive `self()`, residual calibration, warping, Pareto, experiment selection, and held-out validation | M232–M237 |
+| **Publish residual evidence APIs and UI** | Read-only manifests, dual-lane `CPU_LIVE` bridge, and residual Workbench panels | M238–M242 |
+| **Audit, commercialize, and guard drift** | Stack audit, unit economics, commercial and drift routes, and `/workbench` cockpit banner | M243–M248 |
+| **Show proof, conversion, loop, and marketplace commercial surfaces** | Display-only dual-lane proof, conversion readiness, residual telemetry, and opportunity shelf | M249–M252 |
 
 **Retention is proof-bounded.** Experience is retained and reused only when it has been verified and committed. Tampered receipts, snapshots, checkpoints, or registry rows are rejected, and a virtual research result can never enter the live customer ledger.
 
@@ -259,6 +289,109 @@ The M220 gate (`npx tsx scripts/check-m220-loop-orchestra-ui.ts`) was run five c
 
 The M221 gate (`npx tsx scripts/check-m221-marketplace-orchestra-ui.ts`) was run five consecutive times on current `main`. Every run passed `M1–M8` under `AETHEL_MILESTONE_REGRESSION=1`. `MarketplaceOrchestraPanel` remained a client component mounted once on `/marketplace`, with existing marketplace copy preserved. After merge, host additions and deletions versus `origin/main` stayed 0 because the M221 mount is already on `main`; without regression mode the post-merge gate fails closed on that empty host diff and on the single-PR file-count check. Read-only GET fetches targeted all 5 orchestrator manifests, with honest 404 fallback and no secrets. CI therefore runs the gate with `AETHEL_MILESTONE_REGRESSION=1`, which skips only those historical PR-scope checks and still enforces the functional UI, honesty, front-page, and sealed-path checks.
 
+## Verified M222 demonstration: cross-surface topological lineage stays bound
+
+The M222 gate (`npx tsx scripts/check-m222-topological-lineage-integrity.ts`) was run five consecutive times. Every run passed `T1–T8`. Every run bound M213 archive root `33a3efb3` and portable model reference `8cd9f51c`, recorded M172 parity `18/18`, 6-component full cost, and net-regret protection. Cold restart preserved lineage (`runSeq 2→3`, epoch `26→35`).
+
+| Gate run | `int-sort` | Lineage digest |
+| --- | ---: | --- |
+| 1 | 13.278123x | `9b67bdd314ec` |
+| 2 | 10.831752x | `4c599d8569b3` |
+| 3 | 10.486957x | `490349435c92` |
+| 4 | 10.465241x | `f45189e45d4b` |
+| 5 | 10.884467x | `113fe11b8501` |
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M223 demonstration: portable Grok/Hy4 namers keep one digest
+
+The M223 gate (`npx tsx scripts/check-m223-portable-model-parity.ts`) was run five consecutive times. Every run passed `P1–P8`. Every run kept portable model reference digest `8cd9f51c6a3d`, M172 bit-exact pass rate 100% across the three namers, trials `18/18,18/18,18/18`, and `gateNonOverrideInvariant=true`.
+
+| Gate run | `grok_bot` | `grok_fast` | `hy4_deep` | Calibration spread |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 11.46477x | 10.40317x | 7.620387x | 0.272028 |
+| 2 | 10.279729x | 6.382842x | 6.74359x | 1.185014 |
+| 3 | 11.331043x | 8.272206x | 6.834403x | 0.130419 |
+| 4 | 11.496483x | 9.740024x | 7.29323x | 0.071346 |
+| 5 | 10.698597x | 8.387538x | 6.747604x | 0.326234 |
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M224 demonstration: orchestra evidence packs stay signed and separated
+
+The M224 gate (`npx tsx scripts/check-m224-orchestra-marketplace-bridge.ts`) was run five consecutive times. Every run passed `B1–B8`. Every run completed Know → Know How → Show → Do, signed Marketplace evidence pack `22e6cabbe3ef`, kept portable model reference `8cd9f51c` and M213 archive root `33a3efb3`, required clinician sign-off, stored zero PHI, and refused automatic clinical order execution.
+
+## Verified M225 demonstration: five pillars compose one emergent recursive self()
+
+The M225 gate (`npx tsx scripts/check-m225-emergent-recursive-self.ts`) was run five consecutive times. Every run passed `E1–E8`. Every run composed pillars `5/5`, cross-pillar links `10/10`, M172 parity model `18/18` and workbench `9/9`, and kept `gateNonOverrideInvariant=true`.
+
+| Gate run | Model `int-sort` | Workbench `int-sort` | Coordination gain |
+| --- | ---: | ---: | ---: |
+| 1 | 6.904204x | 9.820912x | 2.735991 |
+| 2 | 8.776992x | 8.94029x | 3.395644 |
+| 3 | 8.289499x | 9.349864x | 3.21305 |
+| 4 | 7.871828x | 9.290236x | 3.099503 |
+| 5 | 8.396486x | 9.345425x | 3.270614 |
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M226 demonstration: Workbench network-effect infusion stays gate-bound
+
+The M226 gate (`npx tsx scripts/check-m226-workbench-network-effect.ts`) was run five consecutive times. Every run passed `N1–N8`. Every run used 5 actors, 11 verified directed edges (2 infused), 2 missing-edge proposals (1 closed, 1 open), density `0.55`, and M172 parity `9/9`.
+
+| Gate run | `int-sort` | Coordination gain | Compounding |
+| --- | ---: | ---: | ---: |
+| 1 | 11.850734x | 4.167474 | 2.292111 |
+| 2 | 9.667925x | 4.184055 | 2.30123 |
+| 3 | 9.069155x | 4.050739 | 2.227906 |
+| 4 | 9.695406x | 3.240065 | 1.782036 |
+| 5 | 9.457048x | 4.467114 | 2.456913 |
+
+These figures are controlled internal `CPU_LIVE` measurements from this repository's verification gates. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M227–M231 demonstration: Workbench evidence surfaces stay display-only
+
+The M227–M231 gates were each run five consecutive times under `AETHEL_MILESTONE_REGRESSION=1`. Every run passed `8/8`. After merge, host additions and deletions versus `origin/main` stayed 0 because those mounts are already on `main`. M229 `G3` looks for `surface="graph"` and `surface="chain"` on the host pages; after merge those strings disappear from the empty host diff, so regression mode now reads the current host pages and still requires both mounts. Without regression mode the post-merge M229 gate fails closed on that empty host diff, on the empty host-added mount check, and on the single-PR file-count check.
+
+## Verified M232–M237 demonstration: residual virtual-chip stack stays deterministic
+
+The M232–M237 gates were each run five consecutive times. Every run passed. Figures below were identical on all five runs of each gate.
+
+| Gate | Measured result |
+| --- | --- |
+| M232 | 12 iterations; selected `GLOBAL/K1`; modeled cost `1.13971134` |
+| M233 | held-out RMSE `0.5165832446 → 0.0106126934`; `A=2.1709720117`; coverage95 `1` |
+| M234 | 12 ranked candidates; top3 `CELL/K1=1.3000 CLUSTER/K1=1.3000 GLOBAL/K1=1.3000`; K8 lambda2 `0.346029010874` |
+| M235 | `PARETO_FRONT_READY`; feasible `6/12`; front `[CLUSTER/K1, GLOBAL/K1]`; knee `CLUSTER/K1`; HV `0.1251026647` |
+| M236 | 16 steps; cumulative info `30.3075` nats; cost `0.12350`; active>baseline at 16 steps `30.308>21.822` |
+| M237 | `A=4.2481063505`; RMSE `0.5652881308 → 0.0086119813`; verdict `PASS`; stage `HELD_OUT_INDEPENDENT_VALIDATED_SIMULATION_ONLY` |
+
+These figures are controlled internal `SIMULATION_ONLY` measurements from this repository's verification gates. They are not a physical-hardware benchmark, and they do not claim a measured hardware advantage.
+
+## Verified M238–M242 demonstration: residual APIs, CPU_LIVE bridge, and Workbench infusion
+
+The M238–M242 gates were each run five consecutive times. Every run passed. M238 kept manifest `afa18f33...`, M233 `A=2.1709720117`, M234 top `CELL/K1`, and M235 HV `0.1251026647` on every run. M240 kept infusion digest `aa8e649786d3`, info-gain ratio `1.389785938`, calibration-gain ratio `48.6759793324`, and hypervolume `0.1251026647` on every run. M241 and M242 passed `8/8` under `AETHEL_MILESTONE_REGRESSION=1` on every run.
+
+| Gate run | M239 total cost | M239 useful outcomes / compute cost |
+| --- | ---: | ---: |
+| 1 | 289.672 ms | 13.808722 |
+| 2 | 291.653 ms | 13.714928 |
+| 3 | 290.302 ms | 13.778755 |
+| 4 | 302.007 ms | 13.244726 |
+| 5 | 291.503 ms | 13.721986 |
+
+M239 Lane 1 figures are controlled internal `CPU_LIVE` measurements. Residual virtual-chip annex figures remain `SIMULATION_ONLY`. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M243–M248 demonstration: stack audit, commercial engine, drift guardrail, and cockpit banner
+
+The M243–M248 gates were each run five consecutive times. Every run passed. M243 kept audit digest `13aa585860cd4c4ab170bafc34a815f3fba03cf5e474e5dabf6036df130f7d6d`, scanned `17020` finite values, and recorded M233 `A=2.1710` and M237 `A=4.2481` on every run. M244 kept commercial manifest `780ab05460a4e84462b3afb4c50fe0c6ae9b3f8bed7d1371def8fba4aab92d8d`; Lane 1 stayed `UNMEASURED_UNTIL_CUSTOMER_RUN` until a customer run, and the fixture Lane 1 metric was `12` with gate `PASS`. M245 kept API manifest `61a1943dbf5ea6ef337be9fcef783b07f7f398ed6a4a3f443c5c6bcd776bd1a5` and mirrored M244 digest `780ab054` plus M243 digest `13aa5858` on every run. M246 kept drift-guardrail digest `8b46a91170b4c8a3b52d7ef6e0b451d3a2180f3b63aa85380143fd80d8177d86`; nominal `default` RMSE was `0.0104` with coverage `1.000` and verdict `NOMINAL_CALIBRATED`, and severe drift fell back fail-closed on every preset. M247 kept API manifest `7398ff293de800ad060684b9780da3e18434becb40af232c6448c703d233310f` and matched M246 on all `18/18` preset × stress combinations. Warm-repeat median latency on the five M247 runs was `0.734 ms`, `0.901 ms`, `0.910 ms`, `0.750 ms`, and `0.763 ms`. M248 passed `8/8` under `AETHEL_MILESTONE_REGRESSION=1` on every run, with M238 manifest `afa18f33`, M244 digest `780ab054`, and M243 digest `13aa5858`. After merge, M248 host additions versus `origin/main` stayed 0; without regression mode the post-merge gate fails closed on that empty host diff and on the single-PR file-count check.
+
+These figures are controlled internal measurements from this repository's verification gates. Lane 1 remains `CPU_LIVE`. Residual virtual-chip, commercial annex, and drift-guardrail figures remain `SIMULATION_ONLY`. They are not a guarantee of customer savings, and they are not a physical-hardware benchmark.
+
+## Verified M249–M252 demonstration: proof, conversion, loop, and marketplace commercial surfaces stay display-only
+
+The M249–M252 gates were each run five consecutive times under `AETHEL_MILESTONE_REGRESSION=1`. Every run passed `8/8`. M249 matched M246/M247 on all `18/18` preset × stress combinations, with stress 0 `NOMINAL_CALIBRATED` and stress 2 fail-closed `FALLBACK_TO_UNWARPED_BASELINE`. M250 kept Lane 1 `OPPORTUNITY_OPEN_UNMEASURED_UNTIL_CUSTOMER_RUN` on all six presets and pinned M243 audit digest `13aa5858`. M251 recorded nominal `NOMINAL_CALIBRATED`, M233 `A=2.1710`, and M236 info-gain ratio `1.3898` on the default preset. M252 kept Lane 1 `UNMEASURED_UNTIL_CUSTOMER_RUN`, `claimedAchievedSavings=false`, and M243 audit digest `13aa5858`. After merge, host additions versus `origin/main` stayed 0 on those mounts. M252 originally treated `README.md` as a frozen path even in regression mode, which would reject the required README update on this later PR; regression mode now skips only that historical README freeze and still rejects Level 4 and sealed-path edits. Without regression mode the post-merge gates fail closed on the empty host diff and on the single-PR file-count check.
+
 ## Commercial-grade prognosis
 
 We would rather state plainly where the platform stands than overstate it.
@@ -275,6 +408,10 @@ We would rather state plainly where the platform stands than overstate it.
 - **Closed-loop compute-to-foundry-to-design-network flywheel** (M212), joining live CPU proof, simulated foundry competition, and licensed design publication in one hash-chained record.
 - **Hugging Face archive root, recursive `self()` proof, and first-vertical utilization** (M213–M215), binding a read-only archive anchor, chained `CPU_LIVE` cycles, and the 7-stage commercial utilization path.
 - **Workbench, trajectory, portable-model, orchestra, `/loop`, and `/marketplace` surfaces** (M216–M221), keeping later evidence display-only, fail-closed, and separated by vertical.
+- **Cross-surface lineage, portable namers, orchestra-to-marketplace bridge, emergent `self()`, and Workbench network effect** (M222–M226), keeping later `CPU_LIVE` certificates bound, portable, and fail-closed.
+- **Workbench evidence surfaces and residual virtual-chip stack** (M227–M242), keeping display-only panels, `SIMULATION_ONLY` residual optimization, and dual-lane `CPU_LIVE` evidence separated.
+- **Residual stack audit, commercial opportunity engine, drift guardrail, and `/workbench` cockpit banner** (M243–M248), keeping unit economics unmeasured until a customer run and drift fallback fail-closed.
+- **Proof, acceptance, `/loop`, and `/marketplace` commercial surfaces** (M249–M252), keeping dual-lane proof, conversion readiness, residual telemetry, and the opportunity shelf display-only.
 - **Virtual Silicon Foundry simulation:** workload-defined synthesis, head-to-head arenas, dynamic and multiscale computational geometry, and learned metric control — all as simulation evidence.
 - **Reusable Design Network:** publication, cryptographic fork lineage, and licensing metadata for verified virtual designs.
 - **Postgres production adapters** for sealed execution receipts and the design network registry (M178), verified by the M178 check.
@@ -288,13 +425,13 @@ We would rather state plainly where the platform stands than overstate it.
 | GPU/TPU substrates | `NOT_AVAILABLE` | Substrate integration beyond CPU |
 | Acquisition gate | `LOCKED (0 of 5)` | Meeting the declared acquisition criteria |
 
-**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, design reuse, durable learning, multi-family proof, predictive topology selection, verified experience reuse, the closed-loop design flywheel, Hugging Face archive anchoring, recursive `self()` proof, first-vertical utilization, trajectory readiness, portable model reference, and display-only orchestra surfaces — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
+**Prognosis.** The software path — live CPU optimization, verification, sealed evidence, simulated architecture design, design reuse, durable learning, multi-family proof, predictive topology selection, verified experience reuse, the closed-loop design flywheel, Hugging Face archive anchoring, recursive `self()` proof, first-vertical utilization, trajectory readiness, portable model reference, display-only orchestra surfaces, residual virtual-chip evidence, commercial opportunity measurement, and fail-closed drift fallback — is built, sealed, and reproducibly checkable today, and it is where commercial engagement begins. The hardware path is deliberately sequenced after it: physical-board calibration, physical chip establishment, and accelerator substrates remain gated until real hardware evidence exists. This keeps every commercial claim inside what has actually been verified.
 
 ## The opportunity for others to assimilate
 
 - **Enterprises and compute buyers.** Bring a live CPU workload, run it through verified execution, check outcomes against independent oracles, audit sealed receipts on Proof & Acceptance, and decide on verified economics rather than vendor claims.
 - **Independent chip and architecture designers / IP creators.** Design workload-defined virtual chip architectures, benchmark them head-to-head, have them independently certified, then publish, fork, and license them through the Reusable Design Network — without waiting for a physical board or a foundry tape-out.
-- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M221.
+- **Researchers and protocol builders.** Fork sealed topologies, study dynamic and multiscale computational geometry and learned metric controllers, and test any improvement against the reproducible verification gates from V1.5 through M252.
 - **Strategic vertical partners.** Build on Compute / Silicon first, then extend the same verified Aethel Node engine into adjacent verticals as they are developed.
 
 ### Expansion trajectory: one Aethel Node, three coordinated domains
@@ -341,8 +478,39 @@ Every milestone below is backed by a committed, locally runnable check:
 | M219 | Grok-bot orchestra for Global Clinical Error Reduction | `npx tsx scripts/check-m219-clinical-orchestra.ts` |
 | M220 | `/loop` Grok-bot orchestra, portable Grok/Hy4 ANT, and `/marketplace` handoff | `npx tsx scripts/check-m220-loop-orchestra-ui.ts` |
 | M221 | `/marketplace` orchestra evidence packs, portable Grok/Hy4 registry, and ANT | `npx tsx scripts/check-m221-marketplace-orchestra-ui.ts` |
+| M222 | Cross-surface topological lineage integrity hardening across M213–M219 | `npx tsx scripts/check-m222-topological-lineage-integrity.ts` |
+| M223 | Portable Grok/Hy4 drop-in namer parity and fail-closed calibration harness | `npx tsx scripts/check-m223-portable-model-parity.ts` |
+| M224 | Orchestra-to-marketplace signed evidence pack and governance bridge | `npx tsx scripts/check-m224-orchestra-marketplace-bridge.ts` |
+| M225 | Emergent recursive `self()` sum-of-the-whole composer across 5 stack pillars | `npx tsx scripts/check-m225-emergent-recursive-self.ts` |
+| M226 | Workbench network-effect and endogenous ANT infusion engine | `npx tsx scripts/check-m226-workbench-network-effect.ts` |
+| M227 | `/workbench/network` emergent recursive `self()` and ANT infusion surface | `npx tsx scripts/check-m227-workbench-network-ui.ts` |
+| M228 | `/workbench/control` portable Grok/Hy4 and gate-non-override surface | `npx tsx scripts/check-m228-workbench-control-ui.ts` |
+| M229 | `/workbench/graph` and `/workbench/chain` topological lineage UI | `npx tsx scripts/check-m229-workbench-graph-chain-ui.ts` |
+| M230 | `/workbench/acceptance` commercial proof and sum-of-the-whole acceptance UI | `npx tsx scripts/check-m230-workbench-acceptance-ui.ts` |
+| M231 | `/workbench` unified end-to-end emergent cockpit UI | `npx tsx scripts/check-m231-workbench-cockpit-ui.ts` |
+| M232 | Recursive multiscale virtual-chip optimizer | `npx tsx scripts/check-m232-recursive-self-optimizer.ts` |
+| M233 | Residual calibration engine and held-out benchmark gate | `npx tsx scripts/check-m233-residual-calibration.ts` |
+| M234 | Workload-aware tetrahedral topology warping engine | `npx tsx scripts/check-m234-tetrahedral-topology-warping.ts` |
+| M235 | Constrained multi-objective Pareto optimizer for multiscale virtual chip | `npx tsx scripts/check-m235-pareto-multiscale-optimizer.ts` |
+| M236 | Recursive experiment selection via Bayesian information gain | `npx tsx scripts/check-m236-recursive-experiment-selector.ts` |
+| M237 | Independent held-out workload validation and risk-adjusted advantage gate | `npx tsx scripts/check-m237-independent-workload-validation.ts` |
+| M238 | Read-only `/api/v1/orchestrator/residual-virtual-chip` manifest route | `npx tsx scripts/check-m238-residual-virtual-chip-api.ts` |
+| M239 | Dual-lane `CPU_LIVE` and `SIMULATION_ONLY` residual evidence bridge | `npx tsx scripts/check-m239-residual-cpu-live-bridge.ts` |
+| M240 | Read-only `/api/v1/orchestrator/residual-workbench-infusion` route | `npx tsx scripts/check-m240-residual-workbench-infusion.ts` |
+| M241 | `/workbench/network` residual virtual-chip telemetry UI | `npx tsx scripts/check-m241-residual-virtual-chip-ui.ts` |
+| M242 | `/workbench/acceptance` residual held-out advantage gate UI | `npx tsx scripts/check-m242-residual-acceptance-ui.ts` |
+| M243 | Cross-module residual virtual-chip hardening and invariance audit | `npx tsx scripts/check-m243-residual-stack-audit.ts` |
+| M244 | Compute/Silicon commercial opportunity and unit-economics engine | `npx tsx scripts/check-m244-compute-silicon-commercial.ts` |
+| M245 | Read-only `/api/v1/orchestrator/compute-silicon-commercial` route | `npx tsx scripts/check-m245-compute-silicon-commercial-api.ts` |
+| M246 | Multi-workload residual drift and fail-closed calibration guardrail | `npx tsx scripts/check-m246-residual-drift-guardrail.ts` |
+| M247 | Read-only `/api/v1/orchestrator/residual-drift-guardrail` route | `npx tsx scripts/check-m247-residual-drift-guardrail-api.ts` |
+| M248 | Compute/Silicon commercial cockpit banner on `/workbench` | `npx tsx scripts/check-m248-workbench-cockpit-ui.ts` |
+| M249 | `/workbench/proof` dual-lane proof and live drift-guardrail panel | `npx tsx scripts/check-m249-workbench-proof-ui.ts` |
+| M250 | `/workbench/acceptance` Compute/Silicon commercial conversion card | `npx tsx scripts/check-m250-acceptance-conversion-ui.ts` |
+| M251 | `/loop` recursive residual active-learning telemetry panel | `npx tsx scripts/check-m251-loop-telemetry-ui.ts` |
+| M252 | `/marketplace` Compute/Silicon commercial opportunity and reuse shelf | `npx tsx scripts/check-m252-marketplace-ui.ts` |
 
-Milestone details live in [`docs/`](docs/). GitHub Actions `validate` now runs the functional M181–M221 and P0 gates on every pull request.
+Milestone details live in [`docs/`](docs/). GitHub Actions `validate` now runs the functional M181–M252 and P0 gates on every pull request.
 
 ## Run locally
 
