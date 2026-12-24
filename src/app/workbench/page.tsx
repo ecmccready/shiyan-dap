@@ -7,6 +7,7 @@ import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { CustomerWorkloadRunner } from "@/components/customer-execution/CustomerWorkloadRunner";
 import WorkbenchEmergentCockpitPanel from "@/components/WorkbenchEmergentCockpitPanel";
 import ComputeSiliconCockpitBanner from "@/components/ComputeSiliconCockpitBanner";
+import ProductionExecutionStackPanel from "@/components/ProductionExecutionStackPanel";
 
 export const dynamic = 'force-dynamic';
 
@@ -306,6 +307,8 @@ export default function WorkbenchDashboardPage() {
       <CustomerWorkloadRunner />
 
       <WorkbenchEmergentCockpitPanel />
+
+      <ProductionExecutionStackPanel />
     </main>
   );
 }
