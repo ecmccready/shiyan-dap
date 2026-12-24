@@ -9,6 +9,7 @@ import WorkbenchEmergentCockpitPanel from "@/components/WorkbenchEmergentCockpit
 import ComputeSiliconCockpitBanner from "@/components/ComputeSiliconCockpitBanner";
 import ProductionExecutionStackPanel from "@/components/ProductionExecutionStackPanel";
 import VirtualCompetitivenessProofPanel from "@/components/VirtualCompetitivenessProofPanel";
+import ComputeLoopWorkbenchMount from "@/components/ComputeLoopWorkbenchMount";
 
 export const dynamic = 'force-dynamic';
 
@@ -312,6 +313,8 @@ export default function WorkbenchDashboardPage() {
       <ProductionExecutionStackPanel />
 
       <VirtualCompetitivenessProofPanel />
+
+      <ComputeLoopWorkbenchMount />
     </main>
   );
 }
