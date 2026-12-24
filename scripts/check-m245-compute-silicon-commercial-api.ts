@@ -41,6 +41,7 @@ const ROOT = join(__dirname, "..");
 const BASE = "http://localhost/api/v1/orchestrator/compute-silicon-commercial";
 const NEW_FILES = [
   "src/app/api/v1/orchestrator/compute-silicon-commercial/route.ts",
+  "src/lib/orchestrator/compute-silicon-commercial-api.ts",
   "scripts/check-m245-compute-silicon-commercial-api.ts",
 ];
 
