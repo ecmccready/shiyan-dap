@@ -6,6 +6,7 @@ import { ISAACLAB_FIXTURE_LABEL } from "@/lib/trajectory/labels";
 import { loadIsaacView } from "@/lib/trajectory/isaaclab-load";
 import { CustomerWorkloadRunner } from "@/components/customer-execution/CustomerWorkloadRunner";
 import WorkbenchEmergentCockpitPanel from "@/components/WorkbenchEmergentCockpitPanel";
+import ComputeSiliconCockpitBanner from "@/components/ComputeSiliconCockpitBanner";
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,8 @@ export default function WorkbenchDashboardPage() {
   return (
     <main className="max-w-3xl mx-auto p-8 text-zinc-300">
       <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
+
+      <ComputeSiliconCockpitBanner />
       <p className="text-sm text-zinc-400 mb-6">
         Live middleware: POST /api/v1/telemetry with predicted and observed. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. Optional auto_proof stores the result.
       </p>
