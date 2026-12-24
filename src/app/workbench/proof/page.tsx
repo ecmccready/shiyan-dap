@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MeasuredExecutionEvidencePanel } from "@/components/customer-execution/MeasuredExecutionEvidence";
 import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
+import ResidualProofEvidencePanel from "@/components/ResidualProofEvidencePanel";
 
 type ProofPack = {
   id: string;
@@ -218,6 +219,7 @@ export default function ProofPage() {
         </section>
 
         <MeasuredExecutionEvidencePanel />
+        <ResidualProofEvidencePanel />
       </main>
     </div>
   );
