@@ -19,6 +19,7 @@ import AcceptanceProofView, {
   PASS1_REFERENCE_DIGESTS,
   REFERENCE_M282_CERTIFICATE_DIGEST,
   VERDICT_READY,
+  VERDICT_AWAITING,
   VERDICT_UNAVAILABLE,
   AcceptanceProofView as NamedAcceptanceProofView,
   evaluateAcceptanceReadinessView,
@@ -154,10 +155,21 @@ function run(): void {
   console.log("AP2 PASS: optionalVirtualSiliconAttached=true CANNOT override cpuLiveGatePassed=false (readiness stays AWAITING_CPU_LIVE_VERIFICATION, canOverrideCpuGate=false)");
 
   // AP3: default readiness
+  // M308 tightening: an omitted cpuLiveGatePassed no longer defaults to passed; it fails closed.
   const dflt = evaluateAcceptanceReadinessView({ m282CertificateDigest: REFERENCE_M282_CERTIFICATE_DIGEST });
-  assert.equal(dflt.conversionReadiness, "READY_FOR_CUSTOMER_CPU_LIVE_RUN", "AP3: default ready for customer run");
+  assert.equal(dflt.conversionReadiness, "AWAITING_CPU_LIVE_VERIFICATION", "AP3: omitted gate fails closed");
+  assert.equal(dflt.cpuLiveGatePassed, false, "AP3: omitted gate is not passed");
+  assert.equal(dflt.verdict, VERDICT_AWAITING, "AP3: omitted gate awaiting verdict");
+  const explicitReady = evaluateAcceptanceReadinessView({
+    m282CertificateDigest: REFERENCE_M282_CERTIFICATE_DIGEST,
+    cpuLiveGatePassed: true,
+  });
+  assert.equal(explicitReady.conversionReadiness, "READY_FOR_CUSTOMER_CPU_LIVE_RUN", "AP3: explicit true ready for customer run");
+  assert.equal(explicitReady.verdict, VERDICT_READY, "AP3: explicit true verdict text");
   assert.equal(dflt.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN", "AP3: savings unmeasured");
-  assert.equal(dflt.verdict, VERDICT_READY, "AP3: verdict text");
+  // M308 tightening: omitted gate verdict is the awaiting verdict, never the passing verdict.
+  assert.equal(dflt.verdict, VERDICT_AWAITING, "AP3: verdict text");
+  assert.notEqual(dflt.verdict, VERDICT_READY, "AP3: omitted gate never shows passing verdict");
   assert.equal(dflt.customerLiveRunCompleted, false);
   assert.equal(dflt.paidConversionRequiresCustomerRun, true);
   assert.equal(dflt.paidConversionUnlocked, false);
@@ -173,7 +185,7 @@ function run(): void {
   assert.equal(invalidDigest.conversionReadiness, "UNAVAILABLE", "AP3: invalid digest unavailable");
   const missingDigest = evaluateAcceptanceReadinessView({});
   assert.equal(missingDigest.conversionReadiness, "UNAVAILABLE", "AP3: missing digest unavailable");
-  console.log("AP3 PASS: default readiness reports READY_FOR_CUSTOMER_CPU_LIVE_RUN and customerSavingsStatus=UNMEASURED_UNTIL_CUSTOMER_RUN; invalid/missing digest -> UNAVAILABLE");
+  console.log("AP3 PASS: omitted cpuLiveGatePassed fails closed (AWAITING_CPU_LIVE_VERIFICATION); explicit cpuLiveGatePassed=true reports READY_FOR_CUSTOMER_CPU_LIVE_RUN; customerSavingsStatus=UNMEASURED_UNTIL_CUSTOMER_RUN; invalid/missing digest -> UNAVAILABLE");
 
   // Live anchors: M282 certificate pack and Pass 1 digests
   const pack = buildCanonicalAcceptanceCertificatePack();
@@ -197,9 +209,11 @@ function run(): void {
   }
 
   // AP4: SSR renders
+  // M308 tightening: the verified rendering path passes the gate explicitly.
   const baseProps: AcceptanceProofViewProps = {
     m282CertificateDigest: REFERENCE_M282_CERTIFICATE_DIGEST,
     pass1Digests: PASS1_REFERENCE_DIGESTS,
+    cpuLiveGatePassed: true,
   };
   const collapsedHtml = render(baseProps);
   const expandedHtml = render({ ...baseProps, defaultDrawerExpanded: true });

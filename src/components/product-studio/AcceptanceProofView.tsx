@@ -41,6 +41,14 @@ export const VS_EVIDENCE_TAG = "VS Evidence" as const;
 export const REFERENCE_M282_CERTIFICATE_DIGEST =
   "41e39d84615f0df082fbe5f80f23a1bc093e4d3ce9631d0946e841805a5f8a06" as const;
 
+/** M308: explicit CPU_LIVE gate reasons. Only an explicit `true` can pass; anything else fails closed. */
+export const CPU_LIVE_GATE_PASSED_REASON = "CPU_LIVE gate explicitly verified" as const;
+export const CPU_LIVE_GATE_FAILED_REASON = "CPU_LIVE gate reported not verified — fail closed" as const;
+export const CPU_LIVE_GATE_MISSING_REASON = "CPU_LIVE gate status missing — fail closed" as const;
+export const CPU_LIVE_GATE_INVALID_REASON = "CPU_LIVE gate status is not an explicit boolean — fail closed" as const;
+
+export type CpuLiveGateStatus = "PASSED" | "FAILED" | "MISSING" | "INVALID";
+
 export type CustomerPipelineStageId =
   | "COMMERCIAL_ENTRY"
   | "WORKSPACE_A"
@@ -102,6 +110,9 @@ export interface AcceptanceReadinessView {
   readonly conversionReadiness: ConversionReadiness;
   readonly verdict: string;
   readonly cpuLiveGatePassed: boolean;
+  /** M308: PASSED only when the caller supplied an explicit `true`. */
+  readonly cpuLiveGateStatus: CpuLiveGateStatus;
+  readonly cpuLiveGateReason: string;
   readonly m282CertificateDigestValid: boolean;
   readonly optionalVirtualSiliconAttached: boolean;
   readonly virtualSiliconEvidenceVisible: boolean;
@@ -126,12 +137,30 @@ export function isValidSha256Digest(value: string | null | undefined): boolean {
 }
 
 /**
+ * M308: strict fail-closed classification of the CPU_LIVE gate input.
+ * Only the boolean `true` passes. `false`, omitted/undefined, and any non-boolean value fail closed,
+ * each with a distinct reason.
+ */
+export function classifyCpuLiveGate(value: unknown): {
+  readonly passed: boolean;
+  readonly status: CpuLiveGateStatus;
+  readonly reason: string;
+} {
+  if (value === true) return Object.freeze({ passed: true, status: "PASSED" as const, reason: CPU_LIVE_GATE_PASSED_REASON });
+  if (value === false) return Object.freeze({ passed: false, status: "FAILED" as const, reason: CPU_LIVE_GATE_FAILED_REASON });
+  if (value === undefined) return Object.freeze({ passed: false, status: "MISSING" as const, reason: CPU_LIVE_GATE_MISSING_REASON });
+  return Object.freeze({ passed: false, status: "INVALID" as const, reason: CPU_LIVE_GATE_INVALID_REASON });
+}
+
+/**
  * Pure, deterministic readiness evaluation.
- * optionalVirtualSiliconAttached === true NEVER flips cpuLiveGatePassed === false into a passing state.
+ * M308: strictly fail-closed — cpuLiveGatePassed passes ONLY when it is the explicit boolean `true`.
+ * optionalVirtualSiliconAttached === true NEVER flips a failed, missing, or invalid CPU_LIVE gate into a passing state.
  */
 export function evaluateAcceptanceReadinessView(input: AcceptanceReadinessInput): AcceptanceReadinessView {
   const digestValid = isValidSha256Digest(input.m282CertificateDigest);
-  const cpuLiveGatePassed = input.cpuLiveGatePassed !== false;
+  const gate = classifyCpuLiveGate(input.cpuLiveGatePassed);
+  const cpuLiveGatePassed = gate.passed;
   const vsAttached = input.optionalVirtualSiliconAttached === true;
 
   let conversionReadiness: ConversionReadiness;
@@ -154,6 +183,8 @@ export function evaluateAcceptanceReadinessView(input: AcceptanceReadinessInput)
     conversionReadiness,
     verdict,
     cpuLiveGatePassed: digestValid && cpuLiveGatePassed,
+    cpuLiveGateStatus: gate.status,
+    cpuLiveGateReason: gate.reason,
     m282CertificateDigestValid: digestValid,
     optionalVirtualSiliconAttached: vsAttached,
     virtualSiliconEvidenceVisible: vsAttached && digestValid,
@@ -268,6 +299,7 @@ export function AcceptanceProofView(props: AcceptanceProofViewProps) {
       data-m302-acceptance-proof-view
       data-m302-state="ready"
       data-m302-readiness={readiness.conversionReadiness}
+      data-m302-cpu-gate-status={readiness.cpuLiveGateStatus}
       data-m302-virtual-silicon={vsAttached ? "attached" : "not-attached"}
       data-evidence-only="true"
       data-can-override-cpu-gate="false"
@@ -381,6 +413,11 @@ export function AcceptanceProofView(props: AcceptanceProofViewProps) {
             <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">CPU_LIVE gate</dt>
             <dd data-m302-cpu-gate={gateVerified ? "verified" : "awaiting"} className="text-sm text-slate-700 dark:text-slate-200">
               {gateVerified ? "Verified on benchmark" : "Awaiting verification"}
+              {gateVerified ? null : (
+                <span data-m302-cpu-gate-reason className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+                  {readiness.cpuLiveGateReason}
+                </span>
+              )}
             </dd>
           </div>
           <div className="space-y-1">
