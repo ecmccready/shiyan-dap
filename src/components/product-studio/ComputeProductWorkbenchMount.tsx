@@ -11,8 +11,8 @@
  * passes { payload, loading, errorMessage } into <ComputeProductStudio />.
  *
  * The server-rendered frame is the calm loading state: eyebrow, headline, a neutral banner and the
- * single verbatim honesty footer, with zero numeric metrics. While the API route is not yet on this
- * deployment (M305, open PR #324), or on any non-200, network error, or invalid payload, the mount
+ * single verbatim honesty footer, with zero numeric metrics. On any non-200 response (including a deployment where the M305 route is absent), network error,
+ * or invalid payload, the mount
  * fails closed with "Product Studio API unavailable — no metrics displayed." and shows no figures.
  *
  * Honesty: CPU_LIVE is the sole live customer execution substrate. Virtual Silicon is SIMULATION_ONLY
