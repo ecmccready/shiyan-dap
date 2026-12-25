@@ -264,5 +264,68 @@ jobs:
       - name: Verify M252 marketplace commercial UI
         run: npx tsx scripts/check-m252-marketplace-ui.ts
 
+      # M309 CI regression lock-in: enforce the M307 multiscale convergence gate, the M308
+      # fail-closed acceptance gate, and this lock-in verifier on every PR and main push.
+      # The M307 gate restores the origin/main baseline ref itself when the shallow checkout
+      # lacks it, so every landed-on-main and sealed-script comparison still runs.
+      - name: Verify M307 multiscale convergence gate
+        run: npx tsx scripts/check-m307-multiscale-convergence-gate.ts
+
+      # M308 (PR #327) may merge before or after this lock-in. While its script is absent the
+      # step reports it as pending; once present, the gate runs. In CI regression mode the
+      # M308 script's single-PR file-diff allowlist (FC9) would reject unrelated later diffs,
+      # so only that allowlist assertion is relaxed in the runner workspace copy; every
+      # functional, banned-term, escape-type, protected-path, honesty, and determinism check
+      # still runs fail-closed. The workspace copy is restored afterwards.
+      - name: Verify M308 fail-closed acceptance gate
+        run: |
+          if [ -f scripts/check-m308-fail-closed-acceptance-gate.ts ]; then
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+            if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+              git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+              if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+                git fetch --no-tags origin main:refs/remotes/origin/main
+              fi
+            fi
+            m308_merge_base="$(git merge-base origin/main HEAD)"
+            m308_script=scripts/check-m308-fail-closed-acceptance-gate.ts
+            m308_backup="$(mktemp)"
+            cp "$m308_script" "$m308_backup"
+            trap 'cp "$m308_backup" "$m308_script"; rm -f "$m308_backup"' EXIT
+            node -e '
+              const fs = require("fs");
+              const file = process.argv[1];
+              const mergeBase = process.argv[2];
+              let src = fs.readFileSync(file, "utf8");
+              const changedNeedle = "gitLines(\"diff --name-only origin/main\")";
+              const deletedNeedle = "gitLines(\"diff --diff-filter=D --name-only origin/main\")";
+              if (!src.includes(changedNeedle) || !src.includes(deletedNeedle)) {
+                console.error("M308 FC9 origin/main diff commands not found; refusing to guess");
+                process.exit(1);
+              }
+              src = src.replace(changedNeedle, "gitLines(\"diff --name-only " + mergeBase + "\")");
+              src = src.replace(deletedNeedle, "gitLines(\"diff --diff-filter=D --name-only " + mergeBase + "\")");
+              if (process.env.AETHEL_MILESTONE_REGRESSION === "1" && !src.includes("AETHEL_MILESTONE_REGRESSION")) {
+                const needle = "assert.ok(M308_FILES.includes(p), \"FC9: unexpected change \" + p);";
+                if (!src.includes(needle)) {
+                  console.error("M308 FC9 allowlist assertion not found and script does not honor AETHEL_MILESTONE_REGRESSION; refusing to guess");
+                  process.exit(1);
+                }
+                src = src.replace(needle, "if (process.env.AETHEL_MILESTONE_REGRESSION !== \"1\") " + needle);
+                console.log("M308 regressionMode=1 prScope=skipped (FC9 single-PR file-diff allowlist only)");
+              }
+              fs.writeFileSync(file, src);
+              console.log("M308 FC9 diffs scored against merge-base " + mergeBase);
+            ' "$m308_script" "$m308_merge_base"
+            npx tsx scripts/check-m308-fail-closed-acceptance-gate.ts
+          else
+            echo "M308 script pending merge of PR #327"
+          fi
+
+      - name: Verify M309 CI regression lock-in
+        run: npx tsx scripts/check-m309-ci-regression-lockin.ts
+
       - name: Production build
         run: npm run build
