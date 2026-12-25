@@ -160,6 +160,12 @@ export interface ComputeProductStudioPayload {
   readonly honesty: StudioHonestyFlags;
   readonly proofDigests?: readonly StudioProofDigestInput[];
   readonly verticals?: readonly StudioVerticalInput[];
+  /**
+   * M308: explicit CPU_LIVE acceptance gate. Required to be a boolean; missing or non-boolean
+   * values fail the payload closed. Only `true` lets AcceptanceProofView report the gate verified.
+   */
+  readonly cpuLiveGatePassed: boolean;
+  readonly cpuLiveGateReason?: string;
 }
 
 export interface ComputeProductStudioProps {
@@ -267,6 +273,17 @@ export function normalizeStudioPayload(payload: unknown): StudioPayloadValidatio
         return { valid: false, reason: "PROOF_DIGEST_INVALID" };
       }
     }
+  }
+
+  // M308: the CPU_LIVE gate must be an explicit boolean. Missing, undefined, or non-boolean fails closed.
+  if (typeof payload.cpuLiveGatePassed !== "boolean") {
+    return { valid: false, reason: "CPU_LIVE_GATE_MISSING_OR_NON_BOOLEAN" };
+  }
+  if (
+    payload.cpuLiveGateReason !== undefined &&
+    (typeof payload.cpuLiveGateReason !== "string" || payload.cpuLiveGateReason.trim().length === 0)
+  ) {
+    return { valid: false, reason: "CPU_LIVE_GATE_REASON_INVALID" };
   }
 
   if (payload.verticals !== undefined) {
@@ -413,9 +430,11 @@ export const STUDIO_M283_GOVERNANCE_DIGEST =
 function ProofAndAcceptance({
   includeVirtualSilicon,
   digests,
+  cpuLiveGatePassed,
 }: {
   readonly includeVirtualSilicon: boolean;
   readonly digests: readonly StudioProofDigestInput[];
+  readonly cpuLiveGatePassed: boolean;
 }) {
   return (
     <div data-m304-proof-panel className="space-y-8">
@@ -423,6 +442,7 @@ function ProofAndAcceptance({
         m282CertificateDigest={REFERENCE_M282_CERTIFICATE_DIGEST}
         pass1Digests={digests.map((d) => ({ milestone: d.milestone, label: d.label, digestSha256: d.sha256 }))}
         includeVirtualSilicon={includeVirtualSilicon}
+        cpuLiveGatePassed={cpuLiveGatePassed === true}
         defaultDrawerExpanded={false}
         showHonestyFooter={false}
       />
@@ -496,7 +516,13 @@ export function ComputeProductStudio(props: ComputeProductStudioProps) {
       />
     );
   } else if (activeTab === "proof") {
-    panel = <ProofAndAcceptance includeVirtualSilicon={includeVirtualSilicon} digests={digests} />;
+    panel = (
+      <ProofAndAcceptance
+        includeVirtualSilicon={includeVirtualSilicon}
+        digests={digests}
+        cpuLiveGatePassed={payload.cpuLiveGatePassed === true}
+      />
+    );
   } else {
     panel = (
       <div data-m304-value-panel>

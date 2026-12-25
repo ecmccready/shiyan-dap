@@ -449,6 +449,9 @@ export interface ComputeProductStudioPayload {
   readonly honesty: StudioHonestyFlags;
   readonly proofDigests: readonly StudioProofDigest[];
   readonly verticals: readonly StudioVertical[];
+  /** M308: explicit CPU_LIVE acceptance gate carried from the M298 view-model (strict boolean). */
+  readonly cpuLiveGatePassed: boolean;
+  readonly cpuLiveGateReason: string;
 }
 
 export interface CpuLiveReconciliation {
@@ -515,6 +518,8 @@ interface BasePack {
   readonly balancedRoutingLowerPeak: boolean;
   readonly calibrationGuard: StudioAcceptanceProof["calibrationGuard"];
   readonly aggregateVerified: number;
+  readonly cpuLiveGatePassed: boolean;
+  readonly cpuLiveGateReason: string;
 }
 
 let memoizedBase: BasePack | null = null;
@@ -702,6 +707,18 @@ function loadBasePack(): BasePack {
   const guard = calibration.smallSampleGuard;
 
   memoizedBase = deepFreeze<BasePack>({
+    cpuLiveGatePassed:
+      vm.cpuLiveGatePassed === true &&
+      vmSeal &&
+      Math.abs(vm.workloadCards.reduce((acc, c) => acc + c.verifiedReducibleUnits, 0) - EXPECTED_TOTAL_VERIFIED_REDUCIBLE) <=
+        RECONCILE_TOLERANCE,
+    cpuLiveGateReason:
+      vm.cpuLiveGatePassed === true &&
+      vmSeal &&
+      Math.abs(vm.workloadCards.reduce((acc, c) => acc + c.verifiedReducibleUnits, 0) - EXPECTED_TOTAL_VERIFIED_REDUCIBLE) <=
+        RECONCILE_TOLERANCE
+        ? vm.cpuLiveGateReason
+        : "CPU_LIVE gate not verified — fail closed (M298 view-model gate, seal, or CPU_LIVE reconciliation)",
     hero: vm.hero,
     workloads,
     scaleOptions: vm.scaleExplorer,
@@ -833,6 +850,9 @@ function buildResponseUncached(query: ComputeProductStudioApiQuery): ComputeProd
     },
     proofDigests: base.proofDigests,
     verticals: base.verticals,
+    // M308: propagate the live-derived M298 gate explicitly; Virtual Silicon never alters it.
+    cpuLiveGatePassed: base.cpuLiveGatePassed === true,
+    cpuLiveGateReason: base.cpuLiveGateReason,
   };
 
   const body: ComputeProductStudioApiResponseBody = {

@@ -243,6 +243,20 @@ export interface ProofDrawerPayload {
   readonly honestyFooter: typeof M298_HONESTY_FOOTER;
 }
 
+/** M308: the individual live checks that together decide the CPU_LIVE acceptance gate. */
+export interface CpuLiveGateChecks {
+  readonly recursiveSelfSealValid: boolean;
+  readonly liveCustomerSubstrateIsCpuLive: boolean;
+  readonly recursiveSelfSystemNotBlocked: boolean;
+  readonly convergedToCpuLiveVerifiedTotal: boolean;
+  readonly pass1DigestsMatchExpected: boolean;
+  readonly allWorkloadCardsCpuLive: boolean;
+  readonly aggregateVerifiedReducibleReconciles: boolean;
+}
+
+export const CPU_LIVE_GATE_VERIFIED_REASON =
+  "CPU_LIVE gate verified: recursive multiscale self() seal valid, live substrate CPU_LIVE, system not blocked, converged to the CPU_LIVE verified total, and Pass 1 digests match" as const;
+
 export interface ComputeProductViewModel {
   readonly contract: typeof M298_CONTRACT;
   readonly milestone: "M298";
@@ -255,6 +269,13 @@ export interface ComputeProductViewModel {
   readonly scaleExplorer: readonly ScaleTierOption[];
   readonly opportunityAxes: readonly OpportunityAxisSummary[];
   readonly monotoneSelfSummary: MonotoneSelfSummary;
+  /**
+   * M308: explicit CPU_LIVE acceptance gate, derived from live verification state
+   * (never hardcoded). Consumed by the studio payload and AcceptanceProofView.
+   */
+  readonly cpuLiveGatePassed: boolean;
+  readonly cpuLiveGateReason: string;
+  readonly cpuLiveGateChecks: CpuLiveGateChecks;
   readonly verticalBadges: readonly VerticalBadgeItem[];
   readonly proofDrawer: ProofDrawerPayload;
   readonly productViewModelManifestSha256: string;
@@ -503,6 +524,29 @@ function buildViewModelUncached(): ComputeProductViewModel {
     badgeLabel: v.frontPageOwner ? "Front page" : "Separate vertical",
   }));
 
+  const aggregateVerifiedReducible = workloadCards.reduce((acc, c) => acc + c.verifiedReducibleUnits, 0);
+  const cpuLiveGateChecks: CpuLiveGateChecks = {
+    recursiveSelfSealValid: verifyRecursiveSelfSeal(self).valid,
+    liveCustomerSubstrateIsCpuLive:
+      self.liveCustomerSubstrate === "CPU_LIVE" && monotoneSelfSummary.cumulativeSubstrate === "CPU_LIVE",
+    recursiveSelfSystemNotBlocked: self.systemBlocked === false && monotoneSelfSummary.systemBlocked === false,
+    convergedToCpuLiveVerifiedTotal: cs.convergedToCpuLiveVerifiedTotal === true,
+    pass1DigestsMatchExpected: pass1Digests.every((d) => d.matchesExpected && d.sealValid !== false),
+    allWorkloadCardsCpuLive:
+      workloadCards.length > 0 &&
+      workloadCards.every((c) => c.baselineSubstrate === "CPU_LIVE" && c.verifiedSubstrate === "CPU_LIVE"),
+    aggregateVerifiedReducibleReconciles:
+      Math.abs(aggregateVerifiedReducible - EXPECTED_TOTAL_VERIFIED_REDUCIBLE) <= RECONCILE_TOLERANCE &&
+      Math.abs(cs.finalCumulativeVerifiedDeltaCost - EXPECTED_TOTAL_VERIFIED_REDUCIBLE) <= RECONCILE_TOLERANCE,
+  };
+  const failedCpuLiveChecks = (Object.keys(cpuLiveGateChecks) as (keyof CpuLiveGateChecks)[]).filter(
+    (k) => cpuLiveGateChecks[k] !== true,
+  );
+  const cpuLiveGatePassed = failedCpuLiveChecks.length === 0;
+  const cpuLiveGateReason = cpuLiveGatePassed
+    ? CPU_LIVE_GATE_VERIFIED_REASON
+    : "CPU_LIVE gate not verified — fail closed (" + failedCpuLiveChecks.join(", ") + ")";
+
   const payload = {
     contract: M298_CONTRACT,
     milestone: "M298" as const,
@@ -543,6 +587,9 @@ function buildViewModelUncached(): ComputeProductViewModel {
     scaleExplorer,
     opportunityAxes,
     monotoneSelfSummary,
+    cpuLiveGatePassed,
+    cpuLiveGateReason,
+    cpuLiveGateChecks,
     verticalBadges,
     proofDrawer: {
       title: "Proof & digests" as const,
