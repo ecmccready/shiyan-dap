@@ -12,6 +12,7 @@ import VirtualCompetitivenessProofPanel from "@/components/VirtualCompetitivenes
 import ComputeLoopWorkbenchMount from "@/components/ComputeLoopWorkbenchMount";
 import ComputeProductWorkbenchMount from "@/components/product-studio/ComputeProductWorkbenchMount";
 import AgentNativeProductLoopMount from "@/components/product-studio/AgentNativeProductLoopMount";
+import DistributedFabricStudioMount from "@/components/distributed-fabric/DistributedFabricStudioMount";
 
 export const dynamic = 'force-dynamic';
 
@@ -321,6 +322,8 @@ export default function WorkbenchDashboardPage() {
       <ComputeProductWorkbenchMount />
 
       <AgentNativeProductLoopMount />
+
+      <DistributedFabricStudioMount />
     </main>
   );
 }
