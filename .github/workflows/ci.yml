@@ -283,24 +283,42 @@ jobs:
             if ! git rev-parse --verify --quiet origin/main >/dev/null; then
               git fetch --no-tags origin main:refs/remotes/origin/main
             fi
+            if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+              git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+              if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+                git fetch --no-tags origin main:refs/remotes/origin/main
+              fi
+            fi
+            m308_merge_base="$(git merge-base origin/main HEAD)"
             m308_script=scripts/check-m308-fail-closed-acceptance-gate.ts
             m308_backup="$(mktemp)"
             cp "$m308_script" "$m308_backup"
             trap 'cp "$m308_backup" "$m308_script"; rm -f "$m308_backup"' EXIT
-            if [ "${AETHEL_MILESTONE_REGRESSION:-}" = "1" ] && ! grep -q 'AETHEL_MILESTONE_REGRESSION' "$m308_script"; then
-              node -e '
-                const fs = require("fs");
-                const file = process.argv[1];
-                const src = fs.readFileSync(file, "utf8");
+            node -e '
+              const fs = require("fs");
+              const file = process.argv[1];
+              const mergeBase = process.argv[2];
+              let src = fs.readFileSync(file, "utf8");
+              const changedNeedle = "gitLines(\"diff --name-only origin/main\")";
+              const deletedNeedle = "gitLines(\"diff --diff-filter=D --name-only origin/main\")";
+              if (!src.includes(changedNeedle) || !src.includes(deletedNeedle)) {
+                console.error("M308 FC9 origin/main diff commands not found; refusing to guess");
+                process.exit(1);
+              }
+              src = src.replace(changedNeedle, "gitLines(\"diff --name-only " + mergeBase + "\")");
+              src = src.replace(deletedNeedle, "gitLines(\"diff --diff-filter=D --name-only " + mergeBase + "\")");
+              if (process.env.AETHEL_MILESTONE_REGRESSION === "1" && !src.includes("AETHEL_MILESTONE_REGRESSION")) {
                 const needle = "assert.ok(M308_FILES.includes(p), \"FC9: unexpected change \" + p);";
                 if (!src.includes(needle)) {
                   console.error("M308 FC9 allowlist assertion not found and script does not honor AETHEL_MILESTONE_REGRESSION; refusing to guess");
                   process.exit(1);
                 }
-                fs.writeFileSync(file, src.replace(needle, "if (process.env.AETHEL_MILESTONE_REGRESSION !== \"1\") " + needle));
+                src = src.replace(needle, "if (process.env.AETHEL_MILESTONE_REGRESSION !== \"1\") " + needle);
                 console.log("M308 regressionMode=1 prScope=skipped (FC9 single-PR file-diff allowlist only)");
-              ' "$m308_script"
-            fi
+              }
+              fs.writeFileSync(file, src);
+              console.log("M308 FC9 diffs scored against merge-base " + mergeBase);
+            ' "$m308_script" "$m308_merge_base"
             npx tsx scripts/check-m308-fail-closed-acceptance-gate.ts
           else
             echo "M308 script pending merge of PR #327"

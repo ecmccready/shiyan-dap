@@ -83,6 +83,36 @@ function ensureOriginMainBaseline(): void {
   assert.ok(originMainAvailable(), "origin/main baseline unavailable after fetch");
 }
 
+function readMergeBaseWithOriginMain(): string {
+  try {
+    return git("merge-base origin/main HEAD").trim();
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * CG10 scores the PR against its merge-base with origin/main. A two-dot diff against the
+ * moving origin/main tip would treat additive merges that land on main during a long CI
+ * run as deletions on this branch. Shallow checkouts fetch history until merge-base resolves.
+ */
+function ensureOriginMainMergeBase(): string {
+  ensureOriginMainBaseline();
+  let base = readMergeBaseWithOriginMain();
+  if (base.length > 0) return base;
+  try {
+    execSync("git fetch --no-tags --unshallow origin", { cwd: ROOT, stdio: "inherit" });
+  } catch {
+    execSync("git fetch --no-tags --deepen=200 origin", { cwd: ROOT, stdio: "inherit" });
+  }
+  if (!originMainAvailable()) {
+    execSync("git fetch --no-tags origin main:refs/remotes/origin/main", { cwd: ROOT, stdio: "inherit" });
+  }
+  base = readMergeBaseWithOriginMain();
+  assert.ok(base.length > 0, "CG10: merge-base with origin/main unavailable");
+  return base;
+}
+
 async function main(): Promise<void> {
   ensureOriginMainBaseline();
   const results: Record<string, string> = {};
@@ -253,8 +283,9 @@ async function main(): Promise<void> {
     const text = readFileSync(path.join(ROOT, rel), "utf8");
     for (const pat of bannedPatterns) assert.equal(pat.re.test(text), false, "CG10: pattern " + pat.label + " in " + rel);
   }
+  const mergeBase = ensureOriginMainMergeBase();
   const changedAll = new Set<string>([
-    ...(lines(git("diff --name-only origin/main")).filter((p) => p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/"))),
+    ...(lines(git("diff --name-only " + mergeBase)).filter((p) => p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/"))),
     ...lines(git("ls-files --others --exclude-standard")).filter((p) => !p.startsWith(".next/") && !p.startsWith("next-env") && p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
   ]);
   // CI regression mode (AETHEL_MILESTONE_REGRESSION === "1") skips ONLY the single-PR file-diff
@@ -265,7 +296,7 @@ async function main(): Promise<void> {
     if (!regressionMode) assert.ok(M307_NEW_FILES.includes(p), "CG10: unexpected change " + p);
     for (const frozen of FROZEN_PREFIXES) assert.equal(p === frozen || p.startsWith(frozen), false, "CG10: frozen path " + p);
   }
-  assert.equal(lines(git("diff --diff-filter=D --name-only origin/main")).length, 0, "CG10: zero deleted files");
+  assert.equal(lines(git("diff --diff-filter=D --name-only " + mergeBase)).length, 0, "CG10: zero deleted files");
   results.CG10 = "PASS";
   console.log("CG10 PASS: zero banned terms, zero escape-types, zero protected paths in M307 files; " + (regressionMode ? "regressionMode=1 prScope=skipped " : "") + "changed vs origin/main: " + ([...changedAll].sort().join(", ") || "(none)"));
 

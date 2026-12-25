@@ -129,6 +129,31 @@ function ensureOriginMainBaseline(): void {
   assert.ok(originMainAvailable(), "origin/main baseline unavailable after fetch");
 }
 
+function readMergeBaseWithOriginMain(): string {
+  try {
+    return git("merge-base origin/main HEAD").trim();
+  } catch {
+    return "";
+  }
+}
+
+function ensureOriginMainMergeBase(): string {
+  ensureOriginMainBaseline();
+  let base = readMergeBaseWithOriginMain();
+  if (base.length > 0) return base;
+  try {
+    execSync("git fetch --no-tags --unshallow origin", { cwd: ROOT, stdio: "inherit" });
+  } catch {
+    execSync("git fetch --no-tags --deepen=200 origin", { cwd: ROOT, stdio: "inherit" });
+  }
+  if (!originMainAvailable()) {
+    execSync("git fetch --no-tags origin main:refs/remotes/origin/main", { cwd: ROOT, stdio: "inherit" });
+  }
+  base = readMergeBaseWithOriginMain();
+  assert.ok(base.length > 0, "CI7: merge-base with origin/main unavailable");
+  return base;
+}
+
 function readRepo(rel: string): string {
   return readFileSync(path.join(ROOT, rel), "utf8");
 }
@@ -303,8 +328,9 @@ function evaluate(runChildGate: boolean): { results: Record<string, string>; evi
   console.log("CI6 PASS: banned-term, escape-type, and protected-path scans clean on " + M309_FILES.join(", "));
 
   // CI7
+  const mergeBase = ensureOriginMainMergeBase();
   const changed = new Set<string>([
-    ...lines(git("diff --name-only origin/main")).filter((p) => p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
+    ...lines(git("diff --name-only " + mergeBase)).filter((p) => p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
     ...lines(git("ls-files --others --exclude-standard")).filter((p) => !p.startsWith(".next/") && !p.startsWith("next-env") && p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
   ]);
   const regressionMode = isMilestoneRegressionMode();
@@ -312,7 +338,7 @@ function evaluate(runChildGate: boolean): { results: Record<string, string>; evi
     for (const frozen of FROZEN_PREFIXES) assert.equal(p === frozen || p.startsWith(frozen), false, "CI7: sealed/protected path " + p);
     if (!regressionMode) assert.ok(M309_FILES.includes(p), "CI7: unexpected change " + p);
   }
-  assert.equal(lines(git("diff --diff-filter=D --name-only origin/main")).length, 0, "CI7: zero deleted files");
+  assert.equal(lines(git("diff --diff-filter=D --name-only " + mergeBase)).length, 0, "CI7: zero deleted files");
   for (const s of [ACV_27_SCRIPT, ACV_28_SCRIPT]) {
     assert.equal(sha256Hex(readRepo(s)), sha256Hex(git("show origin/main:" + s)), "CI7: sealed script byte-identical " + s);
   }
