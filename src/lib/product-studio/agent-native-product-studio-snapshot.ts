@@ -43,6 +43,13 @@ import {
   evaluateCalibrationPromotionGuard,
 } from "../multiscale-chip/expanded-calibration-bench";
 import { runM313PolicyDiscovery } from "../multiscale-chip/recursive-policy-discovery-engine";
+// M314-M319 are merged on origin/main and are imported statically so the production bundle includes them.
+import { runM314TransferAdvisor } from "../multiscale-chip/cross-workload-transfer-advisor";
+import { buildMultiscaleCostCurveEnvelope } from "../multiscale-chip/multiscale-cost-curve-envelope";
+import { buildM316ArtifactLineageReport } from "../multiscale-chip/artifact-lineage-proof-chain";
+import { buildM317AgentNativeContractReport } from "./agent-native-advancement-contract";
+import { buildM318CommercialPilotScopingReport } from "./commercial-pilot-scoping-engine";
+import { buildM319AcceptanceDossierReport } from "./verifiable-acceptance-dossier-exporter";
 
 export const M321_CONTRACT = "aethel.product-studio.agent-native-product-studio-snapshot/1" as const;
 export const M321_MILESTONE = "M321" as const;
@@ -467,8 +474,8 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
 
-function findDigest(report: unknown, preferred: readonly string[]): string | null {
-  if (!isRecord(report)) return null;
+function findDigest(report: unknown, preferred: readonly string[], depth = 0): string | null {
+  if (!isRecord(report) || depth > 3) return null;
   for (const k of preferred) {
     const v = report[k];
     if (typeof v === "string" && /^[0-9a-f]{64}$/.test(v)) return v;
@@ -477,7 +484,39 @@ function findDigest(report: unknown, preferred: readonly string[]): string | nul
     const v = report[k];
     if (/ManifestSha256$/.test(k) && typeof v === "string" && /^[0-9a-f]{64}$/.test(v)) return v;
   }
+  for (const k of Object.keys(report).sort()) {
+    const nested = findDigest(report[k], preferred, depth + 1);
+    if (nested) return nested;
+  }
   return null;
+}
+
+const STATIC_OPTIONAL_BUILDERS: Readonly<Record<string, () => unknown>> = Object.freeze({
+  M314: () => runM314TransferAdvisor(),
+  M315: () => buildMultiscaleCostCurveEnvelope(),
+  M316: () => buildM316ArtifactLineageReport(),
+  M317: () => buildM317AgentNativeContractReport(),
+  M318: () => buildM318CommercialPilotScopingReport(),
+  M319: () => buildM319AcceptanceDossierReport(),
+});
+
+interface JitiLike {
+  import(id: string): Promise<unknown>;
+}
+
+/** Loads a TypeScript module that landed after this snapshot was written (extensionless imports need a TS loader). */
+async function loadLaterModule(absolutePath: string): Promise<unknown> {
+  try {
+    const jitiSpecifier = "jiti";
+    const jitiMod: unknown = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ jitiSpecifier);
+    if (isRecord(jitiMod) && typeof jitiMod.createJiti === "function") {
+      const create = jitiMod.createJiti as (filename: string) => JitiLike;
+      return await create(pathToFileURL(absolutePath).href).import(absolutePath);
+    }
+  } catch {
+    // fall through to native import
+  }
+  return import(/* webpackIgnore: true */ /* turbopackIgnore: true */ pathToFileURL(absolutePath).href);
 }
 
 async function resolveOptionalModule(spec: OptionalModuleSpec, root: string): Promise<M321MilestoneLedgerEntry> {
@@ -491,8 +530,18 @@ async function resolveOptionalModule(spec: OptionalModuleSpec, root: string): Pr
     return { ...base, status: "PENDING_MERGE", liveImported: false, contract: null, manifestSha256: null };
   }
   try {
-    const absolute = pathToFileURL(path.join(root, spec.modulePath)).href;
-    const mod: unknown = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ absolute);
+    const staticBuilder: (() => unknown) | undefined = STATIC_OPTIONAL_BUILDERS[spec.milestone];
+    const mod: unknown = staticBuilder !== undefined ? null : await loadLaterModule(path.join(root, spec.modulePath));
+    if (staticBuilder !== undefined) {
+      const report = await Promise.resolve(staticBuilder());
+      return {
+        ...base,
+        status: "LIVE_IMPORTED_FROM_ORIGIN_MAIN",
+        liveImported: true,
+        contract: "aethel." + (spec.modulePath.includes("/product-studio/") ? "product-studio" : "multiscale-chip") + "." + spec.modulePath.split("/").pop()!.replace(/\.ts$/, "") + "/1",
+        manifestSha256: findDigest(report, spec.digestKeys),
+      };
+    }
     if (!isRecord(mod) || typeof mod[spec.builder] !== "function") {
       return { ...base, status: "PRESENT_BUT_BUILDER_UNAVAILABLE", liveImported: false, contract: null, manifestSha256: null };
     }
