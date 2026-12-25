@@ -163,6 +163,9 @@ function run(): void {
       evidenceOnly: true,
       canOverrideCpuGate: false,
     },
+    // M308 tightening: explicit CPU_LIVE gate boolean (required by normalizeStudioPayload).
+    cpuLiveGatePassed: vm.cpuLiveGatePassed === true,
+    cpuLiveGateReason: vm.cpuLiveGateReason,
     proofDigests: vm.proofDrawer.pass1Digests.map((d) => ({ milestone: d.milestone, label: d.label, sha256: d.sha256 })),
     verticals: vm.verticalBadges.map((v) => ({
       verticalId: v.verticalId,
