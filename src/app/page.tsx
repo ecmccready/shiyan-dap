@@ -41,6 +41,65 @@ export default function HomePage() {
       <main className="mx-auto max-w-6xl min-w-0 space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         <SemiconductorDoor />
 
+        <section
+          aria-label="Compute / Silicon commercial launch path"
+          data-commercial-launch-strip
+          className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-5 sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8b96a6]">
+                Compute / Silicon · First Vertical Commercial Path
+              </p>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#e2e8f0]">
+                <span className="rounded-md border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2.5 py-1 font-medium text-[#5eead4]">
+                  1. Assessment
+                </span>
+                <span className="text-[#64748b]">→</span>
+                <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2.5 py-1">
+                  2. Proof
+                </span>
+                <span className="text-[#64748b]">→</span>
+                <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2.5 py-1">
+                  3. Acceptance
+                </span>
+                <span className="text-[#64748b]">→</span>
+                <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2.5 py-1">
+                  4. Pilot / License
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <Link
+                href="/launch"
+                className="rounded-lg border border-[#2dd4bf]/40 bg-[#2dd4bf]/10 px-3.5 py-2 font-medium text-[#5eead4] transition hover:border-[#2dd4bf]/70 hover:bg-[#2dd4bf]/20"
+              >
+                Commercial Launch Brief
+              </Link>
+              <Link
+                href="/workbench"
+                className="rounded-lg border border-white/[0.12] bg-[#0c0f14] px-3.5 py-2 text-[#f3f5f8] transition hover:border-white/[0.24]"
+              >
+                Open Workbench
+              </Link>
+              <Link
+                href="/workbench/equivalent-linear"
+                className="rounded-lg border border-white/[0.08] bg-[#0c0f14] px-3.5 py-2 text-[#b6c0ce] transition hover:border-[#2dd4bf]/40 hover:text-[#5eead4]"
+              >
+                Equivalent-Linear Studio
+              </Link>
+            </div>
+          </div>
+
+          <p className="mt-4 border-t border-white/[0.06] pt-3 font-mono text-[11px] leading-relaxed text-[#8b96a6]">
+            CPU_LIVE is the sole live customer execution substrate · Virtual Silicon &amp; Virtual
+            GPU metrics are SIMULATION_ONLY (evidenceOnly: true, canOverrideCpuGate: false) ·
+            customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN · Acquisition gate LOCKED (0 of 5)
+            · Physical board: needs real board.
+          </p>
+        </section>
+
         <LiveCpuProof />
 
         <CommercialProofAcceptancePanel />
