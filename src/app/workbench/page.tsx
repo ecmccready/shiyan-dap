@@ -16,6 +16,7 @@ import DistributedFabricStudioMount from "@/components/distributed-fabric/Distri
 import AgentWorkloadLoopStudioMount from "@/components/agent-workload-loop/AgentWorkloadLoopStudioMount";
 import NonlinearComputeDynamicsStudioMount from "@/components/nonlinear-compute-dynamics/NonlinearComputeDynamicsStudioMount";
 import NonlinearFoundryStudioMount from "@/components/nonlinear-foundry/NonlinearFoundryStudioMount";
+import VirtualGpuTrajectoryStudioMount from "@/components/virtual-gpu-trajectory/VirtualGpuTrajectoryStudioMount";
 
 export const dynamic = 'force-dynamic';
 
@@ -333,6 +334,8 @@ export default function WorkbenchDashboardPage() {
       <NonlinearComputeDynamicsStudioMount />
 
       <NonlinearFoundryStudioMount />
+
+      <VirtualGpuTrajectoryStudioMount />
     </main>
   );
 }
