@@ -15,6 +15,7 @@ import AgentNativeProductLoopMount from "@/components/product-studio/AgentNative
 import DistributedFabricStudioMount from "@/components/distributed-fabric/DistributedFabricStudioMount";
 import AgentWorkloadLoopStudioMount from "@/components/agent-workload-loop/AgentWorkloadLoopStudioMount";
 import NonlinearComputeDynamicsStudioMount from "@/components/nonlinear-compute-dynamics/NonlinearComputeDynamicsStudioMount";
+import NonlinearFoundryStudioMount from "@/components/nonlinear-foundry/NonlinearFoundryStudioMount";
 
 export const dynamic = 'force-dynamic';
 
@@ -330,6 +331,8 @@ export default function WorkbenchDashboardPage() {
       <AgentWorkloadLoopStudioMount />
 
       <NonlinearComputeDynamicsStudioMount />
+
+      <NonlinearFoundryStudioMount />
     </main>
   );
 }
