@@ -13,6 +13,7 @@ import ComputeLoopWorkbenchMount from "@/components/ComputeLoopWorkbenchMount";
 import ComputeProductWorkbenchMount from "@/components/product-studio/ComputeProductWorkbenchMount";
 import AgentNativeProductLoopMount from "@/components/product-studio/AgentNativeProductLoopMount";
 import DistributedFabricStudioMount from "@/components/distributed-fabric/DistributedFabricStudioMount";
+import AgentWorkloadLoopStudioMount from "@/components/agent-workload-loop/AgentWorkloadLoopStudioMount";
 
 export const dynamic = 'force-dynamic';
 
@@ -324,6 +325,8 @@ export default function WorkbenchDashboardPage() {
       <AgentNativeProductLoopMount />
 
       <DistributedFabricStudioMount />
+
+      <AgentWorkloadLoopStudioMount />
     </main>
   );
 }
