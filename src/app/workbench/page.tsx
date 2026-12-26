@@ -29,6 +29,70 @@ export default function WorkbenchDashboardPage() {
     <main className="max-w-3xl mx-auto p-8 text-zinc-300">
       <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
 
+      <section
+        aria-label="Compute / Silicon commercial launch navigation"
+        data-workbench-commercial-flow
+        className="mb-6 space-y-3 rounded-xl border border-white/[0.08] bg-[#11151c] p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8b96a6]">
+              Compute / Silicon · Commercial Flow
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#d1d8e3]">
+              <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2 py-0.5">
+                Assessment
+              </span>
+              <span className="text-[#64748b]">→</span>
+              <span className="rounded-md border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2 py-0.5 font-medium text-[#5eead4]">
+                Proof
+              </span>
+              <span className="text-[#64748b]">→</span>
+              <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2 py-0.5">
+                Acceptance
+              </span>
+              <span className="text-[#64748b]">→</span>
+              <span className="rounded-md border border-white/[0.08] bg-[#0c0f14] px-2 py-0.5">
+                Pilot / License
+              </span>
+            </div>
+          </div>
+
+          <nav aria-label="Workbench commercial links" className="flex flex-wrap items-center gap-2 text-xs">
+            <Link
+              href="/"
+              className="rounded-lg border border-white/[0.08] bg-[#0c0f14] px-2.5 py-1.5 text-[#b6c0ce] transition hover:border-white/[0.18] hover:text-white"
+            >
+              Entry
+            </Link>
+            <Link
+              href="/launch"
+              className="rounded-lg border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2.5 py-1.5 font-medium text-[#5eead4] transition hover:border-[#2dd4bf]/60 hover:bg-[#2dd4bf]/15"
+            >
+              Commercial Launch Brief
+            </Link>
+            <Link
+              href="/workbench/equivalent-linear"
+              className="rounded-lg border border-white/[0.12] bg-[#0c0f14] px-2.5 py-1.5 text-[#e2e8f0] transition hover:border-[#2dd4bf]/40 hover:text-[#5eead4]"
+            >
+              Equivalent-Linear Virtual Material
+            </Link>
+          </nav>
+        </div>
+
+        <details className="rounded-lg border border-white/[0.06] bg-[#0c0f14] px-3 py-2 text-xs text-[#8b96a6]">
+          <summary className="cursor-pointer list-none font-mono text-[11px] text-[#b6c0ce] hover:text-white">
+            Evidence &amp; commercial boundaries (click to expand)
+          </summary>
+          <p className="mt-2 leading-relaxed">
+            CPU_LIVE is the sole live customer execution substrate. Virtual Silicon, Virtual GPU
+            metrics, and Equivalent-Linear models are strictly SIMULATION_ONLY (evidenceOnly: true,
+            canOverrideCpuGate: false). Customer savings remain UNMEASURED_UNTIL_CUSTOMER_RUN.
+            Acquisition gate LOCKED (0 of 5). Physical board: needs real board.
+          </p>
+        </details>
+      </section>
+
       <ComputeSiliconCockpitBanner />
       <p className="text-sm text-zinc-400 mb-6">
         Live middleware: POST /api/v1/telemetry with predicted and observed. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. Optional auto_proof stores the result.
