@@ -355,5 +355,19 @@ jobs:
           echo "M489 merge-base $(git merge-base origin/main HEAD)"
           npx tsx scripts/check-m489-portable-experience-eval.ts
 
+      - name: Verify M490 standalone portable evaluator
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M490 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m490-standalone-portable-evaluator.ts
+
       - name: Production build
         run: npm run build

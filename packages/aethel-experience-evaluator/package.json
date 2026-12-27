@@ -1,0 +1,35 @@
+{
+  "name": "aethel-experience-evaluator",
+  "version": "1.0.0",
+  "description": "Standalone CPU_LIVE accumulated-experience evaluator for pre-seed technical diligence. Zero runtime dependencies. Requires only Node.js.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "aethel-eval": "./src/cli.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./receipt.schema.json": "./receipt.schema.json",
+    "./workload.schema.json": "./workload.schema.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "examples",
+    "README.md",
+    "receipt.schema.json",
+    "workload.schema.json"
+  ],
+  "scripts": {
+    "eval": "node ./src/cli.mjs",
+    "pack-info": "node ./src/cli.mjs pack-info"
+  }
+}

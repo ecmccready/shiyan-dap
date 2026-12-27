@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aethel.local/schemas/m490-portable-workload-v1.json",
+  "title": "M490 portable workload intake",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workloads"],
+  "properties": {
+    "schemaVersion": { "const": "m490-portable-workload-v1" },
+    "measuredRepeats": { "type": "integer", "minimum": 3, "maximum": 7 },
+    "workloads": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/workload" }
+    }
+  },
+  "$defs": {
+    "int32": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+    "modp": { "type": "integer", "minimum": 0, "maximum": 16777212 },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workloadId", "familyId", "role"],
+      "properties": {
+        "workloadId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+        "familyId": {
+          "enum": ["int-matmul", "int-gram", "int-sort", "modp-convolution", "modp-poly-square"]
+        },
+        "size": { "type": "integer", "minimum": 16, "maximum": 8192 },
+        "seed": { "type": "integer", "minimum": 1, "maximum": 1000000000 },
+        "role": { "enum": ["EXPERIENCE_WIN_CANDIDATE", "HONEST_NON_WIN_CANDIDATE"] },
+        "label": { "type": "string", "maxLength": 160 },
+        "payload": { "type": "object" }
+      }
+    }
+  }
+}

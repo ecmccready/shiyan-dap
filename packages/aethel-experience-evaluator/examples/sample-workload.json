@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "m490-portable-workload-v1",
+  "measuredRepeats": 3,
+  "workloads": [
+    {
+      "workloadId": "ext-sort-raw",
+      "familyId": "int-sort",
+      "role": "EXPERIENCE_WIN_CANDIDATE",
+      "label": "Caller-supplied integer array",
+      "payload": {
+        "kind": "vector",
+        "data": [9, 1, 8, 2, 7, 3, 6, 4, 5, 0, 19, 11, 18, 12, 17, 13, 16, 14, 15, 10, 29, 21, 28, 22, 27, 23, 26, 24, 25, 20, 39, 31, 38, 32, 37, 33, 36, 34, 35, 30, 49, 41, 48, 42, 47, 43, 46, 44, 45, 40, 59, 51, 58, 52, 57, 53, 56, 54, 55, 50, 63, 61, 62, 60]
+      }
+    },
+    {
+      "workloadId": "ext-conv-seed",
+      "familyId": "modp-convolution",
+      "size": 768,
+      "seed": 48934,
+      "role": "EXPERIENCE_WIN_CANDIDATE",
+      "label": "Parameterized modular convolution n=768"
+    },
+    {
+      "workloadId": "ext-ood-matmul",
+      "familyId": "int-matmul",
+      "size": 40,
+      "seed": 49099,
+      "role": "HONEST_NON_WIN_CANDIDATE",
+      "label": "OOD matmul n=40 with no accumulated fingerprint"
+    }
+  ]
+}

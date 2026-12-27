@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aethel.local/schemas/m490-portable-experience-eval-receipt-v1.json",
+  "title": "M490 portable experience evaluation receipt",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "contract",
+    "milestone",
+    "intake",
+    "experienceArtifact",
+    "boundaryMode",
+    "boundaryVerified",
+    "results",
+    "winCount",
+    "nonWinCount",
+    "allParity",
+    "honesty",
+    "receiptSha256"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "m490-portable-experience-eval-receipt-v1" },
+    "contract": { "const": "aethel.aethel-asset.m490-standalone-portable-evaluator/1" },
+    "milestone": { "const": "M490" },
+    "boundaryMode": { "enum": ["FRESH_PROCESS_COLD_RESTART", "STATELESS_FRESH_EVALUATOR_BOUNDARY"] },
+    "boundaryVerified": { "type": "boolean" },
+    "winCount": { "type": "integer", "minimum": 0 },
+    "nonWinCount": { "type": "integer", "minimum": 0 },
+    "allParity": { "type": "boolean" },
+    "receiptSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "honesty": {
+      "type": "object",
+      "required": [
+        "liveExecutionSubstrate",
+        "customerSavingsStatus",
+        "claimedAchievedSavings",
+        "billingWritesEnabled",
+        "autoBillingAllowed"
+      ],
+      "properties": {
+        "liveExecutionSubstrate": { "const": "CPU_LIVE" },
+        "customerSavingsStatus": { "const": "UNMEASURED_UNTIL_CUSTOMER_RUN" },
+        "claimedAchievedSavings": { "const": false },
+        "billingWritesEnabled": { "const": false },
+        "autoBillingAllowed": { "const": false }
+      }
+    }
+  }
+}
