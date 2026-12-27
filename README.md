@@ -12,11 +12,12 @@ $$
 
 **Why this matters alongside raw hardware.** Faster chips raise peak throughput, but a real distributed workload also pays for moving data through memory, exchanging it across the network, waiting at barriers, and starting and coordinating workers. Those costs sit between the workload and the hardware, and they are where much of a compute budget quietly goes. Shiyan measures all five cost terms together, credits only work that an independent check confirms, and turns each verified run into a reusable execution strategy. The result is a software path to efficiency that complements hardware investment rather than waiting on it.
 
-**Commercial launch position (through M487, `origin/main` `7989d355`).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the Compute/Silicon first vertical. The Aethel Node technology asset (core architecture and protocol, verification, five-term Value accounting, verified playbooks, benchmarks, and a read-only licensing specification) is consolidated behind calm commercial surfaces and read-only Studio APIs, and a self-contained evaluation capability lets a reviewer reproduce and audit the evidence independently. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+**Commercial launch position (through M488–M489 on `origin/main` `49f8557b`, with M490 on open PR [#511](https://github.com/ecmccready/shiyan-dap/pull/511)).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the Compute/Silicon first vertical. The Aethel Node technology asset (core architecture and protocol, verification, five-term Value accounting, verified playbooks, benchmarks, and a read-only licensing specification) is consolidated behind calm commercial surfaces and read-only Studio APIs. M488 adds a fail-closed accumulated-experience `CPU_LIVE` advantage proof. M489 turns that proof into a portable outside-evaluator product at [`/eval`](https://shiyan-dap.vercel.app/eval). M490, currently on PR #511 and not yet merged to `main`, packages a genuinely standalone evaluator that runs outside the repository. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
 **Live product:** [https://shiyan-dap.vercel.app](https://shiyan-dap.vercel.app)
 **Commercial Launch Studio:** [https://shiyan-dap.vercel.app/launch](https://shiyan-dap.vercel.app/launch)
 **Consolidated Asset Studio:** [https://shiyan-dap.vercel.app/asset](https://shiyan-dap.vercel.app/asset)
+**Portable Experience Evaluation:** [https://shiyan-dap.vercel.app/eval](https://shiyan-dap.vercel.app/eval)
 **Compute Studio:** [https://shiyan-dap.vercel.app/workbench](https://shiyan-dap.vercel.app/workbench)
 **Repository:** [https://github.com/ecmccready/shiyan-dap](https://github.com/ecmccready/shiyan-dap)
 
@@ -47,7 +48,21 @@ Shiyan is designed so a buyer decides on evidence from their own workload, not o
 
 ---
 
-## The consolidated Aethel Node stack through M487
+## Scope of acquisition from bootstrap / pre-seed status
+
+Shiyan DAP / Aethel Node is still a bootstrap / pre-seed technical asset. The commercial progression is to connect the core algorithm to a diligence-ready artifact a reviewer can inspect without waiting on a first customer:
+
+- **Portable outside-the-repository evaluator.** M489 ships the in-product evaluation path (`/eval`, `/api/v1/orchestrator/experience-evaluation`, `scripts/eval-m489-portable-experience.ts`). M490, on PR #511, adds `packages/aethel-experience-evaluator/`, a zero-runtime-dependency Node.js package that can be packed, unpacked into an isolated directory, and run on caller-supplied raw payloads.
+- **Replayable SHA-256 / Merkle receipts.** Each verified run seals a receipt a third party can recompute. M475 already shipped portable SHA-256 and Merkle proof receipts; M488–M490 extend that pattern to accumulated-experience evaluation.
+- **Full five-term Value accounting.** Every comparison charges Compute + Memory + Network + Coordination + Overhead. Arm B pays fingerprint, lookup, selection, verification, reload, and coordination cost in full.
+- **Honest non-win registry.** Out-of-distribution and other non-win workloads retain the baseline fail-closed and stay visible. A retained baseline is reported as a non-win, not rewritten as a saving.
+- **M471 read-only licensing specification.** Stage 1 Compute/Silicon entitlements remain a read-only specification (`billingWritesEnabled: false`). Conversion still requires a verified customer run and human commercial approval.
+
+This is a credible step toward **pre-seed technical diligence**. It is **not** a claim of customer-proven savings. Customer production workloads remain `UNMEASURED_UNTIL_CUSTOMER_RUN`. The acquisition gate remains `LOCKED (0 of 5)`. `billingWritesEnabled: false`, `autoBillingAllowed: false`, and `autoMergeAllowed: false`. Engineering progress on the evaluator, receipts, and accounting does not require customer acquisition as a prerequisite.
+
+---
+
+## The consolidated Aethel Node stack through M490
 
 ### Piecewise Equivalent-Linear & Tangent-Modulus Virtual Material (M368–M447)
 
@@ -92,6 +107,32 @@ This sequence fixed the M442/M440 Merkle root consistency, added an out-of-distr
 
 The consolidated Computational Advantage scoreboard and non-win registry (M480), the Aethel Asset Merkle lineage (M481), and the full-stack convergence gate (M487) close the sequence.
 
+### Accumulated-experience advantage, portable evaluation, and standalone evaluator (M488–M490)
+
+**M488 — accumulated-experience computable advantage (merged, PR [#509](https://github.com/ecmccready/shiyan-dap/pull/509)).** Reproduce with `npm run check:m488-accumulated-experience-advantage`. Arm A is cold-start / zero experience. Arm B reloads persisted verified experience across a fresh child-process restart and pays full overhead. The M488 landing run on `main` recorded **5/5 repeatable `CPU_LIVE` wins** across 5 fresh child-process restarts, with 100% bit-exact parity:
+
+| Workload | Mean net full-cost reduction | Mean speedup | Wins |
+| --- | --- | --- | --- |
+| `int-sort` | **70.42%** | **3.38x** | 5/5 |
+| `modp-convolution` | **53.66%** | **2.16x** | 5/5 |
+| `modp-poly-square` | **50.25%** | **2.01x** | 5/5 |
+| `int-matmul` | **17.12%** | **1.21x** | 5/5 |
+| `int-gram` | **8.47%** | **1.09x** | 5/5 |
+
+The honest OOD holdout retained the baseline on **0/5** wins. The landing-run deterministic proof SHA-256 is `da42c7287ff035aa7ced71d546c064c5b290ce5abb7e22058199d8891d64de95`. Five adversarial probes (tampered seal, unknown strategy, parity mismatch, overclaim of a non-win, uncounted overhead) were rejected fail-closed, and the honest control artifact was accepted. These are controlled `CPU_LIVE` diligence measurements. Wall-clock percentages can vary by machine; later `main` CI reruns have reproduced the 5/5 win / 0/5 OOD verdicts with different live timings. They are not customer results.
+
+**M489 — portable accumulated-experience evaluation product (merged, PR [#510](https://github.com/ecmccready/shiyan-dap/pull/510)).** Surfaces: [`/eval`](https://shiyan-dap.vercel.app/eval), [`/api/v1/orchestrator/experience-evaluation`](https://shiyan-dap.vercel.app/api/v1/orchestrator/experience-evaluation), and `scripts/eval-m489-portable-experience.ts`. An outside evaluator can supply a validated `CPU_LIVE` workload, run Cold Start versus Persisted Experience, inspect full cost accounting and honest non-win drawers, and verify a SHA-256 receipt. Customer acquisition is not required to run the evaluation.
+
+**M490 — standalone outside-the-repository evaluator (open PR [#511](https://github.com/ecmccready/shiyan-dap/pull/511); not yet on `main`).** Package: `packages/aethel-experience-evaluator/`. Integration guide: `docs/portable-evaluator-integration.md`. The package is a genuinely standalone, zero-runtime-dependency Node.js evaluator. On PR #511 it was verified in an isolated `/tmp` unpack outside the repository on caller-supplied raw payloads:
+
+| Workload | Arm A full cost | Arm B full cost | Verdict |
+| --- | --- | --- | --- |
+| `raw-int-sort-win` | 40.91 ms | 3.12 ms | `EXPERIENCE_ADVANTAGE_VERIFIED` |
+| `raw-modp-convolution-win` | 11.02 ms | 6.84 ms | `EXPERIENCE_ADVANTAGE_VERIFIED` |
+| `raw-ood-matmul-nonwin` | baseline retained | baseline retained | `BASELINE_RETAINED_FAIL_CLOSED` |
+
+Receipts were independently verified with `node:crypto` canonical SHA-256 recomputation. These isolated-unpack timings are diligence measurements from that PR #511 run. GitHub Actions on the same PR reproduced the win / non-win verdicts with different live timings. M490 remains unmerged.
+
 ### Live commercial surfaces and read-only Studio APIs
 
 | Surface | Purpose |
@@ -99,15 +140,17 @@ The consolidated Computational Advantage scoreboard and non-win registry (M480),
 | [`/`](https://shiyan-dap.vercel.app) | Compute/Silicon front page and commercial entry (other verticals preserved in their own areas) |
 | [`/launch`](https://shiyan-dap.vercel.app/launch) | Commercial Launch Studio: four-stage value flow, verified value position, collapsed virtual bottleneck evidence, honest boundaries and agent dossier |
 | [`/asset`](https://shiyan-dap.vercel.app/asset) | Consolidated Aethel Node Asset Studio: five-term Value, core asset overview, compounding and evaluation panel |
+| [`/eval`](https://shiyan-dap.vercel.app/eval) | Portable accumulated-experience evaluation: outside-evaluator workload intake, full cost accounting, non-win drawers, SHA-256 receipt verification |
 | [`/workbench`](https://shiyan-dap.vercel.app/workbench) | Compute Studio with the four-stage commercial flow and cross-links to `/`, `/launch`, and `/asset` |
 | [`/workbench/equivalent-linear`](https://shiyan-dap.vercel.app/workbench/equivalent-linear) | Equivalent-linear material studio with progressive-disclosure benchmark tables |
 
-All Studio APIs below are read-only `GET` endpoints served with `Cache-Control: no-store`:
+The Studio APIs below are served with `Cache-Control: no-store`. The first four are read-only `GET` endpoints. The M489 experience-evaluation API accepts `GET` for the catalog and `POST` for an evaluation run:
 
 - [`/api/v1/orchestrator/virtual-gpu-trajectory`](https://shiyan-dap.vercel.app/api/v1/orchestrator/virtual-gpu-trajectory) (M422)
 - [`/api/v1/orchestrator/equivalent-linear-material`](https://shiyan-dap.vercel.app/api/v1/orchestrator/equivalent-linear-material) (M442, canonical M440 root since M448)
 - [`/api/v1/orchestrator/commercial-launch-dossier`](https://shiyan-dap.vercel.app/api/v1/orchestrator/commercial-launch-dossier) (M457)
 - [`/api/v1/orchestrator/aethel-asset`](https://shiyan-dap.vercel.app/api/v1/orchestrator/aethel-asset) (M482)
+- [`/api/v1/orchestrator/experience-evaluation`](https://shiyan-dap.vercel.app/api/v1/orchestrator/experience-evaluation) (M489; `GET` catalog and `POST` evaluate)
 
 ---
 
@@ -162,6 +205,21 @@ Full-stack convergence gates (M347, M367) audit both sequences end to end.
 
 ---
 
+## Connectivity reference architecture
+
+Shiyan’s five-term Value accounting explicitly prices **Compute + Memory + Network + Coordination + Overhead**. Fail-closed cryptographic receipts and portable out-of-repo verification are designed so a reviewer can check a result without trusting the presenting environment. That combination is a **connectivity reference architecture** for distributed, bandwidth-constrained, latency-sensitive, or intermittent-link compute-and-connectivity environments.
+
+**Illustrative architectural target.** SpaceX / Starlink-class orbital-edge, aerospace, and telecom-grade networks are used here only as an applicability reference for high-stakes distributed connectivity: scarce bandwidth, variable latency, intermittent links, and a high cost of unverified or unaccounted work. This README does **not** claim or imply any partnership, contract, endorsement, deployment, or customer relationship with SpaceX.
+
+What transfers from the current `CPU_LIVE` evidence to that reference architecture:
+
+- **Network and coordination are first-class costs.** A strategy that looks faster on raw compute can still lose Value once data movement, barriers, and worker coordination are charged.
+- **Receipts survive a disconnected reviewer.** SHA-256 sealed receipts, independent `node:crypto` recomputation, and the M490 isolated unpack path let an outside party verify a result after the fact.
+- **Fail-closed non-wins stay visible.** When a fingerprint does not match, the baseline is retained. That is the conservative behavior a high-stakes link needs: no silent substitution, no fabricated saving.
+- **Live substrate remains CPU.** GPU/TPU remain `NOT_AVAILABLE`. Virtual Silicon remains `SIMULATION_ONLY`. Nothing in this section is a flight, orbital, or telecom deployment claim.
+
+---
+
 ## Evidence boundaries
 
 We would rather state plainly where the platform stands than overstate it.
@@ -202,6 +260,7 @@ Internal verification-gate measurements in this repository are controlled engine
 - Explore the live product: [https://shiyan-dap.vercel.app](https://shiyan-dap.vercel.app)
 - See the commercial launch flow: [`/launch`](https://shiyan-dap.vercel.app/launch)
 - Inspect the consolidated asset: [`/asset`](https://shiyan-dap.vercel.app/asset)
+- Run a portable experience evaluation: [`/eval`](https://shiyan-dap.vercel.app/eval)
 - Open the Compute Studio: [https://shiyan-dap.vercel.app/workbench](https://shiyan-dap.vercel.app/workbench)
 - Review proof and acceptance: [`/workbench/proof`](https://shiyan-dap.vercel.app/workbench/proof) · [`/workbench/acceptance`](https://shiyan-dap.vercel.app/workbench/acceptance)
 - Pilot path: [`/workbench/pilot`](https://shiyan-dap.vercel.app/workbench/pilot)
@@ -217,7 +276,7 @@ Commercial use, pilots, and licensing are governed by [LICENSE](LICENSE).
 - **Verified execution and cost accounting (`CPU_LIVE`).** Multi-worker execution adapters, a conserved 5-term system Value ledger (M328), and an independent replay oracle (M351), with regime-aware calibration across 12 `CPU_LIVE` workload classes (M310, M311, M331).
 - **Virtual Silicon Foundry (`SIMULATION_ONLY`).** Multiscale topology, collective congestion, memory-hierarchy, and coordination fault-envelope simulators (M333–M336, M354), with sim-to-real falsification (M337, M357).
 - **Equivalent-linear virtual material and virtual bottleneck evidence.** Piecewise secant and tangent moduli calibrated on `CPU_LIVE` (M428–M447), and the virtual GPU bottleneck and economics plane (M408–M427, `SIMULATION_ONLY`).
-- **Consolidated Aethel Node asset (`src/lib/aethel-asset/`).** Core protocol manifest, five-term Value engine, consolidated playbook, licensing specification, self-contained evaluation, portable receipts, auditor verifier, and 4-way compounding proof (M468–M487).
+- **Consolidated Aethel Node asset (`src/lib/aethel-asset/`).** Core protocol manifest, five-term Value engine, consolidated playbook, licensing specification, self-contained evaluation, portable receipts, auditor verifier, and 4-way compounding proof (M468–M487). M488 adds the accumulated-experience `CPU_LIVE` advantage proof. M489 adds the portable evaluation product (`/eval`, experience-evaluation API, `scripts/eval-m489-portable-experience.ts`). M490, on PR #511, adds the standalone package `packages/aethel-experience-evaluator/`.
 - **Recursive optimization and lineage.** Monotone verified `self()` discovery (M338, M358), strategy memory and playbooks (M339, M356, M359), and Merkle lineage (M340, M360, M440, M456, M481).
 - **Commercial pipeline.** Workspace A and Workbench B under the canonical `aethel.execution/1` protocol (M172), unified Proof & Acceptance surfaces (M174, M177), the agent-acquisition conversion bridge (M361), and the commercial launch surfaces (M448–M467).
 - **Earlier foundations.** Verified execution, persistence, generalization, the Virtual Silicon Foundry and Reusable Design Network, durable learning, and commercial evidence surfaces (V1.5 through M327) are documented in [`docs/`](docs/).
@@ -264,8 +323,13 @@ Then open http://localhost:3000. For a production check, run `npm run lint`, `np
 | Aethel Asset Consolidation | M478 4-way compounding proof | `npx tsx scripts/check-m478-four-way-compounding.ts` |
 | Aethel Asset Consolidation | M479 bounded extrapolation guard | `npx tsx scripts/check-m479-extrapolation-guard.ts` |
 | Aethel Asset Consolidation | M487 asset convergence gate | `npx tsx scripts/check-m487-asset-convergence.ts` |
+| Accumulated-experience advantage | M488 accumulated-experience advantage | `npm run check:m488-accumulated-experience-advantage` |
+| Portable experience evaluation | M489 portable experience evaluation | `npx tsx scripts/check-m489-portable-experience-eval.ts` |
+| Portable experience evaluation | M489 outside-evaluator CLI | `npx tsx scripts/eval-m489-portable-experience.ts` |
 
-Every milestone check lives in [`scripts/`](scripts/), and milestone notes live in [`docs/`](docs/). GitHub Actions `validate` runs lint, type checking, and the functional M181–M252, M307–M309, and P0 gates on every pull request.
+M490’s standalone evaluator gate lives on PR #511 (`scripts/check-m490-standalone-portable-evaluator.ts`) and is not yet on `main`.
+
+Every milestone check lives in [`scripts/`](scripts/), and milestone notes live in [`docs/`](docs/). GitHub Actions `validate` runs lint, type checking, the functional M181–M252, M307–M309, and P0 gates, and the M488 and M489 gates on every pull request.
 
 ---
 
@@ -274,9 +338,10 @@ Every milestone check lives in [`scripts/`](scripts/), and milestone notes live 
 **Next-phase trajectory (commercial launch through pre-seed readiness):**
 
 1. **Asset consolidation (M468–M487) — complete.** Core architecture and protocol, verification, five-term Value, playbooks, benchmarks, and licensing specification consolidated; self-contained evaluation and 4-way compounding proof shipped; calm `/launch` and `/asset` surfaces live.
-2. **Unseen-workload and extrapolation generalization.** Close the honestly reported out-of-range extrapolation gap (M449 `0.3109`, M479 `0.3028`, both `NOT_PROMOTED`) and extend stress testing toward workloads outside the deterministic M254 families, promoting only verified improvements.
-3. **First live customer `CPU_LIVE` proof runs.** Move customer savings from `UNMEASURED_UNTIL_CUSTOMER_RUN` to measured, independently verified customer evidence through Assessment → Proof Pilot → Acceptance Gate.
-4. **Pre-seed and commercial scale readiness.** Package the consolidated, agent-ready asset, reproducible evaluation, and customer proof into a diligence-ready commercial position, then scale the Compute/Silicon license path.
+2. **Accumulated-experience proof and portable evaluation (M488–M490).** M488 landing proof and M489 `/eval` product are merged on `main`. M490 standalone outside-the-repository evaluator is on open PR #511. These are diligence artifacts. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+3. **Unseen-workload and extrapolation generalization.** Close the honestly reported out-of-range extrapolation gap (M449 `0.3109`, M479 `0.3028`, both `NOT_PROMOTED`) and extend stress testing toward workloads outside the deterministic M254 families, promoting only verified improvements.
+4. **First live customer `CPU_LIVE` proof runs.** Move customer savings from `UNMEASURED_UNTIL_CUSTOMER_RUN` to measured, independently verified customer evidence through Assessment → Proof Pilot → Acceptance Gate.
+5. **Pre-seed and commercial scale readiness.** Package the consolidated, agent-ready asset, reproducible evaluation, portable receipts, and customer proof into a diligence-ready commercial position, then scale the Compute/Silicon license path. Acquisition gate remains `LOCKED (0 of 5)` until that customer evidence exists.
 
 Software: Level 4 plant + M1–M5 4D state-compression engine remain the production core. Commercial surfaces (compute-proof, offer, journey, pilot, launch, asset) convert after measured proof. Payment follows verified improvement.
 
