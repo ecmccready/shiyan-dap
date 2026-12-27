@@ -51,7 +51,6 @@ export const AETHEL_ASSET_NEW_FILES_M488: readonly string[] = Object.freeze([
   "scripts/check-m488-accumulated-experience-advantage.ts",
   "scripts/m488-arm-b-fresh-instance.ts",
   ".github/workflows/ci.yml",
-  "package.json",
 ]);
 
 export type M488WorkloadRole = "EXPERIENCE_WIN_CANDIDATE" | "HONEST_NON_WIN_CANDIDATE";

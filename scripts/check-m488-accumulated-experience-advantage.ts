@@ -142,7 +142,7 @@ function main(): void {
     new RegExp("<" + "an" + "y>"),
   ];
   for (const rel of AETHEL_ASSET_NEW_FILES_M488) {
-    if (rel === ".github/workflows/ci.yml" || rel === "package.json") continue;
+    if (rel === ".github/workflows/ci.yml") continue;
     const text = readFileSync(path.join(ROOT, rel), "utf8");
     for (const re of banned) {
       assert.equal(re.test(text), false, "banned pattern " + String(re) + " in " + rel);
