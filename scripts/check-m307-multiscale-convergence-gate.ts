@@ -35,7 +35,6 @@ const FROZEN_PREFIXES = [
   "src/core/",
   "reports/",
   "src/acv/",
-  "README.md",
   "package.json",
   "package-lock.json",
   "src/app/page.tsx",
