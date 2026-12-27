@@ -327,5 +327,19 @@ jobs:
       - name: Verify M309 CI regression lock-in
         run: npx tsx scripts/check-m309-ci-regression-lockin.ts
 
+      - name: Verify M488 accumulated-experience computable advantage
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M488 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m488-accumulated-experience-advantage.ts
+
       - name: Production build
         run: npm run build
