@@ -209,7 +209,7 @@ export const M532_CANONICAL_REQUESTS: readonly M532PolicyRequest[] = Object.free
   Object.freeze({ regime: "BOUNDED_CPU_JITTER", claimedPromotion: "PROMOTED", normalizedDistanceBeyondEnvelope: 0, relativeUncertainty: 0.1 }),
 ] as const);
 
-let cached: M532PolicyManifest | null = null;
+const cached: M532PolicyManifest | null = null;
 
 export function buildM532AbstentionPolicyManifest(repoRoot: string = process.cwd()): M532PolicyManifest {
   if (cached !== null && repoRoot === process.cwd()) return cached;
