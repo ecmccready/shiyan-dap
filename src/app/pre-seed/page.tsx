@@ -22,17 +22,17 @@ export const metadata: Metadata = {
     "Compute / Silicon Bootstrap to Pre-Seed commercial trajectory: asset consolidation, self-contained evaluation, compounding proof, and a read-only IP and licensing foundation. CPU_LIVE is the sole live substrate; Virtual Silicon is SIMULATION_ONLY.",
 };
 
-export const PRESEED_HERO_TITLE = "See what is verified now, and what waits for a customer run." as const;
+const PRESEED_HERO_TITLE = "See what is verified now, and what waits for a customer run." as const;
 
-export const PRESEED_EVIDENCE_FOOTER =
+const PRESEED_EVIDENCE_FOOTER =
   'CPU is the sole live customer execution substrate \u00b7 GPU/TPU NOT_AVAILABLE \u00b7 Virtual Silicon SIMULATION_ONLY (canOverrideCpuGate: false) \u00b7 4D-SCP STUB_ONLY \u00b7 Physical chip NOT_ESTABLISHED \u00b7 Customer savings UNMEASURED_UNTIL_CUSTOMER_RUN \u00b7 Acquisition gate LOCKED (0 of 5) \u00b7 billingWritesEnabled: false \u00b7 Physical board remains "needs real board".' as const;
 
-export interface PreSeedDiligenceLink {
+interface PreSeedDiligenceLink {
   readonly href: string;
   readonly label: string;
 }
 
-export const PRESEED_DILIGENCE_LINKS: readonly PreSeedDiligenceLink[] = Object.freeze([
+const PRESEED_DILIGENCE_LINKS: readonly PreSeedDiligenceLink[] = Object.freeze([
   { href: "/evaluate", label: "Pilot Evaluation (/evaluate)" },
   { href: "/asset", label: "Asset Studio (/asset)" },
   { href: "/foundry", label: "Virtual Silicon Foundry (/foundry)" },
