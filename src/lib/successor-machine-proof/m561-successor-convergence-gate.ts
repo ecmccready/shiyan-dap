@@ -41,6 +41,30 @@ export const M561_PASS3_FILES: readonly string[] = Object.freeze([
   "scripts/check-m561-successor-convergence-gate.ts",
 ]);
 
+/** Frozen prefixes shared with the M561 check script. Later additive files are not frozen. */
+export const M561_FROZEN_PREFIXES: readonly string[] = Object.freeze([
+  "src/lib/level4/",
+  "hw/scp4d/",
+  "src/scp/",
+  "src/app/api/v1/runs",
+  "src/app/api/v1/exec/",
+  "src/lib/aethel-v1/",
+  "src/lib/aethel-exec/",
+  "src/core/",
+  "reports/",
+  "src/acv/",
+  "fixtures/",
+  "README.md",
+  "src/app/page.tsx",
+  "package.json",
+  "package-lock.json",
+  "db/migrations",
+  "next.config.ts",
+  "src/lib/customer-execution/",
+  "src/lib/unified-proof-evidence/",
+  "src/components/UnifiedProofEvidenceCard.tsx",
+]);
+
 export interface AdversarialProbeResult {
   readonly probeId: string;
   readonly attack: string;
@@ -190,7 +214,11 @@ export function buildM561SuccessorConvergenceManifest(root: string = process.cwd
       .split("\n")
       .map((s) => s.trim())
       .filter((s) => s.length > 0 && s !== "tsconfig.tsbuildinfo" && !s.startsWith(".next/") && s !== "next-env.d.ts");
-    for (const f of changed) if (!M561_PASS3_FILES.includes(f)) frozenPathsTouched.push(f);
+    for (const f of changed) {
+      for (const frozen of M561_FROZEN_PREFIXES) {
+        if (f === frozen || f.startsWith(frozen)) frozenPathsTouched.push(f);
+      }
+    }
     for (const s of ["scripts/check-acv-2-7-scp.ts", "scripts/check-acv-2-8-predictive.ts", "src/app/page.tsx", "README.md"]) {
       if (readFileSync(path.join(root, s), "utf8") !== git(root, "show origin/main:" + s)) sealedAcvUnchanged = false;
     }
