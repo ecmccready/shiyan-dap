@@ -341,5 +341,19 @@ jobs:
           echo "M488 merge-base $(git merge-base origin/main HEAD)"
           npx tsx scripts/check-m488-accumulated-experience-advantage.ts
 
+      - name: Verify M489 portable accumulated-experience evaluation
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M489 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m489-portable-experience-eval.ts
+
       - name: Production build
         run: npm run build
