@@ -320,10 +320,12 @@ export function buildM480AdvantageScoreboardManifest(): M480AdvantageScoreboardM
           ev.regimeId +
           " NOT_PROMOTED (EL RMSE=" +
           String(ev.equivalentLinearRmse) +
-          " vs Pure Linear=" +
-          String(ev.pureLinearRmse) +
-          ", Global Nonlinear=" +
-          String(ev.globalNonlinearRmse) +
+          " vs " +
+          ev.bestBaselineName +
+          "=" +
+          String(ev.bestBaselineRmse) +
+          "; " +
+          ev.note +
           ")",
       }),
     );
