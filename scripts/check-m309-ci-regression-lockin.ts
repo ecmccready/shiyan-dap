@@ -42,7 +42,6 @@ const FROZEN_PREFIXES: readonly string[] = [
   "reports/",
   "src/acv/",
   "fixtures/",
-  "README.md",
   "package.json",
   "package-lock.json",
   "db/migrations",

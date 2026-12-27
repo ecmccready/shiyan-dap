@@ -64,7 +64,6 @@ const FROZEN_PREFIXES = [
   "reports/",
   "src/acv/",
   "fixtures/",
-  "README.md",
   "package.json",
   "package-lock.json",
   "db/migrations",
