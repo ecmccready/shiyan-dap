@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AethelAssetStudioShell from "@/components/aethel-asset/AethelAssetStudioShell";
+import ComputeStudioNavBar from "@/components/bootstrap-preseed/ComputeStudioNavBar";
 
 /**
  * M485 - Dedicated Aethel Node Consolidated Asset & Evaluation Studio route.
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 export default function AethelAssetPage() {
   return (
     <main data-aethel-asset-route>
+      {/* M544 - surgical additive Compute / Silicon Studio navigation. Existing content and cross-links preserved. */}
+      <ComputeStudioNavBar activeRoute="/asset" />
       {/* M508 - surgical additive cross-link to the /evaluate Pilot Evaluation Studio. */}
       <nav
         aria-label="Pilot Evaluation cross-link"

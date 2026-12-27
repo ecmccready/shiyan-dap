@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CommercialLaunchStudioShell from "@/components/commercial-launch/CommercialLaunchStudioShell";
+import ComputeStudioNavBar from "@/components/bootstrap-preseed/ComputeStudioNavBar";
 
 /**
  * M462 - Dedicated Compute / Silicon Commercial Launch route.
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 export default function CommercialLaunchPage() {
   return (
     <main data-commercial-launch-route>
+      {/* M544 - surgical additive Compute / Silicon Studio navigation. Existing content and cross-links preserved. */}
+      <ComputeStudioNavBar activeRoute="/launch" />
       {/* M508 - surgical additive cross-link to the /evaluate Pilot Evaluation Studio. */}
       <nav
         aria-label="Pilot Evaluation cross-link"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EvaluateStudioShell from "@/components/production-launch/EvaluateStudioShell";
+import ComputeStudioNavBar from "@/components/bootstrap-preseed/ComputeStudioNavBar";
 
 /**
  * M508 - Dedicated Compute / Silicon Pilot Evaluation Studio route.
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
 export default function EvaluateStudioPage() {
   return (
     <main data-evaluate-route>
+      {/* M544 - surgical additive Compute / Silicon Studio navigation. Existing content and cross-links preserved. */}
+      <ComputeStudioNavBar activeRoute="/evaluate" />
       <EvaluateStudioShell />
     </main>
   );
