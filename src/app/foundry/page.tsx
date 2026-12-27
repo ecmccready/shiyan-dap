@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import VirtualSiliconFoundryShell from "@/components/virtual-silicon-foundry/VirtualSiliconFoundryShell";
+import ComputeStudioNavBar from "@/components/bootstrap-preseed/ComputeStudioNavBar";
 
 /**
  * M528 - Dedicated Shiyan Virtual Silicon Foundry Studio route.
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
 export default function VirtualSiliconFoundryPage() {
   return (
     <main data-foundry-route>
+      {/* M544 - surgical additive Compute / Silicon Studio navigation. Existing content and cross-links preserved. */}
+      <ComputeStudioNavBar activeRoute="/foundry" />
       <VirtualSiliconFoundryShell />
     </main>
   );
