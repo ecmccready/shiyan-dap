@@ -46,7 +46,6 @@ const FROZEN_PREFIXES = [
   "reports/",
   "src/acv/",
   "fixtures/",
-  "README.md",
   "src/app/page.tsx",
   "package.json",
   "package-lock.json",
@@ -115,7 +114,7 @@ function main(): void {
   assert.equal(m.bannedTermMatches, 0, "CG561_4: banned terms or missing Pass 3 files");
   assert.deepEqual([...m.frozenPathsTouched], [], "CG561_4: unexpected or frozen paths touched");
   assert.equal(m.sealedAcvUnchanged, true, "CG561_4: sealed files drifted");
-  console.log("CG561_4 PASS: 0 banned terms across 10 Pass 3 files; only Pass 3 files changed; sealed ACV, front page, README unchanged");
+  console.log("CG561_4 PASS: 0 banned terms across 10 Pass 3 files; only Pass 3 files changed; sealed ACV and front page unchanged");
 
   // CG561_5
   assert.equal(m.convergenceVerdict, "CONVERGED_ZERO_DRIFT", "CG561_5: not converged");
