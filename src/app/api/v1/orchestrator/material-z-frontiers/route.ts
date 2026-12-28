@@ -7,9 +7,9 @@ import { buildM619FrontiersResponse, parseFrontiersQuery } from "@/lib/material-
  *
  * GET /api/v1/orchestrator/material-z-frontiers[?section=summary|l3|open-ended|validation|ledger|honesty]
  *
- * Self-contained against origin/main plus M618 (same pass). Imports no Pass 1 (M608-M612) or
- * Pass 2 (M613-M617) module. The payload builder lives in m619-frontiers-payload.ts because
- * Next.js route modules may export only handlers and route config.
+ * Serves live verified M608-M618 evidence through the memoized payload builder in
+ * m619-frontiers-payload.ts, because Next.js route modules may export only handlers and
+ * route config. GET remains read-only with Cache-Control: no-store.
  */
 
 export const dynamic = "force-dynamic";

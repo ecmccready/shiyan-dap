@@ -9,13 +9,14 @@ import { FRONTIERS_HONESTY_FOOTER } from "@/lib/material-z-frontiers/m618-indepe
  * Pass 3, PR 3 of 5 in the M608-M622 Post-L_2 Frontiers sequence.
  *
  * Calm, premium dark-studio card in the Material Z and E3 visual language. It presents the three
- * post-L_2 frontiers from the self-contained M619 payload builder:
- *   1. Recursive meta-learning L_2 -> L_3;
- *   2. Open-ended primitive induction across unseen environments;
+ * post-L_2 frontiers from the live M619 payload builder:
+ *   1. Recursive meta-learning L_2 -> L_3 (M612);
+ *   2. Open-ended primitive induction and transfer across unseen environments (M616/M617);
  *   3. Independent external validation protocol (M618).
  *
- * Honest economics stay visible: N = 1 full cost is NOT_PROMOTED, N = 10 is PROMOTED, and the
- * internal reference benchmark is kept separate from customer runs
+ * Honest economics stay visible: N = 1 full cost is NOT_PROMOTED, N = 10 is PROMOTED, L_3 versus
+ * the stronger chain L_2 stays NOT_PROMOTED at N = 10, OOD controls abstain, and the internal
+ * reference benchmark is kept separate from customer runs
  * (customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN). Server-rendered, no client state.
  */
 
@@ -41,6 +42,16 @@ export interface MaterialZFrontiersCardView {
     readonly status: string;
     readonly l3ConstructedByL2: string;
     readonly l3ImprovesL2ConstructionProcess: string;
+    readonly l3GateSha256: string;
+    readonly cL3Construct: number;
+    readonly n1Verdict: string;
+    readonly n1NetGainPct: number;
+    readonly n10Verdict: string;
+    readonly n10NetGainPct: number;
+    readonly nStarL3: number | null;
+    readonly recursionStopVerdict: string;
+    readonly l3VsChainL2AtHorizon: string;
+    readonly nStarL3VsChainL2: number | null;
     readonly scopeBoundary: string;
     readonly snapshots: readonly { readonly snapshotId: string; readonly recordCount: number; readonly negativePriorCount: number }[];
   };
@@ -48,6 +59,18 @@ export interface MaterialZFrontiersCardView {
     readonly question: string;
     readonly status: string;
     readonly landedDiscoveryBoundary: string;
+    readonly primitiveInductionInUnseenEnvironments: string;
+    readonly frontiersMerkleRoot: string;
+    readonly openEndedGateSha256: string;
+    readonly sourcePromotedCount: number;
+    readonly sourcePromotedFamilies: readonly string[];
+    readonly inductionPlusConstructReduction: number;
+    readonly breakEvenNStarTransfer: number | null;
+    readonly singleRunTransferVerdict: string;
+    readonly atN10TransferVerdict: string;
+    readonly oodVerdict: string;
+    readonly oodAbstained: boolean;
+    readonly inductiveBiasNote: string;
     readonly scopeBoundary: string;
   };
   readonly validation: {
@@ -71,7 +94,12 @@ export interface MaterialZFrontiersCardView {
   readonly ledger: {
     readonly lineage: string;
     readonly e3MerkleRoot: string;
+    readonly frontiersMerkleRoot: string;
     readonly frontiersLedgerRootSha256: string;
+    readonly l3GateSha256: string;
+    readonly openEndedGateSha256: string;
+    readonly m616ManifestSha256: string;
+    readonly m618ManifestSha256: string;
     readonly materialZHashChainVerified: boolean;
   };
 }
@@ -83,6 +111,10 @@ function rec(value: unknown): Record<string, unknown> {
 function num(value: unknown): number {
   if (typeof value !== "number") throw new Error("M620: expected number");
   return value;
+}
+function numOrNull(value: unknown): number | null {
+  if (value === null) return null;
+  return num(value);
 }
 function str(value: unknown): string {
   if (typeof value !== "string") throw new Error("M620: expected string");
@@ -125,6 +157,16 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
       status: str(l3.statusOnThisSurface),
       l3ConstructedByL2: str(l3.l3ConstructedByL2),
       l3ImprovesL2ConstructionProcess: str(l3.l3ImprovesL2ConstructionProcess),
+      l3GateSha256: str(l3.l3GateSha256),
+      cL3Construct: num(l3.cL3Construct),
+      n1Verdict: str(l3.n1Verdict),
+      n1NetGainPct: num(l3.n1NetGainPct),
+      n10Verdict: str(l3.n10Verdict),
+      n10NetGainPct: num(l3.n10NetGainPct),
+      nStarL3: numOrNull(l3.nStarL3),
+      recursionStopVerdict: str(l3.recursionStopVerdict),
+      l3VsChainL2AtHorizon: str(l3.l3VsChainL2AtHorizon),
+      nStarL3VsChainL2: numOrNull(l3.nStarL3VsChainL2),
       scopeBoundary: str(l3.scopeBoundary),
       snapshots: list(l3.sealedMemorySnapshots).map((s) => {
         const r = rec(s);
@@ -135,6 +177,18 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
       question: str(oe.question),
       status: str(oe.statusOnThisSurface),
       landedDiscoveryBoundary: str(oe.landedDiscoveryBoundary),
+      primitiveInductionInUnseenEnvironments: str(oe.primitiveInductionInUnseenEnvironments),
+      frontiersMerkleRoot: str(oe.frontiersMerkleRoot),
+      openEndedGateSha256: str(oe.openEndedGateSha256),
+      sourcePromotedCount: num(oe.sourcePromotedCount),
+      sourcePromotedFamilies: list(oe.sourcePromotedFamilies).map((f) => str(f)),
+      inductionPlusConstructReduction: num(oe.inductionPlusConstructReduction),
+      breakEvenNStarTransfer: numOrNull(oe.breakEvenNStarTransfer),
+      singleRunTransferVerdict: str(oe.singleRunTransferVerdict),
+      atN10TransferVerdict: str(oe.atN10TransferVerdict),
+      oodVerdict: str(oe.oodVerdict),
+      oodAbstained: oe.oodAbstained === true,
+      inductiveBiasNote: str(oe.inductiveBiasNote),
       scopeBoundary: str(oe.scopeBoundary),
     },
     validation: {
@@ -158,7 +212,12 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
     ledger: {
       lineage: str(ledger.lineage),
       e3MerkleRoot: str(ledger.e3MerkleRoot),
+      frontiersMerkleRoot: str(ledger.frontiersMerkleRoot),
       frontiersLedgerRootSha256: str(ledger.frontiersLedgerRootSha256),
+      l3GateSha256: str(ledger.l3GateSha256),
+      openEndedGateSha256: str(ledger.openEndedGateSha256),
+      m616ManifestSha256: str(ledger.m616ManifestSha256),
+      m618ManifestSha256: str(ledger.m618ManifestSha256),
       materialZHashChainVerified: ledger.materialZHashChainVerified === true,
     },
   };
@@ -168,6 +227,9 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
 function pct(x: number): string {
   const v = x * 100;
   return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+}
+function pctPoints(x: number): string {
+  return (x > 0 ? "+" : "") + x.toFixed(2) + "%";
 }
 function reduction(x: number): string {
   return (x >= 0 ? "-" : "+") + Math.abs(x * 100).toFixed(2) + "%";
@@ -236,14 +298,26 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
       </div>
 
       <ol className="mt-6 grid gap-4 lg:grid-cols-3" data-frontiers-pillars>
-        <li className={PANEL} data-frontier="l3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 1</p>
+        <li className={PANEL} data-frontier="l3" data-frontiers-l3-status={v.l3.status} data-frontiers-l3-gate={v.l3.l3GateSha256}>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 1 · M612</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Recursive meta-learning</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{v.l3.question}</p>
           <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
             <div>Landed learner {v.l3.landedLearnerProgression}</div>
             <div>L2 constructs L3: {label(v.l3.l3ConstructedByL2)}</div>
             <div>L3 improves L2 construction: {label(v.l3.l3ImprovesL2ConstructionProcess)}</div>
+            <div>C_L3_construct {int(v.l3.cL3Construct)}</div>
+            <div>
+              N = 1 {pctPoints(v.l3.n1NetGainPct)} · {label(v.l3.n1Verdict)}
+            </div>
+            <div>
+              N = 10 {pctPoints(v.l3.n10NetGainPct)} · {label(v.l3.n10Verdict)} · N* {nstar(v.l3.nStarL3)}
+            </div>
+            <div>{label(v.l3.recursionStopVerdict)}</div>
+            <div>
+              Vs stronger chain L2 at N = 10: {label(v.l3.l3VsChainL2AtHorizon)} · N* {nstar(v.l3.nStarL3VsChainL2)}
+            </div>
+            <div>M612 gate {shortHash(v.l3.l3GateSha256)}</div>
           </dl>
           <p className="mt-3 font-mono text-[11px] text-[#2dd4bf]">{label(v.l3.status)}</p>
           <ul className="mt-3 space-y-1 text-xs text-[#7b8798]">
@@ -255,16 +329,39 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
           </ul>
         </li>
 
-        <li className={PANEL} data-frontier="open-ended">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 2</p>
+        <li
+          className={PANEL}
+          data-frontier="open-ended"
+          data-frontiers-open-ended-status={v.openEnded.status}
+          data-frontiers-merkle-root={v.openEnded.frontiersMerkleRoot}
+          data-frontiers-open-ended-gate={v.openEnded.openEndedGateSha256}
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 2 · M617</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Open-ended primitive induction</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{v.openEnded.question}</p>
           <p className="mt-4 text-xs leading-relaxed text-[#b6c0ce]">{v.openEnded.landedDiscoveryBoundary}</p>
+          <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
+            <div>Induction {label(v.openEnded.primitiveInductionInUnseenEnvironments)}</div>
+            <div>
+              {v.openEnded.sourcePromotedCount} induced families · {v.openEnded.sourcePromotedFamilies.map(label).join(" · ")}
+            </div>
+            <div>Induction + construct reduction {reduction(v.openEnded.inductionPlusConstructReduction)}</div>
+            <div>
+              Transfer N = 1 {label(v.openEnded.singleRunTransferVerdict)} · N = 10 {label(v.openEnded.atN10TransferVerdict)} · N*{" "}
+              {nstar(v.openEnded.breakEvenNStarTransfer)}
+            </div>
+            <div>
+              OOD induction {label(v.openEnded.oodVerdict)} · transfer abstained {v.openEnded.oodAbstained ? "yes" : "no"}
+            </div>
+            <div>M616 Merkle root {shortHash(v.openEnded.frontiersMerkleRoot)}</div>
+            <div>M617 gate {shortHash(v.openEnded.openEndedGateSha256)}</div>
+          </dl>
+          <p className="mt-3 text-xs leading-relaxed text-[#7b8798]">{v.openEnded.inductiveBiasNote}</p>
           <p className="mt-3 font-mono text-[11px] text-[#2dd4bf]">{label(v.openEnded.status)}</p>
         </li>
 
-        <li className={PANEL} data-frontier="validation">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 3</p>
+        <li className={PANEL} data-frontier="validation" data-frontiers-validation-status={val.externalStatus}>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 3 · M618</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Independent external validation</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{val.question}</p>
           <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
@@ -349,6 +446,10 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
         <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3 font-mono text-[11px] text-[#b6c0ce]">
           <li>{v.ledger.lineage}</li>
           <li>E3 Merkle root {shortHash(v.ledger.e3MerkleRoot)} · Material Z chain verified {v.ledger.materialZHashChainVerified ? "yes" : "no"}</li>
+          <li>M612 L3 gate {shortHash(v.ledger.l3GateSha256)}</li>
+          <li>M616 frontiers Merkle root {shortHash(v.ledger.frontiersMerkleRoot)} · M616 manifest {shortHash(v.ledger.m616ManifestSha256)}</li>
+          <li>M617 open-ended gate {shortHash(v.ledger.openEndedGateSha256)}</li>
+          <li>M618 manifest {shortHash(v.ledger.m618ManifestSha256)}</li>
           <li>Frontiers ledger root {shortHash(v.ledger.frontiersLedgerRootSha256)}</li>
           <li>Frontiers API payload {shortHash(v.payloadSha256)} · GET /api/v1/orchestrator/material-z-frontiers</li>
         </ul>
