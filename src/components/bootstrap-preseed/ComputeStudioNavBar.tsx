@@ -25,7 +25,8 @@ export type ComputeStudioRoute =
   | "/e3-intelligence"
   | "/frontiers"
   | "/enterprise"
-  | "/frontier-redefinition";
+  | "/frontier-redefinition"
+  | "/heterogeneous-compute";
 
 export interface ComputeStudioNavItem {
   readonly href: ComputeStudioRoute;
@@ -43,6 +44,7 @@ export const COMPUTE_STUDIO_NAV_ITEMS: readonly ComputeStudioNavItem[] = Object.
   { href: "/frontiers", label: "Frontiers" },
   { href: "/enterprise", label: "Enterprise" },
   { href: "/frontier-redefinition", label: "Frontier Redefinition" },
+  { href: "/heterogeneous-compute", label: "Heterogeneous Compute" },
 ]);
 
 export interface ComputeStudioNavBarProps {
