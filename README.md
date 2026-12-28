@@ -10,7 +10,7 @@ $$
 
 **Why this matters alongside raw hardware.** Faster chips raise peak throughput, but a real distributed workload also pays for moving data through memory, exchanging it across the network, waiting at barriers, and starting and coordinating workers. Those costs sit between the workload and the hardware, and they are where much of a compute budget quietly goes. Shiyan measures all five cost terms together, credits only work that an independent check confirms, and turns each verified run into reusable experience for the next workload. The result is a software path to efficiency that complements hardware investment rather than waiting on it.
 
-**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622, the M623 live Frontiers wiring, and the Durable Tenant-Isolated Experience Storage & Enterprise Runtime sequence M624–M638).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds recursive meta-learning `L_2 → L_3`, open-ended primitive induction, the independent external validation protocol, and the `/frontiers` Studio, and M623 wires all three live results into that Studio and its read-only API. The Enterprise Runtime sequence adds enterprise governance with tenant-isolation and SLA guardrails, the read-only `GET /api/v1/orchestrator/enterprise-runtime` API, and the `/enterprise` Studio. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622, the M623 live Frontiers wiring, the Durable Tenant-Isolated Experience Storage & Enterprise Runtime sequence M624–M638, and the Frontier Redefinition sequence M639–M644).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds recursive meta-learning `L_2 → L_3`, open-ended primitive induction, the independent external validation protocol, and the `/frontiers` Studio, and M623 wires all three live results into that Studio and its read-only API. The Enterprise Runtime sequence adds enterprise governance with tenant-isolation and SLA guardrails, the read-only `GET /api/v1/orchestrator/enterprise-runtime` API, and the `/enterprise` Studio. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
 **Live product:** [https://shiyan-dap.vercel.app](https://shiyan-dap.vercel.app)
 **Commercial Launch Studio:** [https://shiyan-dap.vercel.app/launch](https://shiyan-dap.vercel.app/launch)
@@ -25,6 +25,7 @@ $$
 **E3 Intelligence Studio:** [https://shiyan-dap.vercel.app/e3-intelligence](https://shiyan-dap.vercel.app/e3-intelligence)
 **Post-L_2 Frontiers Studio:** [https://shiyan-dap.vercel.app/frontiers](https://shiyan-dap.vercel.app/frontiers)
 **Enterprise Runtime Studio:** [https://shiyan-dap.vercel.app/enterprise](https://shiyan-dap.vercel.app/enterprise)
+**Frontier Redefinition Studio:** [https://shiyan-dap.vercel.app/frontier-redefinition](https://shiyan-dap.vercel.app/frontier-redefinition)
 **Compute Studio:** [https://shiyan-dap.vercel.app/workbench](https://shiyan-dap.vercel.app/workbench)
 **Repository:** [https://github.com/ecmccready/shiyan-dap](https://github.com/ecmccready/shiyan-dap)
 
@@ -172,6 +173,18 @@ This sequence makes Aethel Node production-grade for enterprise use. Its first p
 5. AGI/SCI research remains part of the underlying architecture and research trajectory, not the commercial product definition.
 
 Customer savings stay `UNMEASURED_UNTIL_CUSTOMER_RUN`, customer SLAs stay `GATED_ON_CUSTOMER_RUN`, and sealed `ACV-2` / `AC-2` history is untouched (`ACV-2.7` `NOT MET`, `ACV-2.8` `MET`).
+
+### Frontier Redefinition & Durable Autonomous Experience Infrastructure (M639–M644)
+
+Building on `origin/main` (`c7b95cf4`), the `M639–M644` sequence operationalizes the frontier redefinition loop `A_{n+1} = A_n + Δ_frontier` along `Frontier → Autonomous → Computational advantage → Proprietary infrastructure → Enterprise scale`:
+
+- **Durable Autonomous Experience Infrastructure (M639, open PR #664).** Wires `/api/flywheel`, `src/lib/huggingface.ts`, and `src/lib/hf-outcome-adapter.ts` onto the Neon-backed experience store with fail-closed `503 STORAGE_NOT_CONFIGURED` on Vercel (production and preview) when Neon is unconfigured, with zero edits to frozen `src/core/**`.
+- **Frontier Delta Engine (M640).** Programmatically enforces `A_{n+1} = A_n + Δ_frontier` (requiring a new capability, improved capability, or removed constraint), the three standing development rules, Compute/Silicon first-vertical maturity discipline, and AGI/SCI as underlying architecture and research trajectory rather than the commercial product definition. `6/6` reference iterations accepted; `12/12` adversarial probes rejected fail-closed.
+- **Full-System Economics & Competitive-Advantage Challenge (M641).** Challenges incumbent peak-throughput conformity with real `CPU_LIVE` recursive optimization amortization (`N = 1` honestly `NOT_PROMOTED` at `-19.5%`, break-even `N* = 2`, `N = 10` `PROMOTED` at `+29.1%`, full construction and lookup costs charged) paired with `SIMULATION_ONLY` multiscale full-system Value `VerifiedUsefulComputation / (Compute + Memory + Network + Coordination + Overhead)` across `CELL (1.20x) → CLUSTER (1.32x) → GLOBAL (1.41x)` (`evidenceOnly: true`, `canOverrideCpuGate: false`, `liveHardwareMeasured: false`, `customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN"`). `12/12` hardware, savings, and free-lunch overclaim probes rejected.
+- **Canonical Merkle Ledger (M642).** Seals M640, M641, durability posture, and substrate honesty into a 6-leaf binary Merkle ledger (`FRONTIER_REDEFINITION_LEDGER_SEALED`, root `f6f3b162…`, `6/6` inclusion proofs verified, `6/6` tamper probes rejected).
+- **Read-Only API & `/frontier-redefinition` Studio (M643).** `GET /api/v1/orchestrator/frontier-redefinition` (`payloadSha256` `c937a387…`, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations; sections `summary`, `delta`, `economics`, `ledger`, `honesty`) and the calm executive `/frontier-redefinition` Studio linked from the Compute Studio navigation.
+- **Convergence Gate (M644).** `CONVERGED_ZERO_DRIFT` across `M640–M643`, static banned-term compliance, Next.js 16 export rules, and `README.md` synchronization.
+
 
 ---
 
@@ -367,6 +380,11 @@ Then open http://localhost:3000. For a production check, run `npm run lint`, `np
 | Enterprise Runtime | M635 Enterprise Runtime API | `npx tsx scripts/check-m635-enterprise-runtime-api.ts` |
 | Enterprise Runtime | M636 `/enterprise` Studio | `npx tsx scripts/check-m636-enterprise-studio.ts` |
 | Enterprise Runtime | M637 Enterprise Runtime convergence gate | `npx tsx scripts/check-m637-enterprise-convergence-gate.ts` |
+| Frontier Redefinition | M640 Frontier Delta Engine & standing rules | `npx tsx scripts/check-m640-frontier-delta-engine.ts` |
+| Frontier Redefinition | M641 Full-System Economics Challenge | `npx tsx scripts/check-m641-full-system-economics-challenge.ts` |
+| Frontier Redefinition | M642 Frontier Redefinition Merkle ledger | `npx tsx scripts/check-m642-frontier-redefinition-ledger.ts` |
+| Frontier Redefinition | M643 Frontier Redefinition API & `/frontier-redefinition` Studio | `npx tsx scripts/check-m643-frontier-redefinition-api-ui.ts` |
+| Frontier Redefinition | M644 Frontier Redefinition convergence gate | `npx tsx scripts/check-m644-frontier-redefinition-convergence.ts` |
 
 Every milestone check lives in [`scripts/`](scripts/), and earlier foundations are documented in [`docs/`](docs/).
 
