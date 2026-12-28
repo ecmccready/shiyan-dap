@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isOutcomeTransition } from "@/lib/outcomes";
-import { readOperationalState } from "@/lib/hf-outcome-adapter";
+import { readDurableOperationalState } from "@/lib/hf-outcome-adapter";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -76,7 +76,10 @@ export async function POST(req: Request) {
   }
 
   const validOutcomes = outcomes.filter(isOutcomeTransition);
-  const state = readOperationalState(validOutcomes);
+  const state = await readDurableOperationalState(validOutcomes);
+  if (state.memory_source === "storage-not-configured") {
+    return NextResponse.json({ ok: false, code: state.code, error: state.error }, { status: state.status, headers: { "Cache-Control": "no-store" } });
+  }
   const { self, computed_b: b } = state;
 
   return NextResponse.json({

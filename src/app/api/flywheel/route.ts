@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
-import { HFMemory, retrieveEligible } from "@/core/hf-memory";
+import { retrieveEligible } from "@/core/hf-memory";
 import { recommendNextAction } from "@/core/roe-next-action";
+import { openExperienceMemory } from "@/lib/enterprise-runtime/m639-vercel-durable-experience-bridge";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const memory = new HFMemory();
+    const opened = await openExperienceMemory();
+    if (!opened.ok) {
+      return NextResponse.json({ ok: false, code: opened.code, error: opened.error },
+        { status: opened.status, headers: { "Cache-Control": "no-store" } });
+    }
+    const memory = opened.memory;
     const latest = retrieveEligible(memory)[0] ?? null;
     const proposal = recommendNextAction(memory);
     return NextResponse.json({ latest, proposal }, { headers: { "Cache-Control": "no-store" } });

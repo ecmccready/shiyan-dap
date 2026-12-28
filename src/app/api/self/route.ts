@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { isOutcomeTransition } from "@/lib/outcomes";
-import { readOperationalState } from "@/lib/hf-outcome-adapter";
+import { readDurableOperationalState } from "@/lib/hf-outcome-adapter";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const state = readOperationalState([]);
+  const state = await readDurableOperationalState([]);
+  if (state.memory_source === "storage-not-configured") {
+    return NextResponse.json({ ok: false, code: state.code, error: state.error }, { status: state.status, headers: { "Cache-Control": "no-store" } });
+  }
   if (state.memory_source === "hf-memory") return NextResponse.json({
     ok: true, protocol: "slice_v6", head: { z: state.self.z, action: state.computed_b.action, experience_id: state.proposal.experience_id },
     ...state, note: "Server-local HF next-action advice; outcome measurements remain unchanged. No remote Hub upload implied.",
@@ -77,7 +80,10 @@ export async function POST(req: Request) {
     );
   }
   const validOutcomes = outcomes.filter(isOutcomeTransition);
-  const state = readOperationalState(validOutcomes);
+  const state = await readDurableOperationalState(validOutcomes);
+  if (state.memory_source === "storage-not-configured") {
+    return NextResponse.json({ ok: false, code: state.code, error: state.error }, { status: state.status, headers: { "Cache-Control": "no-store" } });
+  }
   const { self, computed_b: b } = state;
   return NextResponse.json({
     ok: true,

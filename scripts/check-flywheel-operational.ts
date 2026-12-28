@@ -6,12 +6,18 @@ import { join } from "node:path";
 import { NextRequest } from "next/server";
 import type { ExperienceRecord } from "../src/core/interfaces";
 import { HFMemory, retrieveEligible } from "../src/core/hf-memory";
-import { emitTrainingRecord } from "../src/lib/huggingface";
+import { emitTrainingRecord as emit } from "../src/lib/huggingface";
 import { readOperationalState, SelfFromHF, computeBFromHF } from "../src/lib/hf-outcome-adapter";
 import { Self, computeB, yFromAsset, delta, type OutcomeTransition } from "../src/lib/outcomes";
 import { GET as getSelf, POST as postSelf } from "../src/app/api/self/route";
 import { POST as postAB } from "../src/app/api/ab/route";
 import { POST as postMemory } from "../src/app/api/memory/route";
+
+const emitTrainingRecord = async (...args: Parameters<typeof emit>) => {
+  const result = await emit(...args);
+  if (!result.ok) throw new Error(result.error);
+  return result;
+};
 
 async function main() {
   const root = mkdtempSync(join(tmpdir(), "aethel-hf-operational-"));
