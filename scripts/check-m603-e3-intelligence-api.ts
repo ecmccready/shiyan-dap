@@ -9,7 +9,9 @@ import { NextRequest } from "next/server";
 import { DELETE, GET, PATCH, POST, PUT } from "../src/app/api/v1/orchestrator/material-z-e3/route";
 import { canonicalSha256, isRecord } from "../src/lib/multigen-successor/m563-disjoint-workload-taxonomy";
 
-const FILES = ["src/app/api/v1/orchestrator/material-z-e3/route.ts", "scripts/check-m603-e3-intelligence-api.ts"];
+const FILES = ["src/app/api/v1/orchestrator/material-z-e3/route.ts",
+  "src/lib/material-z-e3/m603-e3-intelligence-payload.ts",
+  "scripts/check-m603-e3-intelligence-api.ts"];
 
 const FOOTER =
   'CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains "needs real board".';
