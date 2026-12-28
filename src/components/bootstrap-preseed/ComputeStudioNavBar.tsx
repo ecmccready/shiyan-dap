@@ -22,7 +22,8 @@ export type ComputeStudioRoute =
   | "/foundry"
   | "/pre-seed"
   | "/workbench"
-  | "/e3-intelligence";
+  | "/e3-intelligence"
+  | "/frontiers";
 
 export interface ComputeStudioNavItem {
   readonly href: ComputeStudioRoute;
@@ -37,6 +38,7 @@ export const COMPUTE_STUDIO_NAV_ITEMS: readonly ComputeStudioNavItem[] = Object.
   { href: "/pre-seed", label: "Bootstrap → Pre-Seed" },
   { href: "/workbench", label: "Workbench" },
   { href: "/e3-intelligence", label: "E3 Intelligence" },
+  { href: "/frontiers", label: "Frontiers" },
 ]);
 
 export interface ComputeStudioNavBarProps {
