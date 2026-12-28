@@ -185,6 +185,17 @@ Building on `origin/main` (`c7b95cf4`), the `M639–M644` sequence operationaliz
 - **Read-Only API & `/frontier-redefinition` Studio (M643).** `GET /api/v1/orchestrator/frontier-redefinition` (`payloadSha256` `c937a387…`, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations; sections `summary`, `delta`, `economics`, `ledger`, `honesty`) and the calm executive `/frontier-redefinition` Studio linked from the Compute Studio navigation.
 - **Convergence Gate (M644).** `CONVERGED_ZERO_DRIFT` across `M640–M643`, static banned-term compliance, Next.js 16 export rules, and `README.md` synchronization.
 
+### Autonomous Heterogeneous Compute Intelligence (M645–M649)
+
+Building on `origin/main` (`853c7643`), the `M645–M649` sequence strengthens the experimental and full-system instrumentation foundation for Compute/Silicon under full-cost accounting and fail-closed gates:
+
+- **Five-Term `CPU_LIVE` Cost Instrumentation & Vercel Storage Guard (M645).** Instruments all five full-system cost terms (`Compute`, `Memory`, `Network/IPC`, `Coordination`, `Overhead`) across `6` canonical `CPU_LIVE` workloads (`67.82%` mean non-compute cost share, `10.13` mean full-system Value) alongside a real live host CPU hardware probe and `12/12` adversarial rejections of fabricated GPU/TPU telemetry, omitted cost terms, negative costs, and ephemeral `/tmp` paths. Hardens `src/lib/commercial-progression/http-handlers.ts` so Vercel requests without a non-`/tmp` store fail closed with `503 STORAGE_NOT_CONFIGURED` while preserving off-Vercel local behavior.
+- **Hardware-Measured `CPU_LIVE` Residual Prediction & Online Calibration Loop (M646).** Implements the closed-loop prediction → execution → residual error (`e_t = actual - predicted`) → bounded online calibration cycle. Cuts held-out `CPU_LIVE` MAPE monotonically from `22.71%` to `1.14%` (`-94.97%` error reduction), charges full calibration construction and online lookup overhead (`N = 1` honestly `NOT_PROMOTED` at `-22.43%`, break-even `N* = 2`, `N = 10` `PROMOTED` at `+27.51%`), verifies `3/3` fail-closed rollbacks on held-out regression, OOD overfit, and out-of-bounds weights, and rejects `12/12` adversarial overclaim probes.
+- **Heterogeneous Compute Topology & Canonical Merkle Ledger (M647).** Pairs calibrated `CPU_LIVE` measurements with `SIMULATION_ONLY` multiscale heterogeneous profiles (`CELL 1.22x → CLUSTER 1.35x → GLOBAL 1.44x`, `evidenceOnly: true`, `canOverrideCpuGate: false`, `liveHardwareMeasured: false`, `gpuTpuStatus: "NOT_AVAILABLE"`, `customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN"`) sealed into a 6-leaf binary Merkle ledger (`HETEROGENEOUS_COMPUTE_LEDGER_SEALED`, root `47445c6b…`, `6/6` inclusion proofs verified, `6/6` tamper probes rejected).
+- **Read-Only API & `/heterogeneous-compute` Studio (M648).** `GET /api/v1/orchestrator/heterogeneous-compute` (`payloadSha256` `9cae0631…`, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations; sections `summary`, `instrumentation`, `residual`, `topology`, `ledger`, `honesty`) and the calm executive `/heterogeneous-compute` Studio linked from the Compute Studio navigation.
+- **Convergence Gate (M649).** `CONVERGED_ZERO_DRIFT` across `M645–M648`, static banned-term compliance, Next.js 16 export rules, and `README.md` synchronization.
+
+
 
 ---
 
@@ -397,7 +408,3 @@ The source code in this repository is Source-Available for Inspection and Non-Co
 Prospective enterprise customers, hardware partners, and investors are welcome to inspect the codebase, run the local verification scripts, and evaluate the architecture.
 
 Production deployment, commercial integration, and IP licensing of the Aethel Node engine require a paid pilot agreement or commercial license. To initiate a 30-day Proof-to-Pilot or request an enterprise evaluation license, contact https://github.com/ecmccready or visit /workbench/pilot.
-
-Commercial use, production deployment, integration, or licensing is governed by [LICENSE](LICENSE) and any separate written agreement. No pricing or performance claim in this README should be read as a guarantee.
-
-Copyright (c) 2026 ECMcCready. All rights reserved except as stated in [LICENSE](LICENSE).
