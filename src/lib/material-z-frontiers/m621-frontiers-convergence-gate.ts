@@ -131,7 +131,7 @@ export function honestFrontiersClaim(): Record<string, unknown> {
     evidenceClass: view.validation.evidenceClass,
     externalRealWorldValidation: view.validation.externalStatus,
     l3ConstructedByL2: view.l3.l3ConstructedByL2,
-    openEndedPrimitiveInduction: "NOT_ESTABLISHED_ON_THIS_SURFACE",
+    openEndedPrimitiveInduction: view.openEnded.status,
   };
 }
 
@@ -191,12 +191,12 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
   );
   adversarial(
     "ADV_06_L3_OVERCLAIM",
-    "claim L_2 has constructed L_3",
+    "claim L_3 construction with the unqualified status ESTABLISHED",
     validateFrontiersClaim({ ...honest, l3ConstructedByL2: "ESTABLISHED" }) === false,
   );
   adversarial(
     "ADV_07_OPEN_ENDED_OVERCLAIM",
-    "claim open-ended primitive induction is established",
+    "claim open-ended primitive induction with the unqualified status ESTABLISHED",
     validateFrontiersClaim({ ...honest, openEndedPrimitiveInduction: "ESTABLISHED" }) === false,
   );
   adversarial(
