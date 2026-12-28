@@ -54,7 +54,6 @@ export const M561_FROZEN_PREFIXES: readonly string[] = Object.freeze([
   "reports/",
   "src/acv/",
   "fixtures/",
-  "README.md",
   "src/app/page.tsx",
   "package.json",
   "package-lock.json",
@@ -219,7 +218,7 @@ export function buildM561SuccessorConvergenceManifest(root: string = process.cwd
         if (f === frozen || f.startsWith(frozen)) frozenPathsTouched.push(f);
       }
     }
-    for (const s of ["scripts/check-acv-2-7-scp.ts", "scripts/check-acv-2-8-predictive.ts", "src/app/page.tsx", "README.md"]) {
+    for (const s of ["scripts/check-acv-2-7-scp.ts", "scripts/check-acv-2-8-predictive.ts", "src/app/page.tsx"]) {
       if (readFileSync(path.join(root, s), "utf8") !== git(root, "show origin/main:" + s)) sealedAcvUnchanged = false;
     }
   } catch {

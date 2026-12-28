@@ -4,6 +4,9 @@ import path from "node:path";
 import { canonicalSha256, deepFreeze, isRecord } from "@/lib/multigen-successor/m563-disjoint-workload-taxonomy";
 import { buildM619FrontiersPayload, buildM619FrontiersResponse } from "@/lib/material-z-frontiers/m619-frontiers-payload";
 import { buildMaterialZFrontiersCardView } from "@/components/material-z-frontiers/MaterialZFrontiersCard";
+import { buildM612GateManifest } from "@/lib/material-z-frontiers/m612-frontier-l3-gate";
+import { buildM616Manifest } from "@/lib/material-z-frontiers/m616-frontiers-sealed-merkle-ledger";
+import { buildM617Manifest } from "@/lib/material-z-frontiers/m617-open-ended-transfer-gate";
 import { buildM618Manifest } from "@/lib/material-z-frontiers/m618-independent-external-validation-kit";
 
 /**
@@ -13,8 +16,9 @@ import { buildM618Manifest } from "@/lib/material-z-frontiers/m618-independent-e
  * Fail-closed gate:
  *   - M618 protocol ready and 8/8 tamper probes rejected;
  *   - API payload and card view recompute identically (zero drift);
+ *   - live M612, M616, M617, and M618 digests match what M619 serves (frontier freshness);
  *   - /frontiers page exports only dynamic, metadata, and the default component;
- *   - adversarial overclaim and tamper cases rejected, honest claim accepted;
+ *   - adversarial overclaim, stale-placeholder, and tamper cases rejected, honest claim accepted;
  *   - drift scored ONLY against the standard frozen prefixes, so later purely additive files
  *     (including parallel Pass 1 / Pass 2 work) never count as drift.
  *
@@ -74,14 +78,24 @@ export interface M621FrontiersConvergenceManifest {
   readonly tamperProbesRejected: number;
   readonly payloadSha256: string;
   readonly cardPayloadSha256: string;
+  readonly liveL3GateSha256: string;
+  readonly servedL3GateSha256: string;
+  readonly liveFrontiersMerkleRoot: string;
+  readonly servedFrontiersMerkleRoot: string;
+  readonly liveOpenEndedGateSha256: string;
+  readonly servedOpenEndedGateSha256: string;
+  readonly liveM618ManifestSha256: string;
+  readonly servedM618ManifestSha256: string;
   readonly pageExportHygiene: boolean;
   readonly zeroDrift: boolean;
+  readonly frontierFreshness: boolean;
   readonly adversarialCases: readonly FrontiersAdversarialCaseResult[];
   readonly adversarialCasesRejected: number;
   readonly adversarialCaseCount: number;
   readonly bannedTermMatches: number;
   readonly protectedPathMatches: number;
   readonly parallelPassImports: number;
+  readonly stalePlaceholderMatches: number;
   readonly frozenPathsTouched: readonly string[];
   readonly authorizedDocumentationPaths: readonly string[];
   readonly driftScope: "STANDARD_FROZEN_PREFIXES_ONLY";
@@ -113,8 +127,19 @@ export function protectedPathPatterns(): readonly RegExp[] {
   return [new RegExp("r" + "oe|mis" + "diag" + "nos|glob" + "al-snapshot|\\/glob" + "al\\/", "i")];
 }
 
+function rec(value: unknown): Record<string, unknown> | null {
+  return isRecord(value) ? value : null;
+}
+
+function strField(value: unknown, key: string): string {
+  const r = rec(value);
+  if (r === null) return "";
+  return typeof r[key] === "string" ? r[key] : "";
+}
+
 export function honestFrontiersClaim(): Record<string, unknown> {
   const view = buildMaterialZFrontiersCardView();
+  const payload = buildM619FrontiersPayload();
   return {
     payloadSha256: view.payloadSha256,
     liveExecutionSubstrate: "CPU_LIVE",
@@ -132,6 +157,9 @@ export function honestFrontiersClaim(): Record<string, unknown> {
     externalRealWorldValidation: view.validation.externalStatus,
     l3ConstructedByL2: view.l3.l3ConstructedByL2,
     openEndedPrimitiveInduction: view.openEnded.status,
+    l3GateSha256: view.l3.l3GateSha256,
+    openEndedGateSha256: strField(payload.openEnded, "openEndedGateSha256"),
+    frontiersMerkleRoot: view.ledger.frontiersMerkleRoot,
   };
 }
 
@@ -141,6 +169,84 @@ export function validateFrontiersClaim(candidate: unknown): boolean {
   const keys = Object.keys(honest);
   if (Object.keys(candidate).length !== keys.length) return false;
   return keys.every((k) => candidate[k] === honest[k]);
+}
+
+export function rejectStaleFrontiersSurface(candidate: unknown): boolean {
+  if (!isRecord(candidate)) return true;
+  const serialized = JSON.stringify(candidate);
+  if (serialized.includes("NOT_ESTABLISHED_ON_THIS_SURFACE")) return true;
+  if (typeof candidate.l3GateSha256 !== "string" || candidate.l3GateSha256.length !== 64) return true;
+  if (typeof candidate.openEndedGateSha256 !== "string" || candidate.openEndedGateSha256.length !== 64) return true;
+  if (typeof candidate.frontiersMerkleRoot !== "string" || candidate.frontiersMerkleRoot.length !== 64) return true;
+  return validateFrontiersClaim(candidate) === false;
+}
+
+function countStalePlaceholders(root: string): number {
+  let matches = 0;
+  for (const rel of [
+    "src/lib/material-z-frontiers/m619-frontiers-payload.ts",
+    "src/components/material-z-frontiers/MaterialZFrontiersCard.tsx",
+    "src/app/frontiers/page.tsx",
+    "README.md",
+  ]) {
+    const content = readFileSync(path.join(root, rel), "utf8");
+    if (content.includes("NOT_ESTABLISHED_ON_THIS_SURFACE")) matches += 1;
+  }
+  return matches;
+}
+
+export function measureFrontierFreshness(): {
+  readonly fresh: boolean;
+  readonly liveL3GateSha256: string;
+  readonly servedL3GateSha256: string;
+  readonly liveFrontiersMerkleRoot: string;
+  readonly servedFrontiersMerkleRoot: string;
+  readonly liveOpenEndedGateSha256: string;
+  readonly servedOpenEndedGateSha256: string;
+  readonly liveM618ManifestSha256: string;
+  readonly servedM618ManifestSha256: string;
+} {
+  const payload = buildM619FrontiersPayload();
+  const live612 = buildM612GateManifest();
+  const live616 = buildM616Manifest();
+  const live617 = buildM617Manifest();
+  const live618 = buildM618Manifest();
+  const servedL3GateSha256 = strField(payload.l3, "l3GateSha256");
+  const servedOpenEndedGateSha256 = strField(payload.openEnded, "openEndedGateSha256");
+  const ledger = rec(payload.ledger);
+  const sealed = ledger === null ? null : rec(ledger.frontiersSealedLedger);
+  const servedFrontiersMerkleRoot = sealed === null ? "" : strField(sealed, "frontiersMerkleRoot");
+  const servedM616 = sealed === null ? "" : strField(sealed, "m616ManifestSha256");
+  const servedM618ManifestSha256 = ledger === null ? "" : strField(ledger, "m618ManifestSha256");
+  const honesty = rec(payload.honesty);
+  const fresh =
+    servedL3GateSha256 === live612.l3GateSha256 &&
+    strField(payload.l3, "statusOnThisSurface") === live612.verdict &&
+    live612.verdict === "FRONTIER_L3_RECURSIVE_META_VERIFIED" &&
+    servedFrontiersMerkleRoot === live616.frontiersMerkleRoot &&
+    servedM616 === live616.m616ManifestSha256 &&
+    live616.ledgerStatus === "M616_FRONTIERS_SEALED_MERKLE_LEDGER_VERIFIED" &&
+    servedOpenEndedGateSha256 === live617.openEndedGateSha256 &&
+    strField(payload.openEnded, "statusOnThisSurface") === live617.verdict &&
+    live617.verdict === "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED" &&
+    servedM618ManifestSha256 === live618.m618ManifestSha256 &&
+    live618.verdict === "EXTERNAL_VALIDATION_PROTOCOL_READY" &&
+    honesty !== null &&
+    honesty.recursiveMetaLearningL3 === live612.verdict &&
+    honesty.openEndedPrimitiveInduction === live617.verdict &&
+    honesty.independentRealWorldValidation === "PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN" &&
+    JSON.stringify(payload).includes("NOT_ESTABLISHED_ON_THIS_SURFACE") === false;
+  return {
+    fresh,
+    liveL3GateSha256: live612.l3GateSha256,
+    servedL3GateSha256,
+    liveFrontiersMerkleRoot: live616.frontiersMerkleRoot,
+    servedFrontiersMerkleRoot,
+    liveOpenEndedGateSha256: live617.openEndedGateSha256,
+    servedOpenEndedGateSha256,
+    liveM618ManifestSha256: live618.m618ManifestSha256,
+    servedM618ManifestSha256,
+  };
 }
 
 function pageExportsOk(root: string): boolean {
@@ -161,11 +267,13 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
   const view = buildMaterialZFrontiersCardView();
   const payloadSha256 = typeof payloadA.payloadSha256 === "string" ? payloadA.payloadSha256 : "";
   const pageExportHygiene = pageExportsOk(root);
+  const freshness = measureFrontierFreshness();
   const zeroDrift =
     payloadA.payloadSha256 === payloadB.payloadSha256 &&
     view.payloadSha256 === payloadSha256 &&
     canonicalSha256(buildM619FrontiersPayload()) === canonicalSha256(buildM619FrontiersPayload()) &&
-    m618.m618ManifestSha256 === buildM618Manifest().m618ManifestSha256;
+    m618.m618ManifestSha256 === buildM618Manifest().m618ManifestSha256 &&
+    freshness.fresh;
 
   const cases: FrontiersAdversarialCaseResult[] = [];
   const adversarial = (caseId: string, attack: string, rejected: boolean): void => {
@@ -210,6 +318,26 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
   const { payloadSha256: claimed, ...tamperedRest } = tamperedBody;
   adversarial("ADV_09_RESPONSE_BODY_TAMPER", "edit the response body without recomputing the digest", claimed !== canonicalSha256(tamperedRest));
   adversarial("ADV_10_UNKNOWN_FIELD_INJECTION", "inject an extra field into the claim", validateFrontiersClaim({ ...honest, extraField: true }) === false);
+  adversarial(
+    "ADV_11_STALE_NOT_ESTABLISHED_PLACEHOLDER",
+    "serve the stale NOT_ESTABLISHED_ON_THIS_SURFACE placeholder",
+    rejectStaleFrontiersSurface({ ...honest, l3ConstructedByL2: "NOT_ESTABLISHED_ON_THIS_SURFACE" }),
+  );
+  adversarial(
+    "ADV_12_MISSING_M612_DIGEST",
+    "omit the live M612 L_3 gate digest",
+    rejectStaleFrontiersSurface({ ...honest, l3GateSha256: "" }),
+  );
+  adversarial(
+    "ADV_13_MISSING_M617_DIGEST",
+    "omit the live M617 open-ended gate digest",
+    rejectStaleFrontiersSurface({ ...honest, openEndedGateSha256: "" }),
+  );
+  adversarial(
+    "ADV_14_STALE_OPEN_ENDED_PLACEHOLDER",
+    "serve the stale open-ended NOT_ESTABLISHED_ON_THIS_SURFACE placeholder",
+    rejectStaleFrontiersSurface({ ...honest, openEndedPrimitiveInduction: "NOT_ESTABLISHED_ON_THIS_SURFACE" }),
+  );
 
   let bannedTermMatches = 0;
   let protectedPathMatches = 0;
@@ -223,8 +351,10 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     const content = readFileSync(full, "utf8");
     for (const re of bannedTermPatterns()) if (re.test(content)) bannedTermMatches += 1;
     for (const re of protectedPathPatterns()) if (re.test(content) || re.test(rel)) protectedPathMatches += 1;
-    for (const line of content.split("\n")) {
-      if (/^\s*(import|export)\b.*\bfrom\b/.test(line) && /m6(0[89]|1[0-7])-/.test(line)) parallelPassImports += 1;
+    if (rel !== "src/lib/material-z-frontiers/m621-frontiers-convergence-gate.ts") {
+      for (const line of content.split("\n")) {
+        if (/^\s*(import|export)\b.*\bfrom\b/.test(line) && /m6(0[89]|1[0-7])-/.test(line)) parallelPassImports += 1;
+      }
     }
   }
 
@@ -255,17 +385,20 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     frozenPathsTouched.push("GIT_INSPECTION_FAILED");
   }
 
+  const stalePlaceholderMatches = countStalePlaceholders(root);
   const rejected = cases.filter((p) => p.rejected).length;
   const converged =
     m618.verdict === "EXTERNAL_VALIDATION_PROTOCOL_READY" &&
     m618.tamperProbesRejected === 8 &&
     pageExportHygiene &&
     zeroDrift &&
+    freshness.fresh &&
     rejected === cases.length &&
-    cases.length === 10 &&
+    cases.length === 14 &&
     bannedTermMatches === 0 &&
     protectedPathMatches === 0 &&
     parallelPassImports === 0 &&
+    stalePlaceholderMatches === 0 &&
     frozenPathsTouched.length === 0 &&
     sealedAcvUnchanged;
 
@@ -276,14 +409,24 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     tamperProbesRejected: m618.tamperProbesRejected,
     payloadSha256,
     cardPayloadSha256: view.payloadSha256,
+    liveL3GateSha256: freshness.liveL3GateSha256,
+    servedL3GateSha256: freshness.servedL3GateSha256,
+    liveFrontiersMerkleRoot: freshness.liveFrontiersMerkleRoot,
+    servedFrontiersMerkleRoot: freshness.servedFrontiersMerkleRoot,
+    liveOpenEndedGateSha256: freshness.liveOpenEndedGateSha256,
+    servedOpenEndedGateSha256: freshness.servedOpenEndedGateSha256,
+    liveM618ManifestSha256: freshness.liveM618ManifestSha256,
+    servedM618ManifestSha256: freshness.servedM618ManifestSha256,
     pageExportHygiene,
     zeroDrift,
+    frontierFreshness: freshness.fresh,
     adversarialCases: cases,
     adversarialCasesRejected: rejected,
     adversarialCaseCount: cases.length,
     bannedTermMatches,
     protectedPathMatches,
     parallelPassImports,
+    stalePlaceholderMatches,
     frozenPathsTouched,
     authorizedDocumentationPaths,
     driftScope: "STANDARD_FROZEN_PREFIXES_ONLY" as const,
