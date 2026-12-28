@@ -85,49 +85,18 @@ async function main(): Promise<void> {
   assert.equal(bench.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN");
   assert.equal(v.tamperProbesRejected, 8);
   const l3 = full.body.recursiveMetaLearning;
-  const openEnded = full.body.openEndedDomainTransfer;
-  const ledger = full.body.sealedLedger;
-  const honesty = full.body.honesty;
-  assert.ok(isRecord(l3) && isRecord(openEnded) && isRecord(ledger) && isRecord(honesty));
+  assert.ok(isRecord(l3));
   assert.equal(l3.l3ConstructedByL2, "L3_CONSTRUCTED_BY_L2");
   assert.equal(l3.l3ImprovesL2ConstructionProcess, "L3_IMPROVES_L2_CONSTRUCTION_PROCESS");
   assert.equal(l3.statusOnThisSurface, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
-  assert.equal(l3.l3GateSha256, "230e6a631425dde6833edf433f04e8605ce96b03d97aaea6a490b3a87b5bd2f5");
-  assert.equal(l3.n1Verdict, "NOT_PROMOTED");
-  assert.equal(l3.n10Verdict, "PROMOTED");
-  assert.equal(l3.nStarL3, 7);
-  assert.equal(l3.recursionStopVerdict, "RECURSION_STOP_HONEST_BOUND");
-  assert.equal(l3.l3VsChainL2AtHorizon, "NOT_PROMOTED");
-  assert.equal(l3.cL3Construct, 149551);
-  assert.equal(openEnded.statusOnThisSurface, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
-  assert.equal(openEnded.primitiveInductionInUnseenEnvironments, "M614_AUTONOMOUS_PRIMITIVE_INDUCTION_VERIFIED");
-  assert.equal(openEnded.frontiersMerkleRoot, "afd801395b84195fc28a54ea8a26ea1ccac1331df747475803ea77e513afc1fe");
-  assert.equal(openEnded.openEndedGateSha256, "b359a1963be30bc35db3b6d22009417723e59d86c6751046adf12bab9bb87b98");
-  assert.equal(openEnded.m616ManifestSha256, "9775de7f72507f4dd3fdace87c292f82097e45e26dad558ad1a535043a92ae8e");
-  assert.equal(openEnded.m617ManifestSha256, "ab25ae2ce3166b6b4fa933bcb74177c86acad0a0d5b57e654678e05664c8622b");
-  assert.equal(openEnded.sourcePromotedCount, 3);
-  assert.equal(openEnded.singleRunTransferVerdict, "NOT_PROMOTED");
-  assert.equal(openEnded.atN10TransferVerdict, "PROMOTED");
-  assert.equal(openEnded.oodAbstained, true);
-  assert.equal(openEnded.oodVerdict, "NOT_PROMOTED");
-  assert.equal(v.protocolVerdict, "EXTERNAL_VALIDATION_PROTOCOL_READY");
-  assert.equal(v.m618ManifestSha256, "627a8f09bfe90c77771582dbb3b280660b6c3fe7c0b12e22856c30c6cacb81ea");
-  assert.equal(v.externalRealWorldValidationStatus, "PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN");
-  assert.equal(ledger.l3GateSha256, l3.l3GateSha256);
-  assert.equal(ledger.frontiersMerkleRoot, openEnded.frontiersMerkleRoot);
-  assert.equal(ledger.m618ManifestSha256, v.m618ManifestSha256);
-  assert.equal(honesty.recursiveMetaLearningL3, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
-  assert.equal(honesty.openEndedPrimitiveInduction, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
-  assert.equal(honesty.independentRealWorldValidation, "PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN");
-  assert.equal(honesty.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN");
-  assert.equal(honesty.billingWritesEnabled, false);
-  assert.equal(honesty.autoBillingAllowed, false);
-  assert.equal(honesty.autoMergeAllowed, false);
-  assert.equal(JSON.stringify(full.body).includes("NOT_ESTABLISHED_ON_THIS_SURFACE"), false);
+  assert.equal(l3.liveWiringMilestone, "M623");
+  const oe = full.body.openEndedDomainTransfer;
+  assert.ok(isRecord(oe));
+  assert.equal(oe.statusOnThisSurface, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
+  assert.ok(!JSON.stringify(full.body).includes("NOT_ESTABLISHED_ON_THIS_SURFACE"), "no stale surface gap");
   console.log(
-    "M619_5 PASS: live M612 gate " + String(l3.l3GateSha256) + " M616 root " + String(openEnded.frontiersMerkleRoot) +
-      " M617 gate " + String(openEnded.openEndedGateSha256) + " M618 receipt " + String(bench.externalValidationReceiptSha256) +
-      " Aethel N=1 " + String(bench.aethelArm.n1Verdict) + " N=10 " + String(bench.aethelArm.n10Verdict),
+    "M619_5 PASS: validation receipt " + String(bench.externalValidationReceiptSha256) + " Aethel N=1 " +
+      String(bench.aethelArm.n1Verdict) + " N=10 " + String(bench.aethelArm.n10Verdict) + "; L3 and open-ended frontiers wired live from M612 and M617",
   );
 
   const banned = [

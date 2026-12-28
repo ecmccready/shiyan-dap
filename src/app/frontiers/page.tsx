@@ -16,7 +16,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Frontiers | Material Z | Shiyan DAP",
   description:
-    "Post-L2 frontiers on CPU_LIVE: verified L3 recursive meta-learning, open-ended primitive induction and transfer, the sealed Merkle ledger, and the independent external validation protocol, under full construction-cost accounting.",
+    "Post-L2 frontiers on CPU_LIVE: recursive meta-learning, open-ended primitive induction, and the independent external validation protocol, under full construction-cost accounting.",
 };
 
 export default function FrontiersStudioPage() {
@@ -38,9 +38,8 @@ export default function FrontiersStudioPage() {
             <p className="text-base leading-relaxed text-[#b6c0ce]">
               The next frontiers ask whether L2 can construct L3, whether the same learning architecture can enter new
               environments without manually defined primitives, and whether outside evaluators can validate economically
-              meaningful outcomes. This studio shows the verified L3 recursive meta-learning, open-ended primitive
-              induction and transfer, the sealed Merkle ledger, and the independent validation protocol, and keeps each
-              remaining honesty boundary visible.
+              meaningful outcomes. This studio shows the live recursive meta-learning and open-ended transfer results
+              alongside the independent validation protocol, with every honest caveat visible.
             </p>
           </div>
           <nav aria-label="Frontiers Studio links" className="flex flex-wrap items-center gap-3">

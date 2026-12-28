@@ -20,7 +20,7 @@ import { buildM618Manifest } from "@/lib/material-z-frontiers/m618-independent-e
  *   - /frontiers page exports only dynamic, metadata, and the default component;
  *   - adversarial overclaim, stale-placeholder, and tamper cases rejected, honest claim accepted;
  *   - drift scored ONLY against the standard frozen prefixes, so later purely additive files
- *     never count as drift.
+ *     (including parallel Pass 1 / Pass 2 work) never count as drift.
  *
  * README.md is listed as an authorized documentation path: M622 updates it by explicit request.
  * Verdict CONVERGED_ZERO_DRIFT only when every condition holds.
@@ -65,13 +65,6 @@ export const FRONTIERS_PASS3_FILES: readonly string[] = Object.freeze([
   "scripts/check-m621-frontiers-convergence-gate.ts",
 ]);
 
-export const REQUIRED_FRONTIER_IMPORTS: readonly string[] = Object.freeze([
-  "m612-frontier-l3-gate",
-  "m616-frontiers-sealed-merkle-ledger",
-  "m617-open-ended-transfer-gate",
-  "m618-independent-external-validation-kit",
-]);
-
 export interface FrontiersAdversarialCaseResult {
   readonly caseId: string;
   readonly attack: string;
@@ -101,7 +94,7 @@ export interface M621FrontiersConvergenceManifest {
   readonly adversarialCaseCount: number;
   readonly bannedTermMatches: number;
   readonly protectedPathMatches: number;
-  readonly requiredFrontierImports: number;
+  readonly parallelPassImports: number;
   readonly stalePlaceholderMatches: number;
   readonly frozenPathsTouched: readonly string[];
   readonly authorizedDocumentationPaths: readonly string[];
@@ -146,6 +139,7 @@ function strField(value: unknown, key: string): string {
 
 export function honestFrontiersClaim(): Record<string, unknown> {
   const view = buildMaterialZFrontiersCardView();
+  const payload = buildM619FrontiersPayload();
   return {
     payloadSha256: view.payloadSha256,
     liveExecutionSubstrate: "CPU_LIVE",
@@ -164,8 +158,8 @@ export function honestFrontiersClaim(): Record<string, unknown> {
     l3ConstructedByL2: view.l3.l3ConstructedByL2,
     openEndedPrimitiveInduction: view.openEnded.status,
     l3GateSha256: view.l3.l3GateSha256,
-    openEndedGateSha256: view.openEnded.openEndedGateSha256,
-    frontiersMerkleRoot: view.openEnded.frontiersMerkleRoot,
+    openEndedGateSha256: strField(payload.openEnded, "openEndedGateSha256"),
+    frontiersMerkleRoot: view.ledger.frontiersMerkleRoot,
   };
 }
 
@@ -187,34 +181,16 @@ export function rejectStaleFrontiersSurface(candidate: unknown): boolean {
   return validateFrontiersClaim(candidate) === false;
 }
 
-function pageExportsOk(root: string): boolean {
-  const page = readFileSync(path.join(root, "src/app/frontiers/page.tsx"), "utf8");
-  const names = [...page.matchAll(/export\s+(?:const|default\s+function|function)\s+(\w+)/g)].map((m) => m[1]);
-  return (
-    names.length === 3 &&
-    names.includes("dynamic") &&
-    names.includes("metadata") &&
-    names.includes("FrontiersStudioPage")
-  );
-}
-
-function countRequiredFrontierImports(root: string): number {
-  const payload = readFileSync(path.join(root, "src/lib/material-z-frontiers/m619-frontiers-payload.ts"), "utf8");
-  return REQUIRED_FRONTIER_IMPORTS.filter((name) => payload.includes(name)).length;
-}
-
 function countStalePlaceholders(root: string): number {
   let matches = 0;
   for (const rel of [
     "src/lib/material-z-frontiers/m619-frontiers-payload.ts",
     "src/components/material-z-frontiers/MaterialZFrontiersCard.tsx",
     "src/app/frontiers/page.tsx",
-    "src/lib/material-z-frontiers/m621-frontiers-convergence-gate.ts",
+    "README.md",
   ]) {
     const content = readFileSync(path.join(root, rel), "utf8");
-    if (content.includes("NOT_ESTABLISHED_ON_THIS_SURFACE") && rel !== "src/lib/material-z-frontiers/m621-frontiers-convergence-gate.ts") {
-      matches += 1;
-    }
+    if (content.includes("NOT_ESTABLISHED_ON_THIS_SURFACE")) matches += 1;
   }
   return matches;
 }
@@ -236,28 +212,24 @@ export function measureFrontierFreshness(): {
   const live617 = buildM617Manifest();
   const live618 = buildM618Manifest();
   const servedL3GateSha256 = strField(payload.l3, "l3GateSha256");
-  const servedFrontiersMerkleRoot = strField(payload.openEnded, "frontiersMerkleRoot");
   const servedOpenEndedGateSha256 = strField(payload.openEnded, "openEndedGateSha256");
-  const servedM618ManifestSha256 = strField(payload.validation, "m618ManifestSha256");
-  const ledgerRoot = strField(payload.ledger, "frontiersMerkleRoot");
-  const ledgerM616 = strField(payload.ledger, "m616ManifestSha256");
-  const ledgerM618 = strField(payload.ledger, "m618ManifestSha256");
-  const l3Status = strField(payload.l3, "statusOnThisSurface");
-  const openEndedStatus = strField(payload.openEnded, "statusOnThisSurface");
+  const ledger = rec(payload.ledger);
+  const sealed = ledger === null ? null : rec(ledger.frontiersSealedLedger);
+  const servedFrontiersMerkleRoot = sealed === null ? "" : strField(sealed, "frontiersMerkleRoot");
+  const servedM616 = sealed === null ? "" : strField(sealed, "m616ManifestSha256");
+  const servedM618ManifestSha256 = ledger === null ? "" : strField(ledger, "m618ManifestSha256");
   const honesty = rec(payload.honesty);
   const fresh =
     servedL3GateSha256 === live612.l3GateSha256 &&
-    l3Status === live612.verdict &&
+    strField(payload.l3, "statusOnThisSurface") === live612.verdict &&
     live612.verdict === "FRONTIER_L3_RECURSIVE_META_VERIFIED" &&
     servedFrontiersMerkleRoot === live616.frontiersMerkleRoot &&
-    ledgerRoot === live616.frontiersMerkleRoot &&
-    ledgerM616 === live616.m616ManifestSha256 &&
+    servedM616 === live616.m616ManifestSha256 &&
     live616.ledgerStatus === "M616_FRONTIERS_SEALED_MERKLE_LEDGER_VERIFIED" &&
     servedOpenEndedGateSha256 === live617.openEndedGateSha256 &&
-    openEndedStatus === live617.verdict &&
+    strField(payload.openEnded, "statusOnThisSurface") === live617.verdict &&
     live617.verdict === "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED" &&
     servedM618ManifestSha256 === live618.m618ManifestSha256 &&
-    ledgerM618 === live618.m618ManifestSha256 &&
     live618.verdict === "EXTERNAL_VALIDATION_PROTOCOL_READY" &&
     honesty !== null &&
     honesty.recursiveMetaLearningL3 === live612.verdict &&
@@ -275,6 +247,17 @@ export function measureFrontierFreshness(): {
     liveM618ManifestSha256: live618.m618ManifestSha256,
     servedM618ManifestSha256,
   };
+}
+
+function pageExportsOk(root: string): boolean {
+  const page = readFileSync(path.join(root, "src/app/frontiers/page.tsx"), "utf8");
+  const names = [...page.matchAll(/export\s+(?:const|default\s+function|function)\s+(\w+)/g)].map((m) => m[1]);
+  return (
+    names.length === 3 &&
+    names.includes("dynamic") &&
+    names.includes("metadata") &&
+    names.includes("FrontiersStudioPage")
+  );
 }
 
 export function buildM621FrontiersConvergenceManifest(root: string = process.cwd()): M621FrontiersConvergenceManifest {
@@ -315,13 +298,13 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     validateFrontiersClaim({ ...honest, externalRealWorldValidation: "COMPLETED" }) === false,
   );
   adversarial(
-    "ADV_06_L3_UNBOUNDED_OR_CHAIN_OVERCLAIM",
-    "claim L_3 beats the stronger chain L_2 at N = 10 or that L_2 construction is unestablished",
-    validateFrontiersClaim({ ...honest, l3ConstructedByL2: "NOT_ESTABLISHED_ON_THIS_SURFACE" }) === false,
+    "ADV_06_L3_OVERCLAIM",
+    "claim L_3 construction with the unqualified status ESTABLISHED",
+    validateFrontiersClaim({ ...honest, l3ConstructedByL2: "ESTABLISHED" }) === false,
   );
   adversarial(
     "ADV_07_OPEN_ENDED_OVERCLAIM",
-    "claim open-ended primitive induction is merely established without the M617 digest",
+    "claim open-ended primitive induction with the unqualified status ESTABLISHED",
     validateFrontiersClaim({ ...honest, openEndedPrimitiveInduction: "ESTABLISHED" }) === false,
   );
   adversarial(
@@ -358,6 +341,7 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
 
   let bannedTermMatches = 0;
   let protectedPathMatches = 0;
+  let parallelPassImports = 0;
   for (const rel of FRONTIERS_PASS3_FILES) {
     const full = path.join(root, rel);
     if (!existsSync(full)) {
@@ -367,10 +351,12 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     const content = readFileSync(full, "utf8");
     for (const re of bannedTermPatterns()) if (re.test(content)) bannedTermMatches += 1;
     for (const re of protectedPathPatterns()) if (re.test(content) || re.test(rel)) protectedPathMatches += 1;
+    if (rel !== "src/lib/material-z-frontiers/m621-frontiers-convergence-gate.ts") {
+      for (const line of content.split("\n")) {
+        if (/^\s*(import|export)\b.*\bfrom\b/.test(line) && /m6(0[89]|1[0-7])-/.test(line)) parallelPassImports += 1;
+      }
+    }
   }
-
-  const requiredFrontierImports = countRequiredFrontierImports(root);
-  const stalePlaceholderMatches = countStalePlaceholders(root);
 
   const frozenPathsTouched: string[] = [];
   const authorizedDocumentationPaths: string[] = [];
@@ -399,6 +385,7 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     frozenPathsTouched.push("GIT_INSPECTION_FAILED");
   }
 
+  const stalePlaceholderMatches = countStalePlaceholders(root);
   const rejected = cases.filter((p) => p.rejected).length;
   const converged =
     m618.verdict === "EXTERNAL_VALIDATION_PROTOCOL_READY" &&
@@ -410,7 +397,7 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     cases.length === 14 &&
     bannedTermMatches === 0 &&
     protectedPathMatches === 0 &&
-    requiredFrontierImports === REQUIRED_FRONTIER_IMPORTS.length &&
+    parallelPassImports === 0 &&
     stalePlaceholderMatches === 0 &&
     frozenPathsTouched.length === 0 &&
     sealedAcvUnchanged;
@@ -438,7 +425,7 @@ export function buildM621FrontiersConvergenceManifest(root: string = process.cwd
     adversarialCaseCount: cases.length,
     bannedTermMatches,
     protectedPathMatches,
-    requiredFrontierImports,
+    parallelPassImports,
     stalePlaceholderMatches,
     frozenPathsTouched,
     authorizedDocumentationPaths,

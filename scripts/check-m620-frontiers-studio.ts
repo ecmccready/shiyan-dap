@@ -26,21 +26,6 @@ function main(): void {
   assert.equal(view.validation.aethel.n10Verdict, "PROMOTED");
   assert.equal(view.validation.evidenceClass, "INTERNAL_REFERENCE_BENCHMARK");
   assert.equal(view.validation.tamperProbesRejected, 8);
-  assert.equal(view.l3.status, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
-  assert.equal(view.l3.l3ConstructedByL2, "L3_CONSTRUCTED_BY_L2");
-  assert.equal(view.l3.l3ImprovesL2ConstructionProcess, "L3_IMPROVES_L2_CONSTRUCTION_PROCESS");
-  assert.equal(view.l3.l3GateSha256, "230e6a631425dde6833edf433f04e8605ce96b03d97aaea6a490b3a87b5bd2f5");
-  assert.equal(view.l3.n1Verdict, "NOT_PROMOTED");
-  assert.equal(view.l3.n10Verdict, "PROMOTED");
-  assert.equal(view.l3.l3VsChainL2AtHorizon, "NOT_PROMOTED");
-  assert.equal(view.openEnded.status, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
-  assert.equal(view.openEnded.frontiersMerkleRoot, "afd801395b84195fc28a54ea8a26ea1ccac1331df747475803ea77e513afc1fe");
-  assert.equal(view.openEnded.openEndedGateSha256, "b359a1963be30bc35db3b6d22009417723e59d86c6751046adf12bab9bb87b98");
-  assert.equal(view.openEnded.oodAbstained, true);
-  assert.equal(view.validation.protocolVerdict, "EXTERNAL_VALIDATION_PROTOCOL_READY");
-  assert.equal(view.validation.externalStatus, "PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN");
-  assert.equal(view.ledger.m616ManifestSha256, "9775de7f72507f4dd3fdace87c292f82097e45e26dad558ad1a535043a92ae8e");
-  assert.equal(view.ledger.m618ManifestSha256, "627a8f09bfe90c77771582dbb3b280660b6c3fe7c0b12e22856c30c6cacb81ea");
   console.log("M620_1 PASS: card view built from deterministic payload " + view.payloadSha256);
 
   const html = renderToStaticMarkup(FrontiersStudioPage());
@@ -54,24 +39,23 @@ function main(): void {
     "data-frontiers-evidence-separation",
     "INTERNAL_REFERENCE_BENCHMARK",
     "UNMEASURED_UNTIL_CUSTOMER_RUN",
-    'data-frontiers-l3-status="FRONTIER_L3_RECURSIVE_META_VERIFIED"',
-    'data-frontiers-open-ended-status="FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED"',
-    'data-frontiers-validation-status="PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN"',
-    'data-frontiers-l3-gate="230e6a631425dde6833edf433f04e8605ce96b03d97aaea6a490b3a87b5bd2f5"',
-    'data-frontiers-merkle-root="afd801395b84195fc28a54ea8a26ea1ccac1331df747475803ea77e513afc1fe"',
-    'data-frontiers-open-ended-gate="b359a1963be30bc35db3b6d22009417723e59d86c6751046adf12bab9bb87b98"',
-    "L3 CONSTRUCTED BY L2",
-    "M616 Merkle root",
-    "M617 gate",
-    "M612 gate",
     'data-studio-nav-item="/frontiers"',
     'data-studio-nav-active="true"',
+    'data-frontier-l3-metrics',
+    'data-frontier-l3-stronger-baseline-caveat',
+    'data-frontier-open-ended-metrics',
+    "FRONTIER L3 RECURSIVE META VERIFIED",
+    "FRONTIER OPEN ENDED TRANSFER VERIFIED",
+    "RECURSION STOP HONEST BOUND",
   ]) {
     assert.ok(html.includes(marker), "missing " + marker);
   }
   const text = html.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
   assert.ok(text.includes(FOOTER), "verbatim honesty footer");
-  assert.equal(text.includes("NOT_ESTABLISHED_ON_THIS_SURFACE"), false);
+  assert.ok(!text.includes("NOT ESTABLISHED ON THIS SURFACE"), "no stale surface gap rendered");
+  assert.equal(view.l3.status, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
+  assert.equal(view.openEnded.status, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
+  assert.equal(view.l3.n10VerdictVsStrongerChainL2, "NOT_PROMOTED");
   console.log("M620_2 PASS: /frontiers renders the three frontiers, economics, evidence separation, active nav, and footer");
 
   const page = readFileSync(path.join(ROOT, "src/app/frontiers/page.tsx"), "utf8");

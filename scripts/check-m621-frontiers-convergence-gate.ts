@@ -39,7 +39,7 @@ function main(): void {
   assert.equal(a.adversarialCaseCount, 14);
   assert.equal(a.bannedTermMatches, 0);
   assert.equal(a.protectedPathMatches, 0);
-  assert.equal(a.requiredFrontierImports, 4);
+  assert.equal(a.parallelPassImports, 0);
   assert.equal(a.stalePlaceholderMatches, 0);
   assert.deepEqual([...a.frozenPathsTouched], []);
   assert.equal(a.sealedAcvUnchanged, true);

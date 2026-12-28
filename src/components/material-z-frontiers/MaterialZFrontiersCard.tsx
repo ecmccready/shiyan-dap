@@ -9,14 +9,13 @@ import { FRONTIERS_HONESTY_FOOTER } from "@/lib/material-z-frontiers/m618-indepe
  * Pass 3, PR 3 of 5 in the M608-M622 Post-L_2 Frontiers sequence.
  *
  * Calm, premium dark-studio card in the Material Z and E3 visual language. It presents the three
- * post-L_2 frontiers from the live M619 payload builder:
- *   1. Recursive meta-learning L_2 -> L_3 (M612);
- *   2. Open-ended primitive induction and transfer across unseen environments (M616/M617);
+ * post-L_2 frontiers from the M619 payload builder, wired live (M623) to the landed M612 and M617 gates:
+ *   1. Recursive meta-learning L_2 -> L_3;
+ *   2. Open-ended primitive induction across unseen environments;
  *   3. Independent external validation protocol (M618).
  *
- * Honest economics stay visible: N = 1 full cost is NOT_PROMOTED, N = 10 is PROMOTED, L_3 versus
- * the stronger chain L_2 stays NOT_PROMOTED at N = 10, OOD controls abstain, and the internal
- * reference benchmark is kept separate from customer runs
+ * Honest economics stay visible: N = 1 full cost is NOT_PROMOTED, N = 10 is PROMOTED, and the
+ * internal reference benchmark is kept separate from customer runs
  * (customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN). Server-rendered, no client state.
  */
 
@@ -42,36 +41,48 @@ export interface MaterialZFrontiersCardView {
     readonly status: string;
     readonly l3ConstructedByL2: string;
     readonly l3ImprovesL2ConstructionProcess: string;
-    readonly l3GateSha256: string;
-    readonly cL3Construct: number;
-    readonly n1Verdict: string;
-    readonly n1NetGainPct: number;
-    readonly n10Verdict: string;
-    readonly n10NetGainPct: number;
-    readonly nStarL3: number | null;
-    readonly recursionStopVerdict: string;
-    readonly l3VsChainL2AtHorizon: string;
-    readonly nStarL3VsChainL2: number | null;
     readonly scopeBoundary: string;
     readonly snapshots: readonly { readonly snapshotId: string; readonly recordCount: number; readonly negativePriorCount: number }[];
+    readonly selectedMetaConstructorId: string;
+    readonly cL3Construct: number;
+    readonly baselineEpisodeTotalCost: number;
+    readonly fromL3EpisodeTotalCost: number;
+    readonly heldOutCostReductionPct: number;
+    readonly n1NetGainPct: number;
+    readonly n1Verdict: string;
+    readonly n10NetGainPct: number;
+    readonly n10Verdict: string;
+    readonly nStarL3: number | null;
+    readonly chainL2EpisodeCost: number;
+    readonly n10VerdictVsStrongerChainL2: string;
+    readonly breakEvenNVsStrongerChainL2: number | null;
+    readonly rollbacksFailClosed: boolean;
+    readonly rollbackCount: number;
+    readonly recursionStopVerdict: string;
+    readonly l3GateSha256: string;
   };
   readonly openEnded: {
     readonly question: string;
     readonly status: string;
     readonly landedDiscoveryBoundary: string;
-    readonly primitiveInductionInUnseenEnvironments: string;
-    readonly frontiersMerkleRoot: string;
-    readonly openEndedGateSha256: string;
-    readonly sourcePromotedCount: number;
-    readonly sourcePromotedFamilies: readonly string[];
-    readonly inductionPlusConstructReduction: number;
-    readonly breakEvenNStarTransfer: number | null;
-    readonly singleRunTransferVerdict: string;
-    readonly atN10TransferVerdict: string;
-    readonly oodVerdict: string;
-    readonly oodAbstained: boolean;
-    readonly inductiveBiasNote: string;
     readonly scopeBoundary: string;
+    readonly corePairsDisjoint: string;
+    readonly zeroManualPrimitivesVerified: boolean;
+    readonly inducedPrimitiveFamilies: readonly string[];
+    readonly coreOracleExact: string;
+    readonly oodRejectedSpuriousCount: number;
+    readonly coldAggregateInductionPlusConstruct: number;
+    readonly transferAggregateInductionPlusConstruct: number;
+    readonly inductionPlusConstructReduction: number;
+    readonly breakEvenNStarCold: number | null;
+    readonly breakEvenNStarTransfer: number | null;
+    readonly singleRunAdvantage: number;
+    readonly singleRunTransferVerdict: string;
+    readonly atN10Advantage: number;
+    readonly atN10TransferVerdict: string;
+    readonly oodAbstained: boolean;
+    readonly oodWastedExplorationReduction: number;
+    readonly adversarialProbesRejected: string;
   };
   readonly validation: {
     readonly question: string;
@@ -94,13 +105,12 @@ export interface MaterialZFrontiersCardView {
   readonly ledger: {
     readonly lineage: string;
     readonly e3MerkleRoot: string;
-    readonly frontiersMerkleRoot: string;
     readonly frontiersLedgerRootSha256: string;
-    readonly l3GateSha256: string;
-    readonly openEndedGateSha256: string;
-    readonly m616ManifestSha256: string;
-    readonly m618ManifestSha256: string;
     readonly materialZHashChainVerified: boolean;
+    readonly frontiersMerkleRoot: string;
+    readonly verifiedInclusionProofCount: number;
+    readonly leafCount: number;
+    readonly allInclusionProofsVerified: boolean;
   };
 }
 
@@ -112,10 +122,6 @@ function num(value: unknown): number {
   if (typeof value !== "number") throw new Error("M620: expected number");
   return value;
 }
-function numOrNull(value: unknown): number | null {
-  if (value === null) return null;
-  return num(value);
-}
 function str(value: unknown): string {
   if (typeof value !== "string") throw new Error("M620: expected string");
   return value;
@@ -123,6 +129,9 @@ function str(value: unknown): string {
 function list(value: unknown): readonly unknown[] {
   if (!Array.isArray(value)) throw new Error("M620: expected array");
   return value;
+}
+function nullableNum(value: unknown): number | null {
+  return value === null ? null : num(value);
 }
 function arm(value: unknown): ArmView {
   const a = rec(value);
@@ -149,6 +158,11 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
   const internal = rec(v.internalReferenceBenchmark);
   const external = rec(v.externalEvaluatorDeclaredBundle);
   const ledger = rec(p.ledger);
+  const l3Held = rec(l3.heldOutComparison);
+  const l3Full = rec(l3.fullCostAccounting);
+  const l3Caveat = rec(l3.strongerBaselineCaveat);
+  const oeFull = rec(oe.fullCostAccounting);
+  const sealedFrontiers = rec(ledger.frontiersSealedLedger);
   cachedView = {
     payloadSha256: str(buildM619FrontiersResponse("full").payloadSha256),
     l3: {
@@ -157,39 +171,51 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
       status: str(l3.statusOnThisSurface),
       l3ConstructedByL2: str(l3.l3ConstructedByL2),
       l3ImprovesL2ConstructionProcess: str(l3.l3ImprovesL2ConstructionProcess),
-      l3GateSha256: str(l3.l3GateSha256),
-      cL3Construct: num(l3.cL3Construct),
-      n1Verdict: str(l3.n1Verdict),
-      n1NetGainPct: num(l3.n1NetGainPct),
-      n10Verdict: str(l3.n10Verdict),
-      n10NetGainPct: num(l3.n10NetGainPct),
-      nStarL3: numOrNull(l3.nStarL3),
-      recursionStopVerdict: str(l3.recursionStopVerdict),
-      l3VsChainL2AtHorizon: str(l3.l3VsChainL2AtHorizon),
-      nStarL3VsChainL2: numOrNull(l3.nStarL3VsChainL2),
       scopeBoundary: str(l3.scopeBoundary),
       snapshots: list(l3.sealedMemorySnapshots).map((s) => {
         const r = rec(s);
         return { snapshotId: str(r.snapshotId), recordCount: num(r.recordCount), negativePriorCount: num(r.negativePriorCount) };
       }),
+      selectedMetaConstructorId: str(l3.selectedMetaConstructorId),
+      cL3Construct: num(l3.cL3Construct),
+      baselineEpisodeTotalCost: num(l3Held.baselineEpisodeTotalCost),
+      fromL3EpisodeTotalCost: num(l3Held.fromL3EpisodeTotalCost),
+      heldOutCostReductionPct: num(l3Held.heldOutCostReductionPct),
+      n1NetGainPct: num(l3Full.n1NetGainPct),
+      n1Verdict: str(l3Full.n1Verdict),
+      n10NetGainPct: num(l3Full.n10NetGainPct),
+      n10Verdict: str(l3Full.n10Verdict),
+      nStarL3: nullableNum(l3Full.nStarL3),
+      chainL2EpisodeCost: num(l3Caveat.chainL2EpisodeCost),
+      n10VerdictVsStrongerChainL2: str(l3Caveat.n10Verdict),
+      breakEvenNVsStrongerChainL2: nullableNum(l3Caveat.breakEvenN),
+      rollbacksFailClosed: l3.rollbacksFailClosed === true,
+      rollbackCount: list(l3.rollbacks).length,
+      recursionStopVerdict: str(l3.recursionStopVerdict),
+      l3GateSha256: str(l3.l3GateSha256),
     },
     openEnded: {
       question: str(oe.question),
       status: str(oe.statusOnThisSurface),
       landedDiscoveryBoundary: str(oe.landedDiscoveryBoundary),
-      primitiveInductionInUnseenEnvironments: str(oe.primitiveInductionInUnseenEnvironments),
-      frontiersMerkleRoot: str(oe.frontiersMerkleRoot),
-      openEndedGateSha256: str(oe.openEndedGateSha256),
-      sourcePromotedCount: num(oe.sourcePromotedCount),
-      sourcePromotedFamilies: list(oe.sourcePromotedFamilies).map((f) => str(f)),
-      inductionPlusConstructReduction: num(oe.inductionPlusConstructReduction),
-      breakEvenNStarTransfer: numOrNull(oe.breakEvenNStarTransfer),
-      singleRunTransferVerdict: str(oe.singleRunTransferVerdict),
-      atN10TransferVerdict: str(oe.atN10TransferVerdict),
-      oodVerdict: str(oe.oodVerdict),
-      oodAbstained: oe.oodAbstained === true,
-      inductiveBiasNote: str(oe.inductiveBiasNote),
       scopeBoundary: str(oe.scopeBoundary),
+      corePairsDisjoint: str(oe.corePairsDisjoint),
+      zeroManualPrimitivesVerified: oe.zeroManualPrimitivesVerified === true,
+      inducedPrimitiveFamilies: list(oe.inducedPrimitiveFamilies).map(str),
+      coreOracleExact: str(oe.coreOracleExact),
+      oodRejectedSpuriousCount: num(oe.oodRejectedSpuriousCount),
+      coldAggregateInductionPlusConstruct: num(oeFull.coldAggregateInductionPlusConstruct),
+      transferAggregateInductionPlusConstruct: num(oeFull.transferAggregateInductionPlusConstruct),
+      inductionPlusConstructReduction: num(oeFull.inductionPlusConstructReduction),
+      breakEvenNStarCold: nullableNum(oeFull.breakEvenNStarCold),
+      breakEvenNStarTransfer: nullableNum(oeFull.breakEvenNStarTransfer),
+      singleRunAdvantage: num(oeFull.singleRunAdvantage),
+      singleRunTransferVerdict: str(oeFull.singleRunTransferVerdict),
+      atN10Advantage: num(oeFull.atN10Advantage),
+      atN10TransferVerdict: str(oeFull.atN10TransferVerdict),
+      oodAbstained: oe.oodAbstained === true,
+      oodWastedExplorationReduction: num(oe.oodWastedExplorationReduction),
+      adversarialProbesRejected: str(oe.adversarialProbesRejected),
     },
     validation: {
       question: str(v.question),
@@ -212,24 +238,23 @@ export function buildMaterialZFrontiersCardView(): MaterialZFrontiersCardView {
     ledger: {
       lineage: str(ledger.lineage),
       e3MerkleRoot: str(ledger.e3MerkleRoot),
-      frontiersMerkleRoot: str(ledger.frontiersMerkleRoot),
       frontiersLedgerRootSha256: str(ledger.frontiersLedgerRootSha256),
-      l3GateSha256: str(ledger.l3GateSha256),
-      openEndedGateSha256: str(ledger.openEndedGateSha256),
-      m616ManifestSha256: str(ledger.m616ManifestSha256),
-      m618ManifestSha256: str(ledger.m618ManifestSha256),
       materialZHashChainVerified: ledger.materialZHashChainVerified === true,
+      frontiersMerkleRoot: str(sealedFrontiers.frontiersMerkleRoot),
+      verifiedInclusionProofCount: num(sealedFrontiers.verifiedInclusionProofCount),
+      leafCount: num(sealedFrontiers.leafCount),
+      allInclusionProofsVerified: sealedFrontiers.allInclusionProofsVerified === true,
     },
   };
   return cachedView;
 }
 
+function signedPct(x: number): string {
+  return (x > 0 ? "+" : x < 0 ? "-" : "") + Math.abs(x).toFixed(2) + "%";
+}
 function pct(x: number): string {
   const v = x * 100;
   return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
-}
-function pctPoints(x: number): string {
-  return (x > 0 ? "+" : "") + x.toFixed(2) + "%";
 }
 function reduction(x: number): string {
   return (x >= 0 ? "-" : "+") + Math.abs(x * 100).toFixed(2) + "%";
@@ -274,7 +299,7 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
         <div className="max-w-2xl space-y-2">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">Material Z · Post-L2 Frontiers</p>
           <h2 className="text-xl font-semibold tracking-tight text-[#f3f5f8] sm:text-2xl">
-            Three frontiers after the endogenous learner L2, shown with what is measured and what is not.
+            Three frontiers after the endogenous learner L2, each shown with its live evidence and its honest boundary.
           </h2>
           <p className="text-sm leading-relaxed text-[#b6c0ce]">
             Recursive meta-learning, open-ended transfer without manually defined primitives, and independent
@@ -298,25 +323,35 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
       </div>
 
       <ol className="mt-6 grid gap-4 lg:grid-cols-3" data-frontiers-pillars>
-        <li className={PANEL} data-frontier="l3" data-frontiers-l3-status={v.l3.status} data-frontiers-l3-gate={v.l3.l3GateSha256}>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 1 · M612</p>
+        <li className={PANEL} data-frontier="l3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 1</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Recursive meta-learning</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{v.l3.question}</p>
-          <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
+          <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]" data-frontier-l3-metrics>
             <div>Landed learner {v.l3.landedLearnerProgression}</div>
             <div>L2 constructs L3: {label(v.l3.l3ConstructedByL2)}</div>
             <div>L3 improves L2 construction: {label(v.l3.l3ImprovesL2ConstructionProcess)}</div>
-            <div>C_L3_construct {int(v.l3.cL3Construct)}</div>
+            <div>Selected meta-constructor {v.l3.selectedMetaConstructorId}</div>
+            <div>C_L3_construct {int(v.l3.cL3Construct)} (fully charged)</div>
             <div>
-              N = 1 {pctPoints(v.l3.n1NetGainPct)} · {label(v.l3.n1Verdict)}
+              Held-out episode cost {int(v.l3.baselineEpisodeTotalCost)} → {int(v.l3.fromL3EpisodeTotalCost)} (-
+              {v.l3.heldOutCostReductionPct.toFixed(2)}%)
             </div>
             <div>
-              N = 10 {pctPoints(v.l3.n10NetGainPct)} · {label(v.l3.n10Verdict)} · N* {nstar(v.l3.nStarL3)}
+              N = 1 {signedPct(v.l3.n1NetGainPct)} · {label(v.l3.n1Verdict)}
             </div>
-            <div>{label(v.l3.recursionStopVerdict)}</div>
             <div>
-              Vs stronger chain L2 at N = 10: {label(v.l3.l3VsChainL2AtHorizon)} · N* {nstar(v.l3.nStarL3VsChainL2)}
+              N = 10 {signedPct(v.l3.n10NetGainPct)} · {label(v.l3.n10Verdict)} · N* = {nstar(v.l3.nStarL3)}
             </div>
+            <div data-frontier-l3-stronger-baseline-caveat>
+              Vs stronger telemetry-frequency L2 ({int(v.l3.chainL2EpisodeCost)}/episode): N = 10{" "}
+              {label(v.l3.n10VerdictVsStrongerChainL2)} · break-even N = {nstar(v.l3.breakEvenNVsStrongerChainL2)}
+            </div>
+            <div>
+              Fail-closed rollback {v.l3.rollbacksFailClosed ? "verified" : "not verified"} ({v.l3.rollbackCount} bad L3
+              candidates)
+            </div>
+            <div>Recursion stop: {label(v.l3.recursionStopVerdict)}</div>
             <div>M612 gate {shortHash(v.l3.l3GateSha256)}</div>
           </dl>
           <p className="mt-3 font-mono text-[11px] text-[#2dd4bf]">{label(v.l3.status)}</p>
@@ -329,39 +364,46 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
           </ul>
         </li>
 
-        <li
-          className={PANEL}
-          data-frontier="open-ended"
-          data-frontiers-open-ended-status={v.openEnded.status}
-          data-frontiers-merkle-root={v.openEnded.frontiersMerkleRoot}
-          data-frontiers-open-ended-gate={v.openEnded.openEndedGateSha256}
-        >
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 2 · M617</p>
+        <li className={PANEL} data-frontier="open-ended">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 2</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Open-ended primitive induction</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{v.openEnded.question}</p>
           <p className="mt-4 text-xs leading-relaxed text-[#b6c0ce]">{v.openEnded.landedDiscoveryBoundary}</p>
-          <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
-            <div>Induction {label(v.openEnded.primitiveInductionInUnseenEnvironments)}</div>
+          <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]" data-frontier-open-ended-metrics>
             <div>
-              {v.openEnded.sourcePromotedCount} induced families · {v.openEnded.sourcePromotedFamilies.map(label).join(" · ")}
+              New disjoint environments {v.openEnded.corePairsDisjoint} pairs · manually authored primitives{" "}
+              {v.openEnded.zeroManualPrimitivesVerified ? "0" : "present"}
             </div>
-            <div>Induction + construct reduction {reduction(v.openEnded.inductionPlusConstructReduction)}</div>
+            <div>Induced from raw traces: {v.openEnded.inducedPrimitiveFamilies.join(", ")}</div>
             <div>
-              Transfer N = 1 {label(v.openEnded.singleRunTransferVerdict)} · N = 10 {label(v.openEnded.atN10TransferVerdict)} · N*{" "}
-              {nstar(v.openEnded.breakEvenNStarTransfer)}
+              Core oracle exact {v.openEnded.coreOracleExact} · spurious noise primitives rejected{" "}
+              {v.openEnded.oodRejectedSpuriousCount}
             </div>
             <div>
-              OOD induction {label(v.openEnded.oodVerdict)} · transfer abstained {v.openEnded.oodAbstained ? "yes" : "no"}
+              C_induction + C_construct {int(v.openEnded.coldAggregateInductionPlusConstruct)} →{" "}
+              {int(v.openEnded.transferAggregateInductionPlusConstruct)} ({""}
+              {reduction(v.openEnded.inductionPlusConstructReduction)})
             </div>
-            <div>M616 Merkle root {shortHash(v.openEnded.frontiersMerkleRoot)}</div>
-            <div>M617 gate {shortHash(v.openEnded.openEndedGateSha256)}</div>
+            <div>
+              N* {nstar(v.openEnded.breakEvenNStarCold)} → {nstar(v.openEnded.breakEvenNStarTransfer)}
+            </div>
+            <div>
+              N = 1 {pct(v.openEnded.singleRunAdvantage)} · {label(v.openEnded.singleRunTransferVerdict)}
+            </div>
+            <div>
+              N = 10 {pct(v.openEnded.atN10Advantage)} · {label(v.openEnded.atN10TransferVerdict)}
+            </div>
+            <div>
+              Noise control abstained {v.openEnded.oodAbstained ? "yes" : "no"} · wasted exploration{" "}
+              {reduction(v.openEnded.oodWastedExplorationReduction)}
+            </div>
+            <div>Adversarial probes rejected {v.openEnded.adversarialProbesRejected}</div>
           </dl>
-          <p className="mt-3 text-xs leading-relaxed text-[#7b8798]">{v.openEnded.inductiveBiasNote}</p>
           <p className="mt-3 font-mono text-[11px] text-[#2dd4bf]">{label(v.openEnded.status)}</p>
         </li>
 
-        <li className={PANEL} data-frontier="validation" data-frontiers-validation-status={val.externalStatus}>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 3 · M618</p>
+        <li className={PANEL} data-frontier="validation">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Frontier 3</p>
           <h3 className="mt-2 text-base font-semibold text-[#f3f5f8]">Independent external validation</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">{val.question}</p>
           <dl className="mt-4 space-y-1 font-mono text-[11px] text-[#b6c0ce]">
@@ -446,11 +488,12 @@ export function MaterialZFrontiersCard({ view }: MaterialZFrontiersCardProps) {
         <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3 font-mono text-[11px] text-[#b6c0ce]">
           <li>{v.ledger.lineage}</li>
           <li>E3 Merkle root {shortHash(v.ledger.e3MerkleRoot)} · Material Z chain verified {v.ledger.materialZHashChainVerified ? "yes" : "no"}</li>
-          <li>M612 L3 gate {shortHash(v.ledger.l3GateSha256)}</li>
-          <li>M616 frontiers Merkle root {shortHash(v.ledger.frontiersMerkleRoot)} · M616 manifest {shortHash(v.ledger.m616ManifestSha256)}</li>
-          <li>M617 open-ended gate {shortHash(v.ledger.openEndedGateSha256)}</li>
-          <li>M618 manifest {shortHash(v.ledger.m618ManifestSha256)}</li>
           <li>Frontiers ledger root {shortHash(v.ledger.frontiersLedgerRootSha256)}</li>
+          <li>
+            Sealed Frontiers Merkle root (M616) {shortHash(v.ledger.frontiersMerkleRoot)} · inclusion proofs{" "}
+            {v.ledger.verifiedInclusionProofCount}/{v.ledger.leafCount}{" "}
+            {v.ledger.allInclusionProofsVerified ? "verified" : "not verified"}
+          </li>
           <li>Frontiers API payload {shortHash(v.payloadSha256)} · GET /api/v1/orchestrator/material-z-frontiers</li>
         </ul>
       </details>
