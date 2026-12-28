@@ -10,7 +10,7 @@ $$
 
 **Why this matters alongside raw hardware.** Faster chips raise peak throughput, but a real distributed workload also pays for moving data through memory, exchanging it across the network, waiting at barriers, and starting and coordinating workers. Those costs sit between the workload and the hardware, and they are where much of a compute budget quietly goes. Shiyan measures all five cost terms together, credits only work that an independent check confirms, and turns each verified run into reusable experience for the next workload. The result is a software path to efficiency that complements hardware investment rather than waiting on it.
 
-**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds the independent external validation protocol and the `/frontiers` Studio. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622 and the M623 live Frontiers wiring).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds recursive meta-learning `L_2 → L_3`, open-ended primitive induction, the independent external validation protocol, and the `/frontiers` Studio, and M623 wires all three live results into that Studio and its read-only API. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
 **Live product:** [https://shiyan-dap.vercel.app](https://shiyan-dap.vercel.app)
 **Commercial Launch Studio:** [https://shiyan-dap.vercel.app/launch](https://shiyan-dap.vercel.app/launch)
@@ -39,7 +39,7 @@ $$
 
 ---
 
-## Present scope (landed through M607 on `origin/main` `b2604d14`; Post-L_2 Frontiers M608–M622)
+## Present scope (landed through M607 on `origin/main` `b2604d14`; Post-L_2 Frontiers M608–M623)
 
 ### Foundations: verified execution, equivalent-linear calibration, and the agent workload loop (through M447)
 
@@ -107,7 +107,7 @@ The E3 question asks whether the system can transfer sealed learning across diff
 - **Endogenous learning-architecture improvement (M598, `CPU_LIVE`).** `L_0 → L_1 → L_2` on held-out unseen families, charging full meta-construction cost `C_meta_construct`. `N = 1` stays `NOT_PROMOTED`; `N = 10` is `PROMOTED` at `N*_meta = 10`. Fail-closed rollback to `L_1` is verified for a regressed candidate learner and for an out-of-distribution overreach.
 - **Sealed lineage, replay, and Studio (M599–M607).** Multiscale five-term Value projection (`SIMULATION_ONLY`); full-stack sealed E3 Merkle lineage `M380 → M523 → M562 → M584 → M600` with `e3MerkleRoot` **`5346e447…`** and `14/14` inclusion proofs; standalone replay with `6/6` tamper rejections; `24/24` adversarial rejections (M602); read-only `GET /api/v1/orchestrator/material-z-e3` (`payloadSha256` `9c64e8c6…`); static `/e3-intelligence` Studio; M607 gate `CONVERGED_ZERO_DRIFT`.
 
-### Post-L_2 Frontiers (M608–M622)
+### Post-L_2 Frontiers (M608–M623)
 
 Three frontiers follow the endogenous learner `L_2`:
 
@@ -116,11 +116,13 @@ Three frontiers follow the endogenous learner `L_2`:
 3. **Independent real-world validation.** Can outside evaluators validate the system on external workloads with economically meaningful outcomes?
 
 - **Independent external validation protocol (M618, `CPU_LIVE`).** An outside evaluator supplies a typed workload bundle, an independent SHA-256 oracle digest per workload, and an economic unit-cost model (`usdPerMillionOps`). The kit runs a blind cold-start versus Aethel Node sealed-memory comparison with full `C_construct` accounting and seals a deterministic receipt (`externalValidationReceiptSha256`). On the internal reference bundle of `10` workloads, `10/10` outputs matched the evaluator oracle digest; `C_construct` fell **`-14.28%`** (`106,373,793 → 91,183,349`); `N = 1` stayed honestly **`-3.30%` (`NOT_PROMOTED`)**; `N = 10` reached **`+812.96%` (`PROMOTED`)**. At the evaluator's `0.42` USD per million cost units, the `N = 10` full-cost projection is `$47.21` cold versus `$40.83` with sealed memory. That dollar figure is a protocol projection, not customer billing. **`8/8`** tampered or forged receipts were rejected. Internal reference benchmarks stay labeled `INTERNAL_REFERENCE_BENCHMARK`, and customer savings stay `UNMEASURED_UNTIL_CUSTOMER_RUN`.
-- **Read-only Frontiers API (M619).** `GET /api/v1/orchestrator/material-z-frontiers` (`payloadSha256` `77121cea…`, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations, `billingWritesEnabled: false`). Sections: `summary`, `l3`, `open-ended`, `validation`, `ledger`, `honesty`.
+- **Read-only Frontiers API (M619).** `GET /api/v1/orchestrator/material-z-frontiers` (`payloadSha256` `21ef7b50…` after the M623 live wiring, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations, `billingWritesEnabled: false`). Sections: `summary`, `l3`, `open-ended`, `validation`, `ledger`, `honesty`.
 - **`/frontiers` Studio (M620).** A calm dark-studio card presents the three frontiers, the `N = 1` versus `N = 10` full-cost economics, and the separation between `INTERNAL_REFERENCE_BENCHMARK` and `UNMEASURED_UNTIL_CUSTOMER_RUN`, with a `Frontiers` link in the Compute Studio navigation.
-- **Convergence gate and README (M621–M622).** M621 reports `CONVERGED_ZERO_DRIFT` with `10/10` adversarial cases rejected. This README states the scope through M622.
+- **Convergence gate and README (M621–M622).** M621 reports `CONVERGED_ZERO_DRIFT` with `10/10` adversarial cases rejected. This README stated the scope through M622; M623 extends it with the live wiring.
 
-On the `/frontiers` surface, recursive construction of `L_3` and open-ended primitive induction are presented as open frontiers (`NOT_ESTABLISHED_ON_THIS_SURFACE`). Independent external real-world validation is `PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN`. No customer run has been ingested.
+- **Recursive meta-learning `L_2 → L_3` (M608–M612, `CPU_LIVE`).** `L_2` constructed `L_3` (`L3_MOMENT_CONDITIONED_SPECIALIST`) from sealed `L_2` telemetry, charging the full meta-construction cost `C_L3_construct = 149,551`, with `100%` SHA-256 oracle exactness and all `5` rejected candidates preserved. On held-out unseen families, `L_2` built by `L_3` cut episode cost **`-76.91%`** versus the catalog-order `L_2_baseline` (`27,938 → 6,452`). `N = 1` stayed honestly **`-458.39%` (`NOT_PROMOTED`)**; break-even is **`N*_L3 = 7`**; `N = 10` reached **`+23.38%` (`PROMOTED`)**. Against the stronger telemetry-frequency `L_2` (`10,028` per episode), `L_3` is honestly `NOT_PROMOTED` at `N = 10` and breaks even only at **`N = 42`**. Both bad candidates (`L_3_bad_regressed`, `L_3_bad_ood_overreach`) rolled back fail-closed to `L_2_baseline`, and `L_4` stopped at **`RECURSION_STOP_HONEST_BOUND`**. Gates: `12/12` overclaims, `8/8` recursion and free-lunch cheats, and `10/10` tamper probes rejected (M612 `FRONTIER_L3_RECURSIVE_META_VERIFIED`).
+- **Open-ended domain transfer and primitive induction (M613–M617, `CPU_LIVE`).** `3/3` genuinely new environment pairs are cryptographically disjoint, with `0` manually authored domain primitives, plus an unstructured-noise control. **`3`** structural primitives (`DELTA_RUN_LENGTH_INVARIANCE`, `DOMINANCE_INTERVAL_PRUNING`, `MONOTONE_THRESHOLD_LOCALITY`) were induced from raw execution traces, `3/3` core environments oracle exact, and `3` spurious noise primitives rejected. Aggregate `C_induction + C_construct` fell **`-51.92%`** (`6,079,120 → 2,923,008`), break-even compressed **`N*` `5 → 3`**, `N = 1` stayed honestly **`-49.85%` (`NOT_PROMOTED`)**, and `N = 10` reached **`+235.62%` (`PROMOTED`)**. The noise control abstained while wasted exploration fell **`-98.42%`**. The sealed Frontiers Merkle ledger chains `M380 → M600` (`5346e447…`) `→ M616` with `frontiersMerkleRoot` **`afd80139…`** and **`16/16`** inclusion proofs verified; the M617 gate rejected `16/16` adversarial probes (`FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED`).
+- **Live Frontiers wiring (M623).** The read-only Frontiers API, the `/frontiers` Studio card, and this README now read the landed M612, M616, M617, and M618 results live instead of describing recursive `L_3` construction and open-ended primitive induction as unestablished on this surface. The caveats stay visible: `N = 1` is `NOT_PROMOTED` on all three frontiers, `L_3` is `NOT_PROMOTED` at `N = 10` against the stronger telemetry-frequency `L_2`, and independent external real-world validation remains `PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN`. No customer run has been ingested, and customer savings stay `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
 ---
 
@@ -150,7 +152,7 @@ Shiyan is designed so a buyer decides on evidence from their own workload, not o
 | Merkle lineage `M380 → M523`, extended by the successor, multi-generation, and Material `Z` sealed ledgers | `VERIFIED_NOW` |
 | Successor machine, multi-generation transfer, Material `Z` structural memory, and E3 cross-domain transfer on deterministic internal suites | `VERIFIED_NOW` (engineering evidence, not customer results) |
 | Independent external validation protocol for outside evaluators | `VERIFIED_NOW` (protocol ready; no external customer run ingested) |
-| Recursive meta-learning `L_2 → L_3` and open-ended primitive induction | Open frontiers; not claimed as established by the `/frontiers` surface |
+| Recursive meta-learning `L_2 → L_3` and open-ended primitive induction on deterministic internal suites | `VERIFIED_NOW` (engineering evidence, not customer results; `N = 1` `NOT_PROMOTED`) |
 | First independently verified net compute improvement on a customer workload | `GATED_ON_CUSTOMER_RUN` |
 | Stage-1 paid conversion | `GATED_ON_CUSTOMER_RUN` |
 | Physical chip, GPU/TPU live execution, physical board | `NOT_ESTABLISHED` |
@@ -309,6 +311,7 @@ Then open http://localhost:3000. For a production check, run `npm run lint`, `np
 | Post-L_2 Frontiers | M619 Frontiers API | `npx tsx scripts/check-m619-frontiers-api.ts` |
 | Post-L_2 Frontiers | M620 `/frontiers` Studio | `npx tsx scripts/check-m620-frontiers-studio.ts` |
 | Post-L_2 Frontiers | M621 Frontiers convergence gate | `npx tsx scripts/check-m621-frontiers-convergence-gate.ts` |
+| Post-L_2 Frontiers | M623 live Frontiers wiring | `npx tsx scripts/check-m623-frontiers-live-wiring.ts` |
 
 Every milestone check lives in [`scripts/`](scripts/), and earlier foundations are documented in [`docs/`](docs/).
 

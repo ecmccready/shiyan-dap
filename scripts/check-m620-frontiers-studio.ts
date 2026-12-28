@@ -41,11 +41,21 @@ function main(): void {
     "UNMEASURED_UNTIL_CUSTOMER_RUN",
     'data-studio-nav-item="/frontiers"',
     'data-studio-nav-active="true"',
+    'data-frontier-l3-metrics',
+    'data-frontier-l3-stronger-baseline-caveat',
+    'data-frontier-open-ended-metrics',
+    "FRONTIER L3 RECURSIVE META VERIFIED",
+    "FRONTIER OPEN ENDED TRANSFER VERIFIED",
+    "RECURSION STOP HONEST BOUND",
   ]) {
     assert.ok(html.includes(marker), "missing " + marker);
   }
   const text = html.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
   assert.ok(text.includes(FOOTER), "verbatim honesty footer");
+  assert.ok(!text.includes("NOT ESTABLISHED ON THIS SURFACE"), "no stale surface gap rendered");
+  assert.equal(view.l3.status, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
+  assert.equal(view.openEnded.status, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
+  assert.equal(view.l3.n10VerdictVsStrongerChainL2, "NOT_PROMOTED");
   console.log("M620_2 PASS: /frontiers renders the three frontiers, economics, evidence separation, active nav, and footer");
 
   const page = readFileSync(path.join(ROOT, "src/app/frontiers/page.tsx"), "utf8");
