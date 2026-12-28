@@ -11,7 +11,7 @@ import MaterialZE3IntelligenceCard, {
   buildMaterialZE3CardView,
   M604_MILESTONE,
 } from "../src/components/material-z-e3/MaterialZE3IntelligenceCard";
-import { buildM603E3Response } from "../src/app/api/v1/orchestrator/material-z-e3/route";
+import { buildM603E3Response } from "../src/lib/material-z-e3/m603-e3-intelligence-payload";
 
 const ROOT = path.resolve(__dirname, "..");
 const FILES = [

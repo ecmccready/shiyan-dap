@@ -1,4 +1,4 @@
-import { buildM603E3Payload, buildM603E3Response, E3_HONESTY_FOOTER } from "@/app/api/v1/orchestrator/material-z-e3/route";
+import { buildM603E3Payload, buildM603E3Response, E3_HONESTY_FOOTER } from "@/lib/material-z-e3/m603-e3-intelligence-payload";
 
 /**
  * M604 - Material Z E3 Generalized Autonomous Intelligence Card.
