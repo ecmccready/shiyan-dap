@@ -327,6 +327,37 @@ export function EnterpriseRuntimeCard({ view }: EnterpriseRuntimeCardProps) {
         </ol>
       </div>
 
+      <div className="mt-6 grid gap-4 lg:grid-cols-3" data-enterprise-positioning>
+        <div className={PANEL} data-enterprise-competitive-advantage>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Positioning</p>
+          <h3 className="mt-2 text-sm font-semibold text-[#f3f5f8]">Competitive advantage, not competitive conformity.</h3>
+          <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+            Aethel Node challenges incumbent definitions of computational advantage, including NVIDIA&apos;s, on its own
+            terms: computational efficiency, recursive optimization, autonomous workload adaptation, multiscale Virtual
+            Silicon, full-system economics, and verified performance improvement.
+          </p>
+          <p className="mt-2 font-mono text-[11px] text-sky-300">Virtual Silicon · SIMULATION_ONLY · no live GPU comparison claimed</p>
+        </div>
+        <div className={PANEL} data-enterprise-persistence-rule>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Persistence through optimization</p>
+          <p className="mt-2 font-mono text-sm text-[#f3f5f8]">A_(n+1) = A_n + Δ_frontier</p>
+          <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+            Every iteration must contribute new capability, improve existing capability, or remove a constraint on the
+            trajectory. Iterations that do none of these are not promoted.
+          </p>
+        </div>
+        <div className={PANEL} data-enterprise-trajectory>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7b8798]">Strategic trajectory</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#f3f5f8]">
+            Frontier → Autonomous → Computational advantage → Proprietary infrastructure → Enterprise scale
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]">
+            Compute/Silicon remains the first vertical, not the architectural limit. No new vertical is added until
+            Compute/Silicon has a mature, reusable operating core.
+          </p>
+        </div>
+      </div>
+
       <p className="mt-6 font-mono text-[11px] text-[#7b8798]" data-enterprise-api-digest>
         Read-only API GET /api/v1/orchestrator/enterprise-runtime · payloadSha256 {shortHash(v.payloadSha256)}
       </p>

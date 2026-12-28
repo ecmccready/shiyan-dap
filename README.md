@@ -10,7 +10,7 @@ $$
 
 **Why this matters alongside raw hardware.** Faster chips raise peak throughput, but a real distributed workload also pays for moving data through memory, exchanging it across the network, waiting at barriers, and starting and coordinating workers. Those costs sit between the workload and the hardware, and they are where much of a compute budget quietly goes. Shiyan measures all five cost terms together, credits only work that an independent check confirms, and turns each verified run into reusable experience for the next workload. The result is a software path to efficiency that complements hardware investment rather than waiting on it.
 
-**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622 and the M623 live Frontiers wiring).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds recursive meta-learning `L_2 → L_3`, open-ended primitive induction, the independent external validation protocol, and the `/frontiers` Studio, and M623 wires all three live results into that Studio and its read-only API. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+**Commercial launch position (through M607 on `origin/main` `b2604d14`, with the Post-L_2 Frontiers sequence M608–M622, the M623 live Frontiers wiring, and the Durable Tenant-Isolated Experience Storage & Enterprise Runtime sequence M624–M638).** Shiyan is positioned as a **vendor-neutral, verification-first optimization plane** for the **Compute/Silicon first vertical**, on a **Bootstrap → Pre-Seed** trajectory. On `main` today: the consolidated Aethel Node asset with standalone outside-repository evaluation, the Shiyan Virtual Silicon Foundry (`SIMULATION_ONLY`), the landed `/pre-seed` Bootstrap → Pre-Seed Studio, the Autonomous Successor Machine Proof at `/successor`, multi-generation unseen-workload convergence at `/convergence`, Computational Material `Z` at `/material-z`, and Material `Z` E3 Generalized Autonomous Intelligence at `/e3-intelligence`. The Post-L_2 Frontiers sequence adds recursive meta-learning `L_2 → L_3`, open-ended primitive induction, the independent external validation protocol, and the `/frontiers` Studio, and M623 wires all three live results into that Studio and its read-only API. The Enterprise Runtime sequence adds enterprise governance with tenant-isolation and SLA guardrails, the read-only `GET /api/v1/orchestrator/enterprise-runtime` API, and the `/enterprise` Studio. Every result below is controlled engineering evidence on deterministic internal suites. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
 **Live product:** [https://shiyan-dap.vercel.app](https://shiyan-dap.vercel.app)
 **Commercial Launch Studio:** [https://shiyan-dap.vercel.app/launch](https://shiyan-dap.vercel.app/launch)
@@ -24,6 +24,7 @@ $$
 **Computational Material Z Studio:** [https://shiyan-dap.vercel.app/material-z](https://shiyan-dap.vercel.app/material-z)
 **E3 Intelligence Studio:** [https://shiyan-dap.vercel.app/e3-intelligence](https://shiyan-dap.vercel.app/e3-intelligence)
 **Post-L_2 Frontiers Studio:** [https://shiyan-dap.vercel.app/frontiers](https://shiyan-dap.vercel.app/frontiers)
+**Enterprise Runtime Studio:** [https://shiyan-dap.vercel.app/enterprise](https://shiyan-dap.vercel.app/enterprise)
 **Compute Studio:** [https://shiyan-dap.vercel.app/workbench](https://shiyan-dap.vercel.app/workbench)
 **Repository:** [https://github.com/ecmccready/shiyan-dap](https://github.com/ecmccready/shiyan-dap)
 
@@ -39,7 +40,7 @@ $$
 
 ---
 
-## Present scope (landed through M607 on `origin/main` `b2604d14`; Post-L_2 Frontiers M608–M623)
+## Present scope (landed through M607 on `origin/main` `b2604d14`; Post-L_2 Frontiers M608–M623; Enterprise Runtime M624–M638)
 
 ### Foundations: verified execution, equivalent-linear calibration, and the agent workload loop (through M447)
 
@@ -124,6 +125,54 @@ Three frontiers follow the endogenous learner `L_2`:
 - **Open-ended domain transfer and primitive induction (M613–M617, `CPU_LIVE`).** `3/3` genuinely new environment pairs are cryptographically disjoint, with `0` manually authored domain primitives, plus an unstructured-noise control. **`3`** structural primitives (`DELTA_RUN_LENGTH_INVARIANCE`, `DOMINANCE_INTERVAL_PRUNING`, `MONOTONE_THRESHOLD_LOCALITY`) were induced from raw execution traces, `3/3` core environments oracle exact, and `3` spurious noise primitives rejected. Aggregate `C_induction + C_construct` fell **`-51.92%`** (`6,079,120 → 2,923,008`), break-even compressed **`N*` `5 → 3`**, `N = 1` stayed honestly **`-49.85%` (`NOT_PROMOTED`)**, and `N = 10` reached **`+235.62%` (`PROMOTED`)**. The noise control abstained while wasted exploration fell **`-98.42%`**. The sealed Frontiers Merkle ledger chains `M380 → M600` (`5346e447…`) `→ M616` with `frontiersMerkleRoot` **`afd80139…`** and **`16/16`** inclusion proofs verified; the M617 gate rejected `16/16` adversarial probes (`FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED`).
 - **Live Frontiers wiring (M623).** The read-only Frontiers API, the `/frontiers` Studio card, and this README now read the landed M612, M616, M617, and M618 results live instead of describing recursive `L_3` construction and open-ended primitive induction as unestablished on this surface. The caveats stay visible: `N = 1` is `NOT_PROMOTED` on all three frontiers, `L_3` is `NOT_PROMOTED` at `N = 10` against the stronger telemetry-frequency `L_2`, and independent external real-world validation remains `PROTOCOL_READY_AWAITING_INDEPENDENT_EXTERNAL_RUN`. No customer run has been ingested, and customer savings stay `UNMEASURED_UNTIL_CUSTOMER_RUN`.
 
+### Durable Tenant-Isolated Experience Storage & Enterprise Runtime (M624–M638)
+
+This sequence makes Aethel Node production-grade for enterprise use. Its first priority is release-blocking: verified experience must survive process and instance restarts and stay isolated per tenant. The commercial product stays defined as verified compute-cost reduction for Compute/Silicon buyers.
+
+**Five priorities.**
+
+1. **Production-grade Aethel Node.** Durable, tenant-isolated experience storage with zero `/tmp`.
+2. **Autonomous Agent Runtime.** Agent features operate through the production runtime, not as isolated demonstrations.
+3. **Multiscale Virtual Silicon.** Reference modeling that stays `SIMULATION_ONLY` and can never override a live CPU result.
+4. **Independent Benchmarking.** Outside evaluators check results on their own workloads.
+5. **Enterprise Runtime.** Governance, SLA guardrails, a read-only evidence API, and the `/enterprise` Studio.
+
+**The immediate weakness.** The landed experience-store resolver (`src/core/experience-store.ts`) sends experience to `/tmp/aethel-hf-memory` on Vercel when `AETHEL_HF_MEMORY_ROOT` is unset. That location is writable but ephemeral per instance, and the root is not tenant-scoped. Experience that disappears between instances cannot compound, so durable tenant-isolated storage is release-blocking.
+
+**Four proprietary advantages.**
+
+| | Advantage | Engineering evidence | Customer outcome |
+| --- | --- | --- | --- |
+| **A** | Verified accumulated experience that compounds: sealed motifs and negative priors lower the construction cost of the next unseen workload | `VERIFIED_NOW` | `GATED_ON_CUSTOMER_RUN` |
+| **B** | Five-term full-cost Value accounting, including construction and lookup cost | `VERIFIED_NOW` | `GATED_ON_CUSTOMER_RUN` |
+| **C** | Independently replayable sealed evidence: SHA-256 receipts, Merkle lineage, and standalone replay | `VERIFIED_NOW` | `GATED_ON_CUSTOMER_RUN` |
+| **D** | Recursive fail-closed improvement with preserved non-wins and rollback | `VERIFIED_NOW` | `GATED_ON_CUSTOMER_RUN` |
+
+**Blackwell challenge strategy.** Shiyan competes on verified system Value per unit of full cost, not on peak chip throughput. The `B200`-class and `GB300 NVL72`-class reference envelopes are dimensionless abstract ratios, evaluated `SIMULATION_ONLY` (`liveHardwareMeasured: false`). They stay research-only until measured on `CPU_LIVE`. No claim of matching or exceeding Blackwell-class hardware is made, and no GPU numbers are fabricated.
+
+**Enterprise Runtime surface (M634–M638).** This surface is self-contained: it reads only landed `main` and its own files, and it does not import the durable-storage or agent-runtime modules of the same sequence. It therefore reports durable tenant-isolated storage and the Autonomous Agent Runtime as `NOT_ESTABLISHED_ON_THIS_SURFACE`.
+
+- **Enterprise governance and SLA guardrails (M634).** Six guardrails cover tenant identity, tenant isolation, durable storage for experience writes, append-only audit, disabled billing writes, and customer SLAs gated on a verified customer run. A deterministic policy decided `12` reference requests as expected (`4` allowed, `8` denied fail-closed), sealed by audit digest `0a5be7c9…`. The landed resolver observation confirms `/tmp` on Vercel by default. `10/10` SLA and overclaim probes were rejected. `billingWritesEnabled: false`.
+- **Read-only Enterprise Runtime API (M635).** `GET /api/v1/orchestrator/enterprise-runtime` (`payloadSha256` `1da778a8…`, `Cache-Control: no-store`, `400` on invalid queries, `405` on mutations). Sections: `summary`, `storage`, `runtime`, `blackwell`, `benchmark`, `governance`, `honesty`.
+- **`/enterprise` Studio (M636).** A calm executive dark-studio card presents the five priorities, the storage observation, governance decisions, the Blackwell challenge strategy, independent benchmarking (`INTERNAL_REFERENCE_BENCHMARK`, `N = 1` `NOT_PROMOTED`), advantages A–D with `VERIFIED_NOW` and `GATED_ON_CUSTOMER_RUN` pills, the standing rules, the competitive-advantage positioning, the persistence-through-optimization rule, and the strategic trajectory, with an `Enterprise` link in the Compute Studio navigation.
+- **Convergence gate (M637).** `CONVERGED_ZERO_DRIFT`, with `10/10` adversarial cases rejected, `tsc` `0` errors, `lint` `0` errors, and `npm run build` PASS.
+
+**Positioning: competitive advantage, not competitive conformity.** Aethel Node challenges incumbent definitions of computational advantage, including NVIDIA's, through computational efficiency, recursive optimization, autonomous workload adaptation, multiscale Virtual Silicon (`SIMULATION_ONLY`), full-system economics, and verified performance improvement. It does not compete by matching the incumbent's peak-throughput framing, and it makes no claim of live GPU comparison.
+
+**Persistence through optimization.** `A_(n+1) = A_n + Δ_frontier`: every iteration must contribute new capability, improve existing capability, or remove a constraint on the trajectory. This sequence targets the ephemeral `/tmp` storage constraint as its release-blocking first step; the self-contained `/enterprise` surface adds enterprise governance and verification and does not claim that constraint removed.
+
+**Strategic trajectory.** `Frontier → Autonomous → Computational advantage → Proprietary infrastructure → Enterprise scale`. Compute/Silicon remains the first vertical, not the architectural limit.
+
+**Standing development and positioning rules.**
+
+1. Every new frontier must improve the engine, its generalization, its verification, or its economic efficiency.
+2. Every new simulation must have a defined path to physical execution or remain explicitly research-only.
+3. Every agent feature must operate through the production runtime, not become another isolated demonstration.
+4. No new verticals until Compute/Silicon has a mature, reusable operating core.
+5. AGI/SCI research remains part of the underlying architecture and research trajectory, not the commercial product definition.
+
+Customer savings stay `UNMEASURED_UNTIL_CUSTOMER_RUN`, customer SLAs stay `GATED_ON_CUSTOMER_RUN`, and sealed `ACV-2` / `AC-2` history is untouched (`ACV-2.7` `NOT MET`, `ACV-2.8` `MET`).
+
 ---
 
 ## The buyer journey: Assessment → Proof Pilot → Acceptance Gate → Commercial License
@@ -153,6 +202,8 @@ Shiyan is designed so a buyer decides on evidence from their own workload, not o
 | Successor machine, multi-generation transfer, Material `Z` structural memory, and E3 cross-domain transfer on deterministic internal suites | `VERIFIED_NOW` (engineering evidence, not customer results) |
 | Independent external validation protocol for outside evaluators | `VERIFIED_NOW` (protocol ready; no external customer run ingested) |
 | Recursive meta-learning `L_2 → L_3` and open-ended primitive induction on deterministic internal suites | `VERIFIED_NOW` (engineering evidence, not customer results; `N = 1` `NOT_PROMOTED`) |
+| Enterprise governance, SLA guardrails, read-only Enterprise Runtime API, and `/enterprise` Studio | `VERIFIED_NOW` (governance contract; `billingWritesEnabled: false`) |
+| Durable tenant-isolated experience storage with zero `/tmp` | Release-blocking; `NOT_ESTABLISHED` on the self-contained `/enterprise` surface |
 | First independently verified net compute improvement on a customer workload | `GATED_ON_CUSTOMER_RUN` |
 | Stage-1 paid conversion | `GATED_ON_CUSTOMER_RUN` |
 | Physical chip, GPU/TPU live execution, physical board | `NOT_ESTABLISHED` |
@@ -312,6 +363,10 @@ Then open http://localhost:3000. For a production check, run `npm run lint`, `np
 | Post-L_2 Frontiers | M620 `/frontiers` Studio | `npx tsx scripts/check-m620-frontiers-studio.ts` |
 | Post-L_2 Frontiers | M621 Frontiers convergence gate | `npx tsx scripts/check-m621-frontiers-convergence-gate.ts` |
 | Post-L_2 Frontiers | M623 live Frontiers wiring | `npx tsx scripts/check-m623-frontiers-live-wiring.ts` |
+| Enterprise Runtime | M634 enterprise governance and SLA guardrails | `npx tsx scripts/check-m634-enterprise-governance-sla.ts` |
+| Enterprise Runtime | M635 Enterprise Runtime API | `npx tsx scripts/check-m635-enterprise-runtime-api.ts` |
+| Enterprise Runtime | M636 `/enterprise` Studio | `npx tsx scripts/check-m636-enterprise-studio.ts` |
+| Enterprise Runtime | M637 Enterprise Runtime convergence gate | `npx tsx scripts/check-m637-enterprise-convergence-gate.ts` |
 
 Every milestone check lives in [`scripts/`](scripts/), and earlier foundations are documented in [`docs/`](docs/).
 
