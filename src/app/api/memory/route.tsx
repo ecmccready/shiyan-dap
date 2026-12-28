@@ -75,7 +75,9 @@ export async function POST(req: NextRequest) {
     try {
       // Strip extra fields so a text payload cannot masquerade as a verified canonical record.
       const { clusterId, domain, input: text, cleaned } = input.record;
-      return NextResponse.json(await emitTrainingRecord({ clusterId, domain, input: text, cleaned }));
+      const emitted = await emitTrainingRecord({ clusterId, domain, input: text, cleaned });
+      if (!emitted.ok) return NextResponse.json({ ok: false, code: emitted.code, error: emitted.error }, { status: emitted.status });
+      return NextResponse.json(emitted);
     } catch (error) {
       console.error("Local training emission failed", error);
       return NextResponse.json({ ok: false, error: "Local HF training persistence failed" }, { status: 500 });

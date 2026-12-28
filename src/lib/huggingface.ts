@@ -1,9 +1,11 @@
-// Server-only emitter: durable only when AETHEL_HF_MEMORY_ROOT is on persistent storage.
+// Server-only emitter: Neon-backed when SHIYAN_STORAGE_BACKEND=neon, fail-closed on Vercel without Neon,
+// and the local HFMemory dataset off Vercel when the filesystem backend is selected.
 import { randomUUID } from "node:crypto";
 import type { ExperienceRecord } from "@/core/interfaces";
 import { validateExperienceRecord } from "@/core/experience-schema";
 import { HFMemory, retrieveEligible, writeExperience } from "@/core/hf-memory";
 import { isSyntheticExperience, recommendNextAction } from "@/core/roe-next-action";
+import { resolveExperienceBridge } from "@/lib/enterprise-runtime/m639-vercel-durable-experience-bridge";
 
 /** Remote Hub availability only; local emission never needs an HF_TOKEN. */
 export function hfEnabled() {
@@ -30,7 +32,9 @@ export function isTrainingRecord(value: unknown): value is TrainingRecord {
  * Legacy text-only calls are stored as unverified model-training data, never reusable.
  * The local SHA-256 proof verifies storage integrity, not the truth of a caller's verdict.
  */
-export async function emitTrainingRecord(input: TrainingRecord | ExperienceRecord, memory = new HFMemory()) {
+export async function emitTrainingRecord(input: TrainingRecord | ExperienceRecord, localMemory?: HFMemory) {
+  const bridge = resolveExperienceBridge(process.env, localMemory);
+  if (!bridge.ok) return bridge;
   let record: ExperienceRecord;
   if (validateExperienceRecord(input) && typeof input.metamorphic.converged === "boolean") {
     record = { ...input,
@@ -55,6 +59,19 @@ export async function emitTrainingRecord(input: TrainingRecord | ExperienceRecor
     };
   } else throw new Error("Invalid training record: supply training text or a canonical experience with explicit convergence");
 
+  if (bridge.backend === "neon") {
+    await bridge.append(record);
+    const readBack = await bridge.readById(record.experience_id);
+    const memory = await bridge.snapshot();
+    const eligible = retrieveEligible(memory);
+    const proposal = recommendNextAction(memory);
+    const retrievedForNextAction = proposal.experience_id === record.experience_id;
+    console.log(`[HF training] read-back=${readBack.experience_id} retrieved_eligible=${eligible.some((row) => row.experience_id === record.experience_id)} retrieved_for_next_action=${retrievedForNextAction} next_action_experience=${proposal.experience_id ?? "none"}`);
+    return { ok: true as const, backend: "neon" as const, repo: "founder-z", record: readBack,
+      proposal, retrieved_for_next_action: retrievedForNextAction };
+  }
+
+  const memory = bridge.memory();
   writeExperience(record, memory);
   const readBack = memory.readExperience(record.experience_id);
   if (!readBack.ok) throw new Error(`Training read-back failed: ${readBack.error}`);
