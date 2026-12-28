@@ -25,6 +25,7 @@ export const M606_CONTRACT = "aethel.material-z-e3.m606-e3-studio-e2e-audit/1" a
 
 export const E3_PASS3_FILES: readonly string[] = Object.freeze([
   "src/app/api/v1/orchestrator/material-z-e3/route.ts",
+  "src/lib/material-z-e3/m603-e3-intelligence-payload.ts",
   "scripts/check-m603-e3-intelligence-api.ts",
   "src/components/material-z-e3/MaterialZE3IntelligenceCard.tsx",
   "scripts/check-m604-e3-intelligence-card.ts",
@@ -100,7 +101,7 @@ function digestMatches(body: unknown): boolean {
 }
 
 export async function buildM606E3StudioE2eAuditManifest(root: string = process.cwd()): Promise<M606E3StudioE2eAuditManifest> {
-  const routeSrc = readIfExists(root, "src/app/api/v1/orchestrator/material-z-e3/route.ts");
+  const routeSrc = readIfExists(root, "src/lib/material-z-e3/m603-e3-intelligence-payload.ts");
   const card = readIfExists(root, "src/components/material-z-e3/MaterialZE3IntelligenceCard.tsx");
   const page = readIfExists(root, "src/app/e3-intelligence/page.tsx");
   const nav = readIfExists(root, "src/components/bootstrap-preseed/ComputeStudioNavBar.tsx");
