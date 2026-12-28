@@ -84,18 +84,95 @@ function isFaultMode(value: unknown): value is ExecutionFaultMode {
 export interface ProgressionRuntimeConfig {
   readonly storePath: string;
   readonly signingSecret: string | null;
+  readonly storageUnavailableReason?: string | null;
+}
+
+export interface CommercialProgressionStoragePolicy {
+  readonly ok: boolean;
+  readonly onVercel: boolean;
+  readonly status: 200 | 503;
+  readonly errorCode: "OK" | "STORAGE_NOT_CONFIGURED";
+  readonly baseDir: string | null;
+  readonly reason: string;
+}
+
+function isEphemeralTmpDir(candidatePath: string): boolean {
+  const normalized = path.resolve(candidatePath);
+  const sysTmp = path.resolve(os.tmpdir());
+  return (
+    normalized === "/tmp" ||
+    normalized.startsWith("/tmp/") ||
+    normalized === "/var/tmp" ||
+    normalized.startsWith("/var/tmp/") ||
+    normalized === sysTmp ||
+    normalized.startsWith(sysTmp + path.sep)
+  );
+}
+
+export function resolveCommercialProgressionStoragePolicy(
+  env: Readonly<Record<string, string | undefined>> = process.env
+): CommercialProgressionStoragePolicy {
+  const onVercel = Boolean(env.VERCEL && env.VERCEL !== "0" && env.VERCEL.toLowerCase() !== "false");
+  const configuredDir = env.AETHEL_PROGRESSION_STORE_DIR?.trim() || "";
+  if (onVercel) {
+    if (!configuredDir) {
+      return {
+        ok: false,
+        onVercel: true,
+        status: 503,
+        errorCode: "STORAGE_NOT_CONFIGURED",
+        baseDir: null,
+        reason: "Commercial progression storage is unconfigured on Vercel; refusing ephemeral /tmp fallback.",
+      };
+    }
+    if (isEphemeralTmpDir(configuredDir)) {
+      return {
+        ok: false,
+        onVercel: true,
+        status: 503,
+        errorCode: "STORAGE_NOT_CONFIGURED",
+        baseDir: null,
+        reason: "Commercial progression storage path targets ephemeral /tmp on Vercel; refusing write/read.",
+      };
+    }
+    return {
+      ok: true,
+      onVercel: true,
+      status: 200,
+      errorCode: "OK",
+      baseDir: configuredDir,
+      reason: "Configured non-ephemeral commercial progression directory.",
+    };
+  }
+  return {
+    ok: true,
+    onVercel: false,
+    status: 200,
+    errorCode: "OK",
+    baseDir: configuredDir || path.join(os.tmpdir(), "aethel-m191-commercial-progression"),
+    reason: configuredDir ? "Configured local progression directory." : "Local non-Vercel default progression directory.",
+  };
 }
 
 export class CommercialProgressionRuntime {
   readonly identity: AgentIdentityRegistry;
   readonly service: CommercialProgressionService;
+  private readonly storageUnavailableReason: string | null;
 
   constructor(config: ProgressionRuntimeConfig) {
+    this.storageUnavailableReason = config.storageUnavailableReason ?? null;
     this.identity = new AgentIdentityRegistry({ signingSecret: config.signingSecret });
     this.service = new CommercialProgressionService({
       storePath: config.storePath,
       signingSecret: config.signingSecret,
     });
+  }
+
+  private checkStorageReady(): NextResponse | null {
+    if (this.storageUnavailableReason) {
+      return errorResponse(503, "STORAGE_NOT_CONFIGURED", this.storageUnavailableReason);
+    }
+    return null;
   }
 
   private authenticate(request: Request): { ok: true; principal: AgentPrincipal } | { ok: false; response: NextResponse } {
@@ -122,6 +199,8 @@ export class CommercialProgressionRuntime {
   }
 
   async handleEngagementsPost(request: Request): Promise<NextResponse> {
+    const storageBlocked = this.checkStorageReady();
+    if (storageBlocked) return storageBlocked;
     const auth = this.authenticate(request);
     if (!auth.ok) return auth.response;
     const body = await readJsonObject(request);
@@ -157,6 +236,8 @@ export class CommercialProgressionRuntime {
   }
 
   async handleEngagementsGet(request: Request): Promise<NextResponse> {
+    const storageBlocked = this.checkStorageReady();
+    if (storageBlocked) return storageBlocked;
     const auth = this.authenticate(request);
     if (!auth.ok) return auth.response;
     const url = new URL(request.url);
@@ -194,6 +275,8 @@ export class CommercialProgressionRuntime {
   }
 
   async handleAdvancePost(request: Request): Promise<NextResponse> {
+    const storageBlocked = this.checkStorageReady();
+    if (storageBlocked) return storageBlocked;
     const auth = this.authenticate(request);
     if (!auth.ok) return auth.response;
     const body = await readJsonObject(request);
@@ -262,6 +345,8 @@ export class CommercialProgressionRuntime {
   }
 
   async handleCommitPost(request: Request): Promise<NextResponse> {
+    const storageBlocked = this.checkStorageReady();
+    if (storageBlocked) return storageBlocked;
     const auth = this.authenticate(request);
     if (!auth.ok) return auth.response;
     const body = await readJsonObject(request);
@@ -363,11 +448,12 @@ let activeRuntime: CommercialProgressionRuntime | null = null;
 
 export function getActiveCommercialProgressionRuntime(): CommercialProgressionRuntime {
   if (activeRuntime) return activeRuntime;
-  const baseDir =
-    process.env.AETHEL_PROGRESSION_STORE_DIR?.trim() || path.join(os.tmpdir(), "aethel-m191-commercial-progression");
+  const policy = resolveCommercialProgressionStoragePolicy(process.env);
+  const baseDir = policy.baseDir ?? path.join(os.tmpdir(), "aethel-m191-commercial-progression-blocked");
   activeRuntime = new CommercialProgressionRuntime({
     storePath: path.join(baseDir, "progression-store.json"),
     signingSecret: process.env.AETHEL_AGENT_TOKEN_SECRET?.trim() || null,
+    storageUnavailableReason: policy.ok ? null : policy.reason,
   });
   return activeRuntime;
 }
