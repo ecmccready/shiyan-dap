@@ -38,8 +38,8 @@ export default function FrontiersStudioPage() {
             <p className="text-base leading-relaxed text-[#b6c0ce]">
               The next frontiers ask whether L2 can construct L3, whether the same learning architecture can enter new
               environments without manually defined primitives, and whether outside evaluators can validate economically
-              meaningful outcomes. This studio shows the independent validation protocol and keeps each unestablished
-              claim visible.
+              meaningful outcomes. This studio shows the live recursive meta-learning and open-ended transfer results
+              alongside the independent validation protocol, with every honest caveat visible.
             </p>
           </div>
           <nav aria-label="Frontiers Studio links" className="flex flex-wrap items-center gap-3">

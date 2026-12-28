@@ -86,10 +86,17 @@ async function main(): Promise<void> {
   assert.equal(v.tamperProbesRejected, 8);
   const l3 = full.body.recursiveMetaLearning;
   assert.ok(isRecord(l3));
-  assert.equal(l3.l3ConstructedByL2, "NOT_ESTABLISHED_ON_THIS_SURFACE");
+  assert.equal(l3.l3ConstructedByL2, "L3_CONSTRUCTED_BY_L2");
+  assert.equal(l3.l3ImprovesL2ConstructionProcess, "L3_IMPROVES_L2_CONSTRUCTION_PROCESS");
+  assert.equal(l3.statusOnThisSurface, "FRONTIER_L3_RECURSIVE_META_VERIFIED");
+  assert.equal(l3.liveWiringMilestone, "M623");
+  const oe = full.body.openEndedDomainTransfer;
+  assert.ok(isRecord(oe));
+  assert.equal(oe.statusOnThisSurface, "FRONTIER_OPEN_ENDED_TRANSFER_VERIFIED");
+  assert.ok(!JSON.stringify(full.body).includes("NOT_ESTABLISHED_ON_THIS_SURFACE"), "no stale surface gap");
   console.log(
     "M619_5 PASS: validation receipt " + String(bench.externalValidationReceiptSha256) + " Aethel N=1 " +
-      String(bench.aethelArm.n1Verdict) + " N=10 " + String(bench.aethelArm.n10Verdict) + "; L3 frontier reported honestly",
+      String(bench.aethelArm.n1Verdict) + " N=10 " + String(bench.aethelArm.n10Verdict) + "; L3 and open-ended frontiers wired live from M612 and M617",
   );
 
   const banned = [
