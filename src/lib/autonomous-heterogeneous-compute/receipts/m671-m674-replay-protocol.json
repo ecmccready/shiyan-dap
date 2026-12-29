@@ -1,0 +1,143 @@
+{
+  "milestone": "M671-M674",
+  "title": "Offline retrospective replay of M670 search trials for adaptive search ideas",
+  "evidenceLabel": "RETROSPECTIVE_REPLAY",
+  "notNewCpuLiveResult": true,
+  "notHeldOutEvidence": true,
+  "benchmarksRun": false,
+  "writtenBeforeAnyComparison": true,
+  "dataCharacterizationKnownBeforeWriting": [
+    "288 search trials = 3 models x 4 searching arms x 24 runs; every search trial used the single tuning task (medium_extract, 1 task).",
+    "Within a model, arms share almost no setups: smol135-q4 1 shared setup (EXPERT/SHIYAN), smol360-q4 2, qwen05-q4 0.",
+    "Exactly 15 setup ids were measured on all three models; they are the fixed opening probes of EXPERT_SCRIPTED and SHIYAN_EARLY_STOP.",
+    "Search trials carry no timestamp, load or contamination field. The runner waited for an idle host before each arm's search but logged no per-trial or post-search contamination check.",
+    "Stage-2 confirmation repeats show a systematic pattern: the first of the three repeats is about 2x the second and third in both serving wall and CPU time (median ratio about 2.02), and stage-1 single runs resemble the slow first repeat.",
+    "M670 noise floor establishedFloor = 0.03892."
+  ],
+  "source": {
+    "receipt": "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json",
+    "pr": 690,
+    "head": "ec9641190755eaae4e25d36b3d595a6fc6aab347",
+    "receiptSha256Field": "42b1aabf7c139991956c7b128e8513f30aa39047538d07d8fbaf71d2e822c4ea",
+    "receiptFileSha256": "b77816a0a80bb9cd15070ae8a13302ae9dcde4b13b998b735fac07fdfdb2d9a8",
+    "heldOutCasesUsedForScoring": false,
+    "heldOutNote": "Held-out cases measured only each arm's final selection, were disturbed by a host process, and M670's verdict was INCONCLUSIVE. They are not used to score any replay."
+  },
+  "labels": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "machineTransfer": "UNTESTED_SINGLE_HOST"
+  },
+  "metrics": {
+    "primary": "servingWallMs",
+    "separate": [
+      "servingWallMs (wall)",
+      "cpuMs (CPU time)",
+      "loadMs (model load)",
+      "peakRssKb (memory)",
+      "wallMs = servingWallMs + loadMs (trial cost)"
+    ],
+    "neverSumTimeAndMemory": true,
+    "searchCostChargedInFull": "Every trial a policy runs is charged its full wallMs (serving + load). No trial is free."
+  },
+  "qualityRule": {
+    "disqualifying": true,
+    "setupDisqualifiedOnModel": "A setup is disqualified on a model if ANY of its logged search trials on that model has qualityPass=false.",
+    "selectionWithNoEligibleSetup": "Counts as a quality failure for that policy."
+  },
+  "noiseFloor": 0.03892,
+  "plannedJobCounts": [
+    1000,
+    10000,
+    100000
+  ],
+  "primaryJobCount": 10000,
+  "sequences": "12 logged sequences (model, arm), trials in logged order 1..24. A replay may only use settings actually measured in the sequence (or, for M674, on the target model).",
+  "referenceScore": {
+    "definition": "Reference score of an eligible setup on a model = median servingWallMs over the LAST TWO of each of its stage-2 confirmation triples on that model, pooled across arms; if the setup has no stage-2 trials, median servingWallMs over its stage-1 trials.",
+    "reason": "Removes the systematic slow first confirmation repeat; fixed before any comparison.",
+    "sensitivity": "Repeat every verdict with the reference score = median over ALL logged trials of the setup."
+  },
+  "selectionRule": "At a stop point k, a policy selects the eligible setup among the first k trials with the lowest median servingWallMs over its observed trials within those k (ties: earliest first observation). Confirmation repeats count as trials.",
+  "m671": {
+    "question": "Does stopping when the expected saving over the customer's job volume no longer exceeds the cost of the next trial beat fixed 24, patience and random order?",
+    "adaptiveBudget": {
+      "minTrials": 6,
+      "window": 5,
+      "rule": "After each trial k from 6 to 23: let b_k be the best eligible median serving cost seen so far. Over the last W=5 trials, r = number of trials that lowered b by more than the noise floor (relative), g = mean relative improvement of those r trials (0 if r=0). Expected relative improvement of the next trial = (r/W) * g. Expected saving = N * b_k * (r/W) * g. Expected next-trial cost = mean wallMs of trials 1..k. Stop if no eligible setup is missing AND expected saving <= expected next-trial cost. Otherwise continue. If never stopped, k=24.",
+      "neverStopBeforeEligible": true
+    },
+    "patience": {
+      "minTrials": 6,
+      "patienceTrials": 4,
+      "rule": "Stop at the first k>=6 with at least one eligible setup where b_k has not improved by more than the noise floor for 4 consecutive trials."
+    },
+    "fixed24": {
+      "trials": 24
+    },
+    "randomOrder": {
+      "permutationsPerSequence": 200,
+      "seedBase": 671000,
+      "rule": "Uniform shuffles of each sequence's 24 trials; the adaptive rule and patience are applied to each shuffle. Random-order fixed24 equals fixed24."
+    },
+    "totalCost": "sum of wallMs of trials run + N * reference score of the selected setup (N = 1000, 10000, 100000). Memory reported separately.",
+    "regret": "(reference score of policy selection - reference score of fixed24 selection) / reference score of fixed24 selection.",
+    "passRequiresAll": [
+      "median trials used by adaptive (logged order, N=10000) <= 18",
+      "median regret of adaptive vs fixed24 <= 0.03892",
+      "adaptive quality failures <= fixed24 quality failures",
+      "median adaptive total cost at N=10000 <= median patience total cost at N=10000",
+      "median adaptive total cost at N=10000 <= median (over sequences) of the per-sequence mean adaptive-on-random-order total cost at N=10000"
+    ],
+    "otherwise": "DROP (not worth a timed test on this evidence)"
+  },
+  "m672": {
+    "question": "Can a cost-surface model predict untested settings better than random and a nearest-setting predictor?",
+    "data": "Per model, one row per distinct setup. Target = reference score. Disqualified setups excluded from cost prediction and counted.",
+    "validation": "Leave-one-setup-out within each model.",
+    "features": "One-hot encoding of threads, threads_batch, batch, ubatch, kv, mmap, flash_attn, pinning.",
+    "predictors": {
+      "RANDOM": "Expected absolute relative error of predicting a uniformly drawn training setup's target (mean over training targets).",
+      "MEDIAN": "Training median target (reported, not a pass gate).",
+      "NEAREST": "Training setup with smallest Hamming distance over the 8 fields; ties -> median of tied targets.",
+      "SURFACE": "Ridge regression on one-hot features, lambda 1.0, intercept not penalized."
+    },
+    "error": "absolute relative error |pred - target| / target",
+    "passRequiresAll": [
+      "pooled median ARE of SURFACE < pooled median ARE of RANDOM",
+      "pooled median ARE of SURFACE < pooled median ARE of NEAREST",
+      "SURFACE median ARE < NEAREST median ARE on at least 2 of 3 models",
+      "SURFACE Spearman rank correlation (held-out predictions vs targets, pooled) > NEAREST Spearman"
+    ],
+    "otherwise": "DROP"
+  },
+  "m673": {
+    "rule": "Build only if M671 or M672 passes its preset threshold. Otherwise record SKIPPED with the reason.",
+    "replayLimit": "Even if built, allocation can only be replayed over logged trials; unmeasured settings cannot be evaluated."
+  },
+  "m674": {
+    "question": "Does learning on two models help the search start on the third, versus cold start and scrambled memory? Rotate all three targets.",
+    "candidates": "Distinct setups measured on the target model.",
+    "setupCost": "Sum of wallMs over the target model's logged trials of that setup.",
+    "transfer": "Ridge (lambda 1.0, one-hot features) trained on eligible setups of the two source models with target = reference score / median reference score of that source model. Target setups ordered by predicted relative cost ascending; ties by setup id.",
+    "coldStart": "Target setups in order of first appearance, arms concatenated EXPERT_SCRIPTED, OPTUNA, RANDOM_SEARCH, SHIYAN_EARLY_STOP, by logged order.",
+    "scrambledMemory": "200 random permutations of the transfer order per target, seed base 674000.",
+    "walk": "Visit setups in order; a disqualified setup still costs its trials but cannot be selected. Track best eligible reference score so far.",
+    "metrics": [
+      "normalized regret curve: mean over prefix positions of (best so far - best eligible target score) / best eligible target score; positions before any eligible setup count as 1",
+      "setups visited until best so far is within the noise floor of the best eligible target score",
+      "cumulative cost in trials and wallMs"
+    ],
+    "passRequiresAll": [
+      "transfer regret-curve mean < cold start regret-curve mean on at least 2 of 3 rotations",
+      "transfer regret-curve mean < median scrambled regret-curve mean on at least 2 of 3 rotations",
+      "pooled transfer regret-curve mean < pooled cold start and < pooled median scrambled"
+    ],
+    "otherwise": "DROP",
+    "generalizationCaveat": "Three models on one host, one tuning task, and heavy quality disqualification on smol135-q4. Any pass is weak generalization evidence."
+  },
+  "m675Decision": "Recommend M675 only for an idea that passes its preset threshold. Otherwise recommend no timed test for these ideas, or state the smallest design that could change the answer.",
+  "noPostHocTuning": "Rules and thresholds are not changed after results are computed. Any sensitivity is labeled as such."
+}

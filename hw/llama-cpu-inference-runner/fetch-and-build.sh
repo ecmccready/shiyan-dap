@@ -49,16 +49,17 @@ for m in pins["models"]:
 print("FETCH_OK")
 PY
 
-if [ ! -x "$SRC/build/bin/llama-cli" ]; then
+if [ ! -x "$SRC/build/bin/llama-cli" ] || [ ! -x "$SRC/build/bin/llama-server" ]; then
   rm -rf "$SRC"
   mkdir -p "$SRC"
   tar -xzf "$CACHE/llama-b13735.tar.gz" -C "$CACHE"
   CC="${CC:-gcc}" CXX="${CXX:-g++}" cmake -S "$CACHE/llama.cpp-b13735" -B "$SRC/build" \
     -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DGGML_CUDA=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF
-  cmake --build "$SRC/build" -j"$(nproc)" --target llama-cli llama-bench
+  cmake --build "$SRC/build" -j"$(nproc)" --target llama-cli llama-bench llama-server
 fi
 
 ln -sfn "$SRC/build/bin/llama-cli" "$BIN/llama-cli"
 ln -sfn "$SRC/build/bin/llama-bench" "$BIN/llama-bench"
+ln -sfn "$SRC/build/bin/llama-server" "$BIN/llama-server"
 echo "BUILD_OK $BIN/llama-cli"
 "$BIN/llama-cli" --version || true
