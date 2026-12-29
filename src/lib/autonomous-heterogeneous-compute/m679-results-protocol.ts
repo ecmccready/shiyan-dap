@@ -220,7 +220,7 @@ export function buildResultsProtocolSnapshot(
       id: "m488-original-scalar-wins",
       milestone: "M488 (original)",
       title: "Earlier CPU kernel selections against naive scalar baselines",
-      evidenceClass: "measured_win",
+      evidenceClass: "measured_no_win",
       plainLanguageSummary:
         "Earlier live CPU runs on integer sorting, matrix multiply, Gram matrix, and modular polynomial arithmetic beat a naive scalar baseline (insertion sort, i-j-k loops, and schoolbook multiplication) when learning cost was excluded. When re-tested against strong native libraries with learning cost included, 0 of 12 wins survived.",
       comparedWith:
