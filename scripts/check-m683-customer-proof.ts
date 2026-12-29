@@ -195,7 +195,7 @@ async function main(): Promise<void> {
   check("robotics example is collapsed, labeled, and inert",
     /<details[^>]*>/.test(convertState) && !/<details[^>]*\bopen\b/.test(convertState) &&
     convertState.includes("Example only · Robotics vertical · not your result") &&
-    /<div[^>]*\binert\b[^>]*>\s*\{children\}\s*<\/div>/.test(convertState));
+    /<div id="convert-robotics-example-content" inert[\s\S]*?>\s*\{children\}\s*<\/div>/.test(convertState));
 
   const registry = buildResultsProtocolSnapshot();
   const entries = registry.entries;
