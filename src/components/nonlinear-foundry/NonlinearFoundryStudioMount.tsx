@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M406 - Additive /workbench Nonlinear Foundry Studio mount.
  * PR 19 of 20 in the M388-M407 Multiscale Nonlinear Foundry Dynamics & Virtual Material Engine
@@ -674,4 +676,4 @@ export function NonlinearFoundryStudioMount() {
   return <NonlinearFoundryStudioFrame status={status} model={model} />;
 }
 
-export default NonlinearFoundryStudioMount;
+export default isolateWorkbenchPanel(NonlinearFoundryStudioMount);

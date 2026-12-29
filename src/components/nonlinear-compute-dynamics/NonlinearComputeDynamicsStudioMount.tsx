@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M386 - Additive /workbench Nonlinear Compute Dynamics Studio mount.
  * PR 19 of 20 in the M368-M387 Shiyan Multiscale Virtual Chip - Nonlinear Compute Dynamics Engine
@@ -467,4 +469,4 @@ export function NonlinearComputeDynamicsStudioMount() {
   return <NonlinearDynamicsStudioFrame status={status} model={model} />;
 }
 
-export default NonlinearComputeDynamicsStudioMount;
+export default isolateWorkbenchPanel(NonlinearComputeDynamicsStudioMount);

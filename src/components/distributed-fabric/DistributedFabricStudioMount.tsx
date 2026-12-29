@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M346 - Additive /workbench Distributed Fabric Studio mount.
  * PR 19 of 20 in the M328-M347 Distributed Compute Fabric sequential additive rollout (Pass 4).
@@ -882,4 +884,4 @@ export function DistributedFabricStudioMount() {
   );
 }
 
-export default DistributedFabricStudioMount;
+export default isolateWorkbenchPanel(DistributedFabricStudioMount);

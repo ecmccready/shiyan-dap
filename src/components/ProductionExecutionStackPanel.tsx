@@ -1,7 +1,9 @@
+import { renderIsolatedWorkbenchPanel } from "@/components/commercial/WorkbenchServerPanel";
+
 import Link from "next/link";
 import { buildCommercialExecutionSnapshot } from "@/lib/production-execution/commercial-execution-api";
 
-export default function ProductionExecutionStackPanel() {
+function ProductionExecutionStackPanelContent() {
   const snapshot = buildCommercialExecutionSnapshot();
   const manifestPrefix = snapshot.commercialManifestSha256.slice(0, 16);
 
@@ -107,4 +109,8 @@ export default function ProductionExecutionStackPanel() {
       </div>
     </section>
   );
+}
+
+export default function ProductionExecutionStackPanel() {
+  return renderIsolatedWorkbenchPanel("ProductionExecutionStackPanel", ProductionExecutionStackPanelContent);
 }

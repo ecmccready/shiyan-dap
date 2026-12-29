@@ -1,10 +1,12 @@
+import { renderIsolatedWorkbenchPanel } from "@/components/commercial/WorkbenchServerPanel";
+
 import Link from "next/link";
 import {
   buildIndependentEvidencePack,
   verifyIndependentEvidencePack,
 } from "@/lib/virtual-competitiveness/independent-evidence-pack";
 
-export default function VirtualCompetitivenessProofPanel() {
+function VirtualCompetitivenessProofPanelContent() {
   const pack = buildIndependentEvidencePack();
   const verification = verifyIndependentEvidencePack(pack);
 
@@ -130,4 +132,8 @@ export default function VirtualCompetitivenessProofPanel() {
       </div>
     </section>
   );
+}
+
+export default function VirtualCompetitivenessProofPanel() {
+  return renderIsolatedWorkbenchPanel("VirtualCompetitivenessProofPanel", VirtualCompetitivenessProofPanelContent);
 }
