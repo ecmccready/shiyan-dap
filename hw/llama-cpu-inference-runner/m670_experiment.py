@@ -391,32 +391,46 @@ def read_load1() -> float:
         return 0.0
 
 
-def external_heavy_processes(ignore_pids: set[int], threshold_pct: float = 25.0) -> list[dict[str, Any]]:
-    out = subprocess.run(
-        ["ps", "-eo", "pid,pcpu,comm,args", "--no-headers"],
-        capture_output=True,
-        text=True,
-        check=False,
-    ).stdout
-    heavy: list[dict[str, Any]] = []
-    for line in out.splitlines():
-        parts = line.strip().split(None, 3)
-        if len(parts) < 3:
+def _sample_proc_ticks() -> dict[int, tuple[int, str]]:
+    out: dict[int, tuple[int, str]] = {}
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
             continue
-        pid = int(parts[0])
-        if pid in ignore_pids or pid == os.getpid():
-            continue
+        pid = int(entry)
         try:
-            pcpu = float(parts[1])
-        except ValueError:
+            stat = Path(f"/proc/{pid}/stat").read_text()
+            lpar = stat.find("(")
+            rpar = stat.rfind(")")
+            comm = stat[lpar + 1:rpar]
+            parts = stat[rpar + 2:].split()
+            ticks = int(parts[11]) + int(parts[12])
+            out[pid] = (ticks, comm)
+        except OSError:
             continue
-        comm = parts[2]
-        args = parts[3] if len(parts) > 3 else comm
-        # Ignore persistent sandbox host daemon baseline (<35% rolling average) unless spiking
-        if "host-main.cjs" in args and pcpu < 40.0:
+    return out
+
+
+def external_heavy_processes(ignore_pids: set[int], threshold_pct: float = 25.0) -> list[dict[str, Any]]:
+    """Measure instantaneous CPU% over a 0.25s window via /proc/<pid>/stat."""
+    s0 = _sample_proc_ticks()
+    t0 = time.perf_counter()
+    time.sleep(0.25)
+    s1 = _sample_proc_ticks()
+    dt = max(time.perf_counter() - t0, 1e-6)
+    heavy: list[dict[str, Any]] = []
+    for pid, (ticks1, comm) in s1.items():
+        if pid in ignore_pids or pid == os.getpid() or pid not in s0:
             continue
+        if comm == "ps":
+            continue
+        dticks = ticks1 - s0[pid][0]
+        pcpu = (dticks / CLK_TCK) / dt * 100.0
         if pcpu > threshold_pct:
-            heavy.append({"pid": pid, "pcpu": pcpu, "comm": comm, "args": args[:120]})
+            try:
+                args = Path(f"/proc/{pid}/cmdline").read_text().replace("\x00", " ").strip()
+            except OSError:
+                args = comm
+            heavy.append({"pid": pid, "pcpu": round(pcpu, 2), "comm": comm, "args": args[:120]})
     return heavy
 
 
@@ -1018,7 +1032,11 @@ def compare_arms(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True)
+    parser.add_argument("--rerun-invalid-blocks", action="store_true")
     args = parser.parse_args()
+    if args.rerun_invalid_blocks:
+        rerun_invalid_blocks_once(Path(args.root).resolve())
+        return
     root = Path(args.root).resolve()
     here = root / "hw/llama-cpu-inference-runner"
     proto_path = here / "m670_protocol.json"
@@ -1129,8 +1147,20 @@ def main() -> None:
             half_key = "half1" if half_idx == 0 else "half2"
             arm_order = list(arm_ids)
             rng_ho.shuffle(arm_order)
-            for attempt in range(1, 4):
-                wait_until_idle(max_load1, max_ext_cpu)
+            clean_committed = False
+            for attempt in range(1, 5):
+                idle_st = wait_until_idle(max_load1, max_ext_cpu)
+                if idle_st.get("timedOut"):
+                    contaminated_blocks.append({
+                        "modelId": mid,
+                        "half": half_key,
+                        "attempt": attempt,
+                        "load1After": idle_st["load1"],
+                        "offenders": idle_st.get("heavy", []),
+                        "reason": "IDLE_WAIT_TIMEOUT",
+                        "timestampUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    })
+                    continue
                 block_data: dict[str, dict[str, Any]] = {}
                 contaminated = False
                 offenders: list[dict[str, Any]] = []
@@ -1160,9 +1190,9 @@ def main() -> None:
                         "timestampUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     })
                     print(f"  [contaminated] discarded {mid} {half_key} attempt={attempt}", flush=True)
-                    if attempt < 3:
-                        continue
-                # Commit clean block data
+                    continue
+                # Commit clean block data (only reached when uncontaminated and not timed out)
+                clean_committed = True
                 for arm in arm_ids:
                     b_arm = block_data[arm]
                     for pat in pattern_ids:
@@ -1385,6 +1415,275 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(receipt, indent=2) + "\n")
     print(f"[M670] DONE verdict={overall_verdict} receiptSha256={receipt_sha[:12]} requests={runner.total_requests}", flush=True)
+
+
+
+def rerun_invalid_blocks_once(root: Path) -> None:
+    """Rerun ONLY blocks that had no clean attempt (attempt 3 contaminated) once more (attempt 4)
+    using the exact frozen setups, held-out prompts, and arm order, preserving original raw data."""
+    receipt_path = root / "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json"
+    receipt = json.loads(receipt_path.read_text())
+    proto = receipt["protocol"]
+    runner = ServerRunner(root)
+    max_load1 = float(proto["contaminationRule"]["maxPreBlockLoad1"])
+    max_ext_cpu = float(proto["contaminationRule"]["maxExternalProcessCpuPct"])
+
+    # Identify invalid blocks purely from contamination log (attempt == 3 contaminated)
+    invalid_set = {
+        (c["modelId"], c["half"])
+        for c in receipt["contaminatedBlocks"]
+        if c.get("attempt") == 3
+    }
+    if not invalid_set:
+        print("[M670-RERUN] No invalid blocks found.")
+        return
+    print(f"[M670-RERUN] Invalid blocks to rerun once (attempt 4): {sorted(invalid_set)}", flush=True)
+
+    # Preserve original raw data before modifying anything
+    if "originalPreRerunHeldOutCases" not in receipt:
+        receipt["originalPreRerunHeldOutCases"] = json.loads(json.dumps(receipt["heldOutCases"]))
+        receipt["originalPreRerunAggregateArms"] = json.loads(json.dumps(receipt["aggregateArms"]))
+        receipt["originalPreRerunThresholds"] = json.loads(json.dumps(receipt["thresholds"]))
+
+    # Reconstruct exact frozen arm order from heldOutSeedAfterFreeze
+    rng_ho = random.Random(int(receipt["heldOutSeedAfterFreeze"]))
+    for pat_id in HELDOUT_POOLS:
+        rng_ho.choice(HELDOUT_POOLS[pat_id])  # advance RNG identically to Phase 2->4
+    arm_ids = [a["id"] for a in proto["arms"]]
+    pattern_ids = [p["id"] for p in proto["trafficPatterns"]]
+    held_out_tasks = receipt["heldOutTasks"]
+    selected_setups: dict[str, dict[str, dict[str, Any]]] = {}
+    for mid in proto["models"]:
+        selected_setups[mid] = {
+            "DEFAULTS": {"useDefaults": True, "id": "llama_defaults"},
+            "AI_ADVICE": receipt["aiAdvice"]["primarySetup"],
+        }
+        for arm in ["EXPERT_SCRIPTED", "OPTUNA", "RANDOM_SEARCH", "SHIYAN_EARLY_STOP"]:
+            selected_setups[mid][arm] = receipt["searchSummaries"][mid][arm]["selectedSetup"]
+
+    # Map existing case data back into held_out_raw structure
+    case_by_id = {c["caseId"]: c for c in receipt["heldOutCases"]}
+    rerun_records: list[dict[str, Any]] = []
+    inconclusive_blocks: set[tuple[str, str]] = set()
+
+    for mid in proto["models"]:
+        for half_idx in [0, 1]:
+            half_key = "half1" if half_idx == 0 else "half2"
+            arm_order = list(arm_ids)
+            rng_ho.shuffle(arm_order)
+            if (mid, half_key) not in invalid_set:
+                continue
+            print(f"[M670-RERUN] Waiting for idle host for {mid} {half_key} (attempt 4)...", flush=True)
+            idle_st = wait_until_idle(max_load1, max_ext_cpu, max_wait_s=600)
+            if idle_st.get("timedOut"):
+                inconclusive_blocks.add((mid, half_key))
+                rerun_records.append({
+                    "modelId": mid, "half": half_key, "attempt": 4,
+                    "status": "INCONCLUSIVE_IDLE_TIMEOUT", "idleState": idle_st,
+                    "armOrder": arm_order,
+                    "timestampUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                })
+                continue
+            block_data: dict[str, dict[str, Any]] = {}
+            contaminated = False
+            offenders: list[dict[str, Any]] = []
+            for arm in arm_order:
+                setup = selected_setups[mid][arm]
+                proc, port, load_ms = runner.start(mid, setup)
+                arm_pids = {proc.pid}
+                block_data[arm] = {"loadMs": round6(load_ms), "patterns": {}}
+                try:
+                    for pat in pattern_ids:
+                        task = held_out_tasks[pat]
+                        reps = [runner.request_once(proc, port, task) for _ in range(3)]
+                        block_data[arm]["patterns"][pat] = reps
+                finally:
+                    runner.stop(proc)
+                ext = external_heavy_processes(arm_pids, max_ext_cpu)
+                if ext:
+                    contaminated = True
+                    offenders.extend(ext)
+            if contaminated:
+                inconclusive_blocks.add((mid, half_key))
+                rerun_records.append({
+                    "modelId": mid, "half": half_key, "attempt": 4,
+                    "status": "INCONCLUSIVE_CONTAMINATED", "load1After": read_load1(),
+                    "offenders": offenders, "armOrder": arm_order,
+                    "timestampUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                })
+                continue
+            # Clean attempt 4! Update rawHalf1 or rawHalf2 and recompute stats for this model's 4 patterns
+            rerun_records.append({
+                "modelId": mid, "half": half_key, "attempt": 4,
+                "status": "CLEAN_COMMITTED", "idleState": idle_st,
+                "load1After": read_load1(), "armOrder": arm_order,
+                "timestampUtc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            })
+            for pat in pattern_ids:
+                c = case_by_id[f"{mid}__{pat}"]
+                for arm in arm_ids:
+                    row = c["arms"][arm]
+                    reps = block_data[arm]["patterns"][pat]
+                    raw_key = "rawHalf1" if half_key == "half1" else "rawHalf2"
+                    row[raw_key] = [r["servingWallMs"] for r in reps]
+                    row[f"_{half_key}_cpus"] = [r["servingCpuMs"] for r in reps]
+                    row[f"_{half_key}_rss"] = [r["peakRssKb"] for r in reps]
+                    row[f"_{half_key}_load"] = block_data[arm]["loadMs"]
+                    row[f"_{half_key}_passes"] = [r["qualityPass"] for r in reps]
+            print(f"  [M670-RERUN] CLEAN_COMMITTED {mid} {half_key}", flush=True)
+
+    # Recompute stats, comparisons, aggregateArms, and thresholds from updated cases
+    floor = receipt["noiseFloor"]["establishedFloor"]
+    case_seed = 670500
+    for c in receipt["heldOutCases"]:
+        case_seed += 20
+        mid = c["modelId"]
+        is_inconclusive = ((mid, "half1") in inconclusive_blocks) or ((mid, "half2") in inconclusive_blocks)
+        c["inconclusive"] = is_inconclusive
+        for arm in arm_ids:
+            row = c["arms"][arm]
+            walls = row["rawHalf1"] + row["rawHalf2"]
+            row["servingWallStats"] = summarize(walls, case_seed + 1)
+            # Update CPU, RSS, load, passes if rerun populated them
+            cpus_new = row.pop("_half1_cpus", None)
+            cpus_new2 = row.pop("_half2_cpus", None)
+            if cpus_new is not None and cpus_new2 is not None:
+                row["servingCpuStats"] = summarize(cpus_new + cpus_new2, case_seed + 2)
+            elif cpus_new is not None or cpus_new2 is not None:
+                sub = cpus_new if cpus_new is not None else cpus_new2
+                row["servingCpuStats"] = summarize(sub, case_seed + 2)
+            rss1 = row.pop("_half1_rss", None)
+            rss2 = row.pop("_half2_rss", None)
+            if rss1 is not None or rss2 is not None:
+                row["peakRssKbMedian"] = round6(median((rss1 or []) + (rss2 or [])))
+            l1 = row.pop("_half1_load", None)
+            l2 = row.pop("_half2_load", None)
+            if l1 is not None or l2 is not None:
+                loads = [x for x in [l1, l2] if x is not None]
+                row["loadMsMedian"] = round6(median(loads))
+                row["totalWallMedian"] = round6(row["loadMsMedian"] + row["servingWallStats"]["median"])
+            p1 = row.pop("_half1_passes", None)
+            p2 = row.pop("_half2_passes", None)
+            if p1 is not None and p2 is not None:
+                all_p = p1 + p2
+                row["passCount"] = sum(1 for x in all_p if x)
+                row["qualityPass"] = all(all_p) and len(all_p) == 6
+            elif p1 is not None:
+                # half2 kept from clean original
+                if not all(p1):
+                    row["qualityPass"] = False
+            elif p2 is not None:
+                if not all(p2):
+                    row["qualityPass"] = False
+
+        sh_row = c["arms"]["SHIYAN_EARLY_STOP"]
+        sh_walls = sh_row["rawHalf1"] + sh_row["rawHalf2"]
+        comparisons: dict[str, Any] = {}
+        for other in ["DEFAULTS", "AI_ADVICE", "EXPERT_SCRIPTED", "OPTUNA", "RANDOM_SEARCH"]:
+            o_row = c["arms"][other]
+            if is_inconclusive:
+                comparisons[f"vs_{other}"] = {"verdict": "INCONCLUSIVE", "reason": "CONTAMINATED_BLOCK", "relativeReduction": None}
+            else:
+                comparisons[f"vs_{other}"] = compare_arms(
+                    sh_walls, o_row["rawHalf1"] + o_row["rawHalf2"],
+                    sh_row["qualityPass"], o_row["qualityPass"],
+                    floor, case_seed + 3, sh_row["rawHalf2"], o_row["rawHalf2"],
+                )
+        passing_free = [
+            (a, c["arms"][a]["servingWallStats"]["median"])
+            for a in ["AI_ADVICE", "EXPERT_SCRIPTED", "OPTUNA", "RANDOM_SEARCH"]
+            if c["arms"][a]["qualityPass"]
+        ]
+        best_free = min(passing_free, key=lambda x: x[1])[0] if passing_free else None
+        c["bestFreeAlternative"] = best_free
+        c["shiyanComparisons"] = comparisons
+        c["shiyanBeatBestFree"] = (not is_inconclusive) and bool(best_free and comparisons[f"vs_{best_free}"]["verdict"] == "PROMOTED")
+        c["shiyanBeatDefaults"] = (not is_inconclusive) and (comparisons["vs_DEFAULTS"]["verdict"] == "PROMOTED")
+
+    # Recompute aggregateArms and thresholds
+    cases = receipt["heldOutCases"]
+    clean_cases = [c for c in cases if not c.get("inconclusive")]
+    for arm in arm_ids:
+        case_wall_meds = [c["arms"][arm]["servingWallStats"]["median"] for c in clean_cases]
+        case_cpu_meds = [c["arms"][arm]["servingCpuStats"]["median"] for c in clean_cases]
+        case_rss_meds = [c["arms"][arm]["peakRssKbMedian"] for c in clean_cases]
+        case_load_meds = [c["arms"][arm]["loadMsMedian"] for c in clean_cases]
+        q_fails = sum(1 for c in clean_cases if not c["arms"][arm]["qualityPass"])
+        agg = receipt["aggregateArms"][arm]
+        agg["heldOutQualityFailures"] = q_fails
+        agg["servingWallAcross12Cases"] = summarize(case_wall_meds, 670900)
+        agg["servingCpuAcross12Cases"] = summarize(case_cpu_meds, 670901)
+        agg["loadMsAcross12Cases"] = summarize(case_load_meds, 670902)
+        agg["peakRssKbAcross12Cases"] = summarize(case_rss_meds, 670903)
+        med_wall = median(case_wall_meds)
+        agg["amortizedPrimaryMsByJobs"] = {
+            str(n): round6(med_wall + (agg["meanSearchWallMsPerModel"] / n))
+            for n in proto["plannedJobCounts"]
+        }
+
+    def_med = receipt["aggregateArms"]["DEFAULTS"]["servingWallAcross12Cases"]["median"]
+    sh_agg = receipt["aggregateArms"]["SHIYAN_EARLY_STOP"]
+    sh_med = sh_agg["servingWallAcross12Cases"]["median"]
+    red_by_n = {
+        str(n): round6((def_med - sh_agg["amortizedPrimaryMsByJobs"][str(n)]) / max(def_med, 1e-9))
+        for n in proto["plannedJobCounts"]
+    }
+    saving_vs_def = def_med - sh_med
+    be_def = math.ceil(sh_agg["meanSearchWallMsPerModel"] / saving_vs_def) if saving_vs_def > 0 else None
+    free_cands = [
+        (a, receipt["aggregateArms"][a]["servingWallAcross12Cases"]["median"])
+        for a in ["AI_ADVICE", "EXPERT_SCRIPTED", "OPTUNA", "RANDOM_SEARCH"]
+        if receipt["aggregateArms"][a]["heldOutQualityFailures"] == 0
+    ]
+    bf_arm = min(free_cands, key=lambda x: x[1])[0] if free_cands else "EXPERT_SCRIPTED"
+    bf_med = receipt["aggregateArms"][bf_arm]["servingWallAcross12Cases"]["median"]
+    rel_bf = round6((bf_med - sh_med) / max(bf_med, 1e-9))
+    ci_no_ov = sh_agg["servingWallAcross12Cases"]["ciHigh"] < receipt["aggregateArms"][bf_arm]["servingWallAcross12Cases"]["ciLow"]
+    saving_bf = bf_med - sh_med
+    extra_bf = sh_agg["meanSearchWallMsPerModel"] - receipt["aggregateArms"][bf_arm]["meanSearchWallMsPerModel"]
+    be_bf = (1 if extra_bf <= 0 else math.ceil(extra_bf / saving_bf)) if saving_bf > 0 else None
+    wins_def = sum(1 for c in clean_cases if c["shiyanBeatDefaults"])
+    wins_bf = sum(1 for c in clean_cases if c["shiyanBeatBestFree"])
+    t1 = (len(inconclusive_blocks) == 0) and all(v >= 0.10 for v in red_by_n.values())
+    t2 = (len(inconclusive_blocks) == 0) and (rel_bf >= max(0.03, floor)) and ci_no_ov
+    t3 = (len(inconclusive_blocks) == 0) and (wins_bf / max(len(cases), 1) >= 0.70)
+    t4 = sh_agg["heldOutQualityFailures"] == 0
+    verdict = "INCONCLUSIVE" if inconclusive_blocks else ("WIN" if (t1 and t2 and t3 and t4) else "NO_WIN")
+
+    receipt["thresholds"] = {
+        "overallVerdict": verdict,
+        "reductionVsDefaultsByJobs": red_by_n,
+        "threshold1_10pctVsDefaultsAllJobCounts": t1,
+        "bestFreeAlternativeOverall": bf_arm,
+        "relativeReductionVsBestFree": rel_bf,
+        "ciNonOverlappingVsBestFree": ci_no_ov,
+        "threshold2_3pctVsBestFreeOutsideNoise": t2,
+        "heldOutWinsVsBestFree": wins_bf,
+        "heldOutWinsVsDefaults": wins_def,
+        "heldOutCasesTotal": len(cases),
+        "heldOutInconclusiveCases": len(cases) - len(clean_cases),
+        "heldOutWinRateVsBestFree": round6(wins_bf / max(len(cases), 1)),
+        "heldOutWinRateVsDefaults": round6(wins_def / max(len(cases), 1)),
+        "threshold3_70pctHeldOutWinRate": t3,
+        "shiyanQualityFailures": sh_agg["heldOutQualityFailures"],
+        "threshold4_zeroQualityFailures": t4,
+        "breakevenJobsVsDefaults": be_def,
+        "breakevenJobsVsBestFree": be_bf,
+    }
+    receipt["runnerDefectAndRerunDisclosure"] = {
+        "defect": "In the frozen runner commit d3314edb, Phase 4 ran range(1, 4) (3 attempts) instead of 4 (1 initial + maxRetriesPerBlock=3), fell through and committed attempt 3 even when contaminated, and wait_until_idle returned after 300s with timedOut=True without aborting or recording per-block timeout status. Additionally, the initial run used ps -eo pcpu (process lifetime average), so contamination detection was approximate and flagged decaying lifetime CPU of sand-host/host-main.cjs and ps itself.",
+        "invalidBlocksIdentifiedBeforeViewingScores": sorted([f"{m}:{h}" for m, h in invalid_set]),
+        "attempt4RerunUnderFlock": rerun_records,
+        "inconclusiveBlocksAfterAttempt4": sorted([f"{m}:{h}" for m, h in inconclusive_blocks]),
+        "originalRawDataPreserved": True,
+        "instantaneousProcStatUsedForAttempt4": True,
+        "initialRunPerBlockIdleTimeoutRecorded": False,
+    }
+    receipt["totalRealServerRequests"] = int(receipt["totalRealServerRequests"]) + runner.total_requests
+    body = {k: v for k, v in receipt.items() if k != "receiptSha256"}
+    receipt["receiptSha256"] = sha256_hex(canonical_json(body))
+    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(f"[M670-RERUN] DONE verdict={verdict} inconclusive={len(inconclusive_blocks)} receiptSha256={receipt['receiptSha256'][:12]}", flush=True)
 
 
 if __name__ == "__main__":
