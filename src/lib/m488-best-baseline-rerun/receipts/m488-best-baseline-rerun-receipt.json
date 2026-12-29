@@ -1,0 +1,2428 @@
+{
+  "receiptKind": "MEASURED_CPU_HARDWARE",
+  "evidenceClass": "OWNER_OR_AGENT_HOST_MEASUREMENT",
+  "independentValidation": false,
+  "hashingShowsIntegrityOnly": true,
+  "rerunId": "m488-best-baseline-rerun",
+  "contract": "shiyan.m488-best-baseline-rerun/1",
+  "substrate": "CPU_LIVE",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "billingWritesEnabled": false,
+  "autoBillingAllowed": false,
+  "autoMergeAllowed": false,
+  "host": {
+    "hostname": "cursor",
+    "platform": "linux",
+    "release": "6.12.120+",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 4,
+    "totalMemBytes": 16780632064,
+    "node": "v22.24.0",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "openblas": "OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake MAX_THREADS=64",
+    "flint": "FLINT 3.0.1",
+    "ntl": "NTL 11.5.1",
+    "threadCount": 1,
+    "nativeBuildLog": "built /tmp/m488-best-baseline-trial openblas=/usr/lib/x86_64-linux-gnu/libopenblas.so.0 flint=yes ntl=yes",
+    "dateIso": "2026-12-29T13:42:54.663Z"
+  },
+  "policy": {
+    "rerunId": "m488-best-baseline-rerun",
+    "offerBestAvailableToShiyan": true,
+    "threadCount": 1,
+    "measuredTrials": 9,
+    "confirmationTrials": 9,
+    "noiseFloorRelative": 0.03,
+    "catalogs": {
+      "sameLanguage": {
+        "int-sort": [
+          "typed_native_sort",
+          "partitioned_radix",
+          "comparator_sort"
+        ],
+        "int-matmul": [
+          "strided_reduced",
+          "transpose_contiguous",
+          "blocked_cache_tiled"
+        ],
+        "int-gram": [
+          "strided_reduced",
+          "transpose_contiguous",
+          "blocked_cache_tiled"
+        ],
+        "modp-convolution": [
+          "partitioned_karatsuba32",
+          "partitioned_karatsuba64",
+          "js_ntt_three_prime"
+        ],
+        "modp-poly-square": [
+          "partitioned_karatsuba32",
+          "partitioned_karatsuba64",
+          "js_ntt_three_prime"
+        ]
+      },
+      "native": {
+        "int-sort": [
+          "native_std_sort",
+          "native_radix",
+          "native_qsort"
+        ],
+        "int-matmul": [
+          "native_blocked_int32",
+          "openblas_dgemm_exact"
+        ],
+        "int-gram": [
+          "native_blocked_int32",
+          "openblas_dgemm_exact"
+        ],
+        "modp-convolution": [
+          "flint_nmod_poly_mul",
+          "ntl_zz_pX_mul"
+        ],
+        "modp-poly-square": [
+          "flint_nmod_poly_mul",
+          "ntl_zz_pX_mul"
+        ]
+      }
+    },
+    "largerSizes": [
+      "orig-int-sort",
+      "orig-int-matmul",
+      "orig-int-gram",
+      "orig-modp-convolution",
+      "orig-modp-poly-square",
+      "orig-int-matmul-ood"
+    ]
+  },
+  "policySha256": "cfee7764a11ccb768a178a509a7f6c1f7f94b52129f07f3128c487bbd1686ae2",
+  "baselineProvenance": {
+    "typed_native_sort": {
+      "name": "V8 TypedArray.prototype.sort numeric",
+      "version": "Node/V8 bundled with the measurement process",
+      "licence": "V8 BSD-style",
+      "why": "Best practical same-language integer sort on this host; already in the M488 catalog as typed_native_sort."
+    },
+    "partitioned_radix": {
+      "name": "M488 4-pass 8-bit LSD radix sort",
+      "version": "in-repo cpu-kernels",
+      "licence": "repository licence",
+      "why": "Linear-time same-language candidate for 32-bit keys."
+    },
+    "js_ntt_three_prime": {
+      "name": "JavaScript three-prime NTT with CRT",
+      "version": "this rerun",
+      "licence": "repository licence",
+      "why": "MOD_P-1 is not highly 2-adic, so a same-language exact convolution uses three NTT-friendly primes."
+    },
+    "native_std_sort": {
+      "name": "libstdc++ std::sort on int32",
+      "version": "gcc 13 libstdc++",
+      "licence": "GPL-3 with GCC Runtime Library Exception",
+      "why": "Vectorized comparison sort from the host C++ standard library, one thread."
+    },
+    "native_radix": {
+      "name": "C++ 4-pass 8-bit LSD radix sort",
+      "version": "this rerun",
+      "licence": "repository licence",
+      "why": "Native linear-time integer sort."
+    },
+    "native_qsort": {
+      "name": "C qsort",
+      "version": "glibc",
+      "licence": "LGPL-2.1+",
+      "why": "Host libc comparison sort."
+    },
+    "native_blocked_int32": {
+      "name": "C++ 32x32 blocked int32 GEMM wrapping mod 2^32",
+      "version": "this rerun",
+      "licence": "repository licence",
+      "why": "Same-width integer kernel without floating-point conversion."
+    },
+    "openblas_dgemm_exact": {
+      "name": "OpenBLAS dgemm, float64, 1 thread, then wrap to int32",
+      "version": "OpenBLAS 0.3.26",
+      "licence": "BSD-3-Clause",
+      "why": "Best practical dense GEMM on this host. Inputs lie in [-50000,50000], so each product and the n-term sum are integers exactly representable in float64 for the sizes used; wrapping the exact sum mod 2^32 matches Math.imul accumulation."
+    },
+    "flint_nmod_poly_mul": {
+      "name": "FLINT nmod_poly_mul",
+      "version": "FLINT 3.0.1",
+      "licence": "LGPL-3.0+",
+      "why": "Production modular polynomial multiplication over nmod; equivalent NTT-class baseline to FLINT/NTL as requested."
+    },
+    "ntl_zz_pX_mul": {
+      "name": "NTL zz_pX multiplication",
+      "version": "NTL 11.5.1",
+      "licence": "LGPL-2.1+",
+      "why": "Independent optimized modular polynomial multiply used as a native candidate alongside FLINT."
+    }
+  },
+  "frozenBaselines": [
+    {
+      "familyId": "int-sort",
+      "scalarStrategyId": "baseline_scalar",
+      "bestSameLanguageId": "partitioned_radix",
+      "bestNativeId": "native_radix",
+      "sameLanguageCandidates": [
+        "typed_native_sort",
+        "partitioned_radix",
+        "comparator_sort"
+      ],
+      "nativeCandidates": [
+        "native_std_sort",
+        "native_radix",
+        "native_qsort"
+      ],
+      "chosenOn": "TUNING"
+    },
+    {
+      "familyId": "int-matmul",
+      "scalarStrategyId": "baseline_scalar",
+      "bestSameLanguageId": "transpose_contiguous",
+      "bestNativeId": "openblas_dgemm_exact",
+      "sameLanguageCandidates": [
+        "strided_reduced",
+        "transpose_contiguous",
+        "blocked_cache_tiled"
+      ],
+      "nativeCandidates": [
+        "native_blocked_int32",
+        "openblas_dgemm_exact"
+      ],
+      "chosenOn": "TUNING"
+    },
+    {
+      "familyId": "int-gram",
+      "scalarStrategyId": "baseline_scalar",
+      "bestSameLanguageId": "transpose_contiguous",
+      "bestNativeId": "openblas_dgemm_exact",
+      "sameLanguageCandidates": [
+        "strided_reduced",
+        "transpose_contiguous",
+        "blocked_cache_tiled"
+      ],
+      "nativeCandidates": [
+        "native_blocked_int32",
+        "openblas_dgemm_exact"
+      ],
+      "chosenOn": "TUNING"
+    },
+    {
+      "familyId": "modp-convolution",
+      "scalarStrategyId": "baseline_scalar",
+      "bestSameLanguageId": "partitioned_karatsuba32",
+      "bestNativeId": "flint_nmod_poly_mul",
+      "sameLanguageCandidates": [
+        "partitioned_karatsuba32",
+        "partitioned_karatsuba64",
+        "js_ntt_three_prime"
+      ],
+      "nativeCandidates": [
+        "flint_nmod_poly_mul",
+        "ntl_zz_pX_mul"
+      ],
+      "chosenOn": "TUNING"
+    },
+    {
+      "familyId": "modp-poly-square",
+      "scalarStrategyId": "baseline_scalar",
+      "bestSameLanguageId": "partitioned_karatsuba32",
+      "bestNativeId": "flint_nmod_poly_mul",
+      "sameLanguageCandidates": [
+        "partitioned_karatsuba32",
+        "partitioned_karatsuba64",
+        "js_ntt_three_prime"
+      ],
+      "nativeCandidates": [
+        "flint_nmod_poly_mul",
+        "ntl_zz_pX_mul"
+      ],
+      "chosenOn": "TUNING"
+    }
+  ],
+  "tuningTables": {
+    "int-sort": {
+      "tuningWorkloadId": "tune-large-int-sort-n65536",
+      "sameLanguage": {
+        "typed_native_sort": 4.166,
+        "partitioned_radix": 1.953,
+        "comparator_sort": 22.685
+      },
+      "native": {
+        "native_std_sort": 4.015988,
+        "native_radix": 0.674332,
+        "native_qsort": 7.361996
+      }
+    },
+    "int-matmul": {
+      "tuningWorkloadId": "tune-large-int-matmul-n384",
+      "sameLanguage": {
+        "strided_reduced": 128.165,
+        "transpose_contiguous": 124.152,
+        "blocked_cache_tiled": 133.7
+      },
+      "native": {
+        "native_blocked_int32": 12.41392,
+        "openblas_dgemm_exact": 3.970873
+      }
+    },
+    "int-gram": {
+      "tuningWorkloadId": "tune-large-int-gram-n384",
+      "sameLanguage": {
+        "strided_reduced": 130.568,
+        "transpose_contiguous": 125.984,
+        "blocked_cache_tiled": 134.505
+      },
+      "native": {
+        "native_blocked_int32": 12.670227,
+        "openblas_dgemm_exact": 4.023401
+      }
+    },
+    "modp-convolution": {
+      "tuningWorkloadId": "tune-large-modp-convolution-n2048",
+      "sameLanguage": {
+        "partitioned_karatsuba32": 12.172,
+        "partitioned_karatsuba64": 13.242,
+        "js_ntt_three_prime": 46.758
+      },
+      "native": {
+        "flint_nmod_poly_mul": 0.196067,
+        "ntl_zz_pX_mul": 0.740202
+      }
+    },
+    "modp-poly-square": {
+      "tuningWorkloadId": "tune-large-modp-poly-square-n2048",
+      "sameLanguage": {
+        "partitioned_karatsuba32": 12.279,
+        "partitioned_karatsuba64": 13.201,
+        "js_ntt_three_prime": 40.887
+      },
+      "native": {
+        "flint_nmod_poly_mul": 0.199812,
+        "ntl_zz_pX_mul": 0.732622
+      }
+    }
+  },
+  "memory": {
+    "memoryId": "M488_RERUN_TUNING_MEMORY",
+    "populatedFromHeldOut": false,
+    "entries": [
+      {
+        "familyId": "int-sort",
+        "size": 8192,
+        "strategyId": "native_radix",
+        "language": "native",
+        "tuningMedianCpuMs": 0.062086
+      },
+      {
+        "familyId": "int-matmul",
+        "size": 224,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 1.012559
+      },
+      {
+        "familyId": "int-gram",
+        "size": 224,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 1.009471
+      },
+      {
+        "familyId": "modp-convolution",
+        "size": 1024,
+        "strategyId": "flint_nmod_poly_mul",
+        "language": "native",
+        "tuningMedianCpuMs": 0.0778
+      },
+      {
+        "familyId": "modp-poly-square",
+        "size": 1024,
+        "strategyId": "flint_nmod_poly_mul",
+        "language": "native",
+        "tuningMedianCpuMs": 0.077655
+      },
+      {
+        "familyId": "int-matmul",
+        "size": 48,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 0.01172
+      },
+      {
+        "familyId": "int-sort",
+        "size": 65536,
+        "strategyId": "native_radix",
+        "language": "native",
+        "tuningMedianCpuMs": 0.714073
+      },
+      {
+        "familyId": "int-matmul",
+        "size": 384,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 3.84221
+      },
+      {
+        "familyId": "int-gram",
+        "size": 384,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 4.164906
+      },
+      {
+        "familyId": "modp-convolution",
+        "size": 2048,
+        "strategyId": "flint_nmod_poly_mul",
+        "language": "native",
+        "tuningMedianCpuMs": 0.195395
+      },
+      {
+        "familyId": "modp-poly-square",
+        "size": 2048,
+        "strategyId": "flint_nmod_poly_mul",
+        "language": "native",
+        "tuningMedianCpuMs": 0.19653
+      },
+      {
+        "familyId": "int-matmul",
+        "size": 96,
+        "strategyId": "openblas_dgemm_exact",
+        "language": "native",
+        "tuningMedianCpuMs": 0.114692
+      }
+    ],
+    "tuningWorkloadIds": [
+      "tune-orig-int-sort",
+      "tune-orig-int-matmul",
+      "tune-orig-int-gram",
+      "tune-orig-modp-convolution",
+      "tune-orig-modp-poly-square",
+      "tune-orig-int-matmul-ood",
+      "tune-large-int-sort-n65536",
+      "tune-large-int-matmul-n384",
+      "tune-large-int-gram-n384",
+      "tune-large-modp-convolution-n2048",
+      "tune-large-modp-poly-square-n2048",
+      "tune-large-int-matmul-n96"
+    ],
+    "buildCostCpuMs": 16800.028,
+    "memorySha256": "9e1f206e329a7bf6c8bad13c8322e0b80e9175da562fd719fcd1b96aea2aa24a"
+  },
+  "freeze": {
+    "policySha256": "cfee7764a11ccb768a178a509a7f6c1f7f94b52129f07f3128c487bbd1686ae2",
+    "memorySha256": "9e1f206e329a7bf6c8bad13c8322e0b80e9175da562fd719fcd1b96aea2aa24a",
+    "baselinesSha256": "a5d441c903f37098c8f456a2ac2c04f93f53d90c7b56fbaf7293230d8d6cc95d",
+    "freezeBundleSha256": "23390dafd818ee64349aafc3f557fae74c8f31d0a45a10755f78f285d76e5bfc",
+    "frozenAtIso": "2026-12-29T13:49:19.742Z"
+  },
+  "heldOutSeed": 989699359,
+  "seedDrawnAtIso": "2026-12-29T13:49:19.743Z",
+  "freezeBeforeSeed": true,
+  "aaNoiseFloor": {
+    "workloadId": "heldout-orig-int-sort-seed989699359",
+    "statsA": {
+      "n": 9,
+      "median": 37.048,
+      "ciLow": 36.516,
+      "ciHigh": 37.396,
+      "mad": 0.348
+    },
+    "statsB": {
+      "n": 9,
+      "median": 36.549,
+      "ciLow": 36.405,
+      "ciHigh": 36.897,
+      "mad": 0.144
+    },
+    "comparison": {
+      "verdict": "INCONCLUSIVE",
+      "relativeImprovement": 0.013469,
+      "reason": "WITHIN_NOISE_OR_CI_OVERLAP"
+    }
+  },
+  "learningCostCpuMs": 27634.562,
+  "baselineTuningCostCpuMs": 10834.534,
+  "experienceBuildCostCpuMs": 16800.028,
+  "publishedGainsObserved": {
+    "m488-int-sort-win": 70.42,
+    "m488-modp-convolution-win": 53.66,
+    "m488-modp-poly-square-win": 50.25,
+    "m488-int-matmul-win": 17.12,
+    "m488-int-gram-win": 8.47
+  },
+  "m488SourceSha256": {
+    "src/lib/aethel-asset/m488-accumulated-experience-advantage.ts": "9ccff8a90e98047bb51f90b4e2819c6cb4265cf8789b70cf70026009c8a44ebc",
+    "scripts/check-m488-accumulated-experience-advantage.ts": "d2b92294d74796a9711a1cdeb766d6f01566b21a74ba2c037c730cd7e8c51020",
+    "scripts/m488-arm-b-fresh-instance.ts": "ea36704582fed3420f67da913278d027e73bf063aeb3fcef6c90aa2efb85ec12"
+  },
+  "m488Observation": {
+    "accumulationFullCostCpuMs": 3603.79,
+    "accumulationChargedInArmBTotal": false,
+    "discardedAttemptCharged": false,
+    "armAAlwaysScalar": true,
+    "experienceArtifactSha256": "ae26ef779242a96b0410d5d266aafad24cf3234c1f6b2ac734c54a7c0a1b22ba",
+    "entries": [
+      {
+        "workloadId": "m488-int-sort-win",
+        "winningStrategyId": "partitioned_radix",
+        "baselineStrategyId": "baseline_scalar",
+        "promoted": true
+      },
+      {
+        "workloadId": "m488-int-matmul-win",
+        "winningStrategyId": "transpose_contiguous",
+        "baselineStrategyId": "baseline_scalar",
+        "promoted": true
+      },
+      {
+        "workloadId": "m488-int-gram-win",
+        "winningStrategyId": "transpose_contiguous",
+        "baselineStrategyId": "baseline_scalar",
+        "promoted": true
+      },
+      {
+        "workloadId": "m488-modp-convolution-win",
+        "winningStrategyId": "partitioned_karatsuba32",
+        "baselineStrategyId": "baseline_scalar",
+        "promoted": true
+      },
+      {
+        "workloadId": "m488-modp-poly-square-win",
+        "winningStrategyId": "partitioned_karatsuba32",
+        "baselineStrategyId": "baseline_scalar",
+        "promoted": true
+      }
+    ]
+  },
+  "liveM488Reproduction": {
+    "deterministicProofSha256": "c0833b594c1e6fb3d6b02c0295c053ddf9c0edc88f3101bc395137f0f89cb10e",
+    "accumulationFullCostCpuMs": 3456.858,
+    "perWorkload": [
+      {
+        "workloadId": "m488-int-sort-win",
+        "verdict": "EXPERIENCE_ADVANTAGE_VERIFIED",
+        "meanNetCostReductionPct": 65.064542,
+        "meanArmAFullCostCpuMs": 43.1556,
+        "meanArmBFullCostCpuMs": 15.018367
+      },
+      {
+        "workloadId": "m488-int-matmul-win",
+        "verdict": "BASELINE_RETAINED_FAIL_CLOSED",
+        "meanNetCostReductionPct": 12.175965,
+        "meanArmAFullCostCpuMs": 59.8632,
+        "meanArmBFullCostCpuMs": 52.625367
+      },
+      {
+        "workloadId": "m488-int-gram-win",
+        "verdict": "EXPERIENCE_ADVANTAGE_VERIFIED",
+        "meanNetCostReductionPct": 8.868345,
+        "meanArmAFullCostCpuMs": 52.6564,
+        "meanArmBFullCostCpuMs": 47.987967
+      },
+      {
+        "workloadId": "m488-modp-convolution-win",
+        "verdict": "EXPERIENCE_ADVANTAGE_VERIFIED",
+        "meanNetCostReductionPct": 51.123187,
+        "meanArmAFullCostCpuMs": 31.9242,
+        "meanArmBFullCostCpuMs": 15.599567
+      },
+      {
+        "workloadId": "m488-modp-poly-square-win",
+        "verdict": "EXPERIENCE_ADVANTAGE_VERIFIED",
+        "meanNetCostReductionPct": 53.314023,
+        "meanArmAFullCostCpuMs": 29.71,
+        "meanArmBFullCostCpuMs": 13.875567
+      },
+      {
+        "workloadId": "m488-int-matmul-ood-nonwin",
+        "verdict": "BASELINE_RETAINED_FAIL_CLOSED",
+        "meanNetCostReductionPct": -56.061606,
+        "meanArmAFullCostCpuMs": 0.6034,
+        "meanArmBFullCostCpuMs": 0.940767
+      }
+    ]
+  },
+  "workloads": [
+    {
+      "workloadId": "heldout-orig-int-sort-seed989699359",
+      "familyId": "int-sort",
+      "size": 8192,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-sort-win",
+      "label": "Integer sort n=8192",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 36.777,
+            "ciLow": 36.615,
+            "ciHigh": 36.954,
+            "mad": 0.162
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 36.928,
+            "ciLow": 36.704,
+            "ciHigh": 51.142,
+            "mad": 0.253
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_radix",
+          "primary": {
+            "n": 9,
+            "median": 1.913,
+            "ciLow": 1.033,
+            "ciHigh": 2.204,
+            "mad": 0.291
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 1.967,
+            "ciLow": 1.933,
+            "ciHigh": 2.044,
+            "mad": 0.077
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "native_radix",
+          "primary": {
+            "n": 9,
+            "median": 0.059222,
+            "ciLow": 0.056945,
+            "ciHigh": 0.068083,
+            "mad": 0.002726
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.059517,
+            "ciLow": 0.056156,
+            "ciHigh": 0.060585,
+            "mad": 0.002042
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "native_radix",
+          "explorationCostCpuMs": 217.38284,
+          "primary": {
+            "n": 9,
+            "median": 0.060535,
+            "ciLow": 0.057806,
+            "ciHigh": 0.064937,
+            "mad": 0.002729
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.059109,
+            "ciLow": 0.0559,
+            "ciHigh": 0.061438,
+            "mad": 0.002329
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "native_radix",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.058877,
+            "ciLow": 0.057534,
+            "ciHigh": 0.062984,
+            "mad": 0.001343
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.061041,
+            "ciLow": 0.058334,
+            "ciHigh": 0.067036,
+            "mad": 0.002707
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.998399,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.998347,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.969223,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.968967,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.670877,
+      "breakEvenNStar": 80100180,
+      "perRunSavingVsNativeCpuMs": 0.000345,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-orig-int-matmul-seed989699359",
+      "familyId": "int-matmul",
+      "size": 224,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-matmul-win",
+      "label": "Integer matmul n=224",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 31.632,
+            "ciLow": 31.332,
+            "ciHigh": 31.782,
+            "mad": 0.255
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 31.761,
+            "ciLow": 31.424,
+            "ciHigh": 32.853,
+            "mad": 0.306
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 24.97,
+            "ciLow": 24.81,
+            "ciHigh": 26.631,
+            "mad": 0.16
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 25.431,
+            "ciLow": 24.619,
+            "ciHigh": 29.489,
+            "mad": 0.812
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 0.977238,
+            "ciLow": 0.976773,
+            "ciHigh": 0.992849,
+            "mad": 0.003956
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.994714,
+            "ciLow": 0.987982,
+            "ciHigh": 0.996861,
+            "mad": 0.005549
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 562.010495,
+          "primary": {
+            "n": 9,
+            "median": 0.979481,
+            "ciLow": 0.965995,
+            "ciHigh": 0.986806,
+            "mad": 0.007772
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.982126,
+            "ciLow": 0.968663,
+            "ciHigh": 1.034519,
+            "mad": 0.010252
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.988688,
+            "ciLow": 0.971455,
+            "ciHigh": 1.01946,
+            "mad": 0.025422
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.990187,
+            "ciLow": 0.960008,
+            "ciHigh": 1.030707,
+            "mad": 0.030179
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.968744,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.968824,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.960405,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.961064,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27635.600688,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.01145,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-orig-int-gram-seed989699359",
+      "familyId": "int-gram",
+      "size": 224,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-gram-win",
+      "label": "Integer Gram n=224",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 31.951,
+            "ciLow": 31.713,
+            "ciHigh": 32.468,
+            "mad": 0.359
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 31.818,
+            "ciLow": 31.582,
+            "ciHigh": 32.131,
+            "mad": 0.216
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 25.391,
+            "ciLow": 24.871,
+            "ciHigh": 27.043,
+            "mad": 0.58
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 25.2,
+            "ciLow": 24.952,
+            "ciHigh": 25.899,
+            "mad": 0.292
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 1.007578,
+            "ciLow": 0.981058,
+            "ciHigh": 1.021478,
+            "mad": 0.0139
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 1.017434,
+            "ciLow": 0.992571,
+            "ciHigh": 1.046117,
+            "mad": 0.022087
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 577.935845,
+          "primary": {
+            "n": 9,
+            "median": 0.994825,
+            "ciLow": 0.990269,
+            "ciHigh": 1.002796,
+            "mad": 0.006763
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 1.006086,
+            "ciLow": 0.996618,
+            "ciHigh": 1.010896,
+            "mad": 0.00575
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.999316,
+            "ciLow": 0.991541,
+            "ciHigh": 1.031802,
+            "mad": 0.021203
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.998907,
+            "ciLow": 0.983527,
+            "ciHigh": 1.03202,
+            "mad": 0.01538
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.968723,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.968606,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.960643,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.960361,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27635.611316,
+      "breakEvenNStar": 3344779,
+      "perRunSavingVsNativeCpuMs": 0.008262,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-orig-modp-convolution-seed989699359",
+      "familyId": "modp-convolution",
+      "size": 1024,
+      "seed": 989699359,
+      "originalM488Id": "m488-modp-convolution-win",
+      "label": "Modular convolution n=1024",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 11.518,
+            "ciLow": 11.465,
+            "ciHigh": 11.538,
+            "mad": 0.052
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 11.585,
+            "ciLow": 11.454,
+            "ciHigh": 12.518,
+            "mad": 0.146
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_karatsuba32",
+          "primary": {
+            "n": 9,
+            "median": 4.073,
+            "ciLow": 4.018,
+            "ciHigh": 4.289,
+            "mad": 0.055
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 4.02,
+            "ciLow": 3.971,
+            "ciHigh": 4.083,
+            "mad": 0.049
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "flint_nmod_poly_mul",
+          "primary": {
+            "n": 9,
+            "median": 0.076475,
+            "ciLow": 0.076168,
+            "ciHigh": 0.091672,
+            "mad": 0.000488
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.076523,
+            "ciLow": 0.076314,
+            "ciHigh": 0.077705,
+            "mad": 0.000257
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "flint_nmod_poly_mul",
+          "explorationCostCpuMs": 212.988235,
+          "primary": {
+            "n": 9,
+            "median": 0.076271,
+            "ciLow": 0.076151,
+            "ciHigh": 0.077353,
+            "mad": 0.000133
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.077361,
+            "ciLow": 0.076435,
+            "ciHigh": 0.092109,
+            "mad": 0.000926
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "flint_nmod_poly_mul",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.077183,
+            "ciLow": 0.076382,
+            "ciHigh": 0.078084,
+            "mad": 0.000801
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.077775,
+            "ciLow": 0.076248,
+            "ciHigh": 0.078872,
+            "mad": 0.001224
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.993299,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.993287,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.98105,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.980653,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.689183,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.000708,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-orig-modp-poly-square-seed989699359",
+      "familyId": "modp-poly-square",
+      "size": 1024,
+      "seed": 989699359,
+      "originalM488Id": "m488-modp-poly-square-win",
+      "label": "Modular polynomial square n=1024",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 11.553,
+            "ciLow": 11.547,
+            "ciHigh": 11.801,
+            "mad": 0.127
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 11.495,
+            "ciLow": 11.458,
+            "ciHigh": 11.809,
+            "mad": 0.037
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_karatsuba32",
+          "primary": {
+            "n": 9,
+            "median": 4.028,
+            "ciLow": 4.003,
+            "ciHigh": 4.108,
+            "mad": 0.025
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 4.01,
+            "ciLow": 3.969,
+            "ciHigh": 4.018,
+            "mad": 0.032
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "flint_nmod_poly_mul",
+          "primary": {
+            "n": 9,
+            "median": 0.077516,
+            "ciLow": 0.07663,
+            "ciHigh": 0.077742,
+            "mad": 0.000838
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.077569,
+            "ciLow": 0.076792,
+            "ciHigh": 0.078117,
+            "mad": 0.000548
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "flint_nmod_poly_mul",
+          "explorationCostCpuMs": 211.916195,
+          "primary": {
+            "n": 9,
+            "median": 0.076975,
+            "ciLow": 0.076675,
+            "ciHigh": 0.077798,
+            "mad": 0.0003
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.078183,
+            "ciLow": 0.076344,
+            "ciHigh": 0.088588,
+            "mad": 0.001839
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "flint_nmod_poly_mul",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.077632,
+            "ciLow": 0.076363,
+            "ciHigh": 0.077735,
+            "mad": 0.000911
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.077311,
+            "ciLow": 0.076072,
+            "ciHigh": 0.077801,
+            "mad": 0.000516
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.99328,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.993274,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.980727,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.98072,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.689632,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.000116,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-orig-int-matmul-ood-seed989699359",
+      "familyId": "int-matmul",
+      "size": 48,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-matmul-ood-nonwin",
+      "label": "Integer matmul OOD n=48",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 0.732,
+            "ciLow": 0.527,
+            "ciHigh": 0.744,
+            "mad": 0.105
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.546,
+            "ciLow": 0.529,
+            "ciHigh": 0.971,
+            "mad": 0.017
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 0.584,
+            "ciLow": 0.564,
+            "ciHigh": 1.815,
+            "mad": 0.038
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.603,
+            "ciLow": 0.569,
+            "ciHigh": 1.661,
+            "mad": 0.034
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 0.011704,
+            "ciLow": 0.011405,
+            "ciHigh": 0.011945,
+            "mad": 0.000241
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.011917,
+            "ciLow": 0.01173,
+            "ciHigh": 0.014799,
+            "mad": 0.000187
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 68.66949,
+          "primary": {
+            "n": 9,
+            "median": 0.011616,
+            "ciLow": 0.011439,
+            "ciHigh": 0.011844,
+            "mad": 0.000182
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.011845,
+            "ciLow": 0.011418,
+            "ciHigh": 0.013118,
+            "mad": 0.000366
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.011818,
+            "ciLow": 0.011513,
+            "ciHigh": 0.012318,
+            "mad": 0.000305
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.011857,
+            "ciLow": 0.011822,
+            "ciHigh": 0.015864,
+            "mad": 0.000188
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.983855,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.978284,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.979764,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.980337,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.623818,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.000114,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-int-sort-n65536-seed989699359",
+      "familyId": "int-sort",
+      "size": 65536,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-sort-win",
+      "label": "Integer sort n=8192 larger n=65536",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 3396.297,
+            "ciLow": 3379.595,
+            "ciHigh": 3409.318,
+            "mad": 13.021
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 3387.602,
+            "ciLow": 3370.65,
+            "ciHigh": 3403.511,
+            "mad": 15.909
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_radix",
+          "primary": {
+            "n": 9,
+            "median": 1.96,
+            "ciLow": 1.915,
+            "ciHigh": 3.202,
+            "mad": 0.045
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 1.928,
+            "ciLow": 1.905,
+            "ciHigh": 1.962,
+            "mad": 0.028
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "native_radix",
+          "primary": {
+            "n": 9,
+            "median": 0.670717,
+            "ciLow": 0.663858,
+            "ciHigh": 0.716761,
+            "mad": 0.008372
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.706901,
+            "ciLow": 0.686811,
+            "ciHigh": 0.75766,
+            "mad": 0.02009
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "native_radix",
+          "explorationCostCpuMs": 17070.44184,
+          "primary": {
+            "n": 9,
+            "median": 0.671364,
+            "ciLow": 0.661218,
+            "ciHigh": 0.68852,
+            "mad": 0.010146
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.671521,
+            "ciLow": 0.661565,
+            "ciHigh": 0.717378,
+            "mad": 0.009956
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "native_radix",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.665646,
+            "ciLow": 0.661568,
+            "ciHigh": 0.673712,
+            "mad": 0.004264
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.680923,
+            "ciLow": 0.667629,
+            "ciHigh": 0.894516,
+            "mad": 0.017532
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.999804,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.999799,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.660385,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.646824,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27635.277646,
+      "breakEvenNStar": 5449530,
+      "perRunSavingVsNativeCpuMs": 0.005071,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-int-matmul-n384-seed989699359",
+      "familyId": "int-matmul",
+      "size": 384,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-matmul-win",
+      "label": "Integer matmul n=224 larger n=384",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 171.676,
+            "ciLow": 170.11,
+            "ciHigh": 188.59,
+            "mad": 1.943
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 171.039,
+            "ciLow": 169.662,
+            "ciHigh": 179.975,
+            "mad": 1.377
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 125.525,
+            "ciLow": 123.169,
+            "ciHigh": 126.6,
+            "mad": 1.075
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 124.546,
+            "ciLow": 124.29,
+            "ciHigh": 129.128,
+            "mad": 0.597
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 3.840371,
+            "ciLow": 3.756386,
+            "ciHigh": 3.85566,
+            "mad": 0.058895
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 3.784454,
+            "ciLow": 3.728018,
+            "ciHigh": 3.826642,
+            "mad": 0.053894
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 2887.950485,
+          "primary": {
+            "n": 9,
+            "median": 3.797826,
+            "ciLow": 3.713487,
+            "ciHigh": 3.846175,
+            "mad": 0.065387
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 3.724704,
+            "ciLow": 3.69249,
+            "ciHigh": 3.833802,
+            "mad": 0.049791
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 3.814155,
+            "ciLow": 3.723983,
+            "ciHigh": 4.224733,
+            "mad": 0.090172
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 3.754108,
+            "ciLow": 3.717169,
+            "ciHigh": 3.825527,
+            "mad": 0.036939
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.977783,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.978051,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.969614,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.969858,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27638.426155,
+      "breakEvenNStar": 1054111,
+      "perRunSavingVsNativeCpuMs": 0.026216,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-int-gram-n384-seed989699359",
+      "familyId": "int-gram",
+      "size": 384,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-gram-win",
+      "label": "Integer Gram n=224 larger n=384",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 173.458,
+            "ciLow": 171.073,
+            "ciHigh": 186.432,
+            "mad": 2.306
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 174.059,
+            "ciLow": 171.168,
+            "ciHigh": 179.006,
+            "mad": 2.891
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 125.271,
+            "ciLow": 124.177,
+            "ciHigh": 146.807,
+            "mad": 1.094
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 127.813,
+            "ciLow": 123.843,
+            "ciHigh": 128.699,
+            "mad": 3.251
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 4.095318,
+            "ciLow": 4.042002,
+            "ciHigh": 4.214503,
+            "mad": 0.053316
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 4.066889,
+            "ciLow": 4.001597,
+            "ciHigh": 4.192661,
+            "mad": 0.073749
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 2909.069415,
+          "primary": {
+            "n": 9,
+            "median": 4.015534,
+            "ciLow": 3.978059,
+            "ciHigh": 4.103702,
+            "mad": 0.037475
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 4.051384,
+            "ciLow": 3.973295,
+            "ciHigh": 4.305207,
+            "mad": 0.078089
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 4.123619,
+            "ciLow": 3.980101,
+            "ciHigh": 4.191548,
+            "mad": 0.10883
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 4.036271,
+            "ciLow": 4.011951,
+            "ciHigh": 4.10717,
+            "mad": 0.037344
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.976227,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.976811,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.967082,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.96842,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27638.735619,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.028301,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-modp-convolution-n2048-seed989699359",
+      "familyId": "modp-convolution",
+      "size": 2048,
+      "seed": 989699359,
+      "originalM488Id": "m488-modp-convolution-win",
+      "label": "Modular convolution n=1024 larger n=2048",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 48.061,
+            "ciLow": 45.721,
+            "ciHigh": 48.864,
+            "mad": 1.75
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 46.206,
+            "ciLow": 45.47,
+            "ciHigh": 48.687,
+            "mad": 0.872
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_karatsuba32",
+          "primary": {
+            "n": 9,
+            "median": 12.268,
+            "ciLow": 12.074,
+            "ciHigh": 12.484,
+            "mad": 0.194
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 12.145,
+            "ciLow": 12.023,
+            "ciHigh": 16.068,
+            "mad": 0.122
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "flint_nmod_poly_mul",
+          "primary": {
+            "n": 9,
+            "median": 0.197941,
+            "ciLow": 0.195483,
+            "ciHigh": 0.233441,
+            "mad": 0.002887
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.195762,
+            "ciLow": 0.193817,
+            "ciHigh": 0.235548,
+            "mad": 0.002701
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "flint_nmod_poly_mul",
+          "explorationCostCpuMs": 574.60263,
+          "primary": {
+            "n": 9,
+            "median": 0.194901,
+            "ciLow": 0.193633,
+            "ciHigh": 0.196219,
+            "mad": 0.001011
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.19648,
+            "ciLow": 0.193456,
+            "ciHigh": 0.203439,
+            "mad": 0.003024
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "flint_nmod_poly_mul",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.194334,
+            "ciLow": 0.194079,
+            "ciHigh": 0.279326,
+            "mad": 0.001027
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.196287,
+            "ciLow": 0.193863,
+            "ciHigh": 0.198521,
+            "mad": 0.002234
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.995957,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.995752,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.984159,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.983838,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.806334,
+      "breakEvenNStar": 7661371,
+      "perRunSavingVsNativeCpuMs": 0.003607,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-modp-poly-square-n2048-seed989699359",
+      "familyId": "modp-poly-square",
+      "size": 2048,
+      "seed": 989699359,
+      "originalM488Id": "m488-modp-poly-square-win",
+      "label": "Modular polynomial square n=1024 larger n=2048",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 47.43,
+            "ciLow": 45.702,
+            "ciHigh": 47.873,
+            "mad": 1.382
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 47.76,
+            "ciLow": 45.5,
+            "ciHigh": 50.49,
+            "mad": 1.981
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "partitioned_karatsuba32",
+          "primary": {
+            "n": 9,
+            "median": 12.206,
+            "ciLow": 12.087,
+            "ciHigh": 16.99,
+            "mad": 0.061
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 12.214,
+            "ciLow": 12.107,
+            "ciHigh": 12.543,
+            "mad": 0.121
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "flint_nmod_poly_mul",
+          "primary": {
+            "n": 9,
+            "median": 0.195958,
+            "ciLow": 0.194946,
+            "ciHigh": 0.205698,
+            "mad": 0.001012
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.196501,
+            "ciLow": 0.194305,
+            "ciHigh": 0.198004,
+            "mad": 0.000518
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "flint_nmod_poly_mul",
+          "explorationCostCpuMs": 572.723005,
+          "primary": {
+            "n": 9,
+            "median": 0.194503,
+            "ciLow": 0.193473,
+            "ciHigh": 0.195641,
+            "mad": 0.00103
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.194941,
+            "ciLow": 0.193933,
+            "ciHigh": 0.195771,
+            "mad": 0.001008
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "flint_nmod_poly_mul",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.200627,
+            "ciLow": 0.195462,
+            "ciHigh": 0.207197,
+            "mad": 0.005165
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.195649,
+            "ciLow": 0.193152,
+            "ciHigh": 0.19828,
+            "mad": 0.002497
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.99577,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.995903,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.983563,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.983982,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.812627,
+      "breakEvenNStar": null,
+      "perRunSavingVsNativeCpuMs": -0.004669,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    },
+    {
+      "workloadId": "heldout-large-int-matmul-n96-seed989699359",
+      "familyId": "int-matmul",
+      "size": 96,
+      "seed": 989699359,
+      "originalM488Id": "m488-int-matmul-ood-nonwin",
+      "label": "Integer matmul OOD n=48 larger n=96",
+      "arms": {
+        "SCALAR_BASELINE": {
+          "strategyId": "baseline_scalar",
+          "primary": {
+            "n": 9,
+            "median": 2.498,
+            "ciLow": 2.463,
+            "ciHigh": 2.553,
+            "mad": 0.035
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 2.528,
+            "ciLow": 2.511,
+            "ciHigh": 4.868,
+            "mad": 0.063
+          }
+        },
+        "BEST_SAME_LANGUAGE": {
+          "strategyId": "transpose_contiguous",
+          "primary": {
+            "n": 9,
+            "median": 2.002,
+            "ciLow": 1.974,
+            "ciHigh": 2.229,
+            "mad": 0.037
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 2.001,
+            "ciLow": 1.986,
+            "ciHigh": 2.179,
+            "mad": 0.013
+          }
+        },
+        "BEST_NATIVE": {
+          "strategyId": "openblas_dgemm_exact",
+          "primary": {
+            "n": 9,
+            "median": 0.114453,
+            "ciLow": 0.111025,
+            "ciHigh": 0.121682,
+            "mad": 0.002075
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.123144,
+            "ciLow": 0.115786,
+            "ciHigh": 0.133617,
+            "mad": 0.007358
+          }
+        },
+        "SHIYAN_COLD": {
+          "strategyId": "openblas_dgemm_exact",
+          "explorationCostCpuMs": 54.357195,
+          "primary": {
+            "n": 9,
+            "median": 0.115762,
+            "ciLow": 0.111588,
+            "ciHigh": 0.116707,
+            "mad": 0.000945
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.115019,
+            "ciLow": 0.112412,
+            "ciHigh": 0.133153,
+            "mad": 0.002306
+          }
+        },
+        "SHIYAN_EXPERIENCED": {
+          "strategyId": "openblas_dgemm_exact",
+          "usedFallbackBecauseNoFingerprint": false,
+          "primary": {
+            "n": 9,
+            "median": 0.114397,
+            "ciLow": 0.113714,
+            "ciHigh": 0.119147,
+            "mad": 0.000683
+          },
+          "confirmation": {
+            "n": 9,
+            "median": 0.115966,
+            "ciLow": 0.113966,
+            "ciHigh": 0.116844,
+            "mad": 0.000787
+          }
+        }
+      },
+      "vsScalar": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.954205,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.954127,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsSameLanguage": {
+        "verdict": "SURVIVES",
+        "primary": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.942859,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        },
+        "confirmation": {
+          "verdict": "SURVIVES",
+          "relativeImprovement": 0.942046,
+          "reason": "MEDIAN_BELOW_BASELINE_OUTSIDE_NOISE"
+        }
+      },
+      "vsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "coldVsNative": {
+        "verdict": "TIE",
+        "primary": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        },
+        "confirmation": {
+          "verdict": "TIE",
+          "relativeImprovement": 0,
+          "reason": "IDENTICAL_STRATEGY_IS_TIE_NOT_WIN"
+        }
+      },
+      "learningCostCpuMs": 27634.562,
+      "n1TotalCpuMs": 27634.726397,
+      "breakEvenNStar": 493474322,
+      "perRunSavingVsNativeCpuMs": 0.000056,
+      "overallVerdict": "DOES_NOT_SURVIVE",
+      "overallReason": "TIE_WITH_BEST_NATIVE_IS_NOT_A_WIN"
+    }
+  ],
+  "survivingWinCount": 0,
+  "nonWinsRetained": [
+    "heldout-orig-int-sort-seed989699359",
+    "heldout-orig-int-matmul-seed989699359",
+    "heldout-orig-int-gram-seed989699359",
+    "heldout-orig-modp-convolution-seed989699359",
+    "heldout-orig-modp-poly-square-seed989699359",
+    "heldout-orig-int-matmul-ood-seed989699359",
+    "heldout-large-int-sort-n65536-seed989699359",
+    "heldout-large-int-matmul-n384-seed989699359",
+    "heldout-large-int-gram-n384-seed989699359",
+    "heldout-large-modp-convolution-n2048-seed989699359",
+    "heldout-large-modp-poly-square-n2048-seed989699359",
+    "heldout-large-int-matmul-n96-seed989699359"
+  ],
+  "documentedRerunCommand": "npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/run-m488-best-baseline-rerun.ts",
+  "elapsedMs": 1468430,
+  "receiptSha256": "917c0209069b52f0c8698608ca20144150c04f8822f55fa1532ea0ee01e683a6"
+}
