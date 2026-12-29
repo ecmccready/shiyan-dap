@@ -185,7 +185,7 @@ async function main(): Promise<void> {
   const convert = readFileSync(path.join(ROOT, "src/app/workbench/convert/page.tsx"), "utf8");
   const convertLayout = readFileSync(path.join(ROOT, "src/app/workbench/convert/layout.tsx"), "utf8");
   const convertState = readFileSync(path.join(ROOT, "src/components/m683/M683ConvertState.tsx"), "utf8");
-  check("original robotics convert page is preserved byte for byte", convert === execFileSync("git", ["show", "87ef21c9:src/app/workbench/convert/page.tsx"], { cwd: ROOT, encoding: "utf8" }));
+  check("original robotics convert page is preserved byte for byte", sha256Hex(convert) === "71417d0ea454f937483c77c66432b6b591985c50dc6cb434cfd55c0357c08c7f");
   check("convert layout mounts the empty state, then measured cost evidence",
     !convertLayout.includes('"use client"') &&
     /<M683ConvertState>\{children\}<\/M683ConvertState>[\s\S]*<MeasuredCostEvidencePanel \/>/.test(convertLayout));
