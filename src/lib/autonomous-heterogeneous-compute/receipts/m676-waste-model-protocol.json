@@ -1,0 +1,439 @@
+{
+  "protocolKind": "M676_MULTISCALE_WASTE_MODEL_PROTOCOL",
+  "milestone": "M676",
+  "version": "1.0.0",
+  "frozenBeforeHeldOutTiming": true,
+  "substrate": "CPU_LIVE",
+  "blackwellSubstrate": "SIMULATION_ONLY",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "virtualSiliconBoundary": {
+    "evidenceOnly": true,
+    "canOverrideCpuGate": false,
+    "liveHardwareMeasured": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "hardwareCountersDisclosure": "Host VM does not expose Linux perf hardware counters (perf binary absent; perf_event_paranoid=2). Cache misses are never inferred as if measured. Measurements use only llama-server internal phase timings and OS /proc/<pid>/stat and /proc/<pid>/status counters (utime, stime, minflt, majflt, VmHWM, voluntary/nonvoluntary context switches).",
+  "globalScaleDisclosure": "Single-host measurement only (8 physical Xeon cores, 16 GiB RAM). Global scale in CPU_LIVE means multi-process concurrent serving (2 or 4 independent llama-server processes on one machine), not a multi-node network.",
+  "pilotExclusionDisclosure": "One 3-request feasibility pilot on qwen05-q4 was run before freezing to confirm llama-server CLI flags, timings JSON fields, and /proc counter availability. That pilot is excluded from all fit and held-out datasets.",
+  "models": [
+    {
+      "id": "smol135-q4",
+      "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "approxBytes": 105560960,
+      "paramsMillions": 135,
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "smol360-q4",
+      "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "approxBytes": 270899200,
+      "paramsMillions": 360,
+      "quant": "Q4_K_M"
+    },
+    {
+      "id": "qwen05-q4",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "approxBytes": 491400000,
+      "paramsMillions": 494,
+      "quant": "Q4_K_M"
+    }
+  ],
+  "tasks": {
+    "short_qa": {
+      "id": "m676_short_qa",
+      "maxTokens": 32,
+      "requiredSubstrings": [
+        "c14"
+      ]
+    },
+    "medium_extract": {
+      "id": "m676_medium_extract",
+      "maxTokens": 48,
+      "requiredSubstrings": [
+        "7412",
+        "priya nair"
+      ]
+    },
+    "long_context_short_ans": {
+      "id": "m676_long_context",
+      "maxTokens": 36,
+      "requiredSubstrings": [
+        "cert-2915"
+      ]
+    }
+  },
+  "partAFirstRepeatProbe": {
+    "description": "Factorial isolation of M670 confirmation first-repeat ~2.02x slowdown into process start/model load, prompt KV-cache prefix reuse, mmap page faults, engine/cache warm-up, and host noise.",
+    "models": [
+      "smol360-q4",
+      "qwen05-q4"
+    ],
+    "task": "medium_extract",
+    "setup": {
+      "threads": 4,
+      "batch": 512,
+      "ubatch": 256
+    },
+    "repeatsPerArm": 3,
+    "arms": [
+      {
+        "id": "A1_M670_EXACT",
+        "warmup": false,
+        "mmap": true,
+        "cachePrompt": true,
+        "freshProcessPerRepeat": false
+      },
+      {
+        "id": "A2_NO_PROMPT_CACHE",
+        "warmup": false,
+        "mmap": true,
+        "cachePrompt": false,
+        "freshProcessPerRepeat": false
+      },
+      {
+        "id": "A3_WITH_WARMUP_NO_CACHE",
+        "warmup": true,
+        "mmap": true,
+        "cachePrompt": false,
+        "freshProcessPerRepeat": false
+      },
+      {
+        "id": "A4_NO_MMAP_NO_CACHE",
+        "warmup": false,
+        "mmap": false,
+        "cachePrompt": false,
+        "freshProcessPerRepeat": false
+      },
+      {
+        "id": "A5_FRESH_PROCESS_PER_REQ",
+        "warmup": false,
+        "mmap": true,
+        "cachePrompt": false,
+        "freshProcessPerRepeat": true
+      }
+    ]
+  },
+  "partBMultiscaleSplit": {
+    "cachePrompt": false,
+    "warmup": true,
+    "mmap": true,
+    "repeatsPerConfig": 3,
+    "fitConfigs": [
+      {
+        "id": "fit_smol135_t1_b256_w1_short",
+        "modelId": "smol135-q4",
+        "task": "short_qa",
+        "threads": 1,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol135_t2_b256_w1_med",
+        "modelId": "smol135-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol135_t4_b256_w1_med",
+        "modelId": "smol135-q4",
+        "task": "medium_extract",
+        "threads": 4,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol135_t6_b512_w1_short",
+        "modelId": "smol135-q4",
+        "task": "short_qa",
+        "threads": 6,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol135_t2_b256_w4_short",
+        "modelId": "smol135-q4",
+        "task": "short_qa",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 4,
+        "concurrency": 4
+      },
+      {
+        "id": "fit_smol360_t1_b256_w1_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 1,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol360_t2_b256_w1_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol360_t4_b512_w1_long",
+        "modelId": "smol360-q4",
+        "task": "long_context_short_ans",
+        "threads": 4,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol360_t8_b512_w1_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 8,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_smol360_t2_b256_w2_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 2,
+        "concurrency": 2
+      },
+      {
+        "id": "fit_qwen05_t1_b256_w1_med",
+        "modelId": "qwen05-q4",
+        "task": "medium_extract",
+        "threads": 1,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_qwen05_t4_b256_w1_med",
+        "modelId": "qwen05-q4",
+        "task": "medium_extract",
+        "threads": 4,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_qwen05_t6_b512_w1_long",
+        "modelId": "qwen05-q4",
+        "task": "long_context_short_ans",
+        "threads": 6,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "fit_qwen05_t2_b256_w2_med",
+        "modelId": "qwen05-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 2,
+        "concurrency": 2
+      }
+    ],
+    "heldOutConfigs": [
+      {
+        "id": "ho_smol135_t4_b512_w1_long",
+        "modelId": "smol135-q4",
+        "task": "long_context_short_ans",
+        "threads": 4,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "ho_smol135_t2_b256_w2_med",
+        "modelId": "smol135-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 2,
+        "concurrency": 2
+      },
+      {
+        "id": "ho_smol360_t3_b256_w1_short",
+        "modelId": "smol360-q4",
+        "task": "short_qa",
+        "threads": 3,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "ho_smol360_t6_b256_w1_long",
+        "modelId": "smol360-q4",
+        "task": "long_context_short_ans",
+        "threads": 6,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "ho_smol360_t2_b512_w4_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 2,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 4,
+        "concurrency": 4
+      },
+      {
+        "id": "ho_qwen05_t2_b512_w1_short",
+        "modelId": "qwen05-q4",
+        "task": "short_qa",
+        "threads": 2,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "ho_qwen05_t8_b512_w1_med",
+        "modelId": "qwen05-q4",
+        "task": "medium_extract",
+        "threads": 8,
+        "batch": 512,
+        "ubatch": 256,
+        "workers": 1,
+        "concurrency": 1
+      },
+      {
+        "id": "ho_qwen05_t4_b256_w2_long",
+        "modelId": "qwen05-q4",
+        "task": "long_context_short_ans",
+        "threads": 4,
+        "batch": 256,
+        "ubatch": 128,
+        "workers": 2,
+        "concurrency": 2
+      }
+    ]
+  },
+  "modelForm": {
+    "name": "M676_MULTISCALE_WASTE_MODEL",
+    "scales": {
+      "cell": "Per-core compute FLOPs and weight/KV memory-bandwidth transfer during prompt processing and token generation.",
+      "cluster": "Intra-process thread scaling with synchronization/coherency tax alpha_sync and shared-memory bandwidth saturation gamma_bw.",
+      "global": "Multi-process concurrent worker contention delta_global, host-core oversubscription penalty beta_contend, and worker dispatch/HTTP/queue coordination overhead."
+    },
+    "equations": {
+      "effThreads": "t / (1 + alpha_sync * (t - 1) + beta_contend * max(0, w * t - hostCores))",
+      "effBw": "(t / (1 + gamma_bw * (t - 1))) / (1 + delta_global * (w - 1) + beta_mem * max(0, w * t - hostCores))",
+      "promptMs": "c_p0 + (c_p_flops * modelMB * promptTokens) / effThreads + (c_p_mem * modelMB) / effBw + c_p_batch * (promptTokens / batch)",
+      "generationMs": "c_g0 + (c_g_mem * modelMB * genTokens) / effBw",
+      "coordinationSyncMs": "c_coord0 + c_coord_t * (t - 1) + c_coord_w * (w - 1)",
+      "startupLoadMs": "c_load0 + c_load_mb * modelMB * (1 + c_load_w * (w - 1))",
+      "wallMs": "promptMs + generationMs + coordinationSyncMs"
+    },
+    "baselines": [
+      {
+        "id": "CONSTANT_SHARE",
+        "description": "Predicts wallMs via single-parameter linear scaling in modelMB * (promptTokens + genTokens) / threads, and splits wallMs into prompt/generation/coordination using the constant mean phase shares from the fit set."
+      },
+      {
+        "id": "PLAIN_ROOFLINE",
+        "description": "Single-scale ideal roofline: promptMs = max(k_flops * modelMB * promptTokens / min(t, hostCores / w), k_bw * modelMB), generationMs = k_bw * modelMB * genTokens / min(t, hostCores / w), coordinationSyncMs = 0, no thread sync or multi-worker memory contention."
+      }
+    ]
+  },
+  "errorMetricsAndThresholds": {
+    "primaryWallErrorMetric": "MAPE_PCT",
+    "maxHeldOutWallMapePct": 20,
+    "minImprovementOverEachBaselinePctPts": 5,
+    "maxHeldOutPhaseMeanMapePct": 25,
+    "minDominantPhaseAccuracy": 0.75,
+    "minCleanFitConfigSurvivalRate": 0.75,
+    "minCleanHeldOutConfigSurvivalRate": 0.75
+  },
+  "noiseRule": {
+    "loggedEveryTrial": [
+      "load1Before",
+      "load1After",
+      "externalCpuPct",
+      "heavyExternalProcesses"
+    ],
+    "preTrialWaitIfLoad1Above": 3.5,
+    "preTrialWaitIfExtCpuPctAbove": 250,
+    "preTrialMaxWaitSec": 30,
+    "excludeIfLoad1AfterAbove": 4.5,
+    "excludeIfExtCpuPctAbove": 300,
+    "neverLoosenRule": true,
+    "insufficientCleanTrialsVerdict": "INCONCLUSIVE"
+  },
+  "budgetAndStopRule": {
+    "maxMeasurementWallMinutes": 45,
+    "maxPartARequests": 30,
+    "maxPartBConfigTrials": 66,
+    "stopImmediatelyIfBudgetExceeded": true
+  },
+  "blackwellSimulationSources": [
+    {
+      "name": "NVIDIA DGX B200 Specifications",
+      "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+      "checkedDate": "2026-12-29",
+      "extractedPerGpuSpecs": {
+        "hbm3eCapacityGb": 180,
+        "hbm3eBandwidthTbPerSec": 8,
+        "fp4DensePflops": 9,
+        "fp4SparsePflops": 18,
+        "fp8DensePflops": 4.5,
+        "fp8SparsePflops": 9,
+        "nvlinkBidirectionalTbPerSec": 1.8,
+        "dgx8GpuSystemMaxPowerKw": 14.3
+      }
+    },
+    {
+      "name": "NVIDIA Blackwell Architecture Overview",
+      "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+      "checkedDate": "2026-12-29",
+      "extractedSpecs": {
+        "dieToDieInterconnectTbPerSec": 10,
+        "nvlink5PerGpuTbPerSec": 1.8
+      }
+    },
+    {
+      "name": "NVIDIA TensorRT-LLM Disaggregated Serving Documentation",
+      "url": "https://nvidia.github.io/TensorRT-LLM/1.2.0/features/disagg-serving.html",
+      "checkedDate": "2026-12-29",
+      "extractedConcepts": [
+        "Aggregated in-flight batching (IFB) shares GPU compute between context (prefill) and generation (decode), creating TTFT vs TPOT interference.",
+        "Disaggregated serving separates context and generation GPU pools and transfers KV-cache blocks over NIXL/UCX/NVLink."
+      ]
+    }
+  ]
+}
