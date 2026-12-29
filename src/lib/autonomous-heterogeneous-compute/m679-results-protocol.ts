@@ -627,6 +627,37 @@ export function buildResultsProtocolSnapshot(
       },
     },
     {
+      id: "m683-customer-proof-kit-demonstration",
+      milestone: "M683",
+      title: "Customer proof kit demonstration on two arbitrary programs",
+      evidenceClass: "measured_win",
+      plainLanguageSummary:
+        "Shiyan demonstration, not a customer result. Two arbitrary programs, each with its own answer checker, were compared with the M683 customer proof kit, which calls the M675 measurement core. Demonstration 1 (Python word statistics): the candidate was 56.2% faster on 8 fresh confirmation pairs (interval -61.2% to -48.9%), verdict BETTER, full cost 97,617 core-ms including search, break-even about 38 future runs. Demonstration 2 (Node.js record aggregation): the candidate was 3.0% faster, but the interval (-12.1% to +2.6%) overlapped the 2% noise floor, verdict NO_CLEAR_DIFFERENCE, so the current version is kept. An earlier run of both demonstrations with the kit as first committed ended INCONCLUSIVE because a 3-pair search can never reach M675's 5-clean-pair minimum; that kit defect was fixed and both demonstrations were run once more. Those earlier proofs are kept.",
+      comparedWith: "Each demonstration's ordinary current implementation (plain Python lists and dicts; Node.js parallel arrays and Map)",
+      baselineStrength: "strong",
+      host: "8-core Intel Xeon CPU_LIVE Linux (not WSL); trials pinned to cores 0-5, harness to cores 6-7",
+      sampleBasis: "Per demonstration: 1 answer precheck, 3 search pairs plus disturbed reruns, 8 confirmation pairs plus disturbed reruns",
+      fullCostIncluded: true,
+      fullCostNote: "Full cost counts the answer precheck, all search attempts, disturbed attempts, and reruns. Checker time is not included.",
+      receiptOrSourcePath:
+        "src/lib/autonomous-heterogeneous-compute/receipts/m683-demo-1-word-stats-proof.json",
+      customerConclusion:
+        "The kit can compare a customer's own program and report BETTER or keep-your-current-version honestly. A demonstration win on one program is not evidence of customer savings.",
+      auditReason:
+        "Sealed demonstration proofs record demonstration = true, demonstration 1 verdict BETTER, demonstration 2 verdict NO_CLEAR_DIFFERENCE, and customerSavingsStatus = UNMEASURED_UNTIL_CUSTOMER_RUN.",
+      keyMetrics: {
+        demonstration: true,
+        demo1Verdict: "BETTER",
+        demo1MedianPairedWallDiffPct: -56.2205,
+        demo1BreakEvenFutureRuns: 38,
+        demo1ProofSha256: "a981e1a751d390632c271d0a6416367338e7e299188d79f0c98327a9b45818d8",
+        demo2Verdict: "NO_CLEAR_DIFFERENCE",
+        demo2MedianPairedWallDiffPct: -2.9502,
+        demo2ProofSha256: "ac9a0b0f1c6475d4422644fb8bf98f946eec5f82eb623e8ee2e731597c412acb",
+        earlierRunsVerdict: "INCONCLUSIVE",
+      },
+    },
+    {
       id: "m657-gpu-tpu-hardware",
       milestone: "M657",
       title: "GPU and TPU live hardware benchmarks",

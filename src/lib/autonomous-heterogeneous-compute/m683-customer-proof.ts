@@ -274,6 +274,9 @@ export function detectM683HostSupport(): M683HostSupport {
   }
   if (!procAvailable) reasons.push("Linux /proc is not readable here, and M675 measures CPU time and interference from /proc.");
   if (!tasksetAvailable) reasons.push("The taskset tool is missing, so trials cannot be pinned to reserved cores. On Ubuntu or WSL Ubuntu install it with: sudo apt-get install util-linux");
+  if (process.env.M683_TEST_UNSUPPORTED_HOST === "1") {
+    reasons.push("Unsupported host simulated by the test setting M683_TEST_UNSUPPORTED_HOST=1.");
+  }
   const supported = reasons.length === 0;
   return {
     supported,
@@ -750,7 +753,7 @@ export async function runM683CustomerProof(
         candidates: searchRecords,
         selectedCandidateId: null,
         selectionRule:
-          "A candidate is eligible only if it looked BETTER in search and neither side failed an answer check. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict.",
+          "A candidate is eligible only if neither side failed an answer check and search looked better: M675 search verdict BETTER, or, when search has fewer clean pairs than M675's minimum for a verdict, the whole search interval is below minus the noise floor. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict.",
       },
       confirmation: null,
       fullCost: {
@@ -820,7 +823,15 @@ export async function runM683CustomerProof(
     const reasons: string[] = [];
     if (candFails > 0) reasons.push("CANDIDATE_FAILED_ANSWER_CHECK (" + candFails + " runs)");
     if (curFails > 0) reasons.push("CURRENT_FAILED_ANSWER_CHECK (" + curFails + " runs)");
-    if (res.verdict !== "BETTER") reasons.push("SEARCH_VERDICT_" + res.verdict);
+    // Search only nominates; confirmation judges. M675 marks fewer than
+    // minCleanPairsForVerdict clean pairs INCONCLUSIVE, and search deliberately uses fewer
+    // pairs than confirmation, so a short search is nominated on its interval instead.
+    const shortSearchLooksBetter =
+      res.verdict === "INCONCLUSIVE" &&
+      res.cleanPairs > 0 &&
+      res.cleanPairs < M675_PAIRED_CONFIG.minCleanPairsForVerdict &&
+      res.latencyBootstrap.ciHigh < -cfg.noiseFloorPct;
+    if (res.verdict !== "BETTER" && !shortSearchLooksBetter) reasons.push("SEARCH_VERDICT_" + res.verdict);
     searchRecords.push({
       candidateId: cand.id,
       label: cand.label,
@@ -966,7 +977,7 @@ export async function runM683CustomerProof(
       candidates: searchRecords,
       selectedCandidateId: selected.candidateId,
       selectionRule:
-        "A candidate is eligible only if it looked BETTER in search and neither side failed an answer check. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict.",
+        "A candidate is eligible only if neither side failed an answer check and search looked better: M675 search verdict BETTER, or, when search has fewer clean pairs than M675's minimum for a verdict, the whole search interval is below minus the noise floor. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict.",
     },
     confirmation: {
       candidateId: chosen.id,

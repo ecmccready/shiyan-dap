@@ -1,0 +1,516 @@
+{
+  "schema": "shiyan.m683.customer-proof.v1",
+  "milestone": "M683",
+  "title": "Demonstration 2: Node.js record aggregation (Shiyan demonstration, not a customer result)",
+  "demonstration": true,
+  "demonstrationNote": "Demonstration run by Shiyan on its own test machine. This is not a customer result.",
+  "createdAtIso": "2026-12-29T20:15:57.997Z",
+  "substrate": "CPU_LIVE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "host": {
+    "supported": true,
+    "platform": "linux",
+    "isWsl": false,
+    "procAvailable": true,
+    "tasksetAvailable": true,
+    "logicalCpus": 8,
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "trialCores": "0,1,2,3,4,5",
+    "harnessCores": "6,7",
+    "note": "Supported Linux host."
+  },
+  "measurementCore": {
+    "module": "src/lib/autonomous-heterogeneous-compute/m675-measurement-integrity.ts",
+    "functionsCalled": [
+      "planCoreReservation",
+      "pinCurrentHarnessToCores",
+      "waitForQuietHost",
+      "runArbitraryCommandTrial",
+      "runPairedCommandComparison"
+    ],
+    "noiseFloorPct": 2,
+    "minCleanPairs": 5,
+    "sampleSizeNote": "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee."
+  },
+  "config": {
+    "configSha256": "6a036c7cd349d9c8cf8714099cc4eb81003d9909d990056ad64ea1f467386fc5",
+    "searchPairs": 3,
+    "confirmationPairs": 8,
+    "timeBudgetMinutes": 12,
+    "seed": 683002,
+    "cacheState": "NEW_INPUT",
+    "lifecyclePhase": "STEADY_STATE"
+  },
+  "commands": {
+    "current": {
+      "id": "current",
+      "label": "Current: parallel arrays and Map",
+      "executableName": "node",
+      "argumentCount": 2,
+      "argvSha256": "8325539d2012cb25e16cc369d728280348ad24a3cf2d254e29bcedd46d464196",
+      "envNames": []
+    },
+    "candidates": [
+      {
+        "id": "candidate-objects",
+        "label": "Candidate: record objects and plain-object grouping",
+        "executableName": "node",
+        "argumentCount": 2,
+        "argvSha256": "03c1a7150983d4fcd2293086c992f3b613f989523a54aba15db40d0ed58ec30e",
+        "envNames": []
+      }
+    ],
+    "argumentsIncluded": false
+  },
+  "answerCheck": {
+    "type": "command",
+    "strength": "customer_defined",
+    "label": "Customer answer check: your own checker program reads the output and decides whether the answer is right.",
+    "checkerArgvSha256": "28d697a50bd773d192b00eec79177dde1f4caa261d26a9bf5b560fe5edef81fa"
+  },
+  "privacy": {
+    "programOutputIncluded": false,
+    "envValuesIncluded": false,
+    "uploaded": false,
+    "note": "By default this proof holds no program output, no environment values, and no full command arguments. Commands are recorded as the executable name, the argument count, and a SHA-256 of the argument list. Nothing was uploaded."
+  },
+  "sealNote": "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "answerPrecheck": {
+    "currentPassed": true,
+    "currentWallMs": 494.5829
+  },
+  "search": {
+    "candidates": [
+      {
+        "candidateId": "candidate-objects",
+        "label": "Candidate: record objects and plain-object grouping",
+        "m675Verdict": "INCONCLUSIVE",
+        "cleanPairs": 3,
+        "excludedAttempts": 1,
+        "rerunAttempts": 1,
+        "candidateAnswerFailures": 0,
+        "currentAnswerFailures": 0,
+        "medianPairedWallDiffPct": -5.4927,
+        "ciLowPct": -9.3668,
+        "ciHighPct": -3.2322,
+        "eligible": true,
+        "ineligibleReasons": [],
+        "costCoreMs": 24136.0908
+      }
+    ],
+    "selectedCandidateId": "candidate-objects",
+    "selectionRule": "A candidate is eligible only if neither side failed an answer check and search looked better: M675 search verdict BETTER, or, when search has fewer clean pairs than M675's minimum for a verdict, the whole search interval is below minus the noise floor. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict."
+  },
+  "confirmation": {
+    "candidateId": "candidate-objects",
+    "m675Verdict": "NO_CLEAR_DIFFERENCE",
+    "m675VerdictReasons": [
+      "CI_OVERLAPS_NOISE_FLOOR ([-12.0655%, 2.6162%] vs +/-2%)"
+    ],
+    "cleanPairs": 8,
+    "excludedAttempts": 0,
+    "rerunAttempts": 0,
+    "ciLowPct": -12.0655,
+    "ciHighPct": 2.6162,
+    "speed": {
+      "currentMedian": 517.9732,
+      "candidateMedian": 492.2154,
+      "medianPairedDiffPct": -2.9502
+    },
+    "cpuTime": {
+      "currentMedian": 645,
+      "candidateMedian": 590,
+      "medianPairedDiffPct": -9.3284
+    },
+    "peakMemoryKb": {
+      "currentMedian": 233620,
+      "candidateMedian": 239452,
+      "medianPairedDiffPct": 1.6242
+    },
+    "candidateAnswerFailures": 0,
+    "currentAnswerFailures": 0
+  },
+  "fullCost": {
+    "unit": "core-milliseconds (wall time x reserved trial cores)",
+    "answerPrecheckCoreMs": 2967.4974,
+    "searchCoreMs": 24136.0908,
+    "searchFailedAnswerCoreMs": 0,
+    "confirmationCoreMs": 48882.2166,
+    "disturbedAndRerunCoreMs": 5971.4592,
+    "totalFullCostCoreMs": 75985.8048,
+    "currentMedianCostPerRunCoreMs": 3107.8392,
+    "candidateMedianCostPerRunCoreMs": 2953.2924,
+    "breakEvenFutureRuns": null,
+    "breakEvenNote": "No candidate is recommended, so there is no break-even. The search cost is still counted.",
+    "note": "Full cost counts every search, failed, disturbed, and rerun attempt."
+  },
+  "budget": {
+    "timeBudgetMinutes": 12,
+    "elapsedSeconds": 25.0077,
+    "exceeded": false
+  },
+  "attempts": [
+    {
+      "phase": "answer_precheck",
+      "candidateId": null,
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "SINGLE",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 494.5829,
+        "totalCpuMs": 640,
+        "peakRssKb": 231880,
+        "costCoreMs": 2967.4974,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": null
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": true,
+      "exclusionReasons": [
+        "A:EXTERNAL_CPU_SPIKE (185.86% > 150%)",
+        "A:EXTERNAL_CPU_SUSTAINED (156.76% > 80%)"
+      ],
+      "current": {
+        "wallMs": 516.9437,
+        "totalCpuMs": 630,
+        "peakRssKb": 227500,
+        "costCoreMs": 3101.6622,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 478.2995,
+        "totalCpuMs": 770,
+        "peakRssKb": 241868,
+        "costCoreMs": 2869.797,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 0,
+      "attemptIndex": 1,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 492.9159,
+        "totalCpuMs": 650,
+        "peakRssKb": 230900,
+        "costCoreMs": 2957.4954,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 465.8417,
+        "totalCpuMs": 760,
+        "peakRssKb": 242052,
+        "costCoreMs": 2795.0502,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 1,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 549.0727,
+        "totalCpuMs": 770,
+        "peakRssKb": 236720,
+        "costCoreMs": 3294.4362,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 497.6424,
+        "totalCpuMs": 600,
+        "peakRssKb": 238356,
+        "costCoreMs": 2985.8544,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 2,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 519.3767,
+        "totalCpuMs": 600,
+        "peakRssKb": 222752,
+        "costCoreMs": 3116.2602,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 502.5892,
+        "totalCpuMs": 570,
+        "peakRssKb": 238692,
+        "costCoreMs": 3015.5352,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 521.4458,
+        "totalCpuMs": 650,
+        "peakRssKb": 227628,
+        "costCoreMs": 3128.6748,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 502.588,
+        "totalCpuMs": 570,
+        "peakRssKb": 239560,
+        "costCoreMs": 3015.528,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 1,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 560.4563,
+        "totalCpuMs": 740,
+        "peakRssKb": 236568,
+        "costCoreMs": 3362.7378,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 492.8343,
+        "totalCpuMs": 560,
+        "peakRssKb": 237864,
+        "costCoreMs": 2957.0058,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 2,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 482.0462,
+        "totalCpuMs": 630,
+        "peakRssKb": 236576,
+        "costCoreMs": 2892.2772,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 491.4875,
+        "totalCpuMs": 590,
+        "peakRssKb": 239344,
+        "costCoreMs": 2948.925,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 3,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 480.9141,
+        "totalCpuMs": 650,
+        "peakRssKb": 235120,
+        "costCoreMs": 2885.4846,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 469.9301,
+        "totalCpuMs": 570,
+        "peakRssKb": 239816,
+        "costCoreMs": 2819.5806,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 4,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 597.9736,
+        "totalCpuMs": 820,
+        "peakRssKb": 232120,
+        "costCoreMs": 3587.8416,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 521.8923,
+        "totalCpuMs": 590,
+        "peakRssKb": 235024,
+        "costCoreMs": 3131.3538,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 5,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 514.5005,
+        "totalCpuMs": 590,
+        "peakRssKb": 221220,
+        "costCoreMs": 3087.003,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 491.5964,
+        "totalCpuMs": 760,
+        "peakRssKb": 240132,
+        "costCoreMs": 2949.5784,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 6,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 522.5251,
+        "totalCpuMs": 640,
+        "peakRssKb": 227168,
+        "costCoreMs": 3135.1506,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 543.2419,
+        "totalCpuMs": 660,
+        "peakRssKb": 240384,
+        "costCoreMs": 3259.4514,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-objects",
+      "pairIndex": 7,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 470.6454,
+        "totalCpuMs": 630,
+        "peakRssKb": 236380,
+        "costCoreMs": 2823.8724,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 482.9586,
+        "totalCpuMs": 590,
+        "peakRssKb": 238544,
+        "costCoreMs": 2897.7516,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    }
+  ],
+  "verdict": "NO_CLEAR_DIFFERENCE",
+  "recommendation": "KEEP_CURRENT",
+  "headline": "Keep your current version. No clear difference.",
+  "plainLanguage": "On fresh confirmation runs, the difference between the candidate and your current version was within measurement noise. Keeping your current version is a normal, sound choice.",
+  "verdictReasons": [
+    "CI_OVERLAPS_NOISE_FLOOR ([-12.0655%, 2.6162%] vs +/-2%)"
+  ],
+  "notProven": [
+    "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+    "This proof covers only this program, these inputs, and this machine. It does not predict results on other machines or inputs.",
+    "Customer cost savings are not measured by this proof (customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN).",
+    "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee.",
+    "The time your own answer checker takes is not included in the measured cost, because M675 checks answers after each timed run."
+  ],
+  "proofSha256": "ac9a0b0f1c6475d4422644fb8bf98f946eec5f82eb623e8ee2e731597c412acb"
+}
