@@ -10,6 +10,8 @@ import { buildLlmInferenceAdvantageView } from "../src/lib/autonomous-heterogene
 const view = buildLlmInferenceAdvantageView();
 assert.equal(view.test1.length, 6);
 assert.ok(view.receiptSha256.length === 64);
+assert.equal(view.optunaWinWithdrawn, true);
+assert.ok(view.correctionNotice.includes("withdrawn"));
 
 const q = parseHeterogeneousComputeQuery(new URLSearchParams("section=llmInferenceAdvantage"));
 assert.equal(q.ok, true);
