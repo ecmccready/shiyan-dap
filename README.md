@@ -34,6 +34,10 @@ Savings for customers are unknown until a customer runs their own workload. Lear
 - **B. Virtual Silicon Foundry** (Differentiating technology). Simulation-only research. It has not improved results in our tests so far. [Pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681) found the virtual chip did not reduce real runs. The research covers workload-defined chip architectures, competing topologies, multiscale computational geometry and learned metric optimization.
 - **C. Reusable Design Network** (Long-term recurring opportunity). Planned, and it depends on demand. The intent is that verified architectures become reusable, forkable and potentially licensable assets.
 
+**Commercial mode.** Hybrid: Paid optimization engagements become recurring SaaS contracts, with virtual silicon and design licensing as additional revenue.
+
+This is the plan we are building toward, not a statement of existing contracts or revenue. It starts with offer A and steps 1 and 2 below. Virtual silicon and design licensing are offers B and C, and follow in steps 3 and 4. SaaS means software paid for by subscription.
+
 ## Commercial sequence
 
 1. **First: Compute Optimization.** Sell measurable CPU workload optimization. This is the most straightforward route to the first invoice.
