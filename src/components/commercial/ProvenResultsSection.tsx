@@ -99,7 +99,7 @@ export function ProvenResultsSection() {
     >
       <header className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#2dd4bf]">
-          Evidence protocol · Single source of truth
+          Evidence, sorted by how well it is proven
         </p>
         <h2
           id="proven-results-heading"
@@ -148,7 +148,7 @@ export function ProvenResultsSection() {
         <div className="space-y-1">
           <h3 className="text-lg font-medium text-[#f3f5f8]">Not measured yet</h3>
           <p className="text-xs text-[#9aa6b8]">
-            Tests currently in progress, hardware not yet attached, and customer outcomes that
+            Hardware not yet attached, and customer outcomes that
             remain unmeasured until you run your own workload.
           </p>
         </div>

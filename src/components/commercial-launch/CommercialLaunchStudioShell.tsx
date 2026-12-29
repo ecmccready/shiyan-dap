@@ -16,7 +16,7 @@ import { ProvenResultsSection } from "@/components/commercial/ProvenResultsSecti
 
 export const M462_MILESTONE = "M462" as const;
 
-export const LAUNCH_HERO_TITLE = "Solving the compute cost problem with verified evidence." as const;
+export const LAUNCH_HERO_TITLE = "Cut wasted computing cost, with proof." as const;
 
 export const LAUNCH_VALUE_EQUATION =
   "Value = Verified useful computation / (Compute + Memory + Network + Coordination + Overhead)" as const;
@@ -36,7 +36,7 @@ export function CommercialLaunchStudioShell() {
             Shiyan DAP · Compute / Silicon Commercial Launch
           </p>
           <span className="rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
-            CPU_LIVE · VERIFICATION-FIRST
+            Runs live on server CPUs · Checked before it counts
           </span>
         </div>
 
@@ -45,16 +45,16 @@ export function CommercialLaunchStudioShell() {
             {LAUNCH_HERO_TITLE}
           </h1>
           <p className="text-base leading-relaxed text-[#b6c0ce]">
-            Shiyan DAP pairs deterministic <span className="font-mono text-sm text-[#f3f5f8]">CPU_LIVE</span>{" "}
-            execution with piecewise equivalent-linear modeling and fail-closed verification. Every
-            claim is tied to reproducible replay, every rollback is disclosed, and simulation
-            evidence never overrides the live CPU gate.
+            Bring a workload. We test it. You see the proof. You keep whichever version is better.
+            Shiyan tries a few alternative setups on ordinary server processors, checks that the
+            answers stay correct, and shows every cost, including the search itself. If nothing
+            beats the setup you use today, you keep yours.
           </p>
         </div>
 
         <div className="rounded-xl border border-white/[0.08] bg-[#090b0e]/80 px-4 py-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7b8798]">
-            Core Compute Economics
+            How we measure value
           </p>
           <p className="mt-1 font-mono text-xs leading-relaxed text-[#f3f5f8] sm:text-sm">
             {LAUNCH_VALUE_EQUATION}

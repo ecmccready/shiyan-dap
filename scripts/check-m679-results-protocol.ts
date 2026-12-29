@@ -142,17 +142,43 @@ for (const modeledId of [
   assertCheck(`${modeledId} classed as modeled`, byId(modeledId).evidenceClass === "modeled");
 }
 
-// Verify M670 is classed measured_no_win, inconclusive overall, as stated from pull request #690
+// Verify M670 is classed measured_no_win, inconclusive overall, and matches the sealed receipt
 const m670Entry = byId("m670-fair-llm-tuning");
 assertCheck(
-  "M670 is measured_no_win, inconclusive overall, stated from PR #690",
+  "M670 is measured_no_win, inconclusive overall, and matches the sealed receipt",
   m670Entry.evidenceClass === "measured_no_win" &&
     m670Entry.keyMetrics.status === "INCONCLUSIVE" &&
-    m670Entry.keyMetrics.statedFromPullRequest === 690 &&
     m670Entry.plainLanguageSummary.includes("8 of 12") &&
-    m670Entry.plainLanguageSummary.includes("pull request #690") &&
+    !/not merged|unmerged/i.test(JSON.stringify(m670Entry)) &&
     !/\b1[0-6](\.\d+)?%/.test(m670Entry.plainLanguageSummary)
 );
+
+{
+  const raw = JSON.parse(
+    readFileSync(
+      path.join(ROOT, "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json"),
+      "utf8"
+    )
+  ) as {
+    receiptSha256: string;
+    thresholds: { overallVerdict: string; heldOutInconclusiveCases: number };
+    heldOutCases: { inconclusive: boolean; shiyanBeatDefaults: boolean; shiyanBeatBestFree: boolean; arms: Record<string, { qualityPass?: boolean }> }[];
+  };
+  const clean = raw.heldOutCases.filter((c) => !c.inconclusive);
+  assertCheck(
+    "M670 figures match sealed receipt",
+    m670Entry.keyMetrics.receiptSha256 === raw.receiptSha256 &&
+      m670Entry.keyMetrics.status === raw.thresholds.overallVerdict &&
+      m670Entry.keyMetrics.heldOutCases === raw.heldOutCases.length &&
+      m670Entry.keyMetrics.inconclusiveCases === raw.heldOutCases.filter((c) => c.inconclusive).length &&
+      m670Entry.keyMetrics.inconclusiveCases === raw.thresholds.heldOutInconclusiveCases &&
+      m670Entry.keyMetrics.cleanCases === clean.length &&
+      m670Entry.keyMetrics.cleanWinsVsDefaults === clean.filter((c) => c.shiyanBeatDefaults).length &&
+      m670Entry.keyMetrics.cleanWinsVsBestFreeAlternative === clean.filter((c) => c.shiyanBeatBestFree).length &&
+      m670Entry.keyMetrics.cleanQualityFailures === clean.filter((c) => c.arms.SHIYAN_EARLY_STOP?.qualityPass === false).length &&
+      m670Entry.receiptOrSourcePath.endsWith("m670-fair-tuning-receipt.json")
+  );
+}
 
 // Verify withdrawn figures never appear
 const serialized = JSON.stringify(snapshot);
