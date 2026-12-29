@@ -62,4 +62,21 @@ For the single-source classification of every published result, see [`src/lib/au
 
 ---
 
+## 10. Fair tuning test and noisy host timing (M670)
+
+- **What we know:** The fair held-out tuning test across three small models is finished, and the overall result is **inconclusive, with no win**. 8 of 12 held-out cases had unusable timings because other software on the test machine loaded the CPU. On the 4 cases with clean timings, Shiyan won 0 against default settings and 0 against the best free alternative, and the setup Shiyan chose failed 1 quality case. The test program also had a defect that kept a noisy third attempt; the affected blocks were invalidated before scoring. See [`docs/M670_FAIR_CPU_LLM_TUNING.md`](M670_FAIR_CPU_LLM_TUNING.md) and the sealed receipt `src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json`.
+- **Why it does not block the commercial core:** The Workbench measures each customer workload against its own baseline and keeps the baseline whenever no verified improvement exists, so an inconclusive internal tuning test does not change what a customer is shown.
+- **What evidence would promote it:** A repeat of the held-out test on a **quiet machine** dedicated to the run, with background load checked during every timing block, clean timings for all 12 cases, and zero quality failures, scored against the same frozen thresholds.
+
+## 11. Offline replay of tuning ideas (M671–M674)
+
+- **What we know:** M671–M674 replayed the 288 recorded M670 search trials offline. This is a retrospective replay (`RETROSPECTIVE_REPLAY`), not a new benchmark and not held-out evidence. See [`docs/M671_M674_ADAPTIVE_REPLAY.md`](M671_M674_ADAPTIVE_REPLAY.md).
+  - **Adaptive stopping (M671):** it used a median of 11.5 of 24 trials, but had no meaningful full-cost gain over a fixed 24 trials (-0.06% at 10,000 jobs), and it chose a setting worse by more than the noise floor in 5 of 12 sequences. Using fewer trials is not a win here. It is not carried forward.
+  - **Cost-surface prediction (M672):** dropped, because it did not beat the nearest-setup comparison on enough models.
+  - **Adaptive allocation (M673):** skipped, because neither earlier idea showed a real signal.
+  - **Cross-model transfer (M674):** dropped, because it did not beat cold start or scrambled memory overall.
+  - No timed follow-up test (M675) is planned for these ideas.
+- **Why it does not block the commercial core:** These are internal search-strategy ideas. The customer path does not depend on them.
+- **What evidence would promote it:** A new idea that shows a full-cost gain over fixed-budget search and cold start in offline replay, then a held-out timed run on a quiet machine.
+
 CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains "needs real board".

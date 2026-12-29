@@ -1,45 +1,41 @@
 # Shiyan
 
-**Find wasted compute cost on your own workload — and verify every result before you pay.**
+**Bring a workload. We test it. You see the proof. You keep whichever version is better.**
 
-## What Shiyan is
-
-Shiyan (powered by Aethel Node) is software for teams running compute-heavy AI and numerical workloads. When a workload runs with default settings or mismatched configurations, expensive CPU and memory capacity sits idle or gets wasted on overhead. Shiyan tests bounded alternative setups on your workload, checks that outputs stay correct, accounts for the full cost of searching and running, and hands you a reproducible proof receipt so you can keep the improvement or keep your original setup.
-
-## Who it is for
-
-Engineering leaders, infrastructure teams, and technical buyers in our first vertical — **Compute / Silicon** — who want measurable efficiency gains on hardware they already own, without taking a vendor's benchmark on faith.
+Shiyan is software that looks for wasted computing cost in the jobs you already run, on the hardware you already own. It tries a few alternative setups, checks that the answers stay correct, and shows you a record of what it measured, including what the search itself cost. If nothing beats the setup you use today, you keep yours.
 
 ## How it works
 
-1. **Bring a workload** and its correctness check.
-2. **See your baseline** measured on live CPU before anything changes.
-3. **Try bounded improvements** while Shiyan tracks execution time, memory, and search overhead.
-4. **Check the proof** in a reproducible, integrity-checked receipt.
-5. **Keep the result or keep the original** — payment follows verified improvement on your own run.
+1. **Bring a workload**, with a way to check its answers are correct.
+2. **See its baseline:** what it costs today, before anything changes.
+3. **Try improvements:** a small, limited set of alternative setups.
+4. **Check the proof:** the measurements, with every cost counted.
+5. **Keep whichever version is better,** or keep your original if nothing beat it.
 
-## What is proven today
+## What we have measured so far
 
-- **Measured CPU memory reduction vs defaults:** On one 4-CPU Linux Xeon host running a small language model (SmolLM2-135M), Shiyan cut peak memory from 386,528 KiB to 283,000 KiB (about 27% lower) compared with out-of-the-box defaults. Run time did not improve (590 ms defaults vs 595 ms Shiyan), this was not a win over Optuna, and a free hand-tuned setup also cut memory to 301,960 KiB (about 22% lower).
-- **Earlier naive-baseline CPU runs:** Earlier live CPU runs beat naive scalar baselines (such as insertion sort and schoolbook multiplication) when learning cost was excluded, but **0 of 12** wins survived when re-tested against strong native libraries (OpenBLAS, FLINT, native radix sort) with learning cost counted.
-- **Honest non-wins on strong baselines:** Against mature native libraries (OpenBLAS and LIBXSMM), Shiyan has **not** beaten the strongest baseline yet (0 of 4 promoted in both our CPU optimization suite and our small-matrix C kernel search, where LIBXSMM was faster in 3 of 4 cases).
+- **Less memory in one small test.** Running one small AI model on one server, Shiyan used about 27% less memory than the default settings, at about the same speed. A free setup tuned by hand reached about 22% less, so most of that saving was already available without Shiyan.
+- **No speed win against strong existing tools yet.** Rerun against well-established math and sorting libraries, none of 12 earlier wins held up.
+- **A recent tuning test was inconclusive, with no win.** 8 of 12 test cases could not be timed reliably because the test machine was busy. On the 4 reliable cases, Shiyan won 0 against the defaults and 0 against the best free alternative, and its chosen setup failed 1 quality check ([pull request #690](https://github.com/ecmccready/shiyan-dap/pull/690)).
+
+We do not claim that Shiyan beats free tuning tools.
 
 ## What is not proven yet
 
-- **Customer savings:** Unmeasured until a customer runs their own workload.
-- **Experience reuse and network effects:** Reusing verified runs across workloads is our intended compounding advantage, but there is no measured customer network effect yet, and internal memory-reuse tests did not yet pay for themselves.
-- **GPU and TPU workloads:** No GPU or TPU hardware has been measured yet; live execution today is CPU only.
-- **Fair multi-model tuning test:** A stricter held-out small-model tuning test is currently running, with no results reported yet.
-- **Hardware simulation and physical boards:** Adaptive hardware selector results were measured in software simulation only, and physical chip validation remains awaiting a real board.
+Savings for customers are unknown until a customer runs their own workload. Learning from past runs is our hoped-for advantage, but it has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
 
 ## Start here
 
-- **Try the Workbench:** open `/workbench` to run a workload, inspect the proof, and view the live "What we've proven" protocol.
-- **Read the Commercial Launch Brief:** open `/launch` or visit `/workbench/pilot` to scope a proof pilot.
-- **Read open research tracks:** [`docs/research-tracks.md`](docs/research-tracks.md) explains every known weakness and what evidence would promote it.
-- **Read full technical reference:** [`docs/technical-reference.md`](docs/technical-reference.md) preserves the complete engineering milestone history and API reference.
+- **Try it:** the [Workbench](https://shiyan-dap.vercel.app/workbench), including [what we've proven](https://shiyan-dap.vercel.app/workbench#proven-results).
+- **Plan a trial:** the [commercial launch page](https://shiyan-dap.vercel.app/launch).
+- **Open questions:** [research tracks](docs/research-tracks.md). **Engineering detail:** [technical reference](docs/technical-reference.md).
+
+The source is available for inspection and non-commercial evaluation. Commercial use needs a paid pilot or license; see [Licensing](#licensing) and [LICENSE](LICENSE).
 
 ---
+
+<details>
+<summary>Engineering trajectory, licensing and technical records (for engineers and checks)</summary>
 
 ## Trajectory
 
@@ -63,8 +59,6 @@ Full license text: [`LICENSE`](LICENSE).
 
 ---
 
-<details>
-<summary>Technical reference &amp; sealed verification records (for engineers and CI checks)</summary>
 
 ### Quickstart
 
@@ -158,5 +152,7 @@ Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`. `billingWritesEnabled: 
 
 
 Full milestone archive: [`docs/technical-reference.md`](docs/technical-reference.md).
+
+CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains "needs real board".
 
 </details>
