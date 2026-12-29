@@ -1,0 +1,30 @@
+{
+  "receiptKind": "GPU_NOT_AVAILABLE",
+  "evidenceClass": "NO_GPU_IN_ENVIRONMENT",
+  "independentValidation": false,
+  "hashingShowsIntegrityOnly": true,
+  "status": "NOT_AVAILABLE",
+  "arms": {
+    "BASELINE": "NOT_AVAILABLE",
+    "SHIYAN_COLD_START": "NOT_AVAILABLE",
+    "SHIYAN_MATERIAL_Z_MEMORY": "NOT_AVAILABLE"
+  },
+  "cpuLearnedMemoryOnGpu": "NOT_RUN_CROSS_DEVICE_TRANSFER_WOULD_BE_LABELLED_SEPARATELY",
+  "gpuLearnedMemory": "NOT_AVAILABLE",
+  "host": {
+    "hostname": "cursor",
+    "platform": "linux",
+    "release": "6.12.120+",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 4,
+    "totalMemBytes": 16780632064,
+    "node": "v22.24.0",
+    "openblas": "OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY SapphireRapids MAX_THREADS=64",
+    "openblasThreads": 1,
+    "gemmPrecision": "float64",
+    "dateIso": "2026-12-29T12:57:11.420Z"
+  },
+  "note": "No NVIDIA GPU was present. No GPU timing is reported.",
+  "receiptSha256": "0dee37463f8d1247072edfd28ce7b9cb358f25204296abbe9db95eff1a0b703f"
+}

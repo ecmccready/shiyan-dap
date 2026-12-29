@@ -369,5 +369,20 @@ jobs:
           echo "M490 merge-base $(git merge-base origin/main HEAD)"
           npx tsx scripts/check-m490-standalone-portable-evaluator.ts
 
+      - name: Verify M655 measured CPU execution protocol
+        run: npx tsx scripts/check-m655-measured-cpu-execution.ts
+
+      - name: Verify M656 unseen memory ablation
+        run: npx tsx scripts/check-m656-unseen-memory-ablation.ts
+
+      - name: Verify M657 NVIDIA GPU receipt importer
+        run: npx tsx scripts/check-m657-nvidia-gpu-receipt.ts
+
+      - name: Verify M658 measured advantage API and Studio
+        run: npx tsx scripts/check-m658-measured-advantage-api-ui.ts
+
+      - name: Verify M659 measured advantage convergence
+        run: npx tsx scripts/check-m659-measured-advantage-convergence.ts
+
       - name: Production build
         run: npm run build

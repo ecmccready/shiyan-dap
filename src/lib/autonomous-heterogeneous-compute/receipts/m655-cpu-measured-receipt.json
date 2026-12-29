@@ -1,0 +1,2871 @@
+{
+  "receiptKind": "MEASURED_CPU_HARDWARE",
+  "evidenceClass": "OWNER_OR_AGENT_HOST_MEASUREMENT",
+  "independentValidation": false,
+  "hashingShowsIntegrityOnly": true,
+  "milestone": "M655",
+  "substrate": "CPU_LIVE",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "billingWritesEnabled": false,
+  "autoBillingAllowed": false,
+  "autoMergeAllowed": false,
+  "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+  "costTermDefinitions": {
+    "compute": {
+      "physical": "CLOCK_PROCESS_CPUTIME_ID of the trial process tree as observed by the child",
+      "unit": "milliseconds"
+    },
+    "memory": {
+      "physical": "peak RSS from getrusage(RUSAGE_SELF).ru_maxrss",
+      "unit": "kibibytes"
+    },
+    "network": {
+      "physical": "bytes and CLOCK_MONOTONIC time of 127.0.0.1 loopback send/recv",
+      "unit": "bytes and milliseconds",
+      "label": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK"
+    },
+    "coordination": {
+      "physical": "CLOCK_MONOTONIC wait in accept, recv completion, and waitpid",
+      "unit": "milliseconds"
+    },
+    "overhead": {
+      "physical": "residual trial wall time after network and coordination waits, plus parent spawn wall",
+      "unit": "milliseconds"
+    },
+    "doubleCounting": "Compute is CPU time. Network and coordination are wait wall times. Overhead is residual wall. Memory is peak RSS. No interval is added twice.",
+    "unavailableRule": "If a term cannot be measured, status=UNAVAILABLE and value=null. Never zero, never an estimate."
+  },
+  "host": {
+    "hostname": "cursor",
+    "platform": "linux",
+    "release": "6.12.120+",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 4,
+    "totalMemBytes": 16780632064,
+    "node": "v22.24.0",
+    "openblas": "OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY SapphireRapids MAX_THREADS=64",
+    "openblasThreads": 1,
+    "gemmPrecision": "float64",
+    "dateIso": "2026-12-29T12:57:11.420Z"
+  },
+  "policy": {
+    "policyId": "M655_MEASURED_SELECTION_POLICY",
+    "searchBudgetK": 3,
+    "catalog": {
+      "gemm": [
+        "blocked_t16",
+        "blocked_t32",
+        "blocked_t48",
+        "packed_panels",
+        "openblas_dgemm",
+        "parallel_rows_2"
+      ],
+      "repeat-gemm": [
+        "blocked_t16",
+        "blocked_t32",
+        "blocked_t48",
+        "packed_panels",
+        "openblas_dgemm",
+        "parallel_rows_2"
+      ],
+      "loopback-reduce": [
+        "single_process_sum",
+        "loopback_2",
+        "loopback_4",
+        "loopback_2_batched"
+      ],
+      "stream-scan": [
+        "sequential_scan",
+        "unrolled_scan",
+        "blocked_scan_256",
+        "blocked_scan_1024"
+      ]
+    },
+    "baselineCandidates": {
+      "gemm": [
+        "openblas_dgemm"
+      ],
+      "repeat-gemm": [
+        "openblas_dgemm"
+      ],
+      "loopback-reduce": [
+        "single_process_sum"
+      ],
+      "stream-scan": [
+        "sequential_scan"
+      ]
+    },
+    "warmupTrials": 2,
+    "measuredTrials": 9,
+    "noiseFloorRelative": 0.03,
+    "heldOutSeedKnownToPolicy": false,
+    "ranking": "median composite cost after independent oracle match"
+  },
+  "policySha256": "29dd71482d40ae332fabe80d80a22da152f6c020975a8bea5404349d791d586e",
+  "frozenBaselines": {
+    "gemm": "openblas_dgemm",
+    "repeat-gemm": "openblas_dgemm",
+    "loopback-reduce": "single_process_sum",
+    "stream-scan": "sequential_scan"
+  },
+  "frozenBundleSha256": "f9091c692f25d02c94f308a1ce405f00b8af4358508e6eb8fd9477d3abbf7a70",
+  "freezeOrder": [
+    {
+      "step": 1,
+      "event": "POLICY_HASHED",
+      "atIso": "2026-12-29T12:54:36.626Z",
+      "detail": "29dd71482d40ae332fabe80d80a22da152f6c020975a8bea5404349d791d586e"
+    },
+    {
+      "step": 2,
+      "event": "MEMORY_HASHED",
+      "atIso": "2026-12-29T12:54:36.626Z",
+      "detail": "921376483aa1a8a2ba6e3fbc676193521ac3c82ef01776567846b99111e9e93b"
+    },
+    {
+      "step": 3,
+      "event": "FREEZE_BUNDLE_HASHED",
+      "atIso": "2026-12-29T12:54:36.626Z",
+      "detail": "f9091c692f25d02c94f308a1ce405f00b8af4358508e6eb8fd9477d3abbf7a70"
+    },
+    {
+      "step": 4,
+      "event": "HELD_OUT_SEED_DRAWN",
+      "atIso": "2026-12-29T12:54:36.626Z",
+      "detail": "528677024"
+    },
+    {
+      "step": 5,
+      "event": "HELD_OUT_WORKLOADS_GENERATED",
+      "atIso": "2026-12-29T12:54:36.626Z",
+      "detail": "heldout-gemm-n375-seed528677024,heldout-repeat-gemm-n144-r5-seed528677024,heldout-loopback-n1677024-seed528677024,heldout-scan-n3477024-seed528677024"
+    }
+  ],
+  "heldOutSeedAfterFreeze": 528677024,
+  "heldOutSeedSource": "crypto.randomInt after policy and memory freeze",
+  "tuning": [
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "openblas_dgemm",
+      "stats": {
+        "n": 9,
+        "median": 36.867624,
+        "ciLow": 36.355776,
+        "ciHigh": 46.163516,
+        "mad": 0.529082
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "blocked_t16",
+      "stats": {
+        "n": 9,
+        "median": 95.64288,
+        "ciLow": 93.094383,
+        "ciHigh": 134.83867,
+        "mad": 5.138143
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "blocked_t32",
+      "stats": {
+        "n": 9,
+        "median": 85.220685,
+        "ciLow": 80.018585,
+        "ciHigh": 114.072121,
+        "mad": 9.034918
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "blocked_t48",
+      "stats": {
+        "n": 9,
+        "median": 83.618779,
+        "ciLow": 71.356664,
+        "ciHigh": 85.03933,
+        "mad": 3.0412
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "packed_panels",
+      "stats": {
+        "n": 9,
+        "median": 118.786821,
+        "ciLow": 117.573247,
+        "ciHigh": 130.825626,
+        "mad": 0.638924
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-gemm-n320-seed11",
+      "family": "gemm",
+      "strategyId": "parallel_rows_2",
+      "stats": {
+        "n": 9,
+        "median": 59.356369,
+        "ciLow": 54.953186,
+        "ciHigh": 61.349738,
+        "mad": 3.104737
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "openblas_dgemm",
+      "stats": {
+        "n": 9,
+        "median": 27.937284,
+        "ciLow": 27.432083,
+        "ciHigh": 31.54162,
+        "mad": 0.394393
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "blocked_t16",
+      "stats": {
+        "n": 9,
+        "median": 51.162474,
+        "ciLow": 50.266962,
+        "ciHigh": 51.579399,
+        "mad": 0.895512
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "blocked_t32",
+      "stats": {
+        "n": 9,
+        "median": 48.718463,
+        "ciLow": 47.155966,
+        "ciHigh": 50.619057,
+        "mad": 1.562497
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "blocked_t48",
+      "stats": {
+        "n": 9,
+        "median": 47.015636,
+        "ciLow": 46.387889,
+        "ciHigh": 47.458166,
+        "mad": 0.44253
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "packed_panels",
+      "stats": {
+        "n": 9,
+        "median": 52.652674,
+        "ciLow": 52.190108,
+        "ciHigh": 54.212012,
+        "mad": 0.497041
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-repeat-gemm-n128-r6-seed11",
+      "family": "repeat-gemm",
+      "strategyId": "parallel_rows_2",
+      "stats": {
+        "n": 9,
+        "median": 32.779248,
+        "ciLow": 32.081912,
+        "ciHigh": 34.087061,
+        "mad": 0.475026
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-loopback-n1500000-seed11",
+      "family": "loopback-reduce",
+      "strategyId": "single_process_sum",
+      "stats": {
+        "n": 9,
+        "median": 42.040588,
+        "ciLow": 41.353216,
+        "ciHigh": 43.805696,
+        "mad": 1.546305
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-loopback-n1500000-seed11",
+      "family": "loopback-reduce",
+      "strategyId": "loopback_2",
+      "stats": {
+        "n": 9,
+        "median": 48.609473,
+        "ciLow": 47.82019,
+        "ciHigh": 50.417585,
+        "mad": 0.789283
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-loopback-n1500000-seed11",
+      "family": "loopback-reduce",
+      "strategyId": "loopback_4",
+      "stats": {
+        "n": 9,
+        "median": 49.471726,
+        "ciLow": 47.897181,
+        "ciHigh": 51.084935,
+        "mad": 1.496832
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-loopback-n1500000-seed11",
+      "family": "loopback-reduce",
+      "strategyId": "loopback_2_batched",
+      "stats": {
+        "n": 9,
+        "median": 52.043433,
+        "ciLow": 49.508015,
+        "ciHigh": 53.406843,
+        "mad": 1.740122
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-scan-n3000000-seed11",
+      "family": "stream-scan",
+      "strategyId": "sequential_scan",
+      "stats": {
+        "n": 9,
+        "median": 119.895336,
+        "ciLow": 114.682984,
+        "ciHigh": 121.598505,
+        "mad": 1.703169
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-scan-n3000000-seed11",
+      "family": "stream-scan",
+      "strategyId": "unrolled_scan",
+      "stats": {
+        "n": 9,
+        "median": 117.541891,
+        "ciLow": 114.331598,
+        "ciHigh": 120.846089,
+        "mad": 3.210293
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-scan-n3000000-seed11",
+      "family": "stream-scan",
+      "strategyId": "blocked_scan_256",
+      "stats": {
+        "n": 9,
+        "median": 119.910229,
+        "ciLow": 118.166096,
+        "ciHigh": 128.332833,
+        "mad": 3.058971
+      },
+      "oracleMatched": true
+    },
+    {
+      "workloadId": "tune-scan-n3000000-seed11",
+      "family": "stream-scan",
+      "strategyId": "blocked_scan_1024",
+      "stats": {
+        "n": 9,
+        "median": 121.945413,
+        "ciLow": 119.216105,
+        "ciHigh": 136.091257,
+        "mad": 4.896386
+      },
+      "oracleMatched": true
+    }
+  ],
+  "heldOut": [
+    {
+      "workloadId": "heldout-gemm-n375-seed528677024",
+      "family": "gemm",
+      "n": 375,
+      "seed": 528677024,
+      "repeats": 1,
+      "inputSha256": "24adac490b9c8f1d3fd1e925c1ae565f9fb395205f716f0d9ac934c59fa828c3",
+      "disjointFromTuning": true,
+      "usefulComputation": 105468750,
+      "arms": {
+        "BASELINE": {
+          "strategyId": "openblas_dgemm",
+          "description": "OpenBLAS dgemm, double precision, one thread (openblas_set_num_threads(1)). This is the best available optimized CPU BLAS on the measurement host. Reference Netlib libblas is not treated as the best available baseline.",
+          "stats": {
+            "n": 9,
+            "median": 43.170187,
+            "ciLow": 42.422556,
+            "ciHigh": 48.164423,
+            "mad": 1.387951
+          },
+          "executionCostMs": 43.170187,
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 17.256638,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 13.95466,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 48.164423
+          },
+          "oracleMatched": true
+        },
+        "SHIYAN_COLD_START": {
+          "explore": [
+            "blocked_t16",
+            "blocked_t32",
+            "blocked_t48"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0,
+          "lookupRecordsRead": 0,
+          "memoryBuildShareMs": 0,
+          "constructionCostMs": 370.623001,
+          "selectedStrategyId": "openblas_dgemm",
+          "selectedStats": {
+            "n": 9,
+            "median": 41.880578,
+            "ciLow": 41.007362,
+            "ciHigh": 42.469242,
+            "mad": 0.036795
+          },
+          "executionCostMs": 41.880578,
+          "totalN1Ms": 412.503579,
+          "totalN10Ms": 789.428781,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 41.680224,
+            "ciLow": 41.48035,
+            "ciHigh": 45.303896,
+            "mad": 0.364605
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 41.880578,
+            "ciLow": 41.007362,
+            "ciHigh": 42.469242,
+            "mad": 0.036795
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.004807,
+          "explored": [
+            {
+              "strategyId": "blocked_t16",
+              "stats": {
+                "n": 9,
+                "median": 132.166128,
+                "ciLow": 129.385089,
+                "ciHigh": 187.913152,
+                "mad": 6.074581
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 128.184569,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 42.976456,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 188.11415
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "blocked_t16",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14321,
+                "computeCpuMs": 101.271021,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 28.080415,
+                "wallMs": 27.107026,
+                "parentSpawnOverheadMs": 6.938535999999996,
+                "outputSha256": "c233b474eeac37172464de7dda51ba1a8c47df28dbe42283d5d02ad0e59a63e9",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.7053025658242404e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t32",
+              "stats": {
+                "n": 9,
+                "median": 126.175018,
+                "ciLow": 117.576893,
+                "ciHigh": 131.900084,
+                "mad": 5.725066
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 77.683409,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 28.090456,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 122.72699
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "blocked_t32",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14409,
+                "computeCpuMs": 96.583821,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 26.822164,
+                "wallMs": 26.055017,
+                "parentSpawnOverheadMs": 8.110872,
+                "outputSha256": "c233b474eeac37172464de7dda51ba1a8c47df28dbe42283d5d02ad0e59a63e9",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.7053025658242404e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t48",
+              "stats": {
+                "n": 9,
+                "median": 112.281855,
+                "ciLow": 109.946096,
+                "ciHigh": 117.649893,
+                "mad": 1.699705
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 78.625194,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 28.140363,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 123.718682
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "blocked_t48",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14497,
+                "computeCpuMs": 69.972563,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 19.642262,
+                "wallMs": 18.921096,
+                "parentSpawnOverheadMs": 7.413610000000002,
+                "outputSha256": "c233b474eeac37172464de7dda51ba1a8c47df28dbe42283d5d02ad0e59a63e9",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.7053025658242404e-13
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 13.484251,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 11.406407,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 41.843783
+          }
+        },
+        "SHIYAN_MATERIAL_Z_MEMORY": {
+          "explore": [
+            "openblas_dgemm",
+            "parallel_rows_2",
+            "blocked_t48"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0.486772,
+          "lookupRecordsRead": 20,
+          "memoryBuildShareMs": 14412,
+          "constructionCostMs": 14645.969319,
+          "selectedStrategyId": "openblas_dgemm",
+          "selectedStats": {
+            "n": 9,
+            "median": 43.280013,
+            "ciLow": 42.392719,
+            "ciHigh": 46.853453,
+            "mad": 0.887294
+          },
+          "executionCostMs": 43.280013,
+          "totalN1Ms": 14689.249332,
+          "totalN10Ms": 15078.769449,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 42.48054,
+            "ciLow": 41.911673,
+            "ciHigh": 43.307596,
+            "mad": 0.48352
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 43.280013,
+            "ciLow": 42.392719,
+            "ciHigh": 46.853453,
+            "mad": 0.887294
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.01882,
+          "explored": [
+            {
+              "strategyId": "openblas_dgemm",
+              "stats": {
+                "n": 9,
+                "median": 43.196027,
+                "ciLow": 42.984146,
+                "ciHigh": 44.99132,
+                "mad": 1.208708
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 14.87366,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 14.38196,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 46.208745
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "openblas_dgemm",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14761,
+                "computeCpuMs": 12.916801,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 6.42244,
+                "wallMs": 4.412987,
+                "parentSpawnOverheadMs": 6.9036610000000005,
+                "outputSha256": "0f1dc818b3117c6e73e419a063812f89f453693c396e78bde12c634f72ac0024",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.8474111129762605e-13
+              }
+            },
+            {
+              "strategyId": "parallel_rows_2",
+              "stats": {
+                "n": 9,
+                "median": 73.872211,
+                "ciLow": 72.286984,
+                "ciHigh": 78.933611,
+                "mad": 1.585227
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 3.377372,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 15.223655,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 14.455972,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 23.562969,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 73.573093
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "parallel_rows_2",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14853,
+                "computeCpuMs": 4.634846,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 4500032,
+                "networkLoopbackTransferMs": 16.331208,
+                "coordinationWaitMs": 15.392235,
+                "overheadMs": 18.964297,
+                "wallMs": 18.192014,
+                "parentSpawnOverheadMs": 6.657899999999998,
+                "outputSha256": "c233b474eeac37172464de7dda51ba1a8c47df28dbe42283d5d02ad0e59a63e9",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.7053025658242404e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t48",
+              "stats": {
+                "n": 9,
+                "median": 116.414309,
+                "ciLow": 109.392577,
+                "ciHigh": 118.297269,
+                "mad": 1.88296
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 73.090679,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 28.253465,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 118.297269
+              },
+              "sampleTrial": {
+                "workload": "gemm",
+                "strategyId": "blocked_t48",
+                "n": 375,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 14959,
+                "computeCpuMs": 105.85388,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 30.840279,
+                "wallMs": 28.755389,
+                "parentSpawnOverheadMs": 8.828592999999998,
+                "outputSha256": "c233b474eeac37172464de7dda51ba1a8c47df28dbe42283d5d02ad0e59a63e9",
+                "oracleSha256": "4f756a92b2ed49b87dde79ed026758dbf210207e19ec999c73f469dd48afd607",
+                "oracleMatched": true,
+                "maxAbsErr": 1.7053025658242404e-13
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 13.731382,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 10.541997,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 41.226504
+          }
+        }
+      },
+      "memoryVsColdExecution": "MEMORY_HIGHER_EXECUTION_COST",
+      "memoryVsColdTotalN1": "MEMORY_HIGHER_TOTAL_N1"
+    },
+    {
+      "workloadId": "heldout-repeat-gemm-n144-r5-seed528677024",
+      "family": "repeat-gemm",
+      "n": 144,
+      "seed": 528677024,
+      "repeats": 5,
+      "inputSha256": "aedd4ba4e38d37b4481f43b99768a232373b50feea049f4af6a27af68026151a",
+      "disjointFromTuning": true,
+      "usefulComputation": 29859840,
+      "arms": {
+        "BASELINE": {
+          "strategyId": "openblas_dgemm",
+          "description": "OpenBLAS dgemm, double precision, one thread (openblas_set_num_threads(1)). This is the best available optimized CPU BLAS on the measurement host. Reference Netlib libblas is not treated as the best available baseline.",
+          "stats": {
+            "n": 9,
+            "median": 28.973924,
+            "ciLow": 27.993302,
+            "ciHigh": 31.197987,
+            "mad": 1.006957
+          },
+          "executionCostMs": 28.973924,
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 4.632548,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 6.407629,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 27.993302
+          },
+          "oracleMatched": true
+        },
+        "SHIYAN_COLD_START": {
+          "explore": [
+            "blocked_t16",
+            "blocked_t32",
+            "blocked_t48"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0,
+          "lookupRecordsRead": 0,
+          "memoryBuildShareMs": 0,
+          "constructionCostMs": 178.574118,
+          "selectedStrategyId": "openblas_dgemm",
+          "selectedStats": {
+            "n": 9,
+            "median": 28.274403,
+            "ciLow": 27.932072,
+            "ciHigh": 31.415636,
+            "mad": 0.484032
+          },
+          "executionCostMs": 28.274403,
+          "totalN1Ms": 206.848521,
+          "totalN10Ms": 461.318148,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 27.972075,
+            "ciLow": 27.731347,
+            "ciHigh": 28.874725,
+            "mad": 0.25098
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 28.274403,
+            "ciLow": 27.932072,
+            "ciHigh": 31.415636,
+            "mad": 0.484032
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.010808,
+          "explored": [
+            {
+              "strategyId": "blocked_t16",
+              "stats": {
+                "n": 9,
+                "median": 58.942108,
+                "ciLow": 55.292138,
+                "ciHigh": 67.435643,
+                "mad": 3.64997
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 34.039621,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 16.442897,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 67.435643
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "blocked_t16",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 15311,
+                "computeCpuMs": 24.956403,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 6.668234,
+                "wallMs": 6.489954,
+                "parentSpawnOverheadMs": 5.1682999999999995,
+                "outputSha256": "af1b2b4d5665c1ca4eac2aac4f98d4698955cefb4d0c9ed574ac3dbb98b0f1c6",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1368683772161603e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t32",
+              "stats": {
+                "n": 9,
+                "median": 59.536862,
+                "ciLow": 54.407747,
+                "ciHigh": 60.995656,
+                "mad": 3.89078
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 29.535513,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 14.345369,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 60.834007
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "blocked_t32",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 15399,
+                "computeCpuMs": 38.029571,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 10.222246,
+                "wallMs": 9.87151,
+                "parentSpawnOverheadMs": 7.738630000000001,
+                "outputSha256": "af1b2b4d5665c1ca4eac2aac4f98d4698955cefb4d0c9ed574ac3dbb98b0f1c6",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1368683772161603e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t48",
+              "stats": {
+                "n": 9,
+                "median": 60.095148,
+                "ciLow": 50.489769,
+                "ciHigh": 62.653064,
+                "mad": 2.557916
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 23.725471,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 14.755203,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 55.433799
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "blocked_t48",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 15487,
+                "computeCpuMs": 26.007114,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 7.152452,
+                "wallMs": 6.823177,
+                "parentSpawnOverheadMs": 7.719843,
+                "outputSha256": "af1b2b4d5665c1ca4eac2aac4f98d4698955cefb4d0c9ed574ac3dbb98b0f1c6",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1368683772161603e-13
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 6.052538,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 9.117374,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 32.123037
+          }
+        },
+        "SHIYAN_MATERIAL_Z_MEMORY": {
+          "explore": [
+            "openblas_dgemm",
+            "parallel_rows_2",
+            "blocked_t48"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0.356698,
+          "lookupRecordsRead": 20,
+          "memoryBuildShareMs": 14412,
+          "constructionCostMs": 14525.498383,
+          "selectedStrategyId": "openblas_dgemm",
+          "selectedStats": {
+            "n": 9,
+            "median": 31.383279,
+            "ciLow": 28.397539,
+            "ciHigh": 31.916298,
+            "mad": 1.611255
+          },
+          "executionCostMs": 31.383279,
+          "totalN1Ms": 14556.881662,
+          "totalN10Ms": 14839.331173,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 30.70274,
+            "ciLow": 29.330145,
+            "ciHigh": 33.037483,
+            "mad": 1.372595
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 31.383279,
+            "ciLow": 28.397539,
+            "ciHigh": 31.916298,
+            "mad": 1.611255
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.022165,
+          "explored": [
+            {
+              "strategyId": "openblas_dgemm",
+              "stats": {
+                "n": 9,
+                "median": 28.002478,
+                "ciLow": 27.763014,
+                "ciHigh": 28.603506,
+                "mad": 0.28565
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 4.79174,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 6.912916,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 28.657781
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "openblas_dgemm",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 15752,
+                "computeCpuMs": 6.265939,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 2.420707,
+                "wallMs": 1.849344,
+                "parentSpawnOverheadMs": 6.648871999999999,
+                "outputSha256": "b32e8085cdbad25afa3f1b8a55414b3dba28ce706da80d0bd51462985082557f",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.4210854715202004e-13
+              }
+            },
+            {
+              "strategyId": "parallel_rows_2",
+              "stats": {
+                "n": 9,
+                "median": 31.949895,
+                "ciLow": 30.59709,
+                "ciHigh": 32.768207,
+                "mad": 0.818312
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 3.849695,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 1.158829,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 1.16358,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 7.471861,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 30.59709
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "parallel_rows_2",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 15860,
+                "computeCpuMs": 4.99357,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 663584,
+                "networkLoopbackTransferMs": 2.528226,
+                "coordinationWaitMs": 1.393096,
+                "overheadMs": 2.319995,
+                "wallMs": 11.234887,
+                "parentSpawnOverheadMs": 6.308166,
+                "outputSha256": "af1b2b4d5665c1ca4eac2aac4f98d4698955cefb4d0c9ed574ac3dbb98b0f1c6",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1368683772161603e-13
+              }
+            },
+            {
+              "strategyId": "blocked_t48",
+              "stats": {
+                "n": 9,
+                "median": 53.189312,
+                "ciLow": 50.75569,
+                "ciHigh": 64.346777,
+                "mad": 2.938877
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 32.210565,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17360,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 16.495132,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 65.658822
+              },
+              "sampleTrial": {
+                "workload": "repeat-gemm",
+                "strategyId": "blocked_t48",
+                "n": 144,
+                "seed": 528677024,
+                "repeats": 5,
+                "pid": 16038,
+                "computeCpuMs": 38.795967,
+                "memoryPeakRssKb": 17360,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 10.633515,
+                "wallMs": 10.035318,
+                "parentSpawnOverheadMs": 5.886244,
+                "outputSha256": "af1b2b4d5665c1ca4eac2aac4f98d4698955cefb4d0c9ed574ac3dbb98b0f1c6",
+                "oracleSha256": "3266fc298dd8f3e091a7290c69ba4e72107283e6c0089e892b82094c4430f1f6",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1368683772161603e-13
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 4.389415,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17360,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 7.054999,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 28.397539
+          }
+        }
+      },
+      "memoryVsColdExecution": "MEMORY_HIGHER_EXECUTION_COST",
+      "memoryVsColdTotalN1": "MEMORY_HIGHER_TOTAL_N1"
+    },
+    {
+      "workloadId": "heldout-loopback-n1677024-seed528677024",
+      "family": "loopback-reduce",
+      "n": 1677024,
+      "seed": 528677024,
+      "repeats": 1,
+      "inputSha256": "37d61b8e4c3d870eb989b57242cf0f50f07ba975b3789b03a7302c95a14c116f",
+      "disjointFromTuning": true,
+      "usefulComputation": 1677024,
+      "arms": {
+        "BASELINE": {
+          "strategyId": "single_process_sum",
+          "description": "Single-process sequential reduction. Strong baseline for an in-memory sum.",
+          "stats": {
+            "n": 9,
+            "median": 45.545435,
+            "ciLow": 44.398005,
+            "ciHigh": 45.68409,
+            "mad": 1.14743
+          },
+          "executionCostMs": 45.545435,
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 10.662439,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17496,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 23.525885,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 51.274262
+          },
+          "oracleMatched": true
+        },
+        "SHIYAN_COLD_START": {
+          "explore": [
+            "single_process_sum",
+            "loopback_2",
+            "loopback_4"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0,
+          "lookupRecordsRead": 0,
+          "memoryBuildShareMs": 0,
+          "constructionCostMs": 150.649334,
+          "selectedStrategyId": "single_process_sum",
+          "selectedStats": {
+            "n": 9,
+            "median": 48.52101,
+            "ciLow": 47.285982,
+            "ciHigh": 54.123397,
+            "mad": 4.183067
+          },
+          "executionCostMs": 48.52101,
+          "totalN1Ms": 199.170344,
+          "totalN10Ms": 635.859434,
+          "breakEvenNStar": 59,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 51.110834,
+            "ciLow": 44.915972,
+            "ciHigh": 54.443194,
+            "mad": 3.33236
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 48.52101,
+            "ciLow": 47.285982,
+            "ciHigh": 54.123397,
+            "mad": 4.183067
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": 0.050671,
+          "explored": [
+            {
+              "strategyId": "single_process_sum",
+              "stats": {
+                "n": 9,
+                "median": 43.309548,
+                "ciLow": 43.112024,
+                "ciHigh": 44.706325,
+                "mad": 0.459334
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 7.032457,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17528,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 17.798555,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 41.9482
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "single_process_sum",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 16390,
+                "computeCpuMs": 7.522357,
+                "memoryPeakRssKb": 17496,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 12.499072,
+                "wallMs": 12.499072,
+                "parentSpawnOverheadMs": 6.004657,
+                "outputSha256": "aea7c7b5ac4849a4b11515306623e7769e033b0aff4cadf927fb77756ec6a4a3",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1641532182693481e-10
+              }
+            },
+            {
+              "strategyId": "loopback_2",
+              "stats": {
+                "n": 9,
+                "median": 53.623998,
+                "ciLow": 52.978573,
+                "ciHigh": 59.508968,
+                "mad": 0.712912
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 6.465945,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17800,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 11.817621,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 3.416637,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 18.457127,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 57.540143
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "loopback_2",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 16482,
+                "computeCpuMs": 5.477568,
+                "memoryPeakRssKb": 17640,
+                "networkLoopbackBytes": 13416224,
+                "networkLoopbackTransferMs": 11.586718,
+                "coordinationWaitMs": 4.799151,
+                "overheadMs": 8.106057,
+                "wallMs": 24.491926,
+                "parentSpawnOverheadMs": 6.427941000000001,
+                "outputSha256": "aea7c7b5ac4849a4b11515306623e7769e033b0aff4cadf927fb77756ec6a4a3",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1641532182693481e-10
+              }
+            },
+            {
+              "strategyId": "loopback_4",
+              "stats": {
+                "n": 9,
+                "median": 53.715788,
+                "ciLow": 52.040747,
+                "ciHigh": 54.925884,
+                "mad": 1.210096
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 5.963056,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17800,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 10.609574,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 6.941809,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 13.43787,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 54.335122
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "loopback_4",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 16596,
+                "computeCpuMs": 6.564003,
+                "memoryPeakRssKb": 17796,
+                "networkLoopbackBytes": 13416256,
+                "networkLoopbackTransferMs": 11.057275,
+                "coordinationWaitMs": 7.130759,
+                "overheadMs": 7.296628,
+                "wallMs": 25.484662,
+                "parentSpawnOverheadMs": 8.188673000000001,
+                "outputSha256": "ea90c5ffa91cd3dd09a89f39e3afa644ef2a0b1200a6b1ea90aaae495f7c7bad",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 2.3283064365386963e-10
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 7.853929,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17528,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 18.94443,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 43.915547
+          }
+        },
+        "SHIYAN_MATERIAL_Z_MEMORY": {
+          "explore": [
+            "single_process_sum",
+            "loopback_2",
+            "loopback_4"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0.695461,
+          "lookupRecordsRead": 20,
+          "memoryBuildShareMs": 14412,
+          "constructionCostMs": 14567.288541,
+          "selectedStrategyId": "single_process_sum",
+          "selectedStats": {
+            "n": 9,
+            "median": 44.014188,
+            "ciLow": 43.495325,
+            "ciHigh": 44.532856,
+            "mad": 0.518668
+          },
+          "executionCostMs": 44.014188,
+          "totalN1Ms": 14611.302729,
+          "totalN10Ms": 15007.430421,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 43.887396,
+            "ciLow": 42.850822,
+            "ciHigh": 44.339684,
+            "mad": 0.719435
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 44.014188,
+            "ciLow": 43.495325,
+            "ciHigh": 44.532856,
+            "mad": 0.518668
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.002889,
+          "explored": [
+            {
+              "strategyId": "single_process_sum",
+              "stats": {
+                "n": 9,
+                "median": 46.660694,
+                "ciLow": 45.065702,
+                "ciHigh": 48.393526,
+                "mad": 1.594992
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 9.601314,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17528,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 21.675024,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 48.393526
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "single_process_sum",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 16896,
+                "computeCpuMs": 9.193975,
+                "memoryPeakRssKb": 17528,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 13.853956,
+                "wallMs": 13.853956,
+                "parentSpawnOverheadMs": 6.495574999999999,
+                "outputSha256": "aea7c7b5ac4849a4b11515306623e7769e033b0aff4cadf927fb77756ec6a4a3",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1641532182693481e-10
+              }
+            },
+            {
+              "strategyId": "loopback_2",
+              "stats": {
+                "n": 9,
+                "median": 54.026192,
+                "ciLow": 52.68833,
+                "ciHigh": 56.80335,
+                "mad": 0.961956
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 5.083973,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17640,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 11.161968,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 5.487968,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 13.678547,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 52.639019
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "loopback_2",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 16988,
+                "computeCpuMs": 5.854757,
+                "memoryPeakRssKb": 17680,
+                "networkLoopbackBytes": 13416224,
+                "networkLoopbackTransferMs": 11.026501,
+                "coordinationWaitMs": 4.391372,
+                "overheadMs": 8.969295,
+                "wallMs": 24.387168,
+                "parentSpawnOverheadMs": 6.518642,
+                "outputSha256": "aea7c7b5ac4849a4b11515306623e7769e033b0aff4cadf927fb77756ec6a4a3",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 1.1641532182693481e-10
+              }
+            },
+            {
+              "strategyId": "loopback_4",
+              "stats": {
+                "n": 9,
+                "median": 53.906194,
+                "ciLow": 52.534383,
+                "ciHigh": 58.978893,
+                "mad": 1.371811
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 5.669314,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 17740,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 10.748252,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 7.386048,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 13.00984,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 54.137673
+              },
+              "sampleTrial": {
+                "workload": "loopback-reduce",
+                "strategyId": "loopback_4",
+                "n": 1677024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 17102,
+                "computeCpuMs": 7.726833,
+                "memoryPeakRssKb": 17800,
+                "networkLoopbackBytes": 13416256,
+                "networkLoopbackTransferMs": 10.818576,
+                "coordinationWaitMs": 6.53572,
+                "overheadMs": 9.090629,
+                "wallMs": 26.444925,
+                "parentSpawnOverheadMs": 7.424322,
+                "outputSha256": "ea90c5ffa91cd3dd09a89f39e3afa644ef2a0b1200a6b1ea90aaae495f7c7bad",
+                "oracleSha256": "cf3d02febdd141ecf125ea83d3ab2ba6b2abb222244edf4a40eae6f6612e066e",
+                "oracleMatched": true,
+                "maxAbsErr": 2.3283064365386963e-10
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 8.049471,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 17504,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 19.389635,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 44.532856
+          }
+        }
+      },
+      "memoryVsColdExecution": "MEMORY_LOWER_EXECUTION_COST",
+      "memoryVsColdTotalN1": "MEMORY_HIGHER_TOTAL_N1"
+    },
+    {
+      "workloadId": "heldout-scan-n3477024-seed528677024",
+      "family": "stream-scan",
+      "n": 3477024,
+      "seed": 528677024,
+      "repeats": 1,
+      "inputSha256": "74c7c8d38b62220e1d5ddfa2c7f3ca75b171f60c2dfe6cdb0f0835e5da3eac10",
+      "disjointFromTuning": true,
+      "usefulComputation": 3477024,
+      "arms": {
+        "BASELINE": {
+          "strategyId": "sequential_scan",
+          "description": "Single-process sequential prefix scan.",
+          "stats": {
+            "n": 9,
+            "median": 135.9843,
+            "ciLow": 134.170439,
+            "ciHigh": 140.440588,
+            "mad": 2.664387
+          },
+          "executionCostMs": 135.9843,
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 71.715832,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 58744,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 27.01803,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 156.10105
+          },
+          "oracleMatched": true
+        },
+        "SHIYAN_COLD_START": {
+          "explore": [
+            "sequential_scan",
+            "unrolled_scan",
+            "blocked_scan_256"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0,
+          "lookupRecordsRead": 0,
+          "memoryBuildShareMs": 0,
+          "constructionCostMs": 428.638774,
+          "selectedStrategyId": "sequential_scan",
+          "selectedStats": {
+            "n": 9,
+            "median": 138.640935,
+            "ciLow": 137.601478,
+            "ciHigh": 150.03484,
+            "mad": 2.935875
+          },
+          "executionCostMs": 138.640935,
+          "totalN1Ms": 567.279709,
+          "totalN10Ms": 1815.048124,
+          "breakEvenNStar": 417,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 139.669418,
+            "ciLow": 137.938343,
+            "ciHigh": 153.903223,
+            "mad": 1.731075
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 138.640935,
+            "ciLow": 137.601478,
+            "ciHigh": 150.03484,
+            "mad": 2.935875
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": 0.007364,
+          "explored": [
+            {
+              "strategyId": "sequential_scan",
+              "stats": {
+                "n": 9,
+                "median": 155.261691,
+                "ciLow": 138.247953,
+                "ciHigh": 165.664258,
+                "mad": 10.402567
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 61.134715,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58708,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 32.349426,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 150.816172
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "sequential_scan",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 17490,
+                "computeCpuMs": 65.588169,
+                "memoryPeakRssKb": 58712,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 40.228373,
+                "parentSpawnOverheadMs": 42.740151000000004,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            },
+            {
+              "strategyId": "unrolled_scan",
+              "stats": {
+                "n": 9,
+                "median": 136.736272,
+                "ciLow": 133.936434,
+                "ciHigh": 138.223631,
+                "mad": 1.487359
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 59.09192,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58744,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 24.454607,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 140.913715
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "unrolled_scan",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 17578,
+                "computeCpuMs": 58.243538,
+                "memoryPeakRssKb": 58744,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 36.062555,
+                "parentSpawnOverheadMs": 20.005353,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            },
+            {
+              "strategyId": "blocked_scan_256",
+              "stats": {
+                "n": 9,
+                "median": 136.640811,
+                "ciLow": 133.307999,
+                "ciHigh": 140.716188,
+                "mad": 3.009164
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 59.920544,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58684,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 22.420837,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 139.649975
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "blocked_scan_256",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 17667,
+                "computeCpuMs": 58.644802,
+                "memoryPeakRssKb": 58708,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 36.50328,
+                "parentSpawnOverheadMs": 20.663978,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 75.663111,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 58708,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 26.586779,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 159.581921
+          }
+        },
+        "SHIYAN_MATERIAL_Z_MEMORY": {
+          "explore": [
+            "unrolled_scan",
+            "sequential_scan",
+            "blocked_scan_256"
+          ],
+          "searchBudgetK": 3,
+          "lookupMs": 0.281558,
+          "lookupRecordsRead": 20,
+          "memoryBuildShareMs": 14412,
+          "constructionCostMs": 14919.127874,
+          "selectedStrategyId": "sequential_scan",
+          "selectedStats": {
+            "n": 9,
+            "median": 140.853079,
+            "ciLow": 134.975234,
+            "ciHigh": 142.462467,
+            "mad": 1.609388
+          },
+          "executionCostMs": 140.853079,
+          "totalN1Ms": 15059.980953,
+          "totalN10Ms": 16327.658664,
+          "breakEvenNStar": null,
+          "primaryVerdict": "NOT_PROMOTED",
+          "confirmationVerdict": "NOT_PROMOTED",
+          "confirmationBaselineStats": {
+            "n": 9,
+            "median": 138.629208,
+            "ciLow": 131.251956,
+            "ciHigh": 159.297931,
+            "mad": 4.670262
+          },
+          "confirmationCandidateStats": {
+            "n": 9,
+            "median": 140.853079,
+            "ciLow": 134.975234,
+            "ciHigh": 142.462467,
+            "mad": 1.609388
+          },
+          "verdict": "NOT_PROMOTED",
+          "verdictReason": "PRIMARY_AND_CONFIRMATION_AGREE",
+          "relativeImprovement": -0.016042,
+          "explored": [
+            {
+              "strategyId": "unrolled_scan",
+              "stats": {
+                "n": 9,
+                "median": 167.547924,
+                "ciLow": 156.451888,
+                "ciHigh": 170.321454,
+                "mad": 3.358415
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 56.303501,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58744,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 63.15272,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 176.823409
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "unrolled_scan",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 17931,
+                "computeCpuMs": 61.076334,
+                "memoryPeakRssKb": 58708,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 37.028778,
+                "parentSpawnOverheadMs": 49.327338,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            },
+            {
+              "strategyId": "sequential_scan",
+              "stats": {
+                "n": 9,
+                "median": 165.729008,
+                "ciLow": 163.037727,
+                "ciHigh": 171.63273,
+                "mad": 3.295
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 58.571678,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58744,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 47.098861,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 163.037727
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "sequential_scan",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 18019,
+                "computeCpuMs": 55.32633,
+                "memoryPeakRssKb": 58712,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 35.982883,
+                "parentSpawnOverheadMs": 47.496207999999996,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            },
+            {
+              "strategyId": "blocked_scan_256",
+              "stats": {
+                "n": 9,
+                "median": 173.569384,
+                "ciLow": 154.353613,
+                "ciHigh": 174.491563,
+                "mad": 9.485914
+              },
+              "oracleMatched": true,
+              "fiveTerm": {
+                "compute": {
+                  "status": "MEASURED",
+                  "value": 60.985776,
+                  "unit": "ms_cpu"
+                },
+                "memory": {
+                  "status": "MEASURED",
+                  "value": 58712,
+                  "unit": "KiB_peak_rss"
+                },
+                "network": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_loopback_transfer"
+                },
+                "coordination": {
+                  "status": "MEASURED",
+                  "value": 0,
+                  "unit": "ms_wait"
+                },
+                "overhead": {
+                  "status": "MEASURED",
+                  "value": 56.169849,
+                  "unit": "ms_residual_plus_spawn"
+                },
+                "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+                "compositeCostUnits": 174.491563
+              },
+              "sampleTrial": {
+                "workload": "stream-scan",
+                "strategyId": "blocked_scan_256",
+                "n": 3477024,
+                "seed": 528677024,
+                "repeats": 1,
+                "pid": 18107,
+                "computeCpuMs": 57.287086,
+                "memoryPeakRssKb": 58740,
+                "networkLoopbackBytes": 0,
+                "networkLoopbackTransferMs": 0,
+                "coordinationWaitMs": 0,
+                "overheadMs": 0,
+                "wallMs": 35.685574,
+                "parentSpawnOverheadMs": 49.433103,
+                "outputSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleSha256": "e40764b1cf879616dc1ed647527aa53a1fa47592b767962a80a6d7dbc92ead9e",
+                "oracleMatched": true,
+                "maxAbsErr": 0
+              }
+            }
+          ],
+          "fiveTerm": {
+            "compute": {
+              "status": "MEASURED",
+              "value": 57.677648,
+              "unit": "ms_cpu"
+            },
+            "memory": {
+              "status": "MEASURED",
+              "value": 58708,
+              "unit": "KiB_peak_rss"
+            },
+            "network": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_loopback_transfer"
+            },
+            "coordination": {
+              "status": "MEASURED",
+              "value": 0,
+              "unit": "ms_wait"
+            },
+            "overhead": {
+              "status": "MEASURED",
+              "value": 19.965555,
+              "unit": "ms_residual_plus_spawn"
+            },
+            "networkLabel": "LOOPBACK_IPC_NOT_CLUSTER_NETWORK",
+            "compositeCostUnits": 134.975234
+          }
+        }
+      },
+      "memoryVsColdExecution": "MEMORY_HIGHER_EXECUTION_COST",
+      "memoryVsColdTotalN1": "MEMORY_HIGHER_TOTAL_N1"
+    }
+  ],
+  "m583M595Link": {
+    "linked": false,
+    "reason": "M583 and M595 structural memory stores motif and negative priors for their own construction catalogs. Those identifiers and cost units are not the measured strategy executions in this protocol, so the existing snapshots cannot meaningfully rank blocked_t16, loopback_2, or sequential_scan. The ablation therefore uses a newly sealed measured memory that follows the same Material Z rules, and reports the unlink plainly.",
+    "materialZScope": "COMPUTATIONAL_MATERIAL_ABSTRACTION_ONLY"
+  },
+  "memory": {
+    "memoryId": "MZ_MEASURED_CPU_TUNING_MEMORY",
+    "source": "MEASURED_CPU_TUNING_RUNS",
+    "deviceClass": "CPU",
+    "populatedFromHeldOut": false,
+    "m583M595Linked": false,
+    "searchBudgetK": 3,
+    "catalogOrder": {
+      "gemm": [
+        "blocked_t16",
+        "blocked_t32",
+        "blocked_t48",
+        "packed_panels",
+        "openblas_dgemm",
+        "parallel_rows_2"
+      ],
+      "repeat-gemm": [
+        "blocked_t16",
+        "blocked_t32",
+        "blocked_t48",
+        "packed_panels",
+        "openblas_dgemm",
+        "parallel_rows_2"
+      ],
+      "loopback-reduce": [
+        "single_process_sum",
+        "loopback_2",
+        "loopback_4",
+        "loopback_2_batched"
+      ],
+      "stream-scan": [
+        "sequential_scan",
+        "unrolled_scan",
+        "blocked_scan_256",
+        "blocked_scan_1024"
+      ]
+    },
+    "priors": [
+      {
+        "family": "gemm",
+        "strategyId": "blocked_t16",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 95.64288
+      },
+      {
+        "family": "gemm",
+        "strategyId": "blocked_t32",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 85.220685
+      },
+      {
+        "family": "gemm",
+        "strategyId": "blocked_t48",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 83.618779
+      },
+      {
+        "family": "gemm",
+        "strategyId": "packed_panels",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 118.786821
+      },
+      {
+        "family": "gemm",
+        "strategyId": "openblas_dgemm",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 36.867624
+      },
+      {
+        "family": "gemm",
+        "strategyId": "parallel_rows_2",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 59.356369
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "blocked_t16",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 51.162474
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "blocked_t32",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 48.718463
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "blocked_t48",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 47.015636
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "packed_panels",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 52.652674
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "openblas_dgemm",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 27.937284
+      },
+      {
+        "family": "repeat-gemm",
+        "strategyId": "parallel_rows_2",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 32.779248
+      },
+      {
+        "family": "loopback-reduce",
+        "strategyId": "single_process_sum",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 42.040588
+      },
+      {
+        "family": "loopback-reduce",
+        "strategyId": "loopback_2",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 48.609473
+      },
+      {
+        "family": "loopback-reduce",
+        "strategyId": "loopback_4",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 49.471726
+      },
+      {
+        "family": "loopback-reduce",
+        "strategyId": "loopback_2_batched",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 52.043433
+      },
+      {
+        "family": "stream-scan",
+        "strategyId": "sequential_scan",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 119.895336
+      },
+      {
+        "family": "stream-scan",
+        "strategyId": "unrolled_scan",
+        "wins": 1,
+        "losses": 0,
+        "medianCompositeCost": 117.541891
+      },
+      {
+        "family": "stream-scan",
+        "strategyId": "blocked_scan_256",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 119.910229
+      },
+      {
+        "family": "stream-scan",
+        "strategyId": "blocked_scan_1024",
+        "wins": 0,
+        "losses": 1,
+        "medianCompositeCost": 121.945413
+      }
+    ],
+    "tuningWorkloadIds": [
+      "tune-gemm-n320-seed11",
+      "tune-repeat-gemm-n128-r6-seed11",
+      "tune-loopback-n1500000-seed11",
+      "tune-scan-n3000000-seed11"
+    ],
+    "tuningInputSha256": [
+      "bc4d71cce4bdc0487b8d3cb8579ac956db7f8ba613c91ea9c4bbceea665da6bb",
+      "2ddf7799150ffad50bc9c8ac0ebd1651b96dbc14881544a72ab701f540ff28db",
+      "b957e04860ccc62e559673b819ec26ee39c2e14d75cb5073900716da46d0e42f",
+      "18569e07267eec6b820c06cc24243c9d0bdb03197dc36489ece12bc7dc423d38"
+    ],
+    "buildCostMs": 57648,
+    "storeBytes": 2106,
+    "memorySha256": "921376483aa1a8a2ba6e3fbc676193521ac3c82ef01776567846b99111e9e93b"
+  },
+  "memoryConclusion": "DID_NOT_HELP",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "receiptSha256": "4bf75a10d5ff56d720fe1a1be27fbc238de28b9e513b5ff12067339b18ea733d"
+}

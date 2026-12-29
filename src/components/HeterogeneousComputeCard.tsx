@@ -25,7 +25,7 @@ export function HeterogeneousComputeCard() {
             {view.meanNonComputeCostSharePct.toFixed(1)}%
           </p>
           <p className="mt-1 text-xs text-[#94a3b8]">
-            Memory, IPC, coordination &amp; overhead across 6 CPU_LIVE workloads
+            Modelled M645 reference profiles across 6 workloads, not M655 measured costs
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export function HeterogeneousComputeCard() {
             +{view.coreLoopMeanValueGainPct.toFixed(1)}%
           </p>
           <p className="mt-1 text-xs text-[#94a3b8]">
-            Residual {view.coreLoopMeanResidualAbsErrorPct.toFixed(2)}% · Held-out lift +{view.heldOutValueCompoundingLiftPct.toFixed(1)}%
+            Modelled M650/M651 figures. Residual {view.coreLoopMeanResidualAbsErrorPct.toFixed(2)}% · Held-out lift +{view.heldOutValueCompoundingLiftPct.toFixed(1)}%
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export function HeterogeneousComputeCard() {
             </h2>
           </div>
           <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
-            CPU_LIVE · ORACLE VERIFIED · FULL-COST
+            MODELLED · NOT M655 MEASURED
           </span>
         </div>
 
@@ -128,7 +128,7 @@ export function HeterogeneousComputeCard() {
               M651 · Held-Out Asset Utility
             </p>
             <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#2dd4bf]">
-              CPU_LIVE · DISJOINT UNSEEN
+              MODELLED COSTS · ID-DISJOINT ONLY
             </span>
           </div>
           <h3 className="mt-2 text-lg font-semibold text-[#f3f5f8]">
@@ -217,7 +217,7 @@ export function HeterogeneousComputeCard() {
             </h2>
           </div>
           <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
-            CPU_LIVE · GPU/TPU NOT_AVAILABLE
+            MODELLED REFERENCE PROFILES · GPU/TPU NOT_AVAILABLE
           </span>
         </div>
 
@@ -341,6 +341,69 @@ export function HeterogeneousComputeCard() {
             </Link>
           </div>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
+              M655–M658 · Measured three-way ablation
+            </p>
+            <h2 className="mt-1 text-xl font-semibold text-[#f3f5f8]">
+              Baseline vs cold start vs Material Z memory
+            </h2>
+          </div>
+          <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
+            MEASURED CPU RECEIPT · GPU {view.measuredAdvantage.gpuStatus}
+          </span>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#94a3b8]">
+          {view.measuredAdvantage.modelledFigureNotice} Host {view.measuredAdvantage.hostCpuModel} on{" "}
+          {view.measuredAdvantage.hostDateIso}. Receipt {view.measuredAdvantage.cpuReceiptSha256.slice(0, 12)}….
+          Material Z memory conclusion: {view.measuredAdvantage.memoryConclusion}. Existing M583/M595
+          snapshots were not linked: {view.measuredAdvantage.m583M595Reason}
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase text-[#7b8798]">
+                <th className="py-2.5 pr-4">Held-out workload</th>
+                <th className="py-2.5 pr-4">Baseline median [CI]</th>
+                <th className="py-2.5 pr-4">Cold execution</th>
+                <th className="py-2.5 pr-4">Memory execution</th>
+                <th className="py-2.5 pr-4">Cold N=1 total</th>
+                <th className="py-2.5">Memory N=1 total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06] text-[#cbd5e1]">
+              {view.measuredAdvantage.heldOut.map((row) => (
+                <tr key={row.workloadId}>
+                  <td className="py-3 pr-4 font-mono text-[#f3f5f8]">{row.workloadId}</td>
+                  <td className="py-3 pr-4">
+                    {row.baselineStrategyId} {row.baselineMedian.toFixed(2)} [{row.baselineCiLow.toFixed(2)},{" "}
+                    {row.baselineCiHigh.toFixed(2)}]
+                  </td>
+                  <td className="py-3 pr-4">
+                    {row.coldStrategyId} {row.coldExecutionMedian.toFixed(2)} [{row.coldCiLow.toFixed(2)},{" "}
+                    {row.coldCiHigh.toFixed(2)}] {row.coldVerdict}
+                  </td>
+                  <td className="py-3 pr-4">
+                    {row.memoryStrategyId} {row.memoryExecutionMedian.toFixed(2)} [{row.memoryCiLow.toFixed(2)},{" "}
+                    {row.memoryCiHigh.toFixed(2)}] {row.memoryVerdict}
+                  </td>
+                  <td className="py-3 pr-4">{row.coldTotalN1Ms.toFixed(1)}</td>
+                  <td className="py-3">{row.memoryTotalN1Ms.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs text-[#94a3b8]">
+          Search and construction cost are reported separately from execution cost. GPU three-way arms
+          remain NOT_AVAILABLE until an owner runs bash hw/nvidia-gpu-runner/run.sh on a real NVIDIA GPU.
+          Hashing shows integrity, not that hardware was genuine. An owner-run receipt is not independent
+          validation. Network on this host is loopback IPC, not cluster networking.
+        </p>
       </div>
     </section>
   );

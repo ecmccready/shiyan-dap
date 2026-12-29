@@ -17,7 +17,7 @@ export default function HeterogeneousComputePage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-8">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2dd4bf]">
-              Shiyan DAP · Compute / Silicon Core Stack (M645–M654)
+              Shiyan DAP · Compute / Silicon Core Stack (M645–M659)
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#f3f5f8] sm:text-4xl">
               Autonomous Compute Optimization Core
@@ -25,7 +25,8 @@ export default function HeterogeneousComputePage() {
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#94a3b8]">
               Unified CPU_LIVE decision-and-execution loop integrating five-term cost instrumentation,
               residual prediction, held-out asset-utility compounding, fail-closed OOD abstention,
-              and sealed Merkle auditability.
+              and sealed Merkle auditability. M645–M654 figures on this page are modelled.
+              M655–M658 figures come from a committed measured receipt. GPU/TPU remains NOT_AVAILABLE.
             </p>
           </div>
           <Link

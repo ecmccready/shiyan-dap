@@ -23,6 +23,10 @@ import {
   buildM652ConsolidatedLedgerManifest,
   type M652ConsolidatedCoreLedgerManifest,
 } from "@/lib/autonomous-heterogeneous-compute/m652-consolidated-core-ledger";
+import {
+  buildMeasuredAdvantageView,
+  type MeasuredAdvantageView,
+} from "@/lib/autonomous-heterogeneous-compute/m658-measured-advantage-payload";
 
 /**
  * M648 / M653 - Read-only Consolidated Autonomous Heterogeneous Compute Intelligence
@@ -44,6 +48,7 @@ export const VALID_HETEROGENEOUS_SECTIONS = [
   "coreLoop",
   "generalization",
   "consolidatedLedger",
+  "measuredAdvantage",
 ] as const;
 
 export type HeterogeneousComputeSection = (typeof VALID_HETEROGENEOUS_SECTIONS)[number];
@@ -159,6 +164,8 @@ export interface M648HeterogeneousComputeResponse {
     | "tamperProbesRejected"
     | "tamperProbesTotal"
   >;
+  readonly measuredAdvantage?: MeasuredAdvantageView;
+  readonly modelledFigureNotice?: string;
 }
 
 export function buildM648HeterogeneousComputeResponse(
@@ -170,6 +177,7 @@ export function buildM648HeterogeneousComputeResponse(
   const m650 = buildM650CoreOptimizationManifest();
   const m651 = buildM651GeneralizationManifest();
   const m652 = buildM652ConsolidatedLedgerManifest();
+  const measuredAdvantage = buildMeasuredAdvantageView();
 
   const n1 = m646.amortization.points.find((p) => p.runsN === 1);
   const n10 = m646.amortization.points.find((p) => p.runsN === 10);
@@ -268,6 +276,8 @@ export function buildM648HeterogeneousComputeResponse(
     ...(section === null || section === "consolidatedLedger"
       ? { consolidatedLedger: consolidatedLedgerSlice }
       : {}),
+    ...(section === null || section === "measuredAdvantage" ? { measuredAdvantage } : {}),
+    modelledFigureNotice: measuredAdvantage.modelledFigureNotice,
   };
 
   return {
@@ -318,6 +328,7 @@ export interface HeterogeneousComputeCardView {
   readonly blackwellPositioningStatement: string;
   readonly consolidatedLeavesVerified: string;
   readonly consolidatedTamperRejected: string;
+  readonly measuredAdvantage: MeasuredAdvantageView;
 }
 
 export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardView {
@@ -368,5 +379,6 @@ export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardVie
     blackwellPositioningStatement: m651.blackwellComparison.positioningStatement,
     consolidatedLeavesVerified: full.summary.consolidatedLeavesVerified,
     consolidatedTamperRejected: full.summary.consolidatedTamperRejected,
+    measuredAdvantage: buildMeasuredAdvantageView(),
   };
 }
