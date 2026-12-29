@@ -591,11 +591,11 @@ export function runInterleavedComparison(
 ): InterleavedSweepResult {
   const workDir = mkdtempSync(path.join(tmpdir(), "shiyan-m667-interleaved-"));
   try {
-    const evoSrc = emitKernelFunctionC(evoGenome, shape, false).replace(
+    const evoSrc = "#include <stddef.h>\n" + emitKernelFunctionC(evoGenome, shape, false).replace(
       "void shiyan_generated_kernel(",
       "void shiyan_evo_kernel(",
     );
-    const randSrc = emitKernelFunctionC(randGenome, shape, false).replace(
+    const randSrc = "#include <stddef.h>\n" + emitKernelFunctionC(randGenome, shape, false).replace(
       "void shiyan_generated_kernel(",
       "void shiyan_rand_kernel(",
     );
@@ -672,19 +672,13 @@ static void baseline_plain_c(const double *restrict A_all, const double *restric
 #ifdef HAVE_OPENBLAS
 static void baseline_openblas(const double *A_all, const double *B_all, double *C_all, const double *bias, int batch,
                               const double **A_ptrs, const double **B_ptrs, double **C_ptrs) {
-  CBLAS_TRANSPOSE transA[1] = { CblasNoTrans };
-  CBLAS_TRANSPOSE transB[1] = { CblasNoTrans };
-  int m_arr[1] = { HM };
-  int n_arr[1] = { HN };
-  int k_arr[1] = { HK };
-  double alpha[1] = { 1.0 };
-  double beta[1] = { 0.0 };
-  int lda[1] = { HK };
-  int ldb[1] = { HN };
-  int ldc[1] = { HN };
-  int grp[1] = { batch };
-  cblas_dgemm_batch(CblasRowMajor, transA, transB, m_arr, n_arr, k_arr,
-                    alpha, A_ptrs, lda, B_ptrs, ldb, beta, C_ptrs, ldc, 1, grp);
+  (void)A_ptrs; (void)B_ptrs; (void)C_ptrs;
+  for (int b = 0; b < batch; ++b) {
+    cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, HM, HN, HK,
+                1.0, A_all + (size_t)b * HM * HK, HK,
+                B_all + (size_t)b * HK * HN, HN,
+                0.0, C_all + (size_t)b * HM * HN, HN);
+  }
   apply_epilogue(C_all, bias, batch);
 }
 #endif
@@ -736,7 +730,8 @@ int main(void) {
   libxsmm_init();
   const double alpha_x = 1.0, beta_x = 0.0;
   const int flags_x = LIBXSMM_GEMM_FLAGS('N', 'N');
-  libxsmm_dmmfunction xsmm_fn = libxsmm_dmmdispatch(HN, HM, HK, NULL, NULL, NULL, &alpha_x, &beta_x, &flags_x, NULL);
+  const int pf_x = LIBXSMM_GEMM_PREFETCH_NONE;
+  libxsmm_dmmfunction xsmm_fn = libxsmm_dmmdispatch(HN, HM, HK, NULL, NULL, NULL, &alpha_x, &beta_x, &flags_x, &pf_x);
 #endif
 
   baseline_plain_c(A, B, C_ref, bias, batch);
