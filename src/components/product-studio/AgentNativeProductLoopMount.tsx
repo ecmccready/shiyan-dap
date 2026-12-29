@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M326 - Additive /workbench Agent-Native End-to-End Product Loop mount.
  * PR 19 of 20 in the M308-M327 sequential additive rollout (Pass 4).
@@ -393,4 +395,4 @@ export function AgentNativeProductLoopMount() {
   );
 }
 
-export default AgentNativeProductLoopMount;
+export default isolateWorkbenchPanel(AgentNativeProductLoopMount);

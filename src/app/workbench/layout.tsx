@@ -12,7 +12,11 @@ export default function WorkbenchLayout({ children }: { children: ReactNode }) {
             <WorkbenchProductIntro />
           </div>
         </WorkbenchIndexOnly>
+      </Suspense>
+      <Suspense fallback={<div className="p-8 text-zinc-500">Loading workbench…</div>}>
         {children}
+      </Suspense>
+      <Suspense fallback={<div className="p-8 text-zinc-500">Loading results…</div>}>
         <WorkbenchIndexOnly placement="bottom">
           <div className="space-y-6 pb-10 pt-8">
             <ProvenResultsSection />

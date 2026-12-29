@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M286 - Additive /workbench mount for the Compute/Silicon End-to-End Commercial Loop Studio
  * (PR 19 of 20 in the M268-M287 sequential rollout).
@@ -359,4 +361,4 @@ export function ComputeLoopWorkbenchMount() {
   );
 }
 
-export default ComputeLoopWorkbenchMount;
+export default isolateWorkbenchPanel(ComputeLoopWorkbenchMount);

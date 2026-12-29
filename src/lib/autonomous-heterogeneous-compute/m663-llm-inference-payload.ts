@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+// Bundled at build time so deployed servers render the committed receipt without reading repository files.
+import committedLlmReceipt from "./receipts/m660-llm-inference-receipt.json";
 import { sha256Canonical } from "@/lib/autonomous-heterogeneous-compute/m645-five-term-cpu-instrumentation";
 
 export const M663_MILESTONE = "M663" as const;
@@ -84,11 +84,7 @@ interface Receipt {
 }
 
 export function loadLlmInferenceReceipt(): Receipt {
-  const raw = readFileSync(
-    path.join(process.cwd(), "src/lib/autonomous-heterogeneous-compute/receipts/m660-llm-inference-receipt.json"),
-    "utf8"
-  );
-  return JSON.parse(raw) as Receipt;
+  return JSON.parse(JSON.stringify(committedLlmReceipt)) as Receipt;
 }
 
 export function verifyLlmReceiptSeal(receipt: Receipt): boolean {

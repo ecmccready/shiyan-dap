@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+// Bundled at build time so deployed servers render the committed receipt without reading repository files.
+import committedGpuReceipt from "./receipts/m657-gpu-not-available-receipt.json";
 import { sha256Canonical } from "@/lib/autonomous-heterogeneous-compute/m645-five-term-cpu-instrumentation";
 
 export const M657_MILESTONE = "M657" as const;
@@ -82,8 +84,7 @@ function sortKeys(value: unknown): unknown {
 }
 
 export function loadCommittedGpuReceipt(): unknown {
-  const p = path.join(process.cwd(), "src/lib/autonomous-heterogeneous-compute/receipts/m657-gpu-not-available-receipt.json");
-  return JSON.parse(readFileSync(p, "utf8")) as unknown;
+  return JSON.parse(JSON.stringify(committedGpuReceipt)) as unknown;
 }
 
 export function loadFixtureGpuReceipt(): unknown {

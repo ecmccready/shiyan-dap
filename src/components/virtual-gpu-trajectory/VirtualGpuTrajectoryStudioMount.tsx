@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M426 - Additive /workbench Virtual GPU Trajectory Studio mount.
  * PR 19 of 20 in the M408-M427 Virtual GPU Metrics Trajectory, Internal Gap Closure & Agent-Ready Asset Moat
@@ -564,4 +566,4 @@ export function VirtualGpuTrajectoryStudioMount() {
   return <VirtualGpuTrajectoryStudioFrame status={status} model={model} />;
 }
 
-export default VirtualGpuTrajectoryStudioMount;
+export default isolateWorkbenchPanel(VirtualGpuTrajectoryStudioMount);

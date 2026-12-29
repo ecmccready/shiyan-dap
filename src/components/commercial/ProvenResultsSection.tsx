@@ -4,6 +4,7 @@ import {
   type ResultsProtocolEntry,
 } from "@/lib/autonomous-heterogeneous-compute/m679-results-protocol";
 import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
+import { renderIsolatedWorkbenchPanel } from "@/components/commercial/WorkbenchServerPanel";
 
 const RESEARCH_TRACKS_URL =
   "https://github.com/ecmccready/shiyan-dap/blob/main/docs/research-tracks.md";
@@ -169,7 +170,7 @@ function ResultCard({ entry }: { entry: ResultsProtocolEntry }) {
 /**
  * M680 - Calm, plain-language "What we've proven" view backed directly by the M679 Results Protocol.
  */
-export function ProvenResultsSection() {
+function ProvenResultsContent() {
   const snapshot = buildResultsProtocolSnapshot();
   const measuredWins = snapshot.entries.filter((e) => e.evidenceClass === "measured_win");
   const measuredNoWins = snapshot.entries.filter((e) => e.evidenceClass === "measured_no_win");
@@ -308,6 +309,10 @@ export function ProvenResultsSection() {
       </div>
     </section>
   );
+}
+
+export function ProvenResultsSection() {
+  return renderIsolatedWorkbenchPanel("ProvenResultsSection", ProvenResultsContent, true);
 }
 
 export default ProvenResultsSection;

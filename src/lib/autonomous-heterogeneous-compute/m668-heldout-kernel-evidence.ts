@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+// Bundled at build time so deployed servers render the committed receipt without reading repository files.
+import committedM668Receipt from "./receipts/m668-heldout-kernel-receipt.json";
 import {
   sha256Hex,
   type Verdict,
@@ -138,6 +140,10 @@ export function sealM668Receipt(body: M668HeldOutReceiptBody): M668HeldOutReceip
 }
 
 export function loadCommittedM668Receipt(rootDir: string = process.cwd()): M668HeldOutReceipt {
+  if (path.resolve(rootDir) === path.resolve(process.cwd())) {
+    return JSON.parse(JSON.stringify(committedM668Receipt)) as M668HeldOutReceipt;
+  }
+  // An explicitly different root still reads and verifies the receipt from that directory.
   const fullPath = path.join(rootDir, M668_RECEIPT_REL_PATH);
   const raw = readFileSync(fullPath, "utf8");
   return JSON.parse(raw) as M668HeldOutReceipt;
