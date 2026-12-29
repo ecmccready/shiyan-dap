@@ -1,0 +1,1902 @@
+{
+  "receiptKind": "M671_M674_OFFLINE_REPLAY_RECEIPT",
+  "milestone": "M671-M674",
+  "evidenceLabel": "RETROSPECTIVE_REPLAY",
+  "notNewCpuLiveResult": true,
+  "notHeldOutEvidence": true,
+  "benchmarksRun": false,
+  "substrate": "CPU_LIVE",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "virtualSilicon": "SIMULATION_ONLY",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "machineTransfer": "UNTESTED_SINGLE_HOST",
+  "source": {
+    "m670Receipt": "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json",
+    "m670ReceiptSha256": "42b1aabf7c139991956c7b128e8513f30aa39047538d07d8fbaf71d2e822c4ea",
+    "m670ReceiptFileSha256": "b77816a0a80bb9cd15070ae8a13302ae9dcde4b13b998b735fac07fdfdb2d9a8",
+    "m670SealVerified": true,
+    "m670NoiseFloor": 0.03892,
+    "heldOutCasesUsed": false
+  },
+  "protocol": {
+    "path": "src/lib/autonomous-heterogeneous-compute/receipts/m671-m674-replay-protocol.json",
+    "commit": "6d95bfbc1d0777a79ec5b2e9880e8d22e50ecbd6",
+    "fileSha256": "97f1cb1fd4d57e26818d4ca9f802b95589f0f2046824d92c5159ac660d51741a",
+    "committedBeforeComparisons": true
+  },
+  "dataSupport": {
+    "searchTrials": 288,
+    "trafficPatternsInSearch": [
+      "medium_extract"
+    ],
+    "withinModelArmOverlap": [
+      {
+        "modelId": "smol135-q4",
+        "distinctSetups": 59,
+        "pairwiseSharedSetups": {
+          "EXPERT_SCRIPTED&OPTUNA": 0,
+          "EXPERT_SCRIPTED&RANDOM_SEARCH": 0,
+          "EXPERT_SCRIPTED&SHIYAN_EARLY_STOP": 1,
+          "OPTUNA&RANDOM_SEARCH": 0,
+          "OPTUNA&SHIYAN_EARLY_STOP": 0,
+          "RANDOM_SEARCH&SHIYAN_EARLY_STOP": 0
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "distinctSetups": 58,
+        "pairwiseSharedSetups": {
+          "EXPERT_SCRIPTED&OPTUNA": 0,
+          "EXPERT_SCRIPTED&RANDOM_SEARCH": 0,
+          "EXPERT_SCRIPTED&SHIYAN_EARLY_STOP": 2,
+          "OPTUNA&RANDOM_SEARCH": 0,
+          "OPTUNA&SHIYAN_EARLY_STOP": 0,
+          "RANDOM_SEARCH&SHIYAN_EARLY_STOP": 0
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "distinctSetups": 60,
+        "pairwiseSharedSetups": {
+          "EXPERT_SCRIPTED&OPTUNA": 0,
+          "EXPERT_SCRIPTED&RANDOM_SEARCH": 0,
+          "EXPERT_SCRIPTED&SHIYAN_EARLY_STOP": 0,
+          "OPTUNA&RANDOM_SEARCH": 0,
+          "OPTUNA&SHIYAN_EARLY_STOP": 0,
+          "RANDOM_SEARCH&SHIYAN_EARLY_STOP": 0
+        }
+      }
+    ],
+    "setupsSharedByAllThreeModels": 15,
+    "sharedSetupQuality": [
+      {
+        "setupId": "t1_tbsame_b256_ub128_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t1_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t2_tbsame_b256_ub256_f16_mmap_faon_pin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t2_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t4_tb8_b256_ub128_f16_nommap_faoff_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t4_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t4_tbsame_b512_ub256_q8_0_mmap_faon_pin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t4_tbsame_b512_ub512_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t6_tbsame_b256_ub128_q8_0_nommap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t6_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t6_tbsame_b512_ub256_f16_mmap_faon_pin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t8_tbsame_b256_ub256_q8_0_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t8_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t8_tbsame_b512_ub256_f16_nommap_faoff_pin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      },
+      {
+        "setupId": "t8_tbsame_b512_ub512_f16_mmap_faon_pin",
+        "qualityPassByModel": {
+          "smol135-q4": false,
+          "smol360-q4": true,
+          "qwen05-q4": true
+        }
+      }
+    ],
+    "searchPhaseNoiseDetection": {
+      "perTrialContaminationFields": false,
+      "idleWaitBeforeEachArmSearch": true,
+      "conclusion": "The search phase logged no per-trial or post-search load or contamination check, so search trials cannot be shown clean. The held-out phase was disturbed by a host process, and search trials may have been too."
+    },
+    "repeatStructure": {
+      "confirmationTriples": 36,
+      "medianFirstRepeatOverWarmMedian": 2.024282,
+      "medianStage1OverWarmMedian": 1.825987,
+      "note": "The first of three confirmation repeats is systematically slower in serving wall and CPU time; stage-1 single runs resemble that slow repeat. Differences of this size dwarf the 3.89% noise floor."
+    },
+    "noiseFloor": 0.03892,
+    "qualityFailingTrialsByModel": {
+      "smol135-q4": 46,
+      "smol360-q4": 0,
+      "qwen05-q4": 6
+    },
+    "disqualifiedSetupsByModel": {
+      "smol135-q4": 39,
+      "smol360-q4": 0,
+      "qwen05-q4": 6
+    },
+    "generalizationCaveat": "Only three models, one host, one tuning task. Cross-model evidence from three rotations is weak and cannot establish generalization."
+  },
+  "m671AdaptiveBudget": {
+    "summary": {
+      "sequences": 12,
+      "fixed24": {
+        "medianTrials": 24,
+        "qualityFailures": 0,
+        "medianTotalCostByJobs": {
+          "1000": 313209.193949,
+          "10000": 2868282.646199,
+          "100000": 28419017.168699
+        }
+      },
+      "adaptive": {
+        "medianTrials": 11.5,
+        "trialsPerSequence": [
+          23,
+          11,
+          6,
+          17,
+          9,
+          12,
+          8,
+          13,
+          13,
+          8,
+          8,
+          13
+        ],
+        "medianRegret": 0.001482,
+        "qualityFailures": 0,
+        "medianSearchWallMs": 12759.720894,
+        "medianTotalCostByJobs": {
+          "1000": 309313.971995,
+          "10000": 2951198.706245,
+          "100000": 29370046.048745
+        }
+      },
+      "patience": {
+        "medianTrials": 7.5,
+        "trialsPerSequence": [
+          22,
+          10,
+          6,
+          16,
+          8,
+          6,
+          7,
+          12,
+          7,
+          7,
+          7,
+          12
+        ],
+        "medianRegret": 0.036307,
+        "qualityFailures": 0,
+        "medianTotalCostByJobs": {
+          "1000": 308548.271932,
+          "10000": 2990530.616182,
+          "100000": 29810354.058682
+        }
+      },
+      "randomOrderAdaptive": {
+        "medianOfMeanTrials": 9.505,
+        "medianOfMeanRegret": 0.041553,
+        "medianOfMeanTotalCostByJobs": {
+          "1000": 322930.245002,
+          "10000": 3112138.336098,
+          "100000": 30996412.390398
+        }
+      },
+      "randomOrderPatience": {
+        "medianOfMeanTrials": 8.11,
+        "medianOfMeanTotalCostByJobs": {
+          "1000": 321019.014291,
+          "10000": 3121693.274863,
+          "100000": 31128435.880588
+        }
+      },
+      "medianFixedSearchWallMs": 27356.075432
+    },
+    "gates": {
+      "medianTrialsAtMost18": true,
+      "medianRegretWithinNoiseFloor": true,
+      "noExtraQualityFailures": true,
+      "totalCostNotAbovePatience": true,
+      "totalCostNotAboveRandomOrderAdaptive": true
+    },
+    "verdict": "PASS",
+    "sequences": [
+      {
+        "modelId": "smol135-q4",
+        "arm": "EXPERT_SCRIPTED",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 11698.443424999998,
+          "searchCpuMs": 24710,
+          "searchLoadMs": 4811.2440860000015,
+          "selectedPeakRssKb": 202286,
+          "refScore": 161.8577565,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 173556.199925,
+            "10000": 1630276.008425,
+            "100000": 16197474.093424998
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 23,
+            "selected": "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 11375.684085999997,
+            "searchCpuMs": 24070,
+            "searchLoadMs": 4647.734612000001,
+            "selectedPeakRssKb": 202286,
+            "refScore": 161.8577565,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 173233.44058599998,
+              "10000": 1629953.249086,
+              "100000": 16197151.334085999
+            }
+          },
+          "10000": {
+            "trials": 23,
+            "selected": "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 11375.684085999997,
+            "searchCpuMs": 24070,
+            "searchLoadMs": 4647.734612000001,
+            "selectedPeakRssKb": 202286,
+            "refScore": 161.8577565,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 173233.44058599998,
+              "10000": 1629953.249086,
+              "100000": 16197151.334085999
+            }
+          },
+          "100000": {
+            "trials": 23,
+            "selected": "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 11375.684085999997,
+            "searchCpuMs": 24070,
+            "searchLoadMs": 4647.734612000001,
+            "selectedPeakRssKb": 202286,
+            "refScore": 161.8577565,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 173233.44058599998,
+              "10000": 1629953.249086,
+              "100000": 16197151.334085999
+            }
+          }
+        },
+        "patience": {
+          "trials": 22,
+          "selected": "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 11049.789360999997,
+          "searchCpuMs": 23410,
+          "searchLoadMs": 4484.225138000001,
+          "selectedPeakRssKb": 202286,
+          "refScore": 161.8577565,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 172907.545861,
+            "10000": 1629627.354361,
+            "100000": 16196825.439360999
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 8.975,
+          "meanRegret": -0.030658,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 161256.463418,
+            "10000": 1573315.474358,
+            "100000": 15693905.583758
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 7.815,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 160977.353067,
+            "10000": 1575744.881472,
+            "100000": 15723420.165522
+          }
+        }
+      },
+      {
+        "modelId": "smol135-q4",
+        "arm": "OPTUNA",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tb8_b128_ub64_q4_0_mmap_faon_pin",
+          "qualityFailure": false,
+          "searchWallMs": 12925.786551000001,
+          "searchCpuMs": 36180,
+          "searchLoadMs": 5329.662122999998,
+          "selectedPeakRssKb": 220126,
+          "refScore": 130.357457,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 143283.24355100002,
+            "10000": 1316500.3565510001,
+            "100000": 13048671.486551002
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 11,
+            "selected": "t6_tbsame_b256_ub256_q4_0_mmap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 7054.0425780000005,
+            "searchCpuMs": 16770,
+            "searchLoadMs": 2348.141421,
+            "selectedPeakRssKb": 221648,
+            "refScore": 139.4367765,
+            "regret": 0.0696494064010469,
+            "totalCostByJobs": {
+              "1000": 146490.819078,
+              "10000": 1401421.8075780002,
+              "100000": 13950731.692578001
+            }
+          },
+          "10000": {
+            "trials": 11,
+            "selected": "t6_tbsame_b256_ub256_q4_0_mmap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 7054.0425780000005,
+            "searchCpuMs": 16770,
+            "searchLoadMs": 2348.141421,
+            "selectedPeakRssKb": 221648,
+            "refScore": 139.4367765,
+            "regret": 0.0696494064010469,
+            "totalCostByJobs": {
+              "1000": 146490.819078,
+              "10000": 1401421.8075780002,
+              "100000": 13950731.692578001
+            }
+          },
+          "100000": {
+            "trials": 11,
+            "selected": "t6_tbsame_b256_ub256_q4_0_mmap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 7054.0425780000005,
+            "searchCpuMs": 16770,
+            "searchLoadMs": 2348.141421,
+            "selectedPeakRssKb": 221648,
+            "refScore": 139.4367765,
+            "regret": 0.0696494064010469,
+            "totalCostByJobs": {
+              "1000": 146490.819078,
+              "10000": 1401421.8075780002,
+              "100000": 13950731.692578001
+            }
+          }
+        },
+        "patience": {
+          "trials": 10,
+          "selected": "t6_tbsame_b256_ub256_q4_0_mmap_faon_pin",
+          "qualityFailure": false,
+          "searchWallMs": 5890.374392000001,
+          "searchCpuMs": 15880,
+          "searchLoadMs": 2077.768193,
+          "selectedPeakRssKb": 221648,
+          "refScore": 139.4367765,
+          "regret": 0.0696494064010469,
+          "totalCostByJobs": {
+            "1000": 145327.150892,
+            "10000": 1400258.1393920002,
+            "100000": 13949568.024392
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.54,
+          "meanRegret": 0.02794,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 139104.381224,
+            "10000": 1345100.809777,
+            "100000": 13405065.095302
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.105,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 138440.669974,
+            "10000": 1345345.693752,
+            "100000": 13414395.931527
+          }
+        }
+      },
+      {
+        "modelId": "smol135-q4",
+        "arm": "RANDOM_SEARCH",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tbsame_b256_ub32_q4_0_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 13860.994174999998,
+          "searchCpuMs": 31480,
+          "searchLoadMs": 5356.6012869999995,
+          "selectedPeakRssKb": 218828,
+          "refScore": 128.3949015,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 142255.895675,
+            "10000": 1297810.009175,
+            "100000": 12853351.144175
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 6,
+            "selected": "t6_tbsame_b256_ub32_q4_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 3801.2287380000007,
+            "searchCpuMs": 8950,
+            "searchLoadMs": 1272.428191,
+            "selectedPeakRssKb": 218828,
+            "refScore": 128.3949015,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 132196.130238,
+              "10000": 1287750.243738,
+              "100000": 12843291.378738001
+            }
+          },
+          "10000": {
+            "trials": 6,
+            "selected": "t6_tbsame_b256_ub32_q4_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 3801.2287380000007,
+            "searchCpuMs": 8950,
+            "searchLoadMs": 1272.428191,
+            "selectedPeakRssKb": 218828,
+            "refScore": 128.3949015,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 132196.130238,
+              "10000": 1287750.243738,
+              "100000": 12843291.378738001
+            }
+          },
+          "100000": {
+            "trials": 6,
+            "selected": "t6_tbsame_b256_ub32_q4_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 3801.2287380000007,
+            "searchCpuMs": 8950,
+            "searchLoadMs": 1272.428191,
+            "selectedPeakRssKb": 218828,
+            "refScore": 128.3949015,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 132196.130238,
+              "10000": 1287750.243738,
+              "100000": 12843291.378738001
+            }
+          }
+        },
+        "patience": {
+          "trials": 6,
+          "selected": "t6_tbsame_b256_ub32_q4_0_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 3801.2287380000007,
+          "searchCpuMs": 8950,
+          "searchLoadMs": 1272.428191,
+          "selectedPeakRssKb": 218828,
+          "refScore": 128.3949015,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 132196.130238,
+            "10000": 1287750.243738,
+            "100000": 12843291.378738001
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.905,
+          "meanRegret": 0.082031,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 144691.194521,
+            "10000": 1395037.080349,
+            "100000": 13898495.938624
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.43,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 145836.072731,
+            "10000": 1414144.011543,
+            "100000": 14097223.399668
+          }
+        }
+      },
+      {
+        "modelId": "smol135-q4",
+        "arm": "SHIYAN_EARLY_STOP",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t4_tb8_b256_ub128_f16_mmap_faoff_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 13505.011902999997,
+          "searchCpuMs": 32180,
+          "searchLoadMs": 6156.500386999998,
+          "selectedPeakRssKb": 252204,
+          "refScore": 328.428821,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 341933.83290300006,
+            "10000": 3297793.2219030005,
+            "100000": 32856387.111903
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 17,
+            "selected": "t4_tb8_b256_ub128_f16_mmap_faoff_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10044.011808999998,
+            "searchCpuMs": 25120,
+            "searchLoadMs": 4153.765616,
+            "selectedPeakRssKb": 252204,
+            "refScore": 328.428821,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 338472.83280900004,
+              "10000": 3294332.2218090002,
+              "100000": 32852926.111809
+            }
+          },
+          "10000": {
+            "trials": 17,
+            "selected": "t4_tb8_b256_ub128_f16_mmap_faoff_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10044.011808999998,
+            "searchCpuMs": 25120,
+            "searchLoadMs": 4153.765616,
+            "selectedPeakRssKb": 252204,
+            "refScore": 328.428821,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 338472.83280900004,
+              "10000": 3294332.2218090002,
+              "100000": 32852926.111809
+            }
+          },
+          "100000": {
+            "trials": 17,
+            "selected": "t4_tb8_b256_ub128_f16_mmap_faoff_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10044.011808999998,
+            "searchCpuMs": 25120,
+            "searchLoadMs": 4153.765616,
+            "selectedPeakRssKb": 252204,
+            "refScore": 328.428821,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 338472.83280900004,
+              "10000": 3294332.2218090002,
+              "100000": 32852926.111809
+            }
+          }
+        },
+        "patience": {
+          "trials": 16,
+          "selected": "t4_tb8_b256_ub128_f16_mmap_faoff_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 9632.067356999998,
+          "searchCpuMs": 24730,
+          "searchLoadMs": 3841.334234,
+          "selectedPeakRssKb": 252204,
+          "refScore": 328.428821,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 338060.8883570001,
+            "10000": 3293920.2773570004,
+            "100000": 32852514.167357
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 16.7,
+          "meanRegret": 0,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 337851.662028,
+            "10000": 3293711.051028,
+            "100000": 32852304.941028
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 15.965,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 337421.262734,
+            "10000": 3293280.651734,
+            "100000": 32851874.541734
+          }
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "arm": "EXPERT_SCRIPTED",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t8_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 20983.149068,
+          "searchCpuMs": 85720,
+          "searchLoadMs": 6059.257767999999,
+          "selectedPeakRssKb": 513618,
+          "refScore": 211.619664,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 232602.813068,
+            "10000": 2137179.789068,
+            "100000": 21182949.549068
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 9,
+            "selected": "t8_tbsame_b512_ub512_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10679.009096000002,
+            "searchCpuMs": 34670,
+            "searchLoadMs": 2308.9997009999997,
+            "selectedPeakRssKb": 513620,
+            "refScore": 242.15662100000003,
+            "regret": 0.1443011316755518,
+            "totalCostByJobs": {
+              "1000": 252835.63009600004,
+              "10000": 2432245.2190960003,
+              "100000": 24226341.109096
+            }
+          },
+          "10000": {
+            "trials": 9,
+            "selected": "t8_tbsame_b512_ub512_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10679.009096000002,
+            "searchCpuMs": 34670,
+            "searchLoadMs": 2308.9997009999997,
+            "selectedPeakRssKb": 513620,
+            "refScore": 242.15662100000003,
+            "regret": 0.1443011316755518,
+            "totalCostByJobs": {
+              "1000": 252835.63009600004,
+              "10000": 2432245.2190960003,
+              "100000": 24226341.109096
+            }
+          },
+          "100000": {
+            "trials": 9,
+            "selected": "t8_tbsame_b512_ub512_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 10679.009096000002,
+            "searchCpuMs": 34670,
+            "searchLoadMs": 2308.9997009999997,
+            "selectedPeakRssKb": 513620,
+            "refScore": 242.15662100000003,
+            "regret": 0.1443011316755518,
+            "totalCostByJobs": {
+              "1000": 252835.63009600004,
+              "10000": 2432245.2190960003,
+              "100000": 24226341.109096
+            }
+          }
+        },
+        "patience": {
+          "trials": 8,
+          "selected": "t8_tbsame_b512_ub512_f16_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 9653.507579000001,
+          "searchCpuMs": 28750,
+          "searchLoadMs": 2055.090175,
+          "selectedPeakRssKb": 513620,
+          "refScore": 242.15662100000003,
+          "regret": 0.1443011316755518,
+          "totalCostByJobs": {
+            "1000": 251810.12857900004,
+            "10000": 2431219.7175790006,
+            "100000": 24225315.607579
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.11,
+          "meanRegret": 0.113915,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 243652.303622,
+            "10000": 2365189.219465,
+            "100000": 23580558.37789
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 7.995,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 243475.674239,
+            "10000": 2372361.697446,
+            "100000": 23661221.929521
+          }
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "arm": "OPTUNA",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tbsame_b256_ub256_q8_0_nommap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 29197.023549999998,
+          "searchCpuMs": 84910,
+          "searchLoadMs": 8914.372532000001,
+          "selectedPeakRssKb": 419292,
+          "refScore": 264.5201555,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 293717.17905,
+            "10000": 2674398.5785499997,
+            "100000": 26481212.573549997
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 12,
+            "selected": "t6_tb8_b256_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 18676.119015,
+            "searchCpuMs": 51430,
+            "searchLoadMs": 4351.102260000001,
+            "selectedPeakRssKb": 399178,
+            "refScore": 319.518241,
+            "regret": 0.20791642661800872,
+            "totalCostByJobs": {
+              "1000": 338194.360015,
+              "10000": 3213858.5290149995,
+              "100000": 31970500.219015
+            }
+          },
+          "10000": {
+            "trials": 12,
+            "selected": "t6_tb8_b256_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 18676.119015,
+            "searchCpuMs": 51430,
+            "searchLoadMs": 4351.102260000001,
+            "selectedPeakRssKb": 399178,
+            "refScore": 319.518241,
+            "regret": 0.20791642661800872,
+            "totalCostByJobs": {
+              "1000": 338194.360015,
+              "10000": 3213858.5290149995,
+              "100000": 31970500.219015
+            }
+          },
+          "100000": {
+            "trials": 12,
+            "selected": "t6_tb8_b256_ub256_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 18676.119015,
+            "searchCpuMs": 51430,
+            "searchLoadMs": 4351.102260000001,
+            "selectedPeakRssKb": 399178,
+            "refScore": 319.518241,
+            "regret": 0.20791642661800872,
+            "totalCostByJobs": {
+              "1000": 338194.360015,
+              "10000": 3213858.5290149995,
+              "100000": 31970500.219015
+            }
+          }
+        },
+        "patience": {
+          "trials": 6,
+          "selected": "t6_tbsame_b64_ub32_q8_0_nommap_faon_pin",
+          "qualityFailure": false,
+          "searchWallMs": 10647.881726,
+          "searchCpuMs": 23770,
+          "searchLoadMs": 2301.655401,
+          "selectedPeakRssKb": 414840,
+          "refScore": 351.9208245,
+          "regret": 0.3304121337551535,
+          "totalCostByJobs": {
+            "1000": 362568.706226,
+            "10000": 3529856.1267259996,
+            "100000": 35202730.33172599
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.455,
+          "meanRegret": 0.14442,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 314324.463012,
+            "10000": 3038824.594662,
+            "100000": 30283825.911162
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.115,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 313510.995973,
+            "10000": 3045798.471425,
+            "100000": 30368673.22595
+          }
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "arm": "RANDOM_SEARCH",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tb8_b512_ub64_q8_0_nommap_faon_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 39888.992098999996,
+          "searchCpuMs": 83290,
+          "searchLoadMs": 8991.360587000001,
+          "selectedPeakRssKb": 416736,
+          "refScore": 334.90984000000003,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 374798.832099,
+            "10000": 3388987.3920990005,
+            "100000": 33530872.992099002
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 8,
+            "selected": "t6_tbsame_b128_ub32_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12866.328475000002,
+            "searchCpuMs": 28190,
+            "searchLoadMs": 2832.181969,
+            "selectedPeakRssKb": 394480,
+            "refScore": 267.5672555,
+            "regret": -0.20107675695643948,
+            "totalCostByJobs": {
+              "1000": 280433.58397499996,
+              "10000": 2688538.8834749996,
+              "100000": 26769591.878474995
+            }
+          },
+          "10000": {
+            "trials": 8,
+            "selected": "t6_tbsame_b128_ub32_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12866.328475000002,
+            "searchCpuMs": 28190,
+            "searchLoadMs": 2832.181969,
+            "selectedPeakRssKb": 394480,
+            "refScore": 267.5672555,
+            "regret": -0.20107675695643948,
+            "totalCostByJobs": {
+              "1000": 280433.58397499996,
+              "10000": 2688538.8834749996,
+              "100000": 26769591.878474995
+            }
+          },
+          "100000": {
+            "trials": 8,
+            "selected": "t6_tbsame_b128_ub32_q4_0_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12866.328475000002,
+            "searchCpuMs": 28190,
+            "searchLoadMs": 2832.181969,
+            "selectedPeakRssKb": 394480,
+            "refScore": 267.5672555,
+            "regret": -0.20107675695643948,
+            "totalCostByJobs": {
+              "1000": 280433.58397499996,
+              "10000": 2688538.8834749996,
+              "100000": 26769591.878474995
+            }
+          }
+        },
+        "patience": {
+          "trials": 7,
+          "selected": "t6_tbsame_b128_ub32_q4_0_nommap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 11468.400006000002,
+          "searchCpuMs": 24550,
+          "searchLoadMs": 2439.852538,
+          "selectedPeakRssKb": 394480,
+          "refScore": 267.5672555,
+          "regret": -0.20107675695643948,
+          "totalCostByJobs": {
+            "1000": 279035.655506,
+            "10000": 2687140.9550059997,
+            "100000": 26768193.950005997
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.685,
+          "meanRegret": -0.053691,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 333097.398325,
+            "10000": 3185452.077535,
+            "100000": 31708998.869635
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.245,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 333439.15556,
+            "10000": 3210768.923578,
+            "100000": 31984066.603753
+          }
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "arm": "SHIYAN_EARLY_STOP",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t8_tbsame_b512_ub512_f16_nommap_faon_pin",
+          "qualityFailure": false,
+          "searchWallMs": 25515.127313000005,
+          "searchCpuMs": 84480,
+          "searchLoadMs": 8120.896779999997,
+          "selectedPeakRssKb": 455432,
+          "refScore": 253.5920195,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 279107.14681299997,
+            "10000": 2561435.322313,
+            "100000": 25384717.077313
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b512_ub512_f16_nommap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 17965.616469000004,
+            "searchCpuMs": 51220,
+            "searchLoadMs": 4870.649616,
+            "selectedPeakRssKb": 455432,
+            "refScore": 253.5920195,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 271557.635969,
+              "10000": 2553885.811469,
+              "100000": 25377167.566469
+            }
+          },
+          "10000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b512_ub512_f16_nommap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 17965.616469000004,
+            "searchCpuMs": 51220,
+            "searchLoadMs": 4870.649616,
+            "selectedPeakRssKb": 455432,
+            "refScore": 253.5920195,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 271557.635969,
+              "10000": 2553885.811469,
+              "100000": 25377167.566469
+            }
+          },
+          "100000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b512_ub512_f16_nommap_faon_pin",
+            "qualityFailure": false,
+            "searchWallMs": 17965.616469000004,
+            "searchCpuMs": 51220,
+            "searchLoadMs": 4870.649616,
+            "selectedPeakRssKb": 455432,
+            "refScore": 253.5920195,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 271557.635969,
+              "10000": 2553885.811469,
+              "100000": 25377167.566469
+            }
+          }
+        },
+        "patience": {
+          "trials": 12,
+          "selected": "t8_tbsame_b512_ub512_f16_nommap_faon_pin",
+          "qualityFailure": false,
+          "searchWallMs": 17116.716696000003,
+          "searchCpuMs": 46570,
+          "searchLoadMs": 4617.932651,
+          "selectedPeakRssKb": 455432,
+          "refScore": 253.5920195,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 270708.736196,
+            "10000": 2553036.911696,
+            "100000": 25376318.666696
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.635,
+          "meanRegret": 0.003739,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 265134.92274,
+            "10000": 2555997.835567,
+            "100000": 25464626.963842
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.29,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 263300.795725,
+            "10000": 2551392.26176,
+            "100000": 25432306.92211
+          }
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "arm": "EXPERT_SCRIPTED",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tbsame_b256_ub128_f16_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 35215.529507,
+          "searchCpuMs": 89960,
+          "searchLoadMs": 16078.850222000001,
+          "selectedPeakRssKb": 791416,
+          "refScore": 345.601533,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 380817.062507,
+            "10000": 3491230.859507,
+            "100000": 34595368.82950701
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 13,
+            "selected": "t6_tbsame_b256_ub128_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 20680.219677999998,
+            "searchCpuMs": 53690,
+            "searchLoadMs": 7809.112207,
+            "selectedPeakRssKb": 791416,
+            "refScore": 345.601533,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 366281.752678,
+              "10000": 3476695.549678,
+              "100000": 34580833.519678004
+            }
+          },
+          "10000": {
+            "trials": 13,
+            "selected": "t6_tbsame_b256_ub128_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 20680.219677999998,
+            "searchCpuMs": 53690,
+            "searchLoadMs": 7809.112207,
+            "selectedPeakRssKb": 791416,
+            "refScore": 345.601533,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 366281.752678,
+              "10000": 3476695.549678,
+              "100000": 34580833.519678004
+            }
+          },
+          "100000": {
+            "trials": 13,
+            "selected": "t6_tbsame_b256_ub128_f16_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 20680.219677999998,
+            "searchCpuMs": 53690,
+            "searchLoadMs": 7809.112207,
+            "selectedPeakRssKb": 791416,
+            "refScore": 345.601533,
+            "regret": 0,
+            "totalCostByJobs": {
+              "1000": 366281.752678,
+              "10000": 3476695.549678,
+              "100000": 34580833.519678004
+            }
+          }
+        },
+        "patience": {
+          "trials": 7,
+          "selected": "t6_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 13853.719508,
+          "searchCpuMs": 30320,
+          "searchLoadMs": 4903.869566,
+          "selectedPeakRssKb": 791072,
+          "refScore": 480.62716,
+          "regret": 0.3906974191575706,
+          "totalCostByJobs": {
+            "1000": 494480.87950800004,
+            "10000": 4820125.319507999,
+            "100000": 48076569.719508
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.14,
+          "meanRegret": 0.128887,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 403695.159673,
+            "10000": 3915000.772618,
+            "100000": 39028056.902068
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 7.715,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 403042.431193,
+            "10000": 3927916.333033,
+            "100000": 39176655.351433
+          }
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "arm": "OPTUNA",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t6_tb8_b256_ub64_f16_mmap_faoff_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 36314.550841,
+          "searchCpuMs": 97260,
+          "searchLoadMs": 15679.374396000005,
+          "selectedPeakRssKb": 790864,
+          "refScore": 337.8469655,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 374161.516341,
+            "10000": 3414784.205841,
+            "100000": 33821011.10084101
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 8,
+            "selected": "t6_tb8_b256_ub64_f16_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 14002.710253,
+            "searchCpuMs": 33200,
+            "searchLoadMs": 5686.028507,
+            "selectedPeakRssKb": 604306,
+            "refScore": 338.84859600000004,
+            "regret": 0.002964746178843607,
+            "totalCostByJobs": {
+              "1000": 352851.30625300005,
+              "10000": 3402488.670253,
+              "100000": 33898862.310253
+            }
+          },
+          "10000": {
+            "trials": 8,
+            "selected": "t6_tb8_b256_ub64_f16_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 14002.710253,
+            "searchCpuMs": 33200,
+            "searchLoadMs": 5686.028507,
+            "selectedPeakRssKb": 604306,
+            "refScore": 338.84859600000004,
+            "regret": 0.002964746178843607,
+            "totalCostByJobs": {
+              "1000": 352851.30625300005,
+              "10000": 3402488.670253,
+              "100000": 33898862.310253
+            }
+          },
+          "100000": {
+            "trials": 8,
+            "selected": "t6_tb8_b256_ub64_f16_nommap_faauto_pin",
+            "qualityFailure": false,
+            "searchWallMs": 14002.710253,
+            "searchCpuMs": 33200,
+            "searchLoadMs": 5686.028507,
+            "selectedPeakRssKb": 604306,
+            "refScore": 338.84859600000004,
+            "regret": 0.002964746178843607,
+            "totalCostByJobs": {
+              "1000": 352851.30625300005,
+              "10000": 3402488.670253,
+              "100000": 33898862.310253
+            }
+          }
+        },
+        "patience": {
+          "trials": 7,
+          "selected": "t6_tb8_b256_ub64_f16_nommap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 10889.628207,
+          "searchCpuMs": 28340,
+          "searchLoadMs": 4806.964393,
+          "selectedPeakRssKb": 604306,
+          "refScore": 338.84859600000004,
+          "regret": 0.002964746178843607,
+          "totalCostByJobs": {
+            "1000": 349738.224207,
+            "10000": 3399375.5882070004,
+            "100000": 33895749.228207
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.69,
+          "meanRegret": -0.002174,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 351739.15278,
+            "10000": 3385751.825872,
+            "100000": 33725878.556797
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.255,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 349681.168599,
+            "10000": 3384915.902574,
+            "100000": 33737263.242324
+          }
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "arm": "RANDOM_SEARCH",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t4_tb8_b512_ub64_f16_mmap_faauto_pin",
+          "qualityFailure": false,
+          "searchWallMs": 52164.142777,
+          "searchCpuMs": 180940,
+          "searchLoadMs": 17388.427282999997,
+          "selectedPeakRssKb": 791052,
+          "refScore": 587.110402,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 639274.544777,
+            "10000": 5923268.162777,
+            "100000": 58763204.34277701
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 8,
+            "selected": "t8_tb8_b64_ub64_f16_nommap_faoff_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12653.113312,
+            "searchCpuMs": 30720,
+            "searchLoadMs": 5139.778733,
+            "selectedPeakRssKb": 607168,
+            "refScore": 832.170624,
+            "regret": 0.41740057945694503,
+            "totalCostByJobs": {
+              "1000": 844823.7373119999,
+              "10000": 8334359.353312,
+              "100000": 83229715.513312
+            }
+          },
+          "10000": {
+            "trials": 8,
+            "selected": "t8_tb8_b64_ub64_f16_nommap_faoff_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12653.113312,
+            "searchCpuMs": 30720,
+            "searchLoadMs": 5139.778733,
+            "selectedPeakRssKb": 607168,
+            "refScore": 832.170624,
+            "regret": 0.41740057945694503,
+            "totalCostByJobs": {
+              "1000": 844823.7373119999,
+              "10000": 8334359.353312,
+              "100000": 83229715.513312
+            }
+          },
+          "100000": {
+            "trials": 8,
+            "selected": "t8_tb8_b64_ub64_f16_nommap_faoff_pin",
+            "qualityFailure": false,
+            "searchWallMs": 12653.113312,
+            "searchCpuMs": 30720,
+            "searchLoadMs": 5139.778733,
+            "selectedPeakRssKb": 607168,
+            "refScore": 832.170624,
+            "regret": 0.41740057945694503,
+            "totalCostByJobs": {
+              "1000": 844823.7373119999,
+              "10000": 8334359.353312,
+              "100000": 83229715.513312
+            }
+          }
+        },
+        "patience": {
+          "trials": 7,
+          "selected": "t8_tb8_b64_ub64_f16_nommap_faoff_pin",
+          "qualityFailure": false,
+          "searchWallMs": 10690.839977,
+          "searchCpuMs": 27480,
+          "searchLoadMs": 4358.459989,
+          "selectedPeakRssKb": 607168,
+          "refScore": 832.170624,
+          "regret": 0.41740057945694503,
+          "totalCostByJobs": {
+            "1000": 842861.463977,
+            "10000": 8332397.079976999,
+            "100000": 83227753.23997699
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.155,
+          "meanRegret": 0.353385,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 814741.040978,
+            "10000": 7966021.159088,
+            "100000": 79478822.340188
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.09,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 820735.25506,
+            "10000": 8047185.523112,
+            "100000": 80311688.203638
+          }
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "arm": "SHIYAN_EARLY_STOP",
+        "fixed24": {
+          "trials": 24,
+          "selected": "t8_tbsame_b256_ub256_q8_0_mmap_faon_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 29427.263847,
+          "searchCpuMs": 90540,
+          "searchLoadMs": 12598.158185000004,
+          "selectedPeakRssKb": 790832,
+          "refScore": 303.273945,
+          "regret": 0,
+          "totalCostByJobs": {
+            "1000": 332701.20884700003,
+            "10000": 3062166.713847,
+            "100000": 30356821.763847005
+          }
+        },
+        "adaptiveByJobs": {
+          "1000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b256_ub256_q8_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 19444.335132,
+            "searchCpuMs": 52740,
+            "searchLoadMs": 7431.509916,
+            "selectedPeakRssKb": 790940,
+            "refScore": 366.1367015,
+            "regret": 0.20728043914224145,
+            "totalCostByJobs": {
+              "1000": 385581.036632,
+              "10000": 3680811.350132,
+              "100000": 36633114.485132
+            }
+          },
+          "10000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b256_ub256_q8_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 19444.335132,
+            "searchCpuMs": 52740,
+            "searchLoadMs": 7431.509916,
+            "selectedPeakRssKb": 790940,
+            "refScore": 366.1367015,
+            "regret": 0.20728043914224145,
+            "totalCostByJobs": {
+              "1000": 385581.036632,
+              "10000": 3680811.350132,
+              "100000": 36633114.485132
+            }
+          },
+          "100000": {
+            "trials": 13,
+            "selected": "t8_tbsame_b256_ub256_q8_0_mmap_faauto_nopin",
+            "qualityFailure": false,
+            "searchWallMs": 19444.335132,
+            "searchCpuMs": 52740,
+            "searchLoadMs": 7431.509916,
+            "selectedPeakRssKb": 790940,
+            "refScore": 366.1367015,
+            "regret": 0.20728043914224145,
+            "totalCostByJobs": {
+              "1000": 385581.036632,
+              "10000": 3680811.350132,
+              "100000": 36633114.485132
+            }
+          }
+        },
+        "patience": {
+          "trials": 12,
+          "selected": "t8_tbsame_b256_ub256_q8_0_mmap_faauto_nopin",
+          "qualityFailure": false,
+          "searchWallMs": 18490.51538,
+          "searchCpuMs": 48750,
+          "searchLoadMs": 6987.796285,
+          "selectedPeakRssKb": 790940,
+          "refScore": 366.1367015,
+          "regret": 0.20728043914224145,
+          "totalCostByJobs": {
+            "1000": 384627.21688,
+            "10000": 3679857.5303800004,
+            "100000": 36632160.66538
+          }
+        },
+        "randomOrderAdaptive": {
+          "meanTrials": 9.47,
+          "meanRegret": 0.055167,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 331536.026993,
+            "10000": 3211578.146453,
+            "100000": 32011999.341053
+          }
+        },
+        "randomOrderPatience": {
+          "meanTrials": 8.035,
+          "qualityFailures": 0,
+          "meanTotalCostByJobs": {
+            "1000": 328527.032608,
+            "10000": 3197588.078301,
+            "100000": 31888198.535226
+          }
+        }
+      }
+    ]
+  },
+  "m672CostSurface": {
+    "perModel": [
+      {
+        "modelId": "smol135-q4",
+        "distinctSetups": 59,
+        "eligibleSetups": 20,
+        "disqualifiedSetups": 39,
+        "medianAbsRelError": {
+          "SURFACE": 0.60357,
+          "NEAREST": 0.562559,
+          "RANDOM": 0.696551,
+          "MEDIAN": 0.632403
+        },
+        "spearman": {
+          "SURFACE": -0.21203,
+          "NEAREST": -0.257628
+        }
+      },
+      {
+        "modelId": "smol360-q4",
+        "distinctSetups": 58,
+        "eligibleSetups": 58,
+        "disqualifiedSetups": 0,
+        "medianAbsRelError": {
+          "SURFACE": 0.302177,
+          "NEAREST": 0.531606,
+          "RANDOM": 0.884608,
+          "MEDIAN": 0.410626
+        },
+        "spearman": {
+          "SURFACE": 0.712756,
+          "NEAREST": 0.373833
+        }
+      },
+      {
+        "modelId": "qwen05-q4",
+        "distinctSetups": 60,
+        "eligibleSetups": 54,
+        "disqualifiedSetups": 6,
+        "medianAbsRelError": {
+          "SURFACE": 0.539355,
+          "NEAREST": 0.365981,
+          "RANDOM": 0.740903,
+          "MEDIAN": 0.339361
+        },
+        "spearman": {
+          "SURFACE": 0.301696,
+          "NEAREST": 0.367047
+        }
+      }
+    ],
+    "pooled": {
+      "eligibleSetups": 132,
+      "medianAbsRelError": {
+        "SURFACE": 0.427442,
+        "NEAREST": 0.505626,
+        "RANDOM": 0.82049,
+        "MEDIAN": 0.999695
+      },
+      "spearman": {
+        "SURFACE": 0.603408,
+        "NEAREST": 0.489005
+      }
+    },
+    "gates": {
+      "beatsRandomPooled": true,
+      "beatsNearestPooled": true,
+      "beatsNearestOnTwoOfThreeModels": false,
+      "spearmanAboveNearest": true
+    },
+    "verdict": "DROP"
+  },
+  "m673AdaptiveAllocation": {
+    "status": "SKIPPED",
+    "m671PairedMedianRelVsFixed": -0.000624,
+    "reason": "M672 was dropped. M671 met its preset gates, but those gates compared it only with patience and random order; paired against fixed 24 its full cost at 10,000 jobs differs by less than the noise floor, so it showed no real signal. Replay also cannot evaluate allocating trials to settings that were never measured."
+  },
+  "m674CrossModelTransfer": {
+    "rotations": [
+      {
+        "targetModel": "smol135-q4",
+        "sourceModels": [
+          "smol360-q4",
+          "qwen05-q4"
+        ],
+        "sourceTrainingRows": 112,
+        "candidateSetups": 59,
+        "eligibleCandidateSetups": 20,
+        "sharedAcrossAllThreeModels": 15,
+        "sharedEligibleOnTarget": 0,
+        "transfer": {
+          "regretCurveMean": 0.076093,
+          "setupsToWithinFloor": 13,
+          "trialsToWithinFloor": 28,
+          "wallMsToWithinFloor": 12182.606682
+        },
+        "coldStart": {
+          "regretCurveMean": 0.231829,
+          "setupsToWithinFloor": 22,
+          "trialsToWithinFloor": 38,
+          "wallMsToWithinFloor": 18232.006177
+        },
+        "scrambledMemory": {
+          "meanRegretCurveMean": 0.157046,
+          "medianRegretCurveMean": 0.098036,
+          "medianSetupsToWithinFloor": 12.5
+        },
+        "transferFirstFive": [
+          "t6_tbsame_b256_ub256_f16_nommap_faauto_pin",
+          "t8_tbsame_b512_ub256_f16_nommap_faoff_pin",
+          "t8_tbsame_b256_ub256_f16_nommap_faauto_nopin",
+          "t4_tbsame_b512_ub256_q4_0_nommap_faauto_pin",
+          "t6_tbsame_b512_ub256_f16_mmap_faauto_nopin"
+        ]
+      },
+      {
+        "targetModel": "smol360-q4",
+        "sourceModels": [
+          "smol135-q4",
+          "qwen05-q4"
+        ],
+        "sourceTrainingRows": 74,
+        "candidateSetups": 58,
+        "eligibleCandidateSetups": 58,
+        "sharedAcrossAllThreeModels": 15,
+        "sharedEligibleOnTarget": 15,
+        "transfer": {
+          "regretCurveMean": 0.073782,
+          "setupsToWithinFloor": 15,
+          "trialsToWithinFloor": 30,
+          "wallMsToWithinFloor": 25295.420298
+        },
+        "coldStart": {
+          "regretCurveMean": 0.115293,
+          "setupsToWithinFloor": 4,
+          "trialsToWithinFloor": 7,
+          "wallMsToWithinFloor": 5907.347318
+        },
+        "scrambledMemory": {
+          "meanRegretCurveMean": 0.253294,
+          "medianRegretCurveMean": 0.207031,
+          "medianSetupsToWithinFloor": 28
+        },
+        "transferFirstFive": [
+          "t6_tb8_b256_ub256_q4_0_nommap_faauto_pin",
+          "t8_tb8_b256_ub128_q4_0_nommap_faauto_pin",
+          "t6_tb8_b512_ub128_q4_0_nommap_faon_pin",
+          "t6_tbsame_b256_ub256_q8_0_nommap_faauto_pin",
+          "t6_tbsame_b128_ub32_q4_0_nommap_faauto_pin"
+        ]
+      },
+      {
+        "targetModel": "qwen05-q4",
+        "sourceModels": [
+          "smol135-q4",
+          "smol360-q4"
+        ],
+        "sourceTrainingRows": 78,
+        "candidateSetups": 60,
+        "eligibleCandidateSetups": 54,
+        "sharedAcrossAllThreeModels": 15,
+        "sharedEligibleOnTarget": 15,
+        "transfer": {
+          "regretCurveMean": 0.467587,
+          "setupsToWithinFloor": 12,
+          "trialsToWithinFloor": 24,
+          "wallMsToWithinFloor": 32260.995608
+        },
+        "coldStart": {
+          "regretCurveMean": 0.240122,
+          "setupsToWithinFloor": 53,
+          "trialsToWithinFloor": 83,
+          "wallMsToWithinFloor": 140119.282209
+        },
+        "scrambledMemory": {
+          "meanRegretCurveMean": 0.172843,
+          "medianRegretCurveMean": 0.147688,
+          "medianSetupsToWithinFloor": 20
+        },
+        "transferFirstFive": [
+          "t8_tb4_b512_ub512_q8_0_mmap_faon_nopin",
+          "t8_tbsame_b512_ub256_f16_nommap_faoff_pin",
+          "t8_tbsame_b512_ub512_q8_0_mmap_faauto_nopin",
+          "t8_tbsame_b512_ub256_f16_mmap_faauto_nopin",
+          "t8_tbsame_b256_ub256_q8_0_nommap_faauto_nopin"
+        ]
+      }
+    ],
+    "pooled": {
+      "transfer": 0.205821,
+      "coldStart": 0.195748,
+      "scrambledMemory": 0.194394
+    },
+    "gates": {
+      "beatsColdOnTwoOfThree": true,
+      "beatsScrambledOnTwoOfThree": true,
+      "pooledBeatsCold": false,
+      "pooledBeatsScrambled": false
+    },
+    "verdict": "DROP"
+  },
+  "sensitivityAllTrialsMedianReference": {
+    "note": "Sensitivity only: reference score = median over all logged trials of the setup, including the slow first confirmation repeat.",
+    "m671": {
+      "verdict": "PASS",
+      "gates": {
+        "medianTrialsAtMost18": true,
+        "medianRegretWithinNoiseFloor": true,
+        "noExtraQualityFailures": true,
+        "totalCostNotAbovePatience": true,
+        "totalCostNotAboveRandomOrderAdaptive": true
+      },
+      "summary": {
+        "sequences": 12,
+        "fixed24": {
+          "medianTrials": 24,
+          "qualityFailures": 0,
+          "medianTotalCostByJobs": {
+            "1000": 400497.400682,
+            "10000": 3758769.327932,
+            "100000": 37341488.600432
+          }
+        },
+        "adaptive": {
+          "medianTrials": 11.5,
+          "trialsPerSequence": [
+            23,
+            11,
+            6,
+            17,
+            9,
+            12,
+            8,
+            13,
+            13,
+            8,
+            8,
+            13
+          ],
+          "medianRegret": 0.012591,
+          "qualityFailures": 0,
+          "medianSearchWallMs": 12759.720894,
+          "medianTotalCostByJobs": {
+            "1000": 414122.657806,
+            "10000": 4009128.501555,
+            "100000": 39959186.939056
+          }
+        },
+        "patience": {
+          "medianTrials": 7.5,
+          "trialsPerSequence": [
+            22,
+            10,
+            6,
+            16,
+            8,
+            6,
+            7,
+            12,
+            7,
+            7,
+            7,
+            12
+          ],
+          "medianRegret": 0.021206,
+          "qualityFailures": 0,
+          "medianTotalCostByJobs": {
+            "1000": 414392.41523,
+            "10000": 4017276.04898,
+            "100000": 40046112.38648
+          }
+        },
+        "randomOrderAdaptive": {
+          "medianOfMeanTrials": 9.505,
+          "medianOfMeanRegret": 0.064613,
+          "medianOfMeanTotalCostByJobs": {
+            "1000": 424260.20441,
+            "10000": 4143035.286447,
+            "100000": 41330786.106822
+          }
+        },
+        "randomOrderPatience": {
+          "medianOfMeanTrials": 8.11,
+          "medianOfMeanTotalCostByJobs": {
+            "1000": 422970.70701,
+            "10000": 4145058.098468,
+            "100000": 41365932.013043
+          }
+        },
+        "medianFixedSearchWallMs": 27356.075432
+      }
+    },
+    "m672": {
+      "verdict": "DROP",
+      "gates": {
+        "beatsRandomPooled": true,
+        "beatsNearestPooled": false,
+        "beatsNearestOnTwoOfThreeModels": false,
+        "spearmanAboveNearest": true
+      },
+      "pooled": {
+        "eligibleSetups": 132,
+        "medianAbsRelError": {
+          "SURFACE": 0.379699,
+          "NEAREST": 0.329346,
+          "RANDOM": 0.753199,
+          "MEDIAN": 0.999693
+        },
+        "spearman": {
+          "SURFACE": 0.628746,
+          "NEAREST": 0.531418
+        }
+      }
+    },
+    "m674": {
+      "verdict": "DROP",
+      "gates": {
+        "beatsColdOnTwoOfThree": true,
+        "beatsScrambledOnTwoOfThree": true,
+        "pooledBeatsCold": true,
+        "pooledBeatsScrambled": false
+      },
+      "pooled": {
+        "transfer": 0.142522,
+        "coldStart": 0.170394,
+        "scrambledMemory": 0.125597
+      }
+    }
+  },
+  "ideasWithRealSignal": [],
+  "m671PresetVerdict": "PASS",
+  "m675Recommendation": "NO_TIMED_TEST_FOR_THESE_IDEAS",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "receiptSha256": "d4573a9e91c40f3cd3a2a89f5bc3c4947e490d4cfd09e6b26e562735bb02b893"
+}
