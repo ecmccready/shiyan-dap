@@ -1,0 +1,15 @@
+{
+  "title": "Demonstration 2: Node.js record aggregation (Shiyan demonstration, not a customer result)",
+  "demonstration": true,
+  "current": { "id": "current", "label": "Current: parallel arrays and Map", "argv": ["node", "src/lib/autonomous-heterogeneous-compute/m683-demo/records_current.mjs", "1500000"], "cwd": "../../../.." },
+  "candidates": [
+    { "id": "candidate-objects", "label": "Candidate: record objects and plain-object grouping", "argv": ["node", "src/lib/autonomous-heterogeneous-compute/m683-demo/records_candidate.mjs", "1500000"], "cwd": "../../../.." }
+  ],
+  "answerCheck": { "type": "command", "argv": ["node", "src/lib/autonomous-heterogeneous-compute/m683-demo/check_records.mjs", "1500000"], "cwd": "../../../.." },
+  "repeats": { "searchPairs": 3, "confirmationPairs": 8 },
+  "timeBudgetMinutes": 12,
+  "seed": 683002,
+  "cacheState": "NEW_INPUT",
+  "lifecyclePhase": "STEADY_STATE",
+  "perRunTimeoutSeconds": 60
+}
