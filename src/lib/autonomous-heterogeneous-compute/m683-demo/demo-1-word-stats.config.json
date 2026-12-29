@@ -1,0 +1,15 @@
+{
+  "title": "Demonstration 1: Python word statistics (Shiyan demonstration, not a customer result)",
+  "demonstration": true,
+  "current": { "id": "current", "label": "Current: plain lists and dicts", "argv": ["python3", "src/lib/autonomous-heterogeneous-compute/m683-demo/word_stats_current.py", "800000"], "cwd": "../../../.." },
+  "candidates": [
+    { "id": "candidate-counter", "label": "Candidate: collections.Counter with grouped checksum", "argv": ["python3", "src/lib/autonomous-heterogeneous-compute/m683-demo/word_stats_candidate.py", "800000"], "cwd": "../../../.." }
+  ],
+  "answerCheck": { "type": "command", "argv": ["python3", "src/lib/autonomous-heterogeneous-compute/m683-demo/check_word_stats.py", "800000"], "cwd": "../../../.." },
+  "repeats": { "searchPairs": 3, "confirmationPairs": 8 },
+  "timeBudgetMinutes": 12,
+  "seed": 683001,
+  "cacheState": "NEW_INPUT",
+  "lifecyclePhase": "STEADY_STATE",
+  "perRunTimeoutSeconds": 60
+}
