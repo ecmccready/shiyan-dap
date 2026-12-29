@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M366 - Additive /workbench Agent Workload Loop Studio mount.
  * PR 19 of 20 in the M348-M367 Agent-Acquired Distributed Workload Loop sequential additive rollout
@@ -1224,4 +1226,4 @@ export function AgentWorkloadLoopStudioMount() {
   );
 }
 
-export default AgentWorkloadLoopStudioMount;
+export default isolateWorkbenchPanel(AgentWorkloadLoopStudioMount);

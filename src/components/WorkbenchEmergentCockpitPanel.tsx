@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -647,4 +649,4 @@ export function WorkbenchEmergentCockpitPanel() {
   );
 }
 
-export default WorkbenchEmergentCockpitPanel;
+export default isolateWorkbenchPanel(WorkbenchEmergentCockpitPanel);

@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+// Bundled at build time so deployed servers render the committed receipt without reading repository files.
+import committedM488Receipt from "../m488-best-baseline-rerun/receipts/m488-best-baseline-rerun-receipt.json";
+import committedM670Receipt from "./receipts/m670-fair-tuning-receipt.json";
 import v03Fixture from "../../../fixtures/capability/adaptive-compute-v03.json";
 import { buildMeasuredAdvantageView } from "@/lib/autonomous-heterogeneous-compute/m658-measured-advantage-payload";
 import { buildLlmInferenceAdvantageView } from "@/lib/autonomous-heterogeneous-compute/m663-llm-inference-payload";
@@ -89,6 +92,9 @@ interface M488RerunReceiptShape {
 }
 
 function loadM488RerunReceipt(rootDir: string): M488RerunReceiptShape {
+  if (path.resolve(rootDir) === path.resolve(process.cwd())) {
+    return JSON.parse(JSON.stringify(committedM488Receipt)) as M488RerunReceiptShape;
+  }
   const fullPath = path.join(
     rootDir,
     "src/lib/m488-best-baseline-rerun/receipts/m488-best-baseline-rerun-receipt.json"
@@ -115,6 +121,9 @@ interface M670ReceiptShape {
 }
 
 function loadM670Receipt(rootDir: string): M670ReceiptShape {
+  if (path.resolve(rootDir) === path.resolve(process.cwd())) {
+    return JSON.parse(JSON.stringify(committedM670Receipt)) as M670ReceiptShape;
+  }
   const fullPath = path.join(
     rootDir,
     "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json"

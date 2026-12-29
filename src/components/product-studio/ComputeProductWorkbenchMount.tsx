@@ -1,5 +1,7 @@
 "use client";
 
+import { isolateWorkbenchPanel } from "@/components/commercial/WorkbenchPanelBoundary";
+
 /**
  * M306 - Additive /workbench Premium Compute Product Studio mount.
  * PR 19 of 20 in the M288-M307 sequential additive rollout (Pass 2: Premium Calm Compute Product UI/UX).
@@ -136,4 +138,4 @@ export function ComputeProductWorkbenchMount() {
   return <ComputeProductWorkbenchMountFrame payload={payload} loading={loading} errorMessage={errorMessage} />;
 }
 
-export default ComputeProductWorkbenchMount;
+export default isolateWorkbenchPanel(ComputeProductWorkbenchMount);

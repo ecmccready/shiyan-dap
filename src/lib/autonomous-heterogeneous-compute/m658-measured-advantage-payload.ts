@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+// Bundled at build time so deployed servers render the committed receipt without reading repository files.
+import committedCpuReceipt from "./receipts/m655-cpu-measured-receipt.json";
 import { sha256Canonical } from "@/lib/autonomous-heterogeneous-compute/m645-five-term-cpu-instrumentation";
 import { importGpuReceipt, loadCommittedGpuReceipt } from "@/lib/autonomous-heterogeneous-compute/m657-nvidia-gpu-receipt";
 
@@ -75,12 +75,8 @@ interface CpuReceipt {
   }>;
 }
 
-function readJson(rel: string): unknown {
-  return JSON.parse(readFileSync(path.join(process.cwd(), rel), "utf8")) as unknown;
-}
-
 export function loadCpuMeasuredReceipt(): CpuReceipt {
-  return readJson("src/lib/autonomous-heterogeneous-compute/receipts/m655-cpu-measured-receipt.json") as CpuReceipt;
+  return JSON.parse(JSON.stringify(committedCpuReceipt)) as CpuReceipt;
 }
 
 export function verifyCpuReceiptSeal(receipt: CpuReceipt): boolean {
