@@ -26,6 +26,7 @@ import { resolveCommercialProgressionStoragePolicy } from "@/lib/commercial-prog
 export const M645_MILESTONE = "M645" as const;
 
 export type ComputeSubstrate = "CPU_LIVE" | "SIMULATION_ONLY";
+export type EvidenceClass = "MODELED" | "MEASURED_HOST_PROBE" | "SIMULATION_ONLY";
 export type GpuTpuStatus = "NOT_AVAILABLE";
 export type CustomerSavingsStatus = "UNMEASURED_UNTIL_CUSTOMER_RUN";
 
@@ -42,7 +43,8 @@ export interface FiveTermWorkloadProfile {
   readonly workloadId: string;
   readonly regime: string;
   readonly substrate: ComputeSubstrate;
-  readonly liveHardwareMeasured: boolean;
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly gpuTpuStatus: GpuTpuStatus;
   readonly customerSavingsStatus: CustomerSavingsStatus;
   readonly oracleVerified: boolean;
@@ -85,6 +87,7 @@ export interface FiveTermValidationResult {
 export interface LiveCpuHardwareProbeResult {
   readonly probeId: string;
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MEASURED_HOST_PROBE";
   readonly liveHardwareMeasured: true;
   readonly gpuTpuStatus: "NOT_AVAILABLE";
   readonly oracleVerified: boolean;
@@ -120,6 +123,8 @@ export interface M645FiveTermManifest {
   readonly milestone: typeof M645_MILESTONE;
   readonly status: "M645_FIVE_TERM_CPU_INSTRUMENTATION_VERIFIED";
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly gpuTpuStatus: "NOT_AVAILABLE";
   readonly customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN";
   readonly costTermsCount: 5;
@@ -211,7 +216,8 @@ function makeWorkloadProfile(input: {
     workloadId: input.workloadId,
     regime: input.regime,
     substrate: "CPU_LIVE",
-    liveHardwareMeasured: true,
+    evidenceClass: "MODELED",
+    liveHardwareMeasured: false,
     gpuTpuStatus: "NOT_AVAILABLE",
     customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN",
     oracleVerified: true,
@@ -478,6 +484,7 @@ export function measureLiveCpuWorkloadProbe(tileSize = 32): LiveCpuHardwareProbe
   return {
     probeId: `m645-live-cpu-tile-${n}`,
     substrate: "CPU_LIVE",
+    evidenceClass: "MEASURED_HOST_PROBE",
     liveHardwareMeasured: true,
     gpuTpuStatus: "NOT_AVAILABLE",
     oracleVerified,
@@ -618,6 +625,8 @@ export function buildM645Manifest(): M645FiveTermManifest {
     milestone: M645_MILESTONE,
     status: "M645_FIVE_TERM_CPU_INSTRUMENTATION_VERIFIED" as const,
     substrate: "CPU_LIVE" as const,
+    evidenceClass: "MODELED" as const,
+    liveHardwareMeasured: false as const,
     gpuTpuStatus: "NOT_AVAILABLE" as const,
     customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN" as const,
     costTermsCount: 5 as const,

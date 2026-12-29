@@ -85,6 +85,7 @@ const card = buildFrontierRedefinitionCardView();
 
 assert(m640.status === "M640_FRONTIER_DELTA_ENGINE_VERIFIED", "M640 status");
 assert(m641.status === "M641_FULL_SYSTEM_ECONOMICS_VERIFIED", "M641 status");
+assert(m641.cpuAmortization.substrate === "MODELED" && m641.cpuAmortization.claimStatus === "UNPROVEN" && m641.cpuAmortization.liveHardwareMeasured === false, "M641 amortization must be MODELED/UNPROVEN");
 assert(m642.status === "FRONTIER_REDEFINITION_LEDGER_SEALED", "M642 status");
 assert(
   m643.frontierRedefinitionMerkleRoot === m642.frontierRedefinitionMerkleRoot,

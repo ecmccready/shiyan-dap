@@ -9,6 +9,12 @@ const m2 = buildM645Manifest();
 
 assert.equal(m1.status, "M645_FIVE_TERM_CPU_INSTRUMENTATION_VERIFIED");
 assert.equal(m1.substrate, "CPU_LIVE");
+assert.equal(m1.evidenceClass, "MODELED");
+assert.equal(m1.liveHardwareMeasured, false);
+for (const w of m1.canonicalWorkloads) {
+  assert.equal(w.evidenceClass, "MODELED");
+  assert.equal(w.liveHardwareMeasured, false);
+}
 assert.equal(m1.gpuTpuStatus, "NOT_AVAILABLE");
 assert.equal(m1.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN");
 assert.equal(m1.canonicalManifestSha256, m2.canonicalManifestSha256, "M645 manifest digest must be deterministic");

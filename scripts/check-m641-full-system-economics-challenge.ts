@@ -1,4 +1,8 @@
-import { buildM641Manifest } from "@/lib/frontier-redefinition/m641-full-system-economics-challenge";
+import {
+  buildM641Manifest,
+  evaluateCpuAmortizationPoint,
+  REFERENCE_CPU_AMORTIZATION_PARAMS,
+} from "@/lib/frontier-redefinition/m641-full-system-economics-challenge";
 
 function assert(cond: boolean, message: string): void {
   if (!cond) {
@@ -14,19 +18,48 @@ assert(
   m1.status === "M641_FULL_SYSTEM_ECONOMICS_VERIFIED",
   `unexpected status: ${m1.status}`,
 );
+
+// Label checks: M641 amortization is MODELED and UNPROVEN, never CPU_LIVE measured or unqualified PROMOTED
+assert(m1.cpuAmortization.substrate === "MODELED", "amortization substrate must be MODELED");
+assert(m1.cpuAmortization.evidenceClass === "MODELED", "amortization evidenceClass must be MODELED");
+assert(m1.cpuAmortization.liveHardwareMeasured === false, "amortization must not claim liveHardwareMeasured");
+assert(m1.cpuAmortization.claimStatus === "UNPROVEN", "modeled claimStatus must be UNPROVEN");
 assert(
-  m1.cpuAmortization.singleRunN1.verdict === "NOT_PROMOTED" &&
-    m1.cpuAmortization.singleRunN1.netAdvantagePct < 0,
-  "N=1 must be honestly NOT_PROMOTED with negative net advantage",
+  (m1.cpuAmortization.singleRunN1.verdict as string) !== "PROMOTED" &&
+    (m1.cpuAmortization.tenRunN10.verdict as string) !== "PROMOTED",
+  "modeled amortization must not carry unqualified PROMOTED",
 );
-assert(m1.cpuAmortization.breakEvenRunsNStar === 2, "expected N* = 2");
+
+// Arithmetic consistency checks (independent of any target outcome)
+const recomputedN1 = evaluateCpuAmortizationPoint(REFERENCE_CPU_AMORTIZATION_PARAMS, 1);
+const recomputedN10 = evaluateCpuAmortizationPoint(REFERENCE_CPU_AMORTIZATION_PARAMS, 10);
 assert(
-  m1.cpuAmortization.tenRunN10.verdict === "PROMOTED" &&
-    m1.cpuAmortization.tenRunN10.netAdvantagePct > 0,
-  "N=10 must be PROMOTED with positive net advantage",
+  m1.cpuAmortization.singleRunN1.netAdvantagePct === recomputedN1.netAdvantagePct &&
+    m1.cpuAmortization.singleRunN1.adaptedTotalUnits === recomputedN1.adaptedTotalUnits,
+  "N=1 amortization arithmetic must match formula",
 );
 assert(
-  m1.evidenceOnly === true &&
+  m1.cpuAmortization.tenRunN10.netAdvantagePct === recomputedN10.netAdvantagePct &&
+    m1.cpuAmortization.tenRunN10.adaptedTotalUnits === recomputedN10.adaptedTotalUnits,
+  "N=10 amortization arithmetic must match formula",
+);
+const perRunSavings =
+  REFERENCE_CPU_AMORTIZATION_PARAMS.baselinePerRunUnits -
+  (REFERENCE_CPU_AMORTIZATION_PARAMS.adaptedPerRunUnits +
+    REFERENCE_CPU_AMORTIZATION_PARAMS.lookupCostPerRunUnits);
+const expectedNStar =
+  perRunSavings > 0
+    ? Math.floor(REFERENCE_CPU_AMORTIZATION_PARAMS.constructionCostUnits / perRunSavings) + 1
+    : null;
+assert(
+  m1.cpuAmortization.breakEvenRunsNStar === expectedNStar,
+  "break-even N* must match arithmetic formula",
+);
+
+assert(
+  m1.evidenceClass === "MODELED" &&
+    m1.claimStatus === "UNPROVEN" &&
+    m1.evidenceOnly === true &&
     m1.canOverrideCpuGate === false &&
     m1.liveHardwareMeasured === false &&
     m1.customerSavingsStatus === "UNMEASURED_UNTIL_CUSTOMER_RUN",
@@ -44,6 +77,9 @@ console.log(
     {
       milestone: m1.milestone,
       status: m1.status,
+      evidenceClass: m1.evidenceClass,
+      claimStatus: m1.claimStatus,
+      liveHardwareMeasured: m1.liveHardwareMeasured,
       n1: {
         verdict: m1.cpuAmortization.singleRunN1.verdict,
         netAdvantagePct: m1.cpuAmortization.singleRunN1.netAdvantagePct,
