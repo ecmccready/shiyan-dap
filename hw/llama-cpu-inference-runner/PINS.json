@@ -1,0 +1,72 @@
+{
+  "llamaCpp": {
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "tag": "b13735",
+    "commit": "fd36a77cf9f29abaabf0ab43dbd0667110077e15",
+    "tarballUrl": "https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13735.tar.gz",
+    "tarballSha256": "cd90709e82c94df2d7499e7fd6fec15b5f4e5025eda783f79bbd0e739aa78430",
+    "license": "MIT"
+  },
+  "models": [
+    {
+      "id": "smol135-q4",
+      "family": "smol135",
+      "quant": "Q4_K_M",
+      "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/f0a2b81d63eb57be0e90e82e327e03a7fc66a7dc/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+      "license": "Apache-2.0",
+      "original": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    {
+      "id": "smol135-q8",
+      "family": "smol135",
+      "quant": "Q8_0",
+      "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "url": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/f0a2b81d63eb57be0e90e82e327e03a7fc66a7dc/SmolLM2-135M-Instruct-Q8_0.gguf",
+      "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
+      "license": "Apache-2.0",
+      "original": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    {
+      "id": "smol360-q4",
+      "family": "smol360",
+      "quant": "Q4_K_M",
+      "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/7be6f65f1db715fe5dc5a4634c0d459b4eed42ec/SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+      "license": "Apache-2.0",
+      "original": "HuggingFaceTB/SmolLM2-360M-Instruct"
+    },
+    {
+      "id": "smol360-q8",
+      "family": "smol360",
+      "quant": "Q8_0",
+      "file": "SmolLM2-360M-Instruct-Q8_0.gguf",
+      "url": "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/7be6f65f1db715fe5dc5a4634c0d459b4eed42ec/SmolLM2-360M-Instruct-Q8_0.gguf",
+      "sha256": "c004ac34cce45e03e4452bca472535bc371fcb0d07ae560bba2c57ce4a284b7b",
+      "license": "Apache-2.0",
+      "original": "HuggingFaceTB/SmolLM2-360M-Instruct"
+    },
+    {
+      "id": "qwen05-q4",
+      "family": "qwen05",
+      "quant": "Q4_K_M",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "license": "Apache-2.0",
+      "original": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    {
+      "id": "qwen05-q8",
+      "family": "qwen05",
+      "quant": "Q8_0",
+      "file": "qwen2.5-0.5b-instruct-q8_0.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf",
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "license": "Apache-2.0",
+      "original": "Qwen/Qwen2.5-0.5B-Instruct"
+    }
+  ]
+}

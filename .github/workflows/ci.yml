@@ -384,5 +384,20 @@ jobs:
       - name: Verify M659 measured advantage convergence
         run: npx tsx scripts/check-m659-measured-advantage-convergence.ts
 
+      - name: Verify M660 LLM inference protocol
+        run: npx tsx scripts/check-m660-llm-inference-protocol.ts
+
+      - name: Verify M661 LLM tuning advantage
+        run: npx tsx scripts/check-m661-llm-tuning-advantage.ts
+
+      - name: Verify M662 LLM learning curve
+        run: npx tsx scripts/check-m662-llm-learning-curve.ts
+
+      - name: Verify M663 LLM inference API and Studio
+        run: npx tsx scripts/check-m663-llm-inference-api-ui.ts
+
+      - name: Verify M664 LLM inference convergence
+        run: npx tsx scripts/check-m664-llm-inference-convergence.ts
+
       - name: Production build
         run: npm run build
