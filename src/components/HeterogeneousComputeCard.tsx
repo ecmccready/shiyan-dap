@@ -357,6 +357,10 @@ export function HeterogeneousComputeCard() {
             MEASURED CPU RECEIPT · GPU {view.measuredAdvantage.gpuStatus}
           </span>
         </div>
+        <div className="mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-200">
+          <span className="font-semibold text-amber-100">Correction (Optuna win withdrawn; memory-only vs defaults): </span>
+          {view.llmInferenceAdvantage.correctionNotice}
+        </div>
         <p className="mt-3 text-xs leading-relaxed text-[#94a3b8]">
           {view.measuredAdvantage.modelledFigureNotice} Host {view.measuredAdvantage.hostCpuModel} on{" "}
           {view.measuredAdvantage.hostDateIso}. Receipt {view.measuredAdvantage.cpuReceiptSha256.slice(0, 12)}….
@@ -424,8 +428,8 @@ export function HeterogeneousComputeCard() {
           Host {view.llmInferenceAdvantage.hostCpuModel} on {view.llmInferenceAdvantage.hostDateIso}. Receipt{" "}
           {view.llmInferenceAdvantage.receiptSha256.slice(0, 12)}…. Noise floor{" "}
           {(view.llmInferenceAdvantage.noiseFloor * 100).toFixed(2)}%. Shiyan beat expert:{" "}
-          {String(view.llmInferenceAdvantage.shiyanBeatExpert)}. Shiyan beat Optuna:{" "}
-          {String(view.llmInferenceAdvantage.shiyanBeatOptuna)} on held-out execution cost; N=1 total beat Optuna:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatExpert)}. Historic receipt Optuna flag:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatOptuna)} (WITHDRAWN due to unstable quality check); N=1 total beat Optuna:{" "}
           {String(view.llmInferenceAdvantage.shiyanBeatOptunaOnN1)}; N=1 total beat expert:{" "}
           {String(view.llmInferenceAdvantage.shiyanBeatExpertOnN1)}. Virtual chip reduced real runs:{" "}
           {String(view.llmInferenceAdvantage.virtualChipReducedRealRuns)}. Memory compounding:{" "}

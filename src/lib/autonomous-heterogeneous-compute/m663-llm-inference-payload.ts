@@ -13,6 +13,8 @@ export interface LlmInferenceAdvantageView {
   readonly machineTooNoisy: boolean;
   readonly shiyanBeatExpert: boolean;
   readonly shiyanBeatOptuna: boolean;
+  readonly optunaWinWithdrawn: boolean;
+  readonly correctionNotice: string;
   readonly virtualChipReducedRealRuns: boolean;
   readonly virtualChipRecommendation: string;
   readonly compounding: string;
@@ -116,6 +118,9 @@ export function buildLlmInferenceAdvantageView(): LlmInferenceAdvantageView {
     machineTooNoisy: receipt.noiseFloor.machineTooNoisy,
     shiyanBeatExpert: receipt.test1.shiyanBeatExpert,
     shiyanBeatOptuna: receipt.test1.shiyanBeatOptuna,
+    optunaWinWithdrawn: true,
+    correctionNotice:
+      "CORRECTION: The M661 PROMOTED verdict vs Optuna is withdrawn. Non-held-out runs on an 8-CPU Linux Xeon host (note: the M660 receipt host had 4 CPUs, so this is not a same-machine reproduction) showed multi-threaded CPU execution (threads=4) causes nondeterministic float reductions at near-tie logits even at temp=0 seed=1; combined with positional word-match min()/stability gating applied only to kv!=f16 (while f16 passed even at 0.25 agreement), this explains why Optuna's lowest-cost candidate (t4_b32_ub16_q8_mmap_q4, 921.25) was rejected while passing for expert and Shiyan. Apparent ~10% gains vs defaults on compositeCost (wallMs + peakRssMiB) are memory-only (283,000 vs 386,528 KiB), not speed (held-out wall medians 590-611 ms overlap). The sealed receipt is retained unchanged.",
     shiyanBeatOptunaOnN1: receipt.test1.shiyanBeatOptunaOnN1 ?? false,
     shiyanBeatExpertOnN1: receipt.test1.shiyanBeatExpertOnN1 ?? false,
     virtualChipReducedRealRuns: receipt.test1.virtualChipReducedRealRuns,
