@@ -24,6 +24,22 @@ We do not claim that Shiyan beats free tuning tools.
 
 Savings for customers are unknown until a customer runs their own workload. Learning from past runs is our hoped-for advantage, but it has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
 
+## What we offer
+
+- **A. Compute Optimization Platform** (First commercial product). Offered now, through a paid pilot or license. A buyer brings a workload, runs it through Workspace A and Workbench B, and receives results whose answers are checked for correctness, plus compute-cost measurements.
+- **B. Virtual Silicon Foundry** (Differentiating technology). Simulation-only research. It has not improved results in our tests so far. [Pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681) found the virtual chip did not reduce real runs. The research covers workload-defined chip architectures, competing topologies, multiscale computational geometry and learned metric optimization.
+- **C. Reusable Design Network** (Long-term recurring opportunity). Planned, and it depends on demand. The intent is that verified architectures become reusable, forkable and potentially licensable assets.
+
+## Commercial sequence
+
+1. **First: Compute Optimization.** Sell measurable CPU workload optimization. This is the most straightforward route to the first invoice.
+2. **Second: Workbench pipeline.** Make workload declaration, execution, verification, acceptance and recurring measurement effortless for a buyer. Verification here means answers are checked for correctness.
+3. **Third: Multiscale Virtual Silicon.** Goal: demonstrate that workload-specific virtual architectures improve the optimization objective compared with simpler baselines.
+4. **Fourth: Reusable Design Network.** Goal: introduce commercial design publication, licensing, royalties and reuse once there is demonstrable demand for the assets.
+5. **Fifth: Autonomous optimization.** Goal: make Workspace A increasingly capable of discovering, selecting, executing and retaining superior strategies without manual intervention.
+
+Steps 3 to 5 are goals.
+
 ## Start here
 
 - **Try it:** the [Workbench](https://shiyan-dap.vercel.app/workbench), including [what we've proven](https://shiyan-dap.vercel.app/workbench#proven-results).
