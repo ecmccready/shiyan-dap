@@ -1,10 +1,10 @@
 import WhatYouGet from "@/components/WhatYouGet";
 import Link from "next/link";
+import CustomerPathStrip from "@/components/nav/CustomerPathStrip";
 import PilotJourneyProgress from "@/components/PilotJourneyProgress";
 import EconomicBenefitForm from "@/components/EconomicBenefitForm";
 import PilotReadiness from "@/components/PilotReadiness";
 import ExternalConfirmation from "@/components/ExternalConfirmation";
-import JourneyNote from "@/components/JourneyNote";
 import SiteHeader from "@/components/SiteHeader";
 import LicensingNotice from "@/components/LicensingNotice";
 import { VirtualSiliconEvidenceEntry } from "@/components/capability/VirtualSiliconEvidenceEntry";
@@ -23,36 +23,48 @@ export default function PilotPage() {
     <div className="bg-black text-white">
       <SiteHeader brand="Shiyan DAP" section="Pilot" />
     </div>
-    <main className="mx-auto max-w-5xl space-y-6 p-6">
-      <h1 className="text-xl font-semibold">30-day Silicon Proof-to-Pilot</h1>
+<nav aria-label="Customer path on the pilot page" className="border-b border-white/[0.08] bg-[#0c0f14]">
+      <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6">
+        <CustomerPathStrip />
+      </div>
+    </nav>
+    <main className="mx-auto max-w-5xl space-y-6 break-words px-4 py-6 sm:p-6">
+      <h1 className="text-2xl font-semibold tracking-tight">30-day Silicon Proof-to-Pilot</h1>
+      <section aria-label="Next step" data-pilot-next-step className="flex flex-col gap-4 rounded-xl border border-white/[0.08] bg-[#11151c] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-medium text-white">Next step: review your proof</p>
+          <p className="mt-1 text-sm text-zinc-400">A paid pilot follows accepted evidence from your own workload.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/workbench/acceptance" className="inline-flex min-h-11 items-center rounded-full bg-[#2dd4bf] px-5 py-2 text-sm font-medium text-[#061311] hover:bg-[#5eead4]">
+            Go to Acceptance →
+          </Link>
+          <Link href="/workbench/proof" className="inline-flex min-h-11 items-center rounded-full border border-white/[0.12] px-5 py-2 text-sm text-white hover:border-white/[0.24]">
+            View Proof
+          </Link>
+        </div>
+      </section>
       <BusinessArchitecture />
       <ThirtyDayPath />
       <CustomerJourney />
       <CommercialModel />
       <section className="space-y-2 text-sm">
         <p>Assessment, then a baseline, then measured proof, then a paid pilot or a licensing offer. Payment follows verified improvement.</p>
-        <p>What to bring is the list already on <Link className="underline" href="/assess">/assess</Link>:</p>
+        <p>What to bring to a <Link className="underline" href="/assess">workload assessment</Link>:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>The workload: what is computed, and the input size.</li>
           <li>The current implementation, or a precise description of it.</li>
           <li>The number you care about: cycles, latency, area, or a correctness check.</li>
           <li>What must stay unchanged: interfaces, golden outputs, and seeds that are not for fitting.</li>
         </ul>
-        <p>
-          Contact <a className="underline" href="https://github.com/ecmccready">https://github.com/ecmccready</a>.
-          Start at <Link className="underline" href="/assess">/assess</Link>.
-          The Reference Data Ledger is at <Link className="underline" href="/workbench/reference-ledger">/workbench/reference-ledger</Link>.
-          The virtual-chip evidence ledger is <span className="font-mono">fixtures/virtual-chip/ledger.json</span>.
+<p>
+          Contact <a className="underline" href="https://github.com/ecmccready">Shiyan on GitHub</a> or start at{" "}
+          <Link className="underline" href="/assess">workload assessment</Link>.
         </p>
         <p className="text-xs text-neutral-500">
           Not yet physically validated. Power needs real board. No PHI. No clinical claims.
         </p>
-        <p className="text-xs text-neutral-500">
-          EconomicBenefitForm is already on this page and is unchanged. Saving stores a self-reported amount in this browser.
-          Recording on the ledger is optional and POSTs {"{runId, amount, unit, note}"} to /api/v1/ledger/benefit.
-          This page adds no new form, no payment, and no data collection.
-        </p>
-      </section>
+            </section>
       <LicensingNotice />
       <h2 className="text-lg font-semibold">Paid pilot or licensing offer</h2>
       <p className="text-sm text-zinc-300">
@@ -81,7 +93,12 @@ export default function PilotPage() {
         <li>No charge on ties or regressions.</li>
       </ul>
 
-      <WiringStatus />
+      <details className="rounded-xl border border-zinc-800">
+        <summary className="cursor-pointer px-4 py-3 text-sm text-zinc-300">Technology status and limitations</summary>
+        <div className="border-t border-zinc-800 p-4">
+          <WiringStatus />
+        </div>
+      </details>
 
       <section className="space-y-6 border-t border-zinc-800 pt-8" aria-labelledby="current-engine-evidence">
         <h2 id="current-engine-evidence" className="text-lg font-semibold">Current engine evidence</h2>
@@ -114,53 +131,34 @@ export default function PilotPage() {
           </p>
         </div>
 
-        <PilotReadiness />
-
-        <div className="space-y-2">
-          <p className="text-xs text-zinc-500">
-            The five stages above are the Compute / Silicon customer path. The line below is the existing four-step record on the current engine.
-          </p>
-          <JourneyNote className="text-zinc-400" />
-          <p className="text-xs text-neutral-500">
-            Proof-to-pilot journey and the two agent roles (acquisition and evidence, both human-approved):{" "}
-            <a href="https://github.com/ecmccready/shiyan-dap/blob/main/docs/agent-roles.md" className="underline">docs/agent-roles.md</a>
-          </p>
+        <div data-pilot-example className="space-y-3 rounded-xl border border-zinc-800 p-4">
+          <p className="text-sm font-medium text-white">Example only · Recorded run, not your result</p>
+          <PilotReadiness />
         </div>
 
-        <div className="rounded border p-4 space-y-4">
-          <PilotJourneyProgress />
-          <EconomicBenefitForm tone="dark" />
-        </div>
+        <details className="rounded-xl border border-zinc-800">
+          <summary className="cursor-pointer px-4 py-3 text-sm text-zinc-300">Example record and optional personal notes</summary>
+          <div className="space-y-4 border-t border-zinc-800 p-4">
+            <p className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <Link className="underline" href="/workbench/reference-ledger">Reference Data Ledger</Link>
+              <Link className="underline" href="/workbench/autonomous/proof">Proof record</Link>
+            </p>
+            <p className="text-xs text-zinc-400">
+              This progress record belongs to Shiyan&apos;s example. If you record an estimated benefit, it is self-reported and remains optional.
+            </p>
+            <div className="rounded border p-4 space-y-4">
+              <PilotJourneyProgress />
+              <EconomicBenefitForm tone="dark" />
+            </div>
+          </div>
+        </details>
 
-        <p className="text-sm font-medium">
-          Internal engine metric, not a customer silicon metric. Success metric: the run reaches the goal threshold e &lt; 0.16 with a positive Φ vs cold Self().
-        </p>
-
-        <p className="text-sm">
-          Evidence you can share, and the proof you can send: a public proof URL (/workbench/result?run_id=…), a downloadable
-          ledger, and read-only verify and anchor endpoints (/api/level4/verify, /api/level4/anchor). The anchor root is a
-          prepared Merkle root, not on-chain. Anyone can check the URL against /api/level4/verify, along with the copied
-          metrics string (run, e, Δe, Φ) or the latest eligible ledger line. Open it at{" "}
-          <Link href="/workbench/result" className="underline">/workbench/result</Link>.
-        </p>
-
-        <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-500">
           Tensor size is not a physical board measurement.{" "}
-          <Link href="/workbench/autonomous/proof" className="underline">proof page</Link>
+          <Link href="/workbench/result" className="underline">Check a recorded result</Link>
         </p>
 
-        <p className="text-xs text-neutral-500">
-          Enterprise surfaces (read-only, off-chain micro-ledger): an asset map and an audit summary with counts by domain,
-          signature status and settlement rail, plus the current Merkle root, which is not anchored on-chain. Audit results
-          come from a heuristic mock scan, not a third-party attestation. Not settled, not revenue.{" "}
-          <Link href="/workbench/workspace" className="underline">Workspace</Link>
-          {" · "}
-          <a href="/api/v1/ledger/assets" className="underline">Asset map (JSON)</a>
-          {" · "}
-          <a href="/api/v1/audit/summary" className="underline">Audit summary (JSON)</a>
-        </p>
-
-        <WhatYouGet tone="dark" />
+                <WhatYouGet tone="dark" />
 
         <section className="rounded border p-4 text-sm">
           <p className="font-medium text-white">Request a pilot</p>
@@ -168,13 +166,15 @@ export default function PilotPage() {
             Declare the computational workload, keep the baseline, and export the run through the client pipeline.
             A paid pilot or a licensing offer follows accepted evidence. No PHI is collected on this page.
           </p>
-          <Link
-            href="/workbench/client"
-            className="mt-3 inline-block rounded bg-neutral-900 px-3 py-1.5 text-white"
-          >
-            Request a pilot →
-          </Link>
-          <p className="mt-2 text-xs text-neutral-500">
+<div className="mt-3 flex flex-wrap gap-3">
+            <a href="https://github.com/ecmccready" className="inline-flex min-h-11 items-center rounded-full bg-[#2dd4bf] px-5 py-2 text-sm font-medium text-[#061311]">
+              Contact Shiyan on GitHub
+            </a>
+            <Link href="/workbench/client" className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 px-5 py-2 text-sm text-white">
+              Export a recorded result
+            </Link>
+          </div>
+                    <p className="mt-2 text-xs text-neutral-500">
             The ranges above are a hypothesis, not established rates, and there is no self-serve checkout.
             Evidence first:{" "}
             <Link href="/workbench/compute-proof" className="underline">/workbench/compute-proof</Link>
@@ -183,13 +183,6 @@ export default function PilotPage() {
           </p>
         </section>
 
-        <p className="text-xs text-neutral-500">
-          Client handoff:{" "}
-          <Link href="/workbench/client" className="underline">
-            /workbench/client
-          </Link>
-          . Export the JSON from there before any commercial discussion.
-        </p>
       </section>
     </main>
     </>

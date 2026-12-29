@@ -55,12 +55,12 @@ export interface PipelineStageLink {
 /** Canonical 7-stage customer pipeline (M244 customerPipeline contract). */
 export const COCKPIT_PIPELINE_STAGES: readonly PipelineStageLink[] = Object.freeze([
   { order: 1, label: "Commercial Entry", routes: ["/", "/marketplace"] },
-  { order: 2, label: "Workspace A", routes: ["/workbench"] },
-  { order: 3, label: "Workbench B", routes: ["/workbench/network", "/loop"] },
+  { order: 2, label: "Workspace A", routes: ["/workspace"] },
+  { order: 3, label: "Workbench B", routes: ["/workbench"] },
   { order: 4, label: "Proof", routes: ["/workbench/proof"] },
   { order: 5, label: "Acceptance", routes: ["/workbench/acceptance"] },
   { order: 6, label: "Paid Conversion", routes: ["/workbench/convert", "/workbench/acquisition"] },
-  { order: 7, label: "Workspace A Expansion", routes: ["/workbench"] },
+  { order: 7, label: "Workspace A Expansion", routes: ["/workspace"] },
 ]);
 
 export interface VerticalPill {
@@ -395,6 +395,11 @@ export function ComputeSiliconCockpitBanner() {
             </li>
           ))}
         </ol>
+        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#b6c0ce]">
+          <span>Related research pages:</span>
+          <Link href="/workbench/network" className="text-[#2dd4bf] underline underline-offset-2">Actor network</Link>
+          <Link href="/loop" className="text-[#2dd4bf] underline underline-offset-2">Execution loop</Link>
+        </p>
       </nav>
 
       <div data-cockpit-verticals className="mt-4 flex flex-wrap gap-2">

@@ -57,9 +57,9 @@ export default function PilotReadiness() {
   const mark = (ok: boolean) => (ok ? "✓" : "✗");
   return (
     <section data-pilot-readiness aria-labelledby="pilot-ready-heading" className="rounded border p-4 text-sm space-y-2">
-      <h2 id="pilot-ready-heading" className="font-medium">Ready for paid pilot?</h2>
+      <h2 id="pilot-ready-heading" className="font-medium">Example pilot checklist</h2>
       <p data-pilot-ready-status={ready ? "ready" : "not-ready"} className="font-medium">
-        {ready ? "Ready to start a paid-pilot conversation." : "Not ready yet."}
+        {ready ? "This example run meets the checklist for a paid-pilot conversation." : "This example run does not meet the checklist yet."}
       </p>
       {!ready && <p data-pilot-not-ready-reason className="text-xs">{reason}</p>}
       <ul className="space-y-1 text-xs">

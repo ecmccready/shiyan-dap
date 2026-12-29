@@ -138,9 +138,9 @@ export default function AcceptancePage() {
               <dd className="mt-1.5 font-mono text-sm text-[#f3f5f8]">Fail-closed</dd>
             </div>
             <div className="bg-[#11151c] p-4">
-              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Status</dt>
+              <dt className="text-[11px] font-medium uppercase tracking-wider text-[#8b96a6]">Demonstration status</dt>
               <dd className={`mt-1.5 font-mono text-sm ${completed ? "text-[#2dd4bf]" : "text-[#b6c0ce]"}`}>
-                {running ? "RUNNING…" : completed ? "VERIFIED (7/7)" : "READY"}
+                {running ? "RUNNING…" : completed ? "VERIFIED (7/7)" : "NOT STARTED"}
               </dd>
             </div>
           </dl>

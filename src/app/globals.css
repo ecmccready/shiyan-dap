@@ -297,3 +297,106 @@ body:has([data-pipeline-chrome="workbench"]) #run-your-workload > p.text-xs:last
 [data-robotics-workbench] .bg-white :is(h1, h2, h3, h4, h5, h6) {
   color: #171717;
 }
+
+/* M685: keep customer anchors below the sticky header and give small screens usable controls. */
+body:has([data-pipeline-chrome]) :is(#proven-results, #run-your-workload, #customer-proof-file, #measured-execution-evidence, #acceptance-measured-evidence, #shiyan-proof-demonstration, #acceptance-demonstration),
+body:has([data-pilot-next-step]) :target {
+  scroll-margin-top: 7rem;
+}
+
+body:has([data-pipeline-chrome]) main :target {
+  scroll-margin-top: 7rem;
+}
+
+@media (min-width: 640px) {
+  body:has([data-pipeline-chrome]) :is(#proven-results, #run-your-workload, #customer-proof-file, #measured-execution-evidence, #acceptance-measured-evidence, #shiyan-proof-demonstration, #acceptance-demonstration),
+  body:has([data-pipeline-chrome]) main :target,
+  body:has([data-pilot-next-step]) :target {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  body:has([data-pipeline-chrome]) main,
+  body:has([data-pilot-next-step]) main {
+    padding-inline: 1rem;
+  }
+
+  body:has([data-pipeline-chrome]) :is(main, #customer-proof-file) :is(h1, h2, h3, p, code, dd, dt),
+  body:has([data-pilot-next-step]) main :is(h1, h2, h3, p, code, dd, dt) {
+    overflow-wrap: anywhere;
+  }
+
+  body:has([data-pipeline-chrome]) :is(main, #customer-proof-file, #acceptance-measured-evidence) button,
+  body:has([data-pilot-next-step]) main button,
+  body:has([data-pipeline-chrome]) :is(#run-your-workload, #measured-execution-evidence, #acceptance-measured-evidence) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) {
+    min-height: 2.5rem;
+  }
+
+  #run-your-workload :is(div, label),
+  #measured-execution-evidence :is(div, label) {
+    min-width: 0;
+  }
+
+  #customer-proof-file > div {
+    padding-inline: 1rem;
+  }
+
+  #customer-proof-file > div > div {
+    padding: 1.25rem;
+  }
+}
+
+/* Declarative Workbench order: the customer runner first, research panels behind Platform details. */
+body:has([data-pipeline-chrome="workbench"]) main:has(> #run-your-workload) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has([data-pipeline-chrome="workbench"]) main > #run-your-workload {
+  order: -2;
+  margin-top: 0;
+}
+
+body:has([data-pipeline-chrome="workbench"]) main > #platform-details {
+  order: -1;
+}
+
+body:has([data-pipeline-chrome="workbench"]):not(:has(#platform-details[open], main > :not(#run-your-workload, #platform-details):target, main > :not(#run-your-workload, #platform-details) :target))
+  main:has(> #run-your-workload) > :not(#run-your-workload, #platform-details) {
+  display: none;
+}
+
+/* M685 mobile follow-up: keep front-page anchors below its header and contain long evidence content. */
+#live-proof,
+#compute-stages,
+#measured-improvement {
+  scroll-margin-top: 9.5rem;
+}
+
+@media (min-width: 640px) {
+  #live-proof,
+  #compute-stages,
+  #measured-improvement {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  :is([data-commercial-proof-acceptance], [data-residual-proof-evidence-panel]) :is(.grid, [data-residual-proof-routes]),
+  [data-residual-proof-routes] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-commercial-proof-acceptance], [data-residual-proof-evidence-panel]) :is(div, li, span, p, ol, ul) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  #measured-cost-evidence button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+}
