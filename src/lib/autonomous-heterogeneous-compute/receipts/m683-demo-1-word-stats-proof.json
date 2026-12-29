@@ -1,0 +1,551 @@
+{
+  "schema": "shiyan.m683.customer-proof.v1",
+  "milestone": "M683",
+  "title": "Demonstration 1: Python word statistics (Shiyan demonstration, not a customer result)",
+  "demonstration": true,
+  "demonstrationNote": "Demonstration run by Shiyan on its own test machine. This is not a customer result.",
+  "createdAtIso": "2026-12-29T20:15:32.157Z",
+  "substrate": "CPU_LIVE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "host": {
+    "supported": true,
+    "platform": "linux",
+    "isWsl": false,
+    "procAvailable": true,
+    "tasksetAvailable": true,
+    "logicalCpus": 8,
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "trialCores": "0,1,2,3,4,5",
+    "harnessCores": "6,7",
+    "note": "Supported Linux host."
+  },
+  "measurementCore": {
+    "module": "src/lib/autonomous-heterogeneous-compute/m675-measurement-integrity.ts",
+    "functionsCalled": [
+      "planCoreReservation",
+      "pinCurrentHarnessToCores",
+      "waitForQuietHost",
+      "runArbitraryCommandTrial",
+      "runPairedCommandComparison"
+    ],
+    "noiseFloorPct": 2,
+    "minCleanPairs": 5,
+    "sampleSizeNote": "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee."
+  },
+  "config": {
+    "configSha256": "132153fcf12b62d3793a6a7fe9bb6c969a16a6ed4227fe4fb77d77dd604c8830",
+    "searchPairs": 3,
+    "confirmationPairs": 8,
+    "timeBudgetMinutes": 12,
+    "seed": 683001,
+    "cacheState": "NEW_INPUT",
+    "lifecyclePhase": "STEADY_STATE"
+  },
+  "commands": {
+    "current": {
+      "id": "current",
+      "label": "Current: plain lists and dicts",
+      "executableName": "python3",
+      "argumentCount": 2,
+      "argvSha256": "a60a35e6e5c3a6132f213d917f1a56c1c7f6631a3f0b809598cc2d1c81a8f58d",
+      "envNames": []
+    },
+    "candidates": [
+      {
+        "id": "candidate-counter",
+        "label": "Candidate: collections.Counter with grouped checksum",
+        "executableName": "python3",
+        "argumentCount": 2,
+        "argvSha256": "c3384fd4c7b1c01b1d9a063b9a051138a9dfb9143cf9b9c7fa30b01ad3b832d9",
+        "envNames": []
+      }
+    ],
+    "argumentsIncluded": false
+  },
+  "answerCheck": {
+    "type": "command",
+    "strength": "customer_defined",
+    "label": "Customer answer check: your own checker program reads the output and decides whether the answer is right.",
+    "checkerArgvSha256": "edf2ec8b01a3507dac7a47132ac08dd1f6dc5de491e63eab05929f50392d19fd"
+  },
+  "privacy": {
+    "programOutputIncluded": false,
+    "envValuesIncluded": false,
+    "uploaded": false,
+    "note": "By default this proof holds no program output, no environment values, and no full command arguments. Commands are recorded as the executable name, the argument count, and a SHA-256 of the argument list. Nothing was uploaded."
+  },
+  "sealNote": "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "answerPrecheck": {
+    "currentPassed": true,
+    "currentWallMs": 840.2476
+  },
+  "search": {
+    "candidates": [
+      {
+        "candidateId": "candidate-counter",
+        "label": "Candidate: collections.Counter with grouped checksum",
+        "m675Verdict": "INCONCLUSIVE",
+        "cleanPairs": 3,
+        "excludedAttempts": 0,
+        "rerunAttempts": 0,
+        "candidateAnswerFailures": 0,
+        "currentAnswerFailures": 0,
+        "medianPairedWallDiffPct": -62.7873,
+        "ciLowPct": -64.5226,
+        "ciHighPct": -57.246,
+        "eligible": true,
+        "ineligibleReasons": [],
+        "costCoreMs": 21537.2058
+      }
+    ],
+    "selectedCandidateId": "candidate-counter",
+    "selectionRule": "A candidate is eligible only if neither side failed an answer check and search looked better: M675 search verdict BETTER, or, when search has fewer clean pairs than M675's minimum for a verdict, the whole search interval is below minus the noise floor. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict."
+  },
+  "confirmation": {
+    "candidateId": "candidate-counter",
+    "m675Verdict": "BETTER",
+    "m675VerdictReasons": [
+      "CI_ENTIRELY_BELOW_NEG_NOISE_FLOOR ([-61.2229%, -48.9171%] < -2%)"
+    ],
+    "cleanPairs": 8,
+    "excludedAttempts": 2,
+    "rerunAttempts": 2,
+    "ciLowPct": -61.2229,
+    "ciHighPct": -48.9171,
+    "speed": {
+      "currentMedian": 776.3175,
+      "candidateMedian": 338.8693,
+      "medianPairedDiffPct": -56.2205
+    },
+    "cpuTime": {
+      "currentMedian": 750,
+      "candidateMedian": 290,
+      "medianPairedDiffPct": -58.3582
+    },
+    "peakMemoryKb": {
+      "currentMedian": 66186,
+      "candidateMedian": 55874,
+      "medianPairedDiffPct": -15.5803
+    },
+    "candidateAnswerFailures": 0,
+    "currentAnswerFailures": 0
+  },
+  "fullCost": {
+    "unit": "core-milliseconds (wall time x reserved trial cores)",
+    "answerPrecheckCoreMs": 5041.4856,
+    "searchCoreMs": 21537.2058,
+    "searchFailedAnswerCoreMs": 0,
+    "confirmationCoreMs": 71038.3014,
+    "disturbedAndRerunCoreMs": 15230.8254,
+    "totalFullCostCoreMs": 97616.9928,
+    "currentMedianCostPerRunCoreMs": 4657.905,
+    "candidateMedianCostPerRunCoreMs": 2033.2158,
+    "breakEvenFutureRuns": 38,
+    "breakEvenNote": "About 38 future runs of the candidate are needed before the time spent searching and confirming is paid back, counting the full cost.",
+    "note": "Full cost counts every search, failed, disturbed, and rerun attempt."
+  },
+  "budget": {
+    "timeBudgetMinutes": 12,
+    "elapsedSeconds": 85.1591,
+    "exceeded": false
+  },
+  "attempts": [
+    {
+      "phase": "answer_precheck",
+      "candidateId": null,
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "SINGLE",
+      "excluded": true,
+      "exclusionReasons": [
+        "EXTERNAL_CPU_SPIKE (159.5% > 150%)"
+      ],
+      "current": {
+        "wallMs": 840.2476,
+        "totalCpuMs": 830,
+        "peakRssKb": 66232,
+        "costCoreMs": 5041.4856,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": null
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-counter",
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 770.6772,
+        "totalCpuMs": 740,
+        "peakRssKb": 66196,
+        "costCoreMs": 4624.0632,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 329.4957,
+        "totalCpuMs": 290,
+        "peakRssKb": 56072,
+        "costCoreMs": 1976.9742,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-counter",
+      "pairIndex": 1,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 962.8776,
+        "totalCpuMs": 900,
+        "peakRssKb": 66112,
+        "costCoreMs": 5777.2656,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 341.604,
+        "totalCpuMs": 300,
+        "peakRssKb": 55764,
+        "costCoreMs": 2049.624,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-counter",
+      "pairIndex": 2,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 863.535,
+        "totalCpuMs": 820,
+        "peakRssKb": 66148,
+        "costCoreMs": 5181.21,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 321.3448,
+        "totalCpuMs": 290,
+        "peakRssKb": 55908,
+        "costCoreMs": 1928.0688,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": true,
+      "exclusionReasons": [
+        "A:EXTERNAL_CPU_SPIKE (239.07% > 150%)",
+        "A:EXTERNAL_CPU_SUSTAINED (166.33% > 80%)"
+      ],
+      "current": {
+        "wallMs": 794.7966,
+        "totalCpuMs": 750,
+        "peakRssKb": 66160,
+        "costCoreMs": 4768.7796,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 427.2416,
+        "totalCpuMs": 370,
+        "peakRssKb": 55772,
+        "costCoreMs": 2563.4496,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 0,
+      "attemptIndex": 1,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 865.5447,
+        "totalCpuMs": 830,
+        "peakRssKb": 66248,
+        "costCoreMs": 5193.2682,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 442.1455,
+        "totalCpuMs": 360,
+        "peakRssKb": 55844,
+        "costCoreMs": 2652.873,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 1,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 901.7593,
+        "totalCpuMs": 820,
+        "peakRssKb": 66164,
+        "costCoreMs": 5410.5558,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 330.5735,
+        "totalCpuMs": 290,
+        "peakRssKb": 55932,
+        "costCoreMs": 1983.441,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 2,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 889.1488,
+        "totalCpuMs": 830,
+        "peakRssKb": 66160,
+        "costCoreMs": 5334.8928,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 344.7865,
+        "totalCpuMs": 290,
+        "peakRssKb": 55784,
+        "costCoreMs": 2068.719,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 3,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 764.026,
+        "totalCpuMs": 750,
+        "peakRssKb": 66188,
+        "costCoreMs": 4584.156,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 321.5628,
+        "totalCpuMs": 300,
+        "peakRssKb": 55888,
+        "costCoreMs": 1929.3768,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 4,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 782.8162,
+        "totalCpuMs": 750,
+        "peakRssKb": 66184,
+        "costCoreMs": 4696.8972,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 435.5954,
+        "totalCpuMs": 370,
+        "peakRssKb": 55860,
+        "costCoreMs": 2613.5724,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 5,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 769.8187,
+        "totalCpuMs": 750,
+        "peakRssKb": 66148,
+        "costCoreMs": 4618.9122,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 332.9521,
+        "totalCpuMs": 290,
+        "peakRssKb": 55900,
+        "costCoreMs": 1997.7126,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 6,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": true,
+      "exclusionReasons": [
+        "A:EXTERNAL_CPU_SPIKE (467% > 150%)",
+        "A:EXTERNAL_CPU_SUSTAINED (286.31% > 80%)",
+        "A:PSI_CPU_PRESSURE_EXCEEDED (30.5% > 25%)",
+        "B:EXTERNAL_CPU_SPIKE (352.82% > 150%)",
+        "B:EXTERNAL_CPU_SUSTAINED (206.59% > 80%)"
+      ],
+      "current": {
+        "wallMs": 823.6249,
+        "totalCpuMs": 750,
+        "peakRssKb": 66136,
+        "costCoreMs": 4941.7494,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 492.8078,
+        "totalCpuMs": 450,
+        "peakRssKb": 55840,
+        "costCoreMs": 2956.8468,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 6,
+      "attemptIndex": 1,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 705.0781,
+        "totalCpuMs": 660,
+        "peakRssKb": 66196,
+        "costCoreMs": 4230.4686,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 312.4079,
+        "totalCpuMs": 290,
+        "peakRssKb": 55992,
+        "costCoreMs": 1874.4474,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "confirmation",
+      "candidateId": "candidate-counter",
+      "pairIndex": 7,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 738.8385,
+        "totalCpuMs": 670,
+        "peakRssKb": 66188,
+        "costCoreMs": 4433.031,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 364.192,
+        "totalCpuMs": 290,
+        "peakRssKb": 55800,
+        "costCoreMs": 2185.152,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    }
+  ],
+  "verdict": "BETTER",
+  "recommendation": "CONSIDER_CANDIDATE",
+  "headline": "The candidate looks better: about 56.2% faster, and every answer check passed.",
+  "plainLanguage": "On fresh confirmation runs, \"Candidate: collections.Counter with grouped checksum\" was faster than your current version beyond the measurement noise, and every answer check passed. You can consider switching, after checking the full cost and break-even below.",
+  "verdictReasons": [
+    "CI_ENTIRELY_BELOW_NEG_NOISE_FLOOR ([-61.2229%, -48.9171%] < -2%)"
+  ],
+  "notProven": [
+    "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+    "This proof covers only this program, these inputs, and this machine. It does not predict results on other machines or inputs.",
+    "Customer cost savings are not measured by this proof (customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN).",
+    "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee.",
+    "The time your own answer checker takes is not included in the measured cost, because M675 checks answers after each timed run."
+  ],
+  "proofSha256": "a981e1a751d390632c271d0a6416367338e7e299188d79f0c98327a9b45818d8"
+}

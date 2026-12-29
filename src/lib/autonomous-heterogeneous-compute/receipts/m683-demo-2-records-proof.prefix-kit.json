@@ -1,0 +1,244 @@
+{
+  "schema": "shiyan.m683.customer-proof.v1",
+  "milestone": "M683",
+  "title": "Demonstration 2: Node.js record aggregation (Shiyan demonstration, not a customer result)",
+  "demonstration": true,
+  "demonstrationNote": "Demonstration run by Shiyan on its own test machine. This is not a customer result.",
+  "createdAtIso": "2026-12-29T20:10:40.228Z",
+  "substrate": "CPU_LIVE",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "host": {
+    "supported": true,
+    "platform": "linux",
+    "isWsl": false,
+    "procAvailable": true,
+    "tasksetAvailable": true,
+    "logicalCpus": 8,
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "trialCores": "0,1,2,3,4,5",
+    "harnessCores": "6,7",
+    "note": "Supported Linux host."
+  },
+  "measurementCore": {
+    "module": "src/lib/autonomous-heterogeneous-compute/m675-measurement-integrity.ts",
+    "functionsCalled": [
+      "planCoreReservation",
+      "pinCurrentHarnessToCores",
+      "waitForQuietHost",
+      "runArbitraryCommandTrial",
+      "runPairedCommandComparison"
+    ],
+    "noiseFloorPct": 2,
+    "minCleanPairs": 5,
+    "sampleSizeNote": "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee."
+  },
+  "config": {
+    "configSha256": "6a036c7cd349d9c8cf8714099cc4eb81003d9909d990056ad64ea1f467386fc5",
+    "searchPairs": 3,
+    "confirmationPairs": 8,
+    "timeBudgetMinutes": 12,
+    "seed": 683002,
+    "cacheState": "NEW_INPUT",
+    "lifecyclePhase": "STEADY_STATE"
+  },
+  "commands": {
+    "current": {
+      "id": "current",
+      "label": "Current: parallel arrays and Map",
+      "executableName": "node",
+      "argumentCount": 2,
+      "argvSha256": "8325539d2012cb25e16cc369d728280348ad24a3cf2d254e29bcedd46d464196",
+      "envNames": []
+    },
+    "candidates": [
+      {
+        "id": "candidate-objects",
+        "label": "Candidate: record objects and plain-object grouping",
+        "executableName": "node",
+        "argumentCount": 2,
+        "argvSha256": "03c1a7150983d4fcd2293086c992f3b613f989523a54aba15db40d0ed58ec30e",
+        "envNames": []
+      }
+    ],
+    "argumentsIncluded": false
+  },
+  "answerCheck": {
+    "type": "command",
+    "strength": "customer_defined",
+    "label": "Customer answer check: your own checker program reads the output and decides whether the answer is right.",
+    "checkerArgvSha256": "28d697a50bd773d192b00eec79177dde1f4caa261d26a9bf5b560fe5edef81fa"
+  },
+  "privacy": {
+    "programOutputIncluded": false,
+    "envValuesIncluded": false,
+    "uploaded": false,
+    "note": "By default this proof holds no program output, no environment values, and no full command arguments. Commands are recorded as the executable name, the argument count, and a SHA-256 of the argument list. Nothing was uploaded."
+  },
+  "sealNote": "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "answerPrecheck": {
+    "currentPassed": true,
+    "currentWallMs": 748.3656
+  },
+  "search": {
+    "candidates": [
+      {
+        "candidateId": "candidate-objects",
+        "label": "Candidate: record objects and plain-object grouping",
+        "m675Verdict": "INCONCLUSIVE",
+        "cleanPairs": 3,
+        "excludedAttempts": 0,
+        "rerunAttempts": 0,
+        "candidateAnswerFailures": 0,
+        "currentAnswerFailures": 0,
+        "medianPairedWallDiffPct": 6.1012,
+        "ciLowPct": -19.6822,
+        "ciHighPct": 8.4683,
+        "eligible": false,
+        "ineligibleReasons": [
+          "SEARCH_VERDICT_INCONCLUSIVE"
+        ],
+        "costCoreMs": 18532.4652
+      }
+    ],
+    "selectedCandidateId": null,
+    "selectionRule": "A candidate is eligible only if it looked BETTER in search and neither side failed an answer check. The eligible candidate with the largest median speed gain is chosen. Search results never decide the verdict."
+  },
+  "confirmation": null,
+  "fullCost": {
+    "unit": "core-milliseconds (wall time x reserved trial cores)",
+    "answerPrecheckCoreMs": 4490.1936,
+    "searchCoreMs": 18532.4652,
+    "searchFailedAnswerCoreMs": 0,
+    "confirmationCoreMs": 0,
+    "disturbedAndRerunCoreMs": 0,
+    "totalFullCostCoreMs": 23022.6588,
+    "currentMedianCostPerRunCoreMs": null,
+    "candidateMedianCostPerRunCoreMs": null,
+    "breakEvenFutureRuns": null,
+    "breakEvenNote": "No candidate was confirmed, so there is no break-even.",
+    "note": "Full cost counts every search, failed, disturbed, and rerun attempt."
+  },
+  "budget": {
+    "timeBudgetMinutes": 12,
+    "elapsedSeconds": 23.0065,
+    "exceeded": false
+  },
+  "attempts": [
+    {
+      "phase": "answer_precheck",
+      "candidateId": null,
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "SINGLE",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 748.3656,
+        "totalCpuMs": 1010,
+        "peakRssKb": 237240,
+        "costCoreMs": 4490.1936,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": null
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 0,
+      "attemptIndex": 0,
+      "order": "BA",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 491.3521,
+        "totalCpuMs": 620,
+        "peakRssKb": 230844,
+        "costCoreMs": 2948.1126,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 521.3304,
+        "totalCpuMs": 720,
+        "peakRssKb": 240164,
+        "costCoreMs": 3127.9824,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 1,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 616.2543,
+        "totalCpuMs": 900,
+        "peakRssKb": 232888,
+        "costCoreMs": 3697.5258,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 494.9617,
+        "totalCpuMs": 590,
+        "peakRssKb": 238708,
+        "costCoreMs": 2969.7702,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    },
+    {
+      "phase": "search",
+      "candidateId": "candidate-objects",
+      "pairIndex": 2,
+      "attemptIndex": 0,
+      "order": "AB",
+      "excluded": false,
+      "exclusionReasons": [],
+      "current": {
+        "wallMs": 462.8262,
+        "totalCpuMs": 600,
+        "peakRssKb": 198132,
+        "costCoreMs": 2776.9572,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      },
+      "candidate": {
+        "wallMs": 502.0195,
+        "totalCpuMs": 600,
+        "peakRssKb": 238868,
+        "costCoreMs": 3012.117,
+        "exitCode": 0,
+        "answerCheckPassed": true,
+        "unexplainedSlowOutlier": false
+      }
+    }
+  ],
+  "verdict": "INCONCLUSIVE",
+  "recommendation": "KEEP_CURRENT",
+  "headline": "Keep your current version. The search could not reach a clear result.",
+  "plainLanguage": "Keep your current version. The search could not reach a clear result. This is a normal result: the search cost is recorded in full below.",
+  "verdictReasons": [
+    "NO_CANDIDATE_SELECTED_IN_SEARCH"
+  ],
+  "notProven": [
+    "The SHA-256 seal detects later edits to this file. It does not prove who ran it, on which machine, or that the recorded commands were the ones described.",
+    "This proof covers only this program, these inputs, and this machine. It does not predict results on other machines or inputs.",
+    "Customer cost savings are not measured by this proof (customerSavingsStatus: UNMEASURED_UNTIL_CUSTOMER_RUN).",
+    "M675 validated its measurement core on small samples: identical-setup (A/A) comparisons gave 0 false wins out of 10, and clean runs with no added load were wrongly flagged as disturbed in 1 of 6 cases. Treat any single proof as evidence from a small sample, not a guarantee.",
+    "The time your own answer checker takes is not included in the measured cost, because M675 checks answers after each timed run."
+  ],
+  "proofSha256": "412460802181a34d84e70294e14b744ba0388fea17b357be35d701450e00a0d0"
+}
