@@ -3,6 +3,8 @@ import CommercialValueFlowBar from "@/components/commercial-launch/CommercialVal
 import VerifiedValueSummaryCard from "@/components/commercial-launch/VerifiedValueSummaryCard";
 import VirtualGpuEvidenceDrawer from "@/components/commercial-launch/VirtualGpuEvidenceDrawer";
 import HonestBoundariesAndDossierPanel from "@/components/commercial-launch/HonestBoundariesAndDossierPanel";
+import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
+import { ProvenResultsSection } from "@/components/commercial/ProvenResultsSection";
 
 /**
  * M462 - Unified Commercial Launch Studio Shell (Compute / Silicon First Vertical).
@@ -83,11 +85,21 @@ export function CommercialLaunchStudioShell() {
 
       <CommercialValueFlowBar activeStage="assessment" />
 
-      <VerifiedValueSummaryCard />
+      <ProvenResultsSection />
 
-      <VirtualGpuEvidenceDrawer />
+      <CalmDisclosure
+        title="Research and technical detail"
+        meta="Launch dossier, virtual silicon annex, and boundary audit"
+        defaultOpen={false}
+      >
+        <div className="space-y-8">
+          <VerifiedValueSummaryCard />
 
-      <HonestBoundariesAndDossierPanel />
+          <VirtualGpuEvidenceDrawer />
+
+          <HonestBoundariesAndDossierPanel />
+        </div>
+      </CalmDisclosure>
 
       <footer
         aria-label="Evidence boundaries"
