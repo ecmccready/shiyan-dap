@@ -84,6 +84,9 @@ export function LiveCpuProof() {
         <Link className={link} href="/workbench#run-your-workload">
           Run a workload on Workbench B
         </Link>
+        <Link className={link} href="/workbench#proven-results">
+          What we&apos;ve proven
+        </Link>
         <Link className={link} href="/workbench/proof">
           See the proof
         </Link>

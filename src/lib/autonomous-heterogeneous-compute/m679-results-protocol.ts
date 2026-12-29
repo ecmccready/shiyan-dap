@@ -96,6 +96,32 @@ function loadM488RerunReceipt(rootDir: string): M488RerunReceiptShape {
   return JSON.parse(readFileSync(fullPath, "utf8")) as M488RerunReceiptShape;
 }
 
+interface M670ReceiptShape {
+  readonly receiptSha256: string;
+  readonly host: { readonly cpuModel: string; readonly cpuCount: number };
+  readonly thresholds: {
+    readonly overallVerdict: string;
+    readonly heldOutCasesTotal: number;
+    readonly heldOutInconclusiveCases: number;
+    readonly shiyanQualityFailures: number;
+  };
+  readonly heldOutCases: readonly {
+    readonly caseId: string;
+    readonly inconclusive: boolean;
+    readonly shiyanBeatDefaults: boolean;
+    readonly shiyanBeatBestFree: boolean;
+    readonly arms: Readonly<Record<string, { readonly qualityPass?: boolean }>>;
+  }[];
+}
+
+function loadM670Receipt(rootDir: string): M670ReceiptShape {
+  const fullPath = path.join(
+    rootDir,
+    "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json"
+  );
+  return JSON.parse(readFileSync(fullPath, "utf8")) as M670ReceiptShape;
+}
+
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
@@ -112,6 +138,14 @@ export function buildResultsProtocolSnapshot(
   const m668 = buildMeasuredKernelSearchView(rootDir);
   const m657 = importGpuReceipt(loadCommittedGpuReceipt());
   const m488Rerun = loadM488RerunReceipt(rootDir);
+  const m670 = loadM670Receipt(rootDir);
+  const m670Clean = m670.heldOutCases.filter((c) => !c.inconclusive);
+  const m670Inconclusive = m670.heldOutCases.filter((c) => c.inconclusive).length;
+  const m670CleanWinsDefaults = m670Clean.filter((c) => c.shiyanBeatDefaults).length;
+  const m670CleanWinsBestFree = m670Clean.filter((c) => c.shiyanBeatBestFree).length;
+  const m670CleanQualityFailures = m670Clean.filter(
+    (c) => c.arms.SHIYAN_EARLY_STOP?.qualityPass === false
+  ).length;
 
   const defaultsArm = llm.test1.find((row) => row.arm === "DEFAULTS_REPORT_ONLY");
   const expertArm = llm.test1.find((row) => row.arm === "EXPERT_TUNED");
@@ -186,7 +220,7 @@ export function buildResultsProtocolSnapshot(
       id: "m488-original-scalar-wins",
       milestone: "M488 (original)",
       title: "Earlier CPU kernel selections against naive scalar baselines",
-      evidenceClass: "measured_win",
+      evidenceClass: "measured_no_win",
       plainLanguageSummary:
         "Earlier live CPU runs on integer sorting, matrix multiply, Gram matrix, and modular polynomial arithmetic beat a naive scalar baseline (insertion sort, i-j-k loops, and schoolbook multiplication) when learning cost was excluded. When re-tested against strong native libraries with learning cost included, 0 of 12 wins survived.",
       comparedWith:
@@ -535,22 +569,31 @@ export function buildResultsProtocolSnapshot(
       id: "m670-fair-llm-tuning",
       milestone: "M670",
       title: "Fair held-out small-model LLM tuning test",
-      evidenceClass: "not_measured_yet",
+      evidenceClass: "measured_no_win",
       plainLanguageSummary:
-        "A stricter held-out CPU tuning test across three small models with the fixed quality gate is currently running; no results exist yet.",
-      comparedWith: "Default settings, hand-tuned flags, random search, and Optuna (pending)",
+        `Overall the result is inconclusive: ${m670Inconclusive} of ${m670.heldOutCases.length} held-out cases had unusable timings because other software on the test machine loaded the CPU. On the ${m670Clean.length} cases with clean timings, Shiyan won ${m670CleanWinsDefaults} against default settings and ${m670CleanWinsBestFree} against the best free alternative, and the setup Shiyan chose failed ${m670CleanQualityFailures} quality case. Figures are read from the sealed M670 receipt (docs/M670_FAIR_CPU_LLM_TUNING.md).`,
+      comparedWith: "Default settings, a free hand-tuned script, random search, Optuna, and blind AI advice",
       baselineStrength: "strong",
-      host: "In progress on Linux x86_64 Xeon CPU host",
-      sampleBasis: "In progress (3 models, held-out timing blocks; no numbers reported yet)",
+      host: `${m670.host.cpuModel} (${m670.host.cpuCount} CPUs, Linux x86_64); timings disturbed by background load`,
+      sampleBasis: `3 small models, ${m670.heldOutCases.length} held-out cases: ${m670Clean.length} clean, ${m670Inconclusive} inconclusive because of noisy host timing`,
       fullCostIncluded: true,
-      fullCostNote: "Will include search cost and discard noisy timing blocks before scoring.",
-      receiptOrSourcePath: "hw/llama-cpu-inference-runner/m670_experiment.py",
+      fullCostNote: "Search cost was counted; noisy timing blocks were invalidated before scoring.",
+      receiptOrSourcePath:
+        "src/lib/autonomous-heterogeneous-compute/receipts/m670-fair-tuning-receipt.json",
       customerConclusion:
-        "Wait for the sealed M670 receipt before drawing any new conclusions on CPU LLM tuning.",
+        "Do not treat this test as evidence that Shiyan tunes better than default settings or free tuning tools.",
       auditReason:
-        "Test is still running on this host; zero M670 numbers are claimed.",
+        `Sealed receipt m670-fair-tuning-receipt.json records overallVerdict = ${m670.thresholds.overallVerdict}, ${m670.thresholds.heldOutInconclusiveCases} inconclusive held-out cases, and ${m670.thresholds.shiyanQualityFailures} Shiyan quality failure on the clean cases; 0 of 4 frozen thresholds passed.`,
       keyMetrics: {
-        status: "IN_PROGRESS",
+        status: m670.thresholds.overallVerdict,
+        outcome: "NO_WIN",
+        heldOutCases: m670.heldOutCases.length,
+        cleanCases: m670Clean.length,
+        inconclusiveCases: m670Inconclusive,
+        cleanWinsVsDefaults: m670CleanWinsDefaults,
+        cleanWinsVsBestFreeAlternative: m670CleanWinsBestFree,
+        cleanQualityFailures: m670CleanQualityFailures,
+        receiptSha256: m670.receiptSha256,
       },
     },
     {
