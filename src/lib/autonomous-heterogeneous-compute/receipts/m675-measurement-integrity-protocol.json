@@ -1,0 +1,181 @@
+{
+  "protocolKind": "SHIYAN_M675_MEASUREMENT_INTEGRITY_PROTOCOL_V1",
+  "milestone": "M675",
+  "frozenBeforeAnyTiming": true,
+  "substrate": "CPU_LIVE",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "virtualSiliconStatus": "SIMULATION_ONLY",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "physicalBoardStatus": "needs real board",
+  "coreReservation": {
+    "trialCoresDefault": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "harnessCoresDefault": [
+      6,
+      7
+    ],
+    "neverTouchExternalProcesses": true,
+    "useTasksetWhenAvailable": true
+  },
+  "sampling": {
+    "intervalMs": 75,
+    "sources": [
+      "proc_pid_stat_external_cpu_pct",
+      "proc_stat_steal_pct",
+      "proc_pressure_cpu_some_full",
+      "proc_pid_status_ctxt_switches"
+    ],
+    "degradeToNullWhenUnavailable": true
+  },
+  "preTrialQuietGate": {
+    "maxExternalCpuPct": 80,
+    "maxStealPct": 5,
+    "maxPsiCpuSomeAvg10": 10,
+    "maxWaitSec": 30,
+    "pollIntervalMs": 1000
+  },
+  "exclusionRules": {
+    "dependsOnlyOnInterferenceSignals": true,
+    "neverExcludeOnMeasuredTime": true,
+    "maxExternalCpuPct": 150,
+    "meanExternalCpuPct": 80,
+    "maxStealPct": 10,
+    "maxPsiCpuSomePct": 25,
+    "unexplainedSlowOutlierMultiplierOfMedian": 2.5,
+    "keepUnexplainedOutliersInDataset": true
+  },
+  "pairedDesign": {
+    "interleavedSeededRandomAB": true,
+    "rerunDisturbedPairNeverSingleSide": true,
+    "maxRerunsPerPair": 2,
+    "allAttemptsLoggedAndChargedToFullCost": true,
+    "bootstrapResamples": 2000,
+    "bootstrapAlpha": 0.05,
+    "minCleanPairsForVerdict": 5,
+    "neverPoolCacheStates": true,
+    "neverPoolLifecyclePhases": true,
+    "betterRequiresWholeCiBeyondNoiseFloorAndAllOutputChecksPassing": true
+  },
+  "part1Validation": {
+    "calibrationPairs": 10,
+    "minNoiseFloorPct": 2,
+    "noiseFloorCiHalfWidthMultiplier": 1.5,
+    "aaTestComparisons": 10,
+    "aaPairsPerComparison": 8,
+    "aaBaseSeed": 675100,
+    "maxAaFalseWinRate": 0.1,
+    "minAaCleanSurvivalRate": 0.8,
+    "injectedSlowdownComparisons": 5,
+    "injectedSlowdownPairsPerComparison": 8,
+    "injectedSlowdownPct": 15,
+    "injectedSlowdownBaseSeed": 675200,
+    "minSlowdownDetectionRate": 1,
+    "injectedSpeedupComparisonSeed": 675299,
+    "injectedLoadTrials": 6,
+    "cleanControlTrials": 6,
+    "minInjectedLoadFlagRate": 0.83,
+    "maxCleanControlFalseFlagRate": 0.17,
+    "maxMedianSamplerOverheadPct": 5
+  },
+  "part2M676Retest": {
+    "modelCodeAndParamsUnchangedFromM676": true,
+    "noRefit": true,
+    "singleRetestOnly": true,
+    "cachePrompt": false,
+    "cacheState": "NEW_INPUT",
+    "lifecyclePhase": "STEADY_STATE",
+    "warmupRequestsPerServer": 1,
+    "measuredRepeatsPerConfig": 3,
+    "maxRerunsPerDisturbedRepeat": 2,
+    "hostCoresForModelFormula": 8,
+    "thresholds": {
+      "maxHeldOutWallMapePct": 20,
+      "minImprovementOverPlainRooflinePctPts": 5,
+      "minImprovementOverConstantSharePctPts": 5,
+      "maxHeldOutPhaseMeanMapePct": 25,
+      "minDominantPhaseAccuracy": 0.75,
+      "minCleanConfigSurvivalRate": 0.75
+    },
+    "missConsequence": "DROP_MULTISCALE_USE_PLAIN_ROOFLINE_FOR_M677",
+    "heldOutConfigs": [
+      {
+        "configId": "rt_smol135_t3_b256_w1_med",
+        "modelId": "smol135-q4",
+        "task": "medium_extract",
+        "threads": 3,
+        "batch": 256,
+        "ubatch": 256,
+        "workers": 1
+      },
+      {
+        "configId": "rt_smol135_t6_b256_w1_long",
+        "modelId": "smol135-q4",
+        "task": "long_context_short_ans",
+        "threads": 6,
+        "batch": 256,
+        "ubatch": 256,
+        "workers": 1
+      },
+      {
+        "configId": "rt_smol135_t2_b512_w3_short",
+        "modelId": "smol135-q4",
+        "task": "short_qa",
+        "threads": 2,
+        "batch": 512,
+        "ubatch": 512,
+        "workers": 3
+      },
+      {
+        "configId": "rt_smol360_t4_b256_w1_short",
+        "modelId": "smol360-q4",
+        "task": "short_qa",
+        "threads": 4,
+        "batch": 256,
+        "ubatch": 256,
+        "workers": 1
+      },
+      {
+        "configId": "rt_smol360_t6_b512_w1_med",
+        "modelId": "smol360-q4",
+        "task": "medium_extract",
+        "threads": 6,
+        "batch": 512,
+        "ubatch": 512,
+        "workers": 1
+      },
+      {
+        "configId": "rt_smol360_t3_b256_w2_long",
+        "modelId": "smol360-q4",
+        "task": "long_context_short_ans",
+        "threads": 3,
+        "batch": 256,
+        "ubatch": 256,
+        "workers": 2
+      },
+      {
+        "configId": "rt_qwen05_t3_b512_w1_med",
+        "modelId": "qwen05-q4",
+        "task": "medium_extract",
+        "threads": 3,
+        "batch": 512,
+        "ubatch": 512,
+        "workers": 1
+      },
+      {
+        "configId": "rt_qwen05_t2_b256_w3_short",
+        "modelId": "qwen05-q4",
+        "task": "short_qa",
+        "threads": 2,
+        "batch": 512,
+        "ubatch": 512,
+        "workers": 3
+      }
+    ]
+  }
+}
