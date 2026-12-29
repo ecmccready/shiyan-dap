@@ -2,7 +2,11 @@
 
 **Bring a workload. We test it. You see the proof. You keep whichever version is better.**
 
+Shiyan is a compute economic platform with a recursive optimization engine and a virtual design capability.
+
 Shiyan is software that looks for wasted computing cost in the jobs you already run, on the hardware you already own. It tries a few alternative setups, checks that the answers stay correct, and shows you a record of what it measured, including what the search itself cost. If nothing beats the setup you use today, you keep yours.
+
+"Recursive optimization" means it tests in repeated rounds and carries the better setups forward. "Virtual design" means exploring new computer chip designs in simulation. That part is research and has not improved a measured result yet. See [what we offer](#what-we-offer) for what you can buy today and what is still a goal.
 
 ## How it works
 
@@ -23,6 +27,26 @@ We do not claim that Shiyan beats free tuning tools.
 ## What is not proven yet
 
 Savings for customers are unknown until a customer runs their own workload. Learning from past runs is our hoped-for advantage, but it has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
+
+## What we offer
+
+- **A. Compute Optimization Platform** (First commercial product). Offered now, through a paid pilot or license. A buyer brings a workload, runs it through Workspace A and Workbench B, and receives results whose answers are checked for correctness, plus compute-cost measurements.
+- **B. Virtual Silicon Foundry** (Differentiating technology). Simulation-only research. It has not improved results in our tests so far. [Pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681) found the virtual chip did not reduce real runs. The research covers workload-defined chip architectures, competing topologies, multiscale computational geometry and learned metric optimization.
+- **C. Reusable Design Network** (Long-term recurring opportunity). Planned, and it depends on demand. The intent is that verified architectures become reusable, forkable and potentially licensable assets.
+
+**Commercial mode.** Hybrid: Paid optimization engagements become recurring SaaS contracts, with virtual silicon and design licensing as additional revenue.
+
+This is the plan we are building toward, not a statement of existing contracts or revenue. It starts with offer A and steps 1 and 2 below. Virtual silicon and design licensing are offers B and C, and follow in steps 3 and 4. SaaS means software paid for by subscription.
+
+## Commercial sequence
+
+1. **First: Compute Optimization.** Sell measurable CPU workload optimization. This is the most straightforward route to the first invoice.
+2. **Second: Workbench pipeline.** Make workload declaration, execution, verification, acceptance and recurring measurement effortless for a buyer. Verification here means answers are checked for correctness.
+3. **Third: Multiscale Virtual Silicon.** Goal: demonstrate that workload-specific virtual architectures improve the optimization objective compared with simpler baselines.
+4. **Fourth: Reusable Design Network.** Goal: introduce commercial design publication, licensing, royalties and reuse once there is demonstrable demand for the assets.
+5. **Fifth: Autonomous optimization.** Goal: make Workspace A increasingly capable of discovering, selecting, executing and retaining superior strategies without manual intervention.
+
+Steps 3 to 5 are goals.
 
 ## Start here
 
