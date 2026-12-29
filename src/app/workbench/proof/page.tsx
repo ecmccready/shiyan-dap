@@ -71,8 +71,15 @@ export default function ProofPage() {
   return (
     <div className="min-h-screen bg-[#090b0e] text-[#f3f5f8]">
       <main className="mx-auto max-w-5xl space-y-10 px-6 py-14">
+        <details id="shiyan-proof-demonstration" className="rounded-xl border border-white/[0.08] bg-[#0c0f14]">
+          <summary className="cursor-pointer px-5 py-4 text-sm text-[#f3f5f8]">
+            <span className="font-medium">Shiyan&apos;s own demonstration — not your result</span>
+            <span className="mt-1 block text-xs leading-relaxed text-[#9aa6b8]">
+              This high-entropy proof pack comes from Shiyan&apos;s own test. Its verified mark applies only to that demonstration.
+            </span>
+          </summary>
         {/* Executive summary band */}
-        <header className="space-y-5">
+        <header className="space-y-5 border-t border-white/[0.08] p-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">
               Aethel Node · Proof Pack
@@ -139,6 +146,8 @@ export default function ProofPage() {
             </Link>
           </div>
         </header>
+
+        </details>
 
         {/* Progressive disclosure drawers for hashes, raw payloads & API contracts */}
         <section className="space-y-3 border-t border-white/[0.08] pt-8">

@@ -77,7 +77,7 @@ export function UnifiedProofEvidenceV2Card() {
             data-unified-proof-evidence-v2-cpu-live
           >
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base font-semibold text-[#f3f5f8]">Pane 1 — {cpu.title}</h3>
+              <h3 className="text-base font-semibold text-[#f3f5f8]">Shiyan&apos;s own demonstration — not your result · {cpu.title}</h3>
               <span className="rounded-full border border-[#2dd4bf]/35 bg-[#2dd4bf]/12 px-2.5 py-0.5 font-mono text-[11px] text-[#2dd4bf]">
                 {cpu.providerClass}
               </span>
@@ -109,6 +109,9 @@ export function UnifiedProofEvidenceV2Card() {
                 <p className="font-mono text-[11px] text-[#7b8798]">
                   min {cpu.minImprovementRatioVsBaseline.toFixed(2)}x · regret {cpu.maxRegretVsOracleBest}
                 </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#b6c0ce]" data-transfer-baseline-caveat>
+                  Against Shiyan&apos;s own scalar-scan baseline, not strong libraries.
+                </p>
               </div>
               <div className="bg-[#11151c] p-3">
                 <p className="text-[11px] uppercase tracking-wider text-[#7b8798]">Independent oracle</p>
@@ -129,6 +132,12 @@ export function UnifiedProofEvidenceV2Card() {
                 </p>
               </div>
             </div>
+
+            <p className="text-xs leading-relaxed text-[#b6c0ce]" data-transfer-baseline-explanation>
+              The zero-shot transfer figure is the average ratio of verified useful outcomes per compute cost across
+              Shiyan&apos;s 8 held-out test cases, compared with Shiyan&apos;s own scalar scan. In a separate set of earlier
+              Shiyan tests, none of 12 wins over simple code survived against strong libraries.
+            </p>
 
             <CalmDisclosure
               title="M175 calibration metrics, persistence &amp; SHA-256 digests"

@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import SiteHeader from "../SiteHeader";
 import CustomerPathStrip, { type PathStep } from "./CustomerPathStrip";
 import CoreMetric from "../metric/CoreMetric";
-import WorkbenchBArrange from "./WorkbenchBArrange";
 import PipelineNextStep from "./PipelineNextStep";
 import ProofAcceptanceArrange from "@/components/presentation/ProofAcceptanceArrange";
 
@@ -43,7 +42,6 @@ export default function PipelineChrome() {
           ) : null}
         </div>
       </div>
-      {route.step === "workbench" ? <WorkbenchBArrange /> : null}
       {route.step === "proof" ? <ProofAcceptanceArrange mode="proof" /> : null}
       {route.step === "acceptance" ? <ProofAcceptanceArrange mode="acceptance" /> : null}
     </div>

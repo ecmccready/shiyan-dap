@@ -17,7 +17,9 @@
  * error. No payment, invoice or billing record is created.
  */
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { FirstCustomerAccess } from "@/components/m685/FirstCustomerAccess";
+import { WorkbenchPlatformDetails } from "@/components/nav/WorkbenchBArrange";
+import { Fragment, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { COST_BOUNDARY_LINES, MEASURED_COST_LABEL, NO_RATE_CONFIGURED, costViewOf, formatUsd, type CostView } from "@/lib/customer-execution/cost";
 import { NOT_RECORDED, PIPELINE_LINKS, TENANT_KEY_INPUT_PATTERN, WORKLOAD_ID_INPUT_PATTERN, errorMessage, evidenceRequest } from "@/lib/customer-execution/evidence-view";
 import {
@@ -145,11 +147,14 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
 
   const priced = cost !== null && cost.rate.usdPerCpuSecond !== null;
   return (
+    <Fragment>
     <section id={RUNNER_PANEL_ID} aria-label="Run your workload" className="mt-6 space-y-4 rounded-xl border border-emerald-900 bg-zinc-950 p-5 text-sm text-white">
       <div>
         <div className="text-xs uppercase tracking-widest text-emerald-400">Run your workload</div>
         <p className="mt-1 text-xs text-zinc-400">Submit a workload and run it on the server CPU, then follow its measured evidence through Proof, Acceptance and Paid conversion. Each run is measured and verified against the reference output; results are appended, never replaced.</p>
       </div>
+
+      <FirstCustomerAccess />
 
       <label className="block text-xs">
         Tenant API key (kept in this page only; sent only as an Authorization header)
@@ -269,5 +274,7 @@ export function CustomerWorkloadRunnerPanel({ options }: { options: SubmitOption
         ))}
       </p>
     </section>
+    <WorkbenchPlatformDetails />
+    </Fragment>
   );
 }

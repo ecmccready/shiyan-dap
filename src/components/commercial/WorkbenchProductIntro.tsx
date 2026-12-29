@@ -1,3 +1,5 @@
+import WorkbenchHashScroll from "@/components/m685/WorkbenchHashScroll";
+
 const CUSTOMER_WORKFLOW_STEPS = [
   ["1. Bring a workload", "Choose a workload and its correctness check."],
   ["2. See its baseline", "Measure its current CPU cost before changing anything."],
@@ -59,6 +61,7 @@ export function WorkbenchProductIntro() {
           See what we&apos;ve proven
         </a>
       </div>
+      <WorkbenchHashScroll />
     </header>
   );
 }
