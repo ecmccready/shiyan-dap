@@ -63,6 +63,8 @@ export interface M642LedgerManifest {
   readonly leafCount: number;
   readonly allProofsVerified: boolean;
   readonly frontierRedefinitionMerkleRoot: string;
+  readonly supersededMerkleRoot: "f6f3b16243efd6c0db73346594e5e8db566b94025ede00daa35f075a19dd4dd8";
+  readonly supersededReason: string;
   readonly m640ManifestSha256: string;
   readonly m641ManifestSha256: string;
   readonly durabilityPosture: DurabilityPostureRecord;
@@ -201,7 +203,7 @@ export function buildM642LedgerManifest(): M642LedgerManifest {
       },
     },
     {
-      leafId: "M641_CPU_AMORTIZATION_REPORT",
+      leafId: "M641_MODELED_AMORTIZATION_REPORT",
       milestone: "M641",
       payload: m641.cpuAmortization,
     },
@@ -325,6 +327,9 @@ export function buildM642LedgerManifest(): M642LedgerManifest {
     leafCount: leaves.length,
     allProofsVerified,
     frontierRedefinitionMerkleRoot: tree.root,
+    supersededMerkleRoot: "f6f3b16243efd6c0db73346594e5e8db566b94025ede00daa35f075a19dd4dd8" as const,
+    supersededReason:
+      "M665 relabeled M641 modeled reference amortization from CPU_LIVE/PROMOTED to MODELED/UNPROVEN (liveHardwareMeasured: false)",
     m640ManifestSha256: m640.manifestSha256,
     m641ManifestSha256: m641.manifestSha256,
     durabilityPosture: DURABILITY_POSTURE,

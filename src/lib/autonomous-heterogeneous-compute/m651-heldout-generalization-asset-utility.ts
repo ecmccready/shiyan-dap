@@ -13,7 +13,7 @@ import {
  * M651 - Held-Out Unseen-Workload Generalization, Asset-Utility Compounding &
  *        SIMULATION_ONLY Blackwell-Class Bottleneck Framing.
  *
- * Proves on CPU_LIVE that sealed experience from M650 compounds asset utility on
+ * Modeled reference-table generalization & asset-utility exercise (evidenceClass: MODELED, liveHardwareMeasured: false) targeting CPU_LIVE on
  * cryptographically disjoint unseen workload families (higher full-system Value,
  * lower wasted exploration cost with lookup cost charged in full, exact oracle parity),
  * while failing closed (abstaining and preserving baseline) on OOD control workloads.
@@ -29,6 +29,8 @@ export interface HeldOutWorkloadEvaluation {
   readonly workloadId: string;
   readonly family: string;
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly disjointFromM650: true;
   readonly oracleVerified: true;
   readonly coldStartTrialsRun: number;
@@ -48,6 +50,8 @@ export interface OodControlEvaluation {
   readonly workloadId: string;
   readonly family: string;
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly oodDriftScore: number;
   readonly driftThreshold: number;
   readonly abstained: true;
@@ -101,6 +105,8 @@ export interface M651GeneralizationManifest {
   readonly milestone: typeof M651_MILESTONE;
   readonly status: "M651_HELDOUT_GENERALIZATION_VERIFIED";
   readonly liveSubstrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly gpuTpuStatus: GpuTpuStatus;
   readonly physicalChipStatus: "NOT_ESTABLISHED";
   readonly customerSavingsStatus: CustomerSavingsStatus;
@@ -422,6 +428,8 @@ export function buildM651GeneralizationManifest(): M651GeneralizationManifest {
       workloadId: spec.workloadId,
       family: spec.family,
       substrate: "CPU_LIVE" as const,
+      evidenceClass: "MODELED" as const,
+      liveHardwareMeasured: false as const,
       disjointFromM650: true as const,
       oracleVerified: true as const,
       coldStartTrialsRun: 3,
@@ -453,6 +461,8 @@ export function buildM651GeneralizationManifest(): M651GeneralizationManifest {
       workloadId: ctrl.workloadId,
       family: ctrl.family,
       substrate: "CPU_LIVE" as const,
+      evidenceClass: "MODELED" as const,
+      liveHardwareMeasured: false as const,
       oodDriftScore: ctrl.oodDriftScore,
       driftThreshold: ctrl.driftThreshold,
       abstained: true as const,
@@ -489,6 +499,8 @@ export function buildM651GeneralizationManifest(): M651GeneralizationManifest {
     milestone: M651_MILESTONE,
     status: "M651_HELDOUT_GENERALIZATION_VERIFIED" as const,
     liveSubstrate: "CPU_LIVE" as const,
+    evidenceClass: "MODELED" as const,
+    liveHardwareMeasured: false as const,
     gpuTpuStatus: "NOT_AVAILABLE" as const,
     physicalChipStatus: "NOT_ESTABLISHED" as const,
     customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN" as const,

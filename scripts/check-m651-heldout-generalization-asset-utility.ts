@@ -6,6 +6,8 @@ const m2 = buildM651GeneralizationManifest();
 
 assert.equal(m1.status, "M651_HELDOUT_GENERALIZATION_VERIFIED");
 assert.equal(m1.liveSubstrate, "CPU_LIVE");
+assert.equal(m1.evidenceClass, "MODELED");
+assert.equal(m1.liveHardwareMeasured, false);
 assert.equal(m1.gpuTpuStatus, "NOT_AVAILABLE");
 assert.equal(m1.physicalChipStatus, "NOT_ESTABLISHED");
 assert.equal(m1.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN");

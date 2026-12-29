@@ -24,6 +24,10 @@ export interface FrontierRedefinitionCardView {
     readonly statement: string;
   }[];
   readonly cpuAmortization: {
+    readonly substrate: "MODELED";
+    readonly evidenceClass: "MODELED";
+    readonly claimStatus: "UNPROVEN";
+    readonly liveHardwareMeasured: false;
     readonly n1Verdict: string;
     readonly n1NetAdvantagePct: number;
     readonly breakEvenNStar: number | null;
@@ -73,6 +77,10 @@ export function buildFrontierRedefinitionCardView(): FrontierRedefinitionCardVie
       statement: r.statement,
     })),
     cpuAmortization: {
+      substrate: economics.cpuAmortization.substrate,
+      evidenceClass: economics.cpuAmortization.evidenceClass,
+      claimStatus: economics.cpuAmortization.claimStatus,
+      liveHardwareMeasured: economics.cpuAmortization.liveHardwareMeasured,
       n1Verdict: economics.cpuAmortization.singleRunN1.verdict,
       n1NetAdvantagePct: economics.cpuAmortization.singleRunN1.netAdvantagePct,
       breakEvenNStar: economics.cpuAmortization.breakEvenRunsNStar,
@@ -164,7 +172,7 @@ export function FrontierRedefinitionCard() {
         <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-7">
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2dd4bf]">
-              CPU_LIVE Amortization · M641
+              MODELED · UNPROVEN · NOT MEASURED · M641
             </p>
             <span className="rounded-full border border-white/[0.14] bg-[#161c25] px-2.5 py-0.5 font-mono text-[10px] text-[#b6c0ce]">
               FULL COST CHARGED
@@ -176,7 +184,7 @@ export function FrontierRedefinitionCard() {
           <p className="mt-2 text-sm leading-relaxed text-[#b6c0ce]">
             Construction and lookup costs are charged in full. Single-run execution stays honestly{" "}
             <span className="font-mono text-[#f3f5f8]">{view.cpuAmortization.n1Verdict}</span>;
-            advantage compounds only once amortized across repeated runs.
+            modeled from fixed reference parameters (evidenceClass: MODELED, liveHardwareMeasured: false; not hardware-measured).
           </p>
           <dl className="mt-5 grid grid-cols-3 gap-3">
             <div className="rounded-xl border border-white/[0.08] bg-[#161c25] p-4">
