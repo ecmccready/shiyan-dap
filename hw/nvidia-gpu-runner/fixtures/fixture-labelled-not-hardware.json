@@ -1,0 +1,14 @@
+{
+  "receiptKind": "FIXTURE_NOT_HARDWARE",
+  "evidenceClass": "FIXTURE_NOT_HARDWARE",
+  "status": "FIXTURE",
+  "fixture": true,
+  "independentValidation": false,
+  "note": "Labelled fixture for importer tests. Not a GPU measurement. The importer must refuse this as real evidence.",
+  "arms": {
+    "BASELINE": { "kernelMs": 1.0 },
+    "SHIYAN_COLD_START": { "kernelMs": 0.5 },
+    "SHIYAN_MATERIAL_Z_MEMORY": { "kernelMs": 0.4 }
+  },
+  "receiptSha256": "fixture"
+}

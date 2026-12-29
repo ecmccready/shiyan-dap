@@ -6,7 +6,8 @@ import {
 
 /**
  * M648 / M653 - Read-only Consolidated Autonomous Heterogeneous Compute Intelligence API.
- * GET /api/v1/orchestrator/heterogeneous-compute[?section=summary|instrumentation|residual|topology|ledger|honesty|coreLoop|generalization|consolidatedLedger]
+ * GET /api/v1/orchestrator/heterogeneous-compute[?section=summary|instrumentation|residual|topology|ledger|honesty|coreLoop|generalization|consolidatedLedger|measuredAdvantage]
+ * Measured results are read from a committed sealed receipt. Request handlers do not run benchmarks.
  *
  * Exports only HTTP handlers and route config (Next.js 16 rule).
  */
