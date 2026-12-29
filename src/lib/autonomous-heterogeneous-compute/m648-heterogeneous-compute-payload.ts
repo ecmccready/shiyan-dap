@@ -11,14 +11,28 @@ import {
   buildM647LedgerManifest,
   type M647HeterogeneousLedgerManifest,
 } from "@/lib/autonomous-heterogeneous-compute/m647-heterogeneous-compute-ledger";
+import {
+  buildM650CoreOptimizationManifest,
+  type M650CoreOptimizationManifest,
+} from "@/lib/autonomous-heterogeneous-compute/m650-core-optimization-loop";
+import {
+  buildM651GeneralizationManifest,
+  type M651GeneralizationManifest,
+} from "@/lib/autonomous-heterogeneous-compute/m651-heldout-generalization-asset-utility";
+import {
+  buildM652ConsolidatedLedgerManifest,
+  type M652ConsolidatedCoreLedgerManifest,
+} from "@/lib/autonomous-heterogeneous-compute/m652-consolidated-core-ledger";
 
 /**
- * M648 - Read-only Autonomous Heterogeneous Compute Intelligence Payload & View Builder.
+ * M648 / M653 - Read-only Consolidated Autonomous Heterogeneous Compute Intelligence
+ * Payload & View Builder.
  * Kept separate from src/app/api/v1/orchestrator/heterogeneous-compute/route.ts
  * to satisfy Next.js 16 route export restrictions.
  */
 
 export const M648_MILESTONE = "M648" as const;
+export const M653_CONSOLIDATION_MILESTONE = "M653" as const;
 
 export const VALID_HETEROGENEOUS_SECTIONS = [
   "summary",
@@ -27,13 +41,20 @@ export const VALID_HETEROGENEOUS_SECTIONS = [
   "topology",
   "ledger",
   "honesty",
+  "coreLoop",
+  "generalization",
+  "consolidatedLedger",
 ] as const;
 
 export type HeterogeneousComputeSection = (typeof VALID_HETEROGENEOUS_SECTIONS)[number];
 
 export type HeterogeneousQueryParseResult =
   | { readonly ok: true; readonly section: HeterogeneousComputeSection | null }
-  | { readonly ok: false; readonly errorCode: "INVALID_QUERY_SECTION"; readonly allowedSections: readonly string[] };
+  | {
+      readonly ok: false;
+      readonly errorCode: "INVALID_QUERY_SECTION";
+      readonly allowedSections: readonly string[];
+    };
 
 export function parseHeterogeneousComputeQuery(
   searchParams: URLSearchParams
@@ -43,8 +64,9 @@ export function parseHeterogeneousComputeQuery(
     return { ok: true, section: null };
   }
   const normalized = raw.trim().toLowerCase();
-  if ((VALID_HETEROGENEOUS_SECTIONS as readonly string[]).includes(normalized)) {
-    return { ok: true, section: normalized as HeterogeneousComputeSection };
+  const matched = VALID_HETEROGENEOUS_SECTIONS.find((s) => s.toLowerCase() === normalized);
+  if (matched) {
+    return { ok: true, section: matched };
   }
   return {
     ok: false,
@@ -69,11 +91,14 @@ export interface HeterogeneousHonestyBlock {
 export interface M648HeterogeneousComputeResponse {
   readonly ok: true;
   readonly milestone: typeof M648_MILESTONE;
+  readonly consolidationMilestone: typeof M653_CONSOLIDATION_MILESTONE;
   readonly route: "/api/v1/orchestrator/heterogeneous-compute";
   readonly readOnly: true;
   readonly section: HeterogeneousComputeSection | "full";
   readonly status: "HETEROGENEOUS_COMPUTE_LEDGER_SEALED";
+  readonly consolidatedStatus: "CONSOLIDATED_CORE_LEDGER_SEALED";
   readonly heterogeneousComputeMerkleRoot: string;
+  readonly consolidatedCoreMerkleRoot: string;
   readonly payloadSha256: string;
   readonly honesty: HeterogeneousHonestyBlock;
   readonly summary: {
@@ -93,6 +118,18 @@ export interface M648HeterogeneousComputeResponse {
     readonly vercelZeroSilentTmpFallback: boolean;
     readonly ledgerLeavesVerified: string;
     readonly ledgerTamperRejected: string;
+    readonly coreLoopMeanValueGainPct: number;
+    readonly coreLoopMeanResidualAbsErrorPct: number;
+    readonly coreLoopBreakEvenNStar: number;
+    readonly coreLoopN1NetImprovementPct: number;
+    readonly coreLoopN1Decision: "PROMOTED" | "NOT_PROMOTED";
+    readonly coreLoopN10NetImprovementPct: number;
+    readonly coreLoopN10Decision: "PROMOTED" | "NOT_PROMOTED";
+    readonly heldOutValueCompoundingLiftPct: number;
+    readonly heldOutExplorationReductionPct: number;
+    readonly oodAbstentionsVerified: number;
+    readonly consolidatedLeavesVerified: string;
+    readonly consolidatedTamperRejected: string;
   };
   readonly instrumentation?: M645FiveTermManifest;
   readonly residual?: M646ResidualLoopManifest;
@@ -108,6 +145,20 @@ export interface M648HeterogeneousComputeResponse {
     | "tamperProbesRejected"
     | "tamperProbesTotal"
   >;
+  readonly coreLoop?: M650CoreOptimizationManifest;
+  readonly generalization?: M651GeneralizationManifest;
+  readonly consolidatedLedger?: Pick<
+    M652ConsolidatedCoreLedgerManifest,
+    | "milestone"
+    | "status"
+    | "parentM647MerkleRoot"
+    | "consolidatedCoreMerkleRoot"
+    | "leaves"
+    | "proofsVerified"
+    | "proofsTotal"
+    | "tamperProbesRejected"
+    | "tamperProbesTotal"
+  >;
 }
 
 export function buildM648HeterogeneousComputeResponse(
@@ -116,10 +167,15 @@ export function buildM648HeterogeneousComputeResponse(
   const m645 = buildM645Manifest();
   const m646 = buildM646Manifest();
   const m647 = buildM647LedgerManifest();
+  const m650 = buildM650CoreOptimizationManifest();
+  const m651 = buildM651GeneralizationManifest();
+  const m652 = buildM652ConsolidatedLedgerManifest();
 
   const n1 = m646.amortization.points.find((p) => p.runsN === 1);
   const n10 = m646.amortization.points.find((p) => p.runsN === 10);
-  if (!n1 || !n10) {
+  const m650N1 = m650.amortization.points.find((p) => p.runsN === 1);
+  const m650N10 = m650.amortization.points.find((p) => p.runsN === 10);
+  if (!n1 || !n10 || !m650N1 || !m650N10) {
     throw new Error("Missing canonical amortization points N=1 or N=10");
   }
 
@@ -153,6 +209,18 @@ export function buildM648HeterogeneousComputeResponse(
     vercelZeroSilentTmpFallback: m645.storageGuard.zeroSilentTmpFallbackOnVercel,
     ledgerLeavesVerified: `${m647.proofsVerified}/${m647.proofsTotal}`,
     ledgerTamperRejected: `${m647.tamperProbesRejected}/${m647.tamperProbesTotal}`,
+    coreLoopMeanValueGainPct: m650.meanValueGainPct,
+    coreLoopMeanResidualAbsErrorPct: m650.meanResidualAbsErrorPct,
+    coreLoopBreakEvenNStar: m650.amortization.breakEvenNStar,
+    coreLoopN1NetImprovementPct: m650N1.netImprovementPct,
+    coreLoopN1Decision: m650N1.decision,
+    coreLoopN10NetImprovementPct: m650N10.netImprovementPct,
+    coreLoopN10Decision: m650N10.decision,
+    heldOutValueCompoundingLiftPct: m651.meanValueCompoundingLiftPct,
+    heldOutExplorationReductionPct: m651.meanWastedExplorationReductionPct,
+    oodAbstentionsVerified: m651.oodAbstentionsVerified,
+    consolidatedLeavesVerified: `${m652.proofsVerified}/${m652.proofsTotal}`,
+    consolidatedTamperRejected: `${m652.tamperProbesRejected}/${m652.tamperProbesTotal}`,
   };
 
   const ledgerSlice = {
@@ -166,20 +234,40 @@ export function buildM648HeterogeneousComputeResponse(
     tamperProbesTotal: m647.tamperProbesTotal,
   };
 
+  const consolidatedLedgerSlice = {
+    milestone: m652.milestone,
+    status: m652.status,
+    parentM647MerkleRoot: m652.parentM647MerkleRoot,
+    consolidatedCoreMerkleRoot: m652.consolidatedCoreMerkleRoot,
+    leaves: m652.leaves,
+    proofsVerified: m652.proofsVerified,
+    proofsTotal: m652.proofsTotal,
+    tamperProbesRejected: m652.tamperProbesRejected,
+    tamperProbesTotal: m652.tamperProbesTotal,
+  };
+
   const basePayload = {
     ok: true as const,
     milestone: M648_MILESTONE,
+    consolidationMilestone: M653_CONSOLIDATION_MILESTONE,
     route: "/api/v1/orchestrator/heterogeneous-compute" as const,
     readOnly: true as const,
     section: (section ?? "full") as HeterogeneousComputeSection | "full",
     status: m647.status,
+    consolidatedStatus: m652.status,
     heterogeneousComputeMerkleRoot: m647.heterogeneousComputeMerkleRoot,
+    consolidatedCoreMerkleRoot: m652.consolidatedCoreMerkleRoot,
     honesty,
     summary,
     ...(section === null || section === "instrumentation" ? { instrumentation: m645 } : {}),
     ...(section === null || section === "residual" ? { residual: m646 } : {}),
     ...(section === null || section === "topology" ? { topology: m647.simulatedProfiles } : {}),
     ...(section === null || section === "ledger" ? { ledger: ledgerSlice } : {}),
+    ...(section === null || section === "coreLoop" ? { coreLoop: m650 } : {}),
+    ...(section === null || section === "generalization" ? { generalization: m651 } : {}),
+    ...(section === null || section === "consolidatedLedger"
+      ? { consolidatedLedger: consolidatedLedgerSlice }
+      : {}),
   };
 
   return {
@@ -190,8 +278,11 @@ export function buildM648HeterogeneousComputeResponse(
 
 export interface HeterogeneousComputeCardView {
   readonly milestone: typeof M648_MILESTONE;
+  readonly consolidationMilestone: typeof M653_CONSOLIDATION_MILESTONE;
   readonly merkleRootFull: string;
   readonly merkleRootShort: string;
+  readonly consolidatedMerkleRootFull: string;
+  readonly consolidatedMerkleRootShort: string;
   readonly payloadSha256Full: string;
   readonly payloadSha256Short: string;
   readonly meanNonComputeCostSharePct: number;
@@ -210,16 +301,38 @@ export interface HeterogeneousComputeCardView {
   readonly simulatedProfiles: M647HeterogeneousLedgerManifest["simulatedProfiles"];
   readonly ledgerLeavesVerified: string;
   readonly ledgerTamperRejected: string;
+  readonly coreLoopMeanValueGainPct: number;
+  readonly coreLoopMeanResidualAbsErrorPct: number;
+  readonly coreLoopBreakEvenNStar: number;
+  readonly coreLoopN1NetImprovementPct: number;
+  readonly coreLoopN1Decision: "PROMOTED" | "NOT_PROMOTED";
+  readonly coreLoopN10NetImprovementPct: number;
+  readonly coreLoopN10Decision: "PROMOTED" | "NOT_PROMOTED";
+  readonly experienceRecords: M650CoreOptimizationManifest["experienceRecords"];
+  readonly heldOutValueCompoundingLiftPct: number;
+  readonly heldOutExplorationReductionPct: number;
+  readonly oodAbstentionsVerified: number;
+  readonly heldOutEvaluations: M651GeneralizationManifest["heldOutEvaluations"];
+  readonly oodControlEvaluations: M651GeneralizationManifest["oodControlEvaluations"];
+  readonly blackwellRegimes: M651GeneralizationManifest["blackwellComparison"]["regimes"];
+  readonly blackwellPositioningStatement: string;
+  readonly consolidatedLeavesVerified: string;
+  readonly consolidatedTamperRejected: string;
 }
 
 export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardView {
   const full = buildM648HeterogeneousComputeResponse(null);
   const m645 = buildM645Manifest();
   const m647 = buildM647LedgerManifest();
+  const m650 = buildM650CoreOptimizationManifest();
+  const m651 = buildM651GeneralizationManifest();
   return {
     milestone: M648_MILESTONE,
+    consolidationMilestone: M653_CONSOLIDATION_MILESTONE,
     merkleRootFull: full.heterogeneousComputeMerkleRoot,
     merkleRootShort: full.heterogeneousComputeMerkleRoot.slice(0, 12),
+    consolidatedMerkleRootFull: full.consolidatedCoreMerkleRoot,
+    consolidatedMerkleRootShort: full.consolidatedCoreMerkleRoot.slice(0, 12),
     payloadSha256Full: full.payloadSha256,
     payloadSha256Short: full.payloadSha256.slice(0, 12),
     meanNonComputeCostSharePct: full.summary.meanNonComputeCostSharePct,
@@ -238,5 +351,22 @@ export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardVie
     simulatedProfiles: m647.simulatedProfiles,
     ledgerLeavesVerified: full.summary.ledgerLeavesVerified,
     ledgerTamperRejected: full.summary.ledgerTamperRejected,
+    coreLoopMeanValueGainPct: full.summary.coreLoopMeanValueGainPct,
+    coreLoopMeanResidualAbsErrorPct: full.summary.coreLoopMeanResidualAbsErrorPct,
+    coreLoopBreakEvenNStar: full.summary.coreLoopBreakEvenNStar,
+    coreLoopN1NetImprovementPct: full.summary.coreLoopN1NetImprovementPct,
+    coreLoopN1Decision: full.summary.coreLoopN1Decision,
+    coreLoopN10NetImprovementPct: full.summary.coreLoopN10NetImprovementPct,
+    coreLoopN10Decision: full.summary.coreLoopN10Decision,
+    experienceRecords: m650.experienceRecords,
+    heldOutValueCompoundingLiftPct: full.summary.heldOutValueCompoundingLiftPct,
+    heldOutExplorationReductionPct: full.summary.heldOutExplorationReductionPct,
+    oodAbstentionsVerified: full.summary.oodAbstentionsVerified,
+    heldOutEvaluations: m651.heldOutEvaluations,
+    oodControlEvaluations: m651.oodControlEvaluations,
+    blackwellRegimes: m651.blackwellComparison.regimes,
+    blackwellPositioningStatement: m651.blackwellComparison.positioningStatement,
+    consolidatedLeavesVerified: full.summary.consolidatedLeavesVerified,
+    consolidatedTamperRejected: full.summary.consolidatedTamperRejected,
   };
 }

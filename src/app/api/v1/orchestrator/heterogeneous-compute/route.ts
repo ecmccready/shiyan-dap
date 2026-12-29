@@ -5,8 +5,8 @@ import {
 } from "@/lib/autonomous-heterogeneous-compute/m648-heterogeneous-compute-payload";
 
 /**
- * M648 - Read-only Autonomous Heterogeneous Compute Intelligence API.
- * GET /api/v1/orchestrator/heterogeneous-compute[?section=summary|instrumentation|residual|topology|ledger|honesty]
+ * M648 / M653 - Read-only Consolidated Autonomous Heterogeneous Compute Intelligence API.
+ * GET /api/v1/orchestrator/heterogeneous-compute[?section=summary|instrumentation|residual|topology|ledger|honesty|coreLoop|generalization|consolidatedLedger]
  *
  * Exports only HTTP handlers and route config (Next.js 16 rule).
  */
