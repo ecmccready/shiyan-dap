@@ -405,6 +405,135 @@ export function HeterogeneousComputeCard() {
           validation. Network on this host is loopback IPC, not cluster networking.
         </p>
       </div>
+
+      <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
+              M660–M663 · CPU LLM-inference advantage
+            </p>
+            <h2 className="mt-1 text-xl font-semibold text-[#f3f5f8]">
+              llama.cpp tuning, virtual-chip proposals, and memory curve
+            </h2>
+          </div>
+          <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
+            MEASURED CPU RECEIPT · CHIP {view.llmInferenceAdvantage.virtualChipRecommendation}
+          </span>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#94a3b8]">
+          Host {view.llmInferenceAdvantage.hostCpuModel} on {view.llmInferenceAdvantage.hostDateIso}. Receipt{" "}
+          {view.llmInferenceAdvantage.receiptSha256.slice(0, 12)}…. Noise floor{" "}
+          {(view.llmInferenceAdvantage.noiseFloor * 100).toFixed(2)}%. Shiyan beat expert:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatExpert)}. Shiyan beat Optuna:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatOptuna)} on held-out execution cost; N=1 total beat Optuna:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatOptunaOnN1)}; N=1 total beat expert:{" "}
+          {String(view.llmInferenceAdvantage.shiyanBeatExpertOnN1)}. Virtual chip reduced real runs:{" "}
+          {String(view.llmInferenceAdvantage.virtualChipReducedRealRuns)}. Memory compounding:{" "}
+          {view.llmInferenceAdvantage.compounding}. Machine transfer: {view.llmInferenceAdvantage.machineTransfer}.
+          Virtual-chip scores are SIMULATION_ONLY and are not measurements.
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase text-[#7b8798]">
+                <th className="py-2.5 pr-4">Arm</th>
+                <th className="py-2.5 pr-4">Setup</th>
+                <th className="py-2.5 pr-4">Cost median [CI]</th>
+                <th className="py-2.5 pr-4">Tok/s</th>
+                <th className="py-2.5 pr-4">N=1 total</th>
+                <th className="py-2.5">Vs expert</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06] text-[#cbd5e1]">
+              {view.llmInferenceAdvantage.test1.map((row) => (
+                <tr key={row.arm}>
+                  <td className="py-3 pr-4 font-mono text-[#f3f5f8]">{row.arm}</td>
+                  <td className="py-3 pr-4 font-mono">{row.setupId}</td>
+                  <td className="py-3 pr-4">
+                    {row.executionMedian === null
+                      ? "UNAVAILABLE"
+                      : `${row.executionMedian.toFixed(2)} [${row.ciLow?.toFixed(2)}, ${row.ciHigh?.toFixed(2)}]`}
+                  </td>
+                  <td className="py-3 pr-4">{row.genTps === null ? "UNAVAILABLE" : row.genTps.toFixed(1)}</td>
+                  <td className="py-3 pr-4">{row.totalN1 === null ? "UNAVAILABLE" : row.totalN1.toFixed(1)}</td>
+                  <td className="py-3">{row.vsExpert ?? (row.arm === "DEFAULTS_REPORT_ONLY" ? "REPORT_ONLY" : "BASELINE")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs text-[#94a3b8]">
+          Test 2 mean runs to target: no memory{" "}
+          {view.llmInferenceAdvantage.test2MeanRunsToTarget.noMemory?.toFixed(2) ?? "UNAVAILABLE"}, Material Z{" "}
+          {view.llmInferenceAdvantage.test2MeanRunsToTarget.materialZ?.toFixed(2) ?? "UNAVAILABLE"}, scrambled{" "}
+          {view.llmInferenceAdvantage.test2MeanRunsToTarget.scrambledZ?.toFixed(2) ?? "UNAVAILABLE"}, Optuna warm-start{" "}
+          {view.llmInferenceAdvantage.test2MeanRunsToTarget.optunaWarm?.toFixed(2) ?? "UNAVAILABLE"}. Search and
+          execution costs are reported separately. Reproduce with bash hw/llama-cpu-inference-runner/run.sh.
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
+              M666–M669 · Measured C Kernel Search (CPU_LIVE)
+            </p>
+            <h2 className="mt-1 text-xl font-semibold text-[#f3f5f8]">
+              Generated C Kernels vs LIBXSMM, OpenBLAS &amp; Fixed-Size Plain C
+            </h2>
+          </div>
+          <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
+            {view.measuredKernelSearch.evolutionaryPromotedCount}/{view.measuredKernelSearch.workloadsEvaluated} PROMOTED · {view.measuredKernelSearch.overallOutcome}
+          </span>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#94a3b8]">
+          Host {view.measuredKernelSearch.hostCpuModel} · {view.measuredKernelSearch.gccVersion} ·{" "}
+          {view.measuredKernelSearch.openblasVersion} · {view.measuredKernelSearch.libxsmmVersion}.
+          Held-out seed {view.measuredKernelSearch.heldOutSeed} drawn after policy hash{" "}
+          {view.measuredKernelSearch.policySha256.slice(0, 12)}…. Receipt{" "}
+          {view.measuredKernelSearch.receiptSha256.slice(0, 12)}…. Evolutionary beat random control on{" "}
+          {view.measuredKernelSearch.evolutionaryBeatRandomCount}/{view.measuredKernelSearch.workloadsEvaluated} workloads;
+          A/A false positives: {view.measuredKernelSearch.aaFalsePositivesCount}.
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase text-[#7b8798]">
+                <th className="py-2.5 pr-4">Held-out workload</th>
+                <th className="py-2.5 pr-4">Strongest baseline [95% CI]</th>
+                <th className="py-2.5 pr-4">Evolutionary [95% CI]</th>
+                <th className="py-2.5 pr-4">Random ctrl [95% CI]</th>
+                <th className="py-2.5 pr-4">Search cost</th>
+                <th className="py-2.5">Break-even</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06] text-[#cbd5e1]">
+              {view.measuredKernelSearch.workloads.map((row) => (
+                <tr key={row.workloadId}>
+                  <td className="py-3 pr-4 font-mono text-[#f3f5f8]">{row.workloadId}</td>
+                  <td className="py-3 pr-4">
+                    {row.bestBaselineId} {row.bestBaselineMedianMs.toFixed(3)}ms [{row.bestBaselineCiLowMs.toFixed(3)},{" "}
+                    {row.bestBaselineCiHighMs.toFixed(3)}]
+                  </td>
+                  <td className="py-3 pr-4">
+                    {row.evolutionaryMedianMs.toFixed(3)}ms [{row.evolutionaryCiLowMs.toFixed(3)},{" "}
+                    {row.evolutionaryCiHighMs.toFixed(3)}] {row.evolutionaryVerdict}
+                  </td>
+                  <td className="py-3 pr-4">
+                    {row.randomMedianMs.toFixed(3)}ms [{row.randomCiLowMs.toFixed(3)},{" "}
+                    {row.randomCiHighMs.toFixed(3)}] {row.randomVerdict}
+                  </td>
+                  <td className="py-3 pr-4">{row.evolutionarySearchCostMs.toFixed(1)}ms</td>
+                  <td className="py-3 font-mono">{String(row.evolutionaryBreakEvenRuns)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs text-[#94a3b8]">
+          {view.measuredKernelSearch.integrityNote} Rerun: {view.measuredKernelSearch.rerunCommand}.
+        </p>
+      </div>
     </section>
   );
 }

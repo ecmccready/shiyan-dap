@@ -71,8 +71,6 @@ export interface FullSystemCostBreakdown {
 export interface MultiscaleValuePoint {
   readonly scale: MultiscaleTier;
   readonly substrate: "SIMULATION_ONLY";
-  readonly evidenceClass: "MODELED";
-  readonly claimStatus: "UNPROVEN";
   readonly evidenceOnly: true;
   readonly canOverrideCpuGate: false;
   readonly liveHardwareMeasured: false;
@@ -432,6 +430,8 @@ export interface M641Manifest {
   readonly fullSystemValueFormula: "VerifiedUsefulComputation / (Compute + Memory + Network + Coordination + Overhead)";
   readonly cpuAmortization: CpuAmortizationReport;
   readonly multiscaleEnvelope: readonly MultiscaleValuePoint[];
+  readonly evidenceClass: "MODELED";
+  readonly claimStatus: "UNPROVEN";
   readonly evidenceOnly: true;
   readonly canOverrideCpuGate: false;
   readonly liveHardwareMeasured: false;
