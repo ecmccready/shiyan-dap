@@ -38,6 +38,7 @@
   ],
   "exclude": [
     "node_modules",
-    ".next/dev/types"
+    ".next/dev/types",
+    "hw/llama-cpu-inference-runner/.cache"
   ]
 }

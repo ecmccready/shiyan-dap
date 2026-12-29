@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "hw/llama-cpu-inference-runner/.cache/**",
+    "**/__pycache__/**",
   ]),
   {
     // This analysis is byte-sealed by check-improvement-runtime-air2a.ts.

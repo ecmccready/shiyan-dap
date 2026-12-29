@@ -19,3 +19,9 @@ fixtures/scp/versa-work/
 # v0.1.21 sweep scratch. Reports under fixtures/scp/v0121-pnr/ are committed.
 fixtures/scp/v0121-work/
 .vercel/
+
+# llama.cpp CPU inference runner cache: source, binaries, and model weights
+hw/llama-cpu-inference-runner/.cache/
+hw/llama-cpu-inference-runner/__pycache__/
+hw/nvidia-gpu-runner/out/
+
