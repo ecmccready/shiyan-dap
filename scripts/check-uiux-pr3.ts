@@ -38,17 +38,32 @@ check("H2", "no duplicate header: the Workbench B page and layout render no Site
 check("H3", "root layout still mounts the pipeline chrome once, before the page", /<PipelineChrome \/>\s*\{children\}/.test(layout) && (layout.match(/<PipelineChrome/g) ?? []).length === 1);
 
 // A — arrangement: runner first, cards under "Platform details", nothing removed
-check("A1", "the arrangement is mounted by the chrome on /workbench only", chrome.includes('import WorkbenchBArrange from "./WorkbenchBArrange";') && chrome.includes('{route.step === "workbench" ? <WorkbenchBArrange /> : null}') && (chrome.match(/<WorkbenchBArrange/g) ?? []).length === 1);
-check("A2", "the runner panel (#run-your-workload) is moved to the top of <main>", arrange.includes('document.getElementById("run-your-workload")') && arrange.includes("main.insertBefore(runner, main.firstChild)"));
-check("A3", 'every other child of <main> moves into a closed <details id="platform-details"> labelled "Platform details"',
-  arrange.includes('details.id = "platform-details"') && arrange.includes('summary.textContent = "Platform details"') && arrange.includes("details.appendChild(summary)")
-  && arrange.includes("const rest = Array.from(main.children).filter((c) => c !== runner)") && arrange.includes("for (const child of rest) details.appendChild(child)") && !/\.open = true;?\s*$/m.test(arrange.split("function openForHash")[0]!));
+// A1-A3 and A5-A7 were updated with the owner's approval for M685 (PR #700): the original arrangement moved React-owned
+// nodes in the browser and caused hydration and navigation errors. The same reader-facing result now comes from server
+// markup and CSS. A4 is unchanged.
+const css = read("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+const runnerPanel = read("src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx");
+const WB_ONLY = 'body:has([data-pipeline-chrome="workbench"])';
+const ruleBody = (selector: string) => { const at = css.indexOf(selector + " {"); return at < 0 ? "" : css.slice(at + selector.length + 2, css.indexOf("}", at)); };
+const RUNNER_RULE = WB_ONLY + " main > #run-your-workload", DETAILS_RULE = WB_ONLY + " main > #platform-details", MAIN_RULE = WB_ONLY + " main:has(> #run-your-workload)";
+const CARDS = "main > :not(#run-your-workload, #platform-details)";
+const HIDE_RULE = WB_ONLY + ":not(:has(#platform-details[open], " + CARDS + ":target, " + CARDS + " :target)) main:has(> #run-your-workload) > :not(#run-your-workload, #platform-details)";
+const orderOf = (selector: string) => Number(/(?:^|;)\s*order:\s*(-?\d+)\s*;/.exec(ruleBody(selector))?.[1] ?? NaN);
+check("A1", "the arrangement applies on /workbench only: its control is rendered once by the runner panel and every rule is scoped to the Workbench B step",
+  (runnerPanel.match(/<WorkbenchPlatformDetails \/>/g) ?? []).length === 1 && !chrome.includes("WorkbenchBArrange") && chrome.includes("data-pipeline-chrome={route.step}")
+  && css.split("}").filter((r) => r.includes("#platform-details")).every((r) => r.trim().startsWith(WB_ONLY)));
+check("A2", "the runner panel (#run-your-workload) is placed at the top of <main>, above Platform details",
+  /display:\s*flex/.test(ruleBody(MAIN_RULE)) && /flex-direction:\s*column/.test(ruleBody(MAIN_RULE)) && orderOf(RUNNER_RULE) < orderOf(DETAILS_RULE) && orderOf(DETAILS_RULE) < 0);
+check("A3", 'every other child of <main> is hidden until a closed <details id="platform-details"> labelled "Platform details" is opened',
+  /<details id="platform-details"[^>]*>\s*<summary[^>]*>Platform details<\/summary>/.test(arrange) && !/<details[^>]*\bopen\b/.test(arrange) && /display:\s*none/.test(ruleBody(HIDE_RULE)));
 check("A4", "nothing is removed or replaced: no remove, replace, innerHTML, outerHTML or textContent writes on page nodes",
   !/\.remove\(|removeChild|replaceChild|replaceWith|innerHTML|outerHTML|insertAdjacentHTML/.test(arrange));
-check("A5", "the arrangement waits for React hydration, then re-applies if a rebuild restores the server order",
-  arrange.includes("__reactFiber$") && arrange.includes("new MutationObserver") && arrange.includes("if (ready())"));
-check("A6", "a URL hash that points inside the disclosure opens it", arrange.includes('target?.closest("details#platform-details")') && arrange.includes('"hashchange"'));
-check("A7", "the arrangement renders no markup of its own (returns null)", /return null;\s*}\s*$/.test(arrange));
+check("A5", "the arrangement is server-rendered and never touches React internals or moves nodes in the browser",
+  arrange.length > 0 && !/"use client"|useEffect|__react|MutationObserver|insertBefore|appendChild|document\.|window\./.test(arrange));
+check("A6", "a URL hash that points at or inside a Platform details card shows it",
+  HIDE_RULE.includes(CARDS + ":target") && HIDE_RULE.includes(CARDS + " :target") && ruleBody(HIDE_RULE) !== "");
+check("A7", "the arrangement renders only the Platform details control",
+  (arrange.match(/export (?:default )?function/g) ?? []).length === 1 && (arrange.match(/<[a-z][a-z0-9]*[\s>]/g) ?? []).join("").replace(/\s/g, "") === "<details<summary");
 
 // K — pinned sources unchanged, anchors kept
 const pinned = [WB, WBLAYOUT, "src/components/customer-execution/CustomerWorkloadRunner.tsx", "src/components/customer-execution/CustomerWorkloadRunnerPanel.tsx",
