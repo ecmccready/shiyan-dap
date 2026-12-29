@@ -2,7 +2,7 @@ import Link from "next/link";
 import { buildHeterogeneousComputeCardView } from "@/lib/autonomous-heterogeneous-compute/m648-heterogeneous-compute-payload";
 
 /**
- * M648 - Calm, executive Autonomous Heterogeneous Compute Intelligence Card.
+ * M648 / M653 - Calm, executive Consolidated Autonomous Compute Optimization Card.
  * Server-safe, zero client fetching, strict CPU_LIVE vs SIMULATION_ONLY boundary.
  */
 
@@ -12,6 +12,7 @@ export function HeterogeneousComputeCard() {
   return (
     <section
       data-heterogeneous-compute-card={view.milestone}
+      data-consolidated-core={view.consolidationMilestone}
       className="space-y-8"
     >
       {/* Top KPI strip */}
@@ -30,13 +31,13 @@ export function HeterogeneousComputeCard() {
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2dd4bf]">
-            Held-Out Residual Drop
+            Unified Loop Value Gain
           </p>
           <p className="mt-2 text-2xl font-semibold text-[#f3f5f8]">
-            -{view.heldOutErrorReductionPct.toFixed(1)}%
+            +{view.coreLoopMeanValueGainPct.toFixed(1)}%
           </p>
           <p className="mt-1 text-xs text-[#94a3b8]">
-            MAPE {view.initialHeldOutMapePct.toFixed(2)}% → {view.finalHeldOutMapePct.toFixed(2)}% (CPU_LIVE)
+            Residual {view.coreLoopMeanResidualAbsErrorPct.toFixed(2)}% · Held-out lift +{view.heldOutValueCompoundingLiftPct.toFixed(1)}%
           </p>
         </div>
 
@@ -45,27 +46,166 @@ export function HeterogeneousComputeCard() {
             Full-Cost Amortization
           </p>
           <p className="mt-2 text-2xl font-semibold text-[#f3f5f8]">
-            +{view.n10NetImprovementPct.toFixed(1)}% <span className="text-sm font-normal text-[#94a3b8]">at N=10</span>
+            +{view.coreLoopN10NetImprovementPct.toFixed(1)}%{" "}
+            <span className="text-sm font-normal text-[#94a3b8]">at N=10</span>
           </p>
           <p className="mt-1 text-xs text-[#94a3b8]">
-            N=1: {view.n1NetImprovementPct.toFixed(1)}% ({view.n1Decision}) · N* = {view.breakEvenNStar}
+            N=1: {view.coreLoopN1NetImprovementPct.toFixed(1)}% ({view.coreLoopN1Decision}) · N* ={" "}
+            {view.coreLoopBreakEvenNStar}
           </p>
         </div>
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7b8798]">
-            Sealed Merkle Proof
+            Consolidated Core Root
           </p>
           <p className="mt-2 font-mono text-lg font-semibold text-[#2dd4bf]">
-            {view.merkleRootShort}…
+            {view.consolidatedMerkleRootShort}…
           </p>
           <p className="mt-1 text-xs text-[#94a3b8]">
-            {view.ledgerLeavesVerified} leaves · {view.ledgerTamperRejected} tamper rejected
+            {view.consolidatedLeavesVerified} leaves · {view.consolidatedTamperRejected} tamper rejected
           </p>
         </div>
       </div>
 
-      {/* 5-Term CPU_LIVE Instrumentation Table */}
+      {/* M650 Unified Decision-and-Execution Optimization Loop */}
+      <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
+              M650 · Consolidated Decision &amp; Execution Core
+            </p>
+            <h2 className="mt-1 text-xl font-semibold text-[#f3f5f8]">
+              Residual-Calibrated Strategy Selection &amp; Sealed Experience Chain
+            </h2>
+          </div>
+          <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 font-mono text-[11px] text-[#2dd4bf]">
+            CPU_LIVE · ORACLE VERIFIED · FULL-COST
+          </span>
+        </div>
+
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase text-[#7b8798]">
+                <th className="py-2.5 pr-4">Workload</th>
+                <th className="py-2.5 pr-4">Selected Strategy</th>
+                <th className="py-2.5 pr-4">Predicted</th>
+                <th className="py-2.5 pr-4">Actual</th>
+                <th className="py-2.5 pr-4">Residual Error</th>
+                <th className="py-2.5 pr-4">Value Gain</th>
+                <th className="py-2.5">Sealed Record</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.06] text-[#cbd5e1]">
+              {view.experienceRecords.map((rec) => (
+                <tr key={rec.workloadId}>
+                  <td className="py-3 pr-4 font-mono text-[#f3f5f8]">{rec.workloadId}</td>
+                  <td className="py-3 pr-4 font-mono text-[11px] text-[#94a3b8]">
+                    {rec.selectedStrategyId}
+                  </td>
+                  <td className="py-3 pr-4">{rec.predictedTotalCost.toFixed(2)}</td>
+                  <td className="py-3 pr-4">{rec.actualTotalCost.toFixed(2)}</td>
+                  <td className="py-3 pr-4">{rec.relativeAbsErrorPct.toFixed(2)}%</td>
+                  <td className="py-3 pr-4 font-mono text-[#2dd4bf]">
+                    +{rec.valueGainPct.toFixed(1)}%
+                  </td>
+                  <td className="py-3 font-mono text-[11px] text-[#7b8798]">
+                    {rec.recordSha256.slice(0, 10)}…
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* M651 Held-Out Generalization & SIMULATION_ONLY Blackwell Framing */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-7">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
+              M651 · Held-Out Asset Utility
+            </p>
+            <span className="rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#2dd4bf]">
+              CPU_LIVE · DISJOINT UNSEEN
+            </span>
+          </div>
+          <h3 className="mt-2 text-lg font-semibold text-[#f3f5f8]">
+            Unseen Generalization &amp; OOD Fail-Closed Abstention
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-[#94a3b8]">
+            Sealed experience lifts mean full-system Value by +{view.heldOutValueCompoundingLiftPct.toFixed(1)}%
+            and cuts wasted exploration by {view.heldOutExplorationReductionPct.toFixed(1)}% across 4 unseen
+            workload families (lookup cost charged in full), while abstaining on {view.oodAbstentionsVerified}/2
+            OOD controls.
+          </p>
+          <div className="mt-5 space-y-2.5">
+            {view.heldOutEvaluations.map((ev) => (
+              <div
+                key={ev.workloadId}
+                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3"
+              >
+                <div>
+                  <p className="font-mono text-xs font-medium text-[#f3f5f8]">{ev.workloadId}</p>
+                  <p className="mt-0.5 text-[11px] text-[#7b8798]">
+                    {ev.selectedStrategyId} · Exploration -{ev.wastedExplorationReductionPct.toFixed(1)}%
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-semibold text-[#2dd4bf]">
+                  +{ev.valueCompoundingLiftPct.toFixed(1)}% Value
+                </span>
+              </div>
+            ))}
+            {view.oodControlEvaluations.map((ood) => (
+              <div
+                key={ood.workloadId}
+                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-2.5"
+              >
+                <p className="font-mono text-[11px] text-[#94a3b8]">{ood.workloadId}</p>
+                <span className="font-mono text-[10px] text-amber-300">{ood.decision}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-7">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#94a3b8]">
+              M651 · Full-System Bottleneck Framing
+            </p>
+            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">
+              SIMULATION_ONLY · NO GPU TELEMETRY
+            </span>
+          </div>
+          <h3 className="mt-2 text-lg font-semibold text-[#f3f5f8]">
+            Incumbent Peak-FLOPS vs Full-System Efficiency
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-[#94a3b8]">
+            {view.blackwellPositioningStatement}
+          </p>
+          <div className="mt-5 space-y-3">
+            {view.blackwellRegimes.map((r) => (
+              <div
+                key={r.regimeId}
+                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3"
+              >
+                <div>
+                  <p className="text-xs font-medium text-[#f3f5f8]">{r.regimeLabel}</p>
+                  <p className="mt-0.5 text-[11px] text-[#7b8798]">
+                    Non-compute bottleneck {r.modeledNonComputeBottleneckSharePct.toFixed(0)}% · GPU/TPU NOT_AVAILABLE
+                  </p>
+                </div>
+                <span className="font-mono text-sm font-semibold text-amber-300">
+                  {r.modeledValueRatio.toFixed(2)}x
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 5-Term CPU_LIVE Instrumentation Table (M645) */}
       <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -159,22 +299,27 @@ export function HeterogeneousComputeCard() {
 
         <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-7">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2dd4bf]">
-            M645–M647 · Fail-Closed Controls
+            M645–M652 · Fail-Closed Controls &amp; Audit
           </p>
           <h3 className="mt-2 text-lg font-semibold text-[#f3f5f8]">
-            Rollback, Storage &amp; Audit Verification
+            Rollback, Storage &amp; Sealed Lineage
           </h3>
           <ul className="mt-4 space-y-3 text-xs text-[#cbd5e1]">
             <li className="rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3">
               <span className="font-medium text-[#f3f5f8]">Online Calibration Rollback:</span>{" "}
-              {view.rollbacksVerified}/3 regression, OOD-overfit, and out-of-bounds weight candidates
-              rejected fail-closed with prior weights preserved.
+              {view.rollbacksVerified}/3 M646 and 3/3 M650 regression, oracle, and weight-drift
+              checks rejected fail-closed.
             </li>
             <li className="rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3">
               <span className="font-medium text-[#f3f5f8]">Vercel Storage Guard:</span>{" "}
               {view.vercelZeroSilentTmpFallback
                 ? "Verified — commercial progression returns 503 STORAGE_NOT_CONFIGURED on Vercel instead of falling back to /tmp."
                 : "Unverified"}
+            </li>
+            <li className="rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3">
+              <span className="font-medium text-[#f3f5f8]">M647 Parent → M652 Consolidated Root:</span>{" "}
+              <code className="font-mono text-[#94a3b8]">{view.merkleRootShort}…</code> →{" "}
+              <code className="font-mono text-[#2dd4bf]">{view.consolidatedMerkleRootShort}…</code>
             </li>
             <li className="rounded-xl border border-white/[0.06] bg-[#0c1016] px-4 py-3">
               <span className="font-medium text-[#f3f5f8]">Canonical Payload SHA-256:</span>{" "}
