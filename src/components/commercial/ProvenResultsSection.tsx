@@ -56,6 +56,24 @@ function shortSentence(entry: ResultsProtocolEntry): string {
   return SHORT_SENTENCES[entry.id] ?? entry.plainLanguageSummary;
 }
 
+/**
+ * M681 - Plain visible titles for the measured, no-win cards. Milestone codes and
+ * test jargon stay inside the closed Details, where the recorded title is shown.
+ */
+const PLAIN_NO_WIN_TITLES: Readonly<Record<string, string>> = {
+  "m488-original-scalar-wins": "Earlier CPU runs compared only with simple code",
+  "m488-best-baseline-rerun": "Rerun of the earlier CPU workloads against strong libraries",
+  "m655-m659-cpu-measured-and-memory": "CPU optimization and memory reuse, measured",
+  "m660-llm-speed-and-memory-reuse": "Small AI model speed and memory reuse on the CPU",
+  "m668-heldout-kernel-search": "Search for faster C kernels on small matrix workloads",
+  "m670-fair-llm-tuning": "Fair tuning test on a small AI model",
+};
+
+function visibleTitle(entry: ResultsProtocolEntry): string {
+  if (entry.evidenceClass !== "measured_no_win") return entry.title;
+  return PLAIN_NO_WIN_TITLES[entry.id] ?? entry.title;
+}
+
 function ResultCard({ entry }: { entry: ResultsProtocolEntry }) {
   const toneClass =
     entry.evidenceClass === "measured_win"
@@ -83,7 +101,7 @@ function ResultCard({ entry }: { entry: ResultsProtocolEntry }) {
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="text-base font-medium leading-snug text-[#f3f5f8]">
-          {entry.title}
+          {visibleTitle(entry)}
         </h4>
         <span
           className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${pillClass}`}
@@ -107,6 +125,12 @@ function ResultCard({ entry }: { entry: ResultsProtocolEntry }) {
         <p className="mt-3 text-sm leading-relaxed text-[#d1d8e3]">
           {entry.plainLanguageSummary}
         </p>
+
+        {visibleTitle(entry) !== entry.title ? (
+          <p data-result-recorded-title className="mt-2 text-xs text-[#9aa6b8]">
+            Recorded as: {entry.milestone} · {entry.title}
+          </p>
+        ) : null}
 
         <dl className="mt-3 grid gap-2 sm:grid-cols-2">
           <div>
