@@ -27,6 +27,10 @@ import {
   buildMeasuredAdvantageView,
   type MeasuredAdvantageView,
 } from "@/lib/autonomous-heterogeneous-compute/m658-measured-advantage-payload";
+import {
+  buildLlmInferenceAdvantageView,
+  type LlmInferenceAdvantageView,
+} from "@/lib/autonomous-heterogeneous-compute/m663-llm-inference-payload";
 
 /**
  * M648 / M653 - Read-only Consolidated Autonomous Heterogeneous Compute Intelligence
@@ -49,6 +53,7 @@ export const VALID_HETEROGENEOUS_SECTIONS = [
   "generalization",
   "consolidatedLedger",
   "measuredAdvantage",
+  "llmInferenceAdvantage",
 ] as const;
 
 export type HeterogeneousComputeSection = (typeof VALID_HETEROGENEOUS_SECTIONS)[number];
@@ -165,6 +170,7 @@ export interface M648HeterogeneousComputeResponse {
     | "tamperProbesTotal"
   >;
   readonly measuredAdvantage?: MeasuredAdvantageView;
+  readonly llmInferenceAdvantage?: LlmInferenceAdvantageView;
   readonly modelledFigureNotice?: string;
 }
 
@@ -178,6 +184,7 @@ export function buildM648HeterogeneousComputeResponse(
   const m651 = buildM651GeneralizationManifest();
   const m652 = buildM652ConsolidatedLedgerManifest();
   const measuredAdvantage = buildMeasuredAdvantageView();
+  const llmInferenceAdvantage = buildLlmInferenceAdvantageView();
 
   const n1 = m646.amortization.points.find((p) => p.runsN === 1);
   const n10 = m646.amortization.points.find((p) => p.runsN === 10);
@@ -277,6 +284,7 @@ export function buildM648HeterogeneousComputeResponse(
       ? { consolidatedLedger: consolidatedLedgerSlice }
       : {}),
     ...(section === null || section === "measuredAdvantage" ? { measuredAdvantage } : {}),
+    ...(section === null || section === "llmInferenceAdvantage" ? { llmInferenceAdvantage } : {}),
     modelledFigureNotice: measuredAdvantage.modelledFigureNotice,
   };
 
@@ -329,6 +337,7 @@ export interface HeterogeneousComputeCardView {
   readonly consolidatedLeavesVerified: string;
   readonly consolidatedTamperRejected: string;
   readonly measuredAdvantage: MeasuredAdvantageView;
+  readonly llmInferenceAdvantage: LlmInferenceAdvantageView;
 }
 
 export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardView {
@@ -380,5 +389,6 @@ export function buildHeterogeneousComputeCardView(): HeterogeneousComputeCardVie
     consolidatedLeavesVerified: full.summary.consolidatedLeavesVerified,
     consolidatedTamperRejected: full.summary.consolidatedTamperRejected,
     measuredAdvantage: buildMeasuredAdvantageView(),
+    llmInferenceAdvantage: buildLlmInferenceAdvantageView(),
   };
 }

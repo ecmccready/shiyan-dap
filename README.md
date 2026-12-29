@@ -214,7 +214,7 @@ This sequence executes candidate strategies and records five-term costs from the
 - **NVIDIA GPU runner (M657).** `bash hw/nvidia-gpu-runner/run.sh` detects a real device or exits `NOT_AVAILABLE`. On a real card the runner executes three arms: cuBLAS baseline, cold-start search over `naive_sgemm` / `tiled_t8` / `tiled_t16` / `tiled_t32`, and the same catalog ranked by GPU-measured memory. On this development host no GPU was present, so all three GPU arms remain `NOT_AVAILABLE`. The importer refuses labelled fixtures as real evidence. Hashing shows integrity, not that the hardware was genuine. An owner-run receipt is not independent validation.
 - **API, Studio, and checks (M658–M659).** `GET /api/v1/orchestrator/heterogeneous-compute?section=measuredAdvantage` and `/heterogeneous-compute` read the committed sealed receipt. Request handlers do not run benchmarks.
 
-Measured CPU receipt host: Intel Xeon, 4 CPUs, Linux, OpenBLAS `0.3.26` one thread, `2026-12-29T12:57:11.420Z`. Receipt `4bf75a10…`. API payload `a0070b9c…`. No held-out arm beat its baseline under the pre-set noise and repeatability rules. Material Z memory **did not help** after its own cost was charged: memory N=1 total cost was higher than cold start on every held-out workload. Non-wins are retained.
+Measured CPU receipt host: Intel Xeon, 4 CPUs, Linux, OpenBLAS `0.3.26` one thread, `2026-12-29T12:57:11.420Z`. Receipt `4bf75a10…`. API payload `a1ff20f7…`. No held-out arm beat its baseline under the pre-set noise and repeatability rules. Material Z memory **did not help** after its own cost was charged: memory N=1 total cost was higher than cold start on every held-out workload. Non-wins are retained.
 
 | Held-out workload | Baseline median [95% CI] | Cold execution median [95% CI] | Memory execution median [95% CI] | Cold verdict | Memory verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -229,7 +229,31 @@ Reproduce: `npx tsx scripts/run-m655-measured-cpu.ts` writes a new receipt; chec
 
 Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`. `billingWritesEnabled: false`, `autoBillingAllowed: false`, `autoMergeAllowed: false`.
 
+### CPU LLM-inference advantage (M660–M664)
 
+This sequence asks whether Shiyan can find a cheaper llama.cpp CPU setup than a documented expert procedure or Optuna after search cost is counted, and whether Material Z memory makes later related jobs cheaper. No advantage is an acceptable result. llama.cpp is pinned at tag `b13735` commit `fd36a77cf9f29abaabf0ab43dbd0667110077e15`. Models are Apache-2.0 GGUF files fetched with SHA-256 pins. Weights and binaries are not committed.
+
+- **Protocol, quality, and noise floor (M660).** Quality rules were frozen before the scored run. Comparison stays inside the same weight quantization. A KV-cache type other than f16 must keep token agreement `0.80` on every trial against the same-quant f16 reference, and generations must be stable. The noise floor is `max(3%, A/A spread)` and is set before arm comparison. Held-out prompts and job orders are drawn only after policy and quality hashes.
+- **Tuning advantage (M661).** Equal real-run budgets compare a documented expert procedure, random search, Optuna, Shiyan with virtual-chip guidance off, and Shiyan with virtual-chip guidance on. Defaults are reported and are not the main baseline. Virtual-chip scores are `SIMULATION_ONLY` proposals and never enter measurements or Material Z memory.
+- **Learning curve (M662).** Ordered related jobs run with no memory, Material Z memory, scrambled Material Z memory, and Optuna warm-started on the same past results. Lookup and update costs are charged. Compounding requires growing savings, beating the scrambled control and the warm-started tuner, and transfer to an unseen model. Machine transfer is untested on this single host. A flat curve is no compounding. Misses are charged as budget `K+1`.
+- **API, Studio, and checks (M663–M664).** `GET /api/v1/orchestrator/heterogeneous-compute?section=llmInferenceAdvantage` and `/heterogeneous-compute` read the committed sealed receipt. Request handlers do not run benchmarks. CI checks seals and invariants and does not depend on winning.
+
+Measured host: Intel Xeon, 4 CPUs, Linux, `2026-12-29T13:43:28Z`. Energy counters were unavailable. Receipt `fcfd9199…`. API payload `a1ff20f7…`. Held-out seed `933243411` after freeze. Held-out prompt: `List three prime numbers greater than 10.` Noise floor `3%`. A/A medians `960.90` [`953.29`, `969.84`] and `973.51` [`961.24`, `998.82`].
+
+| Arm | Selected setup | Held-out cost median [95% CI] | Tok/s | Peak RSS KiB | Search ms | N=1 total | Vs expert |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Defaults, report only | `llama_defaults_q4` | `967.48` [`961.47`, `993.04`] | `234.2` | `386528` | `0` | `967.5` | report only |
+| Expert tuned | `t4_b32_ub16_q8_mmap_q4` | `905.58` [`869.35`, `913.70`] | `214.4` | `301960` | `20293` | `21198.3` | baseline |
+| Random search | `t2_b64_ub16_q8_nommap_q8` | `927.31` [`909.75`, `966.60`] | `212.9` | `333776` | `21718` | `22645.7` | `NOT_PROMOTED` |
+| Optuna | `t4_b32_ub32_f16_mmap_q4` | `974.34` [`951.69`, `1005.14`] | `227.2` | `386340` | `20470` | `21444.2` | `NOT_PROMOTED` |
+| Shiyan, chip off | `t4_b64_ub32_q8_nommap_q4` | `871.49` [`863.59`, `903.94`] | `224.5` | `283000` | `21026` | `21897.2` | `NOT_PROMOTED` |
+| Shiyan, chip on | `t4_b32_ub16_q8_mmap_q4` | `892.44` [`869.92`, `912.80`] | `235.7` | `301924` | `18762` | `19654.2` | `NOT_PROMOTED` |
+
+Shiyan did **not** beat the expert setup: both Shiyan arms were `NOT_PROMOTED` against expert on held-out execution cost because the intervals overlap the `3%` floor. Both Shiyan arms were `PROMOTED` against Optuna on held-out execution cost, and neither beat expert or Optuna on N=1 total cost for both arms together. The virtual chip did **not** reduce real runs and is not recommended. Test 2 mean runs to target, with misses charged as `K+1`: no memory `2.87`, Material Z `3.67`, scrambled `3.93`, Optuna warm-start `3.33`. Material Z did not compound. Transfer to unseen Qwen2.5-0.5B lowered search cost on that one job (`2788.06` → `2488.35`) and is not compounding. Non-wins are retained. `1258` real runs.
+
+Reproduce: `bash hw/llama-cpu-inference-runner/run.sh`. Checks verify seals and rules rather than requiring bit-identical timings.
+
+Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`. `billingWritesEnabled: false`, `autoBillingAllowed: false`, `autoMergeAllowed: false`.
 
 ---
 
@@ -435,6 +459,11 @@ Then open http://localhost:3000. For a production check, run `npm run lint`, `np
 | Measured advantage | M657 NVIDIA GPU receipt importer | `npx tsx scripts/check-m657-nvidia-gpu-receipt.ts` |
 | Measured advantage | M658 measured advantage API and Studio | `npx tsx scripts/check-m658-measured-advantage-api-ui.ts` |
 | Measured advantage | M659 measured advantage convergence | `npx tsx scripts/check-m659-measured-advantage-convergence.ts` |
+| LLM inference advantage | M660 LLM inference protocol | `npx tsx scripts/check-m660-llm-inference-protocol.ts` |
+| LLM inference advantage | M661 LLM tuning advantage | `npx tsx scripts/check-m661-llm-tuning-advantage.ts` |
+| LLM inference advantage | M662 LLM learning curve | `npx tsx scripts/check-m662-llm-learning-curve.ts` |
+| LLM inference advantage | M663 LLM inference API and Studio | `npx tsx scripts/check-m663-llm-inference-api-ui.ts` |
+| LLM inference advantage | M664 LLM inference convergence | `npx tsx scripts/check-m664-llm-inference-convergence.ts` |
 
 Every milestone check lives in [`scripts/`](scripts/), and earlier foundations are documented in [`docs/`](docs/).
 
