@@ -79,4 +79,11 @@ For the single-source classification of every published result, see [`src/lib/au
 - **Why it does not block the commercial core:** These are internal search-strategy ideas. The customer path does not depend on them.
 - **What evidence would promote it:** A new idea that shows a full-cost gain over fixed-budget search and cold start in offline replay, then a held-out timed run on a quiet machine.
 
+## 12. Measurement integrity core and M676 waste-model retest (M675)
+
+- **What we know:** M675 built a reusable Linux measurement core (continuous 75 ms external CPU, steal, PSI, and context-switch sampling, core pinning via `taskset`, paired seeded-random A/B trials with pair-level reruns, interference-only exclusion, explicit cache-state separation, and bootstrap intervals). It passed all frozen validation gates: 0% A/A false-win rate (0 of 10), 100% detection of an injected 15% slowdown (5 of 5), 100% flagging of injected background load (6 of 6), and 3.60% median sampler overhead. See [`docs/M675_MEASUREMENT_INTEGRITY.md`](M675_MEASUREMENT_INTEGRITY.md).
+- **Single retest of the M676 waste model:** On 8 new held-out CPU configs with caching off and M676's unchanged parameters, wall-time error was 12.83% (beating plain roofline by 7.27 percentage points), but phase error failed its frozen 25% cap because the runner called `/completion` instead of chat-formatted `/v1/chat/completions`, causing one small model to stop after 1 token. Under the no-second-retest rule, this counts as a miss: the complex multiscale model is dropped and plain roofline becomes the default for M677.
+- **Why it does not block the commercial core:** The validated measurement core is ready for the customer proof kit (M683), and plain roofline provides a simpler, honest baseline for M677.
+- **What evidence would promote it:** Any future model replacing plain roofline must pass a fresh, pre-registered held-out test with chat-formatted prompts, zero quality failures, and all phase and wall thresholds met on a quiet machine.
+
 CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains "needs real board".

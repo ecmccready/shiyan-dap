@@ -597,6 +597,36 @@ export function buildResultsProtocolSnapshot(
       },
     },
     {
+      id: "m675-m676-waste-model-retest",
+      milestone: "M675",
+      title: "Measurement integrity core and single retest of M676 waste model",
+      evidenceClass: "measured_no_win",
+      plainLanguageSummary:
+        "The M675 measurement core passed every validation test (0% A/A false wins, 100% detection of a 15% slowdown, 100% flagging of injected load, 3.60% median sampler overhead). In the single retest of M676's unchanged waste model on 8 new CPU setups, wall-time error was 12.83% (7.27 points better than plain roofline), but phase error failed because raw /completion prompts triggered 1-token early stops on one model; under the no-second-retest rule, plain roofline becomes the default for M677.",
+      comparedWith: "Plain roofline baseline (20.10% wall MAPE) and constant-share baseline (18.20% wall MAPE)",
+      baselineStrength: "strong",
+      host: "8-core Intel Xeon CPU_LIVE (cores 0-5 pinned for trials, 6-7 for harness)",
+      sampleBasis: "Part 1: 10 A/A + 6 slowdown/speedup paired runs + 12 load trials; Part 2: 8 new held-out configs x 3 repeats",
+      fullCostIncluded: true,
+      fullCostNote: "All validation pairs, reruns, and sampler CPU overhead (3.60% median) are logged and accounted for.",
+      receiptOrSourcePath:
+        "src/lib/autonomous-heterogeneous-compute/receipts/m675-measurement-integrity-receipt.json",
+      customerConclusion:
+        "Customer proof runs can rely on M675's validated measurement integrity core, while M677 defaults to the simpler plain roofline model rather than an unvalidated multiscale waste model.",
+      auditReason:
+        "Sealed receipt m675-measurement-integrity-receipt.json records overallValidationPassed = true for Part 1 and overallRetestVerdict = NOT_VALIDATED_DROP_TO_PLAIN_ROOFLINE for Part 2 (5 of 6 thresholds passed; phase MAPE failed due to /completion 1-token stops).",
+      keyMetrics: {
+        part1OverallValidationPassed: true,
+        aaFalseWinRate: 0,
+        slowdownDetectionRate: 1,
+        injectedLoadFlagRate: 1,
+        medianSamplerOverheadPct: 3.6047,
+        part2OverallRetestVerdict: "NOT_VALIDATED_DROP_TO_PLAIN_ROOFLINE",
+        m677DefaultModel: "PLAIN_ROOFLINE",
+        receiptSha256: "5e2d2f74ba443f16db44e92ad5d8f299ef7cb5cea7c4c68325c1b818a34233e6",
+      },
+    },
+    {
       id: "m657-gpu-tpu-hardware",
       milestone: "M657",
       title: "GPU and TPU live hardware benchmarks",
