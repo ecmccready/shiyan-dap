@@ -6,7 +6,7 @@ import {
 } from "@/lib/autonomous-heterogeneous-compute/m645-five-term-cpu-instrumentation";
 
 /**
- * M646 - Hardware-Measured CPU_LIVE Residual Prediction & Online Calibration Loop.
+ * M646 - Modeled Reference-Profile Residual Prediction & Online Calibration Loop (plus separate host timing probe).
  *
  * Implements the closed-loop prediction -> execution -> residual error -> calibration cycle:
  *   e_t = actual_t - predicted_t
@@ -85,6 +85,7 @@ export interface M646AdversarialProbe {
 
 export interface LiveCpuResidualProbeResult {
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MEASURED_HOST_PROBE";
   readonly liveHardwareMeasured: true;
   readonly gpuTpuStatus: "NOT_AVAILABLE";
   readonly round1PredictedMs: number;
@@ -100,6 +101,8 @@ export interface M646ResidualLoopManifest {
   readonly milestone: typeof M646_MILESTONE;
   readonly status: "M646_RESIDUAL_PREDICTION_LOOP_VERIFIED";
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly gpuTpuStatus: "NOT_AVAILABLE";
   readonly customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN";
   readonly trainWorkloadIds: readonly string[];
@@ -371,8 +374,9 @@ function buildAmortizationSchedule(): M646AmortizationSchedule {
  * Kept separate from canonicalManifestSha256 so CI digests stay 100% deterministic.
  */
 export function runLiveCpuResidualProbe(): LiveCpuResidualProbeResult {
+  // Pre-execution analytical prior computed BEFORE timing (independent of p1 actual).
+  const priorPredictedMs = round6((28 * 28 * 28) / 10000);
   const p1 = measureLiveCpuWorkloadProbe(28);
-  const priorPredictedMs = round6(p1.costs.totalFullSystemCostUnits * 0.75);
   const round1SignedResidualMs = round6(p1.costs.totalFullSystemCostUnits - priorPredictedMs);
   const updatedScaleFactor = round6(
     clamp(1 + 0.5 * (p1.costs.totalFullSystemCostUnits / Math.max(0.001, priorPredictedMs) - 1), 0.5, 2.0)
@@ -384,6 +388,7 @@ export function runLiveCpuResidualProbe(): LiveCpuResidualProbeResult {
 
   return {
     substrate: "CPU_LIVE",
+    evidenceClass: "MEASURED_HOST_PROBE",
     liveHardwareMeasured: true,
     gpuTpuStatus: "NOT_AVAILABLE",
     round1PredictedMs: priorPredictedMs,
@@ -512,6 +517,8 @@ export function buildM646Manifest(): M646ResidualLoopManifest {
     milestone: M646_MILESTONE,
     status: "M646_RESIDUAL_PREDICTION_LOOP_VERIFIED" as const,
     substrate: "CPU_LIVE" as const,
+    evidenceClass: "MODELED" as const,
+    liveHardwareMeasured: false as const,
     gpuTpuStatus: "NOT_AVAILABLE" as const,
     customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN" as const,
     trainWorkloadIds: trainWorkloads.map((w) => w.workloadId),

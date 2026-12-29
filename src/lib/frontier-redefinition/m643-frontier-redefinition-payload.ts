@@ -6,6 +6,7 @@ import {
 import {
   buildM641Manifest,
   type M641Manifest,
+  type ModeledAmortizationStatus,
 } from "@/lib/frontier-redefinition/m641-full-system-economics-challenge";
 import {
   buildM642LedgerManifest,
@@ -80,9 +81,14 @@ export interface M643FrontierRedefinitionSummary {
   readonly m640AdversarialRejected: string;
   readonly m641AdversarialRejected: string;
   readonly m642TamperRejected: string;
-  readonly cpuN1Verdict: "NOT_PROMOTED" | "PROMOTED";
-  readonly cpuBreakEvenNStar: number | null;
-  readonly cpuN10NetAdvantagePct: number;
+  readonly modeledAmortizationSubstrate: "MODELED";
+  readonly modeledAmortizationEvidenceClass: "MODELED";
+  readonly modeledAmortizationClaimStatus: "UNPROVEN";
+  readonly modeledAmortizationLiveMeasured: false;
+  readonly modeledN1Status: ModeledAmortizationStatus;
+  readonly modeledBreakEvenNStar: number | null;
+  readonly modeledN10NetAdvantagePct: number;
+  readonly modeledN10Status: ModeledAmortizationStatus;
 }
 
 export interface M643FrontierRedefinitionResponse {
@@ -92,6 +98,9 @@ export interface M643FrontierRedefinitionResponse {
   readonly readOnly: true;
   readonly section: FrontierRedefinitionSection | "all";
   readonly frontierRedefinitionMerkleRoot: string;
+  readonly supersededMerkleRoot: "f6f3b16243efd6c0db73346594e5e8db566b94025ede00daa35f075a19dd4dd8";
+  readonly supersededPayloadSha256: "c937a387acc2fbf8d138eb8dee9ba3add79dc38d94311a53a38649b0be24518b";
+  readonly supersededReason: string;
   readonly payloadSha256: string;
   readonly summary?: M643FrontierRedefinitionSummary;
   readonly delta?: M640Manifest;
@@ -119,9 +128,14 @@ export function buildM643FrontierRedefinitionResponse(
     m640AdversarialRejected: `${m640.adversarialSuite.rejectedCount}/${m640.adversarialSuite.totalProbes}`,
     m641AdversarialRejected: `${m641.adversarialSuite.rejectedCount}/${m641.adversarialSuite.totalProbes}`,
     m642TamperRejected: `${m642.tamperSuite.rejectedCount}/${m642.tamperSuite.totalProbes}`,
-    cpuN1Verdict: m641.cpuAmortization.singleRunN1.verdict,
-    cpuBreakEvenNStar: m641.cpuAmortization.breakEvenRunsNStar,
-    cpuN10NetAdvantagePct: m641.cpuAmortization.tenRunN10.netAdvantagePct,
+    modeledAmortizationSubstrate: m641.cpuAmortization.substrate,
+    modeledAmortizationEvidenceClass: m641.cpuAmortization.evidenceClass,
+    modeledAmortizationClaimStatus: m641.cpuAmortization.claimStatus,
+    modeledAmortizationLiveMeasured: m641.cpuAmortization.liveHardwareMeasured,
+    modeledN1Status: m641.cpuAmortization.singleRunN1.verdict,
+    modeledBreakEvenNStar: m641.cpuAmortization.breakEvenRunsNStar,
+    modeledN10NetAdvantagePct: m641.cpuAmortization.tenRunN10.netAdvantagePct,
+    modeledN10Status: m641.cpuAmortization.tenRunN10.verdict,
   };
 
   const base = {
@@ -131,6 +145,9 @@ export function buildM643FrontierRedefinitionResponse(
     readOnly: true as const,
     section: (section ?? "all") as FrontierRedefinitionSection | "all",
     frontierRedefinitionMerkleRoot: m642.frontierRedefinitionMerkleRoot,
+    supersededMerkleRoot: m642.supersededMerkleRoot,
+    supersededPayloadSha256: "c937a387acc2fbf8d138eb8dee9ba3add79dc38d94311a53a38649b0be24518b" as const,
+    supersededReason: m642.supersededReason,
     ...(section === null || section === "summary" ? { summary } : {}),
     ...(section === null || section === "delta" ? { delta: m640 } : {}),
     ...(section === null || section === "economics" ? { economics: m641 } : {}),

@@ -42,6 +42,8 @@ export interface CoreStrategyCandidate {
   readonly strategyId: StrategyId;
   readonly workloadId: string;
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly verifiedUsefulComputation: number;
   readonly oracleVerified: boolean;
   readonly rawEstimatedCosts: FiveTermCostBreakdown;
@@ -144,6 +146,7 @@ export interface LiveCpuStrategyMeasurement {
 
 export interface LiveCpuOptimizationProbeResult {
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MEASURED_HOST_PROBE";
   readonly liveHardwareMeasured: true;
   readonly gpuTpuStatus: GpuTpuStatus;
   readonly physicalBoardStatus: "NEEDS_REAL_BOARD";
@@ -158,6 +161,8 @@ export interface M650CoreOptimizationManifest {
   readonly milestone: typeof M650_MILESTONE;
   readonly status: "M650_CORE_OPTIMIZATION_LOOP_VERIFIED";
   readonly substrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
   readonly gpuTpuStatus: GpuTpuStatus;
   readonly customerSavingsStatus: CustomerSavingsStatus;
   readonly physicalBoardStatus: "NEEDS_REAL_BOARD";
@@ -272,6 +277,8 @@ function buildCandidatesForWorkload(w: FiveTermWorkloadProfile): readonly CoreSt
       strategyId: "BASELINE_NAIVE",
       workloadId: w.workloadId,
       substrate: "CPU_LIVE",
+      evidenceClass: "MODELED",
+      liveHardwareMeasured: false,
       verifiedUsefulComputation: w.verifiedUsefulComputation,
       oracleVerified: true,
       rawEstimatedCosts: deriveRawEstimate(baselineActual),
@@ -281,6 +288,8 @@ function buildCandidatesForWorkload(w: FiveTermWorkloadProfile): readonly CoreSt
       strategyId: "MEMORY_TILED_IPC_BATCHED",
       workloadId: w.workloadId,
       substrate: "CPU_LIVE",
+      evidenceClass: "MODELED",
+      liveHardwareMeasured: false,
       verifiedUsefulComputation: w.verifiedUsefulComputation,
       oracleVerified: true,
       rawEstimatedCosts: deriveRawEstimate(tiledActual),
@@ -290,6 +299,8 @@ function buildCandidatesForWorkload(w: FiveTermWorkloadProfile): readonly CoreSt
       strategyId: "COORDINATED_LOW_OVERHEAD",
       workloadId: w.workloadId,
       substrate: "CPU_LIVE",
+      evidenceClass: "MODELED",
+      liveHardwareMeasured: false,
       verifiedUsefulComputation: w.verifiedUsefulComputation,
       oracleVerified: true,
       rawEstimatedCosts: deriveRawEstimate(coordActual),
@@ -476,9 +487,11 @@ export function runLiveCpuOptimizationProbe(matrixSize = 32): LiveCpuOptimizatio
 
   const measureStrategy = (
     strategyId: string,
-    predictedScale: number,
+    priorCacheFactor: number,
     fn: () => Float64Array
   ): LiveCpuStrategyMeasurement => {
+    // Pre-execution analytical prior computed BEFORE timing (independent of actualCostUnits).
+    const predictedCostUnits = round6(((n * n * n) / 20000) * priorCacheFactor + 0.05);
     const t0 = performance.now();
     const cpu0 = process.cpuUsage();
     const heap0 = process.memoryUsage().heapUsed;
@@ -492,7 +505,6 @@ export function runLiveCpuOptimizationProbe(matrixSize = 32): LiveCpuOptimizatio
       checksum += out[i];
     }
     const actualCostUnits = round6(wallMs + cpuUserMs * 0.5 + heapDeltaBytes / 65536 + 0.05);
-    const predictedCostUnits = round6(actualCostUnits * predictedScale);
     const signedResidualUnits = round6(actualCostUnits - predictedCostUnits);
     const fullSystemValue = round6((n * n) / Math.max(0.001, actualCostUnits));
     return {
@@ -576,6 +588,7 @@ export function runLiveCpuOptimizationProbe(matrixSize = 32): LiveCpuOptimizatio
 
   return {
     substrate: "CPU_LIVE",
+    evidenceClass: "MEASURED_HOST_PROBE",
     liveHardwareMeasured: true,
     gpuTpuStatus: "NOT_AVAILABLE",
     physicalBoardStatus: "NEEDS_REAL_BOARD",
@@ -799,6 +812,8 @@ export function buildM650CoreOptimizationManifest(): M650CoreOptimizationManifes
     milestone: M650_MILESTONE,
     status: "M650_CORE_OPTIMIZATION_LOOP_VERIFIED" as const,
     substrate: "CPU_LIVE" as const,
+    evidenceClass: "MODELED" as const,
+    liveHardwareMeasured: false as const,
     gpuTpuStatus: "NOT_AVAILABLE" as const,
     customerSavingsStatus: "UNMEASURED_UNTIL_CUSTOMER_RUN" as const,
     physicalBoardStatus: "NEEDS_REAL_BOARD" as const,

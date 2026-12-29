@@ -47,8 +47,11 @@ const cardView = buildFrontierRedefinitionCardView();
 assert(cardView.milestone === "M643", "card view milestone");
 assert(cardView.standingRules.length === 3, "card view must show 3 standing rules");
 assert(cardView.trajectory.length === 5, "card view must show 5 trajectory stages");
-assert(cardView.cpuAmortization.n1Verdict === "NOT_PROMOTED", "card view N=1 must be NOT_PROMOTED");
-assert(cardView.cpuAmortization.breakEvenNStar === 2, "card view N* must be 2");
+assert(cardView.cpuAmortization.substrate === "MODELED", "card view amortization substrate must be MODELED");
+assert(cardView.cpuAmortization.evidenceClass === "MODELED", "card view amortization evidenceClass must be MODELED");
+assert(cardView.cpuAmortization.claimStatus === "UNPROVEN", "card view amortization claimStatus must be UNPROVEN");
+assert(cardView.cpuAmortization.liveHardwareMeasured === false, "card view amortization must not claim measured");
+assert(cardView.cpuAmortization.n1Verdict !== "PROMOTED" && cardView.cpuAmortization.n10Verdict !== "PROMOTED", "card view modeled amortization must not carry unqualified PROMOTED");
 assert(
   cardView.merkleRootFull === r1.frontierRedefinitionMerkleRoot,
   "card view Merkle root must match API payload",

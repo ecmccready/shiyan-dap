@@ -8,7 +8,7 @@ import { sha256Canonical } from "@/lib/frontier-redefinition/m640-frontier-delta
  *     throughput framing) through computational efficiency, recursive optimization,
  *     autonomous workload adaptation, multiscale Virtual Silicon (SIMULATION_ONLY),
  *     full-system economics, and verified performance improvement.
- *   - Computes real CPU_LIVE deterministic workload adaptation amortization with full
+ *   - Computes a MODELED CPU_LIVE-target analytical amortization schedule (not hardware-measured) with full
  *     construction and lookup cost accounting (N = 1 honest NOT_PROMOTED, explicit
  *     break-even N*, N = 10 PROMOTED).
  *   - Computes SIMULATION_ONLY multiscale full-system Value:
@@ -23,6 +23,7 @@ export const M641_MILESTONE = "M641" as const;
 export type PositioningMode = "COMPETITIVE_ADVANTAGE" | "COMPETITIVE_CONFORMITY";
 export type MultiscaleTier = "CELL" | "CLUSTER" | "GLOBAL";
 export type PromotionVerdict = "PROMOTED" | "NOT_PROMOTED";
+export type ModeledAmortizationStatus = "MODELED_ABOVE_BREAKEVEN" | "MODELED_BELOW_BREAKEVEN";
 
 export interface CpuAmortizationParameters {
   readonly workloadId: string;
@@ -38,12 +39,16 @@ export interface CpuAmortizationPoint {
   readonly adaptedTotalUnits: number;
   readonly netDeltaUnits: number;
   readonly netAdvantagePct: number;
-  readonly verdict: PromotionVerdict;
+  readonly verdict: ModeledAmortizationStatus;
 }
 
 export interface CpuAmortizationReport {
   readonly workloadId: string;
-  readonly substrate: "CPU_LIVE";
+  readonly substrate: "MODELED";
+  readonly targetSubstrate: "CPU_LIVE";
+  readonly evidenceClass: "MODELED";
+  readonly liveHardwareMeasured: false;
+  readonly claimStatus: "UNPROVEN";
   readonly constructionCostChargedInFull: true;
   readonly lookupCostChargedInFull: true;
   readonly breakEvenRunsNStar: number | null;
@@ -66,6 +71,8 @@ export interface FullSystemCostBreakdown {
 export interface MultiscaleValuePoint {
   readonly scale: MultiscaleTier;
   readonly substrate: "SIMULATION_ONLY";
+  readonly evidenceClass: "MODELED";
+  readonly claimStatus: "UNPROVEN";
   readonly evidenceOnly: true;
   readonly canOverrideCpuGate: false;
   readonly liveHardwareMeasured: false;
@@ -119,7 +126,8 @@ export function evaluateCpuAmortizationPoint(
   const netDeltaUnits = baselineTotalUnits - adaptedTotalUnits;
   const netAdvantagePct =
     baselineTotalUnits > 0 ? roundTo2((netDeltaUnits / baselineTotalUnits) * 100) : 0;
-  const verdict: PromotionVerdict = netDeltaUnits > 0 ? "PROMOTED" : "NOT_PROMOTED";
+  const verdict: ModeledAmortizationStatus =
+    netDeltaUnits > 0 ? "MODELED_ABOVE_BREAKEVEN" : "MODELED_BELOW_BREAKEVEN";
 
   return {
     runs,
@@ -146,7 +154,11 @@ export function buildCpuAmortizationReport(
 
   const body = {
     workloadId: params.workloadId,
-    substrate: "CPU_LIVE" as const,
+    substrate: "MODELED" as const,
+    targetSubstrate: "CPU_LIVE" as const,
+    evidenceClass: "MODELED" as const,
+    liveHardwareMeasured: false as const,
+    claimStatus: "UNPROVEN" as const,
     constructionCostChargedInFull: true as const,
     lookupCostChargedInFull: true as const,
     breakEvenRunsNStar,
@@ -437,10 +449,22 @@ export function buildM641Manifest(): M641Manifest {
   const baselineClaim = evaluateEconomicsClaim(BASE_HONEST_CLAIM);
   const adversarialSuite = runM641AdversarialSuite();
 
+  // Arithmetic-consistency & honest-label check (no required outcome or unqualified PROMOTED on modeled data).
+  const n1Check = evaluateCpuAmortizationPoint(REFERENCE_CPU_AMORTIZATION_PARAMS, 1);
+  const n10Check = evaluateCpuAmortizationPoint(REFERENCE_CPU_AMORTIZATION_PARAMS, 10);
+  const labelsHonest =
+    cpuAmortization.substrate === "MODELED" &&
+    cpuAmortization.evidenceClass === "MODELED" &&
+    cpuAmortization.liveHardwareMeasured === false &&
+    cpuAmortization.claimStatus === "UNPROVEN" &&
+    (cpuAmortization.singleRunN1.verdict as string) !== "PROMOTED" &&
+    (cpuAmortization.tenRunN10.verdict as string) !== "PROMOTED";
+  const arithmeticConsistent =
+    cpuAmortization.singleRunN1.netAdvantagePct === n1Check.netAdvantagePct &&
+    cpuAmortization.tenRunN10.netAdvantagePct === n10Check.netAdvantagePct;
   const ok =
-    cpuAmortization.singleRunN1.verdict === "NOT_PROMOTED" &&
-    cpuAmortization.breakEvenRunsNStar === 2 &&
-    cpuAmortization.tenRunN10.verdict === "PROMOTED" &&
+    labelsHonest &&
+    arithmeticConsistent &&
     multiscaleEnvelope.length === 3 &&
     baselineClaim.accepted &&
     adversarialSuite.allRejected;
@@ -457,6 +481,8 @@ export function buildM641Manifest(): M641Manifest {
       "VerifiedUsefulComputation / (Compute + Memory + Network + Coordination + Overhead)" as const,
     cpuAmortization,
     multiscaleEnvelope: Object.freeze(multiscaleEnvelope),
+    evidenceClass: "MODELED" as const,
+    claimStatus: "UNPROVEN" as const,
     evidenceOnly: true as const,
     canOverrideCpuGate: false as const,
     liveHardwareMeasured: false as const,

@@ -9,7 +9,7 @@ import {
 /**
  * M647 - Heterogeneous Compute Topology & Canonical Sealed Merkle Ledger.
  *
- * Pairs verified CPU_LIVE five-term instrumentation and residual calibration (M645-M646)
+ * Pairs modeled CPU_LIVE-target reference profiles and residual calibration (M645-M646, evidenceClass: MODELED)
  * with strictly bounded SIMULATION_ONLY multiscale heterogeneous profiles (CELL -> CLUSTER -> GLOBAL).
  *
  * Hard honesty invariants:

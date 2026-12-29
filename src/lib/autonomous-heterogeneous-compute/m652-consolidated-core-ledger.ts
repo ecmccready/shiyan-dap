@@ -21,8 +21,8 @@ import {
  * M652 - Consolidated Core Optimization Merkle Ledger.
  *
  * Chains M647's heterogeneousComputeMerkleRoot (47445c6b...) together with
- * M650 unified CPU_LIVE decision-and-execution experience records and M651
- * held-out generalization & SIMULATION_ONLY Blackwell-bottleneck proofs into
+ * M650 modeled reference-profile experience records and M651 modeled
+ * held-out generalization tables & SIMULATION_ONLY Blackwell-bottleneck proofs into
  * one deterministic 8-leaf binary Merkle root (consolidatedCoreMerkleRoot).
  */
 

@@ -9,6 +9,8 @@ const m2 = buildM650CoreOptimizationManifest();
 
 assert.equal(m1.status, "M650_CORE_OPTIMIZATION_LOOP_VERIFIED");
 assert.equal(m1.substrate, "CPU_LIVE");
+assert.equal(m1.evidenceClass, "MODELED");
+assert.equal(m1.liveHardwareMeasured, false);
 assert.equal(m1.gpuTpuStatus, "NOT_AVAILABLE");
 assert.equal(m1.customerSavingsStatus, "UNMEASURED_UNTIL_CUSTOMER_RUN");
 assert.equal(m1.physicalBoardStatus, "NEEDS_REAL_BOARD");
