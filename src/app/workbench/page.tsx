@@ -18,18 +18,7 @@ import NonlinearComputeDynamicsStudioMount from "@/components/nonlinear-compute-
 import NonlinearFoundryStudioMount from "@/components/nonlinear-foundry/NonlinearFoundryStudioMount";
 import VirtualGpuTrajectoryStudioMount from "@/components/virtual-gpu-trajectory/VirtualGpuTrajectoryStudioMount";
 
-import { CalmDisclosure } from "@/components/ui/CalmDisclosure";
-import { ProvenResultsSection } from "@/components/commercial/ProvenResultsSection";
-
 export const dynamic = 'force-dynamic';
-
-const CUSTOMER_WORKFLOW_STEPS = [
-  ["1. Bring a workload", "Choose a workload and its correctness check."],
-  ["2. See its baseline", "Measure current CPU cost before changing anything."],
-  ["3. Try improvements", "Run bounded candidate strategies on live CPU."],
-  ["4. Check the proof", "Inspect the verified receipt and full cost accounting."],
-  ["5. Keep or revert", "Keep the improved result or keep your original baseline."],
-] as const;
 
 export default function WorkbenchDashboardPage() {
   const github = githubConnectionStatus();
@@ -37,56 +26,8 @@ export default function WorkbenchDashboardPage() {
   const gate = evaluateAcquisitionGate();
   const isaac = loadIsaacView();
   return (
-    <main className="mx-auto max-w-5xl space-y-10 px-4 py-10 text-zinc-300 sm:px-6 sm:py-14">
-      <header
-        data-workbench-product-hero
-        className="space-y-6 rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8"
-      >
-        <div className="space-y-2">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#2dd4bf]">
-            Aethel Node // Workbench
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Optimize a workload and check the proof
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-[#b6c0ce]">
-            Bring a workload, see its baseline, try improvements on live CPU, check the proof
-            receipt, and keep the result or keep the original. You only pay after verified value on
-            your own run.
-          </p>
-        </div>
-
-        <ol className="grid list-none gap-3 p-0 sm:grid-cols-5">
-          {CUSTOMER_WORKFLOW_STEPS.map(([stepTitle, stepBody]) => (
-            <li
-              key={stepTitle}
-              className="rounded-xl border border-white/[0.08] bg-[#0c0f14] p-3.5"
-            >
-              <p className="text-xs font-medium text-[#f3f5f8]">{stepTitle}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#9aa6b8]">{stepBody}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href="#run-your-workload"
-            className="inline-flex items-center justify-center rounded-xl border border-[#2dd4bf]/50 bg-[#2dd4bf]/15 px-5 py-2.5 text-sm font-medium text-[#f3f5f8] transition-colors hover:bg-[#2dd4bf]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2dd4bf]"
-          >
-            Run your workload
-          </a>
-          <a
-            href="#proven-results"
-            className="inline-flex items-center justify-center text-sm text-[#b6c0ce] underline underline-offset-4 transition-colors hover:text-white"
-          >
-            See what we&apos;ve proven
-          </a>
-        </div>
-      </header>
-
-      <CustomerWorkloadRunner />
-
-      <ProvenResultsSection />
+    <main className="max-w-3xl mx-auto p-8 text-zinc-300">
+      <h1 className="text-xl text-white mb-4">Aethel Node // Workbench</h1>
 
       <section
         aria-label="Compute / Silicon commercial launch navigation"
@@ -152,14 +93,7 @@ export default function WorkbenchDashboardPage() {
         </details>
       </section>
 
-      
-      <CalmDisclosure
-        title="Research and technical detail"
-        meta="Engineering telemetry, internal studios, and reference mounts"
-        defaultOpen={false}
-      >
-        <div className="space-y-6">
-          <ComputeSiliconCockpitBanner />
+      <ComputeSiliconCockpitBanner />
       <p className="text-sm text-zinc-400 mb-6">
         Live middleware: POST /api/v1/telemetry with predicted and observed. Non-converged runs return review_flag: &quot;DRIFT_EXCEEDED&quot;. Optional auto_proof stores the result.
       </p>
@@ -443,8 +377,7 @@ export default function WorkbenchDashboardPage() {
           scripts/stream-test-telemetry.ts posts two frames. Frame 1 converges. Frame 2 returns review_flag: &quot;DRIFT_EXCEEDED&quot;. Both can include auto_proof.
         </div>
       </div>
-      
-          
+      <CustomerWorkloadRunner />
 
       <WorkbenchEmergentCockpitPanel />
 
@@ -467,9 +400,6 @@ export default function WorkbenchDashboardPage() {
       <NonlinearFoundryStudioMount />
 
       <VirtualGpuTrajectoryStudioMount />
-    
-        </div>
-      </CalmDisclosure>
     </main>
   );
 }

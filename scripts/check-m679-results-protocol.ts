@@ -142,13 +142,16 @@ for (const modeledId of [
   assertCheck(`${modeledId} classed as modeled`, byId(modeledId).evidenceClass === "modeled");
 }
 
-// Verify M670 is in progress with no numbers
+// Verify M670 is classed measured_no_win, inconclusive overall, as stated from pull request #690
 const m670Entry = byId("m670-fair-llm-tuning");
 assertCheck(
-  "M670 is not_measured_yet with no numbers",
-  m670Entry.evidenceClass === "not_measured_yet" &&
-    m670Entry.keyMetrics.status === "IN_PROGRESS" &&
-    !/\d+%|\d+\s*(ms|KiB|MB)/i.test(m670Entry.plainLanguageSummary)
+  "M670 is measured_no_win, inconclusive overall, stated from PR #690",
+  m670Entry.evidenceClass === "measured_no_win" &&
+    m670Entry.keyMetrics.status === "INCONCLUSIVE" &&
+    m670Entry.keyMetrics.statedFromPullRequest === 690 &&
+    m670Entry.plainLanguageSummary.includes("8 of 12") &&
+    m670Entry.plainLanguageSummary.includes("pull request #690") &&
+    !/\b1[0-6](\.\d+)?%/.test(m670Entry.plainLanguageSummary)
 );
 
 // Verify withdrawn figures never appear
