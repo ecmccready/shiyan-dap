@@ -83,7 +83,7 @@ export function M683CustomerProofViewer() {
 
   return (
     <section id="customer-proof-file" className="bg-[#090b0e] text-[#f3f5f8]">
-      <div className="mx-auto max-w-5xl px-6 pb-16">
+      <div className="mx-auto max-w-5xl px-6 pb-4 pt-10">
         <div className="rounded-2xl border border-white/[0.08] bg-[#11151c] p-6 sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#7b8798]">Your own program · Customer proof file</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight">Open your proof file</h2>
@@ -200,6 +200,7 @@ export function M683CustomerProofViewer() {
                   <div><dt className="text-xs text-[#7b8798]">Total full cost</dt><dd>{fmt(fullCost.totalFullCostCoreMs, 0, " core-ms")}</dd></div>
                 </dl>
                 <p className="mt-2 text-sm text-[#b6c0ce]">{str(fullCost.breakEvenNote)}</p>
+                <p className="mt-2 text-xs text-[#7b8798]">The time your answer checker takes is not included in this cost.</p>
               </div>
 
               <div>

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 
 export default function ConvertPage() {
-  const [exampleAccepted, setExampleAccepted] = useState(false);
+  const [ready, setReady] = useState(false);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -15,48 +15,18 @@ export default function ConvertPage() {
 
         <h1 className="text-4xl font-semibold mb-6">Prove the outcome. Then decide.</h1>
 
-        <section className="border border-zinc-800 rounded-xl p-6 bg-zinc-950 mb-8">
-          <h2 className="text-xl font-semibold mb-3">No accepted result yet</h2>
-          <p className="text-zinc-300 mb-5">
-            This page shows a purchase step only after you have run your own workload and accepted its verified result.
-            Nothing has been accepted in this visit, so there is nothing to purchase here.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/workbench#run-your-workload"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded"
-            >
-              Run a workload
-            </Link>
-            <Link
-              href="/workbench/proof#customer-proof-file"
-              className="border border-zinc-700 hover:border-zinc-500 text-white px-6 py-2 rounded"
-            >
-              Open a customer proof file
-            </Link>
-            <Link
-              href="/workbench/acceptance"
-              className="border border-zinc-700 hover:border-zinc-500 text-white px-6 py-2 rounded"
-            >
-              Go to acceptance
-            </Link>
-          </div>
-        </section>
+        <p className="text-zinc-300 mb-10">
+          Evidence has been verified and reviewed. The metamorphic check confirms identity stability under drift. The customer can now accept the result and purchase the demonstrated outcome.
+        </p>
 
-        <section className="border border-zinc-800 rounded-xl p-6 bg-zinc-950 mb-8 space-y-4">
-          <p className="text-xs uppercase tracking-widest text-zinc-400">
-            Example only · Robotics vertical · not your result
-          </p>
-          <p className="text-sm text-zinc-400">
-            The figures below are a fixed illustration from the Robotics vertical. They are not a verified or accepted result for you, and they are not a Compute/Silicon result.
-          </p>
+        <div className="border border-zinc-800 rounded-xl p-6 bg-zinc-950 mb-8 space-y-4">
           <div>
             <div className="text-sm text-zinc-400">Opportunity</div>
             <div>Robotics lead · Long-horizon task reliability</div>
           </div>
           <div>
             <div className="text-sm text-zinc-400">Evidence</div>
-            <div className="font-mono">ev_demo_1 · example record</div>
+            <div className="font-mono">ev_demo_1 · Verified · Accepted</div>
           </div>
           <div>
             <div className="text-sm text-zinc-400">Measured improvement</div>
@@ -66,19 +36,20 @@ export default function ConvertPage() {
             <div className="text-sm text-zinc-400">Metamorphic check</div>
             <div>Predicted 0.88 → emergent 0.847 · Φ 0.1612 · Converged</div>
           </div>
-          {!exampleAccepted ? (
-            <button
-              onClick={() => setExampleAccepted(true)}
-              className="border border-zinc-700 hover:border-zinc-500 text-white px-6 py-2 rounded"
-            >
-              Preview the example acceptance step
-            </button>
-          ) : (
-            <div className="text-zinc-300 text-sm">
-              Example only. No result was accepted and no purchase was started.
-            </div>
-          )}
-        </section>
+        </div>
+
+        {!ready ? (
+          <button
+            onClick={() => setReady(true)}
+            className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2 rounded"
+          >
+            Accept result and proceed to purchase
+          </button>
+        ) : (
+          <div className="text-emerald-400">
+            Result accepted. Commercial conversion is now available.
+          </div>
+        )}
 
         <Link
           href="/workbench/flywheel"

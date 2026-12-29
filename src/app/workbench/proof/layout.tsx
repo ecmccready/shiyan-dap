@@ -3,13 +3,13 @@ import { M683CustomerProofViewer } from "@/components/m683/M683CustomerProofView
 
 /**
  * Proof step. The existing proof page renders unchanged; the M683 customer proof
- * viewer is appended after it. The viewer reads a local proof file in the browser only.
+ * viewer appears before it. The viewer reads a local proof file in the browser only.
  */
 export default function ProofLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      {children}
       <M683CustomerProofViewer />
+      {children}
     </>
   );
 }

@@ -18,6 +18,7 @@ import {
   sealM683Proof,
   type M683Proof,
 } from "../src/lib/autonomous-heterogeneous-compute/m683-customer-proof";
+import { buildResultsProtocolSnapshot } from "../src/lib/autonomous-heterogeneous-compute/m679-results-protocol";
 import { m683CanonicalJson, m683ProofBody } from "../src/lib/autonomous-heterogeneous-compute/m683-customer-proof-seal";
 
 const ROOT = process.cwd();
@@ -182,9 +183,28 @@ async function main(): Promise<void> {
   check("kit makes no network calls", !/fetch\(|https?:\/\//.test(lib.replace(/https?:\/\/[^\s"]*schema/g, "")));
 
   const convert = readFileSync(path.join(ROOT, "src/app/workbench/convert/page.tsx"), "utf8");
-  check("convert page no longer claims verified accepted demo", !convert.includes("ev_demo_1 · Verified · Accepted") && !convert.includes("Accept result and proceed to purchase"));
-  check("convert page keeps robotics example labeled", convert.includes("Robotics lead · Long-horizon task reliability") && /Example only/.test(convert));
-  check("convert page has empty state", convert.includes("No accepted result yet"));
+  const convertLayout = readFileSync(path.join(ROOT, "src/app/workbench/convert/layout.tsx"), "utf8");
+  const convertState = readFileSync(path.join(ROOT, "src/components/m683/M683ConvertState.tsx"), "utf8");
+  check("original robotics convert page is preserved byte for byte", convert === execFileSync("git", ["show", "87ef21c9:src/app/workbench/convert/page.tsx"], { cwd: ROOT, encoding: "utf8" }));
+  check("convert layout mounts the empty state, then measured cost evidence",
+    !convertLayout.includes('"use client"') &&
+    /<M683ConvertState>\{children\}<\/M683ConvertState>[\s\S]*<MeasuredCostEvidencePanel \/>/.test(convertLayout));
+  const emptyAt = convertState.indexOf("No accepted result yet");
+  const detailsAt = convertState.indexOf("<details");
+  check("convert page shows empty state before the robotics example", emptyAt >= 0 && detailsAt > emptyAt);
+  check("robotics example is collapsed, labeled, and inert",
+    /<details[^>]*>/.test(convertState) && !/<details[^>]*\bopen\b/.test(convertState) &&
+    convertState.includes("Example only · Robotics vertical · not your result") &&
+    /<div[^>]*\binert\b[^>]*>\s*\{children\}\s*<\/div>/.test(convertState));
+
+  const registry = buildResultsProtocolSnapshot();
+  const entries = registry.entries;
+  check("kit demonstration is not a public registry entry", !entries.some((e) => e.milestone === "M683"));
+  const wins = entries.filter((e) => e.evidenceClass === "measured_win");
+  check("only public measured win is M660", wins.length === 1 && wins[0]?.id === "m660-llm-memory-vs-defaults", wins.map((e) => e.milestone).join(","));
+
+  const proofLayout = readFileSync(path.join(ROOT, "src/app/workbench/proof/layout.tsx"), "utf8");
+  check("proof viewer appears before existing proof content", /<M683CustomerProofViewer \/>\s*\{children\}/.test(proofLayout));
 
   const viewer = readFileSync(path.join(ROOT, "src/components/m683/M683CustomerProofViewer.tsx"), "utf8");
   check("viewer processes locally, no fetch", !viewer.includes("fetch("));
