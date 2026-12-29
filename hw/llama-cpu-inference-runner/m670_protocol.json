@@ -1,0 +1,196 @@
+{
+  "milestone": "M670",
+  "title": "Fair CPU LLM-inference tuning test with stable deterministic quality check and shared early stopping",
+  "substrate": "CPU_LIVE",
+  "gpuTpuStatus": "NOT_AVAILABLE",
+  "virtualChipStatus": "OFF_FOR_M670",
+  "memoryStatus": "OFF_FOR_M670",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "singleHostDisclosure": "Only one 8-CPU Linux Xeon host is available. Machine transfer is UNTESTED_SINGLE_HOST and M671's 3-machine goal is NOT_MET.",
+  "primaryMetric": "serving_wall_ms_per_correct",
+  "secondaryMetricsReportedSeparately": [
+    "serving_cpu_ms_per_correct",
+    "total_wall_ms_per_correct",
+    "load_ms",
+    "peak_rss_kb"
+  ],
+  "costAccountingRule": "Latency/CPU time and peak memory are strictly separated everywhere and never summed. Primary metric is serving wall time (HTTP request round-trip excluding one-time model load) per verified correct answer. Full search wall time (including model load during search) is charged in amortization at N = 1000, 10000, 100000 jobs.",
+  "models": [
+    "smol135-q4",
+    "smol360-q4",
+    "qwen05-q4"
+  ],
+  "trafficPatterns": [
+    {
+      "id": "short_qa",
+      "description": "Short prompt (~50-90 tokens), short direct answer (max_tokens=48)",
+      "maxTokens": 48
+    },
+    {
+      "id": "medium_extract",
+      "description": "Medium passage (~160-240 tokens), medium answer (max_tokens=96)",
+      "maxTokens": 96
+    },
+    {
+      "id": "long_context_short_ans",
+      "description": "Longer context (~340-460 tokens), concise answer (max_tokens=64)",
+      "maxTokens": 64
+    },
+    {
+      "id": "multi_step_medium",
+      "description": "Structured operational memo (~180-250 tokens), medium explanation (max_tokens=128)",
+      "maxTokens": 128
+    }
+  ],
+  "searchSpace": {
+    "threads": [
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "threads_batch": [
+      "same",
+      4,
+      8
+    ],
+    "batch": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "ubatch": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "kv": [
+      "f16",
+      "q8_0",
+      "q4_0"
+    ],
+    "mmap": [
+      true,
+      false
+    ],
+    "flash_attn": [
+      "off",
+      "auto",
+      "on"
+    ],
+    "pinning": [
+      "none",
+      "strict_0_to_t"
+    ],
+    "validityConstraints": [
+      "ubatch <= batch",
+      "kv == 'f16' or flash_attn != 'off' (llama.cpp b13735 requires flash attention on/auto for quantized V cache)"
+    ],
+    "aiAdviceContainedInCommonSpace": true
+  },
+  "arms": [
+    {
+      "id": "DEFAULTS",
+      "kind": "baseline",
+      "searchBudgetRunsPerModel": 0,
+      "description": "llama-server default flags (no -t/-tb/-b/-ub/-ctk/-ctv/-fa/--cpu-strict)."
+    },
+    {
+      "id": "AI_ADVICE",
+      "kind": "free_alternative",
+      "searchBudgetRunsPerModel": 0,
+      "description": "Exact primary setup from blind m670_ai_advice.json (-t 4 -tb 4 -b 512 -ub 512 -ctk f16 -ctv f16 --load-mode mmap -fa auto --cpu-strict 1 -Cr 0-3). Alternatives are never swapped in."
+    },
+    {
+      "id": "EXPERT_SCRIPTED",
+      "kind": "free_alternative",
+      "searchBudgetRunsPerModel": 24,
+      "description": "Deterministic 1-factor-at-a-time scripted expert coordinate sweep (threads -> batch/ubatch -> flash_attn -> kv -> mmap/pinning) with Stage-2 confirmation of top 3 passing setups (15x1 screen + 3x3 confirm = 24 runs)."
+    },
+    {
+      "id": "OPTUNA",
+      "kind": "free_alternative",
+      "searchBudgetRunsPerModel": 24,
+      "description": "Optuna 4.6.0 TPESampler(n_startup_trials=6, fixed seed) with the exact same 2-stage early-stopping schedule (15x1 screen + top-3x3 confirm = 24 runs)."
+    },
+    {
+      "id": "RANDOM_SEARCH",
+      "kind": "free_alternative",
+      "searchBudgetRunsPerModel": 24,
+      "description": "Uniform random search over the identical space with the exact same 2-stage early-stopping schedule (15x1 screen + top-3x3 confirm = 24 runs)."
+    },
+    {
+      "id": "SHIYAN_EARLY_STOP",
+      "kind": "candidate",
+      "searchBudgetRunsPerModel": 24,
+      "description": "Standard 2-stage successive halving with stratified space-filling screening (10 setups) plus local coordinate refinement around top-2 (5 setups) and 3-repeat confirmation of top-3 passing setups (15x1 + 3x3 = 24 runs). Memory OFF, virtual chip OFF."
+    }
+  ],
+  "equalBudget": {
+    "stage1Setups": 15,
+    "stage1Repeats": 1,
+    "stage2TopK": 3,
+    "stage2Repeats": 3,
+    "maxSearchRunsPerModel": 24,
+    "trialLevelLoggingRequired": true
+  },
+  "qualityRule": {
+    "method": "fixed_answer_deterministic_grader",
+    "appliedEquallyToAllSetupsIncludingF16": true,
+    "hardPassFailConstraint": true,
+    "rule": "Every task in an evaluation must return HTTP 200, non-empty text, and contain all canonical required answer strings (case-insensitive normalized match). A setup passes iff accuracy == 1.0 across the evaluation's tasks. Applied identically to f16, q8_0, and q4_0.",
+    "stabilityProofRequiredBeforeHeldOut": {
+      "repeatsPerSetup": 5,
+      "setupsPerModel": 6,
+      "modelsCount": 3,
+      "maxAllowedDisagreementRate": 0
+    }
+  },
+  "noiseRule": {
+    "minFloor": 0.03,
+    "aaRepeatsPerBlock": 7,
+    "aaBlocks": 2,
+    "bootstrapSamples": 2000,
+    "confidenceLevel": 0.95,
+    "winRequires": [
+      "qualityPass",
+      "medianRelativeReduction >= establishedFloor",
+      "nonOverlapping95BootstrapCI",
+      "secondHalfInterleavedConfirmation"
+    ]
+  },
+  "contaminationRule": {
+    "maxPreBlockLoad1": 1.5,
+    "maxExternalProcessCpuPct": 25,
+    "actionOnContamination": "discard_block_log_and_rerun_when_idle",
+    "maxRetriesPerBlock": 3
+  },
+  "heldOutDesign": {
+    "repeatsPerCasePerArm": 6,
+    "interleavedArms": true,
+    "twoHalfConfirmation": true,
+    "casesCount": 12
+  },
+  "plannedJobCounts": [
+    1000,
+    10000,
+    100000
+  ],
+  "successThresholds": {
+    "minReductionVsDefaultsWithSearchCharged": 0.1,
+    "minReductionVsBestFreeAlternative": 0.03,
+    "minHeldOutCaseWinRate": 0.7,
+    "maxQualityFailures": 0
+  },
+  "aiAdviceDisclosure": {
+    "file": "hw/llama-cpu-inference-runner/m670_ai_advice.json",
+    "sha256": "0c36dcc889b3d793138a42ab797023cf8ee78313a7949dacb923bf7433c09b7a",
+    "primarySetupUsedAsArm": true,
+    "alternativesNeverSwappedIn": true,
+    "topologyNote": "The blind advice writer appears to have inspected host CPU topology via lscpu and reported no benchmarks or prior results. Verified via lscpu -e on this host that CPUs 0-3 are 4 separate physical cores (Thread(s) per core: 1, Core(s) per socket: 8, Socket(s): 1)."
+  }
+}

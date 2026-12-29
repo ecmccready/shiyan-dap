@@ -1,0 +1,84 @@
+{
+  "blind": true,
+  "written_at_utc": "2026-12-29T14:43:36Z",
+  "situation": {
+    "llama_cpp_build": "b13735",
+    "hardware": "Linux server, Intel Xeon, 8 vCPUs, AVX2 and AVX-512, 15 GB RAM, CPU only",
+    "models": "135M to 0.5B instruct GGUF, Q4_K_M weights",
+    "workload": "short chat prompts (tens to a few hundred tokens), short to medium answers (tens to a couple of hundred tokens), concurrency 1",
+    "goal": "lowest wall-clock time and CPU time per completed answer with unchanged answer quality; peak memory secondary"
+  },
+  "primary": {
+    "name": "balanced_physical_cores",
+    "params": {
+      "threads": 4,
+      "threads_batch": 4,
+      "batch_size": 512,
+      "ubatch_size": 512,
+      "cache_type_k": "f16",
+      "cache_type_v": "f16",
+      "model_loading": "mmap",
+      "flash_attention": "auto",
+      "thread_pinning": {
+        "enabled": true,
+        "cpu_strict": 1,
+        "cpu_range": "0-3",
+        "note": "Pin to 4 distinct physical cores (verify sibling numbering via lscpu -e; use 0,2,4,6 via --cpu-mask if hyperthread siblings are paired adjacently)."
+      }
+    },
+    "cli_flags": "-t 4 -tb 4 -b 512 -ub 512 -ctk f16 -ctv f16 --load-mode mmap -fa auto --cpu-strict 1 -Cr 0-3",
+    "reason": "Balances low wall-clock latency and minimal CPU time on 135M-0.5B Q4_K_M models by avoiding SMT contention and barrier spin-wait overhead with 4 pinned physical-core threads, single-pass 512-token batching, lossless f16 KV cache, mmap, and auto Flash Attention."
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "name": "all_vcpus_fully_loaded",
+      "params": {
+        "threads": 8,
+        "threads_batch": 8,
+        "batch_size": 512,
+        "ubatch_size": 256,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "model_loading": "fully_loaded (no-mmap)",
+        "flash_attention": "on",
+        "thread_pinning": {
+          "enabled": true,
+          "cpu_strict": 1,
+          "cpu_range": "0-7",
+          "note": "Pin one worker thread to each vCPU to avoid cross-core L1/L2 cache migration."
+        }
+      },
+      "cli_flags": "-t 8 -tb 8 -b 512 -ub 256 -ctk f16 -ctv f16 --load-mode none -fa on --cpu-strict 1 -Cr 0-7",
+      "reason": "Maximizes wall-clock speed when all 8 vCPUs are dedicated physical cores (or at the 0.5B model size) using 8 pinned threads, cache-friendly 256-token micro-batches, forced Flash Attention, and a fully loaded model in RAM, at the trade-off of higher CPU time if vCPUs share SMT siblings."
+    },
+    {
+      "rank": 2,
+      "name": "low_cpu_time_minimal_overhead",
+      "params": {
+        "threads": 2,
+        "threads_batch": 4,
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "cache_type_k": "f16",
+        "cache_type_v": "f16",
+        "model_loading": "mmap",
+        "flash_attention": "off",
+        "thread_pinning": {
+          "enabled": false,
+          "cpu_strict": 0,
+          "cpu_range": null,
+          "note": "Let the Linux scheduler place threads without risking SMT sibling collisions on virtualized topologies."
+        }
+      },
+      "cli_flags": "-t 2 -tb 4 -b 512 -ub 512 -ctk f16 -ctv f16 --load-mode mmap -fa off --cpu-strict 0",
+      "reason": "Minimizes total CPU time per answer on the smallest (~135M) models by pairing 2 decode threads with 4 prefill threads, disabling Flash Attention setup overhead on short sequences, and relying on OS scheduling with mmap and lossless f16 KV cache."
+    }
+  ],
+  "sources": [
+    "general knowledge",
+    "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+    "https://github.com/ggml-org/llama.cpp/blob/master/examples/server/README.md",
+    "https://github.com/ggml-org/llama.cpp/discussions/26469"
+  ]
+}
