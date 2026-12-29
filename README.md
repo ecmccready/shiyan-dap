@@ -2,7 +2,11 @@
 
 **Bring a workload. We test it. You see the proof. You keep whichever version is better.**
 
+Shiyan is a compute economic platform with a recursive optimization engine and a virtual design capability.
+
 Shiyan is software that looks for wasted computing cost in the jobs you already run, on the hardware you already own. It tries a few alternative setups, checks that the answers stay correct, and shows you a record of what it measured, including what the search itself cost. If nothing beats the setup you use today, you keep yours.
+
+"Recursive optimization" means it tests in repeated rounds and carries the better setups forward. "Virtual design" means exploring new computer chip designs in simulation. That part is research and has not improved a measured result yet. See [what we offer](#what-we-offer) for what you can buy today and what is still a goal.
 
 ## How it works
 
