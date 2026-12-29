@@ -1,10 +1,27 @@
 import { ReactNode, Suspense } from 'react';
+import { WorkbenchIndexOnly } from "@/components/commercial/WorkbenchIndexOnly";
+import { WorkbenchProductIntro } from "@/components/commercial/WorkbenchProductIntro";
+import { ProvenResultsSection } from "@/components/commercial/ProvenResultsSection";
 
 export default function WorkbenchLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-zinc-950">
       <Suspense fallback={<div className="p-8 text-zinc-500">Loading workbench…</div>}>
+        <WorkbenchIndexOnly placement="top">
+          <div className="pt-8 sm:pt-12">
+            <WorkbenchProductIntro />
+          </div>
+        </WorkbenchIndexOnly>
         {children}
+        <WorkbenchIndexOnly placement="bottom">
+          <div className="space-y-6 pb-10 pt-8">
+            <ProvenResultsSection />
+            <p className="text-xs leading-relaxed text-[#8b96a6]">
+              Engineering telemetry, internal studios, and reference panels for this page are kept
+              under &quot;Platform details&quot; above.
+            </p>
+          </div>
+        </WorkbenchIndexOnly>
       </Suspense>
     </div>
   );
