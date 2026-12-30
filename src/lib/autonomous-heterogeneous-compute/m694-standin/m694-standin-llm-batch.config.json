@@ -1,0 +1,102 @@
+{
+  "title": "M694 internal stand-in: nightly CPU LLM batch extraction (INTERNAL_STAND_IN, not customer evidence)",
+  "demonstration": true,
+  "current": {
+    "id": "current-defaults",
+    "label": "Current setup: llama-cli out-of-the-box defaults (no -t, default batch/flash-attn)",
+    "argv": [
+      "python3",
+      "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_extract.py",
+      "--defaults"
+    ],
+    "cwd": "../../../.."
+  },
+  "candidates": [
+    {
+      "id": "shiyan-t4-b256-fa-on",
+      "label": "Shiyan profile: 4 threads, batch 256/128, flash-attn on",
+      "argv": [
+        "python3",
+        "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_extract.py",
+        "--threads",
+        "4",
+        "--batch",
+        "256",
+        "--ubatch",
+        "128",
+        "--flash-attn",
+        "on"
+      ],
+      "cwd": "../../../..",
+      "source": "shiyan",
+      "sourceTool": "Shiyan CPU runtime profile"
+    },
+    {
+      "id": "shiyan-t6-b256-fa-on",
+      "label": "Shiyan profile: 6 threads, batch 256/128, flash-attn on",
+      "argv": [
+        "python3",
+        "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_extract.py",
+        "--threads",
+        "6",
+        "--batch",
+        "256",
+        "--ubatch",
+        "128",
+        "--flash-attn",
+        "on"
+      ],
+      "cwd": "../../../..",
+      "source": "shiyan",
+      "sourceTool": "Shiyan CPU runtime profile"
+    },
+    {
+      "id": "free-tool-expert-t4",
+      "label": "Free tool (hand-tuned llama.cpp): -t 4 -tb 4",
+      "argv": [
+        "python3",
+        "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_extract.py",
+        "--threads",
+        "4"
+      ],
+      "cwd": "../../../..",
+      "source": "free_tool",
+      "sourceTool": "llama.cpp hand-tuned CLI flags"
+    },
+    {
+      "id": "free-tool-expert-t6-b512",
+      "label": "Free tool (hand-tuned llama.cpp): -t 6 -tb 6 -b 512 -ub 256",
+      "argv": [
+        "python3",
+        "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_extract.py",
+        "--threads",
+        "6",
+        "--batch",
+        "512",
+        "--ubatch",
+        "256"
+      ],
+      "cwd": "../../../..",
+      "source": "free_tool",
+      "sourceTool": "llama.cpp hand-tuned CLI flags"
+    }
+  ],
+  "answerCheck": {
+    "type": "command",
+    "argv": [
+      "python3",
+      "src/lib/autonomous-heterogeneous-compute/m694-standin/check_batch_extract.py",
+      "src/lib/autonomous-heterogeneous-compute/m694-standin/batch_records.json"
+    ],
+    "cwd": "../../../.."
+  },
+  "repeats": {
+    "searchPairs": 3,
+    "confirmationPairs": 8
+  },
+  "timeBudgetMinutes": 45,
+  "seed": 694001,
+  "cacheState": "NEW_INPUT",
+  "lifecyclePhase": "STEADY_STATE",
+  "perRunTimeoutSeconds": 120
+}
