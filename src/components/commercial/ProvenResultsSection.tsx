@@ -29,6 +29,8 @@ const SHORT_SENTENCES: Readonly<Record<string, string>> = {
     "0 of 4 wins against the strongest library on small matrix workloads.",
   "m670-fair-llm-tuning":
     "Inconclusive overall: on the 4 reliably timed cases, 0 wins against defaults and 0 against the best free alternative.",
+  "m691-v2-heldout":
+    "Inconclusive overall on 7 unseen CPU workloads: 0 wins against the best free option, and 3 small AI model workloads failed their noise check.",
   "m595-cross-domain-memory-transfer":
     "The +866% figure came from a cost model, not from a measured run.",
   "m596-autonomous-strategy-discovery":
@@ -68,6 +70,7 @@ const PLAIN_NO_WIN_TITLES: Readonly<Record<string, string>> = {
   "m660-llm-speed-and-memory-reuse": "Small AI model speed and memory reuse on the CPU",
   "m668-heldout-kernel-search": "Search for faster C kernels on small matrix workloads",
   "m670-fair-llm-tuning": "Fair tuning test on a small AI model",
+  "m691-v2-heldout": "Learning from past runs, tested against free tools",
 };
 
 function visibleTitle(entry: ResultsProtocolEntry): string {

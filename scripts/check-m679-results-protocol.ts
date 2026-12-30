@@ -180,6 +180,50 @@ assertCheck(
   );
 }
 
+{
+  const receiptPath = "src/lib/optimization-intelligence-plane/receipts/m691-v2-heldout-receipt.json";
+  const raw = JSON.parse(readFileSync(path.join(ROOT, receiptPath), "utf8")) as {
+    receiptSha256: string;
+    codeCommit: string;
+    decisionGrade: boolean;
+    heldOutSeed: number;
+    overallLabel: string;
+    winRate: number;
+    inconclusiveCases: number;
+    shiyanAnswerFailures: number;
+    customerSavingsStatus: string;
+    experienceBuildCostCoreMs: number;
+    governingAnswers: { betterThanBestFree: boolean };
+    workloads: { label: string }[];
+  };
+  const entry = byId("m691-v2-heldout");
+  assertCheck(
+    "M691 v2 is measured_no_win, inconclusive overall, and matches the sealed decisive receipt",
+    entry.evidenceClass === "measured_no_win" &&
+      entry.receiptOrSourcePath === receiptPath &&
+      entry.keyMetrics.receiptSha256 === raw.receiptSha256 &&
+      entry.keyMetrics.codeCommit === raw.codeCommit &&
+      entry.keyMetrics.heldOutSeed === raw.heldOutSeed &&
+      entry.keyMetrics.decisionGrade === true &&
+      entry.keyMetrics.decisionGrade === raw.decisionGrade &&
+      entry.keyMetrics.substrate === "CPU_LIVE" &&
+      entry.keyMetrics.status === "INCONCLUSIVE" &&
+      entry.keyMetrics.status === raw.overallLabel &&
+      entry.keyMetrics.winRate === raw.winRate &&
+      entry.keyMetrics.heldOutCases === raw.workloads.length &&
+      entry.keyMetrics.wins === raw.workloads.filter((w) => w.label === "MEASURED_WIN").length &&
+      entry.keyMetrics.ties === raw.workloads.filter((w) => w.label === "TIE").length &&
+      entry.keyMetrics.noWins === raw.workloads.filter((w) => w.label === "MEASURED_NO_WIN").length &&
+      entry.keyMetrics.inconclusiveCases === raw.inconclusiveCases &&
+      entry.keyMetrics.shiyanAnswerFailures === raw.shiyanAnswerFailures &&
+      entry.keyMetrics.betterThanBestFree === raw.governingAnswers.betterThanBestFree &&
+      entry.keyMetrics.experienceBuildCostCoreMs === raw.experienceBuildCostCoreMs &&
+      entry.keyMetrics.customerSavingsStatus === "UNMEASURED_UNTIL_CUSTOMER_RUN" &&
+      entry.keyMetrics.customerSavingsStatus === raw.customerSavingsStatus &&
+      entry.fullCostIncluded
+  );
+}
+
 // Verify withdrawn figures never appear
 const serialized = JSON.stringify(snapshot);
 assertCheck(
