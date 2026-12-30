@@ -1,0 +1,18 @@
+[M691] protocol 28c3e181cbb62d6f7ac4a0c07ee4f5af1c5b9edab28ca60a5c06aa8b8c89e5f1
+[M691] held-out seed 965759568 drawn at 2026-12-30T00:01:09.880Z
+[M691] workload 1/7 heldout-gemm-965759568-a
+[M691] workload 2/7 heldout-gemm-965759568-b
+[M691] workload 3/7 heldout-fused-965759568-a
+[M691] workload 4/7 heldout-fused-965759568-b
+[M691] workload 5/7 heldout-llm-smol135-q4-short_qa-965759568
+[M691] workload 6/7 heldout-llm-smol360-q4-long_context_short_ans-965759568
+[M691] workload 7/7 heldout-llm-qwen05-q4-medium_extract-965759568
+{
+  "heldOutSeed": 965759568,
+  "overall": "INCONCLUSIVE",
+  "winRate": 0,
+  "answerFailures": 0,
+  "inconclusiveCases": 3,
+  "receiptSha256": "e45f4f6214ba5cae7ece9bb74121bdc1ffd423a960a9fcc0cfd08f6e25775a79"
+}
+EXIT:0

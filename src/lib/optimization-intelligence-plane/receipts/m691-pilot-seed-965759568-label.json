@@ -1,0 +1,24 @@
+{
+  "pilotSeed": 965759568,
+  "decisionGrade": false,
+  "label": "PILOT_NOT_DECISION_GRADE",
+  "receiptPreservedUnedited": true,
+  "receiptFile": "src/lib/optimization-intelligence-plane/receipts/m691-pilot-seed-965759568-receipt.json",
+  "rawLogFile": "src/lib/optimization-intelligence-plane/receipts/m691-pilot-seed-965759568-raw.log",
+  "receiptFileSha256": "49cbc7825e05e89aca93fa1b21beebd37c716b9a47870d7e2e1ed7ab68e02202",
+  "reasons": [
+    "best free arm chosen on search plus one execution",
+    "compile and failed attempts undercharged",
+    "confirmation costs zeroed",
+    "confirmation unused in the win label",
+    "mixed core-ms and wall time",
+    "commercial flags hardcoded",
+    "A/A failure fell back to 3 percent",
+    "experience built on held-out workloads before verification",
+    "LLM prompts fixed in source",
+    "three search seeds and fixed arm order",
+    "unequal budgets",
+    "one disturbed trial or any baseline answer failure decided the workload"
+  ],
+  "reuseForbidden": "Do not use this seed, its workloads, or its priors for the decisive run."
+}

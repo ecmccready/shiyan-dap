@@ -61,9 +61,13 @@ export function rememberVerifiedPrior(input: {
   readonly receiptHash: string;
   readonly medianWallMs: number;
   readonly lineage: readonly string[];
+  readonly verifierPassed: boolean;
 }): ExperiencePrior {
   if (input.candidate.simulationOnly) {
     throw new Error("SIMULATION_ONLY candidates cannot be stored as verified priors");
+  }
+  if (input.verifierPassed !== true || !input.receiptHash) {
+    throw new Error("Priors may be stored only after the independent verifier passes");
   }
   const prior: ExperiencePrior = {
     priorId: sha256Canonical({

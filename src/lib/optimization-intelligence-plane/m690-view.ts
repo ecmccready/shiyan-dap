@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PLANE_BOUNDARY, PLANE_HONESTY_FOOTER } from "./m686-protocol";
 import { M691_RECEIPT_REL_PATH } from "./m691-protocol";
+import { M691_PILOT_RECEIPT_REL_PATH, M691_V2_RECEIPT_REL_PATH } from "./m691-v2-protocol";
 
 export interface PlaneViewModel {
   readonly title: string;
@@ -14,7 +15,9 @@ export interface PlaneViewModel {
 }
 
 export function buildPlaneView(rootDir = process.cwd()): PlaneViewModel {
-  const receiptPath = path.join(rootDir, M691_RECEIPT_REL_PATH);
+  const v2Path = path.join(rootDir, M691_V2_RECEIPT_REL_PATH);
+  const pilotPath = path.join(rootDir, M691_PILOT_RECEIPT_REL_PATH);
+  const receiptPath = existsSync(v2Path) ? v2Path : existsSync(pilotPath) ? pilotPath : path.join(rootDir, M691_RECEIPT_REL_PATH);
   let latestLabel = "NOT_MEASURED_YET";
   let latestSummary = "No sealed held-out receipt is present yet.";
   if (existsSync(receiptPath)) {
@@ -24,9 +27,13 @@ export function buildPlaneView(rootDir = process.cwd()): PlaneViewModel {
         heldOutSeed?: number;
         winRate?: number;
         inconclusiveCases?: number;
+        decisionGrade?: boolean;
       };
-      latestLabel = receipt.overallLabel ?? "INCONCLUSIVE";
-      latestSummary = `Held-out seed ${receipt.heldOutSeed ?? "unknown"}; win rate ${receipt.winRate ?? "unknown"}; inconclusive cases ${receipt.inconclusiveCases ?? "unknown"}.`;
+      const pilot = receipt.decisionGrade === false || receiptPath === pilotPath;
+      latestLabel = pilot ? "PILOT_NOT_DECISION_GRADE" : (receipt.overallLabel ?? "INCONCLUSIVE");
+      latestSummary = pilot
+        ? `Pilot seed ${receipt.heldOutSeed ?? "unknown"} is preserved and is not a decision-grade result.`
+        : `Held-out seed ${receipt.heldOutSeed ?? "unknown"}; win rate ${receipt.winRate ?? "unknown"}; inconclusive cases ${receipt.inconclusiveCases ?? "unknown"}.`;
     } catch {
       latestLabel = "INCONCLUSIVE";
       latestSummary = "The receipt file could not be read.";

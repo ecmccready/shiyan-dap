@@ -75,7 +75,12 @@ export function hostFingerprint(): {
 }
 
 export function workloadFingerprint(workload: PlaneWorkload): string {
-  return sha256Text(JSON.stringify(workload));
+  // Family-level fingerprint so a verified training prior can be reused on a different unseen workload.
+  // Workload ids and seeds are intentionally excluded.
+  if (workload.family === "small_matrix_kernel") {
+    return sha256Text(JSON.stringify({ family: workload.family, kernelFamily: workload.kernelFamily }));
+  }
+  return sha256Text(JSON.stringify({ family: workload.family, modelId: workload.modelId }));
 }
 
 function matrixShape(workload: MatrixWorkload): KernelWorkloadShape {

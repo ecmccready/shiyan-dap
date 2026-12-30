@@ -64,9 +64,24 @@ async function measureOne(
   let ready = candidate;
   if (workload.family === "small_matrix_kernel") {
     ready = materializeMatrixCandidate(workload, candidate);
+    const compileCoreMs = typeof ready.payload.compileMs === "number" ? ready.payload.compileMs : 0;
     if (ready.payload.compileFailed === true) {
-      return { candidate: ready, wallMs: Number.POSITIVE_INFINITY, answerPassed: false, disturbed: false, costMs: 0 };
+      return {
+        candidate: ready,
+        wallMs: Number.POSITIVE_INFINITY,
+        answerPassed: false,
+        disturbed: false,
+        costMs: compileCoreMs,
+      };
     }
+    const measured = await measureCandidate(workload, ready, workDir);
+    return {
+      candidate: ready,
+      wallMs: measured.trial.wallMs,
+      answerPassed: measured.answerPassed,
+      disturbed: measured.trial.interference.disturbed,
+      costMs: measured.trial.totalCostCoreMs + compileCoreMs,
+    };
   }
   const measured = await measureCandidate(workload, ready, workDir);
   return {
@@ -102,11 +117,13 @@ export async function runWorkspaceController(options: ControllerOptions): Promis
   const defaults = await measureOne(options.workload, defaultCandidate(options.workload), options.workDir);
   measured.push(defaults);
   searchCostMs += defaults.costMs;
+  remaining = Math.max(0, remaining - 1);
   log("MEASURE_DEFAULTS", "Establish the free default setup as the first reference.", `wallMs=${defaults.wallMs}; answer=${defaults.answerPassed}`, "BASELINE");
 
   const expert = await measureOne(options.workload, expertCandidate(options.workload), options.workDir);
   measured.push(expert);
   searchCostMs += expert.costMs;
+  remaining = Math.max(0, remaining - 1);
   log("MEASURE_EXPERT", "Measure the expert free setup.", `wallMs=${expert.wallMs}; answer=${expert.answerPassed}`, "BASELINE");
 
   let incumbent = better(expert, defaults) ? expert : defaults;

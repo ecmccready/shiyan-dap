@@ -236,16 +236,8 @@ async function main(): Promise<void> {
           perArmAnswers.PLANE_VS_OFF = perArmAnswers.PLANE_NO_EXPERIENCE;
           perArmChoice.PLANE_VS_OFF = result.chosen.candidate;
         }
-        if (cfg.arm === "PLANE_WITH_EXPERIENCE" && result.chosen.answerPassed && !result.chosen.disturbed) {
-          rememberVerifiedPrior({
-            workload,
-            candidate: result.chosen.candidate,
-            receiptHash: sha256Canonical({ workload: workload.workloadId, seed, candidate: result.chosen.candidate.candidateId }),
-            medianWallMs: result.chosen.wallMs,
-            lineage: [workload.workloadId, String(seed), "M675"],
-          });
-          writeScrambledPriors(loadPriors("verified"), heldOutSeed);
-        }
+        // v1 pilot path: do not admit priors before independent verification.
+        void result;
       }
     }
 
