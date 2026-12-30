@@ -100,10 +100,34 @@ if (existsSync(path.join(process.cwd(), M691_PILOT_RECEIPT_REL_PATH))) {
 }
 
 if (existsSync(path.join(process.cwd(), M691_V2_RECEIPT_REL_PATH))) {
-  const receipt = JSON.parse(readFileSync(path.join(process.cwd(), M691_V2_RECEIPT_REL_PATH), "utf8")) as { receiptSha256?: string; decisionGrade?: boolean };
+  const receipt = JSON.parse(readFileSync(path.join(process.cwd(), M691_V2_RECEIPT_REL_PATH), "utf8")) as {
+    receiptSha256?: string;
+    decisionGrade?: boolean;
+    heldOutSeed?: number;
+    codeCommit?: string;
+    runnerReceiptSha256?: string;
+    overallLabel?: string;
+    workloads?: Array<{ commercial?: { payableValue?: number; reason?: string } }>;
+  };
   const { receiptSha256, ...body } = receipt;
   check("v2 receipt seal", receiptSha256 === sha256Canonical(body));
   check("v2 receipt is the decision-grade record", receipt.decisionGrade === true);
+  check("decisive seed", receipt.heldOutSeed === 842164275);
+  check("receipt records frozen code commit", receipt.codeCommit === "443201ce2888f5bbcbf4dbff671bd42613df4063");
+  check("overall label is the sealed inconclusive result", receipt.overallLabel === "INCONCLUSIVE");
+  // Commercial fields are read from the sealed receipt. This check does not recompute them.
+  const commercialPresent = (receipt.workloads ?? []).every((w) => typeof w.commercial?.reason === "string" && typeof w.commercial?.payableValue === "number");
+  check("sealed commercial fields are present and not recomputed", commercialPresent);
+  const runnerPath = path.join(process.cwd(), "src/lib/optimization-intelligence-plane/receipts/m691-v2-heldout-receipt.runner-sealed.json");
+  check("runner-sealed receipt preserved", existsSync(runnerPath));
+  if (existsSync(runnerPath)) {
+    const runner = JSON.parse(readFileSync(runnerPath, "utf8")) as { receiptSha256?: string };
+    const { receiptSha256: runnerSeal, ...runnerBody } = runner;
+    check("runner receipt seal", runnerSeal === sha256Canonical(runnerBody));
+    check("published receipt points at the runner seal", receipt.runnerReceiptSha256 === runnerSeal);
+  }
+  const checkSrc = readFileSync(path.join(process.cwd(), "scripts/check-m691-v2-benchmark.ts"), "utf8");
+  check("receipt check does not import the pricing rule", !checkSrc.includes("from \"../src/lib/optimization-intelligence-plane/m690-commercial\""));
 } else {
   console.log("SKIP [v2 receipt not sealed yet]");
 }

@@ -10,13 +10,21 @@ Virtual Silicon is `SIMULATION_ONLY`. It may propose candidates, its cost is cha
 
 Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`. `billingWritesEnabled`, `autoBillingAllowed`, and `autoMergeAllowed` stay false.
 
+## Decisive result
+
+The pilot seed `965759568` is preserved and is not decision-grade.
+
+The decisive run used the frozen code at commit `443201ce2888f5bbcbf4dbff671bd42613df4063`, seed `842164275`, drawn after that freeze. Overall label: `INCONCLUSIVE`. Win rate: `0`. Shiyan answer failures: `0`. Three LLM workloads were inconclusive because the A/A noise measurement failed. The four matrix workloads were ties or no-wins against the best free option at 100 jobs. `PLANE_WITH_EXPERIENCE` did not beat the best free option. Customer savings remain `UNMEASURED_UNTIL_CUSTOMER_RUN`.
+
+This is one machine. A separate verifier process is not an outside party.
+
 ## Reproduce
 
 ```bash
-bash hw/m686-intelligence-plane/run-m691.sh
+bash hw/m686-intelligence-plane/run-m691-v2.sh
 ```
 
-CI runs `npx tsx scripts/check-m686-intelligence-plane.ts` and never runs the held-out benchmarks.
+CI runs `npx tsx scripts/check-m691-v2-benchmark.ts` and never runs the held-out benchmarks. The receipt check reads sealed commercial fields and does not recompute them.
 
 This is one machine. A separate verifier process is not an outside party.
 

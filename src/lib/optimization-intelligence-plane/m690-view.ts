@@ -33,7 +33,7 @@ export function buildPlaneView(rootDir = process.cwd()): PlaneViewModel {
       latestLabel = pilot ? "PILOT_NOT_DECISION_GRADE" : (receipt.overallLabel ?? "INCONCLUSIVE");
       latestSummary = pilot
         ? `Pilot seed ${receipt.heldOutSeed ?? "unknown"} is preserved and is not a decision-grade result.`
-        : `Held-out seed ${receipt.heldOutSeed ?? "unknown"}; win rate ${receipt.winRate ?? "unknown"}; inconclusive cases ${receipt.inconclusiveCases ?? "unknown"}.`;
+        : `Decisive seed ${receipt.heldOutSeed ?? "unknown"}; label ${receipt.overallLabel ?? "INCONCLUSIVE"}; win rate ${receipt.winRate ?? "unknown"}; inconclusive cases ${receipt.inconclusiveCases ?? "unknown"}.`;
     } catch {
       latestLabel = "INCONCLUSIVE";
       latestSummary = "The receipt file could not be read.";
