@@ -166,12 +166,85 @@ function drawFreshSeed(): number {
   throw new Error("failed to draw non-excluded random seed");
 }
 
-function gitHeadSha(): string {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  } catch {
-    return "UNKNOWN";
+function git(args: string[]): string {
+  return execFileSync("git", args, { encoding: "utf8" }).trim();
+}
+
+function resolveMainSha(): string {
+  for (const ref of ["main", "origin/main"]) {
+    try {
+      return git(["rev-parse", "--verify", ref]);
+    } catch {
+      // try next ref
+    }
   }
+  throw new Error("Cannot resolve main or origin/main to verify freeze commit differs from main");
+}
+
+async function verifyCleanCommittedFreeze(): Promise<{
+  frozenCodeCommit: string;
+  freezeCommitTimeUtc: string;
+}> {
+  const status = git(["status", "--porcelain"]);
+  if (status.length > 0) {
+    throw new Error(
+      `Refusing to draw M693 held-out seed: working tree is not clean. Commit the freeze first.\n${status}`,
+    );
+  }
+
+  const frozenCodeCommit = git(["rev-parse", "HEAD"]);
+  if (!/^[0-9a-f]{40}$/.test(frozenCodeCommit)) {
+    throw new Error(`Refusing to draw M693 held-out seed: invalid HEAD commit '${frozenCodeCommit}'`);
+  }
+
+  const mainSha = resolveMainSha();
+  if (frozenCodeCommit === mainSha) {
+    throw new Error(
+      `Refusing to draw M693 held-out seed: HEAD (${frozenCodeCommit}) equals main; commit the M693 freeze first.`,
+    );
+  }
+
+  const requiredFiles = [
+    M693_PROTOCOL_REL_PATH,
+    "src/lib/optimization-intelligence-plane/m693-selector.ts",
+    "scripts/run-m693-heldout.ts",
+  ];
+  for (const rel of requiredFiles) {
+    try {
+      execFileSync("git", ["cat-file", "-e", `${frozenCodeCommit}:${rel}`], { stdio: "ignore" });
+    } catch {
+      throw new Error(
+        `Refusing to draw M693 held-out seed: HEAD (${frozenCodeCommit}) is missing committed ${rel}.`,
+      );
+    }
+  }
+
+  const committedProto = JSON.parse(git(["show", `${frozenCodeCommit}:${M693_PROTOCOL_REL_PATH}`])) as {
+    protocolSha256?: string;
+    frozenBeforeHeldOutSeed?: boolean;
+  };
+  if (
+    committedProto.protocolSha256 !== M693_PROTOCOL_SHA256 ||
+    committedProto.frozenBeforeHeldOutSeed !== true
+  ) {
+    throw new Error(
+      "Refusing to draw M693 held-out seed: committed m693-protocol.json does not match current frozen protocol hash.",
+    );
+  }
+
+  const commitTimeRaw = git(["show", "-s", "--format=%cI", frozenCodeCommit]);
+  const commitTimeMs = Date.parse(commitTimeRaw);
+  if (!Number.isFinite(commitTimeMs)) {
+    throw new Error(`Invalid freeze commit timestamp '${commitTimeRaw}'`);
+  }
+  const freezeCommitTimeUtc = new Date(commitTimeMs).toISOString();
+
+  // Ensure seedDrawnAtUtc is strictly after freezeCommitTimeUtc even at 1-second git granularity.
+  while (Date.now() <= commitTimeMs) {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+
+  return { frozenCodeCommit, freezeCommitTimeUtc };
 }
 
 async function main(): Promise<void> {
@@ -185,9 +258,12 @@ async function main(): Promise<void> {
     throw new Error("M693 protocol is not frozen or hash mismatch");
   }
 
-  const frozenCodeCommit = gitHeadSha();
+  const { frozenCodeCommit, freezeCommitTimeUtc } = await verifyCleanCommittedFreeze();
   const heldOutSeed = drawFreshSeed();
   const seedDrawnAtUtc = new Date().toISOString();
+  if (Date.parse(seedDrawnAtUtc) <= Date.parse(freezeCommitTimeUtc)) {
+    throw new Error("seedDrawnAtUtc must be strictly after freezeCommitTimeUtc");
+  }
   const startLoadAvg = os.loadavg();
   const corePlan = planCoreReservation(os.cpus().length);
   console.error(`[M693] frozenCode=${frozenCodeCommit} seed=${heldOutSeed} drawnAt=${seedDrawnAtUtc} loadavg=${startLoadAvg.map((x) => x.toFixed(2)).join(",")}`);
@@ -455,6 +531,8 @@ async function main(): Promise<void> {
     evidenceLabel: PLANE_BOUNDARY.substrate,
     protocolSha256: M693_PROTOCOL_SHA256,
     codeCommit: frozenCodeCommit,
+    frozenCode: frozenCodeCommit,
+    freezeCommitTimeUtc,
     heldOutSeed,
     seedDrawnAtUtc,
     seedDrawnAfterProtocolFreeze: true,

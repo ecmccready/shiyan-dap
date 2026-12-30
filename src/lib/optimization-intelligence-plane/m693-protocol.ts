@@ -20,8 +20,12 @@ export const M693_RECEIPT_REL_PATH =
   "src/lib/optimization-intelligence-plane/receipts/m693-heldout-receipt.json" as const;
 export const M693_RUNNER_RECEIPT_REL_PATH =
   "src/lib/optimization-intelligence-plane/receipts/m693-heldout-receipt.runner-sealed.json" as const;
+export const M693_PILOT_RECEIPT_REL_PATH =
+  "src/lib/optimization-intelligence-plane/receipts/m693-pilot-receipt.json" as const;
+export const M693_PILOT_RUNNER_RECEIPT_REL_PATH =
+  "src/lib/optimization-intelligence-plane/receipts/m693-pilot-receipt.runner-sealed.json" as const;
 
-export const M693_EXCLUDED_SEEDS = [965759568, 842164275] as const;
+export const M693_EXCLUDED_SEEDS = [965759568, 842164275, 179974009] as const;
 
 export const M693_SHIYAN_ARMS = [
   "M693_SELECTOR",

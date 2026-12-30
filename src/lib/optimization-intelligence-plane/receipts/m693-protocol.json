@@ -1,17 +1,19 @@
 {
   "frozenBeforeHeldOutSeed": true,
-  "frozenAtUtc": "2026-12-30T08:16:43.123Z",
+  "frozenAtUtc": "2026-12-30T08:53:00.392Z",
   "excludedSeeds": [
     965759568,
-    842164275
+    842164275,
+    179974009
   ],
-  "protocolSha256": "683915cf928653692eef252c2379988d29d0998ce9161268d3b33a94fc21bcf4",
+  "protocolSha256": "ba39c4dca10d96cb590b61334ef495db902c095ae88af9b2df76e6ad12e55fe4",
   "protocol": {
     "milestone": "M693",
     "protocolVersion": 1,
     "excludedSeeds": [
       965759568,
-      842164275
+      842164275,
+      179974009
     ],
     "costUnit": "core_ms",
     "costModel": "total(N) = oneTimeCost + N * perJobCost, where core_ms = wallMs * allocatedCores (actual pinned cores per candidate); best free option chosen per horizon",

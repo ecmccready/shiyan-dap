@@ -1,13 +1,13 @@
 {
   "milestone": "M693",
   "protocolVersion": 1,
-  "decisionGrade": true,
+  "decisionGrade": false,
   "evidenceLabel": "CPU_LIVE",
   "protocolSha256": "683915cf928653692eef252c2379988d29d0998ce9161268d3b33a94fc21bcf4",
   "codeCommit": "71e64c2be44fe06127ce0a7953ff02b25d66e9c4",
   "heldOutSeed": 179974009,
   "seedDrawnAtUtc": "2026-12-30T08:19:27.672Z",
-  "seedDrawnAfterProtocolFreeze": true,
+  "seedDrawnAfterProtocolFreeze": false,
   "excludedSeeds": [
     965759568,
     842164275
@@ -58,7 +58,7 @@
   "governingAnswers": {
     "betterThanBestFree": false,
     "frontierWinQualified": false,
-    "proven": true
+    "proven": false
   },
   "workloads": [
     {
@@ -17632,5 +17632,8 @@
     }
   ],
   "reproduceCommand": "bash hw/m686-intelligence-plane/run-m693.sh",
-  "receiptSha256": "438defd9816c29857db324c3521cf39cfdc331d4149e3471e636212f159f1c0c"
+  "runKind": "PILOT",
+  "frozenCode": "71e64c2be44fe06127ce0a7953ff02b25d66e9c4",
+  "nonDecisionGradeReason": "freeze commit landed after seed draw; recorded frozenCode was main",
+  "receiptSha256": "8da08f6efe6e89695a82c2b5c0797d9a5018fccfb2163214a317c1685666364e"
 }
