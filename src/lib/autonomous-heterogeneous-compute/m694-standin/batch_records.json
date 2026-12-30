@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rec-01",
+    "kind": "invoice",
+    "prompt": "Record: Invoice INV-4821 from Meridian Labs for 42 units of sensor-k9 due 2026-11-15.\nExtract invoice_id, vendor, quantity, and due_date as key=value lines.",
+    "maxTokens": 48,
+    "expectedSubstrings": [
+      "4821",
+      "meridian labs",
+      "42",
+      "2026-11-15"
+    ]
+  },
+  {
+    "id": "rec-02",
+    "kind": "deploy_report",
+    "prompt": "Report: Service Kepler deployed build 7319. The on-call engineer was Priya Nair.\nQuestion: What build number was deployed and who was the on-call engineer?",
+    "maxTokens": 48,
+    "expectedSubstrings": [
+      "7319",
+      "priya nair"
+    ]
+  },
+  {
+    "id": "rec-03",
+    "kind": "warehouse_count",
+    "prompt": "Memo: Warehouse Orion counted 64 pallets of resin and 9 pallets of labels.\nQuestion: How many pallets of resin were counted? Answer with the number only.",
+    "maxTokens": 24,
+    "expectedSubstrings": [
+      "64"
+    ]
+  },
+  {
+    "id": "rec-04",
+    "kind": "dispatch_log",
+    "prompt": "Record: Flight Atlas 512 departs Gate C14 at 09:20.\nQuestion: Where does Flight Atlas 512 depart from? Answer in one short sentence.",
+    "maxTokens": 32,
+    "expectedSubstrings": [
+      "gate c14"
+    ]
+  }
+]
