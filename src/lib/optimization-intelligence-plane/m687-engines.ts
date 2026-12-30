@@ -264,7 +264,7 @@ export function materializeMatrixCandidate(workload: MatrixWorkload, candidate: 
   const genome = JSON.parse(String(candidate.payload.genomeJson)) as KernelGenome;
   const compiled = compileKernelCandidate(workload, genome);
   if (!compiled.ok || !compiled.binaryPath) {
-    return { ...candidate, payload: { ...candidate.payload, compileFailed: true } };
+    return { ...candidate, payload: { ...candidate.payload, compileFailed: true, compileMs: compiled.compileMs } };
   }
   return {
     ...candidate,

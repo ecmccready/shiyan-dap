@@ -1,0 +1,114 @@
+{
+  "milestone": "M691",
+  "protocolVersion": 2,
+  "previousPilotSeed": 965759568,
+  "previousPilotStatus": "PILOT_NOT_DECISION_GRADE",
+  "previousPilotReasons": [
+    "best free arm chosen on search plus one execution",
+    "compile and failed attempts undercharged",
+    "confirmation costs zeroed",
+    "confirmation unused in the win label",
+    "mixed core-ms and wall time",
+    "commercial flags hardcoded",
+    "A/A failure fell back to 3 percent",
+    "experience built on held-out workloads before verification",
+    "LLM prompts fixed in source",
+    "three search seeds and fixed arm order",
+    "unequal budgets",
+    "one disturbed trial or any baseline answer failure decided the workload"
+  ],
+  "costUnit": "core_ms",
+  "costModel": "total(N) = oneTimeCost + N * perJobCost; best free option chosen per horizon",
+  "primary": {
+    "shiyanArm": "PLANE_WITH_EXPERIENCE",
+    "jobCount": 100,
+    "secondaryArms": [
+      "PLANE_NO_EXPERIENCE"
+    ],
+    "secondaryJobCounts": [
+      1,
+      10000
+    ]
+  },
+  "arms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "PLANE_NO_EXPERIENCE",
+    "PLANE_WITH_EXPERIENCE",
+    "PLANE_SCRAMBLED_EXPERIENCE",
+    "PLANE_VS_ON",
+    "PLANE_VS_OFF"
+  ],
+  "baselineArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO"
+  ],
+  "shiyanArms": [
+    "PLANE_NO_EXPERIENCE",
+    "PLANE_WITH_EXPERIENCE",
+    "PLANE_SCRAMBLED_EXPERIENCE",
+    "PLANE_VS_ON",
+    "PLANE_VS_OFF"
+  ],
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 8,
+    "matrixWorkloads": 4,
+    "llmWorkloads": 3,
+    "confirmationPairs": 8,
+    "aaPairs": 8,
+    "maxPairReruns": 2,
+    "matrixInnerRepeats": 4,
+    "matrixBatchSmall": 6000,
+    "matrixBatchMedium": 1500,
+    "searchCostBudgetCoreMsMatrix": 20000,
+    "searchCostBudgetCoreMsLlm": 240000,
+    "maxMeasuredTrialsPerSearchArm": 8,
+    "trainingSeed": 424242001
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "referencePriorNote": "M682 reference prior: start from the best free setup on this workload, then spend remaining budget only on candidates that might improve it. This is not M671 adaptive stopping, not M672 cost-surface prediction, and not M674 cross-model transfer.",
+  "winRule": "Primary win: PLANE_WITH_EXPERIENCE beats the best free option including FREE_PORTFOLIO at 100 jobs by at least 3% and more than A/A noise, with disjoint 95% intervals, confirmation BETTER, at least 70% of held-out workloads, and zero Shiyan answer failures.",
+  "experienceRule": "Priors are built on separate training workloads, admitted only after the independent verifier passes, and frozen before the held-out seed. Held-out workloads are different. Same-workload repeats are reported separately.",
+  "llmPromptRule": "Held-out LLM prompts and answers are generated from the post-freeze seed.",
+  "singleHostDisclosure": "This test runs on one machine. A separate verifier process is not an outside party.",
+  "substrate": "CPU_LIVE",
+  "virtualSiliconStatus": "SIMULATION_ONLY",
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "billingWritesEnabled": false,
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "reproduceCommand": "bash hw/m686-intelligence-plane/run-m691-v2.sh",
+  "ciNeverRunsBenchmarks": true,
+  "protocolSha256": "e0ad250c094d9013cc0d47b55ce262ed24d3c9eaa6348de42cf9c330f8af5aa4",
+  "priorsSha256": "e6ea0ccd181c1ff7c8ecbad59b39bef83102c9682153f23e756b21aa36849048",
+  "frozenBeforeHeldOutSeed": true,
+  "heldOutSeed": null
+}

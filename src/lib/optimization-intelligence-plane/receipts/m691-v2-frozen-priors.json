@@ -1,0 +1,155 @@
+{
+  "trainingSeed": 424242001,
+  "buildCostCoreMs": 171503.206258,
+  "priors": [
+    {
+      "priorId": "fa184bf22c7ff968a5758ea3f699b9ca80433d800f1231a849a9097910626da2",
+      "workloadFingerprint": "570de88f36aede4d96014038517b71606f7b2e13760329fd9eea398423560383",
+      "family": "small_matrix_kernel",
+      "machine": {
+        "cpuModel": "Intel(R) Xeon(R) Processor",
+        "cpuCount": 4,
+        "platform": "linux 6.12.120+",
+        "openblas": "Debian libopenblas-dev 0.3.26+ds-1ubuntu0.1",
+        "libxsmm": "Debian libxsmm-dev 1.17-2",
+        "optuna": "4.6.0"
+      },
+      "versions": {
+        "plane": "M686",
+        "measurement": "M675"
+      },
+      "receiptHash": "0286c30c0a8cc82af818ef36ddaf54bf3dda298dec0f048c6a51f440c05c319f",
+      "candidate": {
+        "candidateId": "genome_092a9c79f6a9",
+        "family": "small_matrix_kernel",
+        "engineId": "OPTUNA",
+        "payload": {
+          "backend": "kernel",
+          "genomeJson": "{\"family\":\"batched_gemm\",\"regBlockM\":4,\"regBlockN\":4,\"kUnroll\":1,\"loopOrder\":\"ijk\",\"packB\":true,\"vectorWidth\":\"avx2_256\",\"useFma\":true,\"prefetchDist\":1,\"fuseEpilogue\":false,\"restrictPtrs\":true,\"compileMode\":\"o3_native\"}",
+          "binaryPath": "/tmp/shiyan-m691-v2/hw/m686-intelligence-plane/.cache/kernel_092a9c79f6a961deef431f3b3328cf47d7bf97983ae0789212ae5807cb3eca04_6x9x5",
+          "compileMs": 632
+        },
+        "simulationOnly": false
+      },
+      "verified": true,
+      "answerPassed": true,
+      "medianWallMs": 12.7383,
+      "lineage": [
+        "train",
+        "train-gemm-424242001-a",
+        "0286c30c0a8cc82af818ef36ddaf54bf3dda298dec0f048c6a51f440c05c319f"
+      ]
+    },
+    {
+      "priorId": "ce5c7c898fa00a964590df7a944e3e057613c6dc79c3fedee2e36707a1fe9f6f",
+      "workloadFingerprint": "570de88f36aede4d96014038517b71606f7b2e13760329fd9eea398423560383",
+      "family": "small_matrix_kernel",
+      "machine": {
+        "cpuModel": "Intel(R) Xeon(R) Processor",
+        "cpuCount": 4,
+        "platform": "linux 6.12.120+",
+        "openblas": "Debian libopenblas-dev 0.3.26+ds-1ubuntu0.1",
+        "libxsmm": "Debian libxsmm-dev 1.17-2",
+        "optuna": "4.6.0"
+      },
+      "versions": {
+        "plane": "M686",
+        "measurement": "M675"
+      },
+      "receiptHash": "9f999bcea1fd03dc75fa821f619b5255b353e13c52ba8d4589f40bab46a420aa",
+      "candidate": {
+        "candidateId": "genome_092a9c79f6a9",
+        "family": "small_matrix_kernel",
+        "engineId": "OPTUNA",
+        "payload": {
+          "backend": "kernel",
+          "genomeJson": "{\"family\":\"batched_gemm\",\"regBlockM\":4,\"regBlockN\":4,\"kUnroll\":1,\"loopOrder\":\"ijk\",\"packB\":true,\"vectorWidth\":\"avx2_256\",\"useFma\":true,\"prefetchDist\":1,\"fuseEpilogue\":false,\"restrictPtrs\":true,\"compileMode\":\"o3_native\"}",
+          "binaryPath": "/tmp/shiyan-m691-v2/hw/m686-intelligence-plane/.cache/kernel_092a9c79f6a961deef431f3b3328cf47d7bf97983ae0789212ae5807cb3eca04_13x20x16",
+          "compileMs": 520
+        },
+        "simulationOnly": false
+      },
+      "verified": true,
+      "answerPassed": true,
+      "medianWallMs": 17.0633,
+      "lineage": [
+        "train",
+        "train-gemm-424242001-b",
+        "9f999bcea1fd03dc75fa821f619b5255b353e13c52ba8d4589f40bab46a420aa"
+      ]
+    },
+    {
+      "priorId": "17a8a0d829fd26068d21d851f665bad776cc424f099362c28e8409e9f456760e",
+      "workloadFingerprint": "2132afa2cebf4e603a896cf37cb0b778b1ad0e39fc27d6d54a1104fe4f4c649f",
+      "family": "small_matrix_kernel",
+      "machine": {
+        "cpuModel": "Intel(R) Xeon(R) Processor",
+        "cpuCount": 4,
+        "platform": "linux 6.12.120+",
+        "openblas": "Debian libopenblas-dev 0.3.26+ds-1ubuntu0.1",
+        "libxsmm": "Debian libxsmm-dev 1.17-2",
+        "optuna": "4.6.0"
+      },
+      "versions": {
+        "plane": "M686",
+        "measurement": "M675"
+      },
+      "receiptHash": "b68eca3e4762717af16d7f2827aabcdc1c60001f87de2995131b2a637c4a7cc8",
+      "candidate": {
+        "candidateId": "genome_4a41e3ff2733",
+        "family": "small_matrix_kernel",
+        "engineId": "OPTUNA",
+        "payload": {
+          "backend": "kernel",
+          "genomeJson": "{\"family\":\"fused_gemm_bias_relu\",\"regBlockM\":6,\"regBlockN\":16,\"kUnroll\":8,\"loopOrder\":\"jik\",\"packB\":false,\"vectorWidth\":\"scalar\",\"useFma\":false,\"prefetchDist\":4,\"fuseEpilogue\":false,\"restrictPtrs\":true,\"compileMode\":\"o3_native_unroll\"}",
+          "binaryPath": "/tmp/shiyan-m691-v2/hw/m686-intelligence-plane/.cache/kernel_4a41e3ff2733fb15e68e25f7955361454b3011a36bf76a0090a06558aa86e13e_7x6x8",
+          "compileMs": 761
+        },
+        "simulationOnly": false
+      },
+      "verified": true,
+      "answerPassed": true,
+      "medianWallMs": 13.8772,
+      "lineage": [
+        "train",
+        "train-fused-424242001-a",
+        "b68eca3e4762717af16d7f2827aabcdc1c60001f87de2995131b2a637c4a7cc8"
+      ]
+    },
+    {
+      "priorId": "af7c20ae97e894ae2b9ccc98ac38bca43f3e1cfc26ae929b92e8fc288df912c7",
+      "workloadFingerprint": "2132afa2cebf4e603a896cf37cb0b778b1ad0e39fc27d6d54a1104fe4f4c649f",
+      "family": "small_matrix_kernel",
+      "machine": {
+        "cpuModel": "Intel(R) Xeon(R) Processor",
+        "cpuCount": 4,
+        "platform": "linux 6.12.120+",
+        "openblas": "Debian libopenblas-dev 0.3.26+ds-1ubuntu0.1",
+        "libxsmm": "Debian libxsmm-dev 1.17-2",
+        "optuna": "4.6.0"
+      },
+      "versions": {
+        "plane": "M686",
+        "measurement": "M675"
+      },
+      "receiptHash": "bc552cb2c6909d9f3a2d152cfa7605f2f7d29acc2fe7d5caf8e92823a9354af6",
+      "candidate": {
+        "candidateId": "openblas_dgemm",
+        "family": "small_matrix_kernel",
+        "engineId": "OPENBLAS",
+        "payload": {
+          "backend": "openblas"
+        },
+        "simulationOnly": false
+      },
+      "verified": true,
+      "answerPassed": true,
+      "medianWallMs": 23.9353,
+      "lineage": [
+        "train",
+        "train-fused-424242001-b",
+        "bc552cb2c6909d9f3a2d152cfa7605f2f7d29acc2fe7d5caf8e92823a9354af6"
+      ]
+    }
+  ]
+}

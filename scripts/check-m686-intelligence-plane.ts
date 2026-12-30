@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { computePayableValue } from "../src/lib/optimization-intelligence-plane/m690-commercial";
-import { rejectUnverifiedReuse } from "../src/lib/optimization-intelligence-plane/m689-experience";
+import { rejectUnverifiedReuse, rememberVerifiedPrior } from "../src/lib/optimization-intelligence-plane/m689-experience";
 import { runVirtualSiliconEngine, runLibxsmmEngine } from "../src/lib/optimization-intelligence-plane/m687-engines";
 import { M691_PROTOCOL_BODY, M691_PROTOCOL_SHA256, M691_RECEIPT_REL_PATH } from "../src/lib/optimization-intelligence-plane/m691-protocol";
 import { sha256Canonical } from "../src/lib/optimization-intelligence-plane/m686-hash";
@@ -51,6 +51,20 @@ check("commercial rule never enables billing writes", win.billingWritesEnabled =
 check("unverified prior cannot be reused as a win", rejectUnverifiedReuse({ verified: false, answerPassed: true }) === true);
 check("failed prior cannot be reused as a win", rejectUnverifiedReuse({ verified: true, answerPassed: false, failed: true }) === true);
 check("verified prior may be reused", rejectUnverifiedReuse({ verified: true, answerPassed: true }) === false);
+let unverifiedRejected = false;
+try {
+  rememberVerifiedPrior({
+    workload: { family: "small_matrix_kernel", workloadId: "x", kernelFamily: "batched_gemm", m: 4, n: 4, k: 4, batchCount: 1, inputSeed: 1 },
+    candidate: { candidateId: "c", family: "small_matrix_kernel", engineId: "DEFAULTS", payload: {}, simulationOnly: false },
+    receiptHash: "abc",
+    medianWallMs: 1,
+    lineage: [],
+    verifierPassed: false,
+  });
+} catch {
+  unverifiedRejected = true;
+}
+check("unverified prior is refused", unverifiedRejected);
 
 const vs = runVirtualSiliconEngine({
   workload: {

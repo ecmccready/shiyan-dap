@@ -1,0 +1,55 @@
+{
+  "clock": "process.hrtime.bigint",
+  "interleaved": true,
+  "synthetic": {
+    "win": "WIN",
+    "loss": "LOSS",
+    "nearMissBelowBar": "NO_WIN",
+    "wrong": "REJECT_WRONG_ANSWER"
+  },
+  "matrix": {
+    "identicalMedianMs": [
+      332.9500755001791,
+      326.2883770004846
+    ],
+    "identicalGapPct": -2.0416597615074017,
+    "identicalVerdict": "NO_WIN",
+    "obviousMedianMs": [
+      117.46376299997792,
+      365.6353584998287
+    ],
+    "obviousGapPct": 67.87406899542705,
+    "obviousWin": "WIN",
+    "obviousLoss": "LOSS",
+    "closeMedianMs": [
+      588.4059934997931,
+      610.4542319998145
+    ],
+    "closeGapPct": 3.6117758456342552,
+    "closeVerdict": "WIN"
+  },
+  "llm": {
+    "identicalMedianMs": [
+      699.2673919997178,
+      707.8843609998003
+    ],
+    "identicalGapPct": 1.2172848384320918,
+    "identicalVerdict": "NO_WIN",
+    "obviousMedianMs": [
+      691.51451849984,
+      1136.6037469995208
+    ],
+    "obviousGapPct": 39.159577792582134,
+    "obviousWin": "WIN",
+    "obviousLoss": "LOSS",
+    "closeMedianMs": [
+      689.1266339998692,
+      695.5641685002483
+    ],
+    "closeGapPct": 0.9255126689834393,
+    "closeVerdict": "NO_WIN",
+    "answerPassed": true
+  },
+  "oraclePassed": true,
+  "wrongAnswerRejected": true
+}
