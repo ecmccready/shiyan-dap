@@ -404,6 +404,8 @@ jobs:
 
       - name: Verify M691 v2 benchmark arithmetic and controls
         run: npx tsx scripts/check-m691-v2-benchmark.ts
+      - name: M693 selector protocol & receipt check
+        run: npx tsx scripts/check-m693-benchmark.ts
 
       - name: Production build
         run: npm run build
