@@ -1,58 +1,91 @@
-# Shiyan
+# Aethel Node, powered by Shiyan
 
 **Bring a workload. We test it. You see the proof. You keep whichever version is better.**
 
-Shiyan is a compute economic platform with a recursive optimization engine and a virtual design capability.
+**Aethel Node, powered by Shiyan** orchestrates compute optimization for businesses that want lower computing costs from the jobs they already run, on the hardware they already own. It brings your current setup, our optimization methods, and the free tools you choose into one process: test your workload, verify the answers, account for the full cost, and give your team a record they can inspect before deciding what to change.
 
-Shiyan is software that looks for wasted computing cost in the jobs you already run, on the hardware you already own. It tries a few alternative setups, checks that the answers stay correct, and shows you a record of what it measured, including what the search itself cost. If nothing beats the setup you use today, you keep yours.
+[Start a pilot](https://shiyan-dap.vercel.app/launch) · [Open the Workbench](https://shiyan-dap.vercel.app/workbench) · [See the evidence](https://shiyan-dap.vercel.app/workbench#proven-results)
 
-"Recursive optimization" means it tests in repeated rounds and carries the better setups forward. "Virtual design" means exploring new computer chip designs in simulation. That part is research and has not improved a measured result yet. See [what we offer](#what-we-offer) for what you can buy today and what is still a goal.
+## More than a free tuner: one platform for the whole decision
 
-## How it works
+A free tuner searches for settings. Your business also needs to know whether a change keeps answers correct, whether it saves money after the cost of finding it, and where the winning setup came from. Aethel Node brings those steps together for engineering, finance, and operations teams.
 
-1. **Bring a workload**, with a way to check its answers are correct.
-2. **See its baseline:** what it costs today, before anything changes.
-3. **Try improvements:** a small, limited set of alternative setups.
-4. **Check the proof:** the measurements, with every cost counted.
-5. **Keep whichever version is better,** or keep your original if nothing beat it.
+| Part of the stack | What it gives your business |
+| --- | --- |
+| **Orchestration** | One coordinated flow from your current baseline through candidate testing, correctness checks, confirmation, and your decision. |
+| **Architecture** | Optimization and execution connected to evidence retention. Sealed proof records capture the measurements and costs, disclose the source of the winning setup, and retain unsuccessful results as well as improvements. |
+| **Workbenches** | Workspace A and Workbench B connect workload intake, live testing on the CPU, proof review, and acceptance, so your team can see the basis for every recommendation. |
+| **Progressive research** | New optimization methods are tested against existing tools on workloads held out from development. We publish what held up and what did not, and proven methods can become additional candidates in customer pilots. |
+
+Free tools are welcome inside this flow. If you want them, a pilot can include Optuna, hand-tuned llama.cpp settings, OpenBLAS, LIBXSMM, or your own expert setup as candidates alongside Shiyan's. Free tools are optional and are declared for each proof; if none was tested, the proof says so. If a free tool supplies the winning setup, the Workbench tells you, and you can still adopt that setup.
+
+## How a pilot works
+
+1. **Bring a workload.** Choose a recurring CPU job and provide a way to check that its answers are correct.
+2. **Measure your current setup.** We establish the baseline before anything changes.
+3. **Compare alternatives.** Test the candidates agreed for your pilot, including free tools if you choose them.
+4. **Review the proof.** The Workbench shows your current setup against the proven alternative, a separate free-tool comparison, and the cost of searching and verifying.
+5. **Choose what happens next.** **Keep your setup**, **adopt the change** (available only when a sealed proof shows it is better and no answer check failed), or **schedule rechecks**. Today, scheduling a recheck downloads a monthly or quarterly reminder; rechecks are not yet an automated subscription.
+
+If nothing beats the setup you use today, you keep yours.
+
+## Fair pricing: you pay for your own workload
+
+**Our commitment: each customer pays only for the optimization of its own workload.** You will not be charged for another customer's search or optimization. We do not pool optimization costs across customers, and no customer subsidizes another's work. This is our commercial policy for every customer agreement.
+
+Our proposed pricing for a pilot is:
+
+- **A fixed engagement fee** for the agreed work on your workload. The amount is agreed in writing and covers that work whatever the verdict.
+- **An optional success fee**, only if you opt in and agree the rate in writing. It is a share of verified savings against your current setup, after subtracting the full cost of searching and verifying, including any free-tool checks. The Workbench pricing calculation sets this fee to **$0** unless the savings are verified and those costs have been paid back. If a free tool supplied the winning setup, that is disclosed; a success fee can still apply to the verified savings against your current setup.
+
+These terms become binding only through a written agreement. Nothing is billed automatically.
 
 ## What we have measured so far
 
+### An internal demonstration: 32.7% lower compute cost per job
+
+We ran the Workbench proof flow on an internal stand-in job: a nightly batch extraction using a small AI model with the default settings of llama.cpp. Measured live on CPU, the proven alternative used **32.7% less compute per job**, from 36,064 to 24,265 core-milliseconds (here, elapsed time multiplied by the number of processor cores reserved). Running time fell from **6.0 seconds to 4.0 seconds**, with **0 wrong answers** ([demonstration record](https://github.com/ecmccready/shiyan-dap/pull/707)).
+
+Searching and confirming cost about **1.43 million core-milliseconds** once, which pays back after **122 runs**. Projected over a year of nightly runs, net compute savings are about **21.8%** after that one-time cost. Over the first quarter, the savings would not yet have paid it back, so the calculated success fee for that period is **$0**.
+
+The winning settings were **free, hand-tuned llama.cpp settings**, and the proof discloses this. This was an internal demonstration on a shared virtual machine with a four-record batch. **It is not a customer result.** Real customer savings have not been measured yet; the projections above are compute costs and do not deduct engagement fees. The recorded proof cost also excludes the time spent running the answer checker.
+
+### Comparisons with free tools
+
+In two rounds of tests on previously unseen workloads, measured live on CPU, Shiyan recorded **no win against the best free option**:
+
+- The first round was **inconclusive, with 0 wins out of 7** and no answer failures. The four small math workloads were ties or no-wins and cost more than the best free option once learning, searching, and checking were counted. The three small AI model workloads were inconclusive because the timing noise check failed ([first round](https://github.com/ecmccready/shiyan-dap/pull/704)).
+- The latest round was **a measured no-win, with 0 wins out of 7**. All seven workloads passed the timing noise check, and there were no answer failures ([latest round](https://github.com/ecmccready/shiyan-dap/pull/706)).
+
+Earlier tests told a similar story:
+
 - **Less memory in one small test.** Running one small AI model on one server, Shiyan used about 27% less memory than the default settings, at about the same speed. A free setup tuned by hand reached about 22% less, so most of that saving was already available without Shiyan.
 - **No speed win against strong existing tools yet.** Rerun against well-established math and sorting libraries, none of 12 earlier wins held up.
-- **A recent tuning test was inconclusive, with no win.** 8 of 12 test cases could not be timed reliably because the test machine was busy. On the 4 reliable cases, Shiyan won 0 against the defaults and 0 against the best free alternative, and its chosen setup failed 1 quality check ([pull request #690](https://github.com/ecmccready/shiyan-dap/pull/690)).
-- **The latest test of learning from past runs was inconclusive, with no win.** On one server's processor, Shiyan compared its choices with the best free option across 7 workloads it had not seen before, counting the cost of learning, searching, and checking over 100 jobs. Shiyan won 0 of 7 and had no answer failures. The 4 small math workloads were ties or no-wins, and all 4 cost more than the best free option when those costs were counted. The 3 small AI model workloads were inconclusive because the timing noise check failed ([pull request #704](https://github.com/ecmccready/shiyan-dap/pull/704)).
+- **An earlier tuning test was inconclusive, with no win.** 8 of 12 test cases could not be timed reliably because the test machine was busy. On the 4 reliable cases, Shiyan won 0 against the defaults and 0 against the best free alternative, and its chosen setup failed 1 quality check ([pull request #690](https://github.com/ecmccready/shiyan-dap/pull/690)).
 
-We do not claim that Shiyan beats free tuning tools.
+We do not claim that Shiyan beats free tuning tools. What a business gets from Aethel Node is a verified, fully costed decision on its own workload, whichever setup turns out to be best.
 
-## What is not proven yet
+Learning from past runs has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
 
-Savings for customers are unknown until a customer runs their own workload. Learning from past runs is our hoped-for advantage, but it has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
+## Commercial launch trajectory
 
-## What we offer
+| Stage | What we are offering or building |
+| --- | --- |
+| **Now: Compute Optimization Platform pilots** | The first commercial product, available through a paid pilot or license. Customers bring their own CPU workloads to the Workbench proof flow and receive a verified comparison against their current setup, with free tools included if they want them. |
+| **Next: first customer proof and recurring rechecks** | Complete the first proof on a real customer workload, extend the platform to more workload families, make workload declaration and acceptance easier, and introduce subscriptions for recurring rechecks as workloads change. |
+| **Later: Virtual Silicon Foundry** | Today this is research, in simulation only. It explores chip architectures designed around specific workloads, competing topologies, multiscale computational geometry, and learned metric optimization. It has not improved results so far; one earlier test found that the virtual chip did not reduce real runs ([pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681)). |
+| **Later still: Reusable Design Network** | Planned, and dependent on demand. The intent is to let verified architectures become reusable, adaptable, and potentially licensable designs. |
 
-- **A. Compute Optimization Platform** (First commercial product). Offered now, through a paid pilot or license. A buyer brings a workload, runs it through Workspace A and Workbench B, and receives results whose answers are checked for correctness, plus compute-cost measurements.
-- **B. Virtual Silicon Foundry** (Differentiating technology). Simulation-only research. It has not improved results in our tests so far. [Pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681) found the virtual chip did not reduce real runs. The research covers workload-defined chip architectures, competing topologies, multiscale computational geometry and learned metric optimization.
-- **C. Reusable Design Network** (Long-term recurring opportunity). Planned, and it depends on demand. The intent is that verified architectures become reusable, forkable and potentially licensable assets.
+Physical board work still needs a real board. Longer term, we also aim to make more of the optimization process autonomous.
 
-**Commercial mode.** Hybrid: Paid optimization engagements become recurring SaaS contracts, with virtual silicon and design licensing as additional revenue.
-
-This is the plan we are building toward, not a statement of existing contracts or revenue. It starts with offer A and steps 1 and 2 below. Virtual silicon and design licensing are offers B and C, and follow in steps 3 and 4. SaaS means software paid for by subscription.
-
-## Commercial sequence
-
-1. **First: Compute Optimization.** Sell measurable CPU workload optimization. This is the most straightforward route to the first invoice.
-2. **Second: Workbench pipeline.** Make workload declaration, execution, verification, acceptance and recurring measurement effortless for a buyer. Verification here means answers are checked for correctness.
-3. **Third: Multiscale Virtual Silicon.** Goal: demonstrate that workload-specific virtual architectures improve the optimization objective compared with simpler baselines.
-4. **Fourth: Reusable Design Network.** Goal: introduce commercial design publication, licensing, royalties and reuse once there is demonstrable demand for the assets.
-5. **Fifth: Autonomous optimization.** Goal: make Workspace A increasingly capable of discovering, selecting, executing and retaining superior strategies without manual intervention.
-
-Steps 3 to 5 are goals.
+This is a launch plan, not a statement of existing contracts or revenue. The business starts with paid optimization engagements and aims to grow into recurring subscriptions, with virtual silicon and design licensing as later sources of revenue.
 
 ## Start here
 
+Bring one recurring CPU job and a way to check its answers. We will agree the scope and fixed fee with you, run the proof, and you decide whether to keep the result.
+
+- **Plan a trial:** the [commercial launch page](https://shiyan-dap.vercel.app/launch), or contact the [founder](https://github.com/ecmccready).
 - **Try it:** the [Workbench](https://shiyan-dap.vercel.app/workbench), including [what we've proven](https://shiyan-dap.vercel.app/workbench#proven-results).
-- **Plan a trial:** the [commercial launch page](https://shiyan-dap.vercel.app/launch).
 - **Open questions:** [research tracks](docs/research-tracks.md). **Engineering detail:** [technical reference](docs/technical-reference.md).
 
 The source is available for inspection and non-commercial evaluation. Commercial use needs a paid pilot or license; see [Licensing](#licensing) and [LICENSE](LICENSE).
