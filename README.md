@@ -2,9 +2,52 @@
 
 **Bring a workload. We test it. You see the proof. You keep whichever version is better.**
 
-**Aethel Node, powered by Shiyan** orchestrates compute optimization for businesses that want lower computing costs from the jobs they already run, on the hardware they already own. It brings your current setup, our optimization methods, and the free tools you choose into one process: test your workload, verify the answers, account for the full cost, and give your team a record they can inspect before deciding what to change.
+**Aethel Node, powered by Shiyan** is an orchestration platform for businesses that want verifiable improvements to the systems they already run. Our first commercial product optimizes computing costs for the jobs businesses already run, on the hardware they already own. It brings your current setup, our optimization methods, and the free tools you choose into one process: test your workload, verify the answers, account for the full cost, and give your team a record they can inspect before deciding what to change.
 
-[Start a pilot](https://shiyan-dap.vercel.app/launch) · [Open the Workbench](https://shiyan-dap.vercel.app/workbench) · [See the evidence](https://shiyan-dap.vercel.app/workbench#proven-results)
+The same platform is designed to grow from compute into hardware, physical systems, and governed decision support. We are moving from a bootstrapped build toward preseed, and we welcome angels and other investors who want to examine the working product, the evidence, and the limits of both.
+
+> **Explore at the frontier. Prove at the edge. Commercialize what works. Preserve the evidence.**
+
+[Start a pilot](https://shiyan-dap.vercel.app/launch) · [Open the Workbench](https://shiyan-dap.vercel.app/workbench) · [See the evidence](https://shiyan-dap.vercel.app/workbench#proven-results) · [For investors](#where-we-are-and-what-a-preseed-round-would-fund)
+
+## Operating principles
+
+1. **No artificial wins.** A free tool wins? Record it. Shiyan wins? Prove it independently.
+2. **No artificial boundaries.** Research can extend from software into geometry, hardware and physical systems.
+3. **No ungoverned autonomy.** More intelligence must mean more accountability, not less.
+4. **No research without a path to value.** Every frontier initiative needs a measurable hypothesis and a route to a customer, partner or defensible technical asset.
+
+## One system, several Workbenches
+
+Aethel Node coordinates the platform. Shiyan is designed as the shared engine for every Workbench. Compute is the first vertical; the other Workbenches are at earlier stages.
+
+```mermaid
+flowchart TD
+    A["Aethel Node — Workspace A<br/>Global orchestration, intelligence, memory, prediction and governance"]
+    S["Shiyan — shared algorithm and evidence engine<br/>Measure → predict → test → verify → learn → optimize"]
+    A --- S
+    S --- B["Workbench B<br/>Compute / algorithms"]
+    S --- C["Workbench C<br/>Geometry / hardware"]
+    S --- D["Workbench D<br/>Physical AI / robotics"]
+    S --- E["Workbench E<br/>Telemetry / governance / Medicare intelligence"]
+```
+
+| Component | Role | Status today |
+| --- | --- | --- |
+| **Aethel Node — Workspace A** | Global orchestration, intelligence, memory, prediction and governance. | Coordinates the Compute workflow from intake through proof and acceptance. Its planning and governance functions connect to Workbench B. Learning from past runs has not yet paid for itself in our tests. |
+| **Shiyan — shared algorithm and evidence engine** | Measure → predict → test → verify → learn → optimize. | In use for Compute tests measured live on CPU, with sealed records of successful and unsuccessful results. It has not yet beaten the best free tools in our held-out comparisons. |
+| **Workbench B: Compute / algorithms** | The first commercial vertical. | **Live on CPU.** The Workbench proof flow is in the main codebase. An internal stand-in demonstration used 32.7% less compute per job than the default setup; the winning settings came from free, hand-tuned llama.cpp settings. It is not a customer result. Two decision-grade rounds on held-out workloads found 0 wins out of 7 against the best free option. |
+| **Workbench C: Geometry / hardware** | Exploring chip architectures and geometry designed around specific workloads. | **Research and simulation only.** No physical chip or board has been tested. The physical board still needs a real board. |
+| **Workbench D: Physical AI / robotics** | Applying the same optimization and verification to robotics policies and physical systems. | **Early research.** Existing experiments use synthetic data and fixtures. There is no field result, and the engine does not control real robots. |
+| **Workbench E: Telemetry / governance / Medicare intelligence** | Cross-platform traceability, plus a separate healthcare direction. | **Early research.** Telemetry and governance records exist for Compute runs. Medicare intelligence is a demonstration on synthetic data. A unified Workbench E for customers is planned. |
+
+**Telemetry and governance — make every decision traceable: what changed, why, what it cost, whether it worked and whether it was safe.** Compute runs can already produce audit records of decisions and costs. Extending that same traceability, including safety review, across every Workbench is ongoing work.
+
+**Medicare intelligence — a dedicated healthcare workbench for evidence-based operational intelligence and support for clinical decision-making, with clinical validation, privacy and human oversight as hard requirements.** The current demonstration checks synthetic Medicare payment data for patterns that a person then reviews ([Medicare demonstration notes](docs/medicare-case.md)). We make no clinical claims. No clinical validation has been done, and the demonstration uses no protected health information or records of real individuals.
+
+These shouldn't become five disconnected products. They should be applications of the same underlying intelligence and evidence architecture.
+
+**Make workbenches composable. Each new vertical should inherit the same evidence, measurement, governance and economic accounting instead of requiring an entirely separate platform.** Some shared building blocks exist today, including proof records, a Workbench registry, and telemetry contracts. Making every Workbench inherit all of them automatically is a goal, not a finished capability.
 
 ## More than a free tuner: one platform for the whole decision
 
@@ -40,6 +83,13 @@ Our proposed pricing for a pilot is:
 
 These terms become binding only through a written agreement. Nothing is billed automatically.
 
+## How we plan to grow
+
+- **Keep B2B as the commercial foundation. Sell measurable outcomes, not a promise of exponential intelligence.** The first commercial offer is a pilot or license for Compute optimization, judged on the customer's own workload.
+- **Make agent-led acquisition a distribution channel: agents should be able to discover the platform, submit workloads, inspect evidence, compare results and initiate a qualified pilot.** Today the codebase has authenticated APIs for submitting and running workloads and reading proof records, a Model Context Protocol interface for part of Workbench B, and prototype intake checks for agent-submitted workloads. These are separate pieces. Agents cannot yet complete the whole journey from discovering the platform to starting a qualified pilot without a person; that end-to-end channel is planned, with a person responsible for accepting each pilot.
+- **Make the algorithm the competitive frontier. The next major milestone is a repeatable proprietary win against free tools across independent workloads.** Shiyan has not reached this milestone. Any such win must be shown on workloads held out from development, with the full cost counted.
+- **Treat exponential growth as a hypothesis to engineer toward, not a forecast to market prematurely.** We will grow into additional Workbenches only as each one proves useful and there is demand for it.
+
 ## What we have measured so far
 
 ### An internal demonstration: 32.7% lower compute cost per job
@@ -73,12 +123,25 @@ Learning from past runs has not yet paid for itself in our tests. We have not me
 | --- | --- |
 | **Now: Compute Optimization Platform pilots** | The first commercial product, available through a paid pilot or license. Customers bring their own CPU workloads to the Workbench proof flow and receive a verified comparison against their current setup, with free tools included if they want them. |
 | **Next: first customer proof and recurring rechecks** | Complete the first proof on a real customer workload, extend the platform to more workload families, make workload declaration and acceptance easier, and introduce subscriptions for recurring rechecks as workloads change. |
+| **Next: algorithm and agent distribution** | Continue developing Shiyan toward a repeatable proprietary win against free tools, and connect the existing agent interfaces into a governed path from workload submission to a qualified pilot. |
 | **Later: Virtual Silicon Foundry** | Today this is research, in simulation only. It explores chip architectures designed around specific workloads, competing topologies, multiscale computational geometry, and learned metric optimization. It has not improved results so far; one earlier test found that the virtual chip did not reduce real runs ([pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681)). |
+| **Later: additional Workbenches** | Bring Physical AI and robotics beyond synthetic experiments, and extend telemetry and governance into a unified Workbench. Develop Medicare intelligence only with clinical validation, privacy protection, and human oversight in place before any clinical use. |
 | **Later still: Reusable Design Network** | Planned, and dependent on demand. The intent is to let verified architectures become reusable, adaptable, and potentially licensable designs. |
 
 Physical board work still needs a real board. Longer term, we also aim to make more of the optimization process autonomous.
 
 This is a launch plan, not a statement of existing contracts or revenue. The business starts with paid optimization engagements and aims to grow into recurring subscriptions, with virtual silicon and design licensing as later sources of revenue.
+
+## Where we are and what a preseed round would fund
+
+We are at the bootstrap-to-preseed stage. The Compute product can run and preserve a complete proof, demonstrated internally on live CPU. The results published here establish neither customer revenue nor customer savings. Shiyan has not yet demonstrated a win against the best free tools on held-out workloads, and the hardware work has not reached a physical board.
+
+We invite prospective investors to inspect the codebase and the sealed results, including the unsuccessful ones. A proposed preseed round would fund four priorities, each with a milestone that can be checked:
+
+1. **First real customer proof.** Run the Compute proof flow on a real customer's recurring workload, with verified correctness and full cost accounting.
+2. **A repeatable proprietary win.** Show Shiyan beating free tools across independent workloads, repeatedly, under a test plan frozen before the held-out data is drawn.
+3. **A real board.** Test the hardware and geometry research on physical hardware, including power and timing. Until then, the physical board still needs a real board.
+4. **Distribution and shared Workbenches.** Build the governed agent-led path to qualified pilots, and make the shared evidence, measurement, governance, and cost accounting reusable by further Workbenches.
 
 ## Start here
 
