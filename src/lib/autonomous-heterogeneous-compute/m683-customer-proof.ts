@@ -53,9 +53,17 @@ export const M683_M675_SAMPLE_NOTE =
 // Config
 // ---------------------------------------------------------------------------
 
+/** M692: optional, declared by whoever writes the config. Never inferred. */
+export type M683CandidateSource = "free_tool" | "shiyan" | "customer";
+export const M683_CANDIDATE_SOURCES: ReadonlyArray<M683CandidateSource> = ["free_tool", "shiyan", "customer"];
+
 export interface M683CommandInput {
   readonly id?: string;
   readonly label?: string;
+  /** M692: where this candidate came from. Optional. */
+  readonly source?: M683CandidateSource;
+  /** M692: optional name of the free tool, for example "Optuna". */
+  readonly sourceTool?: string;
   /** Argument array: argv[0] is the executable. Never a shell string. */
   readonly argv: ReadonlyArray<string>;
   readonly cwd?: string;
@@ -94,6 +102,8 @@ export interface M683ConfigInput {
 export interface M683NormalizedCommand {
   readonly id: string;
   readonly label: string;
+  readonly source?: M683CandidateSource;
+  readonly sourceTool?: string;
   readonly argv: ReadonlyArray<string>;
   readonly cwd: string;
   readonly env?: Readonly<Record<string, string>>;
@@ -145,13 +155,29 @@ function normalizeCommand(
       }
     }
   }
-  return {
+  const out: { id: string; label: string; argv: string[]; cwd: string; env?: Record<string, string>; source?: M683CandidateSource; sourceTool?: string } = {
     id: typeof c.id === "string" && c.id.trim() ? c.id.trim() : fallbackId,
     label: typeof c.label === "string" && c.label.trim() ? c.label.trim() : fallbackId,
     argv,
     cwd,
     env,
   };
+  // M692: optional source label. It is never inferred.
+  if (c.source !== undefined) {
+    if (typeof c.source === "string" && (M683_CANDIDATE_SOURCES as ReadonlyArray<string>).includes(c.source)) {
+      out.source = c.source as M683CandidateSource;
+    } else {
+      problems.push(fallbackId + ': "source" must be "free_tool", "shiyan", or "customer" when given.');
+    }
+  }
+  if (c.sourceTool !== undefined) {
+    if (typeof c.sourceTool === "string" && c.sourceTool.trim() && c.sourceTool.trim().length <= 80) {
+      out.sourceTool = c.sourceTool.trim();
+    } else {
+      problems.push(fallbackId + ': "sourceTool" must be a short non-empty name when given.');
+    }
+  }
+  return out;
 }
 
 export function parseM683Config(
@@ -311,6 +337,9 @@ export interface M683CommandRecord {
   readonly argv?: ReadonlyArray<string>;
   readonly cwd?: string;
   readonly envNames: ReadonlyArray<string>;
+  /** M692: present only when the config declared it. */
+  readonly source?: M683CandidateSource;
+  readonly sourceTool?: string;
 }
 
 function redactPathArg(arg: string): string {
@@ -331,7 +360,10 @@ function commandRecord(cmd: M683NormalizedCommand, cfg: M683NormalizedConfig): M
     extra.argv = cfg.includeLocalPaths ? [...cmd.argv] : cmd.argv.map(redactPathArg);
   }
   if (cfg.includeLocalPaths) extra.cwd = cmd.cwd;
-  return { ...base, ...extra };
+  const labels: { source?: M683CandidateSource; sourceTool?: string } = {};
+  if (cmd.source !== undefined) labels.source = cmd.source;
+  if (cmd.sourceTool !== undefined) labels.sourceTool = cmd.sourceTool;
+  return { ...base, ...extra, ...labels };
 }
 
 // ---------------------------------------------------------------------------
@@ -341,7 +373,7 @@ function commandRecord(cmd: M683NormalizedCommand, cfg: M683NormalizedConfig): M
 export type M683Verdict = "BETTER" | "NO_CLEAR_DIFFERENCE" | "WORSE" | "INCONCLUSIVE";
 
 export interface M683AttemptRecord {
-  readonly phase: "answer_precheck" | "search" | "confirmation";
+  readonly phase: "answer_precheck" | "search" | "confirmation" | "free_tool_confirmation" | "free_tool_head_to_head";
   readonly candidateId: string | null;
   readonly pairIndex: number;
   readonly attemptIndex: number;
@@ -492,6 +524,54 @@ export interface M683Proof {
   readonly sealNote: string;
   readonly honestyFooter: string;
   readonly proofSha256: string;
+  /** M692: present only when at least one candidate declared a source. */
+  readonly freeToolComparison?: M692FreeToolComparison;
+}
+
+/** M692: one confirmed comparison, judged by M675 on fresh runs. */
+export interface M692ComparisonRecord {
+  readonly m675Verdict: string;
+  readonly m675VerdictReasons: ReadonlyArray<string>;
+  readonly cleanPairs: number;
+  readonly excludedAttempts: number;
+  readonly rerunAttempts: number;
+  readonly ciLowPct: number;
+  readonly ciHighPct: number;
+  readonly speed: M683Channel;
+  readonly cpuTime: M683Channel;
+  readonly peakMemoryKb: M683Channel;
+  readonly sideAAnswerFailures: number;
+  readonly sideBAnswerFailures: number;
+}
+
+export interface M692FreeToolComparison {
+  readonly version: "m692-free-tool-comparison.v1";
+  readonly declaredSources: ReadonlyArray<{
+    readonly candidateId: string;
+    readonly source: M683CandidateSource | null;
+    readonly sourceTool: string | null;
+  }>;
+  readonly freeToolCandidateIds: ReadonlyArray<string>;
+  readonly bestFreeToolCandidateId: string | null;
+  readonly bestFreeToolLabel: string | null;
+  readonly bestFreeToolName: string | null;
+  readonly selectionRule: string;
+  /** True when the best free-tool candidate is the candidate the proof judged. */
+  readonly bestFreeToolIsProvenAlternative: boolean;
+  readonly provenAlternativeCandidateId: string | null;
+  readonly provenAlternativeSource: M683CandidateSource | null;
+  /** Fresh confirmation of the best free-tool candidate against the current setup. Null when not run. */
+  readonly freeToolVsCurrent: (M692ComparisonRecord & { readonly candidateId: string; readonly verdict: M683Verdict }) | null;
+  /** Fresh head-to-head: side A is the best free-tool candidate, side B is the proven alternative. */
+  readonly provenAlternativeVsFreeTool: (M692ComparisonRecord & { readonly verdict: M683Verdict }) | null;
+  readonly status:
+    | "NO_FREE_TOOL_LABELLED"
+    | "NOT_RUN"
+    | "FREE_TOOL_CONFIRMED"
+    | "FREE_TOOL_SUPPLIED_PROVEN_ALTERNATIVE";
+  readonly notRunReason: string | null;
+  readonly costCoreMs: number;
+  readonly note: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -587,7 +667,7 @@ export interface M683RunOptions {
   readonly log?: (line: string) => void;
 }
 
-export async function runM683CustomerProof(
+async function runM683CustomerProofCore(
   cfg: M683NormalizedConfig,
   configSha256: string,
   options: M683RunOptions = {}
@@ -1032,4 +1112,276 @@ export async function runM683CustomerProof(
     verdictReasons: reasons,
     notProven: notProvenBase,
   });
+}
+
+// ---------------------------------------------------------------------------
+// M692: free-tool comparison
+// ---------------------------------------------------------------------------
+
+const M692_FREE_TOOL_SELECTION_RULE =
+  "Among candidates the config labelled \"free_tool\", the one with the largest median speed gain in the search is chosen as the best free option. The search only chooses it; it is then judged on its own fresh confirmation runs against the current setup. If the proven alternative is a different candidate, the two are also compared head to head on fresh runs.";
+
+const M692_FREE_TOOL_NOTE =
+  "A result against your current setup is not a result against free tools. Only the comparisons recorded here, each on fresh runs, say anything about the best free option tested. Search results alone are not evidence.";
+
+function m692Record(res: PairedComparisonResult): M692ComparisonRecord {
+  return {
+    m675Verdict: res.verdict,
+    m675VerdictReasons: res.verdictReasons,
+    cleanPairs: res.cleanPairs,
+    excludedAttempts: res.excludedAttempts,
+    rerunAttempts: res.rerunAttempts,
+    ciLowPct: res.latencyBootstrap.ciLow,
+    ciHighPct: res.latencyBootstrap.ciHigh,
+    speed: {
+      currentMedian: res.latency.medianA,
+      candidateMedian: res.latency.medianB,
+      medianPairedDiffPct: res.latency.medianPairedDiffPct,
+    },
+    cpuTime: {
+      currentMedian: res.cpuTime.medianA,
+      candidateMedian: res.cpuTime.medianB,
+      medianPairedDiffPct: res.cpuTime.medianPairedDiffPct,
+    },
+    peakMemoryKb: {
+      currentMedian: res.peakMemoryKb.medianA,
+      candidateMedian: res.peakMemoryKb.medianB,
+      medianPairedDiffPct: res.peakMemoryKb.medianPairedDiffPct,
+    },
+    sideAAnswerFailures: res.attempts.filter((a) => !a.trialA.outputCheckPassed).length,
+    sideBAnswerFailures: res.attempts.filter((a) => !a.trialB.outputCheckPassed).length,
+  };
+}
+
+function m692JudgedVerdict(rec: M692ComparisonRecord, overBudget: boolean): M683Verdict {
+  if (rec.sideAAnswerFailures > 0 || rec.sideBAnswerFailures > 0 || overBudget) return "INCONCLUSIVE";
+  const v = rec.m675Verdict;
+  if (v === "BETTER" || v === "WORSE" || v === "NO_CLEAR_DIFFERENCE") return v;
+  return "INCONCLUSIVE";
+}
+
+function m692RecordAttempts(
+  res: PairedComparisonResult,
+  phase: "free_tool_confirmation" | "free_tool_head_to_head",
+  candidateId: string,
+  out: M683AttemptRecord[]
+): void {
+  for (const a of res.attempts) {
+    out.push({
+      phase,
+      candidateId,
+      pairIndex: a.pairIndex,
+      attemptIndex: a.attemptIndex,
+      order: a.order,
+      excluded: a.excluded,
+      exclusionReasons: a.exclusionReasons,
+      current: trialRecord(a.trialA),
+      candidate: trialRecord(a.trialB),
+    });
+  }
+}
+
+/**
+ * Runs the M683 kit unchanged, then, only when the config declared where candidates came from,
+ * adds the sealed free-tool comparison. Configs without source labels produce exactly the
+ * proof the kit produced before M692.
+ */
+export async function runM683CustomerProof(
+  cfg: M683NormalizedConfig,
+  configSha256: string,
+  options: M683RunOptions = {}
+): Promise<M683Proof> {
+  const log = options.log ?? (() => undefined);
+  const t0 = performance.now();
+  const base = await runM683CustomerProofCore(cfg, configSha256, options);
+  const declared = cfg.candidates.some((c) => c.source !== undefined || c.sourceTool !== undefined);
+  if (!declared) return base;
+
+  const declaredSources = cfg.candidates.map((c) => ({
+    candidateId: c.id,
+    source: c.source ?? null,
+    sourceTool: c.sourceTool ?? null,
+  }));
+  const freeIds = cfg.candidates.filter((c) => c.source === "free_tool").map((c) => c.id);
+  const provenId = base.confirmation ? base.confirmation.candidateId : null;
+  const provenSource = provenId ? cfg.candidates.find((c) => c.id === provenId)?.source ?? null : null;
+
+  const searched = base.search.candidates.filter((r) => freeIds.includes(r.candidateId));
+  const clean = searched.filter((r) => r.candidateAnswerFailures === 0 && r.currentAnswerFailures === 0);
+  const pool = clean.length > 0 ? clean : searched;
+  const best = [...pool].sort((a, b) => a.medianPairedWallDiffPct - b.medianPairedWallDiffPct)[0] ?? null;
+  const bestCmd = best ? cfg.candidates.find((c) => c.id === best.candidateId) ?? null : null;
+
+  const common = {
+    version: "m692-free-tool-comparison.v1" as const,
+    declaredSources,
+    freeToolCandidateIds: freeIds,
+    bestFreeToolCandidateId: bestCmd ? bestCmd.id : null,
+    bestFreeToolLabel: bestCmd ? bestCmd.label : null,
+    bestFreeToolName: bestCmd ? bestCmd.sourceTool ?? null : null,
+    selectionRule: M692_FREE_TOOL_SELECTION_RULE,
+    provenAlternativeCandidateId: provenId,
+    provenAlternativeSource: provenSource,
+    note: M692_FREE_TOOL_NOTE,
+  };
+
+  const finish = (
+    extra: Omit<M692FreeToolComparison, keyof typeof common | "costCoreMs">,
+    attempts: ReadonlyArray<M683AttemptRecord>,
+    addedCost: number,
+    addedDisturbed: number
+  ): M683Proof => {
+    const body: Record<string, unknown> = { ...(base as unknown as Record<string, unknown>) };
+    delete body.proofSha256;
+    const total = base.fullCost.totalFullCostCoreMs + addedCost;
+    let breakEven = base.fullCost.breakEvenFutureRuns;
+    if (breakEven !== null && addedCost > 0) {
+      const gain =
+        (base.fullCost.currentMedianCostPerRunCoreMs ?? 0) - (base.fullCost.candidateMedianCostPerRunCoreMs ?? 0);
+      breakEven = gain > 0 ? Math.ceil(total / gain) : null;
+    }
+    const breakEvenNote =
+      breakEven !== base.fullCost.breakEvenFutureRuns && breakEven !== null
+        ? "About " + breakEven + " future runs of the candidate are needed before the time spent searching, confirming, and checking the free option is paid back, counting the full cost."
+        : base.fullCost.breakEvenNote;
+    const out = {
+      ...body,
+      attempts,
+      fullCost: {
+        ...base.fullCost,
+        freeToolComparisonCoreMs: r4(addedCost),
+        disturbedAndRerunCoreMs: r4(base.fullCost.disturbedAndRerunCoreMs + addedDisturbed),
+        totalFullCostCoreMs: r4(total),
+        breakEvenFutureRuns: breakEven,
+        breakEvenNote,
+      },
+      freeToolComparison: { ...common, ...extra, costCoreMs: r4(addedCost) },
+    };
+    return sealM683Proof(out as unknown as Omit<M683Proof, "proofSha256">);
+  };
+
+  if (freeIds.length === 0) {
+    return finish(
+      {
+        bestFreeToolIsProvenAlternative: false,
+        freeToolVsCurrent: null,
+        provenAlternativeVsFreeTool: null,
+        status: "NO_FREE_TOOL_LABELLED",
+        notRunReason: "No candidate was labelled as coming from a free tool.",
+      },
+      base.attempts,
+      0,
+      0
+    );
+  }
+
+  const budgetMs = cfg.timeBudgetMinutes * 60_000;
+  const elapsed = () => performance.now() - t0;
+  let notRun: string | null = null;
+  if (!base.host.supported) notRun = "This machine is not supported, so nothing was measured.";
+  else if (base.answerPrecheck.currentPassed !== true) notRun = "Your current version did not pass the answer check.";
+  else if (!bestCmd) notRun = "The free-tool candidate was not reached in the search.";
+  else if (base.budget.exceeded || elapsed() > budgetMs) notRun = "The time budget ran out before the free option could be confirmed.";
+
+  if (notRun !== null || !bestCmd) {
+    return finish(
+      {
+        bestFreeToolIsProvenAlternative: false,
+        freeToolVsCurrent: null,
+        provenAlternativeVsFreeTool: null,
+        status: "NOT_RUN",
+        notRunReason: notRun ?? "The free option was not confirmed.",
+      },
+      base.attempts,
+      0,
+      0
+    );
+  }
+
+  const plan = planCoreReservation(os.cpus().length);
+  pinCurrentHarnessToCores(plan);
+  const checker = toChecker(cfg);
+  const currentSpec = toSpec(cfg.current, cfg, plan, checker);
+  const attempts: M683AttemptRecord[] = [...base.attempts];
+  let addedCost = 0;
+  let addedDisturbed = 0;
+  const isProven = provenId === bestCmd.id;
+
+  let freeVsCurrent: M692FreeToolComparison["freeToolVsCurrent"] = null;
+  if (isProven && base.confirmation) {
+    const c = base.confirmation;
+    freeVsCurrent = {
+      candidateId: bestCmd.id,
+      verdict:
+        c.candidateAnswerFailures > 0 || c.currentAnswerFailures > 0 || base.budget.exceeded
+          ? "INCONCLUSIVE"
+          : c.m675Verdict === "BETTER" || c.m675Verdict === "WORSE" || c.m675Verdict === "NO_CLEAR_DIFFERENCE"
+            ? c.m675Verdict
+            : "INCONCLUSIVE",
+      m675Verdict: c.m675Verdict,
+      m675VerdictReasons: c.m675VerdictReasons,
+      cleanPairs: c.cleanPairs,
+      excludedAttempts: c.excludedAttempts,
+      rerunAttempts: c.rerunAttempts,
+      ciLowPct: c.ciLowPct,
+      ciHighPct: c.ciHighPct,
+      speed: c.speed,
+      cpuTime: c.cpuTime,
+      peakMemoryKb: c.peakMemoryKb,
+      sideAAnswerFailures: c.currentAnswerFailures,
+      sideBAnswerFailures: c.candidateAnswerFailures,
+    };
+  } else {
+    log("Free-tool confirmation: current vs " + bestCmd.id);
+    const res = await runPairedCommandComparison(currentSpec, toSpec(bestCmd, cfg, plan, checker), {
+      comparisonId: "m692-free-tool-confirmation-" + bestCmd.id,
+      pairs: cfg.confirmationPairs,
+      seed: cfg.seed + 15823,
+      noiseFloorPct: cfg.noiseFloorPct,
+      corePlan: plan,
+      waitForQuiet: true,
+    });
+    m692RecordAttempts(res, "free_tool_confirmation", bestCmd.id, attempts);
+    addedCost += attemptsCost(res);
+    addedDisturbed += res.fullCost.excludedRerunCoreMs;
+    const rec = m692Record(res);
+    freeVsCurrent = { candidateId: bestCmd.id, verdict: m692JudgedVerdict(rec, elapsed() > budgetMs), ...rec };
+  }
+
+  let head: M692FreeToolComparison["provenAlternativeVsFreeTool"] = null;
+  let headNote: string | null = null;
+  if (!isProven && provenId && base.confirmation) {
+    const provenCmd = cfg.candidates.find((c) => c.id === provenId);
+    if (provenCmd && elapsed() > budgetMs) {
+      headNote = "The time budget ran out before the head-to-head runs.";
+    } else if (provenCmd) {
+      log("Head to head: free option " + bestCmd.id + " vs proven alternative " + provenCmd.id);
+      const res = await runPairedCommandComparison(toSpec(bestCmd, cfg, plan, checker), toSpec(provenCmd, cfg, plan, checker), {
+        comparisonId: "m692-head-to-head-" + provenCmd.id + "-vs-" + bestCmd.id,
+        pairs: cfg.confirmationPairs,
+        seed: cfg.seed + 32491,
+        noiseFloorPct: cfg.noiseFloorPct,
+        corePlan: plan,
+        waitForQuiet: true,
+      });
+      m692RecordAttempts(res, "free_tool_head_to_head", provenCmd.id, attempts);
+      addedCost += attemptsCost(res);
+      addedDisturbed += res.fullCost.excludedRerunCoreMs;
+      const rec = m692Record(res);
+      head = { verdict: m692JudgedVerdict(rec, elapsed() > budgetMs), ...rec };
+    }
+  }
+
+  return finish(
+    {
+      bestFreeToolIsProvenAlternative: isProven,
+      freeToolVsCurrent: freeVsCurrent,
+      provenAlternativeVsFreeTool: head,
+      status: isProven ? "FREE_TOOL_SUPPLIED_PROVEN_ALTERNATIVE" : "FREE_TOOL_CONFIRMED",
+      notRunReason: headNote,
+    },
+    attempts,
+    addedCost,
+    addedDisturbed
+  );
 }

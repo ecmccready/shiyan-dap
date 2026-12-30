@@ -78,7 +78,53 @@ The SHA-256 seal detects later edits to the file. It does not prove who ran it.
 
 ## 5. View it in the Workbench
 
-Open `/workbench/proof` and choose the proof file under "Open your proof file" at the top of the page. The file is read in your browser only. You see the verdict first, then the before/after table, the answer check, the full cost, and what is not proven. If there is no improvement, there is no purchase prompt. If the candidate is better and the seal matches, the next step links to Acceptance.
+Open `/workbench/proof` and choose the proof file under "Open your proof file" at the top of the page. The file is read in your browser only.
+
+The page is written for the person deciding, and reads in this order:
+
+1. **Your setup today vs. the proven alternative.** The verdict and whether the answers were correct, then the before-and-after comparison from the fresh confirmation runs.
+2. **Vs the best free option tested.** Shown beside it. See "Comparing with a free tool" below.
+3. **Full cost and payback.** Every attempt is counted, including the extra runs used to check a free option.
+4. **Your choice.** Keep my setup, Adopt the change, or Schedule rechecks.
+
+- **Keep my setup** is always a valid choice, and it is the recommendation whenever the verdict is not BETTER.
+- **Adopt the change** is offered only when the verdict is BETTER, the seal matches, and no answer check failed. It links to the Acceptance step. Otherwise it is not offered, and the page says why.
+- **Schedule rechecks** lets you choose monthly or quarterly and download a calendar reminder (`.ics`). It also shows the command to rerun the proof. It is a reminder only: nothing runs automatically, and nothing is saved or sent.
+
+If the seal does not match, or the file is not a readable proof, the page shows a warning and hides the verdict, all numbers, the choices, and pricing. If there is no improvement, there is no purchase prompt.
+
+## Comparing with a free tool
+
+A candidate can say where it came from. This is optional:
+
+```json
+{ "id": "optuna-best", "label": "Settings found by Optuna", "argv": ["python3", "my_program.py", "--settings", "optuna.json"], "source": "free_tool", "sourceTool": "Optuna" }
+```
+
+`source` can be `"free_tool"`, `"shiyan"`, or `"customer"`. `sourceTool` is an optional name. The kit never guesses a source.
+
+When at least one candidate declares a source, the kit adds a sealed free-tool comparison:
+
+- The best candidate labelled `free_tool` (largest median speed gain in the search, preferring candidates with no answer failures) gets its own fresh confirmation runs against your current setup. A search result alone is not treated as evidence.
+- If the proven alternative is a different candidate, the two are compared head to head on fresh runs.
+- The cost of these extra runs is added to the full cost, and the payback estimate includes it.
+- If the time budget runs out first, the free option is recorded as not confirmed, and the page says the proof says nothing about free tools.
+
+Beating your setup today is not the same as beating free tools. If the free tool supplied the proven alternative, the page says so plainly. If the head-to-head results overlap or are noisy, the page says there is no clear difference. If no free option was tested, the page says exactly "No free option was tested."
+
+Proof files sealed before this comparison existed, including the four demonstration proofs below, carry no source labels. They still verify, and they display with the same meaning. Their source is never inferred. They read "No free option was tested." and add that the file does not record where its candidates came from.
+
+## Proposed pricing rule
+
+The Convert step states a proposed pricing rule in plain words. It is a proposal, not a contract and not existing revenue.
+
+- A fixed engagement fee covers the agreed work, whatever the verdict. The amount is agreed in writing.
+- An optional success fee applies only to verified savings versus your current setup, after the full cost of searching and verifying.
+- The success fee is zero when the result is not verified, the seal does not match, an answer check failed, the verdict is not BETTER, answer checking is weak (`exit_zero`), you supplied no cost basis, you did not opt in, or the cost has not yet been paid back.
+- If a free tool supplied the winning setup, that is disclosed to you. It does not by itself remove the success fee on verified savings versus your current setup.
+- Nothing is billed automatically. Any fee needs a human agreement.
+
+This customer rule is separate from the optimization benchmark's scoring against the best free option.
 
 ## Privacy
 

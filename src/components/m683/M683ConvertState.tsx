@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { M692_PRICING_PLAIN_RULE } from "@/lib/autonomous-heterogeneous-compute/m692-customer-pricing";
 
 /**
  * Convert step framing. The original Convert page is a fixed Robotics illustration,
@@ -29,6 +30,19 @@ export function M683ConvertState({ children }: { children: ReactNode }) {
               Go to acceptance
             </Link>
           </div>
+        </section>
+
+        <section id="convert-pricing-rule" className="mb-8 rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+          <h2 className="mb-3 text-xl font-semibold">Proposed pricing rule</h2>
+          <ul className="list-disc space-y-2 pl-5 text-zinc-300">
+            {M692_PRICING_PLAIN_RULE.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-zinc-400">
+            This is a proposed rule, not a contract and not existing revenue. Customer savings stay unmeasured until a customer run.
+            When a proof shows no improvement, there is no success fee and no change to adopt.
+          </p>
         </section>
 
         <details id="convert-robotics-example" className="mb-6 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
