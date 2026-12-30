@@ -22,6 +22,10 @@ export interface CommercialResult {
   readonly autoBillingAllowed: false;
 }
 
+/**
+ * Frontier scoring only: scores the optimization test against the best free option.
+ * This is not customer pricing. The proposed customer pricing rule is in m692-customer-pricing.ts.
+ */
 export function computePayableValue(input: CommercialInput): CommercialResult {
   const flags = {
     billingWritesEnabled: PLANE_BOUNDARY.billingWritesEnabled,
