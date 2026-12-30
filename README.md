@@ -21,6 +21,7 @@ Shiyan is software that looks for wasted computing cost in the jobs you already 
 - **Less memory in one small test.** Running one small AI model on one server, Shiyan used about 27% less memory than the default settings, at about the same speed. A free setup tuned by hand reached about 22% less, so most of that saving was already available without Shiyan.
 - **No speed win against strong existing tools yet.** Rerun against well-established math and sorting libraries, none of 12 earlier wins held up.
 - **A recent tuning test was inconclusive, with no win.** 8 of 12 test cases could not be timed reliably because the test machine was busy. On the 4 reliable cases, Shiyan won 0 against the defaults and 0 against the best free alternative, and its chosen setup failed 1 quality check ([pull request #690](https://github.com/ecmccready/shiyan-dap/pull/690)).
+- **The latest test of learning from past runs was inconclusive, with no win.** On one server's processor, Shiyan compared its choices with the best free option across 7 workloads it had not seen before, counting the cost of learning, searching, and checking over 100 jobs. Shiyan won 0 of 7 and had no answer failures. The 4 small math workloads were ties or no-wins, and all 4 cost more than the best free option when those costs were counted. The 3 small AI model workloads were inconclusive because the timing noise check failed ([pull request #704](https://github.com/ecmccready/shiyan-dap/pull/704)).
 
 We do not claim that Shiyan beats free tuning tools.
 

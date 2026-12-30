@@ -3,6 +3,7 @@ import path from "node:path";
 // Bundled at build time so deployed servers render the committed receipt without reading repository files.
 import committedM488Receipt from "../m488-best-baseline-rerun/receipts/m488-best-baseline-rerun-receipt.json";
 import committedM670Receipt from "./receipts/m670-fair-tuning-receipt.json";
+import committedM691V2Receipt from "../optimization-intelligence-plane/receipts/m691-v2-heldout-receipt.json";
 import v03Fixture from "../../../fixtures/capability/adaptive-compute-v03.json";
 import { buildMeasuredAdvantageView } from "@/lib/autonomous-heterogeneous-compute/m658-measured-advantage-payload";
 import { buildLlmInferenceAdvantageView } from "@/lib/autonomous-heterogeneous-compute/m663-llm-inference-payload";
@@ -131,6 +132,41 @@ function loadM670Receipt(rootDir: string): M670ReceiptShape {
   return JSON.parse(readFileSync(fullPath, "utf8")) as M670ReceiptShape;
 }
 
+interface M691V2ReceiptShape {
+  readonly receiptSha256: string;
+  readonly runnerReceiptSha256: string;
+  readonly codeCommit: string;
+  readonly decisionGrade: boolean;
+  readonly heldOutSeed: number;
+  readonly pilotSeedExcluded: number;
+  readonly host: { readonly cpuModel: string; readonly cpuCount: number };
+  readonly primary: { readonly shiyanArm: string; readonly jobCount: number };
+  readonly experienceBuildCostCoreMs: number;
+  readonly customerSavingsStatus: string;
+  readonly shiyanAnswerFailures: number;
+  readonly inconclusiveCases: number;
+  readonly winRate: number;
+  readonly overallLabel: string;
+  readonly governingAnswers: { readonly betterThanBestFree: boolean };
+  readonly workloads: readonly {
+    readonly family: string;
+    readonly label: string;
+    readonly aaOk: boolean;
+    readonly primary: { readonly shiyanTotal: number; readonly bestFreeTotal: number };
+  }[];
+}
+
+function loadM691V2Receipt(rootDir: string): M691V2ReceiptShape {
+  if (path.resolve(rootDir) === path.resolve(process.cwd())) {
+    return JSON.parse(JSON.stringify(committedM691V2Receipt)) as M691V2ReceiptShape;
+  }
+  const fullPath = path.join(
+    rootDir,
+    "src/lib/optimization-intelligence-plane/receipts/m691-v2-heldout-receipt.json"
+  );
+  return JSON.parse(readFileSync(fullPath, "utf8")) as M691V2ReceiptShape;
+}
+
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
@@ -185,6 +221,17 @@ export function buildResultsProtocolSnapshot(
 
   const m488TotalWorkloads = m488Rerun.nonWinsRetained.length;
   const m488LearningCostMs = m488Rerun.learningCostCpuMs;
+
+  const m691 = loadM691V2Receipt(rootDir);
+  const m691Matrix = m691.workloads.filter((w) => w.family === "small_matrix_kernel");
+  const m691Llm = m691.workloads.filter((w) => w.family === "cpu_llm_inference");
+  const m691Wins = m691.workloads.filter((w) => w.label === "MEASURED_WIN").length;
+  const m691Ties = m691.workloads.filter((w) => w.label === "TIE").length;
+  const m691NoWins = m691.workloads.filter((w) => w.label === "MEASURED_NO_WIN").length;
+  const m691LlmNoiseFailures = m691Llm.filter((w) => !w.aaOk).length;
+  const m691MatrixHigherCost = m691Matrix.filter(
+    (w) => w.primary.shiyanTotal > w.primary.bestFreeTotal
+  ).length;
 
   const v03Percent = round2(v03Fixture.suite.improvement_percent_6);
   const v03BitExact = v03Fixture.cells.filter((cell) => cell.selected_bit_exact).length;
@@ -633,6 +680,47 @@ export function buildResultsProtocolSnapshot(
         part2OverallRetestVerdict: "NOT_VALIDATED_DROP_TO_PLAIN_ROOFLINE",
         m677DefaultModel: "PLAIN_ROOFLINE",
         receiptSha256: "5e2d2f74ba443f16db44e92ad5d8f299ef7cb5cea7c4c68325c1b818a34233e6",
+      },
+    },
+    {
+      id: "m691-v2-heldout",
+      milestone: "M691 v2",
+      title: "Held-out CPU test of optimization with prior experience against free tools",
+      evidenceClass: "measured_no_win",
+      plainLanguageSummary:
+        `Overall the result is inconclusive: Shiyan using prior experience recorded ${m691Wins} of ${m691.workloads.length} wins against the best free option over ${m691.primary.jobCount} jobs. Of ${m691Matrix.length} small matrix workloads, ${m691Ties} were recorded as ties and ${m691NoWins} as no win; ${m691MatrixHigherCost} of the ${m691Matrix.length} cost more than the best free option once search and learning were counted. ${m691LlmNoiseFailures} of ${m691Llm.length} small AI model workloads were inconclusive because the noise check failed. Shiyan answer failures: ${m691.shiyanAnswerFailures}. Details are in docs/M686_OPTIMIZATION_INTELLIGENCE_PLANE.md.`,
+      comparedWith:
+        "Best free option per workload, including default settings, expert setup, Optuna, LIBXSMM or OpenBLAS, random search, and a portfolio of free tools",
+      baselineStrength: "strong",
+      host: `${m691.host.cpuModel} (${m691.host.cpuCount} CPUs, Linux, CPU_LIVE)`,
+      sampleBasis: `${m691.workloads.length} held-out workloads (${m691Matrix.length} small matrix, ${m691Llm.length} CPU LLM inference), primary comparison at ${m691.primary.jobCount} jobs; seed ${m691.heldOutSeed} drawn after the protocol freeze; single host`,
+      fullCostIncluded: true,
+      fullCostNote:
+        `Total cost = one-time cost + jobs x per-job cost, in core-milliseconds. Shiyan's cost includes building prior experience (${Math.round(m691.experienceBuildCostCoreMs).toLocaleString("en-US")} core-ms), searching, and verification. A recorded tie means Shiyan selected a free setup; it does not mean the total costs were equal.`,
+      receiptOrSourcePath:
+        "src/lib/optimization-intelligence-plane/receipts/m691-v2-heldout-receipt.json",
+      customerConclusion:
+        `This test does not show that Shiyan beats free tools. Customer savings remain ${m691.customerSavingsStatus}; test your own workload before changing your setup.`,
+      auditReason:
+        `Sealed decisive receipt m691-v2-heldout-receipt.json (decisionGrade = ${m691.decisionGrade}) records overallLabel = ${m691.overallLabel}, winRate = ${m691.winRate}, betterThanBestFree = ${m691.governingAnswers.betterThanBestFree}, and ${m691.shiyanAnswerFailures} Shiyan answer failures, using frozen code ${m691.codeCommit}. The earlier pilot seed ${m691.pilotSeedExcluded} is not decision-grade and is excluded. This is one machine; a separate verifier process is not an outside party. CPU_LIVE only; Virtual Silicon remains SIMULATION_ONLY, and the physical board remains \"needs real board\".`,
+      keyMetrics: {
+        substrate: "CPU_LIVE",
+        status: m691.overallLabel,
+        decisionGrade: m691.decisionGrade,
+        heldOutCases: m691.workloads.length,
+        jobCount: m691.primary.jobCount,
+        wins: m691Wins,
+        winRate: m691.winRate,
+        ties: m691Ties,
+        noWins: m691NoWins,
+        inconclusiveCases: m691.inconclusiveCases,
+        shiyanAnswerFailures: m691.shiyanAnswerFailures,
+        betterThanBestFree: m691.governingAnswers.betterThanBestFree,
+        experienceBuildCostCoreMs: m691.experienceBuildCostCoreMs,
+        heldOutSeed: m691.heldOutSeed,
+        codeCommit: m691.codeCommit,
+        customerSavingsStatus: m691.customerSavingsStatus,
+        receiptSha256: m691.receiptSha256,
       },
     },
     {
