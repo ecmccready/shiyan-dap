@@ -399,5 +399,8 @@ jobs:
       - name: Verify M664 LLM inference convergence
         run: npx tsx scripts/check-m664-llm-inference-convergence.ts
 
+      - name: Verify M686 optimization intelligence plane
+        run: npx tsx scripts/check-m686-intelligence-plane.ts
+
       - name: Production build
         run: npm run build

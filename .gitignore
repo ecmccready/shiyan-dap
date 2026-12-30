@@ -22,6 +22,8 @@ fixtures/scp/v0121-work/
 
 # llama.cpp CPU inference runner cache: source, binaries, and model weights
 hw/llama-cpu-inference-runner/.cache/
+hw/m686-intelligence-plane/.cache/
+.aethel/m689-experience/
 hw/llama-cpu-inference-runner/__pycache__/
 hw/nvidia-gpu-runner/out/
 
