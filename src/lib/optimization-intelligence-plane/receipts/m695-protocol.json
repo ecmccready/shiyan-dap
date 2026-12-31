@@ -1,0 +1,167 @@
+{
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2026-12-31T21:32:35.551Z",
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465
+  ],
+  "protocolSha256": "e90eed0f89b1312546c1c8ab72f80cf06250f7e20278c66449a6fe49b318b3e6",
+  "protocol": {
+    "milestone": "M695",
+    "protocolVersion": 1,
+    "excludedSeeds": [
+      965759568,
+      842164275,
+      179974009,
+      121214465
+    ],
+    "trainingSeeds": [
+      69500101,
+      69500102
+    ],
+    "costUnit": "core_ms",
+    "costModel": "total(N) = oneTimeCost + N * perJobCost, core_ms = wallMs * allocatedCores. Shiyan oneTimeCost = search + probes + compile + early-killed/failed + verification + experience share (per cost rule).",
+    "primary": {
+      "shiyanArm": "M695_REUSE",
+      "jobCount": 100,
+      "primaryFreeArms": [
+        "DEFAULTS",
+        "EXPERT_SETUP",
+        "OPTUNA",
+        "LIBXSMM_OR_OPENBLAS",
+        "RANDOM_SEARCH",
+        "FREE_PORTFOLIO"
+      ],
+      "strictFreeArms": [
+        "DEFAULTS",
+        "EXPERT_SETUP",
+        "OPTUNA",
+        "LIBXSMM_OR_OPENBLAS",
+        "RANDOM_SEARCH",
+        "FREE_PORTFOLIO",
+        "OPTUNA_LEVER_PARITY"
+      ],
+      "ablationArms": [
+        "M695_FLAT",
+        "M695_TRANSFER"
+      ],
+      "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+      "secondaryCostRules": [
+        "FULLY_CHARGED_LIVE",
+        "FULLY_CHARGED_INCLUDING_HISTORICAL"
+      ]
+    },
+    "arms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY",
+      "M695_REUSE",
+      "M695_FLAT",
+      "M695_TRANSFER"
+    ],
+    "freeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "shiyanArms": [
+      "M695_REUSE",
+      "M695_FLAT",
+      "M695_TRANSFER"
+    ],
+    "budgets": {
+      "costUnit": "core_ms",
+      "searchRepeatsPerWorkload": 5,
+      "confirmationPairs": 8,
+      "aaPairs": 8,
+      "aaWarmupRuns": 1,
+      "aaLlmThreadsMax": 2,
+      "maxPairReruns": 2,
+      "maxMeasuredTrialsPerSearchArm": 6,
+      "parityOptunaTrials": 6,
+      "matrixProxySliceFraction": 0.1,
+      "llmProxyMaxTokens": 12,
+      "promoteTopFraction": 0.1,
+      "promoteMin": 1,
+      "residualDriftInvalidatePct": 25,
+      "earlyKillTimeoutMultiplier": 4,
+      "earlyKillMinTimeoutMsMatrix": 250,
+      "earlyKillMinTimeoutMsLlm": 3000,
+      "flatLlmPriorGainPct": 10,
+      "flatLlmPriorDecay": 0.5,
+      "llmCtxAlign": 256,
+      "llmCtxTemplatePadTokens": 64,
+      "llmLeverTrainingPairs": 3
+    },
+    "thresholds": {
+      "minWinPct": 3,
+      "minHeldOutWinRate": 0.7,
+      "maxAnswerCheckFailures": 0,
+      "confirmationRequired": true,
+      "disjointIntervalsRequired": true,
+      "jobCounts": [
+        1,
+        100,
+        10000
+      ]
+    },
+    "stoppingRules": {
+      "stopWhenBudgetExhausted": true,
+      "stopWhenNoApplicableEngineRemains": true,
+      "virtualSiliconMayReceiveZeroBudget": true,
+      "virtualSiliconOutputIsNeverEvidence": true,
+      "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+      "noisyTrialsMarkedInconclusive": true,
+      "doNotDropNoisyCasesSilently": true
+    },
+    "aaFix": {
+      "rootCause": "In M691 v2, measureAa ran defaults_llama with no -t flag inside taskset -c <trialCores>. llama-cli spawned all host threads (4 on the 4-core M691 v2 VM; 8 on an 8-core VM) onto fewer pinned trialCores (2 on 4-core; 6 on 8-core), causing thread oversubscription that spiked Linux PSI CPU pressure (psiCpuSomePct) above M675's 25% exclusion limit (~38% of LLM trials marked disturbed and all 3 LLM A/A checks < 5 clean pairs). Cold OS page-cache load on pair 0 also inflated first-pair variance.",
+      "fix": "Match A/A LLM thread count explicitly to aaThreads = min(2, trialCores.length) pinned to aaThreads dedicated trial cores so A/A never oversubscribes pinned cores, clamp explicit LLM candidate threads to <= trialCores.length, and run 1 untimed OS page-cache warmup before steady-state A/A measurement. Zero M675 exclusion thresholds were loosened.",
+      "m675ThresholdsChanged": false
+    },
+    "design": {
+      "experienceStore": "Built from sealed CPU_LIVE receipts already on main plus one pre-freeze sealed training receipt. An entry is admitted only if its source receipt seal recomputes, it is labelled CPU_LIVE, its answer check passed, and the host fingerprint and library/binary versions match the live host. Every rejection is counted with its reason.",
+      "invalidationTriggers": [
+        "HOST_FINGERPRINT_CHANGED: cpuModel, cpuCount or SIMD ISA differ from the live host",
+        "LIBRARY_VERSION_CHANGED: openblas/libxsmm/llama.cpp build/model file differ, or the structural-kernel source hash differs",
+        "ABSOLUTE_RESIDUAL_DRIFT (multiscale level 1): |measured/predicted - 1| above residualDriftInvalidatePct on the first live full run invalidates the family's absolute calibration and recalibrates it from that measurement; ranking is retained",
+        "RANK_DRIFT (multiscale level 2): if the experience top pick ends more than residualDriftInvalidatePct worse than a later-evaluated candidate, the family's entries are invalidated for the rest of the run (later seeds fall back to FLAT, billed)",
+        "A failed or early-killed experience top pick falls back to FLAT (billed)"
+      ],
+      "pruning": "Hard prunes only where justified: threads <= pinned trial cores (oversubscription root cause of M691 v2), ubatch <= batch, quantized V cache requires flash attention, KV context must cover a byte-level upper bound on prompt+generation tokens, 512-bit kernels require AVX-512, register tiles must fit 32 vector registers (MR*NV+NV+1 <= 32), vector tiles only for n <= 24, fusion levers collapse for non-fused families. Roofline (measured peak FLOP/s and stream bandwidth) and decode-is-bandwidth-bound heuristics are PREFERENCES that order candidates; they never delete a candidate.",
+      "multiFidelity": "Matrix: one proxy process runs every surviving structural variant once on a 10% batch slice with an in-process correctness-drift kill. LLM: 12-token proxy runs. The top 10% (at least 1) are promoted to full benchmarks, plus the expert seed. Full runs carry strict timeouts (4x best known wall, floor 250 ms matrix / 3000 ms LLM) and answer checks; killed or failed runs are billed. Proxy-vs-full Spearman rank correlation is measured from an audit pass that is not billed to any arm and not used for selection.",
+      "domainStructure": "Matrix: AVX-512 register-blocked micro-kernels (MR in 1/2/4), row-major vs packed-B layout, k-inner vs C-row-streaming loop order, bias+ReLU fused in registers vs a separate pass, all compiled once per host into the shared harness (compile billed). LLM: KV context sized to need (structural memory-layout lever) alongside threads and KV type. Search is seeded from the expert heuristic; every arm must still beat EXPERT_SETUP as a free baseline.",
+      "costAwareSearch": "REUSE/TRANSFER evaluate the next-ranked candidate only if predicted per-job saving x N exceeds its predicted evaluation cost. FLAT LLM proxies stop when prior expected gain (10%, halved after each non-improving proxy) x best full-cost estimate x N falls below the next proxy cost.",
+      "ablation": "M695_REUSE (primary, same-family experience), M695_FLAT (no experience: proxies + promotion), M695_TRANSFER (cross-family experience only: matrix batched_gemm <-> fused, LLM other models). All three share levers, pruning and verification so experience and transfer must earn their own cost.",
+      "amortization": "Primary (predeclared): each live experience cost component is split equally over the held-out workloads in THIS run that consumed it (matrix-only / 4, LLM-only / 3, shared / 7). No hypothetical future customers. Secondary: FULLY_CHARGED_LIVE charges the entire live experience cost to every workload; FULLY_CHARGED_INCLUDING_HISTORICAL additionally charges the original measurement cost of every admitted historical entry. Experience is built from Shiyan's own internal receipts; no customer is billed for another customer's optimization.",
+      "verification": "Every Shiyan arm pays its full paired confirmation (8 pairs, both sides) as one-time cost, exactly as in M693.",
+      "parityArm": "OPTUNA_LEVER_PARITY gives Optuna TPE the same pruned lever space with real measured core_ms feedback and an equal trial budget (6). M693 OPTUNA/RANDOM/FREE_PORTFOLIO are unchanged for continuity (M693 OPTUNA suggests without live feedback; disclosed)."
+    },
+    "workloadShape": "Same 7-workload generator as M691/M693 (deriveWorkloads): 4 small-matrix (2 batched_gemm, 2 fused_gemm_bias_relu) + 3 CPU LLM (smol135, smol360, qwen0.5b).",
+    "winRule": "Per workload: M695_REUSE must beat the best free option at N=100 by at least max(3%, A/A noise floor), with disjoint 95% bootstrap intervals on total(100), fresh paired confirmation BETTER on core_ms (or NO_CLEAR_DIFFERENCE when the best free option is a search arm), zero answer failures. Choosing the exact candidate of a zero-search free tool is TIE at best. Overall MEASURED_WIN needs at least 70% of held-out workloads (5 of 7) and zero Shiyan answer failures. Same rule for the strict set and for each ablation arm.",
+    "frontierWinRule": "A frontier win requires overall MEASURED_WIN under the primary cost rule AND under the strict free set (lever parity) with zero inconclusive workloads.",
+    "noTuningAfterHeldOut": true,
+    "llmPromptRule": "Held-out LLM prompts and answers are generated from the post-freeze seed.",
+    "singleHostDisclosure": "Runs on one shared 8-vCPU KVM VM, not an idle bare-metal host. Load average, steal/PSI exclusions and core reservation are recorded; noisy workloads stay INCONCLUSIVE.",
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "ecp5BoardReadiness": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+    "reproduceCommand": "bash hw/m686-intelligence-plane/run-m695.sh",
+    "ciNeverRunsBenchmarks": true
+  }
+}

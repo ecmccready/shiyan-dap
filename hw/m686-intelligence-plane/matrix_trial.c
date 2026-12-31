@@ -104,6 +104,12 @@ static int libxsmm_gemm(const double *A, const double *B, double *C, const doubl
 #endif
 
 extern void shiyan_generated_kernel(const double *A, const double *B, double *C, const double *bias, int batch);
+#ifdef HAVE_SHIYAN_STRUCT
+extern int shiyan_struct_gemm(const char *variant_id, const double *A, const double *B, double *C, const double *bias,
+                              int batch, int m, int n, int k, int fused_family);
+extern int shiyan_struct_probe(const char *csv_variants, const double *A, const double *B, double *C, const double *bias,
+                               int batch, int m, int n, int k, int fused_family, int slice);
+#endif
 
 int main(int argc, char **argv) {
   if (argc < 10) {
@@ -132,7 +138,25 @@ int main(int argc, char **argv) {
   if (!A || !B || !bias || !C) return 3;
   fill_inputs(A, B, bias, batch, m, n, k, seed);
 
+#ifdef HAVE_SHIYAN_STRUCT
+  /* M695 multi-fidelity proxy: backend "probe:<v1,v2,...>"; repeats is the batch slice size. */
+  if (strncmp(backend, "probe:", 6) == 0) {
+    if (!freopen(out_path, "w", stdout)) return 6;
+    int ok = shiyan_struct_probe(backend + 6, A, B, C, bias, batch, m, n, k, fused, repeats);
+    free(A); free(B); free(bias); free(C);
+    return ok ? 0 : 9;
+  }
+#endif
   for (int r = 0; r < repeats; r++) {
+#ifdef HAVE_SHIYAN_STRUCT
+    if (strncmp(backend, "sy_", 3) == 0) {
+      if (!shiyan_struct_gemm(backend, A, B, C, bias, batch, m, n, k, fused)) {
+        fprintf(stderr, "shiyan struct variant unsupported\n");
+        return 8;
+      }
+      continue;
+    }
+#endif
     if (strcmp(backend, "naive") == 0 || strcmp(backend, "expert") == 0) {
       naive_gemm(A, B, C, bias, batch, m, n, k, fused);
     } else if (strcmp(backend, "openblas") == 0) {

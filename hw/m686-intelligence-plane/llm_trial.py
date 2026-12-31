@@ -23,6 +23,7 @@ def main() -> int:
     p.add_argument("--kv", default="")
     p.add_argument("--mmap", default="")
     p.add_argument("--flash-attn", default="")
+    p.add_argument("--ctx", type=int, default=0, help="M695 structural lever: KV context size (0 = model default)")
     p.add_argument("--defaults", action="store_true")
     p.add_argument("--out", default="")
     args = p.parse_args()
@@ -54,6 +55,8 @@ def main() -> int:
             cmd += ["--no-mmap"]
         if args.flash_attn:
             cmd += ["-fa", args.flash_attn]
+        if args.ctx > 0:
+            cmd += ["-c", str(args.ctx)]
 
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=os.environ.copy())
