@@ -1,0 +1,475 @@
+{
+  "milestone": "M695",
+  "kind": "M695_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 69500101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2026-12-31T21:23:00.428Z",
+  "finishedAtUtc": "2026-12-31T21:23:35.680Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "openblas": "Debian libopenblas-dev 0.3.29+ds-3",
+    "libxsmm": "Debian libxsmm-dev 1.17-4",
+    "llamaCliVersion": "version: 1.2.0-dev (build 3561, commit 6c928195)",
+    "llamaPinsSha256": "f04087e5a8e89c60751bbbdd573bba469b1eb9864225f3461612469f0dea7d8a",
+    "modelSha256": {
+      "smol135-q4": "105454432:bf958dbbe105ffd31af77df1b7411cb8d55d8d86c77a996fd0c1b3543ad363d5",
+      "smol360-q4": "270590880:8ff3be86198e7c6b2913d23fd266911ae0c2c011ae221d9ed018102b7a2a611d",
+      "qwen05-q4": "491400032:72ce83fbcbecb61d1ad0f8fc4ddbfc28a2d28ebbc3b6db415f4d832498efb52c"
+    },
+    "structuralKernelSourceSha256": "d88263db50ae325832bac90d1dcf6085ad0749c0169f769d8176f29f3eff72c5",
+    "matrixHarnessSourceSha256": "e62200f22fa8f9c29fa57dbeea52a26ee29b391c192d4a66ae31e4ecff4dbd38",
+    "loadAvgStart": [
+      2.24,
+      1.38,
+      0.86
+    ],
+    "loadAvgEnd": [
+      1.57,
+      1.31,
+      0.85
+    ],
+    "sharedVmDisclosure": "Shared 8-vCPU Linux KVM VM; not an idle bare-metal host."
+  },
+  "hostProfile": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "logicalCpus": 8,
+    "physicalCores": 8,
+    "trialCores": 6,
+    "isa": {
+      "avx512f": true,
+      "avx2": true,
+      "fma": true,
+      "amx": true
+    },
+    "vectorWidthDoubles": 8,
+    "vectorRegisters": 32,
+    "l1dKiB": 48,
+    "l2KiB": 2048,
+    "l3KiB": 327680,
+    "peakFp64GflopsSingleCore": 46.033,
+    "streamTriadGBsSingleCore": 11.822,
+    "machineBalanceFlopPerByte": 3.894,
+    "profileCostCoreMs": 136.085,
+    "note": "Single-core FMA-chain throughput and stream triad bandwidth on a shared VM; used only as Roofline preferences."
+  },
+  "costs": {
+    "hostProfileCoreMs": 136.085,
+    "kernelCompileCoreMs": 1401.049,
+    "matrixTrainingCoreMs": 339.678,
+    "llmLeverTrainingCoreMs": 7024.668
+  },
+  "totalCostCoreMs": 8901.48,
+  "llmCtxLeverRatios": [
+    0.9806444638865467,
+    0.8684914533890272,
+    0.8340900743422195
+  ],
+  "entries": [
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-a:sy_reg_rm_mr2_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_n",
+      "features": {
+        "m": 9,
+        "n": 7,
+        "k": 6,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 14.63440894382978
+      },
+      "fullCoreMs": 14.0872,
+      "measurementCostCoreMs": 14.0872,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-a:sy_reg_rm_mr1_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr1_n",
+      "features": {
+        "m": 9,
+        "n": 7,
+        "k": 6,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 14.63440894382978
+      },
+      "fullCoreMs": 13.2135,
+      "measurementCostCoreMs": 13.2135,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-a:sy_reg_pk_mr4_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_pk_mr4_n",
+      "features": {
+        "m": 9,
+        "n": 7,
+        "k": 6,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 14.63440894382978
+      },
+      "fullCoreMs": 13.127,
+      "measurementCostCoreMs": 13.127,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-a:openblas_dgemm",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "openblas_dgemm",
+      "features": {
+        "m": 9,
+        "n": 7,
+        "k": 6,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 14.63440894382978
+      },
+      "fullCoreMs": 14.064,
+      "measurementCostCoreMs": 14.064,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-b:sy_reg_rm_mr2_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_n",
+      "features": {
+        "m": 17,
+        "n": 20,
+        "k": 19,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 16.08660498386695
+      },
+      "fullCoreMs": 19.6237,
+      "measurementCostCoreMs": 19.6237,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-b:sy_reg_pk_mr2_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_pk_mr2_n",
+      "features": {
+        "m": 17,
+        "n": 20,
+        "k": 19,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 16.08660498386695
+      },
+      "fullCoreMs": 19.6455,
+      "measurementCostCoreMs": 19.6455,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-b:sy_reg_pk_mr1_n",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_pk_mr1_n",
+      "features": {
+        "m": 17,
+        "n": 20,
+        "k": 19,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 16.08660498386695
+      },
+      "fullCoreMs": 18.4653,
+      "measurementCostCoreMs": 18.4653,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-gemm-69500101-b:openblas_dgemm",
+      "source": "M695_TRAINING",
+      "family": "matrix:batched_gemm",
+      "level": "FAMILY",
+      "candidateKey": "openblas_dgemm",
+      "features": {
+        "m": 17,
+        "n": 20,
+        "k": 19,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 16.08660498386695
+      },
+      "fullCoreMs": 19.1515,
+      "measurementCostCoreMs": 19.1515,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-a:sy_reg_rm_mr2_f",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_f",
+      "features": {
+        "m": 9,
+        "n": 8,
+        "k": 8,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 15.055622408906084
+      },
+      "fullCoreMs": 17.4046,
+      "measurementCostCoreMs": 17.4046,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-a:sy_reg_rm_mr1_f",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr1_f",
+      "features": {
+        "m": 9,
+        "n": 8,
+        "k": 8,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 15.055622408906084
+      },
+      "fullCoreMs": 16.6946,
+      "measurementCostCoreMs": 16.6946,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-a:sy_reg_rm_mr2_s",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_s",
+      "features": {
+        "m": 9,
+        "n": 8,
+        "k": 8,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 15.055622408906084
+      },
+      "fullCoreMs": 18.1821,
+      "measurementCostCoreMs": 18.1821,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-a:openblas_dgemm",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "openblas_dgemm",
+      "features": {
+        "m": 9,
+        "n": 8,
+        "k": 8,
+        "batch": 6000,
+        "nv": 1,
+        "logWork": 15.055622408906084
+      },
+      "fullCoreMs": 17.4812,
+      "measurementCostCoreMs": 17.4812,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-b:sy_reg_rm_mr4_s",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr4_s",
+      "features": {
+        "m": 20,
+        "n": 17,
+        "k": 17,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 15.975379348756725
+      },
+      "fullCoreMs": 19.9844,
+      "measurementCostCoreMs": 19.9844,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-b:sy_reg_rm_mr2_f",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_f",
+      "features": {
+        "m": 20,
+        "n": 17,
+        "k": 17,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 15.975379348756725
+      },
+      "fullCoreMs": 19.8956,
+      "measurementCostCoreMs": 19.8956,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-b:sy_reg_rm_mr2_s",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "sy_reg_rm_mr2_s",
+      "features": {
+        "m": 20,
+        "n": 17,
+        "k": 17,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 15.975379348756725
+      },
+      "fullCoreMs": 20.0064,
+      "measurementCostCoreMs": 20.0064,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-fused-69500101-b:openblas_dgemm",
+      "source": "M695_TRAINING",
+      "family": "matrix:fused_gemm_bias_relu",
+      "level": "FAMILY",
+      "candidateKey": "openblas_dgemm",
+      "features": {
+        "m": 20,
+        "n": 17,
+        "k": 17,
+        "batch": 1500,
+        "nv": 3,
+        "logWork": 15.975379348756725
+      },
+      "fullCoreMs": 23.3596,
+      "measurementCostCoreMs": 23.3596,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c0:0",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_c0",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1235.9203,
+      "measurementCostCoreMs": 1235.9203,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c512:0",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_cfit",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1211.9984,
+      "measurementCostCoreMs": 1211.9984,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c512:1",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_cfit",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1070.7665,
+      "measurementCostCoreMs": 1070.7665,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c0:1",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_c0",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1232.9039,
+      "measurementCostCoreMs": 1232.9039,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c0:2",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_c0",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1239.3496,
+      "measurementCostCoreMs": 1239.3496,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:train-llm-smol135-q4-medium_extract-69500101:m695_t1_b256_ub128_q8_0_faon_c512:2",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "FAMILY",
+      "candidateKey": "t1_q8_0_faon_mmap_cfit",
+      "features": {
+        "modelId": "smol135-q4",
+        "trafficPattern": "medium_extract",
+        "promptBytes": 155,
+        "maxTokens": 80
+      },
+      "fullCoreMs": 1033.7292,
+      "measurementCostCoreMs": 1033.7292,
+      "answerPassed": true
+    },
+    {
+      "entryId": "M695_TRAINING:GLOBAL_LEVER:ctx_fit_over_ctx0",
+      "source": "M695_TRAINING",
+      "family": "llm:smol135-q4",
+      "level": "GLOBAL_LEVER",
+      "candidateKey": "ctx_fit_over_ctx0",
+      "features": {
+        "ratio": 0.8684914533890272,
+        "pairs": 3,
+        "ctxFit": 512,
+        "modelId": "smol135-q4"
+      },
+      "fullCoreMs": 0,
+      "measurementCostCoreMs": 0,
+      "answerPassed": true
+    }
+  ],
+  "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "receiptSha256": "76c4ce3fc5d02c2d18fee859c831f702935dc0d6534f6fd91eebb3e8d8d4dabb"
+}

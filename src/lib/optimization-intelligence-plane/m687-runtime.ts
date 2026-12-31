@@ -192,6 +192,10 @@ export function llmCommand(workload: LlmWorkload, candidate: CandidateSpec, outP
     args.push("--kv", String(candidate.payload.kv ?? "f16"));
     args.push("--mmap", candidate.payload.mmap === false ? "0" : "1");
     args.push("--flash-attn", String(candidate.payload.flashAttn ?? "auto"));
+    // M695 structural lever (KV context size); absent for every pre-M695 candidate.
+    if (typeof candidate.payload.ctx === "number" && candidate.payload.ctx > 0) {
+      args.push("--ctx", String(candidate.payload.ctx));
+    }
   }
   return { command: "python3", args };
 }

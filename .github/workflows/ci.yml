@@ -406,6 +406,8 @@ jobs:
         run: npx tsx scripts/check-m691-v2-benchmark.ts
       - name: M693 selector protocol & receipt check
         run: npx tsx scripts/check-m693-benchmark.ts
+      - name: M695 shared verified experience protocol & receipt check
+        run: npx tsx scripts/check-m695-benchmark.ts
 
       - name: Production build
         run: npm run build
