@@ -4,7 +4,7 @@ Toolchain timing estimate only. Every Fmax below is the max frequency nextpnr-ec
 
 ## What runs
 
-- Design: `wrap_uart_versa` (`hw/scp4d/rtl/scp4d_uart_versa.v` plus its four sibling RTL files), the existing Versa board image.
+- Design: `wrap_uart_versa` (`hw/scp4d/rtl/scp4d_uart_versa.v` plus its five accompanying RTL files), the existing Versa board image.
 - Part: LFE5UM-45F, `--um-45k`, package CABGA381, constraints `hw/scp4d/constraints/ecp5-versa-uart.lpf`.
 - Toolchain: OSS CAD Suite 20261118 (Yosys 0.71+50 git sha1 583f380c6, nextpnr-ecp5 0.11.1-103-ge811ba48, Icarus Verilog 14.0). The runner refuses any other version.
 - Search space (2048 configs): synth in {default, -noflatten, -dff, -noflatten -dff}; placer in {heap, sa}; router in {router1, router2}; `--freq` in {25, 50, 100, 150}; 16 nextpnr seeds derived from the evaluation seed.
@@ -34,8 +34,47 @@ OSS_CAD_SUITE=/workspace/tools/oss-cad-suite M696_PYTHON=/tmp/m696-py/bin/python
   npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/run-m696-ecp5-fmax.ts --dry-run --seed=123
 ```
 
+The full evaluation command, run once from the clean freeze commit, was:
+
+```text
+OSS_CAD_SUITE=/workspace/tools/oss-cad-suite M696_PYTHON=/tmp/m695-py/bin/python npx --yes tsx@4 --tsconfig ./tsconfig.json scripts/run-m696-ecp5-fmax.ts
+```
+
 The evaluation run itself refuses to start unless the tree is clean and the freeze is committed, draws its own seed, and refuses to overwrite an existing receipt. Re-running the evaluation would draw a new seed, so it would not reproduce the sealed numbers exactly.
 
 ## Result
 
-RESULT_PLACEHOLDER
+Verdict: **INCONCLUSIVE**. SHIYAN found a higher Fmax than both free arms in repetitions 0 and 1; OPTUNA found the higher Fmax in repetition 2. The frozen rule requires SHIYAN to be higher in all 3 repetitions for a win.
+
+Freeze commit `664666c46d5e84dd7be505c4b74dff463f44fb6f`, 2026-12-31 15:56:34 PT. Evaluation seed **542416489**, drawn 2026-12-31 15:56:37 PT. The run took about 85 minutes (15:56 to 17:22 PT). Sealed receipt: `fixtures/scp/m696-ecp5-fmax/m696-receipt.json` (sha256 `e446c60aa7b67bf91d6fc7983fc76f93413212c2b5f6cf873570200788eaf70a`).
+
+| Rep | Arm | Best Fmax (MHz) | Full trials | Trials to best | Full wall cost (s) | Full core cost (s) | Best config |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | RANDOM | 57.14 | 14 | 4 | 581.2 | 592.2 | `noflatten_dff|sa|router1|f25|s87425` |
+| 0 | OPTUNA | 57.12 | 10 | 4 | 600.3 | 607.4 | `noflatten_dff|heap|router1|f25|s30677` |
+| 0 | SHIYAN | 59.61 | 15 | 6 | 581.4 | 610.5 | `noflatten_dff|heap|router1|f100|s35406` |
+| 1 | RANDOM | 57.08 | 12 | 9 | 547.2 | 557.4 | `noflatten|heap|router1|f25|s24409` |
+| 1 | OPTUNA | 56.37 | 8 | 8 | 586.1 | 588.3 | `default|sa|router2|f100|s38596` |
+| 1 | SHIYAN | 58.42 | 15 | 8 | 548.5 | 579.0 | `default|heap|router1|f100|s52783` |
+| 2 | RANDOM | 56.11 | 12 | 1 | 567.5 | 574.7 | `default|sa|router1|f50|s93805` |
+| 2 | OPTUNA | 60.41 | 12 | 1 | 555.1 | 563.6 | `default|heap|router1|f150|s70160` |
+| 2 | SHIYAN | 56.53 | 16 | 1 | 545.2 | 578.4 | `default|heap|router2|f100|s32328` |
+
+Totals across 3 repetitions:
+
+| Arm | Full trials | Proxy runs | Full wall cost (s) | Full core cost (s) |
+| --- | ---: | ---: | ---: | ---: |
+| RANDOM | 38 | 0 | 1695.9 | 1724.3 |
+| OPTUNA | 30 | 0 | 1741.5 | 1759.3 |
+| SHIYAN | 46 | 72 | 1675.1 | 1767.9 |
+
+All 114 full trials routed, and all 72 SHIYAN proxy runs completed. The Icarus design gate passed. The Spearman correlation between the placement-only proxy and routed Fmax was 0.410 over 25 matched pairs, a weak-to-moderate agreement.
+
+## Limits
+
+- Fmax is a nextpnr-ecp5 timing estimate (TOOLCHAIN_TIMING_ESTIMATE, SIMULATION_ONLY). No bitstream was generated or flashed. ECP5 board readiness remains 0 of 5, and the physical board remains needs real board.
+- One design, one part and package, one evaluation seed, three repetitions. No conclusion about other designs follows.
+- The Icarus gate ran once on the RTL core inside `wrap_uart_versa`. There was no post-synthesis or post-route equivalence check.
+- The budget is checked before each step starts, so every arm overshoots 540 s by its final step. Wall and core time depend on the shared host.
+- All reported Fmax values are above the design's 20 MHz logic clock, and all are below the 100 MHz constraint used by the Versa runbook.
+- Pre-freeze exploration data from two development dry runs (seeds 123 and 321) is excluded from the result.
