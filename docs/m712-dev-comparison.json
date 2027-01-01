@@ -1,0 +1,978 @@
+{
+  "generatedAtUtc": "2027-01-01T23:40:42.853Z",
+  "devSeeds": [
+    71200995,
+    71200996
+  ],
+  "priorDevAttempts": [
+    {
+      "attempt": 1,
+      "devSeeds": [
+        71200997,
+        71200998
+      ],
+      "m712PairedEcon100Ms": -943.1,
+      "m712V21N100Wins": 0,
+      "m712V21N1000Wins": 2,
+      "m712V1N100Wins": 2,
+      "m712WorstRegPct": 0,
+      "m711PairedEcon100Ms": -321.7,
+      "m711V21N100Wins": 2,
+      "m711WorstRegPct": 19.43,
+      "m706Note": "M706_AS_INTENDED column on attempt 1 ran the wrong binary (matrix_trial_shiyan_m711 instead of matrix_trial_shiyan_m706), producing invalid +658.9ms econ with allAnswerPassed=false; fixed in attempt 2.",
+      "freezeGatePassed": false
+    }
+  ],
+  "totals": {
+    "m705": {
+      "pairedOrLegacyEcon100Ms": -1258.2,
+      "worstRegPct": 3.3
+    },
+    "m706AsIntended": {
+      "pairedEcon100Ms": -916.6,
+      "v21N100Wins": 0,
+      "worstRegPct": 13.8
+    },
+    "m711": {
+      "pairedEcon100Ms": 404.2,
+      "v21N100Wins": 3,
+      "worstRegPct": 11.27
+    },
+    "m712": {
+      "pairedEcon100Ms": -1067.2,
+      "v21N100Wins": 1,
+      "v21N1000Wins": 1,
+      "v1N100Wins": 1,
+      "v1N1000Wins": 2,
+      "worstRegPct": 0
+    }
+  },
+  "decisionQuality": {
+    "rightInHindsight": 5,
+    "total": 8,
+    "accuracyPct": 62.5
+  },
+  "freezeGate": {
+    "beatsM705": true,
+    "beatsM706AsIntended": false,
+    "beatsM711": false,
+    "regressionWithinBound": true,
+    "sharedBaselineIdentical": true,
+    "aaCalibrationPassed": true,
+    "aaCalibrationReuse": {
+      "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+      "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+      "passed": true,
+      "falseWins": 2,
+      "totalChecks": 48,
+      "falseWinRatePct": 4.17,
+      "clopperPearsonUpper95Pct": 12.54,
+      "shiyanFalseWins": 0,
+      "shiyanChecks": 24
+    },
+    "v1N100Wins": 1,
+    "v1N1000Wins": 2,
+    "v21N100Wins": 1,
+    "v21N1000Wins": 1,
+    "v21MeetsGate": false,
+    "passed": false
+  },
+  "workloads": [
+    {
+      "seed": 71200995,
+      "workloadId": "heldout-gemm-71200995-a",
+      "regime": "small_gemm",
+      "shape": "9x6x8 b=6000 gemm",
+      "aaNoiseFloorPct": 9.3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 16.42,
+      "sharedFree100Ms": 1677.5,
+      "selectorPick": "sy_m712_mr42_n",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 153.6,
+          "freshShiyanMs": 16.88,
+          "sharedFreeMs": 16.42,
+          "perJobDeltaPct": 2.84,
+          "free100Ms": 1677.5,
+          "econValue100Ms": -164.3,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 85.8,
+          "freshShiyanMs": 16.88,
+          "sharedFreeMs": 16.42,
+          "perJobDeltaPct": 2.84,
+          "free100Ms": 1677.5,
+          "econValue100Ms": -46.8,
+          "unpairedLegacyEcon100Ms": -96.5,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -46.8,
+          "v21Ci100": [
+            -158.6,
+            5.9
+          ],
+          "v21Guard100Ms": 165.9,
+          "v21Win100": false,
+          "v21Z1000Ms": -19.6,
+          "v21Ci1000": [
+            -760.3,
+            442.6
+          ],
+          "v21Win1000": false
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_mr42_n",
+          "deployedCandidateId": "sy_m711_mr42_n",
+          "gateDecision": "CONFIRM_THEN_DECIDE",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 238,
+          "freshShiyanMs": 14.15,
+          "sharedFreeMs": 16.42,
+          "perJobDeltaPct": -13.83,
+          "free100Ms": 1677.5,
+          "econValue100Ms": 15.6,
+          "unpairedLegacyEcon100Ms": 24.9,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 15.6,
+          "v21Ci100": [
+            -79.9,
+            78.8
+          ],
+          "v21Guard100Ms": 169.8,
+          "v21Win100": false
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_mr42_n",
+          "deployedCandidateId": "openblas_dgemm",
+          "gateDecision": "REG_GUARD_BEST_FREE",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 481.4,
+          "freshShiyanMs": 16.42,
+          "sharedFreeMs": 16.42,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1677.5,
+          "econValue100Ms": -468.2,
+          "unpairedLegacyEcon100Ms": -445.5,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -468.2,
+          "v21Ci100": [
+            -503.7,
+            -418.7
+          ],
+          "v21Guard100Ms": 153.9,
+          "v21Win100": false,
+          "v21Z1000Ms": -672.3,
+          "v21Ci1000": [
+            -945.9,
+            -238.8
+          ],
+          "v21Guard1000Ms": 1508.8,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": true
+        }
+      ]
+    },
+    {
+      "seed": 71200995,
+      "workloadId": "heldout-gemm-71200995-b",
+      "regime": "medium_gemm",
+      "shape": "19x18x20 b=1500 gemm",
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 21.25,
+      "sharedFree100Ms": 2170.8,
+      "selectorPick": "sy_m712_mr42_n",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 165.3,
+          "freshShiyanMs": 21.95,
+          "sharedFreeMs": 21.25,
+          "perJobDeltaPct": 3.3,
+          "free100Ms": 2170.8,
+          "econValue100Ms": -189.8,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 533.7,
+          "freshShiyanMs": 24.18,
+          "sharedFreeMs": 21.25,
+          "perJobDeltaPct": 13.8,
+          "free100Ms": 2170.8,
+          "econValue100Ms": -426.4,
+          "unpairedLegacyEcon100Ms": -781.4,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -426.4,
+          "v21Ci100": [
+            -512.9,
+            -345.6
+          ],
+          "v21Guard100Ms": 73.8,
+          "v21Win100": false,
+          "v21Z1000Ms": 130.1,
+          "v21Ci1000": [
+            -678.4,
+            870.2
+          ],
+          "v21Win1000": false
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_mr4_nv_n",
+          "deployedCandidateId": "openblas_dgemm",
+          "gateDecision": "SKIP_TO_FALLBACK",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 114,
+          "freshShiyanMs": 21.25,
+          "sharedFreeMs": 21.25,
+          "perJobDeltaPct": 0,
+          "free100Ms": 2170.8,
+          "econValue100Ms": -101.9,
+          "unpairedLegacyEcon100Ms": -68.5,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -101.9,
+          "v21Ci100": [
+            -303.9,
+            -39.9
+          ],
+          "v21Guard100Ms": 70.5,
+          "v21Win100": false
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_mr42_n",
+          "deployedCandidateId": "openblas_dgemm",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "totalOneTimeMs": 159,
+          "freshShiyanMs": 21.25,
+          "sharedFreeMs": 21.25,
+          "perJobDeltaPct": 0,
+          "free100Ms": 2170.8,
+          "econValue100Ms": -93.9,
+          "unpairedLegacyEcon100Ms": -113.4,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -93.9,
+          "v21Ci100": [
+            -201.4,
+            484.4
+          ],
+          "v21Guard100Ms": 75.1,
+          "v21Win100": false,
+          "v21Z1000Ms": 82.1,
+          "v21Ci1000": [
+            -952.6,
+            5778.9
+          ],
+          "v21Guard1000Ms": 738.8,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": false
+        }
+      ]
+    },
+    {
+      "seed": 71200995,
+      "workloadId": "heldout-fused-71200995-a",
+      "regime": "small_fused",
+      "shape": "8x8x8 b=6000 fused",
+      "aaNoiseFloorPct": 3.73,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.1,
+      "sharedFree100Ms": 1625.8,
+      "selectorPick": "sy_m712_lean_mr4_f",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 156,
+          "freshShiyanMs": 16.1,
+          "sharedFreeMs": 16.1,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1625.8,
+          "econValue100Ms": -139.9,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "sy_m706_lean_mr4_f",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 237,
+          "freshShiyanMs": 16.31,
+          "sharedFreeMs": 16.1,
+          "perJobDeltaPct": 1.35,
+          "free100Ms": 1625.8,
+          "econValue100Ms": 38.1,
+          "unpairedLegacyEcon100Ms": -242.6,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 38.1,
+          "v21Ci100": [
+            -113.5,
+            141.1
+          ],
+          "v21Guard100Ms": 73.7,
+          "v21Win100": false,
+          "v21Z1000Ms": 2369,
+          "v21Ci1000": [
+            1530.5,
+            3343.5
+          ],
+          "v21Win1000": true
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "CONFIRM_THEN_DECIDE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 250.1,
+          "freshShiyanMs": 17.91,
+          "sharedFreeMs": 16.1,
+          "perJobDeltaPct": 11.27,
+          "free100Ms": 1625.8,
+          "econValue100Ms": 0.9,
+          "unpairedLegacyEcon100Ms": -415.4,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 0.9,
+          "v21Ci100": [
+            -82.4,
+            52.4
+          ],
+          "v21Guard100Ms": 68.9,
+          "v21Win100": false
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_lean_mr4_f",
+          "deployedCandidateId": "sy_m712_lean_mr4_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 150.5,
+          "freshShiyanMs": 12.18,
+          "sharedFreeMs": 16.1,
+          "perJobDeltaPct": -14.79,
+          "free100Ms": 1625.8,
+          "econValue100Ms": 141.7,
+          "unpairedLegacyEcon100Ms": 257.2,
+          "v1Win100": false,
+          "v1Win1000": true,
+          "v21Z100Ms": 141.7,
+          "v21Ci100": [
+            95.6,
+            200.1
+          ],
+          "v21Guard100Ms": 70.1,
+          "v21Win100": true,
+          "v21Z1000Ms": 2626.5,
+          "v21Ci1000": [
+            2194.7,
+            3184.9
+          ],
+          "v21Guard1000Ms": 695.9,
+          "v21Win1000": true,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": true
+        }
+      ]
+    },
+    {
+      "seed": 71200995,
+      "workloadId": "heldout-fused-71200995-b",
+      "regime": "medium_fused",
+      "shape": "13x20x20 b=1500 fused",
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 19.66,
+      "sharedFree100Ms": 1985.6,
+      "selectorPick": "sy_m712_lean_mr4_f",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 163.4,
+          "freshShiyanMs": 19.66,
+          "sharedFreeMs": 19.66,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1985.6,
+          "econValue100Ms": -143.8,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 411.3,
+          "freshShiyanMs": 19.66,
+          "sharedFreeMs": 19.66,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1985.6,
+          "econValue100Ms": -342.6,
+          "unpairedLegacyEcon100Ms": -391.7,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -342.6,
+          "v21Ci100": [
+            -383.3,
+            -91.5
+          ],
+          "v21Guard100Ms": 66.1,
+          "v21Win100": false,
+          "v21Z1000Ms": 98.9,
+          "v21Ci1000": [
+            -268.5,
+            2594.5
+          ],
+          "v21Win1000": false
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 104.9,
+          "freshShiyanMs": 13.85,
+          "sharedFreeMs": 19.66,
+          "perJobDeltaPct": -29.56,
+          "free100Ms": 1985.6,
+          "econValue100Ms": 138.5,
+          "unpairedLegacyEcon100Ms": 495.9,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 138.5,
+          "v21Ci100": [
+            103.1,
+            174.6
+          ],
+          "v21Guard100Ms": 60.7,
+          "v21Win100": true
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_lean_mr4_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "REG_GUARD_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 372.4,
+          "freshShiyanMs": 19.66,
+          "sharedFreeMs": 19.66,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1985.6,
+          "econValue100Ms": -357.7,
+          "unpairedLegacyEcon100Ms": -352.7,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -357.7,
+          "v21Ci100": [
+            -428.7,
+            -282
+          ],
+          "v21Guard100Ms": 62.6,
+          "v21Win100": false,
+          "v21Z1000Ms": -402.6,
+          "v21Ci1000": [
+            -1103.8,
+            331.9
+          ],
+          "v21Guard1000Ms": 620.7,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": true
+        }
+      ]
+    },
+    {
+      "seed": 71200996,
+      "workloadId": "heldout-gemm-71200996-a",
+      "regime": "small_gemm",
+      "shape": "6x5x5 b=6000 gemm",
+      "aaNoiseFloorPct": 5.23,
+      "sharedBestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 11.14,
+      "sharedFree100Ms": 1125.6,
+      "selectorPick": "sy_m712_mr42_n",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 147.3,
+          "freshShiyanMs": 11.32,
+          "sharedFreeMs": 11.14,
+          "perJobDeltaPct": 1.54,
+          "free100Ms": 1125.6,
+          "econValue100Ms": -153.4,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 193,
+          "freshShiyanMs": 8.37,
+          "sharedFreeMs": 11.14,
+          "perJobDeltaPct": -24.86,
+          "free100Ms": 1125.6,
+          "econValue100Ms": 76.1,
+          "unpairedLegacyEcon100Ms": 95.1,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 76.1,
+          "v21Ci100": [
+            19.5,
+            113.6
+          ],
+          "v21Guard100Ms": 66.3,
+          "v21Win100": false,
+          "v21Z1000Ms": 2397.8,
+          "v21Ci1000": [
+            2039.5,
+            2749.4
+          ],
+          "v21Win1000": true
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_mr42_n",
+          "deployedCandidateId": "sy_m711_mr42_n",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 91.5,
+          "freshShiyanMs": 7.52,
+          "sharedFreeMs": 11.14,
+          "perJobDeltaPct": -32.56,
+          "free100Ms": 1125.6,
+          "econValue100Ms": 168.6,
+          "unpairedLegacyEcon100Ms": 282.5,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 168.6,
+          "v21Ci100": [
+            142.9,
+            189.2
+          ],
+          "v21Guard100Ms": 65.1,
+          "v21Win100": true
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_mr42_n",
+          "deployedCandidateId": "defaults_naive",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 140.4,
+          "freshShiyanMs": 11.14,
+          "sharedFreeMs": 11.14,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1125.6,
+          "econValue100Ms": -134.8,
+          "unpairedLegacyEcon100Ms": -129.2,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -134.8,
+          "v21Ci100": [
+            -199,
+            -58.6
+          ],
+          "v21Guard100Ms": 68.4,
+          "v21Win100": false,
+          "v21Z1000Ms": -185.1,
+          "v21Ci1000": [
+            -794.5,
+            559.1
+          ],
+          "v21Guard1000Ms": 678.6,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": false
+        }
+      ]
+    },
+    {
+      "seed": 71200996,
+      "workloadId": "heldout-gemm-71200996-b",
+      "regime": "medium_gemm",
+      "shape": "16x14x13 b=1500 gemm",
+      "aaNoiseFloorPct": 6.54,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 15.67,
+      "sharedFree100Ms": 1582.7,
+      "selectorPick": "sy_m712_mr42_n",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 153.3,
+          "freshShiyanMs": 15.67,
+          "sharedFreeMs": 15.67,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1582.7,
+          "econValue100Ms": -137.6,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 253.4,
+          "freshShiyanMs": 12.99,
+          "sharedFreeMs": 15.67,
+          "perJobDeltaPct": -17.1,
+          "free100Ms": 1582.7,
+          "econValue100Ms": -71.5,
+          "unpairedLegacyEcon100Ms": 30.2,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -71.5,
+          "v21Ci100": [
+            -213.7,
+            -33.4
+          ],
+          "v21Guard100Ms": 113,
+          "v21Win100": false,
+          "v21Z1000Ms": 1424.4,
+          "v21Ci1000": [
+            33.9,
+            1778.9
+          ],
+          "v21Win1000": false
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_mr4_nv_n",
+          "deployedCandidateId": "sy_m711_mr4_nv_n",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 99.4,
+          "freshShiyanMs": 10.66,
+          "sharedFreeMs": 15.67,
+          "perJobDeltaPct": -32.01,
+          "free100Ms": 1582.7,
+          "econValue100Ms": 170.1,
+          "unpairedLegacyEcon100Ms": 417.8,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 170.1,
+          "v21Ci100": [
+            129.2,
+            197.6
+          ],
+          "v21Guard100Ms": 114.5,
+          "v21Win100": true
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_mr42_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 147.6,
+          "freshShiyanMs": 15.67,
+          "sharedFreeMs": 15.67,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1582.7,
+          "econValue100Ms": -111.5,
+          "unpairedLegacyEcon100Ms": -131.9,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -111.5,
+          "v21Ci100": [
+            -158.6,
+            -81.1
+          ],
+          "v21Guard100Ms": 111.1,
+          "v21Win100": false,
+          "v21Z1000Ms": 72.2,
+          "v21Ci1000": [
+            -385.2,
+            363.5
+          ],
+          "v21Guard1000Ms": 1101.8,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": false
+        }
+      ]
+    },
+    {
+      "seed": 71200996,
+      "workloadId": "heldout-fused-71200996-a",
+      "regime": "small_fused",
+      "shape": "9x8x6 b=6000 fused",
+      "aaNoiseFloorPct": 4.49,
+      "sharedBestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 16.02,
+      "sharedFree100Ms": 1618.5,
+      "selectorPick": "sy_m712_lean_mr4_f",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 157.2,
+          "freshShiyanMs": 16.5,
+          "sharedFreeMs": 16.02,
+          "perJobDeltaPct": 2.96,
+          "free100Ms": 1618.5,
+          "econValue100Ms": -188.6,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "sy_m706_lean_mr4_f",
+          "gateDecision": "CONFIRM",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 348,
+          "freshShiyanMs": 15.06,
+          "sharedFreeMs": 16.02,
+          "perJobDeltaPct": -5.99,
+          "free100Ms": 1618.5,
+          "econValue100Ms": -75.3,
+          "unpairedLegacyEcon100Ms": -236,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -75.3,
+          "v21Ci100": [
+            -181.8,
+            14.5
+          ],
+          "v21Guard100Ms": 81.9,
+          "v21Win100": false,
+          "v21Z1000Ms": 2235,
+          "v21Ci1000": [
+            1559.4,
+            3093.2
+          ],
+          "v21Win1000": true
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 102.1,
+          "freshShiyanMs": 12.08,
+          "sharedFreeMs": 16.02,
+          "perJobDeltaPct": -24.62,
+          "free100Ms": 1618.5,
+          "econValue100Ms": 147.2,
+          "unpairedLegacyEcon100Ms": 308.4,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": 147.2,
+          "v21Ci100": [
+            65.2,
+            204.7
+          ],
+          "v21Guard100Ms": 81.3,
+          "v21Win100": false
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_lean_mr4_f",
+          "deployedCandidateId": "defaults_naive",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "DEFAULTS",
+          "totalOneTimeMs": 147.3,
+          "freshShiyanMs": 16.02,
+          "sharedFreeMs": 16.02,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1618.5,
+          "econValue100Ms": -157.4,
+          "unpairedLegacyEcon100Ms": -131.3,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -157.4,
+          "v21Ci100": [
+            -267.3,
+            -122.5
+          ],
+          "v21Guard100Ms": 80.8,
+          "v21Win100": false,
+          "v21Z1000Ms": -393.1,
+          "v21Ci1000": [
+            -1463.6,
+            -74.1
+          ],
+          "v21Guard1000Ms": 801.2,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": true
+        }
+      ]
+    },
+    {
+      "seed": 71200996,
+      "workloadId": "heldout-fused-71200996-b",
+      "regime": "medium_fused",
+      "shape": "20x14x18 b=1500 fused",
+      "aaNoiseFloorPct": 16.98,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 19.46,
+      "sharedFree100Ms": 1965.2,
+      "selectorPick": "sy_m712_lean_mr4_f",
+      "rows": [
+        {
+          "strategy": "M705",
+          "searchedCandidateId": "sy_m705_mr42_pf0_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 160.2,
+          "freshShiyanMs": 19.46,
+          "sharedFreeMs": 19.46,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1965.2,
+          "econValue100Ms": -140.8,
+          "v1Win100": false,
+          "v1Win1000": false
+        },
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 91.3,
+          "freshShiyanMs": 19.46,
+          "sharedFreeMs": 19.46,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1965.2,
+          "econValue100Ms": -68.2,
+          "unpairedLegacyEcon100Ms": -71.8,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -68.2,
+          "v21Ci100": [
+            -150.4,
+            4.2
+          ],
+          "v21Guard100Ms": 353,
+          "v21Win100": false,
+          "v21Z1000Ms": -35.3,
+          "v21Ci1000": [
+            -476.7,
+            653.2
+          ],
+          "v21Win1000": false
+        },
+        {
+          "strategy": "M711",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_FALLBACK",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 104.5,
+          "freshShiyanMs": 19.46,
+          "sharedFreeMs": 19.46,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1965.2,
+          "econValue100Ms": -134.8,
+          "unpairedLegacyEcon100Ms": -85,
+          "v1Win100": false,
+          "v1Win1000": false,
+          "v21Z100Ms": -134.8,
+          "v21Ci100": [
+            -313.5,
+            -48.9
+          ],
+          "v21Guard100Ms": 349.6,
+          "v21Win100": false
+        },
+        {
+          "strategy": "M712",
+          "searchedCandidateId": "sy_m712_lean_mr4_f",
+          "deployedCandidateId": "sy_m712_lean_mr4_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "totalOneTimeMs": 153.9,
+          "freshShiyanMs": 13.25,
+          "sharedFreeMs": 19.46,
+          "perJobDeltaPct": -11.54,
+          "free100Ms": 1965.2,
+          "econValue100Ms": 114.6,
+          "unpairedLegacyEcon100Ms": 486.1,
+          "v1Win100": true,
+          "v1Win1000": true,
+          "v21Z100Ms": 114.6,
+          "v21Ci100": [
+            48.3,
+            211.1
+          ],
+          "v21Guard100Ms": 369.7,
+          "v21Win100": false,
+          "v21Z1000Ms": 2355.7,
+          "v21Ci1000": [
+            1762.8,
+            3289.3
+          ],
+          "v21Guard1000Ms": 3667.6,
+          "v21Win1000": false,
+          "v21Inconclusive": false,
+          "decisionRightInHindsight": true
+        }
+      ]
+    }
+  ]
+}
