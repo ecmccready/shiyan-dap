@@ -1,12 +1,12 @@
 /**
  * M697 held-out CPU_LIVE runner (4-workload matrix subset).
- * Refuses to draw a seed unless protocol, engine, training receipt, and runner are committed in a clean
- * freeze commit that differs from main; seed is drawn strictly after freeze commit time.
+ * Decision-grade mode requires a clean committed freeze differing from main and accepts ONLY
+ * the pre-registered decision seed in the committed protocol (459839259).
+ * Development dry-run mode (--dry-run --seed <devSeed> --out <tmpPath>) writes a non-decision-grade
+ * receipt outside src/ for pre-freeze end-to-end verification.
  */
-import { randomInt } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { bootstrapMedianCi, median } from "../src/lib/autonomous-heterogeneous-compute/m675-measurement-integrity";
 import { BASELINE_ARMS, M691_THRESHOLDS, PLANE_BOUNDARY, PLANE_HONESTY_FOOTER, type BaselineArmId, type CandidateSpec, type MatrixWorkload } from "../src/lib/optimization-intelligence-plane/m686-protocol";
@@ -16,6 +16,7 @@ import { pickBestFreeAtHorizon, savingPct, totalAtJobs, type SeparatedCost, type
 import { deriveWorkloads, searchSeedsFor, shuffledOrder } from "../src/lib/optimization-intelligence-plane/m691-workloads";
 import type { M693ArmRunResult, M693ConfirmationResult } from "../src/lib/optimization-intelligence-plane/m693-selector";
 import type { M695ArmResult } from "../src/lib/optimization-intelligence-plane/m695-engine";
+import { M695_TRAINING_SEEDS } from "../src/lib/optimization-intelligence-plane/m695-protocol";
 import {
   auditM697ProxyVsFull,
   confirmM697PairedCoreMs,
@@ -29,7 +30,10 @@ import { ensureM697Binaries, m697KernelSourceSha, m697MatrixLeverSpace, readM697
 import {
   M697_ALL_ARMS,
   M697_BUDGETS,
-  M697_DEV_SEEDS_EXCLUDED,
+  M697_DECISION_SEED,
+  M697_DECISION_SEED_ORIGINAL_DRAWN_AT_UTC,
+  M697_DECISION_SEED_ORIGINAL_FREEZE_COMMIT,
+  M697_DECISION_SEED_ORIGINAL_FREEZE_TIME_UTC,
   M697_EXCLUDED_SEEDS,
   M697_MILESTONE,
   M697_PARITY_ARM,
@@ -37,6 +41,7 @@ import {
   M697_PROTOCOL_REL_PATH,
   M697_PROTOCOL_SHA256,
   M697_RECEIPT_REL_PATH,
+  M697_SEED_HISTORY,
   M697_SHIYAN_ARMS,
   M697_SUBSET,
   M697_TRAINING_RECEIPT_REL_PATH,
@@ -62,6 +67,34 @@ interface ArmRecord {
   readonly notes: readonly string[];
 }
 
+interface CliArgs {
+  readonly dryRun: boolean;
+  readonly seed: number | null;
+  readonly outPath: string | null;
+}
+
+function parseArgs(argv: readonly string[]): CliArgs {
+  let dryRun = false;
+  let seed: number | null = null;
+  let outPath: string | null = null;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--dry-run") dryRun = true;
+    else if (a === "--seed") {
+      const raw = argv[++i];
+      const n = Number(raw);
+      if (!Number.isInteger(n) || n <= 0) throw new Error(`Invalid --seed value: ${raw}`);
+      seed = n;
+    } else if (a === "--out") {
+      outPath = argv[++i] ?? null;
+      if (!outPath) throw new Error("Missing path after --out");
+    } else {
+      throw new Error(`Unknown argument: ${a}`);
+    }
+  }
+  return { dryRun, seed, outPath };
+}
+
 function sep(oneTime: number, exec: number, wall: number): SeparatedCost {
   return { searchCoreMs: oneTime, compileCoreMs: 0, lookupCoreMs: 0, simulatorCoreMs: 0, failedCoreMs: 0, discardedCoreMs: 0, verificationCoreMs: 0, executionCoreMs: exec, executionWallMs: wall };
 }
@@ -72,22 +105,13 @@ function git(args: string[]): string {
 
 function verifyCleanCommittedFreeze(): { frozenCodeCommit: string; freezeCommitTimeUtc: string } {
   const status = git(["status", "--porcelain"]);
-  if (status.length > 0) throw new Error(`Refusing to draw held-out seed on dirty tree:\n${status}`);
+  if (status.length > 0) throw new Error(`Refusing to run decision-grade held-out on dirty tree:\n${status}`);
   const head = git(["rev-parse", "HEAD"]);
   let mainTip = "";
   try { mainTip = git(["rev-parse", "main"]); } catch { mainTip = ""; }
-  if (mainTip && head === mainTip) throw new Error("Refusing to draw held-out seed on main without a freeze commit");
+  if (mainTip && head === mainTip) throw new Error("Refusing to run decision-grade held-out on main without a freeze commit");
   const commitTime = git(["show", "-s", "--format=%cI", head]);
   return { frozenCodeCommit: head, freezeCommitTimeUtc: new Date(commitTime).toISOString() };
-}
-
-function drawFreshSeed(): number {
-  const blocked = new Set<number>([...M697_EXCLUDED_SEEDS, ...M697_TRAINING_SEEDS, ...M697_DEV_SEEDS_EXCLUDED]);
-  for (let i = 0; i < 100; i++) {
-    const s = randomInt(100_000_000, 999_999_999);
-    if (!blocked.has(s)) return s;
-  }
-  throw new Error("Could not draw fresh seed");
 }
 
 function fromBaseline(arm: M697ArmId, seed: number, r: M693ArmRunResult): ArmRecord {
@@ -135,12 +159,61 @@ function overallLabel(labels: readonly WinLabel[]): { overall: string; wins: num
 }
 
 async function main(): Promise<void> {
-  const frozen = JSON.parse(readFileSync(path.join(process.cwd(), M697_PROTOCOL_REL_PATH), "utf8")) as { protocolSha256: string; frozenBeforeHeldOutSeed: boolean };
-  if (frozen.protocolSha256 !== M697_PROTOCOL_SHA256 || frozen.frozenBeforeHeldOutSeed !== true) throw new Error("M697 protocol not frozen or hash mismatch");
-  const { frozenCodeCommit, freezeCommitTimeUtc } = verifyCleanCommittedFreeze();
-  const heldOutSeed = drawFreshSeed();
-  const seedDrawnAtUtc = new Date().toISOString();
-  if (Date.parse(seedDrawnAtUtc) <= Date.parse(freezeCommitTimeUtc)) throw new Error("seed must be drawn strictly after freeze commit");
+  const cli = parseArgs(process.argv.slice(2));
+  const frozen = JSON.parse(readFileSync(path.join(process.cwd(), M697_PROTOCOL_REL_PATH), "utf8")) as {
+    protocolSha256: string;
+    frozenBeforeHeldOutSeed: boolean;
+    decisionSeed?: number;
+  };
+  if (frozen.protocolSha256 !== M697_PROTOCOL_SHA256 || frozen.frozenBeforeHeldOutSeed !== true) {
+    throw new Error("M697 protocol not frozen or hash mismatch");
+  }
+
+  let frozenCodeCommit: string;
+  let freezeCommitTimeUtc: string;
+  let heldOutSeed: number;
+  let seedDrawnAtUtc: string;
+  let outPath: string;
+  const runStartedAtUtc = new Date().toISOString();
+
+  if (cli.dryRun) {
+    if (cli.seed === null) throw new Error("--dry-run requires --seed <devSeed>");
+    if (cli.outPath === null) throw new Error("--dry-run requires --out <pathOutsideSrc>");
+    const resolvedOut = path.resolve(cli.outPath);
+    const srcDir = path.resolve(process.cwd(), "src");
+    if (resolvedOut === srcDir || resolvedOut.startsWith(srcDir + path.sep)) {
+      throw new Error("Refusing to write --dry-run receipt inside src/");
+    }
+    const blockedForDryRun = new Set<number>([...M697_EXCLUDED_SEEDS, M697_DECISION_SEED, ...M697_TRAINING_SEEDS, ...M695_TRAINING_SEEDS]);
+    if (blockedForDryRun.has(cli.seed)) {
+      throw new Error(`Dry-run seed ${cli.seed} collides with an excluded, decision, or training seed`);
+    }
+    heldOutSeed = cli.seed;
+    frozenCodeCommit = git(["rev-parse", "HEAD"]);
+    freezeCommitTimeUtc = new Date(git(["show", "-s", "--format=%cI", frozenCodeCommit])).toISOString();
+    seedDrawnAtUtc = runStartedAtUtc;
+    outPath = resolvedOut;
+  } else {
+    if (cli.outPath !== null) throw new Error("--out is only allowed with --dry-run");
+    const freeze = verifyCleanCommittedFreeze();
+    frozenCodeCommit = freeze.frozenCodeCommit;
+    freezeCommitTimeUtc = freeze.freezeCommitTimeUtc;
+    if (frozen.decisionSeed !== M697_DECISION_SEED) {
+      throw new Error(`Committed protocol decisionSeed (${frozen.decisionSeed}) does not match M697_DECISION_SEED (${M697_DECISION_SEED})`);
+    }
+    if (cli.seed !== null && cli.seed !== frozen.decisionSeed) {
+      throw new Error(`Refusing seed ${cli.seed}: only pre-registered decisionSeed ${frozen.decisionSeed} is accepted`);
+    }
+    heldOutSeed = frozen.decisionSeed;
+    seedDrawnAtUtc = M697_DECISION_SEED_ORIGINAL_DRAWN_AT_UTC;
+    if (Date.parse(seedDrawnAtUtc) <= Date.parse(M697_DECISION_SEED_ORIGINAL_FREEZE_TIME_UTC)) {
+      throw new Error("Decision seed must have been drawn strictly after its original freeze commit");
+    }
+    if (Date.parse(runStartedAtUtc) <= Date.parse(freezeCommitTimeUtc)) {
+      throw new Error("Rerun must start strictly after the final freeze commit time");
+    }
+    outPath = path.join(process.cwd(), M697_RECEIPT_REL_PATH);
+  }
 
   const training = JSON.parse(readFileSync(path.join(process.cwd(), M697_TRAINING_RECEIPT_REL_PATH), "utf8")) as M697TrainingReceipt;
   const { receiptSha256: tSha, ...tBody } = training;
@@ -152,7 +225,7 @@ async function main(): Promise<void> {
   ensureM697Binaries();
 
   const workloads = deriveWorkloads(heldOutSeed, "heldout").filter((w): w is MatrixWorkload => w.family === "small_matrix_kernel");
-  console.error(`[M697] frozen=${frozenCodeCommit} commitTime=${freezeCommitTimeUtc} seed=${heldOutSeed} drawnAt=${seedDrawnAtUtc} workloads=${workloads.length}`);
+  console.error(`[M697${cli.dryRun ? " DRY-RUN" : ""}] frozen=${frozenCodeCommit} commitTime=${freezeCommitTimeUtc} seed=${heldOutSeed} drawnAt=${seedDrawnAtUtc} runStartedAt=${runStartedAtUtc} workloads=${workloads.length}`);
 
   function experienceCharge(arm: M697ShiyanArmId, rule: CostRule): number {
     const usesStore = arm !== "M697_FLAT";
@@ -163,7 +236,7 @@ async function main(): Promise<void> {
     return liveTotal; // No historical receipts admitted into M697 matrix store
   }
 
-  const root = path.join("/tmp", `m697-heldout-${heldOutSeed}`);
+  const root = path.join("/tmp", `m697-${cli.dryRun ? "dryrun" : "heldout"}-${heldOutSeed}`);
   mkdirSync(root, { recursive: true });
   const reports: unknown[] = [];
   const labelTable: Record<string, WinLabel[]> = {};
@@ -190,8 +263,8 @@ async function main(): Promise<void> {
         }
       }
     }
-
     const proxyAudit = await auditM697ProxyVsFull(w, space, path.join(wdir, "proxy-audit"));
+
     const confCache = new Map<string, { result: M693ConfirmationResult | null; error: string | null }>();
     async function confirm(cand: CandidateSpec, base: CandidateSpec) {
       const k = `${cand.candidateId}::${base.candidateId}`;
@@ -262,6 +335,7 @@ async function main(): Promise<void> {
             arm, freeSet: setName, costRule: rule, label: lab, comparedFreeArm: comparedArm, comparedFreeCandidateId: comparedCand.candidateId,
             selectedCandidateId: last.candidate.candidateId, choseZeroSearchFree, primary, horizons, shiyanCi, freeCi, disjointIntervals: disjoint,
             confirmationVerdict: conf.result?.verdict ?? null, confirmationDeltaPctCi: conf.result?.coreMsDeltaPctCi ?? null, confirmationCleanPairs: conf.result?.cleanPairs ?? null,
+            confirmationError: conf.error,
             verificationCoreMs: verification, freshShiyanCoreMs: freshShiyan, freshFreeCoreMs: freshFree,
           });
         }
@@ -292,14 +366,19 @@ async function main(): Promise<void> {
     milestone: M697_MILESTONE,
     protocolVersion: 1,
     evidenceLabel: "CPU_LIVE" as const,
-    decisionGrade: true,
+    decisionGrade: !cli.dryRun,
     subset: M697_SUBSET,
     protocolSha256: M697_PROTOCOL_SHA256,
     codeCommit: frozenCodeCommit,
     freezeCommitTimeUtc,
+    runStartedAtUtc,
+    preRegisteredDecisionSeed: !cli.dryRun,
+    originalFreezeCommit: M697_DECISION_SEED_ORIGINAL_FREEZE_COMMIT,
+    originalFreezeCommitTimeUtc: M697_DECISION_SEED_ORIGINAL_FREEZE_TIME_UTC,
     heldOutSeed,
     seedDrawnAtUtc,
-    seedDrawnAfterFreezeCommit: true,
+    seedDrawnAfterOriginalFreezeCommit: !cli.dryRun,
+    seedHistory: M697_SEED_HISTORY,
     excludedSeeds: M697_EXCLUDED_SEEDS,
     host: { ...fp, avx512f: host.isa.avx512f, kernelSourceSha256: m697KernelSourceSha() },
     experience: { trainingReceiptSha256: training.receiptSha256, trainingSeed: training.trainingSeed, costs: training.costs },
@@ -320,12 +399,12 @@ async function main(): Promise<void> {
     billingWritesEnabled: false,
     honestyFooter: PLANE_HONESTY_FOOTER,
     workloads: reports,
-    reproduceCommand: "npx tsx --tsconfig ./tsconfig.json scripts/run-m697-heldout.ts",
+    reproduceCommand: "PATH=\"/tmp/m695-py/bin:$PATH\" npx tsx --tsconfig ./tsconfig.json scripts/run-m697-heldout.ts",
   };
   const receiptSha256 = sha256Canonical(body);
-  const outPath = path.join(process.cwd(), M697_RECEIPT_REL_PATH);
+  mkdirSync(path.dirname(outPath), { recursive: true });
   writeFileSync(outPath, JSON.stringify({ ...body, receiptSha256 }, null, 2) + "\n", "utf8");
-  console.log(`M697 held-out receipt sealed: ${M697_RECEIPT_REL_PATH} seed=${heldOutSeed} primary=${primaryVerdict.overall} (${primaryVerdict.wins}/${workloads.length}) strict=${strictVerdict.overall} (${strictVerdict.wins}/${workloads.length}) sha256=${receiptSha256}`);
+  console.log(`M697 ${cli.dryRun ? "dry-run" : "held-out"} receipt sealed: ${outPath} seed=${heldOutSeed} primary=${primaryVerdict.overall} (${primaryVerdict.wins}/${workloads.length}) strict=${strictVerdict.overall} (${strictVerdict.wins}/${workloads.length}) sha256=${receiptSha256}`);
 }
 
 main().catch((err) => {

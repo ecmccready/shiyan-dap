@@ -21,12 +21,66 @@ export const M697_PROTOCOL_REL_PATH = `${M697_RECEIPT_DIR}/m697-protocol.json` a
 export const M697_TRAINING_RECEIPT_REL_PATH = `${M697_RECEIPT_DIR}/m697-training-experience-receipt.json` as const;
 export const M697_RECEIPT_REL_PATH = `${M697_RECEIPT_DIR}/m697-heldout-receipt.json` as const;
 
-/** Every seed ever used for M691/M693/M695 held-out or pilot draws. */
-export const M697_EXCLUDED_SEEDS = [...M695_EXCLUDED_SEEDS, 188711338, 835147231, 910718528, 262400540, 459839259] as const;
+/**
+ * Pre-registered decision seed for M697.
+ * Originally drawn strictly after freeze 4e0fcb68 (2027-01-01T01:37:53.000Z) at 2027-01-01T01:37:55.839Z.
+ * Kept fixed across the confirmation-bugfix rerun so seed selection cannot be influenced by observed results.
+ */
+export const M697_DECISION_SEED = 459839259 as const;
+export const M697_DECISION_SEED_ORIGINAL_FREEZE_COMMIT = "4e0fcb682386d6091d98e8eef8e6aa16d1114b3c" as const;
+export const M697_DECISION_SEED_ORIGINAL_FREEZE_TIME_UTC = "2027-01-01T01:37:53.000Z" as const;
+export const M697_DECISION_SEED_ORIGINAL_DRAWN_AT_UTC = "2027-01-01T01:37:55.839Z" as const;
 
-/** Public pre-freeze training seed (disjoint from excluded seeds, M695 training seeds, and dev seed 69700999). */
+export interface M697SeedHistoryEntry {
+  readonly seed: number;
+  readonly freezeCommit: string;
+  readonly status: "crashed_before_arm_results" | "completed_broken_confirmation_preregistered_for_rerun" | "drawn_and_abandoned";
+  readonly sealedReceiptSha256?: string;
+  readonly detail: string;
+}
+
+export const M697_SEED_HISTORY: readonly M697SeedHistoryEntry[] = [
+  {
+    seed: 835147231,
+    freezeCommit: "ca5e8cce",
+    status: "crashed_before_arm_results",
+    detail: "Crashed right after A/A calibration on OPTUNA engine call signature bug before any arm results were produced. Fixed and re-frozen in 74779677.",
+  },
+  {
+    seed: 910718528,
+    freezeCommit: "74779677",
+    status: "crashed_before_arm_results",
+    detail: "Crashed right after A/A calibration on missing history:[] in OPTUNA EngineContext before any arm results were produced. Fixed and re-frozen in 761eb513.",
+  },
+  {
+    seed: 262400540,
+    freezeCommit: "761eb513",
+    status: "crashed_before_arm_results",
+    detail: "Crashed right after A/A calibration on OPTUNA_LEVER_PARITY CLI args mismatch with optuna_suggest.py before any arm results were produced. Fixed and re-frozen in 4e0fcb68.",
+  },
+  {
+    seed: 459839259,
+    freezeCommit: "4e0fcb68",
+    status: "completed_broken_confirmation_preregistered_for_rerun",
+    sealedReceiptSha256: "3140b7a9cf03597ed8697b13536d93f1d4d60a164bc09787b1595260329a07e7",
+    detail:
+      "Drawn at 2027-01-01T01:37:55.839Z after freeze 4e0fcb68 (2027-01-01T01:37:53.000Z). Completed and sealed untracked receipt (primary=INCONCLUSIVE 0/4, strict=INCONCLUSIVE 0/4) because confirmM697PairedCoreMs referenced nonexistent cmp.deltaPctCi, forcing every confirmation verdict to INCONCLUSIVE. Pre-registered as the decision seed for the bug-fixed rerun so no seed-shopping can occur.",
+  },
+  {
+    seed: 262437587,
+    freezeCommit: "85c0a222",
+    status: "drawn_and_abandoned",
+    detail:
+      "Drawn after 85c0a222 erroneously excluded 459839259; run was killed early before any arm results were produced to prevent seed-shopping. Permanently excluded.",
+  },
+] as const;
+
+/** Every seed ever used for M691/M693/M695 held-out or pilot draws, plus crashed/abandoned M697 seeds (459839259 is NOT excluded because it is the pre-registered decision seed). */
+export const M697_EXCLUDED_SEEDS = [...M695_EXCLUDED_SEEDS, 188711338, 835147231, 910718528, 262400540, 262437587] as const;
+
+/** Public pre-freeze training seed (disjoint from excluded seeds, decision seed, M695 training seeds, and dev seeds). */
 export const M697_TRAINING_SEEDS = [69700101] as const;
-export const M697_DEV_SEEDS_EXCLUDED = [69700999, ...M695_TRAINING_SEEDS] as const;
+export const M697_DEV_SEEDS_EXCLUDED = [69700999, 69700998, ...M695_TRAINING_SEEDS] as const;
 
 export const M697_SHIYAN_ARMS = ["M697_REUSE", "M697_FLAT", "M697_TRANSFER"] as const;
 export type M697ShiyanArmId = (typeof M697_SHIYAN_ARMS)[number];
@@ -75,6 +129,15 @@ export const M697_PROTOCOL = {
   protocolVersion: 1,
   evidenceLabel: "CPU_LIVE" as const,
   subset: M697_SUBSET,
+  decisionSeed: M697_DECISION_SEED,
+  decisionSeedOrigin: {
+    originalFreezeCommit: M697_DECISION_SEED_ORIGINAL_FREEZE_COMMIT,
+    originalFreezeCommitTimeUtc: M697_DECISION_SEED_ORIGINAL_FREEZE_TIME_UTC,
+    originalSeedDrawnAtUtc: M697_DECISION_SEED_ORIGINAL_DRAWN_AT_UTC,
+    rerunReason:
+      "Rerunning on the already-drawn seed 459839259 after fixing the paired confirmation CI bug (nonexistent cmp.deltaPctCi) and TS type fixes from 85c0a222 without altering levers, budgets, pruning thresholds, kernel set, or cost rules; pre-registered to prevent seed-shopping.",
+  },
+  seedHistory: M697_SEED_HISTORY,
   excludedSeeds: M697_EXCLUDED_SEEDS,
   trainingSeeds: M697_TRAINING_SEEDS,
   devSeedsExcluded: M697_DEV_SEEDS_EXCLUDED,
