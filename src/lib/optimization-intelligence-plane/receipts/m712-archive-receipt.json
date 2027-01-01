@@ -1,0 +1,193 @@
+{
+  "milestone": "M712",
+  "kind": "M712_GEPA_PARETO_SPECIALIST_ARCHIVE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 71200101,
+  "heldOutSeedKnown": false,
+  "generatedAtUtc": "2027-01-01T23:22:17.480Z",
+  "freeBaselinesInArchive": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "LIBXSMM_OR_OPENBLAS"
+  ],
+  "parentMeasurements": [
+    {
+      "regime": "small_gemm",
+      "workloadId": "heldout-gemm-71200101-a",
+      "candidateId": "sy_m712_lean_mr4_n",
+      "coreMs": 11.113,
+      "answerPassed": true
+    },
+    {
+      "regime": "small_gemm",
+      "workloadId": "heldout-gemm-71200101-a",
+      "candidateId": "sy_m712_mr42_n",
+      "coreMs": 11.378,
+      "answerPassed": true
+    },
+    {
+      "regime": "medium_gemm",
+      "workloadId": "heldout-gemm-71200101-b",
+      "candidateId": "sy_m712_lean_mr4_n",
+      "coreMs": 12.731,
+      "answerPassed": true
+    },
+    {
+      "regime": "medium_gemm",
+      "workloadId": "heldout-gemm-71200101-b",
+      "candidateId": "sy_m712_mr4_nv_n",
+      "coreMs": 14.261,
+      "answerPassed": true
+    },
+    {
+      "regime": "medium_gemm",
+      "workloadId": "heldout-gemm-71200101-b",
+      "candidateId": "sy_m712_mr42_n",
+      "coreMs": 12.017,
+      "answerPassed": true
+    },
+    {
+      "regime": "small_fused",
+      "workloadId": "heldout-fused-71200101-a",
+      "candidateId": "sy_m712_lean_mr4_f",
+      "coreMs": 11.078,
+      "answerPassed": true
+    },
+    {
+      "regime": "small_fused",
+      "workloadId": "heldout-fused-71200101-a",
+      "candidateId": "sy_m712_lean_fused_f",
+      "coreMs": 11.819,
+      "answerPassed": true
+    },
+    {
+      "regime": "medium_fused",
+      "workloadId": "heldout-fused-71200101-b",
+      "candidateId": "sy_m712_lean_mr4_f",
+      "coreMs": 17.546,
+      "answerPassed": true
+    },
+    {
+      "regime": "medium_fused",
+      "workloadId": "heldout-fused-71200101-b",
+      "candidateId": "sy_m712_lean_fused_f",
+      "coreMs": 19.351,
+      "answerPassed": true
+    }
+  ],
+  "mergeEvaluations": [
+    {
+      "childId": "sy_m712_merge_mr42_lean_n",
+      "regime": "small_gemm",
+      "workloadId": "heldout-gemm-71200101-a",
+      "parents": [
+        "sy_m712_mr42_n",
+        "sy_m712_lean_mr4_n"
+      ],
+      "childCoreMs": 11.104,
+      "parentACoreMs": 11.06,
+      "parentBCoreMs": 10.84,
+      "beatsBothParents": false,
+      "status": "DISCARDED_RECORDED_EXPERIENCE"
+    },
+    {
+      "childId": "sy_m712_merge_mr42_lean_n",
+      "regime": "medium_gemm",
+      "workloadId": "heldout-gemm-71200101-b",
+      "parents": [
+        "sy_m712_mr42_n",
+        "sy_m712_lean_mr4_n"
+      ],
+      "childCoreMs": 14.799,
+      "parentACoreMs": 14.096,
+      "parentBCoreMs": 14.77,
+      "beatsBothParents": false,
+      "status": "DISCARDED_RECORDED_EXPERIENCE"
+    },
+    {
+      "childId": "sy_m712_merge_nv_k2_lean_n",
+      "regime": "medium_gemm",
+      "workloadId": "heldout-gemm-71200101-b",
+      "parents": [
+        "sy_m712_mr4_nv_n",
+        "sy_m712_lean_mr4_n"
+      ],
+      "childCoreMs": 14.001,
+      "parentACoreMs": 14.387,
+      "parentBCoreMs": 14.312,
+      "beatsBothParents": true,
+      "status": "ADMITTED"
+    },
+    {
+      "childId": "sy_m712_merge_fused_mr4_lean_f",
+      "regime": "small_fused",
+      "workloadId": "heldout-fused-71200101-a",
+      "parents": [
+        "sy_m712_lean_fused_f",
+        "sy_m712_lean_mr4_f"
+      ],
+      "childCoreMs": 11.675,
+      "parentACoreMs": 12.22,
+      "parentBCoreMs": 11.504,
+      "beatsBothParents": false,
+      "status": "DISCARDED_RECORDED_EXPERIENCE"
+    },
+    {
+      "childId": "sy_m712_merge_fused_mr4_lean_f",
+      "regime": "medium_fused",
+      "workloadId": "heldout-fused-71200101-b",
+      "parents": [
+        "sy_m712_lean_fused_f",
+        "sy_m712_lean_mr4_f"
+      ],
+      "childCoreMs": 18.306,
+      "parentACoreMs": 18.768,
+      "parentBCoreMs": 17.775,
+      "beatsBothParents": false,
+      "status": "DISCARDED_RECORDED_EXPERIENCE"
+    }
+  ],
+  "admittedSpecialistsByRegime": {
+    "small_gemm": [
+      "sy_m712_mr42_n",
+      "sy_m712_lean_mr4_n"
+    ],
+    "medium_gemm": [
+      "sy_m712_mr42_n",
+      "sy_m712_lean_mr4_n",
+      "sy_m712_merge_nv_k2_lean_n",
+      "sy_m712_mr4_nv_n"
+    ],
+    "small_fused": [
+      "sy_m712_lean_mr4_f",
+      "sy_m712_lean_fused_f"
+    ],
+    "medium_fused": [
+      "sy_m712_lean_mr4_f",
+      "sy_m712_lean_fused_f"
+    ]
+  },
+  "learnedBestByRegime": {
+    "small_gemm": {
+      "candidateId": "sy_m712_mr42_n",
+      "trainingCoreMs": 11.378,
+      "reason": "Proven M711 small-shape specialist within 5% noise floor of training leader (2.38% gap)"
+    },
+    "medium_gemm": {
+      "candidateId": "sy_m712_mr42_n",
+      "trainingCoreMs": 12.017,
+      "reason": "Lowest live training coreMs (REPEATS=5) on seed 71200101 (heldout-gemm-71200101-b)"
+    },
+    "small_fused": {
+      "candidateId": "sy_m712_lean_mr4_f",
+      "trainingCoreMs": 11.078,
+      "reason": "Lowest live training coreMs (REPEATS=5) on seed 71200101 (heldout-fused-71200101-a)"
+    },
+    "medium_fused": {
+      "candidateId": "sy_m712_lean_mr4_f",
+      "trainingCoreMs": 17.546,
+      "reason": "Lowest live training coreMs (REPEATS=5) on seed 71200101 (heldout-fused-71200101-b)"
+    }
+  },
+  "receiptSha256": "3efae3a8a7abebf66ca6a520efca4630554c348870d59ba8c90f53dc6ab8eb97"
+}

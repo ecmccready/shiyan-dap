@@ -1,0 +1,20 @@
+{
+  "milestone": "M712",
+  "kind": "M712_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 71200101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2027-01-01T23:19:30.666Z",
+  "finishedAtUtc": "2027-01-01T23:22:17.481Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "kernelSourceSha256": "4f1ba3cfbeb47402bf205588b9e229d5504cf89155e3346f53154182d974419d"
+  },
+  "costs": {
+    "hostProfileCoreMs": 4.306,
+    "kernelCompileCoreMs": 358.979,
+    "matrixTrainingCoreMs": 121.294
+  },
+  "archiveReceiptSha256": "3efae3a8a7abebf66ca6a520efca4630554c348870d59ba8c90f53dc6ab8eb97",
+  "receiptSha256": "2233ed6581875bfb1abdaefeda1dd8064fdb687d033cae6b20ffc6b225d15631"
+}
