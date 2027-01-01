@@ -422,6 +422,8 @@ jobs:
         run: npx tsx scripts/check-m702-benchmark.ts
       - name: M703 matrix-win gate-fallback & honest-intervals protocol & receipt check
         run: npx tsx scripts/check-m703-benchmark.ts
+      - name: M705 matrix-win large-gain kernels & up-front skip protocol & receipt check
+        run: npx tsx scripts/check-m705-benchmark.ts
 
       - name: Production build
         run: npm run build

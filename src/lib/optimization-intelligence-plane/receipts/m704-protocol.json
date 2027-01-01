@@ -1,0 +1,248 @@
+{
+  "milestone": "M704",
+  "protocolVersion": 1,
+  "evidenceLabel": "CPU_LIVE",
+  "subset": {
+    "family": "small_matrix_kernel",
+    "workloadCount": 4,
+    "workloads": [
+      "batched_gemm:small",
+      "batched_gemm:medium",
+      "fused_gemm_bias_relu:small",
+      "fused_gemm_bias_relu:medium"
+    ],
+    "justification": "Same 4 matrix workloads as M695-M703; M704 introduces shared verified experience (shape-family -> kernel selection model from sealed M700-M703 receipts + live training, billed under FULLY_CHARGED_INCLUDING_HISTORICAL) and simultaneous outer-batch NV={1,2,3} AVX-512 microkernels for fused-b/gemm-b."
+  },
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587,
+    459839259,
+    69700101,
+    69700999,
+    69700998,
+    69500101,
+    69500102,
+    69800101,
+    69800998,
+    69800999,
+    199315609,
+    201386984,
+    69900998,
+    70000101,
+    70000901,
+    70000998,
+    70000999,
+    137541270,
+    70100101,
+    70100901,
+    70100998,
+    70100999,
+    738558272,
+    70200101,
+    70200901,
+    70200997,
+    70200998,
+    70200999,
+    843910602,
+    70300101,
+    70300901,
+    70300997,
+    70300998,
+    70300999,
+    124042315
+  ],
+  "trainingSeeds": [
+    70400101
+  ],
+  "devSeedsExcluded": [
+    70400901,
+    70400997,
+    70400998,
+    70400999
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "shiyanArms": [
+    "M704_REUSE",
+    "M704_FLAT",
+    "M704_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M704_REUSE",
+    "jobCount": 100,
+    "secondaryCustomerHorizonJobCount": 1000,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M704_FLAT",
+      "M704_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "reportingHorizons": [
+    1,
+    100,
+    1000,
+    10000
+  ],
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "minConfirmationPairs": 3,
+    "maxConfirmationPairs": 8,
+    "aaPairs": 12,
+    "aaWarmupRuns": 2,
+    "dedicatedNonZeroTrialCore": true,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "matrixProxySliceFraction": 0.1,
+    "oneSidedSlownessDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsMatrix": 250
+  },
+  "sequentialConfirmation": {
+    "ruleName": "THREE_STAGE_BONFERRONI_ALPHA_SPENDING_SINGLE_CONFIRM_WITH_BILLED_WARMUP_AND_FUTILITY",
+    "billedWarmupPairs": 1,
+    "stageCumulativePairs": [
+      3,
+      5,
+      8
+    ],
+    "stageAlphas": [
+      0.015,
+      0.015,
+      0.02
+    ],
+    "totalFamilywiseAlpha": 0.05,
+    "futilityCheckEnabled": true,
+    "confirmOnceOnly": true,
+    "sameBackendPairedEquivalence": true
+  },
+  "intervalIntegrity": {
+    "totalCostIntervalMethod": "JOINT_SEARCH_AND_EXECUTION_BOOTSTRAP",
+    "resamples": 2000,
+    "alpha": 0.05,
+    "appliedIdenticallyToShiyanAndFreeArms": true,
+    "description": "Each bootstrap replicate jointly resamples search costs AND per-job execution samples (clean confirmation pair samples for Shiyan and same-backend confirmed free arms; 5-repeat search execution samples for unpaired free arms)."
+  },
+  "paybackGate": {
+    "enabled": true,
+    "decisionObjective": "VERIFIED_ECONOMIC_WIN_VSAFE",
+    "upFrontSkipEnabled": true,
+    "upFrontMinSavingRatioOfOverhead": 0.5,
+    "stage2MinSearchSavingCoreMs": 0,
+    "stage3ConfidenceLevel": 0.9,
+    "stage3BootstrapResamples": 2000,
+    "stage3IncrementalDeploymentCostCoreMs": 0,
+    "stage3SunkCostsAtDecisionTime": [
+      "oneTimeSearchCoreMs",
+      "experienceChargeCoreMs",
+      "verificationCoreMs"
+    ],
+    "stage3AllSunkCostsRemainBilledInTotals": true,
+    "fallbackCandidateKind": "EXPERT_SETUP",
+    "fallbackRule": "3-Stage Measured Selection: Stage 1 narrows candidates per family (batched_gemm and fused_gemm_bias_relu separately; no shape-only deployment). Stage 2 runs controlled paired measurements against the free baseline whenever the searched candidate beats the live billed expert_openblas probe in search (otherwise skips Stage 2 and keeps expert_openblas). Stage 3 deploys candidate k ONLY if V_safe(k) = N * L_90%(S_b - S_k) - O_k > 0 (N=100, L_90% = 10th percentile of 2000-resample paired bootstrap median of S_b - S_k, O_k = 0 ms incremental switching cost; search, experience, and verification are sunk at Stage-3 decision time and remain 100% billed in all reported totals); otherwise keeps expert_openblas. Zero peeking at held-out free arms.",
+    "peeksAtHeldOutFreeArms": false
+  },
+  "sharedVerifiedExperience": {
+    "enabled": true,
+    "historicalSourceReceipts": [
+      "src/lib/optimization-intelligence-plane/receipts/m700-heldout-receipt.json",
+      "src/lib/optimization-intelligence-plane/receipts/m701-heldout-receipt.json",
+      "src/lib/optimization-intelligence-plane/receipts/m702-heldout-receipt.json",
+      "src/lib/optimization-intelligence-plane/receipts/m703-heldout-receipt.json"
+    ],
+    "priorHeldOutSeedsDisallowedForDrawing": true,
+    "historicalCostAccountingRule": "100% of admitted historical experience cost (sum of M700-M703 training/compile/profile experience costs plus admitted historical measurement costs) is charged to experience-using arms (M704_REUSE, M704_TRANSFER) under FULLY_CHARGED_INCLUDING_HISTORICAL. AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS and FULLY_CHARGED_LIVE remain unchanged.",
+    "separateFamilyOptimization": true,
+    "familiesOptimizedSeparately": [
+      "batched_gemm",
+      "fused_gemm_bias_relu"
+    ],
+    "predictBeforeSearch": true,
+    "shapeKey": "(kernelFamily, mTileClass, nv)",
+    "mTileClasses": [
+      "m_lt_6",
+      "m_mod6_clean",
+      "m_mod4_clean",
+      "medium"
+    ]
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "confirmationRule": "Confirm ONCE against bestPre (chosen from 5-repeat search medians before confirmation). 1 billed symmetric warmup pair + 3-stage Group Sequential paired confirmation with Bonferroni alpha-spending: looks at cumulative clean pairs n in [3, 5, 8] with alphas [0.015, 0.015, 0.020] (sum=0.050, FWER<=0.05) + futility early stop at n=5. No double-billed confirmation. Every executed attempt is 100% billed.",
+  "intervalRule": "Honest total-cost 95% bootstrap CI (2000 resamples) jointly resamples search costs and per-job execution samples identically for Shiyan and free arms. A workload wins only if intervals are disjoint (shiyanCi.ciHigh < freeCi.ciLow), confirmation is BETTER, saving >= max(3%, noiseFloorPct), and all answer checks pass.",
+  "paybackGateRule": "3-Stage Measured Selection: Stage 1 narrows candidates per family (batched_gemm and fused_gemm_bias_relu separately; M703 mr4 evidence preserved; no shape-only deployment). Stage 2 runs paired confirmation only when the searched candidate beats the live billed expert_openblas probe (zero peeking at held-out free arms). Stage 3 computes V_safe(k) = 100 * L_90%(S_b - S_k) - O_k from the clean paired confirmation samples (L_90% = one-sided 90% lower bootstrap bound on median per-job saving; search, experience, and verification are sunk at decision time and remain 100% billed in totals; O_k = 0 ms incremental switching cost). Deploy k only if V_safe(k) > 0 and answerCheckPassed; otherwise keep expert_openblas.",
+  "experienceAccountingRule": "Identical 3 rules as M697-M703: AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS divides live M704 experience (hostProfile + kernelCompile + matrixTraining) equally across the 4 consuming held-out workloads; FULLY_CHARGED_LIVE charges 100% of live M704 experience to each workload; FULLY_CHARGED_INCLUDING_HISTORICAL charges 100% of live M704 experience PLUS 100% of admitted M700-M703 historical experience to experience-using arms (M704_REUSE, M704_TRANSFER).",
+  "binaryFairness": "Every backend (DEFAULTS, EXPERT_SETUP, OPENBLAS, LIBXSMM, SHIYAN, OPTUNA_LEVER_PARITY) compiles matrix_trial.c at identical -O3 and links only the libraries it calls (matrix_trial_naive -lm, matrix_trial_openblas -lopenblas -lm, matrix_trial_libxsmm -lxsmm -lopenblas -lm, matrix_trial_shiyan_m704 -lm).",
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "e9f7d5bb16fa9e7de89819a4996809f64bcd65c1d51fc6f6e3ebb385fd65d72f",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T16:11:40.638Z"
+}
