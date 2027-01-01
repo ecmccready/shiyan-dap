@@ -1,0 +1,181 @@
+{
+  "milestone": "M700",
+  "protocolVersion": 1,
+  "evidenceLabel": "CPU_LIVE",
+  "subset": {
+    "family": "small_matrix_kernel",
+    "workloadCount": 4,
+    "workloads": [
+      "batched_gemm:small",
+      "batched_gemm:medium",
+      "fused_gemm_bias_relu:small",
+      "fused_gemm_bias_relu:medium"
+    ],
+    "justification": "Same 4 matrix workloads as M695/M697/M698; M700 combines valid 3-stage Bonferroni alpha-spending sequential confirmation, a pre-confirmation payback gate, honest experience accounting, and FMA-enabled AVX-512 microkernels."
+  },
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587,
+    459839259,
+    69700101,
+    69700999,
+    69700998,
+    69500101,
+    69500102,
+    69800101,
+    69800998,
+    69800999,
+    199315609,
+    201386984,
+    69900998
+  ],
+  "trainingSeeds": [
+    70000101
+  ],
+  "devSeedsExcluded": [
+    70000901,
+    70000998,
+    70000999
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "shiyanArms": [
+    "M700_REUSE",
+    "M700_FLAT",
+    "M700_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M700_REUSE",
+    "jobCount": 100,
+    "secondaryCustomerHorizonJobCount": 1000,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M700_FLAT",
+      "M700_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "reportingHorizons": [
+    1,
+    100,
+    1000,
+    10000
+  ],
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "minConfirmationPairs": 3,
+    "maxConfirmationPairs": 8,
+    "aaPairs": 8,
+    "aaWarmupRuns": 1,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "matrixProxySliceFraction": 0.1,
+    "oneSidedSlownessDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsMatrix": 250
+  },
+  "sequentialConfirmation": {
+    "ruleName": "THREE_STAGE_BONFERRONI_ALPHA_SPENDING_WITH_FUTILITY",
+    "stageCumulativePairs": [
+      3,
+      5,
+      8
+    ],
+    "stageAlphas": [
+      0.015,
+      0.015,
+      0.02
+    ],
+    "totalFamilywiseAlpha": 0.05,
+    "stage1BetterMedianMultiplier": 1.5,
+    "futilityCheckEnabled": true
+  },
+  "paybackGate": {
+    "enabled": true,
+    "minProjectedSavingRatioOfOverhead": 0.5,
+    "fallbackCandidateKind": "DEFAULTS",
+    "peeksAtHeldOutFreeArms": false
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "aaCalibration": {
+    "rootCause": "In M691 v2, measureAa ran defaults_llama with no -t flag inside taskset -c <trialCores>. llama-cli spawned all host threads (4 on the 4-core M691 v2 VM; 8 on an 8-core VM) onto fewer pinned trialCores (2 on 4-core; 6 on 8-core), causing thread oversubscription that spiked Linux PSI CPU pressure (psiCpuSomePct) above M675's 25% exclusion limit (~38% of LLM trials marked disturbed and all 3 LLM A/A checks < 5 clean pairs). Cold OS page-cache load on pair 0 also inflated first-pair variance.",
+    "fix": "Match A/A LLM thread count explicitly to aaThreads = min(2, trialCores.length) pinned to aaThreads dedicated trial cores so A/A never oversubscribes pinned cores, clamp explicit LLM candidate threads to <= trialCores.length, and run 1 untimed OS page-cache warmup before steady-state A/A measurement. Zero M675 exclusion thresholds were loosened.",
+    "m675ThresholdsChanged": false
+  },
+  "confirmationRule": "3-stage Group Sequential paired confirmation with Bonferroni alpha-spending: looks at cumulative clean pairs n in [3, 5, 8] with alphas [0.015, 0.015, 0.020] (sum=0.050, FWER<=0.05). Stops early as BETTER if CI high < -noiseFloorPct (and median < -1.5*noiseFloorPct at n=3), WORSE if CI low > +noiseFloorPct, or FUTILITY_CANNOT_PAY_BACK if optimistic 100-job saving at CI low < non-confirm one-time + spent confirm cost. Every executed attempt is 100% billed to verificationCoreMs.",
+  "paybackGateRule": "Before confirmation, estimate projected 100-job saving from Shiyan's search trial and the pre-freeze training baseline FLOP model (zero peeking at held-out free arms). If projected saving <= 0 or < 0.5x projected overhead (search + 3-pair confirm + amortized experience), fall back to DEFAULTS at 0 ms confirmation cost and record paybackGateTriggered=true.",
+  "binaryFairness": "Every backend (DEFAULTS, EXPERT_SETUP, OPENBLAS, LIBXSMM, SHIYAN, OPTUNA_LEVER_PARITY) compiles matrix_trial.c at identical -O3 and links only the libraries it calls (matrix_trial_naive -lm, matrix_trial_openblas -lopenblas -lm, matrix_trial_libxsmm -lxsmm -lopenblas -lm, matrix_trial_shiyan_m700 -lm).",
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "65d737ada8c56af36ff78f7ee2b5d647b495764c1065ff0764a088a16ec6cf68",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T07:36:45.984Z"
+}
