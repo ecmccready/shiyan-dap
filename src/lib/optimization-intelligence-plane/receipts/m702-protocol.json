@@ -1,0 +1,198 @@
+{
+  "milestone": "M702",
+  "protocolVersion": 1,
+  "evidenceLabel": "CPU_LIVE",
+  "subset": {
+    "family": "small_matrix_kernel",
+    "workloadCount": 4,
+    "workloads": [
+      "batched_gemm:small",
+      "batched_gemm:medium",
+      "fused_gemm_bias_relu:small",
+      "fused_gemm_bias_relu:medium"
+    ],
+    "justification": "Same 4 matrix workloads as M695/M697/M698/M700/M701; M702 introduces honest joint search+execution total-cost intervals, single confirmation, compact MR=8 single-function kernel compilation, 12-pair A/A hygiene, and conservative payback gate."
+  },
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587,
+    459839259,
+    69700101,
+    69700999,
+    69700998,
+    69500101,
+    69500102,
+    69800101,
+    69800998,
+    69800999,
+    199315609,
+    201386984,
+    69900998,
+    70000101,
+    70000901,
+    70000998,
+    70000999,
+    137541270,
+    70100101,
+    70100901,
+    70100998,
+    70100999,
+    738558272
+  ],
+  "trainingSeeds": [
+    70200101
+  ],
+  "devSeedsExcluded": [
+    70200901,
+    70200997,
+    70200998,
+    70200999
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "shiyanArms": [
+    "M702_REUSE",
+    "M702_FLAT",
+    "M702_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M702_REUSE",
+    "jobCount": 100,
+    "secondaryCustomerHorizonJobCount": 1000,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M702_FLAT",
+      "M702_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "reportingHorizons": [
+    1,
+    100,
+    1000,
+    10000
+  ],
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "minConfirmationPairs": 5,
+    "maxConfirmationPairs": 8,
+    "aaPairs": 12,
+    "aaWarmupRuns": 2,
+    "dedicatedNonZeroTrialCore": true,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "matrixProxySliceFraction": 0.1,
+    "oneSidedSlownessDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsMatrix": 250
+  },
+  "sequentialConfirmation": {
+    "ruleName": "TWO_STAGE_BONFERRONI_ALPHA_SPENDING_SINGLE_CONFIRM_WITH_BILLED_WARMUP_AND_FUTILITY",
+    "billedWarmupPairs": 1,
+    "stageCumulativePairs": [
+      5,
+      8
+    ],
+    "stageAlphas": [
+      0.025,
+      0.025
+    ],
+    "totalFamilywiseAlpha": 0.05,
+    "futilityCheckEnabled": true,
+    "confirmOnceOnly": true,
+    "sameBackendPairedEquivalence": true
+  },
+  "intervalIntegrity": {
+    "totalCostIntervalMethod": "JOINT_SEARCH_AND_EXECUTION_BOOTSTRAP",
+    "resamples": 2000,
+    "alpha": 0.05,
+    "appliedIdenticallyToShiyanAndFreeArms": true,
+    "description": "Each bootstrap replicate jointly resamples search costs AND per-job execution samples (clean confirmation pair samples for Shiyan and same-backend confirmed free arms; 5-repeat search execution samples for unpaired free arms)."
+  },
+  "paybackGate": {
+    "enabled": true,
+    "savingDiscountFactor": 0.85,
+    "minProjectedSavingRatioOfOverhead": 0.5,
+    "fallbackCandidateKind": "DEFAULTS",
+    "peeksAtHeldOutFreeArms": false
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "confirmationRule": "Confirm ONCE against bestPre (chosen from 5-repeat search medians before confirmation). 1 billed symmetric warmup pair + 2-stage Group Sequential paired confirmation with Bonferroni alpha-spending: looks at cumulative clean pairs n in [5, 8] with alphas [0.025, 0.025] (sum=0.050, FWER<=0.05) + futility early stop at n=5. No double-billed confirmation. Every executed attempt is 100% billed.",
+  "intervalRule": "Honest total-cost 95% bootstrap CI (2000 resamples) jointly resamples search costs and per-job execution samples identically for Shiyan and free arms. A workload wins only if intervals are disjoint (shiyanCi.ciHigh < freeCi.ciLow), confirmation is BETTER, saving >= max(3%, noiseFloorPct), and all answer checks pass.",
+  "paybackGateRule": "Before confirmation, estimate conservative 100-job saving = 0.85 * 100 * (projectedFree - measuredShiyan) from Shiyan's search trial and pre-freeze median-of-3 baseline FLOP model (zero peeking at held-out free arms). If conservative saving < 0.50x projected overhead (search + warmup+5-pair confirm + amortized experience), fall back to DEFAULTS at 0 ms confirmation cost.",
+  "experienceAccountingRule": "Identical 3 rules as M697-M701: AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS divides live experience (hostProfile + kernelCompile + matrixTraining) equally across the 4 consuming held-out workloads; FULLY_CHARGED_LIVE and FULLY_CHARGED_INCLUDING_HISTORICAL charge 100% to each single workload.",
+  "binaryFairness": "Every backend (DEFAULTS, EXPERT_SETUP, OPENBLAS, LIBXSMM, SHIYAN, OPTUNA_LEVER_PARITY) compiles matrix_trial.c at identical -O3 and links only the libraries it calls (matrix_trial_naive -lm, matrix_trial_openblas -lopenblas -lm, matrix_trial_libxsmm -lxsmm -lopenblas -lm, matrix_trial_shiyan_m702 -lm).",
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "7077f2d07284b1acc8e5fa1ce95497a00bbe235cc122247d08261dabcbcbd762",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T11:34:59.967Z"
+}
