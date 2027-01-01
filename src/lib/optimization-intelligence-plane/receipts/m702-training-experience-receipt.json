@@ -1,0 +1,94 @@
+{
+  "milestone": "M702",
+  "kind": "M702_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 70200101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2027-01-01T11:12:47.013Z",
+  "finishedAtUtc": "2027-01-01T11:12:57.337Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "openblas": "Debian libopenblas-dev 0.3.29+ds-3",
+    "libxsmm": "Debian libxsmm-dev 1.17-4",
+    "kernelSourceSha256": "67581f063df8e84a408db8fe4a7f4098f3d5608c688eed23eae583404d7df38a",
+    "matrixHarnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94"
+  },
+  "costs": {
+    "hostProfileCoreMs": 6.483,
+    "kernelCompileCoreMs": 481.144,
+    "matrixTrainingCoreMs": 108.533
+  },
+  "flopModel": {
+    "interceptCoreMs": 10.9394,
+    "slopeCoreMsPerGflop": 136.1231
+  },
+  "baselineFlopModel": {
+    "interceptCoreMs": 12.8019,
+    "slopeCoreMsPerGflop": 197.4507
+  },
+  "entries": [
+    {
+      "workloadId": "train-gemm-70200101-a",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "small",
+      "m": 6,
+      "n": 7,
+      "k": 6,
+      "batchCount": 6000,
+      "flops": 3024000,
+      "candidateId": "sy_m702_mr6_pf0_n",
+      "role": "shiyan",
+      "coreMs": 11.351,
+      "wallMs": 11.351,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-gemm-70200101-a",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "small",
+      "m": 6,
+      "n": 7,
+      "k": 6,
+      "batchCount": 6000,
+      "flops": 3024000,
+      "candidateId": "expert_openblas",
+      "role": "baseline",
+      "coreMs": 13.399,
+      "wallMs": 13.399,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-70200101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "medium",
+      "m": 15,
+      "n": 14,
+      "k": 18,
+      "batchCount": 1500,
+      "flops": 11340000,
+      "candidateId": "sy_m702_mr6_pf0_f",
+      "role": "shiyan",
+      "coreMs": 12.483,
+      "wallMs": 12.483,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-70200101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "medium",
+      "m": 15,
+      "n": 14,
+      "k": 18,
+      "batchCount": 1500,
+      "flops": 11340000,
+      "candidateId": "expert_openblas",
+      "role": "baseline",
+      "coreMs": 15.041,
+      "wallMs": 15.041,
+      "answerPassed": true
+    }
+  ],
+  "receiptSha256": "b93bdb054ac859f1ed03401b16b208a6b448e1b8f83a55a27b102bb72e4dc659"
+}
