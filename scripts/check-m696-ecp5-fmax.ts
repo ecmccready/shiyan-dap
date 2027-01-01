@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { sha256Canonical } from "../src/lib/optimization-intelligence-plane/m686-hash";
 import {
-  M696_ARMS, M696_BUDGET_WALL_S, M696_PROTOCOL_REL_PATH, M696_PROTOCOL_SHA256, M696_RECEIPT_REL_PATH, M696_REPETITIONS,
+  M696_ARMS, M696_BUDGET_WALL_S, M696_ORIGINAL_FREEZE_COMMIT, M696_ORIGINAL_PROTOCOL_REL_PATH, M696_PROTOCOL_REL_PATH, M696_PROTOCOL_SHA256, M696_RECEIPT_REL_PATH, M696_REPETITIONS,
 } from "../src/lib/ecp5-fmax-search/m696-protocol";
 
 let failures = 0;
@@ -50,8 +50,14 @@ if (existsSync(recPath)) {
   if (commitTime === null) console.log(`SKIP [freeze commit present in git history] (commit ${r.codeCommit} not in this clone)`);
   else {
     check("freeze commit time matches receipt", Date.parse(commitTime) === Date.parse(r.freezeCommitTimeUtc), `${commitTime} vs ${r.freezeCommitTimeUtc}`);
-    const frozenProto = tryGit(["show", `${r.codeCommit}:${M696_PROTOCOL_REL_PATH}`]);
-    check("protocol committed in freeze commit", frozenProto !== null && (JSON.parse(frozenProto) as { protocolSha256?: string }).protocolSha256 === M696_PROTOCOL_SHA256);
+    check("receipt references the original freeze commit", r.codeCommit === M696_ORIGINAL_FREEZE_COMMIT, r.codeCommit);
+    const frozenProto = tryGit(["show", `${M696_ORIGINAL_FREEZE_COMMIT}:${M696_ORIGINAL_PROTOCOL_REL_PATH}`]);
+    const frozenDoc = frozenProto === null ? null : (JSON.parse(frozenProto) as { protocolSha256?: string; protocol?: unknown });
+    check("protocol committed in freeze commit at original path", frozenDoc !== null && frozenDoc.protocolSha256 === M696_PROTOCOL_SHA256);
+    check(
+      "relocated protocol sha matches protocol in freeze commit",
+      frozenDoc !== null && frozenDoc.protocolSha256 === proto.protocolSha256 && sha256Canonical(frozenDoc.protocol) === sha256Canonical((proto as { protocol?: unknown }).protocol) && sha256Canonical(frozenDoc) === sha256Canonical(proto),
+    );
     const frozenRunner = tryGit(["show", `${r.codeCommit}:scripts/run-m696-ecp5-fmax.ts`]);
     check("runner committed in freeze commit", frozenRunner !== null);
   }

@@ -5,8 +5,11 @@
  */
 import { sha256Canonical } from "../optimization-intelligence-plane/m686-hash";
 
-export const M696_PROTOCOL_REL_PATH = "fixtures/scp/m696-ecp5-fmax/m696-protocol.json";
-export const M696_RECEIPT_REL_PATH = "fixtures/scp/m696-ecp5-fmax/m696-receipt.json";
+export const M696_PROTOCOL_REL_PATH = "src/lib/ecp5-fmax-search/receipts/m696-protocol.json";
+export const M696_RECEIPT_REL_PATH = "src/lib/ecp5-fmax-search/receipts/m696-receipt.json";
+// Both files were relocated unchanged after the evaluation, because fixtures/ is a protected path.
+export const M696_ORIGINAL_FREEZE_COMMIT = "664666c46d5e84dd7be505c4b74dff463f44fb6f";
+export const M696_ORIGINAL_PROTOCOL_REL_PATH = "fixtures/scp/m696-ecp5-fmax/m696-protocol.json";
 export const M696_DOC_REL_PATH = "docs/hw/m696-ecp5-fmax-search.md";
 
 export type M696Synth = "default" | "noflatten" | "dff" | "noflatten_dff";

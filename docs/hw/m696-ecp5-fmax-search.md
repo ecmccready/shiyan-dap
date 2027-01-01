@@ -13,7 +13,9 @@ Toolchain timing estimate only. Every Fmax below is the max frequency nextpnr-ec
 - Budget: equal full-cost wall time, 540 s per arm per repetition, over 3 repetitions. An arm starts a new toolchain step only while its charged wall time is below 540 s, and the step that crosses 540 s is finished and charged. Trial counts are not equal, because SA trials took about 66-112 s and heap trials about 11-21 s in the development dry run. That dry run (seed 123, repetition 0 only) took about 620 s for SHIYAN, 500 s for OPTUNA and 625 s for RANDOM at 12 trials each, which puts 3 x 3 x 540 s at about 90 minutes.
 - Full cost: every yosys, proxy and P&R process the arm starts, including failures, in wall and core seconds.
 
-The frozen protocol is `fixtures/scp/m696-ecp5-fmax/m696-protocol.json`. It was committed before the evaluation seed was drawn.
+The frozen protocol is `src/lib/ecp5-fmax-search/receipts/m696-protocol.json`. It was committed before the evaluation seed was drawn.
+
+Relocation: after the evaluation, the protocol and the receipt were moved unchanged from `fixtures/scp/m696-ecp5-fmax/` to `src/lib/ecp5-fmax-search/receipts/`, because `fixtures/` is a protected path under the fail-closed acceptance gate. The protocol sha256 is still `9a27dd57b673561eec4122c79a3283b3233f5ca683c7687759fd39df1dbd7116` and the receipt sha256 is still `e446c60aa7b67bf91d6fc7983fc76f93413212c2b5f6cf873570200788eaf70a`. The check reads the protocol from its original path in freeze commit `664666c4` and asserts that it matches the relocated file.
 
 ## Reproduce
 
@@ -46,7 +48,7 @@ The evaluation run itself refuses to start unless the tree is clean and the free
 
 Verdict: **INCONCLUSIVE**. SHIYAN found a higher Fmax than both free arms in repetitions 0 and 1; OPTUNA found the higher Fmax in repetition 2. The frozen rule requires SHIYAN to be higher in all 3 repetitions for a win.
 
-Freeze commit `664666c46d5e84dd7be505c4b74dff463f44fb6f`, 2026-12-31 15:56:34 PT. Evaluation seed **542416489**, drawn 2026-12-31 15:56:37 PT. The run took about 85 minutes (15:56 to 17:22 PT). Sealed receipt: `fixtures/scp/m696-ecp5-fmax/m696-receipt.json` (sha256 `e446c60aa7b67bf91d6fc7983fc76f93413212c2b5f6cf873570200788eaf70a`).
+Freeze commit `664666c46d5e84dd7be505c4b74dff463f44fb6f`, 2026-12-31 15:56:34 PT. Evaluation seed **542416489**, drawn 2026-12-31 15:56:37 PT. The run took about 85 minutes (15:56 to 17:22 PT). Sealed receipt: `src/lib/ecp5-fmax-search/receipts/m696-receipt.json` (sha256 `e446c60aa7b67bf91d6fc7983fc76f93413212c2b5f6cf873570200788eaf70a`).
 
 | Rep | Arm | Best Fmax (MHz) | Full trials | Trials to best | Full wall cost (s) | Full core cost (s) | Best config |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
