@@ -1,0 +1,64 @@
+{
+  "milestone": "M707",
+  "kind": "M707_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 70700101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2027-01-01T19:33:38.688Z",
+  "finishedAtUtc": "2027-01-01T19:33:42.290Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "openblas": "Debian libopenblas-dev 0.3.29+ds-3",
+    "libxsmm": "Debian libxsmm-dev 1.17-4",
+    "kernelSourceSha256": "a4745cb9fe703bdc3deae65f870fa6ce4687aa3792856ce0ba439eb68a60453d",
+    "matrixHarnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94"
+  },
+  "costs": {
+    "hostProfileCoreMs": 6.32,
+    "kernelCompileCoreMs": 252.172,
+    "matrixTrainingCoreMs": 30.592
+  },
+  "flopModel": {
+    "interceptCoreMs": 15.2955,
+    "slopeCoreMsPerGflop": 0
+  },
+  "baselineFlopModel": {
+    "interceptCoreMs": 8,
+    "slopeCoreMsPerGflop": 0
+  },
+  "entries": [
+    {
+      "workloadId": "train-gemm-70700101-a",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "small",
+      "m": 7,
+      "n": 9,
+      "k": 7,
+      "batchCount": 6000,
+      "flops": 5292000,
+      "candidateId": "sy_m707_mr42_n",
+      "role": "shiyan",
+      "coreMs": 16.83,
+      "wallMs": 16.83,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-70700101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "medium",
+      "m": 16,
+      "n": 15,
+      "k": 14,
+      "batchCount": 1500,
+      "flops": 10080000,
+      "candidateId": "sy_m707_lean_fused_f",
+      "role": "shiyan",
+      "coreMs": 13.761,
+      "wallMs": 13.761,
+      "answerPassed": true
+    }
+  ],
+  "receiptSha256": "2875cc83494d8b46ce7d4579da33ee1b0392a82c9e5441be25b7a7925fff87fd"
+}
