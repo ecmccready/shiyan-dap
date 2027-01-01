@@ -217,12 +217,14 @@ export async function runM697BaselineArm(input: {
   }
 
   let cands: CandidateSpec[] = [];
+  let extraOverheadMs = 0;
   if (arm === "RANDOM_SEARCH") {
     const rng = mulberry32(seed);
     for (let i = 0; i < budget; i++) cands.push(randomMatrixCandidate(workload, rng, i));
   } else if (arm === "OPTUNA") {
-    const res = runEngine("OPTUNA", { workload, budget, seed, workDir });
+    const res = runEngine("OPTUNA", { workload, budget, seed, history: [] });
     cands = [...res.candidates];
+    extraOverheadMs += res.chargedCostMs;
     notes.push(res.note);
   } else if (arm === "FREE_PORTFOLIO") {
     const pool = [openblasCandidate(workload), libxsmmCandidate(workload), expertCandidate(workload)].filter((c): c is CandidateSpec => c !== null);
@@ -236,7 +238,7 @@ export async function runM697BaselineArm(input: {
     measured.push(m);
     if (!chosen || better(m, chosen)) chosen = m;
   }
-  return { chosen: chosen!, measured, searchCostMs: measured.reduce((a, m) => a + m.costMs, 0), notes };
+  return { chosen: chosen!, measured, searchCostMs: measured.reduce((a, m) => a + m.costMs, 0) + extraOverheadMs, notes };
 }
 
 function predictFromTraining(
