@@ -412,6 +412,8 @@ jobs:
         run: npx tsx scripts/check-m697-benchmark.ts
       - name: M698 matrix one-time-cost reduction protocol & receipt check
         run: npx tsx scripts/check-m698-benchmark.ts
+      - name: M700 cheaper-confirmation & FMA matrix protocol & receipt check
+        run: npx tsx scripts/check-m700-benchmark.ts
 
       - name: Production build
         run: npm run build
