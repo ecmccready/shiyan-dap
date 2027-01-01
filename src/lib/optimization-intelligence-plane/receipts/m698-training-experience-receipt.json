@@ -1,0 +1,86 @@
+{
+  "milestone": "M698",
+  "kind": "M698_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 69800101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2027-01-01T04:06:46.840Z",
+  "finishedAtUtc": "2027-01-01T04:06:53.133Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "openblas": "Debian libopenblas-dev 0.3.29+ds-3",
+    "libxsmm": "Debian libxsmm-dev 1.17-4",
+    "kernelSourceSha256": "3e6bd8308ad7c10cc3490d4480e4e18b79d8c06d6f185884d0693c140992d47b",
+    "matrixHarnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94"
+  },
+  "costs": {
+    "hostProfileCoreMs": 5.448,
+    "kernelCompileCoreMs": 562.277,
+    "matrixTrainingCoreMs": 102.084
+  },
+  "flopModel": {
+    "interceptCoreMs": 17.2014,
+    "slopeCoreMsPerGflop": 7.1909
+  },
+  "entries": [
+    {
+      "workloadId": "train-gemm-69800101-a",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "small",
+      "m": 8,
+      "n": 8,
+      "k": 7,
+      "batchCount": 6000,
+      "flops": 5376000,
+      "candidateId": "sy_m698_mr6_pf0_n",
+      "coreMs": 17.2096,
+      "wallMs": 17.2096,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-gemm-69800101-b",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "medium",
+      "m": 13,
+      "n": 19,
+      "k": 13,
+      "batchCount": 1500,
+      "flops": 9633000,
+      "candidateId": "sy_m698_mr4_pf0_n",
+      "coreMs": 16.1023,
+      "wallMs": 16.1023,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-69800101-a",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "small",
+      "m": 7,
+      "n": 8,
+      "k": 8,
+      "batchCount": 6000,
+      "flops": 5376000,
+      "candidateId": "sy_m698_mr6_pf0_f",
+      "coreMs": 17.5952,
+      "wallMs": 17.5952,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-69800101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "medium",
+      "m": 17,
+      "n": 17,
+      "k": 13,
+      "batchCount": 1500,
+      "flops": 11271000,
+      "candidateId": "sy_m698_mr4_pf0_f",
+      "coreMs": 18.1262,
+      "wallMs": 18.1262,
+      "answerPassed": true
+    }
+  ],
+  "receiptSha256": "a4d1aad00a0da6cd06e2b8963f238f0fcbeaf3d110f7619eedb5a62a29f27ac6"
+}
