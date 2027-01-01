@@ -424,6 +424,8 @@ jobs:
         run: npx tsx scripts/check-m703-benchmark.ts
       - name: M705 matrix-win large-gain kernels & up-front skip protocol & receipt check
         run: npx tsx scripts/check-m705-benchmark.ts
+      - name: M706 matrix-win compile<=281ms, paired-search confirm & lean binary protocol & receipt check
+        run: npx tsx scripts/check-m706-benchmark.ts
 
       - name: Production build
         run: npm run build

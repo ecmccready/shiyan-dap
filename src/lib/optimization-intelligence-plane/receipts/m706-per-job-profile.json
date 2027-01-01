@@ -1,0 +1,183 @@
+{
+  "milestone": "M706",
+  "kind": "M706_MEASURED_PER_JOB_PROFILE",
+  "evidenceLabel": "CPU_LIVE",
+  "diagnosticOnly": true,
+  "feedsVerdict": false,
+  "measuredAtUtc": "2027-01-01T18:38:34.888Z",
+  "trainingSeed": 70600101,
+  "corePinned": 2,
+  "warmups": 2,
+  "measuredRuns": 9,
+  "method": "Instrumented driver replicating matrix_trial.c flow, compiled with the same flags/libraries as each benchmark binary. startup = parent pre-spawn CLOCK_MONOTONIC to child main() entry. Medians over interleaved runs. Diagnostic only; did not feed the held-out verdict.",
+  "results": [
+    {
+      "workloadId": "train-gemm-70600101-a",
+      "kernelFamily": "batched_gemm",
+      "shape": "5x5x8 b=6000",
+      "innerRepeats": 4,
+      "checksums": {
+        "openblas": "5.672512781032e+00 N 150000",
+        "libxsmm": "5.672512781031e+00 N 150000",
+        "shiyanLean": "5.672512781032e+00 N 150000"
+      },
+      "bitExact": false,
+      "openblas": {
+        "startupMs": 4.034,
+        "preMainMs": 0.003,
+        "fillMs": 1.211,
+        "libInitMs": 0.006,
+        "kernelMs": 1.454,
+        "writeMs": 1.458,
+        "totalMs": 8.61,
+        "runs": 9
+      },
+      "libxsmm": {
+        "startupMs": 3.978,
+        "preMainMs": 0.007,
+        "fillMs": 1.224,
+        "libInitMs": 2.024,
+        "kernelMs": 2.087,
+        "writeMs": 1.47,
+        "totalMs": 11.701,
+        "runs": 9
+      },
+      "shiyanLean": {
+        "startupMs": 2.375,
+        "preMainMs": 0.006,
+        "fillMs": 1.509,
+        "libInitMs": 0,
+        "kernelMs": 1.067,
+        "writeMs": 1.43,
+        "totalMs": 6.92,
+        "runs": 9
+      }
+    },
+    {
+      "workloadId": "train-gemm-70600101-b",
+      "kernelFamily": "batched_gemm",
+      "shape": "19x16x20 b=1500",
+      "innerRepeats": 4,
+      "checksums": {
+        "openblas": "1.690379949938e+03 N 456000",
+        "libxsmm": "1.690379949938e+03 N 456000",
+        "shiyanLean": "1.690379949938e+03 N 456000"
+      },
+      "bitExact": true,
+      "openblas": {
+        "startupMs": 4.212,
+        "preMainMs": 0.003,
+        "fillMs": 2.732,
+        "libInitMs": 0.007,
+        "kernelMs": 2.776,
+        "writeMs": 3.95,
+        "totalMs": 14.289,
+        "runs": 9
+      },
+      "libxsmm": {
+        "startupMs": 4.378,
+        "preMainMs": 0.009,
+        "fillMs": 2.776,
+        "libInitMs": 2.055,
+        "kernelMs": 3.867,
+        "writeMs": 3.984,
+        "totalMs": 18.089,
+        "runs": 9
+      },
+      "shiyanLean": {
+        "startupMs": 2.639,
+        "preMainMs": 0.006,
+        "fillMs": 3.394,
+        "libInitMs": 0,
+        "kernelMs": 3.334,
+        "writeMs": 3.636,
+        "totalMs": 14.044,
+        "runs": 9
+      }
+    },
+    {
+      "workloadId": "train-fused-70600101-a",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "shape": "9x9x5 b=6000",
+      "innerRepeats": 4,
+      "checksums": {
+        "openblas": "2.075978267654e+05 N 486000",
+        "libxsmm": "2.075978267654e+05 N 486000",
+        "shiyanLean": "2.075978267654e+05 N 486000"
+      },
+      "bitExact": true,
+      "openblas": {
+        "startupMs": 3.648,
+        "preMainMs": 0.003,
+        "fillMs": 1.387,
+        "libInitMs": 0.007,
+        "kernelMs": 3.609,
+        "writeMs": 4.309,
+        "totalMs": 13.497,
+        "runs": 9
+      },
+      "libxsmm": {
+        "startupMs": 3.786,
+        "preMainMs": 0.007,
+        "fillMs": 1.408,
+        "libInitMs": 2.078,
+        "kernelMs": 4.435,
+        "writeMs": 3.637,
+        "totalMs": 16.614,
+        "runs": 9
+      },
+      "shiyanLean": {
+        "startupMs": 2.11,
+        "preMainMs": 0.006,
+        "fillMs": 1.707,
+        "libInitMs": 0,
+        "kernelMs": 2.369,
+        "writeMs": 4.373,
+        "totalMs": 10.951,
+        "runs": 9
+      }
+    },
+    {
+      "workloadId": "train-fused-70600101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "shape": "14x19x19 b=1500",
+      "innerRepeats": 4,
+      "checksums": {
+        "openblas": "2.372614762144e+05 N 399000",
+        "libxsmm": "2.372614762144e+05 N 399000",
+        "shiyanLean": "2.372614762144e+05 N 399000"
+      },
+      "bitExact": true,
+      "openblas": {
+        "startupMs": 4.416,
+        "preMainMs": 0.003,
+        "fillMs": 2.499,
+        "libInitMs": 0.007,
+        "kernelMs": 3.652,
+        "writeMs": 3.366,
+        "totalMs": 15.024,
+        "runs": 9
+      },
+      "libxsmm": {
+        "startupMs": 4.114,
+        "preMainMs": 0.009,
+        "fillMs": 2.489,
+        "libInitMs": 2.06,
+        "kernelMs": 4.461,
+        "writeMs": 3.303,
+        "totalMs": 18.373,
+        "runs": 9
+      },
+      "shiyanLean": {
+        "startupMs": 2.773,
+        "preMainMs": 0.006,
+        "fillMs": 3.096,
+        "libInitMs": 0,
+        "kernelMs": 3.569,
+        "writeMs": 3.406,
+        "totalMs": 13.582,
+        "runs": 9
+      }
+    }
+  ]
+}
