@@ -1,0 +1,178 @@
+{
+  "milestone": "M697",
+  "protocolVersion": 1,
+  "evidenceLabel": "CPU_LIVE",
+  "subset": {
+    "family": "small_matrix_kernel",
+    "workloadCount": 4,
+    "workloads": [
+      "batched_gemm:small",
+      "batched_gemm:medium",
+      "fused_gemm_bias_relu:small",
+      "fused_gemm_bias_relu:medium"
+    ],
+    "justification": "M695 showed the largest losses on the 4 matrix workloads (-35.1% to -54.2%); M697 targets this exact subset with compact AVX-512 structural microkernels, clean per-backend linking, analytic pruning, and low-overhead experience reuse."
+  },
+  "decisionSeed": 459839259,
+  "decisionSeedOrigin": {
+    "originalFreezeCommit": "4e0fcb682386d6091d98e8eef8e6aa16d1114b3c",
+    "originalFreezeCommitTimeUtc": "2027-01-01T01:37:53.000Z",
+    "originalSeedDrawnAtUtc": "2027-01-01T01:37:55.839Z",
+    "rerunReason": "Rerunning on the already-drawn seed 459839259 after fixing the paired confirmation CI bug (nonexistent cmp.deltaPctCi) and TS type fixes from 85c0a222 without altering levers, budgets, pruning thresholds, kernel set, or cost rules; pre-registered to prevent seed-shopping."
+  },
+  "seedHistory": [
+    {
+      "seed": 835147231,
+      "freezeCommit": "ca5e8cce",
+      "status": "crashed_before_arm_results",
+      "detail": "Crashed right after A/A calibration on OPTUNA engine call signature bug before any arm results were produced. Fixed and re-frozen in 74779677."
+    },
+    {
+      "seed": 910718528,
+      "freezeCommit": "74779677",
+      "status": "crashed_before_arm_results",
+      "detail": "Crashed right after A/A calibration on missing history:[] in OPTUNA EngineContext before any arm results were produced. Fixed and re-frozen in 761eb513."
+    },
+    {
+      "seed": 262400540,
+      "freezeCommit": "761eb513",
+      "status": "crashed_before_arm_results",
+      "detail": "Crashed right after A/A calibration on OPTUNA_LEVER_PARITY CLI args mismatch with optuna_suggest.py before any arm results were produced. Fixed and re-frozen in 4e0fcb68."
+    },
+    {
+      "seed": 459839259,
+      "freezeCommit": "4e0fcb68",
+      "status": "completed_broken_confirmation_preregistered_for_rerun",
+      "sealedReceiptSha256": "3140b7a9cf03597ed8697b13536d93f1d4d60a164bc09787b1595260329a07e7",
+      "detail": "Drawn at 2027-01-01T01:37:55.839Z after freeze 4e0fcb68 (2027-01-01T01:37:53.000Z). Completed and sealed untracked receipt (primary=INCONCLUSIVE 0/4, strict=INCONCLUSIVE 0/4) because confirmM697PairedCoreMs referenced nonexistent cmp.deltaPctCi, forcing every confirmation verdict to INCONCLUSIVE. Pre-registered as the decision seed for the bug-fixed rerun so no seed-shopping can occur."
+    },
+    {
+      "seed": 262437587,
+      "freezeCommit": "85c0a222",
+      "status": "drawn_and_abandoned",
+      "detail": "Drawn after 85c0a222 erroneously excluded 459839259; run was killed early before any arm results were produced to prevent seed-shopping. Permanently excluded."
+    }
+  ],
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587
+  ],
+  "trainingSeeds": [
+    69700101
+  ],
+  "devSeedsExcluded": [
+    69700999,
+    69700998,
+    69500101,
+    69500102
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "shiyanArms": [
+    "M697_REUSE",
+    "M697_FLAT",
+    "M697_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M697_REUSE",
+    "jobCount": 100,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M697_FLAT",
+      "M697_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "confirmationPairs": 8,
+    "aaPairs": 8,
+    "aaWarmupRuns": 1,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "matrixProxySliceFraction": 0.1,
+    "residualDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsMatrix": 250
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "aaCalibration": {
+    "rootCause": "In M691 v2, measureAa ran defaults_llama with no -t flag inside taskset -c <trialCores>. llama-cli spawned all host threads (4 on the 4-core M691 v2 VM; 8 on an 8-core VM) onto fewer pinned trialCores (2 on 4-core; 6 on 8-core), causing thread oversubscription that spiked Linux PSI CPU pressure (psiCpuSomePct) above M675's 25% exclusion limit (~38% of LLM trials marked disturbed and all 3 LLM A/A checks < 5 clean pairs). Cold OS page-cache load on pair 0 also inflated first-pair variance.",
+    "fix": "Match A/A LLM thread count explicitly to aaThreads = min(2, trialCores.length) pinned to aaThreads dedicated trial cores so A/A never oversubscribes pinned cores, clamp explicit LLM candidate threads to <= trialCores.length, and run 1 untimed OS page-cache warmup before steady-state A/A measurement. Zero M675 exclusion thresholds were loosened.",
+    "m675ThresholdsChanged": false
+  },
+  "binaryFairness": "Every backend (DEFAULTS, EXPERT_SETUP, OPENBLAS, LIBXSMM, SHIYAN, OPTUNA_LEVER_PARITY) runs a cleanly linked binary containing only the libraries it calls (matrix_trial_naive -lm, matrix_trial_openblas -lopenblas -lm, matrix_trial_libxsmm -lxsmm -lopenblas -lm, matrix_trial_shiyan -lm).",
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "cd8303456f6b3cbe19b71e4d2d6ef5ee4b23c5c2c893cfa95066c032a8b587bd",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T02:32:03.827Z"
+}

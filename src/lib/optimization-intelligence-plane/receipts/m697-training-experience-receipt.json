@@ -1,0 +1,78 @@
+{
+  "milestone": "M697",
+  "kind": "M697_PRE_FREEZE_TRAINING_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeed": 69700101,
+  "heldOutSeedKnown": false,
+  "startedAtUtc": "2027-01-01T01:35:25.625Z",
+  "finishedAtUtc": "2027-01-01T01:35:31.718Z",
+  "host": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "openblas": "Debian libopenblas-dev 0.3.29+ds-3",
+    "libxsmm": "Debian libxsmm-dev 1.17-4",
+    "kernelSourceSha256": "84214d1a2adcd702c2a2f03bc1cdf7d2d9e4f0270b6e835e99219f1ff6f0d3b4",
+    "matrixHarnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94"
+  },
+  "costs": {
+    "hostProfileCoreMs": 5.481,
+    "kernelCompileCoreMs": 841.385,
+    "matrixTrainingCoreMs": 93.53
+  },
+  "entries": [
+    {
+      "workloadId": "train-gemm-69700101-a",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "small",
+      "m": 5,
+      "n": 8,
+      "k": 5,
+      "batchCount": 6000,
+      "candidateId": "sy_m697_mr4_pf0_n",
+      "coreMs": 11.0462,
+      "wallMs": 11.0462,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-gemm-69700101-b",
+      "kernelFamily": "batched_gemm",
+      "sizeBucket": "medium",
+      "m": 15,
+      "n": 16,
+      "k": 14,
+      "batchCount": 1500,
+      "candidateId": "sy_m697_mr4_pf0_n",
+      "coreMs": 17.0578,
+      "wallMs": 17.0578,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-69700101-a",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "small",
+      "m": 8,
+      "n": 5,
+      "k": 6,
+      "batchCount": 6000,
+      "candidateId": "sy_m697_mr6_pf0_f",
+      "coreMs": 14.1981,
+      "wallMs": 14.1981,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "train-fused-69700101-b",
+      "kernelFamily": "fused_gemm_bias_relu",
+      "sizeBucket": "medium",
+      "m": 18,
+      "n": 18,
+      "k": 14,
+      "batchCount": 1500,
+      "candidateId": "sy_m697_mr4_pf0_f",
+      "coreMs": 21.1135,
+      "wallMs": 21.1135,
+      "answerPassed": true
+    }
+  ],
+  "receiptSha256": "8721db9ed3da0f339c586d6762dda01a9d3907d73b6991866f3dce05d097b629"
+}
