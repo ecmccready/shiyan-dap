@@ -314,7 +314,7 @@ async function main(): Promise<void> {
     },
     customerSavingsStatus: PLANE_BOUNDARY.customerSavingsStatus,
     virtualSiliconStatus: PLANE_BOUNDARY.virtualSiliconStatus,
-    ecp5BoardReadiness: PLANE_BOUNDARY.ecp5BoardReadiness,
+    ecp5BoardReadiness: "0 of 5 (needs real board)",
     physicalBoardStatus: "needs real board",
     gpuTpuStatus: PLANE_BOUNDARY.gpuTpuStatus,
     billingWritesEnabled: false,

@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
+  bootstrapMedianCi,
   calibrateNoiseFloorFromAA,
   median,
   pinCurrentHarnessToCores,
@@ -220,7 +221,7 @@ export async function runM697BaselineArm(input: {
   let extraOverheadMs = 0;
   if (arm === "RANDOM_SEARCH") {
     const rng = mulberry32(seed);
-    for (let i = 0; i < budget; i++) cands.push(randomMatrixCandidate(workload, rng, i));
+    for (let i = 0; i < budget; i++) cands.push(randomMatrixCandidate(workload, rng, "RANDOM_SEARCH"));
   } else if (arm === "OPTUNA") {
     const res = runEngine("OPTUNA", { workload, budget, seed, history: [] });
     cands = [...res.candidates];
@@ -229,7 +230,7 @@ export async function runM697BaselineArm(input: {
   } else if (arm === "FREE_PORTFOLIO") {
     const pool = [openblasCandidate(workload), libxsmmCandidate(workload), expertCandidate(workload)].filter((c): c is CandidateSpec => c !== null);
     const rng = mulberry32(seed);
-    while (pool.length < budget) pool.push(randomMatrixCandidate(workload, rng, pool.length));
+    while (pool.length < budget) pool.push(randomMatrixCandidate(workload, rng, "RANDOM_SEARCH"));
     cands = pool.slice(0, budget);
   }
   let chosen: M693MeasuredCandidate | null = null;
@@ -444,28 +445,31 @@ export async function confirmM697PairedCoreMs(input: {
   );
   const clean = cmp.attempts.filter((a) => !a.excluded);
   const verificationCoreMs = cmp.attempts.reduce((acc, a) => acc + a.trialA.totalCostCoreMs + a.trialB.totalCostCoreMs, 0);
-  const answerCheckPassed = verifyAnswerOutput(workload, candOut);
+  const answerCheckPassed = cmp.allOutputChecksPassed && verifyAnswerOutput(workload, candOut) && verifyAnswerOutput(workload, baseOut);
   const candCore = clean.map((a) => a.trialB.totalCostCoreMs);
   const candWall = clean.map((a) => a.trialB.wallMs);
   const baseCore = clean.map((a) => a.trialA.totalCostCoreMs);
   const baseWall = clean.map((a) => a.trialA.wallMs);
-  const deltas = clean.map((a) => ((a.trialA.totalCostCoreMs - a.trialB.totalCostCoreMs) / Math.max(1e-6, a.trialA.totalCostCoreMs)) * 100);
   const medianCand = candCore.length > 0 ? median(candCore) : Number.POSITIVE_INFINITY;
   const medianBase = baseCore.length > 0 ? median(baseCore) : Number.POSITIVE_INFINITY;
   const medianCandWall = candWall.length > 0 ? median(candWall) : Number.POSITIVE_INFINITY;
   const medianBaseWall = baseWall.length > 0 ? median(baseWall) : Number.POSITIVE_INFINITY;
-  const deltaCi = deltas.length > 0 ? cmp.deltaPctCi : { median: 0, ciLow: 0, ciHigh: 0, resamples: 0, alpha: 0.05 };
-  let verdict: M693ConfirmationResult["verdict"] = "INCONCLUSIVE";
-  if (clean.length >= 5) {
-    if (deltaCi.ciLow >= noiseFloorPct) verdict = "BETTER";
-    else if (deltaCi.ciHigh <= -noiseFloorPct) verdict = "WORSE";
-    else verdict = "NO_CLEAR_DIFFERENCE";
-  }
+  // Paired % delta on core_ms: negative means candidate is cheaper than baseline (matches M693/M695).
+  const pairedDeltas = clean.map((a) => ((a.trialB.totalCostCoreMs - a.trialA.totalCostCoreMs) / Math.max(1e-6, a.trialA.totalCostCoreMs)) * 100);
+  const ci = pairedDeltas.length > 0 ? bootstrapMedianCi(pairedDeltas, seed + 17) : { median: 0, ciLow: 0, ciHigh: 0 };
+  let verdict: M693ConfirmationResult["verdict"] = "NO_CLEAR_DIFFERENCE";
+  if (clean.length < 5 || !answerCheckPassed) verdict = "INCONCLUSIVE";
+  else if (ci.ciHigh < -noiseFloorPct) verdict = "BETTER";
+  else if (ci.ciLow > noiseFloorPct) verdict = "WORSE";
   return {
+    candidateId: candidate.candidateId,
+    baselineId: baseline.candidateId,
+    candidateCores: 1,
+    baselineCores: 1,
     verdict,
     cleanPairs: clean.length,
     totalAttempts: cmp.attempts.length,
-    coreMsDeltaPctCi: deltaCi,
+    coreMsDeltaPctCi: { median: ci.median, ciLow: ci.ciLow, ciHigh: ci.ciHigh },
     medianCandidateCoreMs: medianCand,
     medianBaselineCoreMs: medianBase,
     medianCandidateWallMs: medianCandWall,
