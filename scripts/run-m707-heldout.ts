@@ -122,8 +122,8 @@ function fromBaseline(arm: M707ArmId, seed: number, r: M693ArmRunResult): ArmRec
   return { arm, seed, candidate: r.chosen.candidate, answerPassed: r.chosen.answerPassed, oneTimeSearchCoreMs: r.searchCostMs, executionCoreMs: r.chosen.costMs, executionWallMs: r.chosen.wallMs, fellBackToFlat: false, residualPct: null, notes: r.notes };
 }
 
-function fromShiyan(arm: M707ArmId, seed: number, r: M695ArmResult): ArmRecord {
-  return { arm, seed, candidate: r.chosen.candidate, answerPassed: r.chosen.answerPassed, oneTimeSearchCoreMs: r.searchCostMs, executionCoreMs: r.chosen.costMs, executionWallMs: r.chosen.wallMs, fellBackToFlat: r.fellBackToFlat, residualPct: r.residualPct, notes: r.notes };
+function fromShiyan(arm: M707ArmId, seed: number, r: M695ArmResult & { readonly pairedSearchSample?: M707PairedSearchSample }): ArmRecord {
+  return { arm, seed, candidate: r.chosen.candidate, answerPassed: r.chosen.answerPassed, oneTimeSearchCoreMs: r.searchCostMs, executionCoreMs: r.chosen.costMs, executionWallMs: r.chosen.wallMs, fellBackToFlat: r.fellBackToFlat, residualPct: r.residualPct, notes: r.notes, pairedSearchSample: r.pairedSearchSample };
 }
 
 function label(input: {
