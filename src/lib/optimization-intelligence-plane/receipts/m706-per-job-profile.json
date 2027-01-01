@@ -1,0 +1,120 @@
+{
+  "milestone": "M706",
+  "evidenceLabel": "CPU_LIVE",
+  "corePinned": 2,
+  "note": "5-stage per-job breakdown (startup incl. ELF/so load, lib_init, fill, kernel, write) showing why lean -lm binary (sy_m706_lean_mr4_{n,f}) saves ~1.5-2.0ms/job in startup over OpenBLAS/LIBXSMM in addition to AVX-512 microkernel + fused bias-ReLU speedups.",
+  "shapes": [
+    {
+      "shape": "gemm-a 5x5x9 b=6000",
+      "openblas": {
+        "startupMs": 2.82,
+        "libInitMs": 0,
+        "fillMs": 1.79,
+        "kernelMs": 0.84,
+        "writeMs": 2.19,
+        "totalMs": 7.65
+      },
+      "libxsmm": {
+        "startupMs": 2.48,
+        "libInitMs": 0.78,
+        "fillMs": 1.4,
+        "kernelMs": 0.76,
+        "writeMs": 2.11,
+        "totalMs": 7.54
+      },
+      "shiyanLean": {
+        "startupMs": 1.08,
+        "libInitMs": 0,
+        "fillMs": 1.87,
+        "kernelMs": 0.61,
+        "writeMs": 1.7,
+        "totalMs": 5.26,
+        "deltaVsOpenblasPct": -31.24
+      }
+    },
+    {
+      "shape": "gemm-b 13x19x13 b=1500",
+      "openblas": {
+        "startupMs": 3.18,
+        "libInitMs": 0.01,
+        "fillMs": 2.13,
+        "kernelMs": 1.56,
+        "writeMs": 5.51,
+        "totalMs": 12.39
+      },
+      "libxsmm": {
+        "startupMs": 2.6,
+        "libInitMs": 0.9,
+        "fillMs": 1.66,
+        "kernelMs": 1.47,
+        "writeMs": 5.11,
+        "totalMs": 11.75
+      },
+      "shiyanLean": {
+        "startupMs": 1.16,
+        "libInitMs": 0,
+        "fillMs": 1.99,
+        "kernelMs": 1.23,
+        "writeMs": 4.6,
+        "totalMs": 8.98,
+        "deltaVsOpenblasPct": -27.52
+      }
+    },
+    {
+      "shape": "fused-a 9x6x7 b=6000",
+      "openblas": {
+        "startupMs": 2.66,
+        "libInitMs": 0,
+        "fillMs": 1.67,
+        "kernelMs": 1.27,
+        "writeMs": 3.79,
+        "totalMs": 9.39
+      },
+      "libxsmm": {
+        "startupMs": 2.6,
+        "libInitMs": 0.66,
+        "fillMs": 1.77,
+        "kernelMs": 1.33,
+        "writeMs": 3.22,
+        "totalMs": 9.59
+      },
+      "shiyanLean": {
+        "startupMs": 1.22,
+        "libInitMs": 0,
+        "fillMs": 2.15,
+        "kernelMs": 1.07,
+        "writeMs": 3.44,
+        "totalMs": 7.89,
+        "deltaVsOpenblasPct": -15.97
+      }
+    },
+    {
+      "shape": "fused-b 16x17x20 b=1500",
+      "openblas": {
+        "startupMs": 3.04,
+        "libInitMs": 0,
+        "fillMs": 2.77,
+        "kernelMs": 1.74,
+        "writeMs": 5.33,
+        "totalMs": 12.89
+      },
+      "libxsmm": {
+        "startupMs": 3.17,
+        "libInitMs": 0.81,
+        "fillMs": 3.21,
+        "kernelMs": 2.04,
+        "writeMs": 5,
+        "totalMs": 14.25
+      },
+      "shiyanLean": {
+        "startupMs": 1.27,
+        "libInitMs": 0,
+        "fillMs": 3.28,
+        "kernelMs": 1.61,
+        "writeMs": 4.74,
+        "totalMs": 10.9,
+        "deltaVsOpenblasPct": -15.44
+      }
+    }
+  ]
+}
