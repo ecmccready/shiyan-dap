@@ -349,32 +349,36 @@ export async function runM697ParityArm(input: {
 }): Promise<M695ArmResult> {
   const { workload, space, seed, workDir } = input;
   const pool: CandidateSpec[] = [...space.candidates, openblasCandidate(workload), libxsmmCandidate(workload)].filter((c): c is CandidateSpec => c !== null);
+  const ids = pool.map((c) => c.candidateId);
   const measured: M695Measured[] = [];
-  const history: { idx: number; value: number }[] = [];
+  const history: { id: string; cost: number }[] = [];
   let optunaCost = 0;
   let asks = 0;
   const budget = Math.min(M697_BUDGETS.parityOptunaTrials, pool.length);
-  const seen = new Set<number>();
+  const seen = new Set<string>();
 
-  while (measured.length < budget && asks < budget * 3) {
-    asks++;
+  while (measured.length < budget && asks < 40) {
     const t0 = performance.now();
     const out = execFileSync(
       "python3",
-      [path.join(HW_DIR, "optuna_suggest.py"), "--mode", "ask", "--n-choices", String(pool.length), "--seed", String(seed), "--history-json", JSON.stringify(history)],
+      [path.join(HW_DIR, "optuna_suggest.py"), "--seed", String(seed + 31 * asks), "--space", JSON.stringify(ids), "--history", JSON.stringify(history)],
       { encoding: "utf8" },
     );
     optunaCost += performance.now() - t0;
-    const idx = (JSON.parse(out) as { idx: number }).idx;
-    if (seen.has(idx)) {
-      const prev = measured.find((m) => m.candidate.candidateId === pool[idx]!.candidateId);
-      history.push({ idx, value: prev && prev.answerPassed ? prev.costMs : 1e9 });
+    asks++;
+    const parsed = JSON.parse(out) as { ok: boolean; choice?: string };
+    if (!parsed.ok || !parsed.choice) throw new Error("optuna suggestion failed");
+    const choice = parsed.choice;
+    if (seen.has(choice)) {
+      const prev = measured.find((m) => m.candidate.candidateId === choice);
+      history.push({ id: choice, cost: prev && prev.answerPassed ? prev.costMs : 1e9 });
       continue;
     }
-    seen.add(idx);
-    const m = await measureM697(workload, pool[idx]!, workDir, { tag: `opt-${measured.length}` });
+    seen.add(choice);
+    const cand = pool.find((c) => c.candidateId === choice)!;
+    const m = await measureM697(workload, cand, workDir, { tag: `opt-${measured.length}` });
     measured.push(m);
-    history.push({ idx, value: m.answerPassed ? m.costMs : 1e9 });
+    history.push({ id: choice, cost: m.answerPassed ? m.costMs : 1e9 });
   }
   const chosen = pickBest(measured);
   return {

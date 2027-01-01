@@ -20,7 +20,8 @@
     121214465,
     188711338,
     835147231,
-    910718528
+    910718528,
+    262400540
   ],
   "trainingSeeds": [
     69700101
@@ -129,7 +130,7 @@
     "autoMergeAllowed": false
   },
   "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
-  "protocolSha256": "3d252183985760291da1b342f9c9b9d4dd2d81ff345101a9a4c6aa5219ea5821",
+  "protocolSha256": "481d93b5186d9991858a2e643097fa32633f179a002f8ab1fbcca5915ceb0c47",
   "frozenBeforeHeldOutSeed": true,
-  "frozenAtUtc": "2027-01-01T01:36:49.248Z"
+  "frozenAtUtc": "2027-01-01T01:37:53.033Z"
 }

@@ -22,7 +22,7 @@ export const M697_TRAINING_RECEIPT_REL_PATH = `${M697_RECEIPT_DIR}/m697-training
 export const M697_RECEIPT_REL_PATH = `${M697_RECEIPT_DIR}/m697-heldout-receipt.json` as const;
 
 /** Every seed ever used for M691/M693/M695 held-out or pilot draws. */
-export const M697_EXCLUDED_SEEDS = [...M695_EXCLUDED_SEEDS, 188711338, 835147231, 910718528] as const;
+export const M697_EXCLUDED_SEEDS = [...M695_EXCLUDED_SEEDS, 188711338, 835147231, 910718528, 262400540] as const;
 
 /** Public pre-freeze training seed (disjoint from excluded seeds, M695 training seeds, and dev seed 69700999). */
 export const M697_TRAINING_SEEDS = [69700101] as const;
