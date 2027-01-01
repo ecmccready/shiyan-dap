@@ -221,9 +221,9 @@ export async function runM697BaselineArm(input: {
     const rng = mulberry32(seed);
     for (let i = 0; i < budget; i++) cands.push(randomMatrixCandidate(workload, rng, i));
   } else if (arm === "OPTUNA") {
-    const res = runEngine({ engineId: "OPTUNA", workload, budget, seed, workDir });
+    const res = runEngine("OPTUNA", { workload, budget, seed, workDir });
     cands = [...res.candidates];
-    notes.push(...res.notes);
+    notes.push(res.note);
   } else if (arm === "FREE_PORTFOLIO") {
     const pool = [openblasCandidate(workload), libxsmmCandidate(workload), expertCandidate(workload)].filter((c): c is CandidateSpec => c !== null);
     const rng = mulberry32(seed);
