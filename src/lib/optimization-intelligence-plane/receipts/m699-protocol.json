@@ -1,0 +1,168 @@
+{
+  "milestone": "M699",
+  "protocolVersion": 1,
+  "workloadScope": {
+    "subset": "cpu_llm_inference",
+    "count": 2,
+    "models": [
+      "smol360-q4",
+      "qwen05-q4"
+    ],
+    "derivedFrom": "deriveWorkloads(seed, \"heldout\").filter(w => w.family === \"cpu_llm_inference\" && M699_WORKLOAD_SCOPE.models.includes(w.modelId))",
+    "justification": "Predeclared 2-workload LLM subset targeting the exact two LLM workloads where M695 lost (+10.7% on smol360-q4, +14.5% on qwen05-q4). smol135-q4 (135M params) is excluded before freeze because dev-seed testing showed ~20% base-model hallucination on random short_qa/long_context prompts in both llama-cli and llama-server (unrelated to search quality). With 2 workloads, minHeldOutWinRate=0.7 requires 2/2 measured wins with 0 failures."
+  },
+  "shiyanArms": [
+    "M699_REUSE",
+    "M699_FLAT",
+    "M699_TRANSFER"
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "allArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY",
+    "M699_REUSE",
+    "M699_FLAT",
+    "M699_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M699_REUSE",
+    "jobCount": 100,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M699_FLAT",
+      "M699_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "confirmationPairs": 8,
+    "aaPairs": 8,
+    "aaWarmupRuns": 1,
+    "aaLlmThreadsMax": 2,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "llmProxyMaxTokens": 12,
+    "flatProxyShortlistSize": 6,
+    "flatPromoteCount": 2,
+    "residualDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsLlm": 4000,
+    "llmCtxAlign": 256,
+    "llmCtxTemplatePadTokens": 64
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587,
+    459839259,
+    199315609,
+    69700998,
+    69800998,
+    69800999,
+    69500101,
+    69500102,
+    69700101,
+    69900101,
+    69900102,
+    69900103,
+    69900998,
+    69900999
+  ],
+  "trainingSeeds": [
+    69900101,
+    69900102
+  ],
+  "aaCalibration": {
+    "rootCause": "In M691 v2, measureAa ran defaults_llama with no -t flag inside taskset -c <trialCores>. llama-cli spawned all host threads (4 on the 4-core M691 v2 VM; 8 on an 8-core VM) onto fewer pinned trialCores (2 on 4-core; 6 on 8-core), causing thread oversubscription that spiked Linux PSI CPU pressure (psiCpuSomePct) above M675's 25% exclusion limit (~38% of LLM trials marked disturbed and all 3 LLM A/A checks < 5 clean pairs). Cold OS page-cache load on pair 0 also inflated first-pair variance.",
+    "fix": "Match A/A LLM thread count explicitly to aaThreads = min(2, trialCores.length) pinned to aaThreads dedicated trial cores so A/A never oversubscribes pinned cores, clamp explicit LLM candidate threads to <= trialCores.length, and run 1 untimed OS page-cache warmup before steady-state A/A measurement. Zero M675 exclusion thresholds were loosened.",
+    "m675ThresholdsChanged": false
+  },
+  "design": {
+    "executionSemantics": "Persistent llama-server (--cont-batching, /v1/chat/completions, temperature=0, seed=1, cache_prompt=false) with independent answer-gate verification on every request in every batch. Server startup cost is measured and billed as a one-time deployment cost; every search and confirmation trial bills its full M675 wall*cores cost.",
+    "structuralLevers": "threads in [1,2,4,6] (t=8 pruned on 6-trial-core host), continuous-batching slots np in [1,2,4,8], KV cache type in [q8_0, f16] with flash-attn=on, per-slot ctx in [fit, 0]. Identical pruned lever space given to OPTUNA_LEVER_PARITY.",
+    "experienceReuse": "Sealed pre-freeze CPU_LIVE training experience from M699_TRAINING_SEEDS plus admitted M695/M693/M691 history; M699_REUSE predicts the top candidate for each model family in 1 measured trial with 25% residual-drift fallback to M699_FLAT.",
+    "ablationTransfer": "M699_TRANSFER excludes the target model family from the store and transfers the structural winner across LLM model families.",
+    "ablationFlat": "M699_FLAT uses no experience store: runs short-generation (12-token) multi-fidelity proxies on the top roofline-ordered candidates and promotes top 2 to full verification.",
+    "baselineParity": "NO STRAW-MAN RELOAD BASELINES: Every free arm (DEFAULTS, EXPERT_SETUP, LIBXSMM_OR_OPENBLAS, RANDOM_SEARCH, OPTUNA, FREE_PORTFOLIO, and OPTUNA_LEVER_PARITY) runs in the same persistent llama-server + continuous-batching mode (cache_prompt=false) with server startup/model load billed as a one-time deployment cost for every arm. DEFAULTS uses documented llama-server defaults (t=trialCores, np=1, b=2048, ub=512, kv=f16, fa=auto, c=0). EXPERT_SETUP uses documented defaults with --cont-batching and np=trialCores (t=trialCores, np=trialCores, b=2048, ub=512, kv=f16, fa=auto, c=0). OPTUNA, RANDOM_SEARCH, and FREE_PORTFOLIO search over the persistent server baseline space (t in [1,2,4,6], np in [1,2,4,6], kv in [f16,q8_0], fa in [auto,on], c=0). OPTUNA_LEVER_PARITY searches over the identical pruned M699 lever space."
+  },
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "018d27091696d00c8c3e0f7d27d3ff0f983348b79e4a20fe8511559e188ef4f2",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T05:08:11.758Z"
+}

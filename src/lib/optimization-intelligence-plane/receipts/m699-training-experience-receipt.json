@@ -1,0 +1,130 @@
+{
+  "milestone": "M699",
+  "evidenceLabel": "CPU_LIVE",
+  "trainingSeeds": [
+    69900101
+  ],
+  "hostProfile": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "logicalCpus": 8,
+    "physicalCores": 8,
+    "trialCores": 6,
+    "isa": {
+      "avx512f": true,
+      "avx2": true,
+      "fma": true,
+      "amx": true
+    },
+    "vectorWidthDoubles": 8,
+    "vectorRegisters": 32,
+    "l1dKiB": 48,
+    "l2KiB": 2048,
+    "l3KiB": 327680,
+    "peakFp64GflopsSingleCore": 46.988,
+    "streamTriadGBsSingleCore": 28.16,
+    "machineBalanceFlopPerByte": 1.669,
+    "profileCostCoreMs": 113.499,
+    "note": "Single-core FMA-chain throughput and stream triad bandwidth on a shared VM; used only as Roofline preferences."
+  },
+  "liveFingerprint": {
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "cpuCount": 8,
+    "avx512f": true,
+    "llamaCliVersion": "version: 1.2.0-dev (build 3561, commit 6c928195)",
+    "llamaServerVersion": "version: 1.2.0-dev (build 3561, commit 6c928195)",
+    "llamaPinsSha256": "f04087e5a8e89c60751bbbdd573bba469b1eb9864225f3461612469f0dea7d8a",
+    "modelSha256": {
+      "smol135-q4": "105454432:bf958dbbe105ffd31af77df1b7411cb8d55d8d86c77a996fd0c1b3543ad363d5",
+      "smol360-q4": "270590880:8ff3be86198e7c6b2913d23fd266911ae0c2c011ae221d9ed018102b7a2a611d",
+      "qwen05-q4": "491400032:72ce83fbcbecb61d1ad0f8fc4ddbfc28a2d28ebbc3b6db415f4d832498efb52c"
+    },
+    "llmServerTrialSourceSha256": "024fd90d2c4ee522c7a3deea63fe085fdbaa7edb9d8277958c41b101c3a4f526"
+  },
+  "entries": [
+    {
+      "modelId": "smol360-q4",
+      "candidateId": "m699_srv_t1_np8_q8_0_faon_c256",
+      "threads": 1,
+      "np": 8,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 672.282,
+      "perJobWallMs": 672.282,
+      "startupCoreMs": 449.657,
+      "trialTotalCostCoreMs": 5827.914,
+      "answerPassed": true
+    },
+    {
+      "modelId": "smol360-q4",
+      "candidateId": "m699_srv_t1_np4_q8_0_faon_c256",
+      "threads": 1,
+      "np": 4,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 682.672,
+      "perJobWallMs": 682.672,
+      "startupCoreMs": 496.955,
+      "trialTotalCostCoreMs": 3227.642,
+      "answerPassed": true
+    },
+    {
+      "modelId": "smol360-q4",
+      "candidateId": "m699_srv_t2_np8_q8_0_faon_c256",
+      "threads": 2,
+      "np": 8,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 682.298,
+      "perJobWallMs": 341.149,
+      "startupCoreMs": 788.478,
+      "trialTotalCostCoreMs": 6246.858,
+      "answerPassed": true
+    },
+    {
+      "modelId": "qwen05-q4",
+      "candidateId": "m699_srv_t1_np8_q8_0_faon_c256",
+      "threads": 1,
+      "np": 8,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 819.919,
+      "perJobWallMs": 819.919,
+      "startupCoreMs": 828.929,
+      "trialTotalCostCoreMs": 7388.283,
+      "answerPassed": true
+    },
+    {
+      "modelId": "qwen05-q4",
+      "candidateId": "m699_srv_t1_np4_q8_0_faon_c256",
+      "threads": 1,
+      "np": 4,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 921.042,
+      "perJobWallMs": 921.042,
+      "startupCoreMs": 841.732,
+      "trialTotalCostCoreMs": 4525.898,
+      "answerPassed": true
+    },
+    {
+      "modelId": "qwen05-q4",
+      "candidateId": "m699_srv_t2_np8_q8_0_faon_c256",
+      "threads": 2,
+      "np": 8,
+      "kv": "q8_0",
+      "ctxPerSlot": 256,
+      "perJobCoreMs": 863.399,
+      "perJobWallMs": 431.7,
+      "startupCoreMs": 1416.954,
+      "trialTotalCostCoreMs": 8324.15,
+      "answerPassed": true
+    }
+  ],
+  "costs": {
+    "hostProfileCoreMs": 113.499,
+    "llmLeverTrainingCoreMs": 35540.745,
+    "historicalAdmittedMeasurementCoreMs": 1164030.05
+  },
+  "builtAtUtc": "2027-01-01T05:08:42.228Z",
+  "receiptSha256": "6ac1eedc50db04678c0e641017d80b0ab313d50aca331a5a8f7f0eba8ab03549"
+}
