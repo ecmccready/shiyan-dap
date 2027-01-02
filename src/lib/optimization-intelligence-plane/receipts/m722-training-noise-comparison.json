@@ -1,0 +1,250 @@
+{
+  "milestone": "M722",
+  "kind": "M722_TRAINING_NOISE_FLOOR_COMPARISON",
+  "evidenceLabel": "CPU_LIVE",
+  "generatedAtUtc": "2027-01-02T11:52:01.184Z",
+  "trainingSeeds": [
+    72200101,
+    72200102,
+    72200103,
+    72200104
+  ],
+  "measurementConfig": {
+    "version": "m722-v4",
+    "warmupPairs": 4,
+    "wakeDiscardPairsPerBlock": 1,
+    "counterbalancedCyclesPerBlock": 1,
+    "interleavedBlocks": 24,
+    "aaBlocks": 24,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "maxBlockReruns": 4
+  },
+  "wilcoxonComparison": {
+    "m711N16": {
+      "k": 28,
+      "exactAlpha": 0.0193
+    },
+    "m722N24": {
+      "k": 78,
+      "exactAlpha": 0.0197
+    }
+  },
+  "byRegime": {
+    "small_gemm": {
+      "count": 4,
+      "oldMeanPct": 5.27,
+      "oldMaxPct": 7.19,
+      "newMeanPct": 3,
+      "newMaxPct": 3,
+      "oldMeanWallSec": 9.19,
+      "newMeanWallSec": 12.67
+    },
+    "medium_gemm": {
+      "count": 4,
+      "oldMeanPct": 4.83,
+      "oldMaxPct": 6.95,
+      "newMeanPct": 3.18,
+      "newMaxPct": 3.73,
+      "oldMeanWallSec": 3.19,
+      "newMeanWallSec": 12.57
+    },
+    "small_fused": {
+      "count": 4,
+      "oldMeanPct": 4.83,
+      "oldMaxPct": 5.94,
+      "newMeanPct": 3,
+      "newMaxPct": 3,
+      "oldMeanWallSec": 3.35,
+      "newMeanWallSec": 13
+    },
+    "medium_fused": {
+      "count": 4,
+      "oldMeanPct": 4.42,
+      "oldMaxPct": 5.37,
+      "newMeanPct": 3,
+      "newMaxPct": 3,
+      "oldMeanWallSec": 3.19,
+      "newMeanWallSec": 25.06
+    }
+  },
+  "rows": [
+    {
+      "seed": 72200101,
+      "workloadId": "heldout-gemm-72200101-a",
+      "regime": "small_gemm",
+      "shape": "5x7x9 b=6000",
+      "oldNoiseFloorPct": 7.1925,
+      "oldWallMs": 27240,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 13560.4,
+      "newTrialCoreMs": 3376
+    },
+    {
+      "seed": 72200101,
+      "workloadId": "heldout-gemm-72200101-b",
+      "regime": "medium_gemm",
+      "shape": "19x17x13 b=1500",
+      "oldNoiseFloorPct": 4.3088,
+      "oldWallMs": 3326.8,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 11262.4,
+      "newTrialCoreMs": 3387.8
+    },
+    {
+      "seed": 72200101,
+      "workloadId": "heldout-fused-72200101-a",
+      "regime": "small_fused",
+      "shape": "6x8x8 b=6000",
+      "oldNoiseFloorPct": 5.2199,
+      "oldWallMs": 4033.6,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 15062.5,
+      "newTrialCoreMs": 3645.6
+    },
+    {
+      "seed": 72200101,
+      "workloadId": "heldout-fused-72200101-b",
+      "regime": "medium_fused",
+      "shape": "13x17x14 b=1500",
+      "oldNoiseFloorPct": 5.3736,
+      "oldWallMs": 2973.6,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 12122.8,
+      "newTrialCoreMs": 3328.7
+    },
+    {
+      "seed": 72200102,
+      "workloadId": "heldout-gemm-72200102-a",
+      "regime": "small_gemm",
+      "shape": "6x7x7 b=6000",
+      "oldNoiseFloorPct": 5.6736,
+      "oldWallMs": 3385.4,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 10375.7,
+      "newTrialCoreMs": 2638.1
+    },
+    {
+      "seed": 72200102,
+      "workloadId": "heldout-gemm-72200102-b",
+      "regime": "medium_gemm",
+      "shape": "19x19x15 b=1500",
+      "oldNoiseFloorPct": 3.2394,
+      "oldWallMs": 3127.2,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 12539,
+      "newTrialCoreMs": 4049
+    },
+    {
+      "seed": 72200102,
+      "workloadId": "heldout-fused-72200102-a",
+      "regime": "small_fused",
+      "shape": "9x6x5 b=6000",
+      "oldNoiseFloorPct": 5.0618,
+      "oldWallMs": 3174.2,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 13093.2,
+      "newTrialCoreMs": 3340.6
+    },
+    {
+      "seed": 72200102,
+      "workloadId": "heldout-fused-72200102-b",
+      "regime": "medium_fused",
+      "shape": "13x15x14 b=1500",
+      "oldNoiseFloorPct": 5.1827,
+      "oldWallMs": 3200.7,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 37193.5,
+      "newTrialCoreMs": 3634.7
+    },
+    {
+      "seed": 72200103,
+      "workloadId": "heldout-gemm-72200103-a",
+      "regime": "small_gemm",
+      "shape": "6x8x6 b=6000",
+      "oldNoiseFloorPct": 3.7151,
+      "oldWallMs": 3025.1,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 12856.6,
+      "newTrialCoreMs": 2765.3
+    },
+    {
+      "seed": 72200103,
+      "workloadId": "heldout-gemm-72200103-b",
+      "regime": "medium_gemm",
+      "shape": "20x19x18 b=1500",
+      "oldNoiseFloorPct": 6.9483,
+      "oldWallMs": 3247.5,
+      "newNoiseFloorPct": 3.7332,
+      "newWallMs": 14217.7,
+      "newTrialCoreMs": 4755.3
+    },
+    {
+      "seed": 72200103,
+      "workloadId": "heldout-fused-72200103-a",
+      "regime": "small_fused",
+      "shape": "6x5x9 b=6000",
+      "oldNoiseFloorPct": 3.0888,
+      "oldWallMs": 2891.8,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 14169.1,
+      "newTrialCoreMs": 3703
+    },
+    {
+      "seed": 72200103,
+      "workloadId": "heldout-fused-72200103-b",
+      "regime": "medium_fused",
+      "shape": "18x18x18 b=1500",
+      "oldNoiseFloorPct": 4.112,
+      "oldWallMs": 3167.1,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 11947.3,
+      "newTrialCoreMs": 3567.7
+    },
+    {
+      "seed": 72200104,
+      "workloadId": "heldout-gemm-72200104-a",
+      "regime": "small_gemm",
+      "shape": "7x7x5 b=6000",
+      "oldNoiseFloorPct": 4.4976,
+      "oldWallMs": 3093.1,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 13900.2,
+      "newTrialCoreMs": 3552.3
+    },
+    {
+      "seed": 72200104,
+      "workloadId": "heldout-gemm-72200104-b",
+      "regime": "medium_gemm",
+      "shape": "13x19x18 b=1500",
+      "oldNoiseFloorPct": 4.8345,
+      "oldWallMs": 3040.3,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 12272,
+      "newTrialCoreMs": 3514.7
+    },
+    {
+      "seed": 72200104,
+      "workloadId": "heldout-fused-72200104-a",
+      "regime": "small_fused",
+      "shape": "9x7x7 b=6000",
+      "oldNoiseFloorPct": 5.9387,
+      "oldWallMs": 3288.6,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 9685.7,
+      "newTrialCoreMs": 2948.7
+    },
+    {
+      "seed": 72200104,
+      "workloadId": "heldout-fused-72200104-b",
+      "regime": "medium_fused",
+      "shape": "17x16x13 b=1500",
+      "oldNoiseFloorPct": 3,
+      "oldWallMs": 3434.2,
+      "newNoiseFloorPct": 3,
+      "newWallMs": 38968.3,
+      "newTrialCoreMs": 3643.6
+    }
+  ],
+  "receiptSha256": "357eee125a0e35a47a068815e6e812393d55ba3666869be3fb5820000875ba42"
+}
