@@ -1,0 +1,22 @@
+# Stacked milestone PRs target another feature branch (for example feat/m711-matrix-win),
+# not main, so ci.yml's `pull_request: branches: [main]` filter never ran `validate` on
+# them (PRs #721-#726 showed only Vercel checks). This workflow runs the same validate
+# job, via workflow_call, on pull requests whose base is not main. PRs to main keep
+# running ci.yml directly, so nothing runs twice. ci.yml's existing lines are unchanged
+# because the M309 CI7 lock-in requires every existing ci.yml line to be preserved.
+name: CI (stacked PRs)
+
+on:
+  pull_request:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-stacked-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml

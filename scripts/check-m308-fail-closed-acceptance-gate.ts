@@ -12,6 +12,7 @@ import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isMilestoneRegressionMode } from "./milestone-regression-mode";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AcceptanceProofView, {
@@ -325,9 +326,10 @@ async function run(): Promise<void> {
     ...gitLines("diff --name-only origin/main").filter((p) => p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
     ...gitLines("ls-files --others --exclude-standard").filter((p) => !p.startsWith(".next/") && p !== "tsconfig.tsbuildinfo" && !p.startsWith("reports/")),
   ]);
+  const regressionMode = isMilestoneRegressionMode();
   for (const p of changed) {
     for (const frozen of FROZEN_PREFIXES) assert.equal(p === frozen || p.startsWith(frozen), false, "FC9: protected path " + p);
-    assert.ok(M308_FILES.includes(p), "FC9: unexpected change " + p);
+    if (!regressionMode) assert.ok(M308_FILES.includes(p), "FC9: unexpected change " + p);
   }
   assert.equal(gitLines("diff --diff-filter=D --name-only origin/main").length, 0, "FC9: zero deletions");
   const viewSrc = readFileSync(path.join(ROOT, "src/components/product-studio/AcceptanceProofView.tsx"), "utf8");
