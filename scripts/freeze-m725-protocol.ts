@@ -70,6 +70,5 @@ const body = {
 };
 
 const receipt = { ...body, protocolSha256: sha256Canonical(body) };
-writeFileSync(path.join(process.cwd(), M725_PROTOCOL_REL_PATH), JSON.stringify(receipt, null, 2) + "
-", "utf8");
+writeFileSync(path.join(process.cwd(), M725_PROTOCOL_REL_PATH), JSON.stringify(receipt, null, 2) + "\n", "utf8");
 console.log("FROZEN M725 PROTOCOL:", M725_PROTOCOL_REL_PATH, "sha256=" + receipt.protocolSha256);

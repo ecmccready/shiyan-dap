@@ -710,8 +710,7 @@ async function main(): Promise<void> {
 
   writeFileSync(
     path.join(process.cwd(), M725_EXPERIENCE_RECEIPT_REL_PATH),
-    JSON.stringify(receipt, null, 2) + "
-",
+    JSON.stringify(receipt, null, 2) + "\n",
     "utf8",
   );
   rmSync(workRoot, { recursive: true, force: true });

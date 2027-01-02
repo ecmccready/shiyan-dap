@@ -281,8 +281,7 @@ async function main(): Promise<void> {
   };
   const receipt = { ...body, receiptSha256: sha256Canonical(body) };
 
-  writeFileSync(path.join(process.cwd(), outRel), JSON.stringify(receipt, null, 2) + "
-", "utf8");
+  writeFileSync(path.join(process.cwd(), outRel), JSON.stringify(receipt, null, 2) + "\n", "utf8");
   rmSync(workRoot, { recursive: true, force: true });
   console.log("WROTE", outRel, "passed=" + passed, "medWins=" + medWins + "/4", "worstAll=" + worstAllDeltaPct + "%");
 }
