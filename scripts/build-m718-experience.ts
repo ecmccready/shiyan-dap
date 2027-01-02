@@ -346,10 +346,24 @@ async function main(): Promise<void> {
       }
     }
 
-    // Select bit-exact candidate maximizing fullBuildAwareScore100Ms
+    // Attempt-2 admission (after attempt-1 gate failure, BEFORE fresh dev pairs):
+    // Prefer runtime. Among bit-exact candidates, take the fastest mean per-job delta vs best free,
+    // then among those within 1.0 percentage point of that fastest delta, pick the lowest buildMs.
+    // Attempt 1 maximized 100*meanDiff - buildMs, which admitted fused O1_LEAN (training delta -19.49%)
+    // over fused O2_LEAN (-22.08%); on dev, M718 then fell back on medium_fused 71800994-b where M717 deployed.
+    const exact = clsResults.filter((r) => r.ev.bitExactAll);
+    if (exact.length === 0) throw new Error("No bit-exact variant found for " + cls);
+    const fastestDelta = Math.min(...exact.map((r) => r.ev.meanDeltaPctVsBestFree));
+    const nearFastest = exact.filter((r) => r.ev.meanDeltaPctVsBestFree <= fastestDelta + 1.0);
+    nearFastest.sort((a, b) => a.ev.buildMs - b.ev.buildMs || a.ev.meanDeltaPctVsBestFree - b.ev.meanDeltaPctVsBestFree);
+    const winnerKey = nearFastest[0]!.ev.variantId + ":" + nearFastest[0]!.ev.compileProfile;
     clsResults.sort((a, b) => {
+      const ak = a.ev.variantId + ":" + a.ev.compileProfile;
+      const bk = b.ev.variantId + ":" + b.ev.compileProfile;
+      if (ak === winnerKey) return -1;
+      if (bk === winnerKey) return 1;
       if (a.ev.bitExactAll !== b.ev.bitExactAll) return a.ev.bitExactAll ? -1 : 1;
-      return b.ev.fullBuildAwareScore100Ms - a.ev.fullBuildAwareScore100Ms;
+      return a.ev.meanDeltaPctVsBestFree - b.ev.meanDeltaPctVsBestFree;
     });
 
     const winner = clsResults[0]!;
@@ -359,10 +373,10 @@ async function main(): Promise<void> {
       const r = clsResults[i]!;
       const admitted = i === 0;
       const reason = admitted
-        ? "Admitted: highest full-build-aware 100-job score (" + r.ev.fullBuildAwareScore100Ms + "ms, build=" + r.ev.buildMs + "ms, delta=" + r.ev.meanDeltaPctVsBestFree + "%)"
+        ? "Admitted: lowest buildMs among bit-exact candidates within 1.0pp of fastest training delta (build=" + r.ev.buildMs + "ms, delta=" + r.ev.meanDeltaPctVsBestFree + "%)"
         : !r.ev.bitExactAll
           ? "Discarded: failed bit-exact verification"
-          : "Discarded: lower full-build-aware 100-job score (" + r.ev.fullBuildAwareScore100Ms + "ms vs winner " + winner.ev.fullBuildAwareScore100Ms + "ms)";
+          : "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=" + r.ev.meanDeltaPctVsBestFree + "%, build=" + r.ev.buildMs + "ms)";
       evals.push({ ...r.ev, admitted, reason });
       if (!admitted) {
         discardedVariants.push(cls + ":" + r.ev.variantId + ":" + r.ev.compileProfile);

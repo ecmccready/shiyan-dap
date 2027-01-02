@@ -1,7 +1,7 @@
 {
   "milestone": "M718",
   "kind": "M718_PREBUILT_SPECIALIST_EXPERIENCE",
-  "builtAtUtc": "2027-01-02T05:36:50.234Z",
+  "builtAtUtc": "2027-01-02T06:18:57.070Z",
   "trainingSeeds": [
     71800101,
     71800102,
@@ -37,84 +37,15 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 85.818,
+      "buildMs": 85.87,
       "binaryBytes": 21008,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -21.47,
-      "meanPairedDiffMs": 3.452,
-      "fullBuildAwareScore100Ms": 259.3,
+      "meanDeltaPctVsBestFree": -21.22,
+      "meanPairedDiffMs": 3.234,
+      "fullBuildAwareScore100Ms": 237.5,
       "admitted": true,
-      "reason": "Admitted: highest full-build-aware 100-job score (259.3ms, build=85.818ms, delta=-21.47%)"
-    },
-    {
-      "regime": "small_gemm",
-      "specialistClass": "small_gemm",
-      "variantId": "sy_m711_mr42_n",
-      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
-      "compileProfile": "O1_LEAN",
-      "compileFlags": [
-        "-O1",
-        "-fno-asynchronous-unwind-tables",
-        "-fno-stack-protector",
-        "-mavx512f",
-        "-mfma"
-      ],
-      "buildMs": 80.039,
-      "binaryBytes": 21000,
-      "trainingSamples": 8,
-      "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -21.33,
-      "meanPairedDiffMs": 3.112,
-      "fullBuildAwareScore100Ms": 231.2,
-      "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (231.2ms vs winner 259.3ms)"
-    },
-    {
-      "regime": "small_gemm",
-      "specialistClass": "small_gemm",
-      "variantId": "sy_m715_gemm_avx2_mr6",
-      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
-      "compileProfile": "O1_LEAN",
-      "compileFlags": [
-        "-O1",
-        "-fno-asynchronous-unwind-tables",
-        "-fno-stack-protector",
-        "-mavx2",
-        "-mfma"
-      ],
-      "buildMs": 45.525,
-      "binaryBytes": 20968,
-      "trainingSamples": 8,
-      "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -17.87,
-      "meanPairedDiffMs": 2.724,
-      "fullBuildAwareScore100Ms": 226.8,
-      "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (226.8ms vs winner 259.3ms)"
-    },
-    {
-      "regime": "small_gemm",
-      "specialistClass": "small_gemm",
-      "variantId": "sy_m715_gemm_avx2_mr6",
-      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
-      "compileProfile": "O2_LEAN",
-      "compileFlags": [
-        "-O2",
-        "-fno-asynchronous-unwind-tables",
-        "-fno-stack-protector",
-        "-mavx2",
-        "-mfma"
-      ],
-      "buildMs": 57.096,
-      "binaryBytes": 20968,
-      "trainingSamples": 8,
-      "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -14.13,
-      "meanPairedDiffMs": 2.461,
-      "fullBuildAwareScore100Ms": 189,
-      "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (189ms vs winner 259.3ms)"
+      "reason": "Admitted: lowest buildMs among bit-exact candidates within 1.0pp of fastest training delta (build=85.87ms, delta=-21.22%)"
     },
     {
       "regime": "small_gemm",
@@ -129,15 +60,15 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 108.899,
+      "buildMs": 115.796,
       "binaryBytes": 21000,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -21.86,
-      "meanPairedDiffMs": 2.962,
-      "fullBuildAwareScore100Ms": 187.3,
+      "meanDeltaPctVsBestFree": -21.78,
+      "meanPairedDiffMs": 3.217,
+      "fullBuildAwareScore100Ms": 205.9,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (187.3ms vs winner 259.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-21.78%, build=115.796ms)"
     },
     {
       "regime": "small_gemm",
@@ -152,15 +83,84 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 125.59,
+      "buildMs": 121.997,
       "binaryBytes": 21008,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -20.44,
-      "meanPairedDiffMs": 3.058,
-      "fullBuildAwareScore100Ms": 180.2,
+      "meanDeltaPctVsBestFree": -20.61,
+      "meanPairedDiffMs": 3.166,
+      "fullBuildAwareScore100Ms": 194.6,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (180.2ms vs winner 259.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-20.61%, build=121.997ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m711_mr42_n",
+      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 74.538,
+      "binaryBytes": 21000,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -18.24,
+      "meanPairedDiffMs": 4.787,
+      "fullBuildAwareScore100Ms": 404.2,
+      "admitted": false,
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-18.24%, build=74.538ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 48.959,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -15.65,
+      "meanPairedDiffMs": 2.6,
+      "fullBuildAwareScore100Ms": 211,
+      "admitted": false,
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-15.65%, build=48.959ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 60.482,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -12.94,
+      "meanPairedDiffMs": 2.567,
+      "fullBuildAwareScore100Ms": 196.3,
+      "admitted": false,
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-12.94%, build=60.482ms)"
     },
     {
       "regime": "medium_gemm",
@@ -175,15 +175,15 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 156.095,
+      "buildMs": 169.589,
       "binaryBytes": 25096,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -15.55,
-      "meanPairedDiffMs": 3.604,
-      "fullBuildAwareScore100Ms": 204.3,
+      "meanDeltaPctVsBestFree": -17.29,
+      "meanPairedDiffMs": 3.871,
+      "fullBuildAwareScore100Ms": 217.5,
       "admitted": true,
-      "reason": "Admitted: highest full-build-aware 100-job score (204.3ms, build=156.095ms, delta=-15.55%)"
+      "reason": "Admitted: lowest buildMs among bit-exact candidates within 1.0pp of fastest training delta (build=169.589ms, delta=-17.29%)"
     },
     {
       "regime": "medium_gemm",
@@ -198,15 +198,15 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 105.906,
+      "buildMs": 110.688,
       "binaryBytes": 25096,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -11.36,
-      "meanPairedDiffMs": 2.904,
-      "fullBuildAwareScore100Ms": 184.5,
+      "meanDeltaPctVsBestFree": -16.13,
+      "meanPairedDiffMs": 3.825,
+      "fullBuildAwareScore100Ms": 271.8,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (184.5ms vs winner 204.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-16.13%, build=110.688ms)"
     },
     {
       "regime": "medium_gemm",
@@ -221,15 +221,15 @@
         "-mavx2",
         "-mfma"
       ],
-      "buildMs": 59.171,
+      "buildMs": 57.919,
       "binaryBytes": 20968,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": 0.22,
-      "meanPairedDiffMs": 1.77,
-      "fullBuildAwareScore100Ms": 117.8,
+      "meanDeltaPctVsBestFree": -5,
+      "meanPairedDiffMs": 2.009,
+      "fullBuildAwareScore100Ms": 143,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (117.8ms vs winner 204.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-5%, build=57.919ms)"
     },
     {
       "regime": "medium_gemm",
@@ -244,15 +244,15 @@
         "-mavx2",
         "-mfma"
       ],
-      "buildMs": 47.062,
+      "buildMs": 46.211,
       "binaryBytes": 20968,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": 2,
-      "meanPairedDiffMs": 1.021,
-      "fullBuildAwareScore100Ms": 55.1,
+      "meanDeltaPctVsBestFree": -1.07,
+      "meanPairedDiffMs": 1.703,
+      "fullBuildAwareScore100Ms": 124.1,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (55.1ms vs winner 204.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-1.07%, build=46.211ms)"
     },
     {
       "regime": "medium_gemm",
@@ -267,15 +267,15 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 111.541,
+      "buildMs": 110.776,
       "binaryBytes": 21000,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": 28.85,
-      "meanPairedDiffMs": -3.587,
-      "fullBuildAwareScore100Ms": -470.2,
+      "meanDeltaPctVsBestFree": 23.76,
+      "meanPairedDiffMs": -2.762,
+      "fullBuildAwareScore100Ms": -387,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (-470.2ms vs winner 204.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=23.76%, build=110.776ms)"
     },
     {
       "regime": "medium_gemm",
@@ -290,59 +290,59 @@
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 75.491,
+      "buildMs": 74.984,
       "binaryBytes": 21000,
       "trainingSamples": 8,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": 37.66,
-      "meanPairedDiffMs": -5.358,
-      "fullBuildAwareScore100Ms": -611.3,
+      "meanDeltaPctVsBestFree": 41.4,
+      "meanPairedDiffMs": -5.111,
+      "fullBuildAwareScore100Ms": -586.1,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (-611.3ms vs winner 204.3ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=41.4%, build=74.984ms)"
     },
     {
       "regime": "fused",
       "specialistClass": "fused",
       "variantId": "sy_m711_lean_fused_f",
-      "compileProfile": "O1_LEAN",
+      "compileProfile": "O2_LEAN",
       "compileFlags": [
-        "-O1",
+        "-O2",
         "-fno-asynchronous-unwind-tables",
         "-fno-stack-protector",
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 92.149,
+      "buildMs": 152.797,
       "binaryBytes": 25104,
       "trainingSamples": 16,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -19.49,
-      "meanPairedDiffMs": 4.209,
-      "fullBuildAwareScore100Ms": 328.7,
+      "meanDeltaPctVsBestFree": -24.11,
+      "meanPairedDiffMs": 4.289,
+      "fullBuildAwareScore100Ms": 276.1,
       "admitted": true,
-      "reason": "Admitted: highest full-build-aware 100-job score (328.7ms, build=92.149ms, delta=-19.49%)"
+      "reason": "Admitted: lowest buildMs among bit-exact candidates within 1.0pp of fastest training delta (build=152.797ms, delta=-24.11%)"
     },
     {
       "regime": "fused",
       "specialistClass": "fused",
       "variantId": "sy_m711_lean_fused_f",
-      "compileProfile": "O2_LEAN",
+      "compileProfile": "O1_LEAN",
       "compileFlags": [
-        "-O2",
+        "-O1",
         "-fno-asynchronous-unwind-tables",
         "-fno-stack-protector",
         "-mavx512f",
         "-mfma"
       ],
-      "buildMs": 137.366,
+      "buildMs": 89.751,
       "binaryBytes": 25104,
       "trainingSamples": 16,
       "bitExactAll": true,
-      "meanDeltaPctVsBestFree": -22.08,
-      "meanPairedDiffMs": 3.433,
-      "fullBuildAwareScore100Ms": 206,
+      "meanDeltaPctVsBestFree": -19.8,
+      "meanPairedDiffMs": 4.189,
+      "fullBuildAwareScore100Ms": 329.2,
       "admitted": false,
-      "reason": "Discarded: lower full-build-aware 100-job score (206ms vs winner 328.7ms)"
+      "reason": "Discarded: not the lowest-build candidate within 1.0pp of the fastest training delta (delta=-19.8%, build=89.751ms)"
     }
   ],
   "admittedSpecialists": {
@@ -350,41 +350,41 @@
       "variantId": "sy_m715_gemm_fullm_zmm",
       "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM",
       "compileProfile": "O1_LEAN",
-      "buildMs": 85.818,
-      "meanDeltaPctVsBestFree": -21.47,
-      "fullBuildAwareScore100Ms": 259.3
+      "buildMs": 85.87,
+      "meanDeltaPctVsBestFree": -21.22,
+      "fullBuildAwareScore100Ms": 237.5
     },
     "medium_gemm": {
       "variantId": "sy_m715_gemm_mr8_nv23",
       "variantMacro": "M716_VARIANT_SY_M715_GEMM_MR8_NV23",
       "compileProfile": "O2_LEAN",
-      "buildMs": 156.095,
-      "meanDeltaPctVsBestFree": -15.55,
-      "fullBuildAwareScore100Ms": 204.3
+      "buildMs": 169.589,
+      "meanDeltaPctVsBestFree": -17.29,
+      "fullBuildAwareScore100Ms": 217.5
     },
     "fused": {
       "variantId": "sy_m711_lean_fused_f",
-      "compileProfile": "O1_LEAN",
-      "buildMs": 92.149,
-      "meanDeltaPctVsBestFree": -19.49,
-      "fullBuildAwareScore100Ms": 328.7
+      "compileProfile": "O2_LEAN",
+      "buildMs": 152.797,
+      "meanDeltaPctVsBestFree": -24.11,
+      "fullBuildAwareScore100Ms": 276.1
     }
   },
   "discardedVariants": [
+    "small_gemm:sy_m711_mr42_n:O2_LEAN",
+    "small_gemm:sy_m715_gemm_fullm_zmm:O2_LEAN",
     "small_gemm:sy_m711_mr42_n:O1_LEAN",
     "small_gemm:sy_m715_gemm_avx2_mr6:O1_LEAN",
     "small_gemm:sy_m715_gemm_avx2_mr6:O2_LEAN",
-    "small_gemm:sy_m711_mr42_n:O2_LEAN",
-    "small_gemm:sy_m715_gemm_fullm_zmm:O2_LEAN",
     "medium_gemm:sy_m715_gemm_mr8_nv23:O1_LEAN",
     "medium_gemm:sy_m715_gemm_avx2_mr6:O2_LEAN",
     "medium_gemm:sy_m715_gemm_avx2_mr6:O1_LEAN",
     "medium_gemm:sy_m711_mr42_n:O2_LEAN",
     "medium_gemm:sy_m711_mr42_n:O1_LEAN",
-    "fused:sy_m711_lean_fused_f:O2_LEAN"
+    "fused:sy_m711_lean_fused_f:O1_LEAN"
   ],
   "prebuiltManifest": {
-    "builtAtUtc": "2027-01-02T05:36:50.232Z",
+    "builtAtUtc": "2027-01-02T06:18:57.067Z",
     "hostCpuProfile": {
       "arch": "x64",
       "platform": "linux",
@@ -394,9 +394,9 @@
       "fma": true
     },
     "amortizationWorkloadsPerClass": 100,
-    "totalBuildMs": 323.14,
+    "totalBuildMs": 368.758,
     "m717ReferenceTotalBuildMs": 427.664,
-    "buildCostReductionPct": 24.4,
+    "buildCostReductionPct": 13.8,
     "billingJustification": "Each admitted specialist class (small_gemm, medium_gemm, small_fused, medium_fused) is compiled once per host CPU profile during training (718001xx) using minimal single-kernel C units and training-selected lean compiler flags (-O1_LEAN vs -O2_LEAN). Each class build cost is conservatively amortized over 100 workloads of that class (10,000 jobs at N=100) plus live-measured per-use load/SHA-256 verification. Full unamortized build cost is reported in parallel as sensitivity.",
     "byClass": {
       "small_gemm": {
@@ -416,8 +416,8 @@
         "binaryBytes": 21008,
         "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_gemm_variants.c",
         "sourceSha256": "97e190171a75f474d9981f53e60a58e128b97ad6007f64a4f48a6cda922d8b6e",
-        "buildMs": 81.111,
-        "amortizedBuildMs": 0.811,
+        "buildMs": 82.189,
+        "amortizedBuildMs": 0.822,
         "amortizationWorkloadsPerClass": 100,
         "hostCpuProfile": {
           "arch": "x64",
@@ -445,8 +445,8 @@
         "binaryBytes": 25096,
         "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_gemm_variants.c",
         "sourceSha256": "97e190171a75f474d9981f53e60a58e128b97ad6007f64a4f48a6cda922d8b6e",
-        "buildMs": 154.075,
-        "amortizedBuildMs": 1.541,
+        "buildMs": 153.159,
+        "amortizedBuildMs": 1.532,
         "amortizationWorkloadsPerClass": 100,
         "hostCpuProfile": {
           "arch": "x64",
@@ -460,21 +460,21 @@
       "fused": {
         "specialistClass": "fused",
         "variantId": "sy_m711_lean_fused_f",
-        "compileProfile": "O1_LEAN",
+        "compileProfile": "O2_LEAN",
         "compileFlags": [
-          "-O1",
+          "-O2",
           "-fno-asynchronous-unwind-tables",
           "-fno-stack-protector",
           "-mavx512f",
           "-mfma"
         ],
-        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m718-prebuilt/matrix_trial_m718_prebuilt_fused_sy_m711_lean_fused_f_o1_lean",
-        "binarySha256": "85643ad246fd6182e9913d37fa6422b7d413c0a2474bd332de32b54518293e57",
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m718-prebuilt/matrix_trial_m718_prebuilt_fused_sy_m711_lean_fused_f_o2_lean",
+        "binarySha256": "e04802121c8c22bce97ff39fc6924e7f7e37abef9d56c164af7fc17b42815cb1",
         "binaryBytes": 25104,
         "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_fused.c",
         "sourceSha256": "a77ce8f15ed132017af82063123a16ec64e1891105f6413fbad74f68693e9aac",
-        "buildMs": 87.954,
-        "amortizedBuildMs": 0.88,
+        "buildMs": 133.41,
+        "amortizedBuildMs": 1.334,
         "amortizationWorkloadsPerClass": 100,
         "hostCpuProfile": {
           "arch": "x64",
@@ -491,103 +491,97 @@
     "small_gemm": {
       "regime": "small_gemm",
       "sampleCount": 8,
-      "freeInterceptMs": 6.846,
-      "freeSlopeMsPerGflop": 1111.537,
-      "shiyanInterceptMs": 3.953,
-      "shiyanSlopeMsPerGflop": 1247.873,
-      "gainInterceptPct": -3.535,
-      "gainSlopeOnFreeRatio": 25,
-      "overallResidualStdPct": 4.9,
+      "freeInterceptMs": 3.086,
+      "freeSlopeMsPerGflop": 2212.273,
+      "shiyanInterceptMs": 2.493,
+      "shiyanSlopeMsPerGflop": 1711.372,
+      "gainInterceptPct": -26.188,
+      "gainSlopeOnFreeRatio": 47.363,
+      "overallResidualStdPct": 3.88,
       "byBestFreeArm": {
-        "DEFAULTS": {
-          "count": 1,
-          "meanResidualGainPct": -2.24,
-          "stdResidualGainPct": 6,
-          "meanBestFreeCoreMs": 13.422
-        },
         "EXPERT_SETUP": {
           "count": 1,
-          "meanResidualGainPct": -2.93,
+          "meanResidualGainPct": -0.12,
           "stdResidualGainPct": 6,
-          "meanBestFreeCoreMs": 11.369
+          "meanBestFreeCoreMs": 16.304
         },
         "LIBXSMM_OR_OPENBLAS": {
-          "count": 6,
-          "meanResidualGainPct": 0.86,
-          "stdResidualGainPct": 5.48,
-          "meanBestFreeCoreMs": 10.747
+          "count": 7,
+          "meanResidualGainPct": 0.02,
+          "stdResidualGainPct": 4.19,
+          "meanBestFreeCoreMs": 11.009
         }
       },
-      "empiricalExpectedProbeMs": 19.95
+      "empiricalExpectedProbeMs": 20.81
     },
     "medium_gemm": {
       "regime": "medium_gemm",
       "sampleCount": 8,
-      "freeInterceptMs": 5.049,
-      "freeSlopeMsPerGflop": 713.224,
-      "shiyanInterceptMs": 6.182,
-      "shiyanSlopeMsPerGflop": 471.701,
-      "gainInterceptPct": -9.454,
-      "gainSlopeOnFreeRatio": 25,
-      "overallResidualStdPct": 4.18,
+      "freeInterceptMs": 3.632,
+      "freeSlopeMsPerGflop": 757.382,
+      "shiyanInterceptMs": 3.855,
+      "shiyanSlopeMsPerGflop": 567.445,
+      "gainInterceptPct": -47.335,
+      "gainSlopeOnFreeRatio": 64.608,
+      "overallResidualStdPct": 3.92,
       "byBestFreeArm": {
         "LIBXSMM_OR_OPENBLAS": {
           "count": 8,
           "meanResidualGainPct": 0,
-          "stdResidualGainPct": 4.18,
-          "meanBestFreeCoreMs": 15.74
+          "stdResidualGainPct": 3.92,
+          "meanBestFreeCoreMs": 14.985
         }
       },
-      "empiricalExpectedProbeMs": 28.99
+      "empiricalExpectedProbeMs": 27.35
     },
     "small_fused": {
       "regime": "small_fused",
       "sampleCount": 8,
-      "freeInterceptMs": 7.521,
-      "freeSlopeMsPerGflop": 951.499,
-      "shiyanInterceptMs": 5.721,
-      "shiyanSlopeMsPerGflop": 836.581,
-      "gainInterceptPct": -5.544,
+      "freeInterceptMs": 7.735,
+      "freeSlopeMsPerGflop": 1282.517,
+      "shiyanInterceptMs": 5.05,
+      "shiyanSlopeMsPerGflop": 1070.775,
+      "gainInterceptPct": 2.09,
       "gainSlopeOnFreeRatio": 25,
-      "overallResidualStdPct": 5.51,
+      "overallResidualStdPct": 4.38,
       "byBestFreeArm": {
         "LIBXSMM_OR_OPENBLAS": {
           "count": 8,
           "meanResidualGainPct": 0,
-          "stdResidualGainPct": 5.51,
-          "meanBestFreeCoreMs": 11.938
+          "stdResidualGainPct": 4.38,
+          "meanBestFreeCoreMs": 13.689
         }
       },
-      "empiricalExpectedProbeMs": 21.54
+      "empiricalExpectedProbeMs": 23.71
     },
     "medium_fused": {
       "regime": "medium_fused",
       "sampleCount": 8,
-      "freeInterceptMs": 7.345,
-      "freeSlopeMsPerGflop": 527.003,
-      "shiyanInterceptMs": 4.613,
-      "shiyanSlopeMsPerGflop": 526.283,
-      "gainInterceptPct": -5.468,
+      "freeInterceptMs": 6.378,
+      "freeSlopeMsPerGflop": 665.734,
+      "shiyanInterceptMs": 6.046,
+      "shiyanSlopeMsPerGflop": 442.208,
+      "gainInterceptPct": -3.878,
       "gainSlopeOnFreeRatio": 25,
-      "overallResidualStdPct": 4.83,
+      "overallResidualStdPct": 2.79,
       "byBestFreeArm": {
         "LIBXSMM_OR_OPENBLAS": {
           "count": 8,
           "meanResidualGainPct": 0,
-          "stdResidualGainPct": 4.83,
-          "meanBestFreeCoreMs": 14.041
+          "stdResidualGainPct": 2.79,
+          "meanBestFreeCoreMs": 14.836
         }
       },
-      "empiricalExpectedProbeMs": 25.34
+      "empiricalExpectedProbeMs": 26.5
     }
   },
   "losoValidation": {
     "folds": 8,
     "totalGemmSamples": 16,
     "mediumGemmSamples": 8,
-    "maeGainPct": 4.33,
-    "biasGainPct": 0.37,
-    "pearsonR": 0.393,
+    "maeGainPct": 4.37,
+    "biasGainPct": -0.09,
+    "pearsonR": 0.598,
     "m717LcbSkipPolicy": {
       "predictedSkips": 0,
       "mediumGemmSkips": 0,
@@ -603,11 +597,11 @@
       "missedWins": 0,
       "mediumGemmMissedWins": 0,
       "correctSkips": 0,
-      "probeGateCorrectDeploys": 14,
+      "probeGateCorrectDeploys": 15,
       "probeGateCorrectFallbacks": 0
     }
   },
   "preProbeRoutingCoreMs": 0.05,
   "extraBilledArchiveCostMs": 0,
-  "receiptSha256": "9118f0a8782e8a3ba5db14ce6ca6594dbbafa828f38261b57b1a1e7c5eaa0006"
+  "receiptSha256": "35c1e34c5b2e34494b1cdcef2415e0b819e3cf7bbd104094d8c42c09188bd139"
 }
