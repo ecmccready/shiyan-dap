@@ -1,0 +1,19 @@
+{
+  "milestone": "M720",
+  "branch": "feat/m720-matrix-win",
+  "baseBranch": "feat/m719-replication",
+  "stage": "dev_gate_attempt_1_running",
+  "devPid": 2053574,
+  "devPairs": [
+    [
+      72000997,
+      72000998
+    ],
+    [
+      72000993,
+      72000994
+    ]
+  ],
+  "experienceReceiptSha256": "1c4cc9c73b623eab",
+  "updatedAt": "2027-01-02T08:05:44.905Z"
+}

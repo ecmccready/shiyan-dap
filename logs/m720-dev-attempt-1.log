@@ -1,0 +1,23 @@
+[p0] dev-gemm-72000997-a (small_gemm) | M718 full=true Z=139.6 (amort=true) | M720 full=true Z=133.6 [101.2,336.7] g=80.8 (amort=true Z=206.7) act=DIRECT_DEPLOY
+[p0] dev-gemm-72000997-b (medium_gemm) | M718 full=false Z=123.2 (amort=true) | M720 full=true Z=159.9 [110.9,218.9] g=71.7 (amort=true Z=288.5) act=DIRECT_DEPLOY
+[p0] dev-fused-72000997-a (small_fused) | M718 full=true Z=165.1 (amort=true) | M720 full=true Z=144 [105.3,171.2] g=45.1 (amort=true Z=245.6) act=DIRECT_DEPLOY
+[p0] dev-fused-72000997-b (medium_fused) | M718 full=false Z=-115.7 (amort=false) | M720 full=false Z=133 [103.3,153.4] g=154.1 (amort=true Z=234.6) act=DIRECT_DEPLOY
+[p0] dev-gemm-72000998-a (small_gemm) | M718 full=true Z=175.9 (amort=true) | M720 full=true Z=153.9 [119.5,193.9] g=51 (amort=true Z=227) act=DIRECT_DEPLOY
+[p0] dev-gemm-72000998-b (medium_gemm) | M718 full=false Z=-221.7 (amort=false) | M720 full=false Z=-254.7 [-282.7,-221.5] g=71.5 (amort=false Z=-126.1) act=SKIP_TO_BEST_FREE
+[p0] dev-fused-72000998-a (small_fused) | M718 full=false Z=-133.9 (amort=false) | M720 full=true Z=219.9 [174.9,287.6] g=67.4 (amort=true Z=321.5) act=DIRECT_DEPLOY
+[p0] dev-fused-72000998-b (medium_fused) | M718 full=true Z=212.4 (amort=true) | M720 full=true Z=267.2 [221.9,312.4] g=62.8 (amort=true Z=368.8) act=DIRECT_DEPLOY
+[p1] dev-gemm-72000993-a (small_gemm) | M718 full=true Z=94.8 (amort=true) | M720 full=true Z=100 [66.8,147.7] g=52.5 (amort=true Z=173.1) act=DIRECT_DEPLOY
+[p1] dev-gemm-72000993-b (medium_gemm) | M718 full=false Z=-173.9 (amort=false) | M720 full=false Z=-124.5 [-196.5,-83.4] g=46.9 (amort=false Z=4.1) act=SKIP_TO_BEST_FREE
+[p1] dev-fused-72000993-a (small_fused) | M718 full=false Z=-138.9 (amort=false) | M720 full=true Z=234.5 [213.2,252.4] g=65.9 (amort=true Z=336.1) act=DIRECT_DEPLOY
+[p1] dev-fused-72000993-b (medium_fused) | M718 full=true Z=152.9 (amort=true) | M720 full=true Z=180.8 [160.3,201.3] g=47.9 (amort=true Z=282.5) act=DIRECT_DEPLOY
+[p1] dev-gemm-72000994-a (small_gemm) | M718 full=true Z=113 (amort=true) | M720 full=true Z=111.3 [93.2,137.3] g=51.3 (amort=true Z=184.4) act=DIRECT_DEPLOY
+[p1] dev-gemm-72000994-b (medium_gemm) | M718 full=false Z=35.1 (amort=true) | M720 full=false Z=-115.5 [-159.2,-60.6] g=70.2 (amort=false Z=13.1) act=SKIP_TO_BEST_FREE
+[p1] dev-fused-72000994-a (small_fused) | M718 full=true Z=199.6 (amort=true) | M720 full=true Z=257.5 [239.9,292.7] g=42.6 (amort=true Z=359.1) act=DIRECT_DEPLOY
+[p1] dev-fused-72000994-b (medium_fused) | M718 full=true Z=173.3 (amort=true) | M720 full=true Z=245.5 [220.2,269.4] g=103.9 (amort=true Z=347.1) act=DIRECT_DEPLOY
+
+=== M720 DEV FREEZE GATE VERDICT (attempt 1) ===
+freezeGatePassed: true
+gateChecks: {"pair1Min3FullBuildWins":true,"pair2Min3FullBuildWins":true,"worstRegressionLe5Pct":true,"beatsM718FullBuildPairedEcon":true,"zeroInconclusive":true,"allAnswerPasses":true,"identicalSharedBaseline":true,"baselineMismatchCount":0,"calibrationPassed":true}
+computedFromRows: {"pair1M720FullBuildWins":6,"pair2M720FullBuildWins":6,"pair1M720AmortizedWins":7,"pair2M720AmortizedWins":6,"worstPerJobDeltaPct":0,"fullBuildPairedEcon100ByStrategy":{"M706_AS_INTENDED":-1152.5,"M718":800.8,"M720":1846.4},"amortizedPairedEcon100ByStrategy":{"M706_AS_INTENDED":-1152.5,"M718":2789.5,"M720":3466.1}}
+pairSummaries: [{"pairIndex":0,"seeds":[72000997,72000998],"byStrategy":{"M706_AS_INTENDED":{"fullWins":0,"amortWins":0,"gemmFullWins":0,"fusedFullWins":0,"fullEcon":-425.7,"amortEcon":-425.7,"worstPct":9.44},"M718":{"fullWins":4,"amortWins":5,"gemmFullWins":2,"fusedFullWins":2,"fullEcon":344.9,"amortEcon":1339.2,"worstPct":0},"M720":{"fullWins":6,"amortWins":7,"gemmFullWins":3,"fusedFullWins":3,"fullEcon":956.8,"amortEcon":1766.6,"worstPct":0}}},{"pairIndex":1,"seeds":[72000993,72000994],"byStrategy":{"M706_AS_INTENDED":{"fullWins":0,"amortWins":0,"gemmFullWins":0,"fusedFullWins":0,"fullEcon":-726.8,"amortEcon":-726.8,"worstPct":14.56},"M718":{"fullWins":5,"amortWins":6,"gemmFullWins":2,"fusedFullWins":3,"fullEcon":455.9,"amortEcon":1450.3,"worstPct":0},"M720":{"fullWins":6,"amortWins":6,"gemmFullWins":2,"fusedFullWins":4,"fullEcon":889.6,"amortEcon":1699.5,"worstPct":0}}}]
+Receipt written: src/lib/optimization-intelligence-plane/receipts/m720-dev-comparison.json sha: e0c14a68da9e8785
