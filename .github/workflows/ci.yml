@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Lets the stacked-PR workflow below call this same validate job.
+  workflow_call:
 
 permissions:
   contents: read
@@ -23,6 +25,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Full history: the M702+ receipt checks verify that each milestone's freeze
+          # commit exists and matches its receipt. The default depth-1 checkout on a push
+          # to main has no ancestors (and the later unshallow steps only run when the
+          # merge-base with origin/main is missing, which never happens on main), so
+          # those checks failed with "bad object" on every main push since #717.
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
