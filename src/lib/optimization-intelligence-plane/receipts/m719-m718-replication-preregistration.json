@@ -1,0 +1,80 @@
+{
+  "milestone": "M719",
+  "kind": "M719_M718_CONFIRMATORY_REPLICATION_PREREGISTRATION",
+  "preregisteredAtUtc": "2027-01-02T07:13:01.524Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "cpuHostNote": "CPU_LIVE on this host, not a customer result",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "frozenSystem": {
+    "milestone": "M718",
+    "freezeCommitSha": "e098dc81db183b8d96813baf5e914867dd5f5064",
+    "byteIdenticalNoChanges": true,
+    "protocolRelPath": "src/lib/optimization-intelligence-plane/receipts/m718-protocol.json",
+    "protocolSha256": "6444e9ff595e9faae73f1d00185579af9b04a775f8ea5679119015cf0746fca1",
+    "engineRelPath": "src/lib/optimization-intelligence-plane/m711-engine.ts",
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "heldoutRunnerRelPath": "scripts/run-m718-heldout.ts",
+    "heldoutRunnerSha256": "99f5eb78732a73a031b220ffcf56f255849e2b5f9b99325f6bac97334a7cbf9b",
+    "importClosureOfHeldoutRunner": {
+      "files": 46,
+      "mismatchesVsFreezeCommit": 0
+    },
+    "prebuiltArtifactsAttempt2": {
+      "small_gemm": {
+        "variantId": "sy_m715_gemm_fullm_zmm",
+        "compileProfile": "O1_LEAN",
+        "buildMs": 82.189,
+        "binarySha256": "e32df0157f6f92b041ebded8113e9aefed9cdd3ad9cfdd10a298d263b9c192ec"
+      },
+      "medium_gemm": {
+        "variantId": "sy_m715_gemm_mr8_nv23",
+        "compileProfile": "O2_LEAN",
+        "buildMs": 153.159,
+        "binarySha256": "dd53657096993effe647910afeb5c78686cc52138119adb642569445aa3a3282"
+      },
+      "fused": {
+        "variantId": "sy_m711_lean_fused_f",
+        "compileProfile": "O2_LEAN",
+        "buildMs": 133.41,
+        "binarySha256": "e04802121c8c22bce97ff39fc6924e7f7e37abef9d56c164af7fc17b42815cb1"
+      }
+    },
+    "calibrationReuse": {
+      "source": "M711 A/A",
+      "falseWins": 2,
+      "totalChecks": 48,
+      "falseWinRatePct": 4.17,
+      "clopperPearsonUpper95Pct": 12.54,
+      "shiyanFalseWins": 0,
+      "shiyanChecks": 24,
+      "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812"
+    }
+  },
+  "runner": {
+    "relPath": "scripts/run-m719-m718-replication.ts",
+    "sha256": "19ead8262715b6d10dbd10ee39cf804b929aa6e132b6267d3f98992991116638",
+    "note": "Measurement loop copied verbatim from scripts/run-m718-heldout.ts at e098dc81. The frozen runner asserts a 718xxxxx seed and writes the sealed M718 receipt paths, so it cannot be invoked directly on 719xxxxx seeds; only the seed-range guard, slot bookkeeping, pre-registration/identity guards and output paths differ."
+  },
+  "seedDrawPlan": {
+    "count": 2,
+    "range": "71900000..71999999",
+    "method": "crypto.randomInt",
+    "drawnAfterThisCommit": true,
+    "secondSeedDrawnAfterFirstSeedSealed": true,
+    "disallowedSeeds": "All earlier seeds (M705-M718), including every 706xxxxx-718xxxxx seed, M718 Part A seeds 71859736/71822150, M718 held-out seeds 71856001/71872938."
+  },
+  "billingViewsReported": [
+    "primary_preregistered_amortized_build_div_100_per_class_plus_live_load_verify",
+    "secondary_full_unamortized_build_cost"
+  ],
+  "primaryCriterion": ">=3/4 v2.1 N=100 wins under the pre-registered amortized billing (build/100 per class) on BOTH fresh seeds.",
+  "secondaryCriterion": ">=3/4 v2.1 N=100 wins under full-build billing (100% of class build cost charged) on BOTH fresh seeds. Reported, not required for the primary verdict.",
+  "publicationPolicy": "Results are sealed and published unconditionally regardless of pass or fail.",
+  "rerunPolicy": "No reruns except after a true crash, in which case the SAME seed is rerun and the rerun is disclosed in the receipt.",
+  "noChangesPolicy": "No changes to the frozen M718 system, thresholds, or billing after seeing any replication result.",
+  "receiptSha256": "be9b6d1ab6cdfefc9d9d4e238f8f934bb3c4b2e71d6b80a121ecb78f99db9d85"
+}
