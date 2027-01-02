@@ -1,11 +1,12 @@
 {
   "milestone": "M720",
-  "stage": "heldout_repeat_running",
+  "stage": "replication_seed1_running",
   "freezeCommit": "5e690947",
   "primarySealCommit": "c7b2fcec",
+  "repeatSealCommit": "179db802",
+  "preregCommit": "7e75e812",
   "heldoutSeed": 72084960,
-  "primaryFullBuildWins": 3,
   "repeatSeed": 72043576,
-  "repeatPid": 2085529,
-  "updatedAt": "2027-01-02T08:44:16.075Z"
+  "replSeed1": "replication seed1 72014864 drawn 2027-01-02T08:48:20Z after prereg commit 7e75e812\nPID=2089265\n",
+  "updatedAt": "2027-01-02T08:48:20.171Z"
 }

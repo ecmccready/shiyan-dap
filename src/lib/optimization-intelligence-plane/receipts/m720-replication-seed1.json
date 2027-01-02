@@ -1,0 +1,355 @@
+{
+  "milestone": "M720",
+  "kind": "M720_CONFIRMATORY_REPLICATION_SEED1",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "executedAtUtc": "2027-01-02T08:52:08.532Z",
+  "seed": 72014864,
+  "freezeCommitSha": "5e690947b8a5fac07061d38e0ea43efb1374fb62",
+  "protocolSha256": "d6ddc084ecfc0e0906d3c0dd209f55ac63df729a9cff15e41b460be5ed4c5c03",
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED_100",
+    "amortizationWorkloadsPerClass": 100,
+    "measureLoadVerifyLive": true,
+    "reportAmortizedAlongside": true,
+    "justification": "Primary verdict charges each workload its FULL unamortized specialist artifact build cost (plus live load/SHA-256 verify and live probe/confirm cost). Amortized billing (buildMs / 100 workloads per class) is reported in parallel for continuity with M717-M719."
+  },
+  "prebuiltManifest": {
+    "hostCpuProfile": {
+      "arch": "x64",
+      "platform": "linux",
+      "cpuModel": "Intel(R) Xeon(R) Processor",
+      "avx512f": true,
+      "avx2": true,
+      "fma": true
+    },
+    "amortizationWorkloadsPerClass": 100,
+    "byClass": {
+      "small_gemm": {
+        "specialistClass": "small_gemm",
+        "variantId": "sy_m720_gemm_fullm_lean",
+        "variantMacro": "M720_VARIANT_SY_M720_GEMM_FULLM_LEAN",
+        "compileProfile": "O1_FAST",
+        "compileFlags": [
+          "-O1",
+          "-fno-ivopts",
+          "-fno-tree-vrp",
+          "-fno-tree-dominator-opts",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m720-prebuilt/matrix_trial_m720_prebuilt_small_gemm_sy_m720_gemm_fullm_lean_o1_fast",
+        "binarySha256": "46bc157eb39ca7abbde5d8f7a1187a3ac1917d87a2ec2095b08887b7e82766fa",
+        "binaryBytes": 21056,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m720_gemm_variants.c",
+        "sourceSha256": "da8a0e7a947c42a94f55e9be48a6a153cc07263fe4d3b0e0ac24bc804ccc7984",
+        "buildMs": 73.817,
+        "amortizedBuildMs": 0.738,
+        "amortizationWorkloadsPerClass": 100
+      },
+      "medium_gemm": {
+        "specialistClass": "medium_gemm",
+        "variantId": "sy_m720_gemm_mr6_nv23_lean",
+        "variantMacro": "M720_VARIANT_SY_M720_GEMM_MR6_NV23_LEAN",
+        "compileProfile": "O2_LEAN",
+        "compileFlags": [
+          "-O2",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m720-prebuilt/matrix_trial_m720_prebuilt_medium_gemm_sy_m720_gemm_mr6_nv23_lean_o2_lean",
+        "binarySha256": "63ce9a7912c169e779e5983962794107654c644d5e4d6d88f56d6fcf7a1f5cce",
+        "binaryBytes": 25136,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m720_gemm_variants.c",
+        "sourceSha256": "da8a0e7a947c42a94f55e9be48a6a153cc07263fe4d3b0e0ac24bc804ccc7984",
+        "buildMs": 129.919,
+        "amortizedBuildMs": 1.299,
+        "amortizationWorkloadsPerClass": 100
+      },
+      "fused": {
+        "specialistClass": "fused",
+        "variantId": "sy_m711_lean_fused_f",
+        "compileProfile": "O2_TRIM",
+        "compileFlags": [
+          "-O2",
+          "-fno-tree-vectorize",
+          "-fno-tree-slp-vectorize",
+          "-fno-ipa-cp",
+          "-fno-ipa-sra",
+          "-fno-tree-pre",
+          "-fno-gcse",
+          "-fno-tree-vrp",
+          "-fno-ivopts",
+          "-fno-tree-dominator-opts",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m720-prebuilt/matrix_trial_m720_prebuilt_fused_sy_m711_lean_fused_f_o2_trim",
+        "binarySha256": "c91506b77880a5d17d9f0d2852745d8ffc888968a9822a6a869a4488a3942581",
+        "binaryBytes": 25144,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m720_fused.c",
+        "sourceSha256": "9da9bffc9479997164b05446a5e35382ae0f40e7fcf8f03b189502c8253ba563",
+        "buildMs": 102.632,
+        "amortizedBuildMs": 1.026,
+        "amortizationWorkloadsPerClass": 100
+      }
+    },
+    "totalBuildMs": 306.368,
+    "m718ReferenceTotalBuildMs": 368.758,
+    "buildReductionVsM718Ms": 62.39,
+    "buildReductionVsM718Pct": 16.92,
+    "manifestSha256": "61f2179daeb318c5c96a6035fbc7387b7eac1d6045f71cba1446239cb1031c26"
+  },
+  "calibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "summary": {
+    "primaryBilling": "FULL_BUILD",
+    "v21Wins100": 4,
+    "v21Wins1000": 4,
+    "gemmV21Wins100": 2,
+    "fusedV21Wins100": 2,
+    "totalWorkloads": 4,
+    "totalFullBuildPairedEcon100Ms": 546.8,
+    "amortizedV21Wins100": 4,
+    "totalAmortizedPairedEcon100Ms": 951.7,
+    "worstPerJobDeltaPct": -21.02,
+    "allAnswerPassed": true,
+    "zeroInconclusive": true,
+    "verdict": "FRONTIER_WIN_3_OF_4_FULL_BUILD"
+  },
+  "results": [
+    {
+      "workloadId": "heldout-gemm-72014864-a",
+      "regime": "small_gemm",
+      "isGemm": true,
+      "shape": "9x5x9",
+      "aaNoiseFloorPct": 5.33,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 13.46,
+      "sharedFree100Ms": 1375.7,
+      "freshShiyanMs": 8.11,
+      "perJobDeltaPct": -39.77,
+      "searchedCandidateId": "sy_m720_gemm_fullm_lean",
+      "deployedCandidateId": "sy_m720_gemm_fullm_lean",
+      "action": "DIRECT_DEPLOY",
+      "keptFallback": false,
+      "fullUnamortizedBuildMs": 73.817,
+      "billedAmortizedBuildMs": 0.738,
+      "billedLoadVerifyMs": 0.635,
+      "probeMedianMs": 20.4,
+      "confirmCostMs": 0,
+      "totalFullBuildOneTimeMs": 94.9,
+      "totalAmortizedOneTimeMs": 21.8,
+      "preProbeReason": "Cheap prebuilt probe (small_gemm vs LIBXSMM_OR_OPENBLAS): pred=30.27%, UCB=32.88% (n=7)",
+      "gemmProbeGateReason": "Gemm HL+MAD probe cleared guard: hl=2.215ms - 0.5*se(1.129ms)=1.650ms >= guard 0.630ms (pos=4/4)",
+      "paybackReason": "N/A (DIRECT_DEPLOY)",
+      "answerPassed": true,
+      "inconclusive": false,
+      "v21Z100Ms": 135.7,
+      "v21Ci100": [
+        100,
+        182.8
+      ],
+      "v21Guard100Ms": 77.4,
+      "v21Win100": true,
+      "v21Z1000Ms": 1947.3,
+      "v21Ci1000": [
+        1596.8,
+        2406.8
+      ],
+      "v21Guard1000Ms": 759.7,
+      "v21Win1000": true,
+      "amortizedSensitivity": {
+        "v21Z100Ms": 208.8,
+        "v21Ci100": [
+          173.1,
+          255.8
+        ],
+        "v21Guard100Ms": 77.4,
+        "v21Win100": true,
+        "v21Z1000Ms": 2020.4,
+        "v21Win1000": true
+      }
+    },
+    {
+      "workloadId": "heldout-gemm-72014864-b",
+      "regime": "medium_gemm",
+      "isGemm": true,
+      "shape": "17x16x16",
+      "aaNoiseFloorPct": 3.36,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 14.57,
+      "sharedFree100Ms": 1489.6,
+      "freshShiyanMs": 9.18,
+      "perJobDeltaPct": -36.99,
+      "searchedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+      "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+      "action": "DIRECT_DEPLOY",
+      "keptFallback": false,
+      "fullUnamortizedBuildMs": 129.919,
+      "billedAmortizedBuildMs": 1.299,
+      "billedLoadVerifyMs": 0.632,
+      "probeMedianMs": 22.2,
+      "confirmCostMs": 0,
+      "totalFullBuildOneTimeMs": 152.8,
+      "totalAmortizedOneTimeMs": 24.1,
+      "preProbeReason": "Cheap prebuilt probe (medium_gemm vs LIBXSMM_OR_OPENBLAS): pred=19.3%, UCB=20.8% (n=8)",
+      "gemmProbeGateReason": "Gemm HL+MAD probe cleared guard: hl=1.865ms - 0.5*se(0.199ms)=1.765ms >= guard 0.427ms (pos=3/5)",
+      "paybackReason": "N/A (DIRECT_DEPLOY)",
+      "answerPassed": true,
+      "inconclusive": false,
+      "v21Z100Ms": 109.5,
+      "v21Ci100": [
+        86.3,
+        159.2
+      ],
+      "v21Guard100Ms": 55.6,
+      "v21Win100": true,
+      "v21Z1000Ms": 2174.9,
+      "v21Ci1000": [
+        1958.5,
+        2649.2
+      ],
+      "v21Guard1000Ms": 546.5,
+      "v21Win1000": true,
+      "amortizedSensitivity": {
+        "v21Z100Ms": 238.1,
+        "v21Ci100": [
+          214.9,
+          287.8
+        ],
+        "v21Guard100Ms": 55.6,
+        "v21Win100": true,
+        "v21Z1000Ms": 2303.5,
+        "v21Win1000": true
+      }
+    },
+    {
+      "workloadId": "heldout-fused-72014864-a",
+      "regime": "small_fused",
+      "isGemm": false,
+      "shape": "7x5x7",
+      "aaNoiseFloorPct": 3.76,
+      "bestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 11.47,
+      "sharedFree100Ms": 1158.8,
+      "freshShiyanMs": 7.79,
+      "perJobDeltaPct": -32.09,
+      "searchedCandidateId": "sy_m711_lean_fused_f",
+      "deployedCandidateId": "sy_m711_lean_fused_f",
+      "action": "DIRECT_DEPLOY",
+      "keptFallback": false,
+      "fullUnamortizedBuildMs": 102.632,
+      "billedAmortizedBuildMs": 1.026,
+      "billedLoadVerifyMs": 0.558,
+      "probeMedianMs": 17.7,
+      "confirmCostMs": 0,
+      "totalFullBuildOneTimeMs": 120.8,
+      "totalAmortizedOneTimeMs": 19.2,
+      "preProbeReason": "Fused regime: always probe with lean prebuilt artifact (fused path unchanged)",
+      "gemmProbeGateReason": "Fused path uses proven M714 payback controller unchanged",
+      "paybackReason": "Direct deploy (0ms confirm): P=0.92, saving=24.1% > noise 3.8%, payback100=197.8ms > sunk 19.2ms",
+      "answerPassed": true,
+      "inconclusive": false,
+      "v21Z100Ms": 144.9,
+      "v21Ci100": [
+        128.9,
+        161.9
+      ],
+      "v21Guard100Ms": 42.5,
+      "v21Win100": true,
+      "v21Z1000Ms": 2433.7,
+      "v21Ci1000": [
+        2298.4,
+        2587.1
+      ],
+      "v21Guard1000Ms": 421.1,
+      "v21Win1000": true,
+      "amortizedSensitivity": {
+        "v21Z100Ms": 246.5,
+        "v21Ci100": [
+          230.6,
+          263.5
+        ],
+        "v21Guard100Ms": 42.5,
+        "v21Win100": true,
+        "v21Z1000Ms": 2535.3,
+        "v21Win1000": true
+      }
+    },
+    {
+      "workloadId": "heldout-fused-72014864-b",
+      "regime": "medium_fused",
+      "isGemm": false,
+      "shape": "18x16x20",
+      "aaNoiseFloorPct": 5.13,
+      "bestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 18.02,
+      "sharedFree100Ms": 1819.8,
+      "freshShiyanMs": 14.23,
+      "perJobDeltaPct": -21.02,
+      "searchedCandidateId": "sy_m711_lean_fused_f",
+      "deployedCandidateId": "sy_m711_lean_fused_f",
+      "action": "DIRECT_DEPLOY",
+      "keptFallback": false,
+      "fullUnamortizedBuildMs": 102.632,
+      "billedAmortizedBuildMs": 1.026,
+      "billedLoadVerifyMs": 0.613,
+      "probeMedianMs": 27.9,
+      "confirmCostMs": 0,
+      "totalFullBuildOneTimeMs": 131.1,
+      "totalAmortizedOneTimeMs": 29.5,
+      "preProbeReason": "Fused regime: always probe with lean prebuilt artifact (fused path unchanged)",
+      "gemmProbeGateReason": "Fused path uses proven M714 payback controller unchanged",
+      "paybackReason": "Direct deploy (0ms confirm): P=0.83, saving=8.8% > noise 5.1%, payback100=47.5ms > sunk 29.5ms",
+      "answerPassed": true,
+      "inconclusive": false,
+      "v21Z100Ms": 156.7,
+      "v21Ci100": [
+        128.5,
+        185.9
+      ],
+      "v21Guard100Ms": 94.2,
+      "v21Win100": true,
+      "v21Z1000Ms": 2584.7,
+      "v21Ci1000": [
+        2336.3,
+        2843.4
+      ],
+      "v21Guard1000Ms": 933.7,
+      "v21Win1000": true,
+      "amortizedSensitivity": {
+        "v21Z100Ms": 258.3,
+        "v21Ci100": [
+          230.1,
+          287.5
+        ],
+        "v21Guard100Ms": 94.2,
+        "v21Win100": true,
+        "v21Z1000Ms": 2686.3,
+        "v21Win1000": true
+      }
+    }
+  ],
+  "receiptSha256": "a2a09962a68c7e37c6203707c43998f863b39c5223f03e3ac8686b85e73f497f"
+}
