@@ -8,7 +8,7 @@ The same platform is designed to grow from compute into hardware, physical syste
 
 > **Explore at the frontier. Prove at the edge. Commercialize what works. Preserve the evidence.**
 
-[Start a pilot](https://shiyan-dap.vercel.app/launch) · [Open the Workbench](https://shiyan-dap.vercel.app/workbench) · [See the evidence](https://shiyan-dap.vercel.app/workbench#proven-results) · [For investors](#where-we-are-and-what-a-preseed-round-would-fund)
+[Start a pilot](https://shiyan-dap.vercel.app/launch) · [Open the Workbench](https://shiyan-dap.vercel.app/workbench) · [See the evidence](https://shiyan-dap.vercel.app/workbench#proven-results) · [Verified evidence](#verified-evidence) · [For investors](#where-we-are-and-what-a-preseed-round-would-fund)
 
 ## Operating principles
 
@@ -35,8 +35,8 @@ flowchart TD
 | Component | Role | Status today |
 | --- | --- | --- |
 | **Aethel Node — Workspace A** | Global orchestration, intelligence, memory, prediction and governance. | Coordinates the Compute workflow from intake through proof and acceptance. Its planning and governance functions connect to Workbench B. Learning from past runs has not yet paid for itself in our tests. |
-| **Shiyan — shared algorithm and evidence engine** | Measure → predict → test → verify → learn → optimize. | In use for Compute tests measured live on CPU, with sealed records of successful and unsuccessful results. It has not yet beaten the best free tools in our held-out comparisons. |
-| **Workbench B: Compute / algorithms** | The first commercial vertical. | **Live on CPU.** The Workbench proof flow is in the main codebase. An internal stand-in demonstration used 32.7% less compute per job than the default setup; the winning settings came from free, hand-tuned llama.cpp settings. It is not a customer result. Two decision-grade rounds on held-out workloads found 0 wins out of 7 against the best free option. |
+| **Shiyan — shared algorithm and evidence engine** | Measure → predict → test → verify → learn → optimize. | In use for Compute tests measured live on CPU, with sealed records of successful and unsuccessful results. In a later repeated and replicated test on our own compute benchmark, it beat the best free tools; see [Verified evidence](#verified-evidence). |
+| **Workbench B: Compute / algorithms** | The first commercial vertical. | **Live on CPU.** The Workbench proof flow is in the main codebase. An internal stand-in demonstration used 32.7% less compute per job than the default setup; the winning settings came from free, hand-tuned llama.cpp settings. It is not a customer result. Two earlier decision-grade rounds on held-out workloads found 0 wins out of 7 against the best free option. |
 | **Workbench C: Geometry / hardware** | Exploring chip architectures and geometry designed around specific workloads. | **Research and simulation only.** No physical chip or board has been tested. The physical board still needs a real board. |
 | **Workbench D: Physical AI / robotics** | Applying the same optimization and verification to robotics policies and physical systems. | **Early research.** Existing experiments use synthetic data and fixtures. There is no field result, and the engine does not control real robots. |
 | **Workbench E: Telemetry / governance / Medicare intelligence** | Cross-platform traceability, plus a separate healthcare direction. | **Early research.** Telemetry and governance records exist for Compute runs. Medicare intelligence is a demonstration on synthetic data. A unified Workbench E for customers is planned. |
@@ -87,7 +87,7 @@ These terms become binding only through a written agreement. Nothing is billed a
 
 - **Keep B2B as the commercial foundation. Sell measurable outcomes, not a promise of exponential intelligence.** The first commercial offer is a pilot or license for Compute optimization, judged on the customer's own workload.
 - **Make agent-led acquisition a distribution channel: agents should be able to discover the platform, submit workloads, inspect evidence, compare results and initiate a qualified pilot.** Today the codebase has authenticated APIs for submitting and running workloads and reading proof records, a Model Context Protocol interface for part of Workbench B, and prototype intake checks for agent-submitted workloads. These are separate pieces. Agents cannot yet complete the whole journey from discovering the platform to starting a qualified pilot without a person; that end-to-end channel is planned, with a person responsible for accepting each pilot.
-- **Make the algorithm the competitive frontier. The next major milestone is a repeatable proprietary win against free tools across independent workloads.** Shiyan has not reached this milestone. Any such win must be shown on workloads held out from development, with the full cost counted.
+- **Make the algorithm the competitive frontier. Extend the repeatable win against free tools beyond our own benchmark.** Shiyan has now shown a repeated win on our held-out compute benchmark, with the full cost counted ([Verified evidence](#verified-evidence)). The next milestone is to show the same on customer workloads and more workload families.
 - **Treat exponential growth as a hypothesis to engineer toward, not a forecast to market prematurely.** We will grow into additional Workbenches only as each one proves useful and there is demand for it.
 
 ## What we have measured so far
@@ -100,12 +100,12 @@ Searching and confirming cost about **1.43 million core-milliseconds** once, whi
 
 The winning settings were **free, hand-tuned llama.cpp settings**, and the proof discloses this. This was an internal demonstration on a shared virtual machine with a four-record batch. **It is not a customer result.** Real customer savings have not been measured yet; the projections above are compute costs and do not deduct engagement fees. The recorded proof cost also excludes the time spent running the answer checker.
 
-### Comparisons with free tools
+### Earlier comparisons with free tools
 
-In two rounds of tests on previously unseen workloads, measured live on CPU, Shiyan recorded **no win against the best free option**:
+In two earlier rounds of tests on previously unseen workloads, measured live on CPU, Shiyan recorded **no win against the best free option**:
 
 - The first round was **inconclusive, with 0 wins out of 7** and no answer failures. The four small math workloads were ties or no-wins and cost more than the best free option once learning, searching, and checking were counted. The three small AI model workloads were inconclusive because the timing noise check failed ([first round](https://github.com/ecmccready/shiyan-dap/pull/704)).
-- The latest round was **a measured no-win, with 0 wins out of 7**. All seven workloads passed the timing noise check, and there were no answer failures ([latest round](https://github.com/ecmccready/shiyan-dap/pull/706)).
+- The second of those rounds was **a measured no-win, with 0 wins out of 7**. All seven workloads passed the timing noise check, and there were no answer failures ([second round](https://github.com/ecmccready/shiyan-dap/pull/706)).
 
 Earlier tests told a similar story:
 
@@ -113,7 +113,7 @@ Earlier tests told a similar story:
 - **No speed win against strong existing tools yet.** Rerun against well-established math and sorting libraries, none of 12 earlier wins held up.
 - **An earlier tuning test was inconclusive, with no win.** 8 of 12 test cases could not be timed reliably because the test machine was busy. On the 4 reliable cases, Shiyan won 0 against the defaults and 0 against the best free alternative, and its chosen setup failed 1 quality check ([pull request #690](https://github.com/ecmccready/shiyan-dap/pull/690)).
 
-We do not claim that Shiyan beats free tuning tools. What a business gets from Aethel Node is a verified, fully costed decision on its own workload, whichever setup turns out to be best.
+Those earlier rounds did not show Shiyan beating free tools. The later, narrower result on our compute benchmark does not establish that Shiyan beats free tools in general or on a customer's workload; see [Verified evidence](#verified-evidence). What a business gets from Aethel Node is a verified, fully costed decision on its own workload, whichever setup turns out to be best.
 
 Learning from past runs has not yet paid for itself in our tests. We have not measured any graphics processor (GPU), and no physical chip or board has been tested.
 
@@ -123,7 +123,7 @@ Learning from past runs has not yet paid for itself in our tests. We have not me
 | --- | --- |
 | **Now: Compute Optimization Platform pilots** | The first commercial product, available through a paid pilot or license. Customers bring their own CPU workloads to the Workbench proof flow and receive a verified comparison against their current setup, with free tools included if they want them. |
 | **Next: first customer proof and recurring rechecks** | Complete the first proof on a real customer workload, extend the platform to more workload families, make workload declaration and acceptance easier, and introduce subscriptions for recurring rechecks as workloads change. |
-| **Next: algorithm and agent distribution** | Continue developing Shiyan toward a repeatable proprietary win against free tools, and connect the existing agent interfaces into a governed path from workload submission to a qualified pilot. |
+| **Next: algorithm and agent distribution** | Continue developing Shiyan to extend its benchmark win against free tools to customer workloads and more workload families, and connect the existing agent interfaces into a governed path from workload submission to a qualified pilot. |
 | **Later: Virtual Silicon Foundry** | Today this is research, in simulation only. It explores chip architectures designed around specific workloads, competing topologies, multiscale computational geometry, and learned metric optimization. It has not improved results so far; one earlier test found that the virtual chip did not reduce real runs ([pull request #681](https://github.com/ecmccready/shiyan-dap/pull/681)). |
 | **Later: additional Workbenches** | Bring Physical AI and robotics beyond synthetic experiments, and extend telemetry and governance into a unified Workbench. Develop Medicare intelligence only with clinical validation, privacy protection, and human oversight in place before any clinical use. |
 | **Later still: Reusable Design Network** | Planned, and dependent on demand. The intent is to let verified architectures become reusable, adaptable, and potentially licensable designs. |
@@ -134,12 +134,12 @@ This is a launch plan, not a statement of existing contracts or revenue. The bus
 
 ## Where we are and what a preseed round would fund
 
-We are at the bootstrap-to-preseed stage. The Compute product can run and preserve a complete proof, demonstrated internally on live CPU. The results published here establish neither customer revenue nor customer savings. Shiyan has not yet demonstrated a win against the best free tools on held-out workloads, and the hardware work has not reached a physical board.
+We are at the bootstrap-to-preseed stage. The Compute product can run and preserve a complete proof, demonstrated internally on live CPU. The results published here establish neither customer revenue nor customer savings. Shiyan has demonstrated a repeated win against the best free tools on our own held-out compute benchmark ([Verified evidence](#verified-evidence)), but not yet on a customer workload, and the hardware work has not reached a physical board.
 
 We invite prospective investors to inspect the codebase and the sealed results, including the unsuccessful ones. A proposed preseed round would fund four priorities, each with a milestone that can be checked:
 
 1. **First real customer proof.** Run the Compute proof flow on a real customer's recurring workload, with verified correctness and full cost accounting.
-2. **A repeatable proprietary win.** Show Shiyan beating free tools across independent workloads, repeatedly, under a test plan frozen before the held-out data is drawn.
+2. **Extend the repeatable proprietary win.** Extend the [verified benchmark result](#verified-evidence), where Shiyan repeatedly beat free tools under a test plan frozen before the held-out data was drawn, to independent customer workloads and more workload families.
 3. **A real board.** Test the hardware and geometry research on physical hardware, including power and timing. Until then, the physical board still needs a real board.
 4. **Distribution and shared Workbenches.** Build the governed agent-led path to qualified pilots, and make the shared evidence, measurement, governance, and cost accounting reusable by further Workbenches.
 
@@ -156,7 +156,7 @@ The source is available for inspection and non-commercial evaluation. Commercial
 ---
 
 <details>
-<summary>Engineering trajectory, licensing and technical records (for engineers and checks)</summary>
+<summary>Engineering trajectory (for engineers and checks)</summary>
 
 ## Trajectory
 
@@ -165,6 +165,44 @@ Software: Level 4 plant + M1–M5 4D state-compression engine remain the product
 Chip / board path: 4D-SCP (including the v0.1.30 hybrid and the v0.1.31 Versa bitstream) stays unwired and synthetic-only until a paid pilot or commercial license is in place. Physical board runs and power measurement remain "needs real board". The virtual-chip evidence ledger (fixtures/virtual-chip/ledger.json) is the reproducible baseline for any future hardware engagement. Not yet physically validated.
 
 Boundaries unchanged: no PHI, no clinical claims, Level 4 plant untouched, 4D-SCP not imported by any production route.
+
+</details>
+
+<!-- m722-verified-evidence:start -->
+## Verified evidence
+
+> **In four sealed held-out tests of one frozen system, including a pre-registered replication, Shiyan beat the best free tools on at least 3 of 4 compute workloads every time, with full kernel build cost charged to every run and no regressions. Measured live on our CPU, not yet a customer result.**
+
+M722: 13/16 workloads won under full-build billing across 4 sealed seeds.
+
+| Test | Seed | Full-build wins | Amortized wins | Worst per-job delta | Verdict | Receipt |
+| --- | --- | --- | --- | --- | --- | --- |
+| Held-out | 72257380 | 3/4 | 3/4 | 0% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json) |
+| Repeat | 72238329 | 3/4 | 4/4 | -27.18% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout-repeat.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json) |
+| Pre-registered replication 1 | 72256714 | 4/4 | 4/4 | -24.3% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed1.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json) |
+| Pre-registered replication 2 | 72212039 | 3/4 | 4/4 | -31.72% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed2.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json) |
+
+Wins are counted at 100 jobs per workload. The primary verdict uses full-build billing, which charges the full kernel build to every run. The secondary amortized view spreads each build across 100 workloads per class. Worst per-job delta is the largest recorded change in per-job cost against the best free tool; zero or negative means no workload became more expensive.
+
+### Method in brief
+
+- The system was frozen in commit [`9ade2b98`](https://github.com/ecmccready/shiyan-dap/commit/9ade2b98919ba7918618a39e75f99575b40dc528) ([m722-protocol.json](src/lib/optimization-intelligence-plane/receipts/m722-protocol.json)) before any held-out seed was drawn. The repeat test followed the sealed held-out test, and the confirmatory replication on 2 further fresh seeds was pre-registered in commit [`75ba621f`](https://github.com/ecmccready/shiyan-dap/commit/75ba621f1392f152d057a127a8129a79b8144451) ([m722-replication-preregistration.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-preregistration.json)).
+- Protocol v2.1 uses an exact Wilcoxon test with the Hodges-Lehmann estimate, one-sided alpha 0.02, and a noise guard with a minimum of 3%. Each seed passes with at least 3 of 4 full-build wins and no per-job regression above 5%.
+- A/A calibration (identical arms compared with each other) recorded 0/48 false wins on attempt 3 ([m722-v21-aa-calibration.json](src/lib/optimization-intelligence-plane/receipts/m722-v21-aa-calibration.json)). Calibration attempts 1 and 2 did not pass and remain disclosed: [attempt 1 failed](src/lib/optimization-intelligence-plane/receipts/m722-v21-aa-calibration-attempt-1-failed.json) (a result-tallying bug and a file-write bias between arms) and [attempt 2 inconclusive](src/lib/optimization-intelligence-plane/receipts/m722-v21-aa-calibration-attempt-2-inconclusive.json) (9/48 checks retained too few clean timing blocks).
+- Earlier rounds M713–M721 remain in the record, including their losses and failed replications: [M713](src/lib/optimization-intelligence-plane/receipts/m713-sealed-heldout.json), [M714](src/lib/optimization-intelligence-plane/receipts/m714-sealed-heldout.json), [M715](src/lib/optimization-intelligence-plane/receipts/m715-sealed-heldout.json), [M716](src/lib/optimization-intelligence-plane/receipts/m716-sealed-heldout-repeat.json), [M717](src/lib/optimization-intelligence-plane/receipts/m717-sealed-heldout.json), [M718](src/lib/optimization-intelligence-plane/receipts/m718-sealed-heldout.json), [M719](src/lib/optimization-intelligence-plane/receipts/m719-m718-replication-seed1.json), [M720](src/lib/optimization-intelligence-plane/receipts/m720-replication-seed2.json), [M721](src/lib/optimization-intelligence-plane/receipts/m721-replication-seed2.json). The failed replication of M717 is also preserved ([m718-m717-replication-seed2.json](src/lib/optimization-intelligence-plane/receipts/m718-m717-replication-seed2.json)).
+
+### Limits
+
+- Medium matrix multiplication (medium gemm) missed under full-build billing on 3/4 seeds; these were all of the misses.
+- These are our benchmark workloads on our own host (CPU_LIVE). This is not a customer result.
+- Virtual Silicon: SIMULATION_ONLY. ECP5: 0/5. Physical board: needs real board.
+- Symmetric post-decision evaluation harness time was applied identically to both arms and reported separately; Shiyan's search, probe, load, verification and build overhead was billed in full.
+
+Generated from the sealed receipts by `npx tsx scripts/generate-m722-readme-evidence.ts`. Verify without writing: `npx tsx scripts/generate-m722-readme-evidence.ts --check`.
+<!-- m722-verified-evidence:end -->
+
+<details>
+<summary>Licensing and technical records (for engineers and checks)</summary>
 
 ## Licensing
 
