@@ -1,17 +1,11 @@
 {
   "milestone": "M720",
-  "branch": "feat/m720-matrix-win",
-  "stage": "heldout_primary_running",
-  "stackCommit": "faaf927f",
+  "stage": "heldout_repeat_running",
   "freezeCommit": "5e690947",
-  "devAttempt1": {
-    "receipt": "m720-dev-comparison.json",
-    "sha": "e0c14a68da9e8785",
-    "freezeGatePassed": true,
-    "pair1FullBuildWins": 6,
-    "pair2FullBuildWins": 6
-  },
+  "primarySealCommit": "c7b2fcec",
   "heldoutSeed": 72084960,
-  "heldoutPid": 2082253,
-  "updatedAt": "2027-01-02T08:40:54.022Z"
+  "primaryFullBuildWins": 3,
+  "repeatSeed": 72043576,
+  "repeatPid": 2085529,
+  "updatedAt": "2027-01-02T08:44:16.075Z"
 }
