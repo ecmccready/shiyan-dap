@@ -1,0 +1,203 @@
+{
+  "milestone": "M720",
+  "kind": "M720_FROZEN_PROTOCOL",
+  "frozenAtUtc": "2027-01-02T08:40:41.098Z",
+  "baseCommitShaAtFreeze": "faaf927ff246c3eb1040d151d8316e5ea3229a7a",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "primaryMethod": "EXACT_WILCOXON_HODGES_LEHMANN_Z",
+    "statistic": "Z = C_free - C_Shiyan",
+    "formula": "Z_point = N * HL(d_blocks) + median(freeSearch) - (median(shiyanSearch) + fixedShiyanOneTimeMs); Z_ciLow = N * Walsh[k_exact] + min(freeSearch) - max(shiyanSearch) - fixedShiyanOneTimeMs",
+    "pairDefinition": "16 exact 50/50 counterbalanced (AB,BA)/(BA,AB) blocks = 32 true interleaved pairs per workload, symmetric waitForQuiet=true on both halves",
+    "counterbalancedBlocks": 16,
+    "interleavedPairs": 32,
+    "minCleanBlocks": 12,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "winRule": "ciLow > 0 && ciLow > noiseFloorGuardMs && answerPassed && !inconclusive",
+    "qualification": ">=3/4 primary AND repeat on second fresh seed, 0 inconclusive, 0 answer failures",
+    "alwaysReportV1MarginalAlongside": true,
+    "aaCalibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5,
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationFreshSeeds": [
+      71100901,
+      71100902,
+      71100903,
+      71100904,
+      71100905,
+      71100906
+    ]
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED_100",
+    "amortizationWorkloadsPerClass": 100,
+    "measureLoadVerifyLive": true,
+    "reportAmortizedAlongside": true,
+    "justification": "Primary verdict charges each workload its FULL unamortized specialist artifact build cost (plus live load/SHA-256 verify and live probe/confirm cost). Amortized billing (buildMs / 100 workloads per class) is reported in parallel for continuity with M717-M719."
+  },
+  "preProbeSkip": {
+    "mode": "CLEAR_NO_ADVANTAGE_ONLY",
+    "ucbZ": 0.5,
+    "minArmSamplesForSkip": 3,
+    "mediumGemmDefaultCheapProbe": true,
+    "maxSkipOverheadCoreMs": 5
+  },
+  "gemmProbeGate": {
+    "estimator": "HODGES_LEHMANN_MAD",
+    "uncertaintyZ": 0.5,
+    "minRobustSeMs": 0.1,
+    "minGuardPct": 3,
+    "minValidPairs": 3,
+    "requireMajorityPositive": true
+  },
+  "paybackConfirm": {
+    "enabled": true,
+    "directDeployMinWinProb": 0.8,
+    "lowerBoundZ": 1,
+    "confirmRequiresPaybackOverConfirmAndGuard": true,
+    "earlySkipWhenNotFasterThanNoiseFloor": true,
+    "cheapConfirmExtraPairs": 2,
+    "noPeekingAtEvalPairs": true
+  },
+  "budgets": {
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "searchRepeats": 5,
+    "cheapConfirmExtraPairs": 2,
+    "maxPairReruns": 2
+  },
+  "freezeGate": {
+    "primaryBilling": "FULL_BUILD",
+    "minV21N100WinsPerPair": 3,
+    "maxWorstPerJobRegressionPct": 5,
+    "requireBeatsM718FullBuildPairedEcon": true,
+    "requireZeroInconclusive": true,
+    "requireAllAnswerPasses": true,
+    "requireIdenticalSharedBaseline": true,
+    "requireCalibrationPassed": true,
+    "devSeedPairs": [
+      [
+        72000997,
+        72000998
+      ],
+      [
+        72000993,
+        72000994
+      ]
+    ],
+    "totalDevWorkloads": 16
+  },
+  "trainingSeeds": [
+    72000101,
+    72000102,
+    72000103,
+    72000104,
+    72000105,
+    72000106,
+    72000107,
+    72000108
+  ],
+  "devSeedPairs": [
+    [
+      72000997,
+      72000998
+    ],
+    [
+      72000993,
+      72000994
+    ]
+  ],
+  "devSeedsExcluded": [
+    468265460,
+    525662756,
+    661660087,
+    71390531,
+    71426638,
+    71510947,
+    71652647,
+    71659911,
+    71724593,
+    71714623,
+    71859736,
+    71822150,
+    71856001,
+    71872938,
+    71953494,
+    71908127,
+    72000101,
+    72000102,
+    72000103,
+    72000104,
+    72000105,
+    72000106,
+    72000107,
+    72000108,
+    72000901,
+    72000902,
+    72000903,
+    72000904,
+    72000905,
+    72000906,
+    72000997,
+    72000998,
+    72000993,
+    72000994,
+    72000995,
+    72000996,
+    72000991,
+    72000992
+  ],
+  "calibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "experienceReceiptSha256": "1c4cc9c73b623eab97711134bd7d0aa481758a2cc4f148661f76f78cbe9518b5",
+  "prebuiltManifestSha256": "61f2179daeb318c5c96a6035fbc7387b7eac1d6045f71cba1446239cb1031c26",
+  "devReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m720-dev-comparison.json",
+  "devReceiptSha256": "e0c14a68da9e8785117c3831fe4a9e366661ac88a73ac0dd3416c735108ed0f2",
+  "devGateChecks": {
+    "pair1Min3FullBuildWins": true,
+    "pair2Min3FullBuildWins": true,
+    "worstRegressionLe5Pct": true,
+    "beatsM718FullBuildPairedEcon": true,
+    "zeroInconclusive": true,
+    "allAnswerPasses": true,
+    "identicalSharedBaseline": true,
+    "baselineMismatchCount": 0,
+    "calibrationPassed": true
+  },
+  "devComputedFromRows": {
+    "pair1M720FullBuildWins": 6,
+    "pair2M720FullBuildWins": 6,
+    "pair1M720AmortizedWins": 7,
+    "pair2M720AmortizedWins": 6,
+    "worstPerJobDeltaPct": 0,
+    "fullBuildPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -1152.5,
+      "M718": 800.8,
+      "M720": 1846.4
+    },
+    "amortizedPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -1152.5,
+      "M718": 2789.5,
+      "M720": 3466.1
+    }
+  },
+  "protocolSha256": "d6ddc084ecfc0e0906d3c0dd209f55ac63df729a9cff15e41b460be5ed4c5c03"
+}
