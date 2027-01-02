@@ -1,0 +1,17 @@
+{
+  "milestone": "M714",
+  "kind": "M714_LEAN_EXPERIENCE_BUILD",
+  "evidenceLabel": "CPU_LIVE",
+  "measuredAtUtc": "2027-01-02T00:39:19.479Z",
+  "kernelSourceSha256": "ed1ac39f6db351f50a683652ee8eeef97d91b35e438e5eb6ff9b897ccfee7080",
+  "harnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94",
+  "costs": {
+    "hostProfileCoreMs": 6.775,
+    "shiyanKernelCompileAndLinkCoreMs": 154.532,
+    "unusedFlopTrainingCoreMs": 0,
+    "totalOneTimeCoreMs": 161.307,
+    "amortizedOver4WorkloadsCoreMs": 40.327
+  },
+  "revalidatedBitExact": true,
+  "receiptSha256": "246a77b17e1c10250145732efc3ac22aeac97f053dc9e71545a348d1290ae8a4"
+}

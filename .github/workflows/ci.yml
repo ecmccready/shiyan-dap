@@ -197,3 +197,6 @@ jobs:
 
       - name: Verify M230 workbench acceptance UI
         run: npx tsx scripts/check-m230-workbench-acceptance-ui.ts
+
+      - name: Verify M714 payback-aware confirm benchmark receipt
+        run: npx tsx scripts/check-m714-benchmark.ts
