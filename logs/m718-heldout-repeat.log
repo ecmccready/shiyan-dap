@@ -1,0 +1,8 @@
+=== M718 HELDOUT REPEAT seed=71872938 started 2027-01-02T06:55:02Z ===
+  heldout-gemm-71872938-a (small_gemm 6x7x7) free=EXPERT_SETUP@12.4ms | act=DIRECT_DEPLOY 1x=21.2ms pj=8.52ms (-31.31%) | PRIMARY Z100=195.9 [147.5,206.9] g=37 win=true | FULL_BUILD Z100=114.5 [66.1,125.5] win=true
+  heldout-gemm-71872938-b (medium_gemm 14x15x18) free=LIBXSMM_OR_OPENBLAS@13.81ms | act=DIRECT_DEPLOY 1x=23.2ms pj=10.15ms (-26.47%) | PRIMARY Z100=236.5 [196.5,269.4] g=47.6 win=true | FULL_BUILD Z100=84.9 [44.9,117.7] win=false
+  heldout-fused-71872938-a (small_fused 5x8x5) free=DEFAULTS@9.42ms | act=SKIP_TO_BEST_FREE 1x=17.2ms pj=9.42ms (0%) | PRIMARY Z100=-0.3 [-12,18.2] g=41.7 win=false | FULL_BUILD Z100=-132.3 [-144.1,-113.8] win=false
+  heldout-fused-71872938-b (medium_fused 15x13x19) free=LIBXSMM_OR_OPENBLAS@14.71ms | act=DIRECT_DEPLOY 1x=23.9ms pj=9.28ms (-36.95%) | PRIMARY Z100=283.8 [265.4,324.7] g=45.1 win=true | FULL_BUILD Z100=151.7 [133.3,192.6] win=true
+SEALED M718 HELDOUT (REPEAT) seed=71872938: {"workloads":4,"v21N100Wins":3,"v21N1000Wins":3,"gemmV21N100Wins":2,"gemmV21N1000Wins":2,"fusedV21N100Wins":1,"fusedV21N1000Wins":1,"v1N100Wins":3,"v1N1000Wins":3,"worstPerJobDeltaPct":0,"meanOneTimeMs":21.4,"meanLoadVerifyMs":0.69,"totalPairedZ100Ms":715.9,"totalPairedZ1000Ms":7162.3,"inconclusive":0,"answerPasses":4,"fullBuildSensitivity":{"v21N100Wins":2,"v21N1000Wins":3,"gemmV21N100Wins":1,"fusedV21N100Wins":1,"totalPairedZ100Ms":218.8,"totalPairedZ1000Ms":6665.2}}
+  receipt=src/lib/optimization-intelligence-plane/receipts/m718-sealed-heldout-repeat.json sha=1046d16d9513d66e3e5542494e68335bea986330a1df36aa69728d3607eb70d9
+=== M718 HELDOUT REPEAT COMPLETE exit=0 2027-01-02T06:58:16Z ===
