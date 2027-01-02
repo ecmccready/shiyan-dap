@@ -463,5 +463,8 @@ jobs:
       - name: Verify M722 low-noise measurement full-build frontier benchmark receipts
         run: npx tsx scripts/check-m722-benchmark.ts
 
+      - name: Verify M723 medium-gemm build payback full-build frontier benchmark receipts
+        run: npx tsx scripts/check-m723-benchmark.ts
+
       - name: Production build
         run: npm run build
