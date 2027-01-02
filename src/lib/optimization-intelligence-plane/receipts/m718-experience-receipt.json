@@ -1,0 +1,613 @@
+{
+  "milestone": "M718",
+  "kind": "M718_PREBUILT_SPECIALIST_EXPERIENCE",
+  "builtAtUtc": "2027-01-02T05:36:50.234Z",
+  "trainingSeeds": [
+    71800101,
+    71800102,
+    71800103,
+    71800104,
+    71800105,
+    71800106,
+    71800107,
+    71800108
+  ],
+  "hostCpuProfile": {
+    "arch": "x64",
+    "platform": "linux",
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "avx512f": true,
+    "avx2": true,
+    "fma": true
+  },
+  "fusedSourceSha256": "a77ce8f15ed132017af82063123a16ec64e1891105f6413fbad74f68693e9aac",
+  "gemmVariantsSourceSha256": "97e190171a75f474d9981f53e60a58e128b97ad6007f64a4f48a6cda922d8b6e",
+  "fusedOracleVerified": true,
+  "variantEvaluations": [
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_fullm_zmm",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 85.818,
+      "binaryBytes": 21008,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -21.47,
+      "meanPairedDiffMs": 3.452,
+      "fullBuildAwareScore100Ms": 259.3,
+      "admitted": true,
+      "reason": "Admitted: highest full-build-aware 100-job score (259.3ms, build=85.818ms, delta=-21.47%)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m711_mr42_n",
+      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 80.039,
+      "binaryBytes": 21000,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -21.33,
+      "meanPairedDiffMs": 3.112,
+      "fullBuildAwareScore100Ms": 231.2,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (231.2ms vs winner 259.3ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 45.525,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -17.87,
+      "meanPairedDiffMs": 2.724,
+      "fullBuildAwareScore100Ms": 226.8,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (226.8ms vs winner 259.3ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 57.096,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -14.13,
+      "meanPairedDiffMs": 2.461,
+      "fullBuildAwareScore100Ms": 189,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (189ms vs winner 259.3ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m711_mr42_n",
+      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 108.899,
+      "binaryBytes": 21000,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -21.86,
+      "meanPairedDiffMs": 2.962,
+      "fullBuildAwareScore100Ms": 187.3,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (187.3ms vs winner 259.3ms)"
+    },
+    {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "variantId": "sy_m715_gemm_fullm_zmm",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 125.59,
+      "binaryBytes": 21008,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -20.44,
+      "meanPairedDiffMs": 3.058,
+      "fullBuildAwareScore100Ms": 180.2,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (180.2ms vs winner 259.3ms)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m715_gemm_mr8_nv23",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_MR8_NV23",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 156.095,
+      "binaryBytes": 25096,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -15.55,
+      "meanPairedDiffMs": 3.604,
+      "fullBuildAwareScore100Ms": 204.3,
+      "admitted": true,
+      "reason": "Admitted: highest full-build-aware 100-job score (204.3ms, build=156.095ms, delta=-15.55%)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m715_gemm_mr8_nv23",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_MR8_NV23",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 105.906,
+      "binaryBytes": 25096,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -11.36,
+      "meanPairedDiffMs": 2.904,
+      "fullBuildAwareScore100Ms": 184.5,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (184.5ms vs winner 204.3ms)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 59.171,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": 0.22,
+      "meanPairedDiffMs": 1.77,
+      "fullBuildAwareScore100Ms": 117.8,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (117.8ms vs winner 204.3ms)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_AVX2_MR6",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx2",
+        "-mfma"
+      ],
+      "buildMs": 47.062,
+      "binaryBytes": 20968,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": 2,
+      "meanPairedDiffMs": 1.021,
+      "fullBuildAwareScore100Ms": 55.1,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (55.1ms vs winner 204.3ms)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m711_mr42_n",
+      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 111.541,
+      "binaryBytes": 21000,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": 28.85,
+      "meanPairedDiffMs": -3.587,
+      "fullBuildAwareScore100Ms": -470.2,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (-470.2ms vs winner 204.3ms)"
+    },
+    {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "variantId": "sy_m711_mr42_n",
+      "variantMacro": "M716_VARIANT_SY_M711_MR42_N",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 75.491,
+      "binaryBytes": 21000,
+      "trainingSamples": 8,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": 37.66,
+      "meanPairedDiffMs": -5.358,
+      "fullBuildAwareScore100Ms": -611.3,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (-611.3ms vs winner 204.3ms)"
+    },
+    {
+      "regime": "fused",
+      "specialistClass": "fused",
+      "variantId": "sy_m711_lean_fused_f",
+      "compileProfile": "O1_LEAN",
+      "compileFlags": [
+        "-O1",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 92.149,
+      "binaryBytes": 25104,
+      "trainingSamples": 16,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -19.49,
+      "meanPairedDiffMs": 4.209,
+      "fullBuildAwareScore100Ms": 328.7,
+      "admitted": true,
+      "reason": "Admitted: highest full-build-aware 100-job score (328.7ms, build=92.149ms, delta=-19.49%)"
+    },
+    {
+      "regime": "fused",
+      "specialistClass": "fused",
+      "variantId": "sy_m711_lean_fused_f",
+      "compileProfile": "O2_LEAN",
+      "compileFlags": [
+        "-O2",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-stack-protector",
+        "-mavx512f",
+        "-mfma"
+      ],
+      "buildMs": 137.366,
+      "binaryBytes": 25104,
+      "trainingSamples": 16,
+      "bitExactAll": true,
+      "meanDeltaPctVsBestFree": -22.08,
+      "meanPairedDiffMs": 3.433,
+      "fullBuildAwareScore100Ms": 206,
+      "admitted": false,
+      "reason": "Discarded: lower full-build-aware 100-job score (206ms vs winner 328.7ms)"
+    }
+  ],
+  "admittedSpecialists": {
+    "small_gemm": {
+      "variantId": "sy_m715_gemm_fullm_zmm",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM",
+      "compileProfile": "O1_LEAN",
+      "buildMs": 85.818,
+      "meanDeltaPctVsBestFree": -21.47,
+      "fullBuildAwareScore100Ms": 259.3
+    },
+    "medium_gemm": {
+      "variantId": "sy_m715_gemm_mr8_nv23",
+      "variantMacro": "M716_VARIANT_SY_M715_GEMM_MR8_NV23",
+      "compileProfile": "O2_LEAN",
+      "buildMs": 156.095,
+      "meanDeltaPctVsBestFree": -15.55,
+      "fullBuildAwareScore100Ms": 204.3
+    },
+    "fused": {
+      "variantId": "sy_m711_lean_fused_f",
+      "compileProfile": "O1_LEAN",
+      "buildMs": 92.149,
+      "meanDeltaPctVsBestFree": -19.49,
+      "fullBuildAwareScore100Ms": 328.7
+    }
+  },
+  "discardedVariants": [
+    "small_gemm:sy_m711_mr42_n:O1_LEAN",
+    "small_gemm:sy_m715_gemm_avx2_mr6:O1_LEAN",
+    "small_gemm:sy_m715_gemm_avx2_mr6:O2_LEAN",
+    "small_gemm:sy_m711_mr42_n:O2_LEAN",
+    "small_gemm:sy_m715_gemm_fullm_zmm:O2_LEAN",
+    "medium_gemm:sy_m715_gemm_mr8_nv23:O1_LEAN",
+    "medium_gemm:sy_m715_gemm_avx2_mr6:O2_LEAN",
+    "medium_gemm:sy_m715_gemm_avx2_mr6:O1_LEAN",
+    "medium_gemm:sy_m711_mr42_n:O2_LEAN",
+    "medium_gemm:sy_m711_mr42_n:O1_LEAN",
+    "fused:sy_m711_lean_fused_f:O2_LEAN"
+  ],
+  "prebuiltManifest": {
+    "builtAtUtc": "2027-01-02T05:36:50.232Z",
+    "hostCpuProfile": {
+      "arch": "x64",
+      "platform": "linux",
+      "cpuModel": "Intel(R) Xeon(R) Processor",
+      "avx512f": true,
+      "avx2": true,
+      "fma": true
+    },
+    "amortizationWorkloadsPerClass": 100,
+    "totalBuildMs": 323.14,
+    "m717ReferenceTotalBuildMs": 427.664,
+    "buildCostReductionPct": 24.4,
+    "billingJustification": "Each admitted specialist class (small_gemm, medium_gemm, small_fused, medium_fused) is compiled once per host CPU profile during training (718001xx) using minimal single-kernel C units and training-selected lean compiler flags (-O1_LEAN vs -O2_LEAN). Each class build cost is conservatively amortized over 100 workloads of that class (10,000 jobs at N=100) plus live-measured per-use load/SHA-256 verification. Full unamortized build cost is reported in parallel as sensitivity.",
+    "byClass": {
+      "small_gemm": {
+        "specialistClass": "small_gemm",
+        "variantId": "sy_m715_gemm_fullm_zmm",
+        "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM",
+        "compileProfile": "O1_LEAN",
+        "compileFlags": [
+          "-O1",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m718-prebuilt/matrix_trial_m718_prebuilt_small_gemm_sy_m715_gemm_fullm_zmm_o1_lean",
+        "binarySha256": "e32df0157f6f92b041ebded8113e9aefed9cdd3ad9cfdd10a298d263b9c192ec",
+        "binaryBytes": 21008,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_gemm_variants.c",
+        "sourceSha256": "97e190171a75f474d9981f53e60a58e128b97ad6007f64a4f48a6cda922d8b6e",
+        "buildMs": 81.111,
+        "amortizedBuildMs": 0.811,
+        "amortizationWorkloadsPerClass": 100,
+        "hostCpuProfile": {
+          "arch": "x64",
+          "platform": "linux",
+          "cpuModel": "Intel(R) Xeon(R) Processor",
+          "avx512f": true,
+          "avx2": true,
+          "fma": true
+        }
+      },
+      "medium_gemm": {
+        "specialistClass": "medium_gemm",
+        "variantId": "sy_m715_gemm_mr8_nv23",
+        "variantMacro": "M716_VARIANT_SY_M715_GEMM_MR8_NV23",
+        "compileProfile": "O2_LEAN",
+        "compileFlags": [
+          "-O2",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m718-prebuilt/matrix_trial_m718_prebuilt_medium_gemm_sy_m715_gemm_mr8_nv23_o2_lean",
+        "binarySha256": "dd53657096993effe647910afeb5c78686cc52138119adb642569445aa3a3282",
+        "binaryBytes": 25096,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_gemm_variants.c",
+        "sourceSha256": "97e190171a75f474d9981f53e60a58e128b97ad6007f64a4f48a6cda922d8b6e",
+        "buildMs": 154.075,
+        "amortizedBuildMs": 1.541,
+        "amortizationWorkloadsPerClass": 100,
+        "hostCpuProfile": {
+          "arch": "x64",
+          "platform": "linux",
+          "cpuModel": "Intel(R) Xeon(R) Processor",
+          "avx512f": true,
+          "avx2": true,
+          "fma": true
+        }
+      },
+      "fused": {
+        "specialistClass": "fused",
+        "variantId": "sy_m711_lean_fused_f",
+        "compileProfile": "O1_LEAN",
+        "compileFlags": [
+          "-O1",
+          "-fno-asynchronous-unwind-tables",
+          "-fno-stack-protector",
+          "-mavx512f",
+          "-mfma"
+        ],
+        "binaryRelPath": "hw/m686-intelligence-plane/.cache/m718-prebuilt/matrix_trial_m718_prebuilt_fused_sy_m711_lean_fused_f_o1_lean",
+        "binarySha256": "85643ad246fd6182e9913d37fa6422b7d413c0a2474bd332de32b54518293e57",
+        "binaryBytes": 25104,
+        "sourceRelPath": "hw/m686-intelligence-plane/shiyan_m718_fused.c",
+        "sourceSha256": "a77ce8f15ed132017af82063123a16ec64e1891105f6413fbad74f68693e9aac",
+        "buildMs": 87.954,
+        "amortizedBuildMs": 0.88,
+        "amortizationWorkloadsPerClass": 100,
+        "hostCpuProfile": {
+          "arch": "x64",
+          "platform": "linux",
+          "cpuModel": "Intel(R) Xeon(R) Processor",
+          "avx512f": true,
+          "avx2": true,
+          "fma": true
+        }
+      }
+    }
+  },
+  "bestFreeSkipPriors": {
+    "small_gemm": {
+      "regime": "small_gemm",
+      "sampleCount": 8,
+      "freeInterceptMs": 6.846,
+      "freeSlopeMsPerGflop": 1111.537,
+      "shiyanInterceptMs": 3.953,
+      "shiyanSlopeMsPerGflop": 1247.873,
+      "gainInterceptPct": -3.535,
+      "gainSlopeOnFreeRatio": 25,
+      "overallResidualStdPct": 4.9,
+      "byBestFreeArm": {
+        "DEFAULTS": {
+          "count": 1,
+          "meanResidualGainPct": -2.24,
+          "stdResidualGainPct": 6,
+          "meanBestFreeCoreMs": 13.422
+        },
+        "EXPERT_SETUP": {
+          "count": 1,
+          "meanResidualGainPct": -2.93,
+          "stdResidualGainPct": 6,
+          "meanBestFreeCoreMs": 11.369
+        },
+        "LIBXSMM_OR_OPENBLAS": {
+          "count": 6,
+          "meanResidualGainPct": 0.86,
+          "stdResidualGainPct": 5.48,
+          "meanBestFreeCoreMs": 10.747
+        }
+      },
+      "empiricalExpectedProbeMs": 19.95
+    },
+    "medium_gemm": {
+      "regime": "medium_gemm",
+      "sampleCount": 8,
+      "freeInterceptMs": 5.049,
+      "freeSlopeMsPerGflop": 713.224,
+      "shiyanInterceptMs": 6.182,
+      "shiyanSlopeMsPerGflop": 471.701,
+      "gainInterceptPct": -9.454,
+      "gainSlopeOnFreeRatio": 25,
+      "overallResidualStdPct": 4.18,
+      "byBestFreeArm": {
+        "LIBXSMM_OR_OPENBLAS": {
+          "count": 8,
+          "meanResidualGainPct": 0,
+          "stdResidualGainPct": 4.18,
+          "meanBestFreeCoreMs": 15.74
+        }
+      },
+      "empiricalExpectedProbeMs": 28.99
+    },
+    "small_fused": {
+      "regime": "small_fused",
+      "sampleCount": 8,
+      "freeInterceptMs": 7.521,
+      "freeSlopeMsPerGflop": 951.499,
+      "shiyanInterceptMs": 5.721,
+      "shiyanSlopeMsPerGflop": 836.581,
+      "gainInterceptPct": -5.544,
+      "gainSlopeOnFreeRatio": 25,
+      "overallResidualStdPct": 5.51,
+      "byBestFreeArm": {
+        "LIBXSMM_OR_OPENBLAS": {
+          "count": 8,
+          "meanResidualGainPct": 0,
+          "stdResidualGainPct": 5.51,
+          "meanBestFreeCoreMs": 11.938
+        }
+      },
+      "empiricalExpectedProbeMs": 21.54
+    },
+    "medium_fused": {
+      "regime": "medium_fused",
+      "sampleCount": 8,
+      "freeInterceptMs": 7.345,
+      "freeSlopeMsPerGflop": 527.003,
+      "shiyanInterceptMs": 4.613,
+      "shiyanSlopeMsPerGflop": 526.283,
+      "gainInterceptPct": -5.468,
+      "gainSlopeOnFreeRatio": 25,
+      "overallResidualStdPct": 4.83,
+      "byBestFreeArm": {
+        "LIBXSMM_OR_OPENBLAS": {
+          "count": 8,
+          "meanResidualGainPct": 0,
+          "stdResidualGainPct": 4.83,
+          "meanBestFreeCoreMs": 14.041
+        }
+      },
+      "empiricalExpectedProbeMs": 25.34
+    }
+  },
+  "losoValidation": {
+    "folds": 8,
+    "totalGemmSamples": 16,
+    "mediumGemmSamples": 8,
+    "maeGainPct": 4.33,
+    "biasGainPct": 0.37,
+    "pearsonR": 0.393,
+    "m717LcbSkipPolicy": {
+      "predictedSkips": 0,
+      "mediumGemmSkips": 0,
+      "missedWins": 0,
+      "mediumGemmMissedWins": 0,
+      "correctSkips": 0
+    },
+    "m718ClearNoAdvantagePolicy": {
+      "predictedSkips": 0,
+      "mediumGemmSkips": 0,
+      "cheapProbesRun": 16,
+      "mediumGemmCheapProbesRun": 8,
+      "missedWins": 0,
+      "mediumGemmMissedWins": 0,
+      "correctSkips": 0,
+      "probeGateCorrectDeploys": 14,
+      "probeGateCorrectFallbacks": 0
+    }
+  },
+  "preProbeRoutingCoreMs": 0.05,
+  "extraBilledArchiveCostMs": 0,
+  "receiptSha256": "9118f0a8782e8a3ba5db14ce6ca6594dbbafa828f38261b57b1a1e7c5eaa0006"
+}
