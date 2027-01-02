@@ -1,0 +1,143 @@
+{
+  "milestone": "M721",
+  "kind": "m721_frozen_protocol",
+  "frozenAtUtc": "2027-01-02T10:17:58.935Z",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "interleavedBlocks": 16,
+    "interleavedPairs": 32,
+    "alphaOneSided": 0.02,
+    "exactSignK": 28,
+    "exactAlpha": 0.0193,
+    "noiseFloorMinPct": 3,
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED",
+    "amortizationWorkloadsPerClass": 100,
+    "extraProbeBilling": "100% of every probe pair beyond the 5 base search samples added to fixedShiyanOneTimeCoreMs"
+  },
+  "freezeGateSpec": {
+    "primaryBilling": "FULL_BUILD",
+    "minV21N100WinsPerPair": 3,
+    "maxWorstPerJobRegressionPct": 5,
+    "totalDevWorkloads": 16,
+    "baselineStrategyToBeat": "M720"
+  },
+  "calibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "experienceReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m721-experience-receipt.json",
+  "experienceReceiptSha256": "6f9713cfdb50313db6d89a121f0be5ce422640691f9c8a1a0199bbb2dbc79345",
+  "selectedConfig": {
+    "baseProbePairs": 5,
+    "retryProbePairs": 3,
+    "minValidPairs": 3,
+    "minProbeSePct": 3.5,
+    "minPriorSdPct": 8,
+    "maxPriorWeight": 0.45,
+    "posteriorZ": 1,
+    "minPosteriorThresholdPct": 2,
+    "noiseFloorScale": 0.5,
+    "inconclusiveFloorPct": 1.5,
+    "negativeVetoPct": -2,
+    "maxNegativeMajorityFrac": 0.25
+  },
+  "classPriors": {
+    "small_gemm": {
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "priorMeanPct": 21.91,
+      "priorMedianPct": 22.62,
+      "priorSdPct": 13.57,
+      "rawSdPct": 13.57,
+      "trainingSamples": 4,
+      "priorSealedSamples": 3,
+      "totalSamples": 7,
+      "minSamplePct": 0,
+      "maxSamplePct": 37.26
+    },
+    "medium_gemm": {
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "priorMeanPct": 14.31,
+      "priorMedianPct": 13.84,
+      "priorSdPct": 9.45,
+      "rawSdPct": 9.45,
+      "trainingSamples": 4,
+      "priorSealedSamples": 3,
+      "totalSamples": 7,
+      "minSamplePct": 0,
+      "maxSamplePct": 26.47
+    },
+    "small_fused": {
+      "regime": "small_fused",
+      "specialistClass": "fused",
+      "priorMeanPct": 28.7,
+      "priorMedianPct": 29.86,
+      "priorSdPct": 10.43,
+      "rawSdPct": 10.43,
+      "trainingSamples": 4,
+      "priorSealedSamples": 3,
+      "totalSamples": 7,
+      "minSamplePct": 14.26,
+      "maxSamplePct": 46.44
+    },
+    "medium_fused": {
+      "regime": "medium_fused",
+      "specialistClass": "fused",
+      "priorMeanPct": 22.99,
+      "priorMedianPct": 24.06,
+      "priorSdPct": 13.35,
+      "rawSdPct": 13.35,
+      "trainingSamples": 4,
+      "priorSealedSamples": 4,
+      "totalSamples": 8,
+      "minSamplePct": 0,
+      "maxSamplePct": 39.54
+    }
+  },
+  "prebuiltManifestSha256": "bb47c8b9b141ed7aa746469478df3d662bf9cb25d9ad9cfd622ac9712b49a68b",
+  "passingDevReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m721-dev-comparison.json",
+  "passingDevReceiptSha256": "25e5596073fc9f758db640284660ef3bb7a278eafdce9119651aa7d0ce8de371",
+  "passingDevGateComputed": {
+    "pair1M721FullBuildWins": 7,
+    "pair2M721FullBuildWins": 6,
+    "pair1M721AmortizedWins": 7,
+    "pair2M721AmortizedWins": 7,
+    "pair1M720FullBuildWins": 4,
+    "pair2M720FullBuildWins": 3,
+    "m721Fallbacks": 1,
+    "m720Fallbacks": 5,
+    "worstPerJobDeltaPct": 0,
+    "fullBuildPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -403.2,
+      "M720": 1676.4,
+      "M721": 3182.2
+    },
+    "amortizedPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -403.2,
+      "M720": 3296.1,
+      "M721": 4801.8
+    }
+  },
+  "protocolSha256": "9fcf2eb0df53818c615652530532b5ecd8a1dd9fcf55fb32e06f20f497cc93fa"
+}
