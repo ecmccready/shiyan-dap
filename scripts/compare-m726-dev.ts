@@ -144,6 +144,7 @@ async function main(): Promise<void> {
       let fullUnamortizedBuildMs: number;
       let billedProbeCoreMs: number;
       let billedMonitorCoreMs = 0;
+      let monitorPairGainsPct: readonly number[] = [];
       let probeSearchSamplesMs: readonly number[];
       let fixedFullBuild: number;
       let fixedAmort: number;
@@ -261,6 +262,7 @@ async function main(): Promise<void> {
         fullUnamortizedBuildMs = d.fullUnamortizedBuildMs;
         billedProbeCoreMs = d.billedProbeCoreMs;
         billedMonitorCoreMs = d.billedMonitorCoreMs;
+        monitorPairGainsPct = d.monitor?.pairGainsPct ?? [];
         probeSearchSamplesMs = d.probeSearchSamplesMs;
         fixedFullBuild = d.fixedFullBuildOneTimeCoreMs;
         fixedAmort = d.fixedAmortizedOneTimeCoreMs;

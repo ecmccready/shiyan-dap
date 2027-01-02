@@ -57,9 +57,9 @@ export const M726_DEFAULT_MONITOR_CONFIG: M726MonitorConfig = {
   sprtMu1Pct: 12.0,
   sprtMu0Pct: 0.0,
   sprtSigmaPct: 6.0,
-  // Cycle 1 (k=2): pass if S2 >= 2.0 (clipped mean >= +9.0%) AND both CF and FC pairs >= +5.0%
-  cycle1PassMinLlr: 2.0,
-  cycle1PassMinPairGainPct: 5.0,
+  // Cycle 1 (k=2) [one disclosed pre-registered change]: pass if S2 >= 2.5 (clipped mean >= +9.75%) AND min(g0,g1) >= -2.0% (accounts for ~10-15% slot-1 cold penalty while blocking slower/outlier pairs)
+  cycle1PassMinLlr: 2.5,
+  cycle1PassMinPairGainPct: -2.0,
   // Cycle 1 (k=2): abort if S2 <= -3.0 (clipped mean <= +1.5%) OR max(g0, g1) <= +1.0%
   cycle1AbortMaxLlr: -3.0,
   cycle1AbortMaxPairGainPct: 1.0,

@@ -57,9 +57,11 @@ const outlierC1 = evaluateM726MonitorCycle1([80.0, -19.0], cfg);
 assert.notEqual(outlierC1.decision, "PASS");
 // After Cycle 2 adds [-18%, -20%] -> ABORT Cycle 2!
 assert.equal(evaluateM726MonitorCycle2([80.0, -19.0, -18.0, -20.0], cfg).decision, "ABORT");
-// Borderline positive that escalates on Cycle 1 ([3%, 14%]) then confirms on Cycle 2 ([3%, 14%, 15%, 16%]) -> PASS
-assert.equal(evaluateM726MonitorCycle1([3.0, 14.0], cfg).decision, "ESCALATE");
-assert.equal(evaluateM726MonitorCycle2([3.0, 14.0, 15.0, 16.0], cfg).decision, "PASS");
+// Borderline positive that escalates on Cycle 1 ([-3%, 22%]) then confirms on Cycle 2 ([-3%, 22%, 15%, 16%]) -> PASS
+assert.equal(evaluateM726MonitorCycle1([-3.0, 22.0], cfg).decision, "ESCALATE");
+assert.equal(evaluateM726MonitorCycle2([-3.0, 22.0, 15.0, 16.0], cfg).decision, "PASS");
+// Cold-slot positive ([-1%, +22%], mean +10.5%, S2=+3.0 >= 2.5, min=-1% >= -2%) -> PASS Cycle 1
+assert.equal(evaluateM726MonitorCycle1([-1.0, 22.0], cfg).decision, "PASS");
 // Borderline null that escalates on Cycle 1 ([4%, 2%]) then stays flat ([4%, 2%, -1%, 1%]) -> ABORT
 assert.equal(evaluateM726MonitorCycle1([4.0, 2.0], cfg).decision, "ESCALATE");
 assert.equal(evaluateM726MonitorCycle2([4.0, 2.0, -1.0, 1.0], cfg).decision, "ABORT");

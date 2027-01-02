@@ -14,7 +14,7 @@
  *  - For non-medium_gemm regimes (held-out no-regression check): uses frozen M721/M722 unified decision path.
  *  - Fail-closed finite assertions (NaN/Infinity/undefined -> throw) in all scoring paths.
  */
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   pinCurrentHarnessToCores,
@@ -287,6 +287,10 @@ export async function runM726BilledSequentialMonitor(input: {
   const freeVerifyOut = path.join(input.workDir, "mon-free-" + input.tag + ".bin");
   const candVerifyOut = path.join(input.workDir, "mon-cand-" + input.tag + ".bin");
   const sharedOut = path.join(input.workDir, "mon-shared-" + input.tag + ".bin");
+  // Pre-create output files so Pair 0 candidate does not pay ext4 inode creation cost.
+  writeFileSync(freeVerifyOut, "");
+  writeFileSync(candVerifyOut, "");
+  writeFileSync(sharedOut, "");
 
   const rawGains: number[] = [];
   let billed = 0;
