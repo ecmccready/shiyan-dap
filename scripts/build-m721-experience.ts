@@ -294,7 +294,7 @@ async function main(): Promise<void> {
   const trainData: TrainingWorkloadData[] = [];
 
   for (const seed of M721_TRAINING_SEEDS) {
-    const ws = deriveWorkloads(seed, "dev").filter((w): w is MatrixWorkload => w.family === "small_matrix_kernel");
+    const ws = deriveWorkloads(seed, "dev" as "heldout").filter((w): w is MatrixWorkload => w.family === "small_matrix_kernel");
     for (let wi = 0; wi < ws.length; wi++) {
       const w = ws[wi]!;
       const regime = m712RegimeFor(w);
