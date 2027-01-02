@@ -1,3 +1,4 @@
+import paired from "@/lib/optimization-intelligence-plane/receipts/m722-paired-savings-derived.json";
 import protocol from "@/lib/optimization-intelligence-plane/receipts/m722-protocol.json";
 import heldout from "@/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json";
 import repeat from "@/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json";
@@ -20,6 +21,13 @@ import h721 from "@/lib/optimization-intelligence-plane/receipts/m721-replicatio
 
 export const M722_RECEIPT_DIR = "src/lib/optimization-intelligence-plane/receipts";
 export const M722_GITHUB = "https://github.com/ecmccready/shiyan-dap";
+
+export const M722_PAIRED_SAVINGS_FILE = "m722-paired-savings-derived.json";
+
+const rangeText = (min: number, max: number): string =>
+  min === max ? min.toFixed(2) + "%" : min.toFixed(2) + "–" + max.toFixed(2) + "%";
+
+export const M722_SAVINGS_COLUMN = "Paired per-job saving (deployed wins)";
 
 export const M722_RECEIPT_FILES = [
   "m722-protocol.json",
@@ -91,12 +99,28 @@ export function buildM722Evidence() {
         data.summary.verdict.startsWith("PASS"),
       "receipt does not support the published claim: " + name
     );
+    const source = paired.inputs.find((i) => i.path === M722_RECEIPT_DIR + "/" + name);
+    ensure(source?.receiptSha256 === data.receiptSha256, "derived paired savings source mismatch in " + name);
+    for (const r of data.results) {
+      const d = paired.workloads.find((w) => w.seed === data.seed && w.workloadId === r.workloadId);
+      ensure(
+        d !== undefined &&
+          d.fullBuildV21Win100 === r.fullBuildV21Win100 &&
+          d.deployed === !r.keptFallback &&
+          d.originalFullBuildZ100.zMs === r.fullBuildV21Z100Ms,
+        "derived paired savings row mismatch in " + name
+      );
+    }
+    const seedSavings = paired.workloads.filter((w) => w.seed === data.seed && w.deployedWin);
+    const seedPcts = seedSavings.map((w) => w.pairedSavingPct);
+    const pairedSaving = seedPcts.length > 0 ? rangeText(Math.min(...seedPcts), Math.max(...seedPcts)) : "—";
+
     return {
       stage,
       seed: String(data.seed),
       full: String(full) + "/" + String(data.results.length),
       amortized: String(amortized) + "/" + String(data.results.length),
-      worst: String(worst) + "%",
+      pairedSaving,
       verdict: data.summary.verdict,
       path: M722_RECEIPT_DIR + "/" + name,
       file: name,
@@ -150,8 +174,38 @@ export function buildM722Evidence() {
 
   const billing: EvidencePart[] = [
     "Wins are counted at " + String(p.primaryJobCount) + " jobs per workload. The primary verdict uses full-build billing, which charges the full kernel build to every run. The secondary amortized view spreads each build across " +
-      String(protocol.billing.amortizationWorkloadsPerClass) + " workloads per class. Worst per-job delta is the largest recorded change in per-job cost against the best free tool; zero or negative means no workload became more expensive.",
+      String(protocol.billing.amortizationWorkloadsPerClass) + " workloads per class.",
   ];
+
+  const overall = paired.deployedWins.overall;
+  if (!overall) throw new Error("M722 published evidence: no deployed wins in paired savings");
+  ensure(overall.count === paired.workloads.filter((w) => w.deployed && w.fullBuildV21Win100).length, "paired savings summary mismatch");
+  const classLabels: Record<string, string> = {
+    small_gemm: "small gemm",
+    medium_gemm: "medium gemm",
+    small_fused: "small fused",
+    medium_fused: "medium fused",
+  };
+  const byRegime = paired.deployedWins.byRegime as Record<string, { count: number; minSavingPct: number; maxSavingPct: number }>;
+  const classRanges = Object.keys(classLabels)
+    .filter((k) => byRegime[k] !== undefined)
+    .map((k) => {
+      const v = byRegime[k]!;
+      return classLabels[k] + " " + rangeText(v.minSavingPct, v.maxSavingPct) + " (" + String(v.count) + (v.count === 1 ? " win)" : " wins)");
+    });
+
+  const savings: EvidencePart[] = [
+    "Paired per-job execution saving across " + String(overall.count) + " deployed full-build wins: " +
+      rangeText(overall.minSavingPct, overall.maxSavingPct) + " of the free arm's execution time in the same interleaved measurement (" +
+      overall.minSavingMs.toFixed(2) + "–" + overall.maxSavingMs.toFixed(2) + " ms per job). By workload: " +
+      classRanges.join("; ") +
+      ". These percentages exclude one-time build and search costs, which are included in the verdicts (",
+    file(M722_PAIRED_SAVINGS_FILE),
+    ").",
+  ];
+  const disclosure =
+    "Correction: per-job percentages in earlier reports used a non-paired comparison and overstated savings; the verdicts, which use paired measurements, are unaffected.";
+
 
   const method: EvidencePart[][] = [
     [
@@ -189,7 +243,15 @@ export function buildM722Evidence() {
   ensure(!aa1.passed && !aa2.passed, "earlier calibration status changed");
   ensure(h718.milestone === h719.milestone, "historical receipt mismatch");
 
+  const pairedSlower = paired.workloads.filter((w) => w.pairedSavingMs < 0);
   const limits: EvidencePart[][] = [
+    ...pairedSlower.map((w): EvidencePart[] => [
+      "In the paired per-job measurement, " + (w.deployed ? "a deployed workload" : "the fallback workload") +
+        " on seed " + String(w.seed) + " (" + (classLabels[w.regime] ?? w.regime) + ") was " +
+        Math.abs(w.pairedSavingMs).toFixed(3) + " ms (" + Math.abs(w.pairedSavingPct).toFixed(2) + "%) slower per job than the free arm" +
+        (w.ci ? " [paired saving interval " + w.ci.pct[0]!.toFixed(2) + "% to " + w.ci.pct[1]!.toFixed(2) + "%]" : "") +
+        ". It was a missed win, and its full-build cost includes the build charged to that run.",
+    ]),
     [
       "Medium matrix multiplication (medium gemm) missed under full-build billing on " + String(mediumMisses) + "/" + String(medium.length) + " seeds" +
         (misses.every((r) => r.specialistClass === "medium_gemm") ? "; these were all of the misses." : "."),
@@ -209,6 +271,8 @@ export function buildM722Evidence() {
     claim,
     summary,
     billing,
+    savings,
+    disclosure,
     rows,
     method,
     limits,
