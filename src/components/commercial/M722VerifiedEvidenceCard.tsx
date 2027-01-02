@@ -1,6 +1,7 @@
 import {
   buildM722Evidence,
   M722_GITHUB,
+  M722_SAVINGS_COLUMN,
   type EvidencePart,
 } from "@/lib/published-evidence/m722-verified-evidence";
 
@@ -63,7 +64,7 @@ export function M722VerifiedEvidenceCard() {
         <table className="w-full min-w-[40rem] text-left text-xs text-[#b6c0ce]">
           <thead className="border-b border-white/[0.08] text-[#f3f5f8]">
             <tr>
-              {["Test", "Seed", "Full-build wins", "Amortized wins", "Worst per-job delta", "Verdict", "Receipt"].map(
+              {["Test", "Seed", "Full-build wins", "Amortized wins", M722_SAVINGS_COLUMN, "Verdict", "Receipt"].map(
                 (heading) => (
                   <th key={heading} scope="col" className="px-2 py-2 font-medium">
                     {heading}
@@ -79,7 +80,7 @@ export function M722VerifiedEvidenceCard() {
                 <td className="px-2 py-2">{row.seed}</td>
                 <td className="px-2 py-2">{row.full}</td>
                 <td className="px-2 py-2">{row.amortized}</td>
-                <td className="px-2 py-2">{row.worst}</td>
+                <td className="px-2 py-2">{row.pairedSaving}</td>
                 <td className="px-2 py-2">{row.verdict}</td>
                 <td className="px-2 py-2">
                   <a
@@ -100,6 +101,10 @@ export function M722VerifiedEvidenceCard() {
       <p className="text-xs leading-relaxed text-[#9aa6b8]">
         <Parts parts={evidence.billing} revision={revision} />
       </p>
+      <p className="text-xs leading-relaxed text-[#b6c0ce]">
+        <Parts parts={evidence.savings} revision={revision} />
+      </p>
+      <p className="text-xs leading-relaxed text-[#9aa6b8]">{evidence.disclosure}</p>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2">

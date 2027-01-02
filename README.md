@@ -175,14 +175,18 @@ Boundaries unchanged: no PHI, no clinical claims, Level 4 plant untouched, 4D-SC
 
 M722: 13/16 workloads won under full-build billing across 4 sealed seeds.
 
-| Test | Seed | Full-build wins | Amortized wins | Worst per-job delta | Verdict | Receipt |
+| Test | Seed | Full-build wins | Amortized wins | Paired per-job saving (deployed wins) | Verdict | Receipt |
 | --- | --- | --- | --- | --- | --- | --- |
-| Held-out | 72257380 | 3/4 | 3/4 | 0% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json) |
-| Repeat | 72238329 | 3/4 | 4/4 | -27.18% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout-repeat.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json) |
-| Pre-registered replication 1 | 72256714 | 4/4 | 4/4 | -24.3% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed1.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json) |
-| Pre-registered replication 2 | 72212039 | 3/4 | 4/4 | -31.72% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed2.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json) |
+| Held-out | 72257380 | 3/4 | 3/4 | 18.28–22.04% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json) |
+| Repeat | 72238329 | 3/4 | 4/4 | 16.88–20.86% | `PASS_3_OF_4_FULL_BUILD` | [m722-sealed-heldout-repeat.json](src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json) |
+| Pre-registered replication 1 | 72256714 | 4/4 | 4/4 | 14.19–23.77% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed1.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json) |
+| Pre-registered replication 2 | 72212039 | 3/4 | 4/4 | 14.53–20.15% | `PASS_3_OF_4_FULL_BUILD` | [m722-replication-seed2.json](src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json) |
 
-Wins are counted at 100 jobs per workload. The primary verdict uses full-build billing, which charges the full kernel build to every run. The secondary amortized view spreads each build across 100 workloads per class. Worst per-job delta is the largest recorded change in per-job cost against the best free tool; zero or negative means no workload became more expensive.
+Wins are counted at 100 jobs per workload. The primary verdict uses full-build billing, which charges the full kernel build to every run. The secondary amortized view spreads each build across 100 workloads per class.
+
+Paired per-job execution saving across 13 deployed full-build wins: 14.19–23.77% of the free arm's execution time in the same interleaved measurement (1.77–2.76 ms per job). By workload: small gemm 16.49–22.04% (4 wins); medium gemm 14.19% (1 win); small fused 18.88–23.77% (4 wins); medium fused 14.53–18.77% (4 wins). These percentages exclude one-time build and search costs, which are included in the verdicts ([m722-paired-savings-derived.json](src/lib/optimization-intelligence-plane/receipts/m722-paired-savings-derived.json)).
+
+Correction: per-job percentages in earlier reports used a non-paired comparison and overstated savings; the verdicts, which use paired measurements, are unaffected.
 
 ### Method in brief
 
@@ -193,6 +197,7 @@ Wins are counted at 100 jobs per workload. The primary verdict uses full-build b
 
 ### Limits
 
+- In the paired per-job measurement, the fallback workload on seed 72257380 (medium gemm) was 0.111 ms (0.53%) slower per job than the free arm [paired saving interval -2.15% to 2.62%]. It was a missed win, and its full-build cost includes the build charged to that run.
 - Medium matrix multiplication (medium gemm) missed under full-build billing on 3/4 seeds; these were all of the misses.
 - These are our benchmark workloads on our own host (CPU_LIVE). This is not a customer result.
 - Virtual Silicon: SIMULATION_ONLY. ECP5: 0/5. Physical board: needs real board.

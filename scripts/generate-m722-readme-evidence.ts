@@ -4,6 +4,7 @@
  *   npx tsx scripts/generate-m722-readme-evidence.ts --check
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { sha256Canonical } from "../src/lib/optimization-intelligence-plane/m686-hash";
@@ -11,7 +12,9 @@ import {
   buildM722Evidence,
   M722_GITHUB,
   M722_RECEIPT_DIR,
+  M722_PAIRED_SAVINGS_FILE,
   M722_RECEIPT_FILES,
+  M722_SAVINGS_COLUMN,
   type EvidencePart,
 } from "../src/lib/published-evidence/m722-verified-evidence";
 
@@ -30,6 +33,21 @@ for (const name of M722_RECEIPT_FILES) {
   const body = { ...raw };
   delete body[key];
   assert.equal(sha256Canonical(body), raw[key], "SHA-256 mismatch in " + name);
+}
+
+{
+  const derived = load(M722_PAIRED_SAVINGS_FILE);
+  const body = { ...derived };
+  delete body.receiptSha256;
+  assert.equal(sha256Canonical(body), derived.receiptSha256, "SHA-256 mismatch in " + M722_PAIRED_SAVINGS_FILE);
+  const hashed = [
+    ...(derived.inputs as { path: string; fileSha256: string }[]),
+    derived.generatedBy as { path: string; fileSha256: string },
+  ];
+  for (const input of hashed) {
+    const actual = createHash("sha256").update(readFileSync(path.join(root, input.path))).digest("hex");
+    assert.equal(actual, input.fileSha256, "Derived paired savings are out of date for " + input.path);
+  }
 }
 
 const evidence = buildM722Evidence();
@@ -57,14 +75,18 @@ const lines = [
   "",
   evidence.summary,
   "",
-  "| Test | Seed | Full-build wins | Amortized wins | Worst per-job delta | Verdict | Receipt |",
+  "| Test | Seed | Full-build wins | Amortized wins | " + M722_SAVINGS_COLUMN + " | Verdict | Receipt |",
   "| --- | --- | --- | --- | --- | --- | --- |",
   ...evidence.rows.map(
     (r) =>
-      "| " + [r.stage, r.seed, r.full, r.amortized, r.worst, "`" + r.verdict + "`", "[" + r.file + "](" + r.path + ")"].join(" | ") + " |"
+      "| " + [r.stage, r.seed, r.full, r.amortized, r.pairedSaving, "`" + r.verdict + "`", "[" + r.file + "](" + r.path + ")"].join(" | ") + " |"
   ),
   "",
   render(evidence.billing),
+  "",
+  render(evidence.savings),
+  "",
+  evidence.disclosure,
   "",
   "### Method in brief",
   "",
