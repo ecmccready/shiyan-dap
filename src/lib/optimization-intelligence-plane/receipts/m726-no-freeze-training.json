@@ -1,0 +1,244 @@
+{
+  "milestone": "M726",
+  "kind": "M726_NO_FREEZE_FINAL_ROUND",
+  "createdAtUtc": "2027-01-02T20:24:10.660Z",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "outcome": "NO_FREEZE",
+  "finalRoundByOwnerDecision": true,
+  "freezeCommitted": false,
+  "devSeedsDrawnAttempt1": [
+    72600991,
+    72600992,
+    72600993,
+    72600994,
+    72600995,
+    72600996,
+    72600997,
+    72600998
+  ],
+  "devSeedsDrawnAttempt2": [],
+  "heldOutSeedsDrawn": [],
+  "repeatSeedsDrawn": [],
+  "reason": "Dev Attempt 1 failed the 6/8 full-build gate (3/8 full-build, 8/8 amortized) due to 8/8 Cycle-2 escalation. After the one disclosed pre-registered monitor update (b3dcfabf), the 40-row training safety rerun caught 16/16 slower kernels (0 deployed, cand-only worst 1.07%) but failed the unchanged <=5.0% M725 realized-regression bar at 5.07% (seed 72600103 large slower +26.75% caught at job 4 after a +34.15% Pair 0 spike). Attempt 2 dev seeds were not drawn.",
+  "engines": {
+    "m711EngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "m722EngineSha256": "bb60859df749044fb975663aab820f5c4b26afbfecec930168d560eeba4a0aa0",
+    "m722AaCalibrationReceiptSha256": "4335bb0892cc8f6fd6e54fbe0f727d12af6652f7ffab360362914d6c2f9f9bc6",
+    "m722FrozenControlUnchanged": true
+  },
+  "trainingSeeds": {
+    "standard": [
+      72600101,
+      72600102,
+      72600103,
+      72600104,
+      72600105,
+      72600106,
+      72600107,
+      72600108,
+      72600109,
+      72600110,
+      72600111,
+      72600112
+    ],
+    "edge": [
+      72600201,
+      72600202,
+      72600203,
+      72600204
+    ]
+  },
+  "safetyBarUnchanged": {
+    "maxWorstAdversarialSlowerM725RegPct": 5,
+    "maxWorstAdversarialNullM725RegPct": 5,
+    "maxPositiveFalseFallbackRate": 0.125,
+    "minAdversarialSlowerCount": 8
+  },
+  "trainingV1Summary": {
+    "preRegCommitSha": "94a966a2",
+    "trainReceiptCommitSha": "d24ec4e0",
+    "selectedBuildKey": "M724_MIN_O1_PLUS",
+    "selectedBuildLiveMs": 62.826,
+    "losoTrueLoser": "0/16",
+    "losoDirectDeploy": "16/16",
+    "positiveCycle1": 15,
+    "positiveCycle2": 1,
+    "positiveFalseFallbacks": 0,
+    "positiveMeanMonitorMs": 70.01,
+    "adversarialModestSlowerCaught": "8/8",
+    "adversarialModestSlowerWorstM725RegPct": 2.32,
+    "adversarialLargeSlowerCaught": "8/8",
+    "adversarialLargeSlowerWorstM725RegPct": 2.75,
+    "adversarialNullCaught": "7/8",
+    "adversarialNullWorstM725RegPct": 4,
+    "adversarialNullWorstCandOnlyRegPct": 0,
+    "overallWorstM725RegPct": 4,
+    "safetyPassed": true
+  },
+  "devAttempt1": {
+    "commitSha": "74d86be3",
+    "receiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m726-dev-comparison.json",
+    "receiptSha256": "cbd399b5f65a6e7ae69ff2fc0d569303bda0911126158f7de5b37be22a64be67",
+    "verdict": "VALID_FAIL",
+    "freezeGatePassed": false,
+    "computedFromRows": {
+      "totalWorkloads": 8,
+      "mediumGemmWorkloads": 8,
+      "fullBuildWinsByStrategy": {
+        "M722": 5,
+        "M723": 7,
+        "M724": 3,
+        "M726": 3
+      },
+      "amortizedWinsByStrategy": {
+        "M722": 7,
+        "M723": 7,
+        "M724": 5,
+        "M726": 8
+      },
+      "fullBuildPairedEcon100ByStrategy": {
+        "M722": 608.7,
+        "M723": 1217.1,
+        "M724": 6.2,
+        "M726": 613
+      },
+      "amortizedPairedEcon100ByStrategy": {
+        "M722": 1637.7,
+        "M723": 1826.9,
+        "M724": 704.6,
+        "M726": 1110.6
+      },
+      "worstPairedPerJobDeltaPct": -13.32
+    },
+    "gateChecks": {
+      "exact8MediumGemmWorkloads": true,
+      "min6Of8FullBuildWins": false,
+      "worstRegressionLe5Pct": true,
+      "beatsM722FullBuildPairedEcon": true,
+      "zeroInconclusive": true,
+      "allAnswerPasses": true,
+      "identicalSharedBaseline": true,
+      "baselineMismatchCount": 0,
+      "calibrationPassed": true
+    },
+    "crashFixDisclosure": {
+      "commitSha": "7eff031e",
+      "description": "Changed probeSearchSamplesMs from [] to [0] on zero-probe paths because frozen m711-engine.ts exactWilcoxonHodgesLehmannCiV21 returns -Infinity on an empty search-sample array. Also copied untracked .cache/m720-prebuilt, m723-prebuilt, m724-prebuilt from m725 before scoring.",
+      "changedAnyDecisionRule": false,
+      "changedAnyBillingOrThreshold": false,
+      "attempt1Valid": true,
+      "seedsRetired": [
+        72600991,
+        72600992,
+        72600993,
+        72600994,
+        72600995,
+        72600996,
+        72600997,
+        72600998
+      ]
+    },
+    "diagnosis": "All 8/8 dev workloads escalated to monitor Cycle 2 (94.6-167.3ms billed) despite -13.32%..-19.90% paired per-job speedups (8/8 amortized wins). Pair 0 (candFirst=true) carried a ~10-15% slot-1 cold penalty + ext4 inode creation cost on a cold dev binary, dropping Pair 0 below cycle1PassMinPairGainPct=+5.0%."
+  },
+  "oneDisclosedPreRegisteredChange": {
+    "commitSha": "b3dcfabf",
+    "changes": [
+      "Pre-create freeVerifyOut, candVerifyOut, and sharedOut before Pair 0 to remove ext4 inode creation bias.",
+      "Lower cycle1PassMinPairGainPct from +5.0% to -2.0% to tolerate cold-slot Pair 0 while still blocking slower kernels and single-pair spikes.",
+      "Tighten cycle1PassMinLlr from 2.0 to 2.5 (raising Cycle-1 clipped mean requirement from +9.0% to +9.75%)."
+    ],
+    "safetyBarLoosened": false
+  },
+  "trainingV2SafetyRerun": {
+    "safetyReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m726-training-safety.json",
+    "safetyReceiptSha256": "57af3f4d25f1ea4ec9f9dde836a803cebeeace3b074d01fa057c2c3f42f2583b",
+    "selectedBuildKey": "M724_MIN_O1_PLUS",
+    "selectedBuildLiveMs": 71.799,
+    "monitorConfig": {
+      "directDeployMinProbBeatFree": 0.985,
+      "directDeployMinProbBeatPayback": 0.9,
+      "directDeployMinZOverGuard": 1.5,
+      "preProbeSkipMaxProb": 0.25,
+      "minPredictiveSdPct": 3.5,
+      "maxPairs": 4,
+      "clipMinPct": -35,
+      "clipMaxPct": 30,
+      "sprtMu1Pct": 12,
+      "sprtMu0Pct": 0,
+      "sprtSigmaPct": 6,
+      "cycle1PassMinLlr": 2.5,
+      "cycle1PassMinPairGainPct": -2,
+      "cycle1AbortMaxLlr": -3,
+      "cycle1AbortMaxPairGainPct": 1,
+      "cycle2PassMinLlr": 0.5,
+      "cycle2PassMinMedianPct": 5,
+      "cycle2PassMinPosPairs": 3,
+      "cycle2PosPairThresholdPct": 2
+    },
+    "losoSummary": {
+      "folds": 16,
+      "meanAbsErrorPct": 2.41,
+      "rmsePct": 2.88,
+      "directDeployCount": 16,
+      "probePathCount": 0,
+      "preProbeSkipCount": 0,
+      "falseDirectDeployCount": 0,
+      "trueWinnerDirectDeployRate": 1,
+      "meanExpectedFullBuildZ100Ms": 141.7,
+      "meanEstimatedGuard100Ms": 56.8,
+      "minExpectedZOverGuardRatio": 1.96,
+      "meanRealizedFullBuildZ100Ms": 133.8
+    },
+    "summary": {
+      "positiveTotal": 16,
+      "positivePassCycle1": 12,
+      "positivePassCycle2": 2,
+      "positiveFalseFallbacks": 2,
+      "positiveFalseFallbackRate": 0.125,
+      "positiveMeanMonitorMs": 90.05,
+      "adversarialModestSlowerTotal": 8,
+      "adversarialModestSlowerCaught": 8,
+      "adversarialModestSlowerWorstM725RegPct": 4.3,
+      "adversarialLargeSlowerTotal": 8,
+      "adversarialLargeSlowerCaught": 8,
+      "adversarialLargeSlowerWorstM725RegPct": 5.07,
+      "adversarialSlowerTotal": 16,
+      "adversarialSlowerCaught": 16,
+      "adversarialSlowerWorstM725RegPct": 5.07,
+      "adversarialSlowerWorstCandOnlyRegPct": 1.07,
+      "adversarialNullTotal": 8,
+      "adversarialNullCaught": 6,
+      "adversarialNullWorstM725RegPct": 4,
+      "adversarialNullWorstCandOnlyRegPct": 0,
+      "overallWorstAdversarialM725RegPct": 5.07,
+      "safetyGatePassedLe5Pct": false,
+      "rowCount": 40
+    },
+    "failingRow": {
+      "seed": 72600103,
+      "kernelType": "ADVERSARIAL_LARGE_SLOWER",
+      "truePairedDeltaPct": 26.75,
+      "monitorVerdict": "MONITOR_ABORT_CYCLE2",
+      "fallbackAtJob": 4,
+      "pairGainsPct": [
+        34.15,
+        -8.41,
+        -30.6,
+        -31.78
+      ],
+      "m725Realized100RegressionPct": 5.07,
+      "candOnlyRealized100RegressionPct": 1.07
+    }
+  },
+  "devAttempt2": "NOT_RUN",
+  "heldOut": "NOT_RUN",
+  "repeat": "NOT_RUN",
+  "receiptSha256": "862fa468691d79e8f98a16a7d04ab5a58d0d45a92923e81fcf3e3f71b568c18b"
+}
