@@ -206,3 +206,6 @@ jobs:
 
       - name: Verify M716 lean-compile gemm benchmark receipt
         run: npx tsx scripts/check-m716-benchmark.ts
+
+      - name: Verify M717 billed prebuilt specialist benchmark receipt
+        run: npx tsx scripts/check-m717-benchmark.ts
