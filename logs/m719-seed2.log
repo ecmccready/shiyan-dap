@@ -1,0 +1,8 @@
+=== M719 REPLICATION SLOT 2 seed=71908127 started 2027-01-02T07:17:08Z ===
+  [SLOT 2] heldout-gemm-71908127-a (small_gemm 7x8x8) free=EXPERT_SETUP@13.49ms | act=SKIP_TO_BEST_FREE 1x=22.8ms pj=13.49ms (0%) | PRIMARY Z100=-6.7 [-87.4,63.6] g=44.1 win=false | FULL_BUILD Z100=-88 [-168.8,-17.7] win=false
+  [SLOT 2] heldout-gemm-71908127-b (medium_gemm 16x16x13) free=EXPERT_SETUP@13.71ms | act=DIRECT_DEPLOY 1x=25.6ms pj=10.88ms (-20.66%) | PRIMARY Z100=190.1 [164.7,223.7] g=44.8 win=true | FULL_BUILD Z100=38.5 [13.1,72] win=false
+  [SLOT 2] heldout-fused-71908127-a (small_fused 5x6x9) free=LIBXSMM_OR_OPENBLAS@11.69ms | act=DIRECT_DEPLOY 1x=19ms pj=7.76ms (-33.57%) | PRIMARY Z100=255.1 [210.6,292.7] g=41.4 win=true | FULL_BUILD Z100=123 [78.5,160.6] win=true
+  [SLOT 2] heldout-fused-71908127-b (medium_fused 20x14x19) free=LIBXSMM_OR_OPENBLAS@17.5ms | act=DIRECT_DEPLOY 1x=28.8ms pj=10.58ms (-39.54%) | PRIMARY Z100=334.3 [305.5,375.4] g=63.5 win=true | FULL_BUILD Z100=202.3 [173.4,243.3] win=true
+SEALED M719 REPLICATION SLOT 2 seed=71908127: {"workloads":4,"v21N100Wins":3,"v21N1000Wins":3,"gemmV21N100Wins":1,"gemmV21N1000Wins":1,"fusedV21N100Wins":2,"fusedV21N1000Wins":2,"v1N100Wins":2,"v1N1000Wins":2,"worstPerJobDeltaPct":0,"meanOneTimeMs":24.1,"meanLoadVerifyMs":0.662,"totalPairedZ100Ms":772.8,"totalPairedZ1000Ms":7754.9,"inconclusive":0,"answerPasses":4,"fullBuildSensitivity":{"v21N100Wins":2,"v21N1000Wins":3,"gemmV21N100Wins":0,"fusedV21N100Wins":2,"totalPairedZ100Ms":275.8,"totalPairedZ1000Ms":7257.7}}
+  receipt=src/lib/optimization-intelligence-plane/receipts/m719-m718-replication-seed2.json sha=dc0107f2b2ea43dd62ab1b0f822b6e2ff6dfc4b520e883725ab10d9a6bbe360e
+=== M719 SLOT 2 COMPLETE exit=0 2027-01-02T07:21:45Z ===
