@@ -1,0 +1,43 @@
+{
+  "milestone": "M718",
+  "part": "A",
+  "kind": "M718_M717_CONFIRMATORY_REPLICATION_PREREGISTRATION",
+  "preregisteredAtUtc": "2027-01-02T05:14:31.200Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "frozenSystem": {
+    "milestone": "M717",
+    "freezeCommitSha": "ac04175b",
+    "byteIdenticalNoChanges": true,
+    "protocolRelPath": "src/lib/optimization-intelligence-plane/receipts/m717-protocol.json",
+    "protocolSha256": "7f709e78b0f156e41bb39a9c8076709d86e6e686bcf4fadf5bab312c0c3c9925",
+    "engineRelPath": "src/lib/optimization-intelligence-plane/m711-engine.ts",
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "decisionCoreSha256": "434fd4700ac52f292ab35196542b210b257358b7b5c45ab13a3656b6b9eaead5",
+    "leversSha256": "2e39452411f954c23920e1c45180c0dac446833e12b973f9aea95b73b54c7154",
+    "experienceStoreSha256": "e41744f2db225a154bc1bf8632dceeb8eec45ec8b183cdae69e15f772c76a31d",
+    "protocolTsSha256": "b3b9c63589080953d936b7323d5cdc5bc24915033172f7ffe500cd7d27c7b0da",
+    "prebuiltBinaryShas": {
+      "small_gemm": "29311712478fa74a76a4469c186dede56458e75dd7bcb59d96206f36215e04a4",
+      "medium_gemm": "fcdebd585b349dcfe508a2801403b3e956ec0e87e39dd122a5d8e336541855ae",
+      "fused": "4376591bb3108640b5b34314269b2053c6328daa3692c44264dd7574b5c8e47b"
+    }
+  },
+  "seedDrawPlan": {
+    "count": 2,
+    "range": "71810000..71899999",
+    "drawnAfterThisCommit": true,
+    "disallowedSeeds": "All prior seeds (M705-M717, 706xxxxx-717xxxxx), M718 training (718001xx) and dev/AA (718009xx) seeds. Part A seeds are also disallowed for Part B."
+  },
+  "billingViewsReported": [
+    "primary_preregistered_amortized_build_div_100_plus_live_load_verify",
+    "full_unamortized_build_cost_sensitivity"
+  ],
+  "successCriterion": ">=3/4 v2.1 N=100 wins under pre-registered billing on BOTH fresh seeds, with 0 inconclusive and 0 answer failures.",
+  "publicationPolicy": "Results are sealed and published unconditionally regardless of pass or fail.",
+  "receiptSha256": "fb0f97c7637c157fc0b7af2d4c5cc3987cc75417b15c3aeda5ac5c87ad0f915e"
+}
