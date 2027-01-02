@@ -1,0 +1,38 @@
+[M725 TRAIN] Step 1/4: Building 16 training medium_gemm shapes (12 standard + 4 edge)...
+  [SHAPE] std_72500101 (14x14x19) bestFree=EXPERT_SETUP(16.5ms) aa=3.42%
+  [SHAPE] std_72500102 (14x17x18) bestFree=LIBXSMM_OR_OPENBLAS(18.01ms) aa=3.41%
+  [SHAPE] std_72500103 (17x20x20) bestFree=LIBXSMM_OR_OPENBLAS(21.28ms) aa=3%
+  [SHAPE] std_72500104 (15x18x20) bestFree=LIBXSMM_OR_OPENBLAS(20.84ms) aa=3.15%
+  [SHAPE] std_72500105 (13x17x13) bestFree=EXPERT_SETUP(15.92ms) aa=3%
+  [SHAPE] std_72500106 (15x19x18) bestFree=EXPERT_SETUP(19.43ms) aa=3%
+  [SHAPE] std_72500107 (16x20x14) bestFree=LIBXSMM_OR_OPENBLAS(19.96ms) aa=3%
+  [SHAPE] std_72500108 (17x20x13) bestFree=LIBXSMM_OR_OPENBLAS(18.28ms) aa=3%
+  [SHAPE] std_72500109 (14x20x16) bestFree=LIBXSMM_OR_OPENBLAS(18.54ms) aa=3%
+  [SHAPE] std_72500110 (19x14x18) bestFree=LIBXSMM_OR_OPENBLAS(20.02ms) aa=4.24%
+  [SHAPE] std_72500111 (19x15x19) bestFree=EXPERT_SETUP(20.97ms) aa=3%
+  [SHAPE] std_72500112 (13x20x19) bestFree=EXPERT_SETUP(19.01ms) aa=4.29%
+  [SHAPE] edge_small_min_13x13x13 (13x13x13) bestFree=EXPERT_SETUP(13.21ms) aa=3%
+  [SHAPE] edge_small_asym_13x14x13 (13x14x13) bestFree=LIBXSMM_OR_OPENBLAS(13.65ms) aa=3%
+  [SHAPE] edge_large_max_20x20x20 (20x20x20) bestFree=LIBXSMM_OR_OPENBLAS(23.59ms) aa=4.3%
+  [SHAPE] edge_large_asym_20x19x20 (20x19x20) bestFree=EXPERT_SETUP(26.1ms) aa=3%
+[M725 TRAIN] Step 2/4: Benchmarking M723_O1_PLUS vs M724_MIN_O1_PLUS (5 fresh compiles + live artifact + paired diffs)...
+  M723_O1_PLUS: median=70.71ms live=73.628ms samples=[376.892,67.114,71.993,70.705,69.408]
+  M724_MIN_O1_PLUS: median=71.64ms live=70.533ms samples=[71.643,68.077,80.064,82.11,64.068]
+  [EVAL M723_O1_PLUS] net100=182ms delta=-14.94% liveBuild=73.628ms
+  [EVAL M724_MIN_O1_PLUS] net100=188.7ms delta=-15.35% liveBuild=70.533ms
+[M725 TRAIN] Step 3/4: Fitting posterior model & running 16-fold LOSO...
+  [LOSO] folds=16 trueLoser=0/16 directDeploy=16/16 falseDirect=0 meanExpZ100=151.3ms vs meanGuard=63.3ms
+[M725 TRAIN] Step 4/4: Validating cheap billed canary on positive (16), adversarial slower (8), adversarial null (8)...
+  [CANARY] pos=16 fast / 0 confirm / 0 falseAbort, meanCost=71.96ms | advSlow caught=7/8 worst100Reg=19.66% | advNull caught=5/8 worst100Reg=6%
+AssertionError [ERR_ASSERTION]: Canary safety gate failed (>5% realized regression)
+
+false !== true
+
+    at main (/workspace/shiyan-dap-m725/scripts/build-m725-experience.ts:684:10) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

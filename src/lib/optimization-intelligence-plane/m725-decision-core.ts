@@ -18,7 +18,6 @@ import path from "node:path";
 import {
   pinCurrentHarnessToCores,
   runArbitraryCommandTrial,
-  waitForQuietHost,
 } from "../autonomous-heterogeneous-compute/m675-measurement-integrity";
 import type { BaselineArmId, CandidateSpec, MatrixWorkload } from "./m686-protocol";
 import { verifyAnswerOutput } from "./m693-selector";
@@ -26,9 +25,9 @@ import { buildM711CommandSpec } from "./m711-engine";
 import type { M711HostProfile } from "./m711-levers";
 import { m712RegimeFor, type M712RegimeKey } from "./m712-archive";
 import type { M720BestFreeSkipPrior, M720PrebuiltArtifactManifest } from "./m720-experience-store";
-import { loadAndVerifyM720PrebuiltArtifact, m720CandidateSpec, m720SpecialistClassFor, type M720LoadedArtifact } from "./m720-levers";
+import { loadAndVerifyM720PrebuiltArtifact, m720CandidateSpec, m720SpecialistClassFor, type M720LoadedPrebuiltArtifact } from "./m720-levers";
 import { runM721UnifiedDecision } from "./m721-decision-core";
-import type { M721ClassPrior, M721ProbeGateConfig } from "./m721-experience-store";
+import type { M721ClassPrior, M721ProbeDecisionConfig } from "./m721-experience-store";
 import { m722CorePlan } from "./m722-engine";
 import { runM724UnifiedDecision } from "./m724-decision-core";
 import type { M724QuietProbeConfig } from "./m724-experience-store";
@@ -328,7 +327,7 @@ export interface M725UnifiedDecisionResult {
   readonly regime: M712RegimeKey;
   readonly posterior: M725PosteriorEvalResult | null;
   readonly canary: M725CanaryResult | null;
-  readonly artifact: M720LoadedArtifact | null;
+  readonly artifact: M720LoadedPrebuiltArtifact | null;
   readonly deployedCandidate: CandidateSpec;
   readonly deployedCandidateId: string;
   readonly keptFallback: boolean;
@@ -356,7 +355,7 @@ export async function runM725UnifiedDecision(input: {
   readonly m721ClassPriors: Record<string, M721ClassPrior>;
   readonly m721PreProbePriors: Record<string, M720BestFreeSkipPrior>;
   readonly m721PreProbeRoutingCoreMs: number;
-  readonly m721ProbeConfig: M721ProbeGateConfig;
+  readonly m721ProbeConfig: M721ProbeDecisionConfig;
   readonly host: M711HostProfile;
   readonly noiseFloorPct: number;
   readonly workDir: string;
@@ -366,7 +365,7 @@ export async function runM725UnifiedDecision(input: {
   readonly rootDir?: string;
 }): Promise<M725UnifiedDecisionResult> {
   const regime = m712RegimeFor(input.workload);
-  const specialistClass = m720SpecialistClassFor(regime);
+  const specialistClass = m720SpecialistClassFor(input.workload);
 
   // Non-medium_gemm classes: reuse frozen M721/M722 proven path (no regressions on other 3 classes)
   if (regime !== "medium_gemm") {

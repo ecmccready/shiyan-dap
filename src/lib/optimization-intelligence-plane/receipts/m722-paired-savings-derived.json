@@ -1,0 +1,1022 @@
+{
+  "milestone": "M722",
+  "kind": "m722_derived_paired_per_job_savings",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "freezeCommitSha": "9ade2b98919ba7918618a39e75f99575b40dc528",
+  "generatedBy": {
+    "path": "scripts/derive-m722-paired-savings.ts",
+    "fileSha256": "c105fabc0979500c37f3684210f70a6cb6964528fd1324582ba43b3d19594048"
+  },
+  "inputs": [
+    {
+      "path": "src/lib/optimization-intelligence-plane/receipts/m722-protocol.json",
+      "fileSha256": "1139595ab651a09100670824e677195daed4588596d46b1eaca5ed9be57f24e1",
+      "receiptSha256": "cba8db5dec46b8be44763d1f2b891ca26921646ba0fefe2ff99d9fd6008ea241"
+    },
+    {
+      "path": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json",
+      "fileSha256": "6b55ee58c7b152b34cbf110cf68a29f2cb01c323073525a96aadcc299279144a",
+      "receiptSha256": "5d8c3dfe225e8fec8e1dc33ae8fb0741adb5ce5f47fa5da92bec15f447045749"
+    },
+    {
+      "path": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json",
+      "fileSha256": "ec7dec534bce22adb10120632475b949326007d7ee4671597097039e30df7c0f",
+      "receiptSha256": "e2ecca096fa2a7fe6b48b22da8ca180a4ef0c458dbbaccce79cb09225813653f"
+    },
+    {
+      "path": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json",
+      "fileSha256": "578741962241a938ac2b0d16983d07dce0841e2cd48418826c5f1f392e9b3013",
+      "receiptSha256": "11bceab5e385ca99db2de0f923405fb8976fa2d935b873e39dc9b2a8be07848f"
+    },
+    {
+      "path": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json",
+      "fileSha256": "074571bd65182268cf725d2e4c7aa65c7866f84583af35954da63581c2e735b3",
+      "receiptSha256": "65a166e2b8334193b9459308c3035f3938761337a5f3300e73ac8d85e173be08"
+    }
+  ],
+  "verdictsChanged": false,
+  "method": {
+    "sign": "Positive values are savings (free execution time minus Shiyan execution time); negative values are slowdowns. Values exclude build and other one-time costs, which remain in the unchanged verdicts.",
+    "backedOut": "savingMs = (fullBuildV21Z100Ms + fullBuildOneTimeMs - freeSearchMs) / primaryJobCount, where fullBuildOneTimeMs is the billed build plus all other billed Shiyan one-time overheads, and freeSearchMs = sharedFree100Ms - primaryJobCount * sharedFreeMs. The free search cost is removed because the v2.1 Z credits it to the free arm.",
+    "percentage": "Primary percentage divides by the median free execution time of the same paired evaluation blocks, reconstructed from fullBuildV21Guard100Ms: (guard / (effective aaNoiseFloorPct / 100) - freeSearchMs) / primaryJobCount. Secondary percentage divides by the separately run sharedFreeMs baseline.",
+    "ci": "The sealed receipts store confidence intervals for total Z, not for execution alone. The reported per-job interval applies the same linear transformation, using median one-time costs, to the stored full-build Z100 interval. The stored Z interval used conservative extremes of search costs, so this transformed interval is not the exact execution-only Wilcoxon interval. One-sided alpha is 0.02.",
+    "crossCheck": "Reconstructed values agree, within receipt rounding, with the amortized view and with (Z1000 - Z100) / (1000 - 100), which cancels all one-time costs.",
+    "disclosure": "Earlier reports' per-job percentages compared a hot probe candidate median with a separately run baseline arm. That non-paired comparison overstated savings; the paired-verdict results and verdicts are unaffected."
+  },
+  "workloads": [
+    {
+      "stage": "heldout",
+      "seed": 72257380,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json",
+      "workloadId": "heldout-gemm-72257380-a",
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.402,
+      "pairedSavingPct": 22.04,
+      "pairedSavingPctOfSeparateBaseline": 22.7,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 10.898,
+        "separateBaselineMs": 10.58
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.265,
+          2.589
+        ],
+        "pct": [
+          20.78,
+          23.76
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 158.3,
+        "ciMs": [
+          144.6,
+          177
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 73.8,
+        "billedLoadVerifyMs": 0.672,
+        "billedBuildAndLoadMs": 74.472,
+        "billedOtherOneTimeMs": 18.3,
+        "shiyanFullBuildOneTimeMs": 92.1,
+        "freeSearchMs": 10.2
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.402,
+        "amortizedZ100": 2.402,
+        "fullBuildJobCountSlope": 2.3988,
+        "amortizedJobCountSlope": 2.3987
+      }
+    },
+    {
+      "stage": "heldout",
+      "seed": 72257380,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json",
+      "workloadId": "heldout-gemm-72257380-b",
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "action": "SKIP_TO_BEST_FREE",
+      "deployed": false,
+      "fullBuildV21Win100": false,
+      "deployedWin": false,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": -0.111,
+      "pairedSavingPct": -0.53,
+      "pairedSavingPctOfSeparateBaseline": -0.48,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 20.9448,
+        "separateBaselineMs": 22.98
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          -0.451,
+          0.548
+        ],
+        "pct": [
+          -2.15,
+          2.62
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": -156.6,
+        "ciMs": [
+          -190.6,
+          -90.7
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 129.9,
+        "billedLoadVerifyMs": 0.775,
+        "billedBuildAndLoadMs": 130.675,
+        "billedOtherOneTimeMs": 38.5,
+        "shiyanFullBuildOneTimeMs": 168.4,
+        "freeSearchMs": 22.9
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": -0.111,
+        "amortizedZ100": -0.111,
+        "fullBuildJobCountSlope": -0.1111,
+        "amortizedJobCountSlope": -0.1111
+      }
+    },
+    {
+      "stage": "heldout",
+      "seed": 72257380,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json",
+      "workloadId": "heldout-fused-72257380-a",
+      "regime": "small_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.204,
+      "pairedSavingPct": 18.88,
+      "pairedSavingPctOfSeparateBaseline": 15.71,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 11.671,
+        "separateBaselineMs": 14.03
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.81,
+          2.399
+        ],
+        "pct": [
+          15.51,
+          20.56
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 129.4,
+        "ciMs": [
+          90,
+          148.9
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.752,
+        "billedBuildAndLoadMs": 103.352,
+        "billedOtherOneTimeMs": 21.3,
+        "shiyanFullBuildOneTimeMs": 123.9,
+        "freeSearchMs": 32.9
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.204,
+        "amortizedZ100": 2.204,
+        "fullBuildJobCountSlope": 2.2038,
+        "amortizedJobCountSlope": 2.2038
+      }
+    },
+    {
+      "stage": "heldout",
+      "seed": 72257380,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout.json",
+      "workloadId": "heldout-fused-72257380-b",
+      "regime": "medium_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.675,
+      "pairedSavingPct": 18.28,
+      "pairedSavingPctOfSeparateBaseline": 16.32,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 14.636,
+        "separateBaselineMs": 16.39
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.227,
+          3.084
+        ],
+        "pct": [
+          15.22,
+          21.07
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 156.1,
+        "ciMs": [
+          111.3,
+          197
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.633,
+        "billedBuildAndLoadMs": 103.233,
+        "billedOtherOneTimeMs": 25.2,
+        "shiyanFullBuildOneTimeMs": 127.8,
+        "freeSearchMs": 16.4
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.675,
+        "amortizedZ100": 2.675,
+        "fullBuildJobCountSlope": 2.6752,
+        "amortizedJobCountSlope": 2.6752
+      }
+    },
+    {
+      "stage": "repeat",
+      "seed": 72238329,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json",
+      "workloadId": "heldout-gemm-72238329-a",
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.132,
+      "pairedSavingPct": 18.85,
+      "pairedSavingPctOfSeparateBaseline": 17.81,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 11.3133,
+        "separateBaselineMs": 11.97
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.89,
+          2.623
+        ],
+        "pct": [
+          16.71,
+          23.19
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 131.1,
+        "ciMs": [
+          106.9,
+          180.2
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 73.8,
+        "billedLoadVerifyMs": 0.749,
+        "billedBuildAndLoadMs": 74.549,
+        "billedOtherOneTimeMs": 20.3,
+        "shiyanFullBuildOneTimeMs": 94.1,
+        "freeSearchMs": 12
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.132,
+        "amortizedZ100": 2.132,
+        "fullBuildJobCountSlope": 2.1329,
+        "amortizedJobCountSlope": 2.1328
+      }
+    },
+    {
+      "stage": "repeat",
+      "seed": 72238329,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json",
+      "workloadId": "heldout-gemm-72238329-b",
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": false,
+      "deployedWin": false,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 1.83,
+      "pairedSavingPct": 10.41,
+      "pairedSavingPctOfSeparateBaseline": 9.54,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 17.5767,
+        "separateBaselineMs": 19.19
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.437,
+          2.326
+        ],
+        "pct": [
+          8.18,
+          13.23
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 38.6,
+        "ciMs": [
+          -0.7,
+          88.2
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 129.9,
+        "billedLoadVerifyMs": 0.688,
+        "billedBuildAndLoadMs": 130.588,
+        "billedOtherOneTimeMs": 33.5,
+        "shiyanFullBuildOneTimeMs": 163.4,
+        "freeSearchMs": 19
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 1.83,
+        "amortizedZ100": 1.831,
+        "fullBuildJobCountSlope": 1.8287,
+        "amortizedJobCountSlope": 1.8286
+      }
+    },
+    {
+      "stage": "repeat",
+      "seed": 72238329,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json",
+      "workloadId": "heldout-fused-72238329-a",
+      "regime": "small_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.375,
+      "pairedSavingPct": 20.86,
+      "pairedSavingPctOfSeparateBaseline": 16.88,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 11.3839,
+        "separateBaselineMs": 14.07
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.162,
+          2.61
+        ],
+        "pct": [
+          18.99,
+          22.93
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 147.6,
+        "ciMs": [
+          126.3,
+          171.1
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.622,
+        "billedBuildAndLoadMs": 103.222,
+        "billedOtherOneTimeMs": 18.4,
+        "shiyanFullBuildOneTimeMs": 121,
+        "freeSearchMs": 31.1
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.375,
+        "amortizedZ100": 2.375,
+        "fullBuildJobCountSlope": 2.3703,
+        "amortizedJobCountSlope": 2.3703
+      }
+    },
+    {
+      "stage": "repeat",
+      "seed": 72238329,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-sealed-heldout-repeat.json",
+      "workloadId": "heldout-fused-72238329-b",
+      "regime": "medium_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.549,
+      "pairedSavingPct": 16.88,
+      "pairedSavingPctOfSeparateBaseline": 15.15,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 15.0997,
+        "separateBaselineMs": 16.83
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.701,
+          2.828
+        ],
+        "pct": [
+          11.27,
+          18.73
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 141,
+        "ciMs": [
+          56.2,
+          168.9
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.65,
+        "billedBuildAndLoadMs": 103.25,
+        "billedOtherOneTimeMs": 28,
+        "shiyanFullBuildOneTimeMs": 130.6,
+        "freeSearchMs": 16.7
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.549,
+        "amortizedZ100": 2.55,
+        "fullBuildJobCountSlope": 2.5482,
+        "amortizedJobCountSlope": 2.5481
+      }
+    },
+    {
+      "stage": "replication1",
+      "seed": 72256714,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json",
+      "workloadId": "heldout-gemm-72256714-a",
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 1.766,
+      "pairedSavingPct": 17.38,
+      "pairedSavingPctOfSeparateBaseline": 14.63,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 10.1604,
+        "separateBaselineMs": 12.07
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.649,
+          1.878
+        ],
+        "pct": [
+          16.23,
+          18.48
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 95.8,
+        "ciMs": [
+          84.1,
+          107
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 73.8,
+        "billedLoadVerifyMs": 0.706,
+        "billedBuildAndLoadMs": 74.506,
+        "billedOtherOneTimeMs": 19,
+        "shiyanFullBuildOneTimeMs": 92.8,
+        "freeSearchMs": 12
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 1.766,
+        "amortizedZ100": 1.766,
+        "fullBuildJobCountSlope": 1.765,
+        "amortizedJobCountSlope": 1.7651
+      }
+    },
+    {
+      "stage": "replication1",
+      "seed": 72256714,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json",
+      "workloadId": "heldout-gemm-72256714-b",
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.216,
+      "pairedSavingPct": 14.19,
+      "pairedSavingPctOfSeparateBaseline": 12.76,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 15.6174,
+        "separateBaselineMs": 17.36
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.848,
+          2.575
+        ],
+        "pct": [
+          11.83,
+          16.49
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 101.5,
+        "ciMs": [
+          64.7,
+          137.4
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 129.9,
+        "billedLoadVerifyMs": 0.812,
+        "billedBuildAndLoadMs": 130.712,
+        "billedOtherOneTimeMs": 27.9,
+        "shiyanFullBuildOneTimeMs": 157.8,
+        "freeSearchMs": 37.7
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.216,
+        "amortizedZ100": 2.216,
+        "fullBuildJobCountSlope": 2.2134,
+        "amortizedJobCountSlope": 2.2136
+      }
+    },
+    {
+      "stage": "replication1",
+      "seed": 72256714,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json",
+      "workloadId": "heldout-fused-72256714-a",
+      "regime": "small_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.759,
+      "pairedSavingPct": 23.77,
+      "pairedSavingPctOfSeparateBaseline": 21.95,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 11.6083,
+        "separateBaselineMs": 12.57
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.327,
+          3.214
+        ],
+        "pct": [
+          20.05,
+          27.69
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 165.4,
+        "ciMs": [
+          122.2,
+          210.9
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.729,
+        "billedBuildAndLoadMs": 103.329,
+        "billedOtherOneTimeMs": 20.4,
+        "shiyanFullBuildOneTimeMs": 123,
+        "freeSearchMs": 12.5
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.759,
+        "amortizedZ100": 2.759,
+        "fullBuildJobCountSlope": 2.758,
+        "amortizedJobCountSlope": 2.758
+      }
+    },
+    {
+      "stage": "replication1",
+      "seed": 72256714,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed1.json",
+      "workloadId": "heldout-fused-72256714-b",
+      "regime": "medium_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.437,
+      "pairedSavingPct": 18.77,
+      "pairedSavingPctOfSeparateBaseline": 16.13,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 12.9813,
+        "separateBaselineMs": 15.11
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.103,
+          2.88
+        ],
+        "pct": [
+          16.2,
+          22.19
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 153.1,
+        "ciMs": [
+          119.7,
+          197.4
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.664,
+        "billedBuildAndLoadMs": 103.264,
+        "billedOtherOneTimeMs": 23.2,
+        "shiyanFullBuildOneTimeMs": 125.8,
+        "freeSearchMs": 35.2
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.437,
+        "amortizedZ100": 2.438,
+        "fullBuildJobCountSlope": 2.4373,
+        "amortizedJobCountSlope": 2.4372
+      }
+    },
+    {
+      "stage": "replication2",
+      "seed": 72212039,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json",
+      "workloadId": "heldout-gemm-72212039-a",
+      "regime": "small_gemm",
+      "specialistClass": "small_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.006,
+      "pairedSavingPct": 16.49,
+      "pairedSavingPctOfSeparateBaseline": 14.88,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 12.163,
+        "separateBaselineMs": 13.48
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.678,
+          2.471
+        ],
+        "pct": [
+          13.8,
+          20.32
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 120.9,
+        "ciMs": [
+          88.1,
+          167.4
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 73.8,
+        "billedLoadVerifyMs": 0.699,
+        "billedBuildAndLoadMs": 74.499,
+        "billedOtherOneTimeMs": 19.6,
+        "shiyanFullBuildOneTimeMs": 93.4,
+        "freeSearchMs": 13.7
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.006,
+        "amortizedZ100": 2.006,
+        "fullBuildJobCountSlope": 2.0082,
+        "amortizedJobCountSlope": 2.0082
+      }
+    },
+    {
+      "stage": "replication2",
+      "seed": 72212039,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json",
+      "workloadId": "heldout-gemm-72212039-b",
+      "regime": "medium_gemm",
+      "specialistClass": "medium_gemm",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": false,
+      "deployedWin": false,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 1.883,
+      "pairedSavingPct": 11.95,
+      "pairedSavingPctOfSeparateBaseline": 11.1,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 15.7593,
+        "separateBaselineMs": 16.97
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.288,
+          2.235
+        ],
+        "pct": [
+          8.17,
+          14.18
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 49,
+        "ciMs": [
+          -10.5,
+          84.2
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 129.9,
+        "billedLoadVerifyMs": 0.77,
+        "billedBuildAndLoadMs": 130.67,
+        "billedOtherOneTimeMs": 26.8,
+        "shiyanFullBuildOneTimeMs": 156.7,
+        "freeSearchMs": 17.4
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 1.883,
+        "amortizedZ100": 1.883,
+        "fullBuildJobCountSlope": 1.887,
+        "amortizedJobCountSlope": 1.887
+      }
+    },
+    {
+      "stage": "replication2",
+      "seed": 72212039,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json",
+      "workloadId": "heldout-fused-72212039-a",
+      "regime": "small_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.72,
+      "pairedSavingPct": 20.15,
+      "pairedSavingPctOfSeparateBaseline": 17.27,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 13.497,
+        "separateBaselineMs": 15.75
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          2.422,
+          3.079
+        ],
+        "pct": [
+          17.94,
+          22.81
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 181,
+        "ciMs": [
+          151.2,
+          216.9
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.681,
+        "billedBuildAndLoadMs": 103.281,
+        "billedOtherOneTimeMs": 25.3,
+        "shiyanFullBuildOneTimeMs": 127.9,
+        "freeSearchMs": 36.9
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.72,
+        "amortizedZ100": 2.719,
+        "fullBuildJobCountSlope": 2.7212,
+        "amortizedJobCountSlope": 2.7213
+      }
+    },
+    {
+      "stage": "replication2",
+      "seed": 72212039,
+      "sourcePath": "src/lib/optimization-intelligence-plane/receipts/m722-replication-seed2.json",
+      "workloadId": "heldout-fused-72212039-b",
+      "regime": "medium_fused",
+      "specialistClass": "fused",
+      "action": "DIRECT_DEPLOY",
+      "deployed": true,
+      "fullBuildV21Win100": true,
+      "deployedWin": true,
+      "method": "BACKED_OUT_FROM_FULL_BUILD_Z100",
+      "pairedSavingMs": 2.578,
+      "pairedSavingPct": 14.53,
+      "pairedSavingPctOfSeparateBaseline": 13.31,
+      "freePerJobMs": {
+        "pairedEvaluationMedianMs": 17.7394,
+        "separateBaselineMs": 19.37
+      },
+      "ci": {
+        "source": "TRANSFORMED_FULL_BUILD_Z100_INTERVAL",
+        "ms": [
+          1.735,
+          3.326
+        ],
+        "pct": [
+          9.78,
+          18.75
+        ]
+      },
+      "originalFullBuildZ100": {
+        "zMs": 167.1,
+        "ciMs": [
+          82.8,
+          241.9
+        ]
+      },
+      "billing": {
+        "billedBuildMs": 102.6,
+        "billedLoadVerifyMs": 0.692,
+        "billedBuildAndLoadMs": 103.292,
+        "billedOtherOneTimeMs": 31.1,
+        "shiyanFullBuildOneTimeMs": 133.7,
+        "freeSearchMs": 43
+      },
+      "crossChecksMs": {
+        "fullBuildZ100": 2.578,
+        "amortizedZ100": 2.578,
+        "fullBuildJobCountSlope": 2.5771,
+        "amortizedJobCountSlope": 2.5772
+      }
+    }
+  ],
+  "deployedWins": {
+    "overall": {
+      "count": 13,
+      "minSavingMs": 1.766,
+      "maxSavingMs": 2.759,
+      "minSavingPct": 14.19,
+      "maxSavingPct": 23.77,
+      "minSavingPctOfSeparateBaseline": 12.76,
+      "maxSavingPctOfSeparateBaseline": 22.7
+    },
+    "byRegime": {
+      "medium_fused": {
+        "count": 4,
+        "minSavingMs": 2.437,
+        "maxSavingMs": 2.675,
+        "minSavingPct": 14.53,
+        "maxSavingPct": 18.77,
+        "minSavingPctOfSeparateBaseline": 13.31,
+        "maxSavingPctOfSeparateBaseline": 16.32
+      },
+      "medium_gemm": {
+        "count": 1,
+        "minSavingMs": 2.216,
+        "maxSavingMs": 2.216,
+        "minSavingPct": 14.19,
+        "maxSavingPct": 14.19,
+        "minSavingPctOfSeparateBaseline": 12.76,
+        "maxSavingPctOfSeparateBaseline": 12.76
+      },
+      "small_fused": {
+        "count": 4,
+        "minSavingMs": 2.204,
+        "maxSavingMs": 2.759,
+        "minSavingPct": 18.88,
+        "maxSavingPct": 23.77,
+        "minSavingPctOfSeparateBaseline": 15.71,
+        "maxSavingPctOfSeparateBaseline": 21.95
+      },
+      "small_gemm": {
+        "count": 4,
+        "minSavingMs": 1.766,
+        "maxSavingMs": 2.402,
+        "minSavingPct": 16.49,
+        "maxSavingPct": 22.04,
+        "minSavingPctOfSeparateBaseline": 14.63,
+        "maxSavingPctOfSeparateBaseline": 22.7
+      }
+    },
+    "bySpecialistClass": {
+      "fused": {
+        "count": 8,
+        "minSavingMs": 2.204,
+        "maxSavingMs": 2.759,
+        "minSavingPct": 14.53,
+        "maxSavingPct": 23.77,
+        "minSavingPctOfSeparateBaseline": 13.31,
+        "maxSavingPctOfSeparateBaseline": 21.95
+      },
+      "medium_gemm": {
+        "count": 1,
+        "minSavingMs": 2.216,
+        "maxSavingMs": 2.216,
+        "minSavingPct": 14.19,
+        "maxSavingPct": 14.19,
+        "minSavingPctOfSeparateBaseline": 12.76,
+        "maxSavingPctOfSeparateBaseline": 12.76
+      },
+      "small_gemm": {
+        "count": 4,
+        "minSavingMs": 1.766,
+        "maxSavingMs": 2.402,
+        "minSavingPct": 16.49,
+        "maxSavingPct": 22.04,
+        "minSavingPctOfSeparateBaseline": 14.63,
+        "maxSavingPctOfSeparateBaseline": 22.7
+      }
+    },
+    "bySeed": {
+      "72212039": {
+        "count": 3,
+        "minSavingMs": 2.006,
+        "maxSavingMs": 2.72,
+        "minSavingPct": 14.53,
+        "maxSavingPct": 20.15,
+        "minSavingPctOfSeparateBaseline": 13.31,
+        "maxSavingPctOfSeparateBaseline": 17.27
+      },
+      "72238329": {
+        "count": 3,
+        "minSavingMs": 2.132,
+        "maxSavingMs": 2.549,
+        "minSavingPct": 16.88,
+        "maxSavingPct": 20.86,
+        "minSavingPctOfSeparateBaseline": 15.15,
+        "maxSavingPctOfSeparateBaseline": 17.81
+      },
+      "72256714": {
+        "count": 4,
+        "minSavingMs": 1.766,
+        "maxSavingMs": 2.759,
+        "minSavingPct": 14.19,
+        "maxSavingPct": 23.77,
+        "minSavingPctOfSeparateBaseline": 12.76,
+        "maxSavingPctOfSeparateBaseline": 21.95
+      },
+      "72257380": {
+        "count": 3,
+        "minSavingMs": 2.204,
+        "maxSavingMs": 2.675,
+        "minSavingPct": 18.28,
+        "maxSavingPct": 22.04,
+        "minSavingPctOfSeparateBaseline": 15.71,
+        "maxSavingPctOfSeparateBaseline": 22.7
+      }
+    }
+  },
+  "allWorkloadsByStage": {
+    "heldout": {
+      "seed": 72257380,
+      "worstPairedPerJobDeltaPct": 0.53
+    },
+    "repeat": {
+      "seed": 72238329,
+      "worstPairedPerJobDeltaPct": -10.41
+    },
+    "replication1": {
+      "seed": 72256714,
+      "worstPairedPerJobDeltaPct": -14.19
+    },
+    "replication2": {
+      "seed": 72212039,
+      "worstPairedPerJobDeltaPct": -11.95
+    }
+  },
+  "receiptSha256": "fe2b1fe7ac661d00e2fc5e063e583f141f318f1bfe18af0cd622ab25867e68bc"
+}

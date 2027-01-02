@@ -1,0 +1,13 @@
+{
+  "milestone": "M725",
+  "stage": "NO_FREEZE_TRAINING_SAFETY_FAILED_AFTER_ONE_REDESIGN",
+  "updatedAt": "2027-01-02T18:58:09.910Z",
+  "trainingLog": "logs/m725-train.log",
+  "receipt": "src/lib/optimization-intelligence-plane/receipts/m725-no-freeze-training.json",
+  "devAttempt": 0,
+  "devSeedsDrawn": [],
+  "frozen": false,
+  "heldOutSeeds": null,
+  "repeatSeeds": null,
+  "note": "Do not draw dev seeds. Redesigned canary failed safety: advSlow 7/8 worst 19.66%, advNull worst 6%."
+}
