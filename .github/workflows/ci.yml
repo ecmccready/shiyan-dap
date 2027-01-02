@@ -200,3 +200,6 @@ jobs:
 
       - name: Verify M714 payback-aware confirm benchmark receipt
         run: npx tsx scripts/check-m714-benchmark.ts
+
+      - name: Verify M715 gemm specialist benchmark receipt
+        run: npx tsx scripts/check-m715-benchmark.ts
