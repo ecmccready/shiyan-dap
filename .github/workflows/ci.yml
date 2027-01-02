@@ -469,5 +469,8 @@ jobs:
       - name: Verify M724 medium-gemm quiet probe full-build frontier benchmark receipts
         run: npx tsx scripts/check-m724-benchmark.ts
 
+      - name: Verify M725 medium-gemm no-probe deploy full-build frontier benchmark receipts
+        run: npx tsx scripts/check-m725-benchmark.ts
+
       - name: Production build
         run: npm run build
