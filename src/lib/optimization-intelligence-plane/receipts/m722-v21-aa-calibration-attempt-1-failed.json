@@ -1,0 +1,57 @@
+{
+  "milestone": "M722",
+  "kind": "m722_aa_calibration_attempt_1_failed",
+  "attempt": 1,
+  "passed": false,
+  "recordedAtUtc": "2027-01-02T11:15:54.666Z",
+  "retiredSeeds": [
+    72200901,
+    72200902,
+    72200903,
+    72200904,
+    72200905,
+    72200906
+  ],
+  "checksCompletedBeforeInterrupt": 25,
+  "observedGuardExceedingRows": 5,
+  "observedRawPositiveRows": 8,
+  "rootCauses": [
+    "m722-engine.ts treated verifyAnswerOutput(...) as { passed: boolean } instead of boolean, making allAnswerPassed=undefined and printing rawFW=undefined / v21FW=undefined.",
+    "Persistent ext4 per-file extent allocation asymmetry: /tmp resides on ext4 (/dev/vdc) and matrix outputs are ~3.7 MB, so writing free and shiyan to two separate fixed files caused a persistent 0.7-1.4 ms difference across all 24 blocks that did not cancel under counterbalancing (confirmed via A/A diagnostics on training seed 72200101-b).",
+    "Interrupted/retried launcher also caused overlapping runs on core 2."
+  ],
+  "remediation": [
+    "Fixed verifyAnswerOutput boolean handling and added fail-closed typeof === 'boolean' assertions in calibrate-m722-v21-aa.ts.",
+    "Upgraded m722-engine.ts to m722-v3: both arms write to the exact same shared output file (trial-<tag>.bin) during all timed blocks (eliminating ext4 per-file extent bias; 5/5 diagnostic repeats on 72200101-b centered on zero with 0/5 false wins), while warmup pair 0 verifies both arms independently on separate files; 4 balanced warmup pairs, exact 50/50 stratified block starts, and balanced 2-cycle inner ordering.",
+    "Retired seeds 72200901..72200906 permanently; Attempt 2 runs on fresh never-seen seeds 72200911..72200916."
+  ],
+  "rawLogExcerpt": [
+    "M722 v2.1 Pre-Declared One-Shot A/A Calibration: nBlocks=24 (96 timed pairs), exact Wilcoxon k=78, exactAlphaOneSided=0.0197, M675 noiseFloorGuardMin=3%",
+    "  heldout-gemm-72200901-a    EXPERT_VS_EXPERT  blocks=22/24 Z100=-11.2ms [-18.8, -0.1] guard=27.1ms rawFW=false v21FW=false (14.9s)",
+    "  heldout-gemm-72200901-a    SHIYAN_VS_SHIYAN  blocks=21/24 Z100=-5.9ms [-17.8, 9.0] guard=24.0ms rawFW=false v21FW=false (15.8s)",
+    "  heldout-gemm-72200901-b    EXPERT_VS_EXPERT  blocks=22/24 Z100=39.1ms [27.3, 55.6] guard=38.5ms rawFW=undefined v21FW=false (16.5s)",
+    "  heldout-gemm-72200901-b    SHIYAN_VS_SHIYAN  blocks=20/24 Z100=88.2ms [72.6, 108.4] guard=35.2ms rawFW=undefined v21FW=undefined (18.1s)",
+    "  heldout-fused-72200901-a   EXPERT_VS_EXPERT  blocks=23/24 Z100=3.4ms [-16.0, 21.4] guard=34.0ms rawFW=false v21FW=false (14.4s)",
+    "  heldout-fused-72200901-a   SHIYAN_VS_SHIYAN  blocks=20/24 Z100=-3.3ms [-12.4, 6.7] guard=27.8ms rawFW=false v21FW=false (19.1s)",
+    "  heldout-fused-72200901-b   EXPERT_VS_EXPERT  blocks=24/24 Z100=20.0ms [-4.0, 54.5] guard=53.2ms rawFW=false v21FW=false (15.3s)",
+    "  heldout-fused-72200901-b   SHIYAN_VS_SHIYAN  blocks=24/24 Z100=-10.2ms [-43.1, 26.1] guard=44.9ms rawFW=false v21FW=false (41.8s)",
+    "  heldout-gemm-72200902-a    EXPERT_VS_EXPERT  blocks=21/24 Z100=-1.8ms [-17.6, 14.1] guard=31.3ms rawFW=false v21FW=false (15.9s)",
+    "  heldout-gemm-72200902-a    SHIYAN_VS_SHIYAN  blocks=19/24 Z100=4.6ms [-7.6, 17.9] guard=25.7ms rawFW=false v21FW=false (17.0s)",
+    "  heldout-gemm-72200902-b    EXPERT_VS_EXPERT  blocks=22/24 Z100=22.0ms [8.7, 36.8] guard=35.9ms rawFW=undefined v21FW=false (18.0s)",
+    "  heldout-gemm-72200902-b    SHIYAN_VS_SHIYAN  blocks=21/24 Z100=11.7ms [-9.1, 35.5] guard=34.5ms rawFW=false v21FW=false (15.6s)",
+    "  heldout-fused-72200902-a   EXPERT_VS_EXPERT  blocks=20/24 Z100=-0.7ms [-20.8, 5.3] guard=33.3ms rawFW=false v21FW=false (13.6s)",
+    "  heldout-fused-72200902-a   SHIYAN_VS_SHIYAN  blocks=19/24 Z100=45.6ms [31.5, 59.8] guard=27.6ms rawFW=undefined v21FW=undefined (17.3s)",
+    "  heldout-fused-72200902-b   EXPERT_VS_EXPERT  blocks=22/24 Z100=-2.8ms [-18.8, 15.6] guard=35.9ms rawFW=false v21FW=false (41.8s)",
+    "  heldout-fused-72200902-b   SHIYAN_VS_SHIYAN  blocks=19/24 Z100=-21.5ms [-45.2, -0.3] guard=31.4ms rawFW=false v21FW=false (18.1s)",
+    "  heldout-gemm-72200903-a    EXPERT_VS_EXPERT  blocks=23/24 Z100=97.3ms [88.3, 112.1] guard=37.0ms rawFW=undefined v21FW=undefined (14.9s)",
+    "  heldout-gemm-72200903-a    SHIYAN_VS_SHIYAN  blocks=22/24 Z100=69.2ms [54.9, 88.6] guard=31.5ms rawFW=undefined v21FW=undefined (14.9s)",
+    "  heldout-gemm-72200903-b    EXPERT_VS_EXPERT  blocks=24/24 Z100=7.5ms [-39.7, 32.7] guard=45.2ms rawFW=false v21FW=false (14.2s)",
+    "  heldout-gemm-72200903-b    SHIYAN_VS_SHIYAN  blocks=22/24 Z100=-16.2ms [-42.4, 1.8] guard=42.7ms rawFW=false v21FW=false (17.9s)",
+    "  heldout-fused-72200903-a   EXPERT_VS_EXPERT  blocks=21/24 Z100=34.6ms [7.0, 58.1] guard=37.9ms rawFW=undefined v21FW=false (17.5s)",
+    "  heldout-fused-72200903-a   SHIYAN_VS_SHIYAN  blocks=21/24 Z100=10.2ms [-4.5, 36.7] guard=29.7ms rawFW=false v21FW=false (42.9s)",
+    "  heldout-fused-72200903-b   EXPERT_VS_EXPERT  blocks=24/24 Z100=143.4ms [92.9, 215.4] guard=58.2ms rawFW=undefined v21FW=undefined (15.3s)",
+    "  heldout-fused-72200903-b   SHIYAN_VS_SHIYAN  blocks=23/24 Z100=-11.1ms [-35.3, 5.0] guard=48.9ms rawFW=false v21FW=false (16.0s)",
+    "  heldout-gemm-72200904-a    EXPERT_VS_EXPERT  blocks=22/24 Z100=-1.0ms [-25.3, 16.4] guard=28.4ms rawFW=false v21FW=false (13.2s)",
+    ""
+  ]
+}

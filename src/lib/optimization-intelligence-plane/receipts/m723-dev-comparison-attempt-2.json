@@ -1,0 +1,692 @@
+{
+  "milestone": "M723",
+  "kind": "m723_medium_gemm_dev_comparison",
+  "attempt": 2,
+  "generatedAtUtc": "2027-01-02T15:19:58.297Z",
+  "redirectRecord": {
+    "timestampPt": "2027-01-02 06:20 AM PT",
+    "timestampUtc": "2027-01-02T14:20:00Z",
+    "scope": "MEDIUM_GEMM_SPECIALIST",
+    "note": "Pre-registered before any M723 dev gate completed; aborted partial pre-redirect 4-class dev attempt."
+  },
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "interleavedBlocks": 24,
+    "counterbalancedCyclesPerBlock": 1,
+    "interleavedPairs": 48,
+    "warmupPairs": 4,
+    "wakeDiscardPairsPerBlock": 1,
+    "alphaOneSided": 0.02,
+    "exactSignK": 78,
+    "exactAlpha": 0.0197,
+    "noiseFloorMinPct": 3,
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "aaCalibrationAttempt1FailedSeeds": [
+      72200901,
+      72200902,
+      72200903,
+      72200904,
+      72200905,
+      72200906
+    ],
+    "aaCalibrationAttempt2InconclusiveSeeds": [
+      72200911,
+      72200912,
+      72200913,
+      72200914,
+      72200915,
+      72200916
+    ],
+    "aaCalibrationFreshSeeds": [
+      72200921,
+      72200922,
+      72200923,
+      72200924,
+      72200925,
+      72200926
+    ],
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5
+  },
+  "measurementConfig": {
+    "version": "m722-v4",
+    "warmupPairs": 4,
+    "wakeDiscardPairsPerBlock": 1,
+    "counterbalancedCyclesPerBlock": 1,
+    "interleavedBlocks": 24,
+    "aaBlocks": 24,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "maxBlockReruns": 4
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED",
+    "amortizationWorkloadsPerClass": 100,
+    "extraProbeBilling": "100% of every probe pair beyond the 5 base search samples added to fixedShiyanOneTimeCoreMs",
+    "evaluationMeasurementOverhead": "Symmetric post-decision evaluation harness time (measureM722InterleavedPairs + measureM722Aa) is applied identically to both arms and reported separately; all Shiyan search/probe/load/verify/build overhead remains 100% billed as before."
+  },
+  "freezeGateSpec": {
+    "scope": "MEDIUM_GEMM_SPECIALIST",
+    "primaryBilling": "FULL_BUILD",
+    "totalDevMediumGemmWorkloads": 8,
+    "minV21N100Wins": 6,
+    "maxWorstPerJobRegressionPct": 5,
+    "baselineStrategyToBeat": "M722",
+    "baselineEngineNote": "Both M723 and frozen M722 run under identical m722-engine.ts on identical medium_gemm workloads and shared free baseline."
+  },
+  "devSeeds": [
+    72300981,
+    72300982,
+    72300983,
+    72300984,
+    72300985,
+    72300986,
+    72300987,
+    72300988
+  ],
+  "strategies": [
+    "M722",
+    "M723"
+  ],
+  "m711CalibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "m722CalibrationReuse": {
+    "passed": true,
+    "m722EngineSha256": "bb60859df749044fb975663aab820f5c4b26afbfecec930168d560eeba4a0aa0",
+    "aaCalibrationReceiptSha256": "4335bb0892cc8f6fd6e54fbe0f727d12af6652f7ffab360362914d6c2f9f9bc6",
+    "totalChecks": 48,
+    "falseWins": 0
+  },
+  "m721ExperienceReceiptSha256": "6f9713cfdb50313db6d89a121f0be5ce422640691f9c8a1a0199bbb2dbc79345",
+  "m723ExperienceReceiptSha256": "4d0eeb7517f0048501319169c2a1f84fd1c3bb625b014fb0647827c839f302de",
+  "gateChecks": {
+    "exact8MediumGemmWorkloads": true,
+    "min6Of8FullBuildWins": false,
+    "worstRegressionLe5Pct": true,
+    "beatsM722FullBuildPairedEcon": true,
+    "zeroInconclusive": true,
+    "allAnswerPasses": true,
+    "identicalSharedBaseline": true,
+    "baselineMismatchCount": 0,
+    "calibrationPassed": true
+  },
+  "freezeGatePassed": false,
+  "computedFromRows": {
+    "mediumGemmTotal": 8,
+    "mediumGemmM723FullBuildWins": 4,
+    "mediumGemmM722FullBuildWins": 4,
+    "mediumGemmM723AmortizedWins": 6,
+    "mediumGemmM722AmortizedWins": 5,
+    "m723Fallbacks": 2,
+    "m723PreCompileSkips": 0,
+    "m722Fallbacks": 3,
+    "worstPerJobDeltaPct": 0,
+    "fullBuildPairedEcon100ByStrategy": {
+      "M722": 88.8,
+      "M723": 618.1
+    },
+    "amortizedPairedEcon100ByStrategy": {
+      "M722": 1117.8,
+      "M723": 1227.8
+    }
+  },
+  "workloads": [
+    {
+      "seed": 72300981,
+      "workloadId": "train-gemm-72300981-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 14,
+        "n": 16,
+        "k": 15
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 15.87,
+      "sharedFree100Ms": 1626,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 15.87,
+          "free100Ms": 1626,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 152.4,
+          "fullBuildV21Z100Ms": 112.2,
+          "fullBuildV21Ci100": [
+            55.7,
+            154.4
+          ],
+          "fullBuildV21Guard100Ms": 42,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 240.8,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -33.36,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 15.87,
+          "free100Ms": 1626,
+          "keptFallback": false,
+          "gateDecision": "RETRY_THEN_DEPLOY",
+          "action": "RETRY_THEN_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 182.8,
+          "fullBuildV21Z100Ms": 46.6,
+          "fullBuildV21Ci100": [
+            9.4,
+            80
+          ],
+          "fullBuildV21Guard100Ms": 41.5,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 122.8,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -31.74,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300982,
+      "workloadId": "train-gemm-72300982-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 16,
+        "n": 13,
+        "k": 19
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 17.27,
+      "sharedFree100Ms": 1766.4,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 17.27,
+          "free100Ms": 1766.4,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 155.1,
+          "fullBuildV21Z100Ms": 122.3,
+          "fullBuildV21Ci100": [
+            69.4,
+            157.9
+          ],
+          "fullBuildV21Guard100Ms": 44.4,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 250.9,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -29.7,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 17.27,
+          "free100Ms": 1766.4,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 104.3,
+          "fullBuildV21Z100Ms": 189.2,
+          "fullBuildV21Ci100": [
+            139.6,
+            245.7
+          ],
+          "fullBuildV21Guard100Ms": 44.7,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 265.4,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -30.51,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300983,
+      "workloadId": "train-gemm-72300983-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 17,
+        "n": 20,
+        "k": 15
+      },
+      "aaNoiseFloorPct": 4.1,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 24.23,
+      "sharedFree100Ms": 2477,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 24.23,
+          "free100Ms": 2477,
+          "keptFallback": true,
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "action": "SKIP_TO_BEST_FREE",
+          "deployedCandidateId": "openblas_dgemm",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 268.5,
+          "fullBuildV21Z100Ms": -188,
+          "fullBuildV21Ci100": [
+            -274.3,
+            -152.3
+          ],
+          "fullBuildV21Guard100Ms": 87.8,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": -59.4,
+          "amortizedV21Win100": false,
+          "perJobDeltaPct": 0,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 24.23,
+          "free100Ms": 2477,
+          "keptFallback": true,
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "action": "SKIP_TO_BEST_FREE",
+          "deployedCandidateId": "openblas_dgemm",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 196.6,
+          "fullBuildV21Z100Ms": -141.7,
+          "fullBuildV21Ci100": [
+            -204.2,
+            -65.9
+          ],
+          "fullBuildV21Guard100Ms": 82.9,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": -65.5,
+          "amortizedV21Win100": false,
+          "perJobDeltaPct": 0,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300984,
+      "workloadId": "train-gemm-72300984-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 13,
+        "n": 13,
+        "k": 13
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.1,
+      "sharedFree100Ms": 1626.2,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 16.1,
+          "free100Ms": 1626.2,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 150.6,
+          "fullBuildV21Z100Ms": 120.5,
+          "fullBuildV21Ci100": [
+            73.8,
+            158.8
+          ],
+          "fullBuildV21Guard100Ms": 40.7,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 249.1,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -40.76,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 16.1,
+          "free100Ms": 1626.2,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 98.7,
+          "fullBuildV21Z100Ms": 132.8,
+          "fullBuildV21Ci100": [
+            80.8,
+            163.9
+          ],
+          "fullBuildV21Guard100Ms": 35.3,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 209,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -37.95,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300985,
+      "workloadId": "train-gemm-72300985-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 15,
+        "n": 16,
+        "k": 15
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 19.91,
+      "sharedFree100Ms": 2011,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 19.91,
+          "free100Ms": 2011,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 155.7,
+          "fullBuildV21Z100Ms": 61.1,
+          "fullBuildV21Ci100": [
+            17.6,
+            99.8
+          ],
+          "fullBuildV21Guard100Ms": 44.1,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 189.7,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -38.87,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 19.91,
+          "free100Ms": 2011,
+          "keptFallback": true,
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "action": "SKIP_TO_BEST_FREE",
+          "deployedCandidateId": "expert_openblas",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 172.5,
+          "fullBuildV21Z100Ms": -154.6,
+          "fullBuildV21Ci100": [
+            -221.5,
+            -106.4
+          ],
+          "fullBuildV21Guard100Ms": 45,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": -78.4,
+          "amortizedV21Win100": false,
+          "perJobDeltaPct": 0,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300986,
+      "workloadId": "train-gemm-72300986-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 16,
+        "n": 18,
+        "k": 15
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 19.75,
+      "sharedFree100Ms": 1994.4,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 19.75,
+          "free100Ms": 1994.4,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 156.9,
+          "fullBuildV21Z100Ms": 139.2,
+          "fullBuildV21Ci100": [
+            75.5,
+            194.6
+          ],
+          "fullBuildV21Guard100Ms": 58.3,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 267.8,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -32.2,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "EXPERT_SETUP",
+          "sharedFreeMs": 19.75,
+          "free100Ms": 1994.4,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 107.1,
+          "fullBuildV21Z100Ms": 174.2,
+          "fullBuildV21Ci100": [
+            132.9,
+            247.3
+          ],
+          "fullBuildV21Guard100Ms": 53.8,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 250.4,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -28.61,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300987,
+      "workloadId": "train-gemm-72300987-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 18,
+        "n": 16,
+        "k": 14
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 20.78,
+      "sharedFree100Ms": 2125.6,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 20.78,
+          "free100Ms": 2125.6,
+          "keptFallback": true,
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "action": "SKIP_TO_BEST_FREE",
+          "deployedCandidateId": "openblas_dgemm",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 234.4,
+          "fullBuildV21Z100Ms": -159.9,
+          "fullBuildV21Ci100": [
+            -217.2,
+            -74.2
+          ],
+          "fullBuildV21Guard100Ms": 49,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": -31.2,
+          "amortizedV21Win100": false,
+          "perJobDeltaPct": 0,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 20.78,
+          "free100Ms": 2125.6,
+          "keptFallback": false,
+          "gateDecision": "RETRY_THEN_DEPLOY",
+          "action": "RETRY_THEN_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 206.1,
+          "fullBuildV21Z100Ms": 101.5,
+          "fullBuildV21Ci100": [
+            11.5,
+            259.9
+          ],
+          "fullBuildV21Guard100Ms": 55.8,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 177.7,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -34.84,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "seed": 72300988,
+      "workloadId": "train-gemm-72300988-b",
+      "regime": "medium_gemm",
+      "dims": {
+        "batch": 1500,
+        "m": 16,
+        "n": 19,
+        "k": 20
+      },
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 25.49,
+      "sharedFree100Ms": 2604.2,
+      "rows": [
+        {
+          "strategy": "M722",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 25.49,
+          "free100Ms": 2604.2,
+          "keptFallback": true,
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "action": "SKIP_TO_BEST_FREE",
+          "deployedCandidateId": "openblas_dgemm",
+          "fullUnamortizedBuildMs": 129.9,
+          "fullBuildOneTimeMs": 162.9,
+          "fullBuildV21Z100Ms": -118.6,
+          "fullBuildV21Ci100": [
+            -170,
+            -71.8
+          ],
+          "fullBuildV21Guard100Ms": 59,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 10.1,
+          "amortizedV21Win100": false,
+          "perJobDeltaPct": 0,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M723",
+          "engine": "m722-engine",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "sharedFreeMs": 25.49,
+          "free100Ms": 2604.2,
+          "keptFallback": false,
+          "gateDecision": "DIRECT_DEPLOY",
+          "action": "DIRECT_DEPLOY",
+          "deployedCandidateId": "sy_m723_mr4_ku1",
+          "fullUnamortizedBuildMs": 77,
+          "fullBuildOneTimeMs": 110.5,
+          "fullBuildV21Z100Ms": 270.1,
+          "fullBuildV21Ci100": [
+            194.4,
+            341
+          ],
+          "fullBuildV21Guard100Ms": 59.8,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "amortizedV21Z100Ms": 346.4,
+          "amortizedV21Win100": true,
+          "perJobDeltaPct": -37.65,
+          "answerPassed": true
+        }
+      ]
+    }
+  ],
+  "receiptSha256": "b17c396b8874a8e5cc0e4dec21804a0eefd80e85f9b08e4748b54f25370dee0e"
+}
