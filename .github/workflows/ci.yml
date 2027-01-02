@@ -209,3 +209,6 @@ jobs:
 
       - name: Verify M717 billed prebuilt specialist benchmark receipt
         run: npx tsx scripts/check-m717-benchmark.ts
+
+      - name: Verify M718 replication and matrix benchmark receipt
+        run: npx tsx scripts/check-m718-benchmark.ts

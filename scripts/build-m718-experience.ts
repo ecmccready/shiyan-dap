@@ -142,10 +142,11 @@ function fitBestFreeSkipPrior(regime: M718Regime, pts: readonly TrainSample[]): 
     const b = byArmPts[arm]!;
     if (b.res.length > 0) {
       byBestFreeArm[arm] = {
+        arm,
         count: b.res.length,
         meanResidualGainPct: r2(meanOf(b.res)),
         stdResidualGainPct: r2(Math.max(2.0, stdOf(b.res))),
-        meanBestFreeCoreMs: r3(meanOf(b.freeMs)),
+        meanMeasuredFreeMs: r3(meanOf(b.freeMs)),
       };
     }
   }
@@ -202,7 +203,7 @@ async function main(): Promise<void> {
 
   // Measure best free arm on each training workload
   const freeInfo = new Map<string, { bestFreeArm: BaselineArmId; bestFreeBin: string; bestFreeBackend: string; bestFreeMs: number; refOut: string }>();
-  const armBins: Record<BaselineArmId, { bin: string; backend: string }> = {
+  const armBins: Partial<Record<BaselineArmId, { bin: string; backend: string }>> = {
     DEFAULTS: { bin: baseBins.naive, backend: "naive" },
     EXPERT_SETUP: { bin: baseBins.naive, backend: "expert" },
     LIBXSMM_OR_OPENBLAS: { bin: baseBins.openblas, backend: "openblas" },
@@ -217,15 +218,15 @@ async function main(): Promise<void> {
       const outPath = path.join(tmpDir, item.w.workloadId + "_" + arm + ".bin");
       const ts: number[] = [];
       for (let rep = 0; rep < 3; rep++) {
-        ts.push(runTimed(armBins[arm].bin, armBins[arm].backend, item.w, outPath).ms);
+        ts.push(runTimed(armBins[arm]!.bin, armBins[arm]!.backend, item.w, outPath).ms);
       }
       ts.sort((a, b) => a - b);
       const med = ts[1]!;
       if (med < bestMs) {
         bestMs = med;
         bestArm = arm;
-        bestBin = armBins[arm].bin;
-        bestBackend = armBins[arm].backend;
+        bestBin = armBins[arm]!.bin;
+        bestBackend = armBins[arm]!.backend;
         bestOut = outPath;
       }
     }

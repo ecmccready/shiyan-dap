@@ -1,0 +1,92 @@
+{
+  "milestone": "M718",
+  "updatedAtLocal": "2027-01-01 22:52 PT",
+  "partA": {
+    "preregistrationCommit": "79be9382",
+    "sealCommit": "dce743c2",
+    "seeds": [
+      71859736,
+      71822150
+    ],
+    "primaryBillingWins": [
+      "1/4",
+      "1/4"
+    ],
+    "fullBuildWins": [
+      "1/4",
+      "0/4"
+    ],
+    "verdict": "FAIL"
+  },
+  "partB": {
+    "trainingSeeds": [
+      71800101,
+      71800102,
+      71800103,
+      71800104,
+      71800105,
+      71800106,
+      71800107,
+      71800108
+    ],
+    "devAttempt1": {
+      "pairs": [
+        [
+          71800997,
+          71800998
+        ],
+        [
+          71800993,
+          71800994
+        ]
+      ],
+      "gate": "FAIL",
+      "reason": "M718 paired econ 3128.0 < M717 3391.9",
+      "commit": "63a99cf2"
+    },
+    "devAttempt2": {
+      "pairs": [
+        [
+          71800995,
+          71800996
+        ],
+        [
+          71800991,
+          71800992
+        ]
+      ],
+      "gate": "PASS",
+      "pairWins": [
+        "7/8",
+        "5/8"
+      ],
+      "econ": {
+        "M718": 3304.8,
+        "M717": 2510.9,
+        "M716": 1896.4,
+        "M706": -1507
+      }
+    },
+    "freezeCommit": "e098dc81db183b8d96813baf5e914867dd5f5064",
+    "protocolSha256": "6444e9ff595e9faae73f1d00185579af9b04a775f8ea5679119015cf0746fca1",
+    "heldoutPrimarySeed": 71856001,
+    "heldoutPrimaryStatus": "SEALED",
+    "heldoutRepeatSeed": 71872938,
+    "note": "Primary held-out seed 71856001 drawn after freeze commit e098dc81. Process still running; do not redraw.",
+    "heldoutPrimary": {
+      "seed": 71856001,
+      "primaryBilling": "4/4",
+      "fullBuild": "3/4",
+      "receiptSha256": "2d58536fd5d10b263a736326a46bc0a00956889e2f2594a22787820974e8e328",
+      "sealCommit": "32ea5644"
+    },
+    "heldoutRepeatStatus": "SEALED",
+    "heldoutRepeat": {
+      "seed": 71872938,
+      "primaryBilling": "3/4",
+      "fullBuild": "2/4",
+      "receiptSha256": "1046d16d9513d66e3e5542494e68335bea986330a1df36aa69728d3607eb70d9"
+    },
+    "frontierClaim": "primary 4/4 and repeat 3/4 under pre-registered billing; full-build 3/4 and 2/4"
+  }
+}

@@ -25,7 +25,7 @@ async function main(): Promise<void> {
   assert.equal(cal.engineSha256, "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9", "m711-engine.ts must remain byte-identical");
 
   // 2. Symmetric probe regression guard
-  assert.equal(M718_SYMMETRIC_PROBE_OPTIONS.waitForQuietT1, M718_SYMMETRIC_PROBE_OPTIONS.waitForQuietT2);
+  assert.equal(M718_SYMMETRIC_PROBE_OPTIONS.firstTrialWaitForQuiet, M718_SYMMETRIC_PROBE_OPTIONS.secondTrialWaitForQuiet);
 
   // 3. Experience store + 4 prebuilt artifacts load & SHA-256 verify live
   const exp = loadM718VerifiedExperience();
@@ -61,7 +61,7 @@ async function main(): Promise<void> {
     bestFreeCandidate: {
       candidateId: "expert",
       family: "small_matrix_kernel",
-      engineId: "EXPERT",
+      engineId: "EXPERT_SETUP",
       payload: { backend: "expert" },
       simulationOnly: false,
     },
