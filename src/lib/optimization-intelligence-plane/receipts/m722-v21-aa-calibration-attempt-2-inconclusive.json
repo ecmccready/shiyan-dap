@@ -1,0 +1,29 @@
+{
+  "milestone": "M722",
+  "kind": "m722_aa_calibration_attempt_2_inconclusive",
+  "attempt": 2,
+  "passed": false,
+  "recordedAtUtc": "2027-01-02T11:52:16.324Z",
+  "retiredSeeds": [
+    72200911,
+    72200912,
+    72200913,
+    72200914,
+    72200915,
+    72200916
+  ],
+  "engineVersion": "m722-v3",
+  "totalChecks": 48,
+  "falseWins": 0,
+  "falseWinRatePct": 0,
+  "clopperPearsonUpper95Pct": 6.05,
+  "shiyanFalseWins": 0,
+  "shiyanFalseWinRatePct": 0,
+  "shiyanClopperPearsonUpper95Pct": 11.73,
+  "rawWilcoxonFalseWins": 0,
+  "inconclusiveCount": 9,
+  "allAnswerPassed": true,
+  "originalReceiptSha256": "30125a88fd7830cf60cd6531595e5464a451788e2e03b16db6d02077ef82f79e",
+  "rootCause": "m722-v3 packed 8 timed trials per block (2 cycles) with maxBlockReruns=2, so 9/48 checks got 16-17/24 clean blocks (just below 18/24 threshold).",
+  "remediation": "m722-v4 uses 1 cycle/block (4 timed trials/block, 24 blocks = 48 pairs) and maxBlockReruns=4; Attempt 3 runs on fresh never-seen seeds 72200921..72200926."
+}

@@ -1,0 +1,123 @@
+{
+  "milestone": "M722",
+  "kind": "m722_frozen_protocol",
+  "frozenAtUtc": "2027-01-02T12:44:22.302Z",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "interleavedBlocks": 24,
+    "counterbalancedCyclesPerBlock": 1,
+    "interleavedPairs": 48,
+    "warmupPairs": 4,
+    "wakeDiscardPairsPerBlock": 1,
+    "alphaOneSided": 0.02,
+    "exactSignK": 78,
+    "exactAlpha": 0.0197,
+    "noiseFloorMinPct": 3,
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "aaCalibrationAttempt1FailedSeeds": [
+      72200901,
+      72200902,
+      72200903,
+      72200904,
+      72200905,
+      72200906
+    ],
+    "aaCalibrationAttempt2InconclusiveSeeds": [
+      72200911,
+      72200912,
+      72200913,
+      72200914,
+      72200915,
+      72200916
+    ],
+    "aaCalibrationFreshSeeds": [
+      72200921,
+      72200922,
+      72200923,
+      72200924,
+      72200925,
+      72200926
+    ],
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5
+  },
+  "measurementConfig": {
+    "version": "m722-v4",
+    "warmupPairs": 4,
+    "wakeDiscardPairsPerBlock": 1,
+    "counterbalancedCyclesPerBlock": 1,
+    "interleavedBlocks": 24,
+    "aaBlocks": 24,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "maxBlockReruns": 4
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED",
+    "amortizationWorkloadsPerClass": 100,
+    "extraProbeBilling": "100% of every probe pair beyond the 5 base search samples added to fixedShiyanOneTimeCoreMs",
+    "evaluationMeasurementOverhead": "Symmetric post-decision evaluation harness time (measureM722InterleavedPairs + measureM722Aa) is applied identically to both arms and reported separately; all Shiyan search/probe/load/verify/build overhead remains 100% billed as before."
+  },
+  "freezeGateSpec": {
+    "primaryBilling": "FULL_BUILD",
+    "minV21N100WinsPerPair": 3,
+    "maxWorstPerJobRegressionPct": 5,
+    "totalDevWorkloads": 16,
+    "baselineStrategyToBeat": "M721",
+    "baselineEngineNote": "Frozen M721 runs under its OWN original m711-engine.ts on the identical workloads and shared free baseline."
+  },
+  "m711EngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+  "m722EngineSha256": "bb60859df749044fb975663aab820f5c4b26afbfecec930168d560eeba4a0aa0",
+  "trainingNoiseReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m722-training-noise-comparison.json",
+  "aaCalibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m722-v21-aa-calibration.json",
+  "aaCalibrationReceiptSha256": "4335bb0892cc8f6fd6e54fbe0f727d12af6652f7ffab360362914d6c2f9f9bc6",
+  "m721ExperienceReceiptSha256": "6f9713cfdb50313db6d89a121f0be5ce422640691f9c8a1a0199bbb2dbc79345",
+  "selectedConfig": {
+    "baseProbePairs": 5,
+    "retryProbePairs": 3,
+    "minValidPairs": 3,
+    "minProbeSePct": 3.5,
+    "minPriorSdPct": 8,
+    "maxPriorWeight": 0.45,
+    "posteriorZ": 1,
+    "minPosteriorThresholdPct": 2,
+    "noiseFloorScale": 0.5,
+    "inconclusiveFloorPct": 1.5,
+    "negativeVetoPct": -2,
+    "maxNegativeMajorityFrac": 0.25
+  },
+  "prebuiltManifestSha256": "bb47c8b9b141ed7aa746469478df3d662bf9cb25d9ad9cfd622ac9712b49a68b",
+  "passingDevReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m722-dev-comparison.json",
+  "passingDevReceiptSha256": "cc63f7f7b324a2abb01812e8f6eef1544d221a1cca036c3377e0d58b6154d36c",
+  "passingDevGateComputed": {
+    "pair1M722FullBuildWins": 7,
+    "pair2M722FullBuildWins": 8,
+    "pair1M722AmortizedWins": 8,
+    "pair2M722AmortizedWins": 8,
+    "pair1M721FullBuildWins": 4,
+    "pair2M721FullBuildWins": 4,
+    "m722Fallbacks": 0,
+    "m721Fallbacks": 2,
+    "worstPerJobDeltaPct": -22.23,
+    "fullBuildPairedEcon100ByStrategy": {
+      "M721": 1765.2,
+      "M722": 2225.1
+    },
+    "amortizedPairedEcon100ByStrategy": {
+      "M721": 3384.8,
+      "M722": 3844.7
+    }
+  },
+  "protocolSha256": "cba8db5dec46b8be44763d1f2b891ca26921646ba0fefe2ff99d9fd6008ea241"
+}
