@@ -1,0 +1,6 @@
+heldout-gemm-72084960-a (small_gemm) | act=DIRECT_DEPLOY | delta=-23.99% | FULL: win=true Z=106.2 [74,131.6] g=52.2 | AMORT: win=true Z=179.2
+heldout-gemm-72084960-b (medium_gemm) | act=DIRECT_DEPLOY | delta=-37.97% | FULL: win=true Z=117.2 [76.3,152] g=46.3 | AMORT: win=true Z=245.8
+heldout-fused-72084960-a (small_fused) | act=SKIP_TO_BEST_FREE | delta=0% | FULL: win=false Z=-94.8 [-126.2,-63.5] g=60.3 | AMORT: win=false Z=6.8
+heldout-fused-72084960-b (medium_fused) | act=DIRECT_DEPLOY | delta=-32.89% | FULL: win=true Z=175.4 [134.3,213.1] g=44.5 | AMORT: win=true Z=277
+
+SEALED: src/lib/optimization-intelligence-plane/receipts/m720-sealed-heldout.json verdict: FRONTIER_WIN_3_OF_4_FULL_BUILD full=3/4 amort=3/4 sha: 015a8cdcd1b74d9e
