@@ -1,0 +1,722 @@
+{
+  "milestone": "M716",
+  "frozenAtUtc": "2027-01-02T03:43:03.820Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "primaryMethod": "EXACT_WILCOXON_HODGES_LEHMANN_Z",
+    "statistic": "Z = C_free - C_Shiyan",
+    "formula": "Z_point = N * HL(d_blocks) + median(freeSearch) - (median(shiyanSearch) + fixedShiyanOneTimeMs); Z_ciLow = N * Walsh[k_exact] + min(freeSearch) - max(shiyanSearch) - fixedShiyanOneTimeMs",
+    "pairDefinition": "16 exact 50/50 counterbalanced (AB,BA)/(BA,AB) blocks = 32 true interleaved pairs per workload, symmetric waitForQuiet=true on both halves",
+    "counterbalancedBlocks": 16,
+    "interleavedPairs": 32,
+    "minCleanBlocks": 12,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "winRule": "ciLow > 0 && ciLow > noiseFloorGuardMs && answerPassed && !inconclusive",
+    "qualification": ">=3/4 primary AND repeat on second fresh seed, 0 inconclusive, 0 answer failures",
+    "alwaysReportV1MarginalAlongside": true,
+    "aaCalibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5,
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationFreshSeeds": [
+      71100901,
+      71100902,
+      71100903,
+      71100904,
+      71100905,
+      71100906
+    ]
+  },
+  "paybackConfirm": {
+    "enabled": true,
+    "directDeployMinWinProb": 0.8,
+    "lowerBoundZ": 1,
+    "confirmRequiresPaybackOverConfirmAndGuard": true,
+    "earlySkipWhenNotFasterThanNoiseFloor": true,
+    "cheapConfirmExtraPairs": 2,
+    "noPeekingAtEvalPairs": true
+  },
+  "preProbeSkip": {
+    "maxSkipOverheadCoreMs": 5,
+    "uncertaintyZ": 0.75,
+    "minGuardPct": 3
+  },
+  "calibrationReuse": {
+    "measurementEngineRelPath": "src/lib/optimization-intelligence-plane/m711-engine.ts",
+    "expectedMeasurementEngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "expectedCalibrationReceiptSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "policy": "REUSE_ONLY_IF_MEASUREMENT_ENGINE_BYTE_IDENTICAL",
+    "verified": {
+      "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+      "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+      "passed": true,
+      "falseWins": 2,
+      "totalChecks": 48,
+      "falseWinRatePct": 4.17,
+      "clopperPearsonUpper95Pct": 12.54,
+      "shiyanFalseWins": 0,
+      "shiyanChecks": 24
+    },
+    "symmetricProbeAffectsCalibratedMeasurement": false
+  },
+  "verifiedExperience": {
+    "sealedReceiptCount": 11,
+    "m715HeldoutSha256": "92868602f62112541f67e190d8a4fc26895bf8ceafab2faf5d3c40313e31ce5c",
+    "m716ExperienceSha256": "fb704b67f815c9d94a048b882040c3893c4f4ab4f039ed078b01e861b7f25c61",
+    "hostProfileCoreMs": 4.46,
+    "preProbeRoutingCoreMs": 0.1,
+    "lazyCompileByClassMs": {
+      "small_gemm": 138.09,
+      "medium_gemm": 90.46,
+      "fused": 137.5
+    },
+    "admittedSpecialists": {
+      "small_gemm": {
+        "variantId": "sy_m715_gemm_fullm_zmm",
+        "variantMacro": "M716_VARIANT_SY_M715_GEMM_FULLM_ZMM"
+      },
+      "medium_gemm": {
+        "variantId": "sy_m711_mr4_nv_n",
+        "variantMacro": "M716_VARIANT_SY_M711_MR4_NV_N"
+      },
+      "small_fused": {
+        "variantId": "sy_m711_lean_fused_f"
+      },
+      "medium_fused": {
+        "variantId": "sy_m711_lean_fused_f"
+      }
+    },
+    "discardedVariants": [
+      "small_gemm:sy_m711_mr42_n",
+      "small_gemm:sy_m715_gemm_fullm_k4_zmm",
+      "small_gemm:sy_m715_gemm_packb_mr6",
+      "small_gemm:sy_m715_gemm_avx2_mr6",
+      "medium_gemm:sy_m715_gemm_mr8_nv23",
+      "medium_gemm:sy_m715_gemm_mr8_k4_nv23",
+      "medium_gemm:sy_m715_gemm_packb_mr6",
+      "medium_gemm:sy_m715_gemm_avx2_mr6"
+    ],
+    "bestFreeSkipPriors": {
+      "small_gemm": {
+        "regime": "small_gemm",
+        "sampleCount": 10,
+        "freeInterceptMs": 6.501,
+        "freeSlopeMsPerGflop": 1104.347,
+        "shiyanInterceptMs": 2.914,
+        "shiyanSlopeMsPerGflop": 1481.433,
+        "gainInterceptPct": -13.515,
+        "gainSlopeOnFreeRatio": 29.423,
+        "overallResidualStdPct": 8.63,
+        "byBestFreeArm": {
+          "DEFAULTS": {
+            "arm": "DEFAULTS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 8.63,
+            "meanMeasuredFreeMs": 0
+          },
+          "EXPERT_SETUP": {
+            "arm": "EXPERT_SETUP",
+            "count": 10,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 8.63,
+            "meanMeasuredFreeMs": 11.78
+          },
+          "LIBXSMM_OR_OPENBLAS": {
+            "arm": "LIBXSMM_OR_OPENBLAS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 8.63,
+            "meanMeasuredFreeMs": 0
+          }
+        },
+        "empiricalExpectedProbeMs": 21.76
+      },
+      "medium_gemm": {
+        "regime": "medium_gemm",
+        "sampleCount": 10,
+        "freeInterceptMs": 9.06,
+        "freeSlopeMsPerGflop": 384.241,
+        "shiyanInterceptMs": 5.268,
+        "shiyanSlopeMsPerGflop": 529.785,
+        "gainInterceptPct": -35.375,
+        "gainSlopeOnFreeRatio": 48.215,
+        "overallResidualStdPct": 7.58,
+        "byBestFreeArm": {
+          "DEFAULTS": {
+            "arm": "DEFAULTS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 7.58,
+            "meanMeasuredFreeMs": 0
+          },
+          "EXPERT_SETUP": {
+            "arm": "EXPERT_SETUP",
+            "count": 9,
+            "meanResidualGainPct": 0.75,
+            "stdResidualGainPct": 7.64,
+            "meanMeasuredFreeMs": 14.56
+          },
+          "LIBXSMM_OR_OPENBLAS": {
+            "arm": "LIBXSMM_OR_OPENBLAS",
+            "count": 1,
+            "meanResidualGainPct": -6.73,
+            "stdResidualGainPct": 7.58,
+            "meanMeasuredFreeMs": 12.35
+          }
+        },
+        "empiricalExpectedProbeMs": 26.88
+      },
+      "small_fused": {
+        "regime": "small_fused",
+        "sampleCount": 10,
+        "freeInterceptMs": 5.787,
+        "freeSlopeMsPerGflop": 1586.816,
+        "shiyanInterceptMs": 6.72,
+        "shiyanSlopeMsPerGflop": 607.053,
+        "gainInterceptPct": -3.889,
+        "gainSlopeOnFreeRatio": 28.565,
+        "overallResidualStdPct": 7.89,
+        "byBestFreeArm": {
+          "DEFAULTS": {
+            "arm": "DEFAULTS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 7.89,
+            "meanMeasuredFreeMs": 0
+          },
+          "EXPERT_SETUP": {
+            "arm": "EXPERT_SETUP",
+            "count": 10,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 7.89,
+            "meanMeasuredFreeMs": 12.53
+          },
+          "LIBXSMM_OR_OPENBLAS": {
+            "arm": "LIBXSMM_OR_OPENBLAS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 7.89,
+            "meanMeasuredFreeMs": 0
+          }
+        },
+        "empiricalExpectedProbeMs": 21.83
+      },
+      "medium_fused": {
+        "regime": "medium_fused",
+        "sampleCount": 10,
+        "freeInterceptMs": 8.217,
+        "freeSlopeMsPerGflop": 522.751,
+        "shiyanInterceptMs": 4.406,
+        "shiyanSlopeMsPerGflop": 543.094,
+        "gainInterceptPct": -57.714,
+        "gainSlopeOnFreeRatio": 80,
+        "overallResidualStdPct": 5.14,
+        "byBestFreeArm": {
+          "DEFAULTS": {
+            "arm": "DEFAULTS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 5.14,
+            "meanMeasuredFreeMs": 0
+          },
+          "EXPERT_SETUP": {
+            "arm": "EXPERT_SETUP",
+            "count": 10,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 5.14,
+            "meanMeasuredFreeMs": 15.58
+          },
+          "LIBXSMM_OR_OPENBLAS": {
+            "arm": "LIBXSMM_OR_OPENBLAS",
+            "count": 0,
+            "meanResidualGainPct": 0,
+            "stdResidualGainPct": 5.14,
+            "meanMeasuredFreeMs": 0
+          }
+        },
+        "empiricalExpectedProbeMs": 27.64
+      }
+    },
+    "losoValidation": {
+      "folds": 8,
+      "totalWorkloads": 32,
+      "gemmWorkloads": 16,
+      "overallMaePct": 4.68,
+      "overallRmsePct": 5.94,
+      "overallBiasPct": 0.12,
+      "overallPearsonR": 0.424,
+      "gemmMaePct": 5.62,
+      "gemmRmsePct": 6.96,
+      "gemmBiasPct": -3.01,
+      "gemmPearsonR": -0.021,
+      "gemmPredictedSkips": 1,
+      "gemmTruePositiveSkips": 0,
+      "gemmFalseSkipsOnStrongWinners": 1,
+      "rows": [
+        {
+          "seed": 71600101,
+          "workloadId": "train-gemm-71600101-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 9.14,
+          "predictedGainPct": 11.56,
+          "lcbGainPct": 4.87,
+          "probedGainPct": 21.16,
+          "errorPct": -9.6,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600101,
+          "workloadId": "train-gemm-71600101-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 12.35,
+          "predictedGainPct": 10.96,
+          "lcbGainPct": 4.72,
+          "probedGainPct": 10.9,
+          "errorPct": 0.06,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600101,
+          "workloadId": "train-fused-71600101-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.76,
+          "predictedGainPct": 32.08,
+          "lcbGainPct": 26.04,
+          "probedGainPct": 22.1,
+          "errorPct": 9.98,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600101,
+          "workloadId": "train-fused-71600101-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 17.31,
+          "predictedGainPct": 22.71,
+          "lcbGainPct": 18.94,
+          "probedGainPct": 16.48,
+          "errorPct": 6.23,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600102,
+          "workloadId": "train-gemm-71600102-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.02,
+          "predictedGainPct": 19.22,
+          "lcbGainPct": 12.68,
+          "probedGainPct": 25.88,
+          "errorPct": -6.66,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600102,
+          "workloadId": "train-gemm-71600102-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 15.26,
+          "predictedGainPct": 14.91,
+          "lcbGainPct": 8.88,
+          "probedGainPct": 10.23,
+          "errorPct": 4.68,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600102,
+          "workloadId": "train-fused-71600102-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 9.5,
+          "predictedGainPct": 19.81,
+          "lcbGainPct": 13.74,
+          "probedGainPct": 20.32,
+          "errorPct": -0.51,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600102,
+          "workloadId": "train-fused-71600102-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 14.32,
+          "predictedGainPct": 16.45,
+          "lcbGainPct": 12.35,
+          "probedGainPct": 18.56,
+          "errorPct": -2.11,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600103,
+          "workloadId": "train-gemm-71600103-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 9.8,
+          "predictedGainPct": 16.91,
+          "lcbGainPct": 10.24,
+          "probedGainPct": 20.91,
+          "errorPct": -4,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600103,
+          "workloadId": "train-gemm-71600103-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13,
+          "predictedGainPct": 13.56,
+          "lcbGainPct": 8.74,
+          "probedGainPct": 26.68,
+          "errorPct": -13.12,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600103,
+          "workloadId": "train-fused-71600103-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 10.21,
+          "predictedGainPct": 20.24,
+          "lcbGainPct": 14.09,
+          "probedGainPct": 20.81,
+          "errorPct": -0.57,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600103,
+          "workloadId": "train-fused-71600103-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 14.62,
+          "predictedGainPct": 18.77,
+          "lcbGainPct": 14.76,
+          "probedGainPct": 14.99,
+          "errorPct": 3.78,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600104,
+          "workloadId": "train-gemm-71600104-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.1,
+          "predictedGainPct": 16.88,
+          "lcbGainPct": 10.14,
+          "probedGainPct": 22.73,
+          "errorPct": -5.85,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600104,
+          "workloadId": "train-gemm-71600104-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 14.03,
+          "predictedGainPct": 7.51,
+          "lcbGainPct": 1.69,
+          "probedGainPct": 16.09,
+          "errorPct": -8.58,
+          "wouldSkip": true
+        },
+        {
+          "seed": 71600104,
+          "workloadId": "train-fused-71600104-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 10.28,
+          "predictedGainPct": 20.65,
+          "lcbGainPct": 14.53,
+          "probedGainPct": 15.3,
+          "errorPct": 5.35,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600104,
+          "workloadId": "train-fused-71600104-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 14,
+          "predictedGainPct": 13.54,
+          "lcbGainPct": 9.47,
+          "probedGainPct": 14.24,
+          "errorPct": -0.7,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600105,
+          "workloadId": "train-gemm-71600105-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.95,
+          "predictedGainPct": 18.69,
+          "lcbGainPct": 11.8,
+          "probedGainPct": 14.65,
+          "errorPct": 4.04,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600105,
+          "workloadId": "train-gemm-71600105-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 16.45,
+          "predictedGainPct": 20.12,
+          "lcbGainPct": 14.29,
+          "probedGainPct": 9.04,
+          "errorPct": 11.08,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600105,
+          "workloadId": "train-fused-71600105-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 10.48,
+          "predictedGainPct": 28.83,
+          "lcbGainPct": 22.5,
+          "probedGainPct": 22.33,
+          "errorPct": 6.5,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600105,
+          "workloadId": "train-fused-71600105-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.82,
+          "predictedGainPct": 23.03,
+          "lcbGainPct": 19,
+          "probedGainPct": 20.92,
+          "errorPct": 2.11,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600106,
+          "workloadId": "train-gemm-71600106-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 10.72,
+          "predictedGainPct": 14.41,
+          "lcbGainPct": 7.51,
+          "probedGainPct": 15.62,
+          "errorPct": -1.21,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600106,
+          "workloadId": "train-gemm-71600106-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 16.12,
+          "predictedGainPct": 16.02,
+          "lcbGainPct": 9.82,
+          "probedGainPct": 15.04,
+          "errorPct": 0.98,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600106,
+          "workloadId": "train-fused-71600106-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.9,
+          "predictedGainPct": 24.45,
+          "lcbGainPct": 18.21,
+          "probedGainPct": 20.77,
+          "errorPct": 3.68,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600106,
+          "workloadId": "train-fused-71600106-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 14.23,
+          "predictedGainPct": 19.24,
+          "lcbGainPct": 15.13,
+          "probedGainPct": 16.82,
+          "errorPct": 2.42,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600107,
+          "workloadId": "train-gemm-71600107-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 11.49,
+          "predictedGainPct": 13.49,
+          "lcbGainPct": 6.67,
+          "probedGainPct": 14.82,
+          "errorPct": -1.33,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600107,
+          "workloadId": "train-gemm-71600107-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.13,
+          "predictedGainPct": 11.34,
+          "lcbGainPct": 5.52,
+          "probedGainPct": 19.55,
+          "errorPct": -8.21,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600107,
+          "workloadId": "train-fused-71600107-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 11.46,
+          "predictedGainPct": 27.97,
+          "lcbGainPct": 21.49,
+          "probedGainPct": 27.07,
+          "errorPct": 0.9,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600107,
+          "workloadId": "train-fused-71600107-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 17.9,
+          "predictedGainPct": 33.67,
+          "lcbGainPct": 29.82,
+          "probedGainPct": 27.74,
+          "errorPct": 5.93,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600108,
+          "workloadId": "train-gemm-71600108-a",
+          "regime": "small_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 8.96,
+          "predictedGainPct": 11.82,
+          "lcbGainPct": 5.21,
+          "probedGainPct": 22.3,
+          "errorPct": -10.48,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600108,
+          "workloadId": "train-gemm-71600108-b",
+          "regime": "medium_gemm",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.83,
+          "predictedGainPct": 18.53,
+          "lcbGainPct": 12.66,
+          "probedGainPct": 18.43,
+          "errorPct": 0.1,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600108,
+          "workloadId": "train-fused-71600108-a",
+          "regime": "small_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 13.76,
+          "predictedGainPct": 26.68,
+          "lcbGainPct": 20.74,
+          "probedGainPct": 18.77,
+          "errorPct": 7.91,
+          "wouldSkip": false
+        },
+        {
+          "seed": 71600108,
+          "workloadId": "train-fused-71600108-b",
+          "regime": "medium_fused",
+          "bestFreeArm": "EXPERT_SETUP",
+          "measuredBestFreeMs": 17.17,
+          "predictedGainPct": 21.85,
+          "lcbGainPct": 17.8,
+          "probedGainPct": 20.73,
+          "errorPct": 1.12,
+          "wouldSkip": false
+        }
+      ]
+    },
+    "extraBilledArchiveCostMs": 0
+  },
+  "freezeGate": {
+    "minV21N100WinsPerPair": 3,
+    "workloadsPerPair": 8,
+    "totalDevWorkloads": 16,
+    "maxWorstPerJobRegressionPct": 5,
+    "mustBeatM715PairedEcon": true,
+    "mustBeatM714PairedEcon": true,
+    "mustBeatM706PairedEcon": true,
+    "requireIdenticalSharedBaseline": true,
+    "requireZeroInconclusive": true,
+    "requireAllAnswerPasses": true,
+    "requireCalibrationPassed": true
+  },
+  "passingDevReceipt": {
+    "relPath": "src/lib/optimization-intelligence-plane/receipts/m716-dev-comparison.json",
+    "receiptSha256": "a8dac92a08155be9aa75b7234d05a670c7bf10e68ce32f12f4b7d89335ba223f"
+  },
+  "trainingSeeds": [
+    71600101,
+    71600102,
+    71600103,
+    71600104,
+    71600105,
+    71600106,
+    71600107,
+    71600108
+  ],
+  "devSeedPairs": [
+    [
+      71600997,
+      71600998
+    ],
+    [
+      71600993,
+      71600994
+    ]
+  ],
+  "budgets": {
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "searchRepeats": 5,
+    "cheapConfirmExtraPairs": 2,
+    "maxPairReruns": 2
+  },
+  "excludedSeeds": [
+    468265460,
+    525662756,
+    661660087,
+    71390531,
+    71426638,
+    71510947,
+    71600101,
+    71600102,
+    71600103,
+    71600104,
+    71600105,
+    71600106,
+    71600107,
+    71600108,
+    71600997,
+    71600998,
+    71600993,
+    71600994,
+    71600995,
+    71600996,
+    71600991,
+    71600992
+  ],
+  "receiptSha256": "69765aa46c7cdff4cc3af896e65c8e472fc863f14c577812b0ca5b43041ecbc0"
+}
