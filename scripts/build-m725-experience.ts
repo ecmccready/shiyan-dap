@@ -273,7 +273,7 @@ async function main(): Promise<void> {
       const c =
         key === "M723_O1_PLUS"
           ? compileM723MediumGemmBinary({
-              variantMacro: "M723_MR4_KU1",
+              variantMacro: "M723_VARIANT_MR4_NV23_KU1",
               compileProfile: "O1_PLUS",
               outBinPath: tmpBin,
               host,
@@ -293,7 +293,7 @@ async function main(): Promise<void> {
     const live =
       key === "M723_O1_PLUS"
         ? compileM723MediumGemmBinary({
-            variantMacro: "M723_MR4_KU1",
+            variantMacro: "M723_VARIANT_MR4_NV23_KU1",
             compileProfile: "O1_PLUS",
             outBinPath: livePath,
             host,
@@ -378,7 +378,7 @@ async function main(): Promise<void> {
   const selectedMediumGemmArtifact: M720PrebuiltArtifactEntry = {
     specialistClass: "medium_gemm",
     variantId: use724 ? "sy_m724_mr4_ku1" : "sy_m723_mr4_ku1",
-    variantMacro: use724 ? "M724_MIN_MR4_KU1_MIN_O1_PLUS" : "M723_MR4_KU1",
+    variantMacro: use724 ? "M724_MIN_MR4_KU1_MIN_O1_PLUS" : "M723_VARIANT_MR4_NV23_KU1",
     compileProfile: (use724 ? "MIN_O1_PLUS" : "O1_PLUS") as unknown as M720CompileProfileId,
     compileFlags: selectedCompiled.flags,
     binaryRelPath: path.posix.join(prebuiltRelDir, path.basename(selectedCompiled.livePath)),
@@ -417,9 +417,9 @@ async function main(): Promise<void> {
     directDeployMinProbBeatPayback: 0.90,
     directDeployMinZOverGuard: 1.5,
     preProbeSkipMaxProb: 0.25,
-    canaryFastPassGainPct: 4.0,
-    canaryInstantAbortRegPct: 15.0,
-    canaryConfirmMinGainPct: 2.0,
+    canaryFastPassGainPct: 6.0,
+    canaryInstantAbortRegPct: 3.0,
+    canaryConfirmMinGainPct: 4.0,
     minPredictiveSdPct: 3.5,
   };
 
@@ -491,7 +491,7 @@ async function main(): Promise<void> {
     expZList.push(ev.expectedFullBuildZ100Ms);
     guardList.push(ev.estimatedGuard100Ms);
     ratioList.push(ev.expectedZOverGuard);
-    const realizedZ = 100 * held.diffMs - selectedMediumGemmArtifact.buildMs - 0.8 - held.shape.bestFreeMs * 0.85;
+    const realizedZ = 100 * held.diffMs - selectedMediumGemmArtifact.buildMs - 0.8 - held.shape.bestFreeMs * 1.85;
     realizedZList.push(realizedZ);
 
     trainingShapeRows.push({
