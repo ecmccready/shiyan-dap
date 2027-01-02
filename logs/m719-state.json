@@ -1,0 +1,19 @@
+{
+  "milestone": "M719",
+  "stage": "sealed_both_seeds",
+  "frozenSystem": "M718 e098dc81",
+  "frozenIdentity": "46-file import closure of scripts/run-m718-heldout.ts identical to e098dc81; protocol 6444e9ff; engine 3c89518e; prebuilt attempt-2 binaries match",
+  "preregistrationCommit": "c17bc485",
+  "seed1": 71953494,
+  "seed1SealCommit": "34ed2c1f",
+  "seed1Primary": "3/4",
+  "seed1FullBuild": "3/4",
+  "seed2": 71908127,
+  "seed2SealCommit": "e926eeb4",
+  "seed2Primary": "3/4",
+  "seed2FullBuild": "2/4",
+  "primaryVerdict": "PASS",
+  "secondaryVerdict": "FAIL",
+  "crashes": "none",
+  "preexistingGuardFailures": "check-m308 FC9 (ci-stacked-prs.yml), check-m309 CI1, check-m345 SF8 fail identically on base feat/m718-matrix-win"
+}

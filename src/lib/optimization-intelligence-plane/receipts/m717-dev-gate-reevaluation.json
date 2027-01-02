@@ -1,0 +1,50 @@
+{
+  "milestone": "M717",
+  "kind": "M717_DEV_GATE_REEVALUATION",
+  "evaluatedAtUtc": "2027-01-02T04:53:48.643Z",
+  "sourceReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m717-dev-comparison.json",
+  "sourceReceiptSha256": "b3326ef7c2e5613ae1ce6602bbb645d02777b90490a32f7e7b91d02fe5f94a72",
+  "sourceRecordedGateChecks": {
+    "pair1Min3Wins": true,
+    "pair2Min3Wins": true,
+    "worstRegressionLe5Pct": true,
+    "beatsM716PairedEcon": false,
+    "beatsM714PairedEcon": true,
+    "beatsM706PairedEcon": true,
+    "zeroInconclusive": true,
+    "allAnswerPasses": true,
+    "identicalSharedBaseline": true,
+    "baselineMismatchCount": 0,
+    "calibrationPassed": true
+  },
+  "sourceRecordedFreezeGatePassed": false,
+  "defect": "compare-m717-dev.ts bound m16 = overall[\"M717\"], so beatsM716PairedEcon compared M717 with itself and was recorded false. Fixed in code after the run; gate recomputed from the unchanged attempt-1 rows. No rerun.",
+  "recomputedFromRows": {
+    "pair1M717Wins": 5,
+    "pair2M717Wins": 5,
+    "econ100": {
+      "M706_AS_INTENDED": -425,
+      "M711": 204.6,
+      "M714": 2482.5,
+      "M715": 2783.1,
+      "M716": 3084.5,
+      "M717": 3108.9
+    },
+    "worstPerJobDeltaPct": 0
+  },
+  "gateChecks": {
+    "pair1Min3Wins": true,
+    "pair2Min3Wins": true,
+    "worstRegressionLe5Pct": true,
+    "beatsM716PairedEcon": true,
+    "beatsM714PairedEcon": true,
+    "beatsM706PairedEcon": true,
+    "zeroInconclusive": true,
+    "allAnswerPasses": true,
+    "identicalSharedBaseline": true,
+    "baselineMismatchCount": 0,
+    "calibrationPassed": true
+  },
+  "freezeGatePassed": true,
+  "receiptSha256": "48c19f045f19617f274f238661c5e0e38cdd4b2e278870499db7bec600fb13e1"
+}

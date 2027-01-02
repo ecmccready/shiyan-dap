@@ -1,0 +1,5 @@
+dev-gemm-72000101-a (small_gemm) | act=DIRECT_DEPLOY | delta=-24.91% | FULL: win=true Z=157.4 [137.9,172.8] g=48.4 | AMORT: win=true Z=230.5
+dev-gemm-72000101-b (medium_gemm) | act=DIRECT_DEPLOY | delta=-24.85% | FULL: win=false Z=105.1 [71.8,151.7] g=105.4 | AMORT: win=true Z=233.7
+dev-fused-72000101-a (small_fused) | act=DIRECT_DEPLOY | delta=-40.71% | FULL: win=false Z=122.7 [94.4,152.8] g=106.3 | AMORT: win=true Z=224.3
+dev-fused-72000101-b (medium_fused) | act=DIRECT_DEPLOY | delta=-32.88% | FULL: win=true Z=171 [137,198] g=67.7 | AMORT: win=true Z=272.6
+DRY_RUN_DEV PASS: {"primaryBilling":"FULL_BUILD","v21Wins100":2,"v21Wins1000":4,"gemmV21Wins100":1,"fusedV21Wins100":1,"totalWorkloads":4,"totalFullBuildPairedEcon100Ms":556.2,"amortizedV21Wins100":4,"totalAmortizedPairedEcon100Ms":961.1,"worstPerJobDeltaPct":-24.85,"allAnswerPassed":true,"zeroInconclusive":true,"verdict":"BELOW_3_OF_4_FULL_BUILD"}

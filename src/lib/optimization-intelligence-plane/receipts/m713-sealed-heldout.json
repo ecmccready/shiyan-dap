@@ -1,0 +1,184 @@
+{
+  "milestone": "M713",
+  "runKind": "SEALED_HELDOUT_PRIMARY",
+  "seed": 71390531,
+  "executedAtUtc": "2027-01-02T00:24:53.164Z",
+  "freezeCommitSha": "f26838369b989ea845d6701d22b11bce11057349",
+  "protocolSha256": "3c0573a9fc2c1e43fb340b6984b16778e98df1fd9247e9d2f90e18327e993d41",
+  "calibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "verifiedExperience": {
+    "sealedReceiptCount": 8,
+    "m712ArchiveSha256": "3efae3a8a7abebf66ca6a520efca4630554c348870d59ba8c90f53dc6ab8eb97",
+    "m712AdmittedMerges": [
+      "medium_gemm:sy_m712_merge_nv_k2_lean_n"
+    ],
+    "m712DiscardedMerges": [
+      "small_gemm:sy_m712_merge_mr42_lean_n",
+      "medium_gemm:sy_m712_merge_mr42_lean_n",
+      "small_fused:sy_m712_merge_fused_mr4_lean_f",
+      "medium_fused:sy_m712_merge_fused_mr4_lean_f"
+    ],
+    "extraBilledBuildCostMs": 0
+  },
+  "summary": {
+    "workloads": 4,
+    "v21N100Wins": 0,
+    "v21N1000Wins": 1,
+    "v1N100Wins": 0,
+    "v1N1000Wins": 1,
+    "worstPerJobDeltaPct": 0,
+    "totalPairedZ100Ms": -585.3,
+    "totalPairedZ1000Ms": 2581.2,
+    "inconclusive": 0,
+    "answerPasses": 4
+  },
+  "results": [
+    {
+      "workloadId": "heldout-gemm-71390531-a",
+      "regime": "small_gemm",
+      "shape": "5x9x8",
+      "aaNoiseFloorPct": 3,
+      "bestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 14.29,
+      "sharedFree100Ms": 1443.6,
+      "searchedCandidateId": "sy_m711_mr42_n",
+      "deployedCandidateId": "defaults_naive",
+      "action": "SKIP_TO_BEST_FREE",
+      "totalOneTimeMs": 96.5,
+      "freshShiyanMs": 14.29,
+      "perJobDeltaPct": 0,
+      "v21Z100Ms": -60.2,
+      "v21Ci100": [
+        -94,
+        -28.8
+      ],
+      "v21Guard100Ms": 48.9,
+      "v21Win100": false,
+      "v21Z1000Ms": 137.7,
+      "v21Ci1000": [
+        -188.3,
+        433
+      ],
+      "v21Guard1000Ms": 485.1,
+      "v21Win1000": false,
+      "v1Win100": false,
+      "v1Win1000": false,
+      "cleanPairs": 15,
+      "inconclusive": false,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "heldout-gemm-71390531-b",
+      "regime": "medium_gemm",
+      "shape": "13x15x13",
+      "aaNoiseFloorPct": 4.06,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 13.64,
+      "sharedFree100Ms": 1395.8,
+      "searchedCandidateId": "sy_m711_mr4_nv_n",
+      "deployedCandidateId": "openblas_dgemm",
+      "action": "REG_GUARD_BEST_FREE",
+      "totalOneTimeMs": 421.3,
+      "freshShiyanMs": 13.64,
+      "perJobDeltaPct": 0,
+      "v21Z100Ms": -378.4,
+      "v21Ci100": [
+        -423.6,
+        -306.8
+      ],
+      "v21Guard100Ms": 64,
+      "v21Win100": false,
+      "v21Z1000Ms": -274.7,
+      "v21Ci1000": [
+        -684.5,
+        423.5
+      ],
+      "v21Guard1000Ms": 628.2,
+      "v21Win1000": false,
+      "v1Win100": false,
+      "v1Win1000": false,
+      "cleanPairs": 16,
+      "inconclusive": false,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "heldout-fused-71390531-a",
+      "regime": "small_fused",
+      "shape": "9x8x8",
+      "aaNoiseFloorPct": 3,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 17.36,
+      "sharedFree100Ms": 1774.7,
+      "searchedCandidateId": "sy_m711_lean_fused_f",
+      "deployedCandidateId": "sy_m711_lean_fused_f",
+      "action": "DIRECT_DEPLOY",
+      "totalOneTimeMs": 100.4,
+      "freshShiyanMs": 11.71,
+      "perJobDeltaPct": -32.55,
+      "v21Z100Ms": 51.8,
+      "v21Ci100": [
+        12.9,
+        112.4
+      ],
+      "v21Guard100Ms": 54.8,
+      "v21Win100": false,
+      "v21Z1000Ms": 1072.6,
+      "v21Ci1000": [
+        712,
+        1628.9
+      ],
+      "v21Guard1000Ms": 537.8,
+      "v21Win1000": true,
+      "v1Win100": false,
+      "v1Win1000": true,
+      "cleanPairs": 16,
+      "inconclusive": false,
+      "answerPassed": true
+    },
+    {
+      "workloadId": "heldout-fused-71390531-b",
+      "regime": "medium_fused",
+      "shape": "15x18x13",
+      "aaNoiseFloorPct": 8.94,
+      "bestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.05,
+      "sharedFree100Ms": 1621.2,
+      "searchedCandidateId": "sy_m711_lean_fused_f",
+      "deployedCandidateId": "sy_m711_lean_fused_f",
+      "action": "CONFIRM_AND_DEPLOY",
+      "totalOneTimeMs": 419.4,
+      "freshShiyanMs": 12.84,
+      "perJobDeltaPct": -20.01,
+      "v21Z100Ms": -198.5,
+      "v21Ci100": [
+        -257.3,
+        -138.5
+      ],
+      "v21Guard100Ms": 150.7,
+      "v21Win100": false,
+      "v21Z1000Ms": 1645.6,
+      "v21Ci1000": [
+        1070.3,
+        2191.3
+      ],
+      "v21Guard1000Ms": 1494.1,
+      "v21Win1000": false,
+      "v1Win100": false,
+      "v1Win1000": false,
+      "cleanPairs": 16,
+      "inconclusive": false,
+      "answerPassed": true
+    }
+  ],
+  "receiptSha256": "2c69b93211612beb33a053867ea9885b03f8680e6b86437649a9a6b2107e3400"
+}

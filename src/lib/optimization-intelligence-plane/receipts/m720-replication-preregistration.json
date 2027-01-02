@@ -1,0 +1,58 @@
+{
+  "milestone": "M720",
+  "kind": "M720_CONFIRMATORY_REPLICATION_PREREGISTRATION",
+  "preregisteredAtUtc": "2027-01-02T08:48:13.697Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "frozenSystem": {
+    "freezeCommitSha": "5e690947b8a5fac07061d38e0ea43efb1374fb62",
+    "protocolSha256": "d6ddc084ecfc0e0906d3c0dd209f55ac63df729a9cff15e41b460be5ed4c5c03",
+    "changedSinceFreeze": [
+      "src/lib/optimization-intelligence-plane/receipts/m720-sealed-heldout-repeat.json",
+      "src/lib/optimization-intelligence-plane/receipts/m720-sealed-heldout.json"
+    ],
+    "fileSha256": {
+      "scripts/run-m720-heldout.ts": "cfc886f000d62c0e723956d8479b51d2568bf3cfb793222d2e20072734cd8ffa",
+      "src/lib/optimization-intelligence-plane/m720-decision-core.ts": "83eed7fc99cc118f17261ebf83284b07c11ab1f4b5f078c1d4b164286ae81cbc",
+      "src/lib/optimization-intelligence-plane/m720-levers.ts": "bab7bf0096838fc3ec0cbaa5b5ae5e7c6845f0bdb601f2ffe9759d04066727a3",
+      "src/lib/optimization-intelligence-plane/m720-experience-store.ts": "1a8b0985999f1b1881b8fa222c700a0a5ec83e99d408ad6e8fb2ab1227823d6b",
+      "src/lib/optimization-intelligence-plane/m720-protocol.ts": "7aeeeca8088aa3be924c256966dd2b3526cdc0a837a5b2e59b5049f7589c55e5",
+      "src/lib/optimization-intelligence-plane/m711-engine.ts": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+      "src/lib/optimization-intelligence-plane/receipts/m720-experience-receipt.json": "d1f5a3515d76199e3241ff5d1a803b5d06f9c39e8b43751bca2a6e9cf0ccd48d",
+      "hw/m686-intelligence-plane/shiyan_m720_gemm_variants.c": "da8a0e7a947c42a94f55e9be48a6a153cc07263fe4d3b0e0ac24bc804ccc7984",
+      "hw/m686-intelligence-plane/shiyan_m720_fused.c": "9da9bffc9479997164b05446a5e35382ae0f40e7fcf8f03b189502c8253ba563"
+    }
+  },
+  "priorSealedResults": {
+    "primary": {
+      "seed": 72084960,
+      "fullBuildV21Wins100": 3
+    },
+    "repeat": {
+      "seed": 72043576,
+      "fullBuildV21Wins100": 4
+    }
+  },
+  "plan": {
+    "seeds": 2,
+    "range": "72010000..72099999",
+    "method": "crypto.randomInt",
+    "drawnAfterThisCommit": true,
+    "secondSeedDrawnAfterFirstSeedSealed": true,
+    "runner": "npx tsx scripts/run-m720-heldout.ts --replication-slot=1|--replication-slot=2 --seed=<drawn>",
+    "disallowed": "all earlier seeds, all 706xxxxx-719xxxxx, M720 training/A-A/dev seeds, 72084960, 72043576",
+    "crashRule": "same-seed rerun only after a crash, disclosed; never redraw"
+  },
+  "criterion": {
+    "primaryBilling": "FULL_BUILD",
+    "perSeed": "v2.1 N=100 full-build wins >= 3 of 4, all answers pass, zero inconclusive",
+    "replicationConfirmed": "BOTH replication seeds reach >= 3/4 under FULL-BUILD billing",
+    "amortizedReportedAlongside": true,
+    "noTuningAfterHeldout": true
+  },
+  "receiptSha256": "dc199b38cc670fc00de45465e1ed0890d1e34bae2de6029c11a133e6d1083ac9"
+}

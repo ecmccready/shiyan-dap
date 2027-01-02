@@ -1,0 +1,207 @@
+{
+  "milestone": "M715",
+  "frozenAtUtc": "2027-01-02T02:32:55.653Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "primaryMethod": "EXACT_WILCOXON_HODGES_LEHMANN_Z",
+    "statistic": "Z = C_free - C_Shiyan",
+    "formula": "Z_point = N * HL(d_blocks) + median(freeSearch) - (median(shiyanSearch) + fixedShiyanOneTimeMs); Z_ciLow = N * Walsh[k_exact] + min(freeSearch) - max(shiyanSearch) - fixedShiyanOneTimeMs",
+    "pairDefinition": "16 exact 50/50 counterbalanced (AB,BA)/(BA,AB) blocks = 32 true interleaved pairs per workload, symmetric waitForQuiet=true on both halves",
+    "counterbalancedBlocks": 16,
+    "interleavedPairs": 32,
+    "minCleanBlocks": 12,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "winRule": "ciLow > 0 && ciLow > noiseFloorGuardMs && answerPassed && !inconclusive",
+    "qualification": ">=3/4 primary AND repeat on second fresh seed, 0 inconclusive, 0 answer failures",
+    "alwaysReportV1MarginalAlongside": true,
+    "aaCalibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5,
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationFreshSeeds": [
+      71100901,
+      71100902,
+      71100903,
+      71100904,
+      71100905,
+      71100906
+    ]
+  },
+  "paybackConfirm": {
+    "enabled": true,
+    "directDeployMinWinProb": 0.8,
+    "lowerBoundZ": 1,
+    "confirmRequiresPaybackOverConfirmAndGuard": true,
+    "earlySkipWhenNotFasterThanNoiseFloor": true,
+    "cheapConfirmExtraPairs": 2,
+    "noPeekingAtEvalPairs": true
+  },
+  "preProbeSkip": {
+    "maxSkipOverheadCoreMs": 5,
+    "minPredictedGainPct": 5,
+    "minPredictedNetPayback100Ms": 0
+  },
+  "calibrationReuse": {
+    "measurementEngineRelPath": "src/lib/optimization-intelligence-plane/m711-engine.ts",
+    "expectedMeasurementEngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "expectedCalibrationReceiptSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "policy": "REUSE_ONLY_IF_MEASUREMENT_ENGINE_BYTE_IDENTICAL",
+    "verified": {
+      "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+      "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+      "passed": true,
+      "falseWins": 2,
+      "totalChecks": 48,
+      "falseWinRatePct": 4.17,
+      "clopperPearsonUpper95Pct": 12.54,
+      "shiyanFalseWins": 0,
+      "shiyanChecks": 24
+    },
+    "symmetricProbeAffectsCalibratedMeasurement": false
+  },
+  "verifiedExperience": {
+    "sealedReceiptCount": 10,
+    "m714HeldoutSha256": "c4dc1f51d77e7649ad918519448764af37af92b488f2fbe8f3138c310af95d71",
+    "m715ExperienceSha256": "1c334c7ec04ea639b02fc8620f511994eaf873061321799dd4ca6554d02da333",
+    "amortizedExperienceCoreMs": 83.123,
+    "preProbeRoutingCoreMs": 0.1,
+    "admittedSpecialists": {
+      "small_gemm": "sy_m715_gemm_fullm_zmm",
+      "medium_gemm": "sy_m715_gemm_mr8_nv23",
+      "small_fused": "sy_m711_lean_fused_f",
+      "medium_fused": "sy_m711_lean_fused_f"
+    },
+    "discardedVariants": [
+      "small_gemm:sy_m715_gemm_fullm_k4_zmm",
+      "small_gemm:sy_m715_gemm_avx2_mr6",
+      "small_gemm:sy_m715_gemm_packb_mr6",
+      "small_gemm:sy_m711_mr42_n",
+      "medium_gemm:sy_m715_gemm_mr8_k4_nv23",
+      "medium_gemm:sy_m715_gemm_avx2_mr6",
+      "medium_gemm:sy_m715_gemm_packb_mr6",
+      "medium_gemm:sy_m711_mr4_nv_n"
+    ],
+    "preProbeSkipPriors": {
+      "small_gemm": {
+        "regime": "small_gemm",
+        "sampleCount": 8,
+        "freeInterceptMs": 7.919,
+        "freeSlopeMsPerGflop": 1058.746,
+        "shiyanInterceptMs": 6.008,
+        "shiyanSlopeMsPerGflop": 938.909,
+        "empiricalMeanGainPct": 19.52,
+        "empiricalStdGainPct": 5.5,
+        "empiricalExpectedProbeMs": 21.85
+      },
+      "medium_gemm": {
+        "regime": "medium_gemm",
+        "sampleCount": 8,
+        "freeInterceptMs": 15.172,
+        "freeSlopeMsPerGflop": 23.954,
+        "shiyanInterceptMs": 4.205,
+        "shiyanSlopeMsPerGflop": 574.308,
+        "empiricalMeanGainPct": 19.79,
+        "empiricalStdGainPct": 8.92,
+        "empiricalExpectedProbeMs": 27.91
+      },
+      "small_fused": {
+        "regime": "small_fused",
+        "sampleCount": 9,
+        "freeInterceptMs": 5.29,
+        "freeSlopeMsPerGflop": 1917.728,
+        "shiyanInterceptMs": 4.168,
+        "shiyanSlopeMsPerGflop": 1294.401,
+        "empiricalMeanGainPct": 27.76,
+        "empiricalStdGainPct": 4.91,
+        "empiricalExpectedProbeMs": 22.51
+      },
+      "medium_fused": {
+        "regime": "medium_fused",
+        "sampleCount": 9,
+        "freeInterceptMs": 8.077,
+        "freeSlopeMsPerGflop": 564.549,
+        "shiyanInterceptMs": 5.087,
+        "shiyanSlopeMsPerGflop": 563.382,
+        "empiricalMeanGainPct": 18.55,
+        "empiricalStdGainPct": 10.29,
+        "empiricalExpectedProbeMs": 29.37
+      }
+    },
+    "extraBilledArchiveCostMs": 0
+  },
+  "freezeGate": {
+    "minV21N100WinsPerPair": 3,
+    "workloadsPerPair": 8,
+    "totalDevWorkloads": 16,
+    "maxWorstPerJobRegressionPct": 5,
+    "mustBeatM714PairedEcon": true,
+    "mustBeatM706PairedEcon": true,
+    "requireIdenticalSharedBaseline": true,
+    "requireZeroInconclusive": true,
+    "requireAllAnswerPasses": true,
+    "requireCalibrationPassed": true
+  },
+  "passingDevReceipt": {
+    "relPath": "src/lib/optimization-intelligence-plane/receipts/m715-dev-comparison.json",
+    "receiptSha256": "c254fbeb30a32278bee2e02defbeed0c7a649befa482cf4f7094ff5c3a20312f"
+  },
+  "trainingSeeds": [
+    71500101,
+    71500102,
+    71500103,
+    71500104,
+    71500105,
+    71500106,
+    71500107,
+    71500108
+  ],
+  "devSeedPairs": [
+    [
+      71500997,
+      71500998
+    ],
+    [
+      71500993,
+      71500994
+    ]
+  ],
+  "budgets": {
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "searchRepeats": 5,
+    "cheapConfirmExtraPairs": 2,
+    "maxPairReruns": 2
+  },
+  "excludedSeeds": [
+    468265460,
+    525662756,
+    661660087,
+    71390531,
+    71426638,
+    71500101,
+    71500102,
+    71500103,
+    71500104,
+    71500105,
+    71500106,
+    71500107,
+    71500108,
+    71500997,
+    71500998,
+    71500993,
+    71500994,
+    71500995,
+    71500996,
+    71500991,
+    71500992
+  ],
+  "receiptSha256": "224dd8ccb775436d615a0c9e28b5b052e26a33b8ee6930f88cb2bc1f0483147d"
+}

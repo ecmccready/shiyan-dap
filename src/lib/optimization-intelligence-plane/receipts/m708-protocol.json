@@ -1,0 +1,239 @@
+{
+  "milestone": "M708",
+  "protocolVersion": 1,
+  "evidenceLabel": "CPU_LIVE",
+  "subset": {
+    "family": "small_matrix_kernel",
+    "workloadCount": 4,
+    "workloads": [
+      "batched_gemm:small",
+      "batched_gemm:medium",
+      "fused_gemm_bias_relu:small",
+      "fused_gemm_bias_relu:medium"
+    ],
+    "justification": "Same 4 small-matrix workloads as M695-M706; M708 unifies dev and held-out into one decision core, adds host+source-hash kernel cache, enforces the freeze gate in code, and fixes M706's fill and gemm-b slowdowns."
+  },
+  "excludedSeeds": [
+    965759568,
+    842164275,
+    179974009,
+    121214465,
+    188711338,
+    835147231,
+    910718528,
+    262400540,
+    262437587,
+    459839259,
+    69700101,
+    69700999,
+    69700998,
+    69500101,
+    69500102,
+    69800101,
+    69800998,
+    69800999,
+    199315609,
+    201386984,
+    69900998,
+    70000101,
+    70000901,
+    70000998,
+    70000999,
+    137541270,
+    70100101,
+    70100901,
+    70100998,
+    70100999,
+    738558272,
+    70200101,
+    70200901,
+    70200997,
+    70200998,
+    70200999,
+    843910602,
+    70300101,
+    70300901,
+    70300997,
+    70300998,
+    70300999,
+    124042315,
+    70400101,
+    70400901,
+    70400997,
+    70400998,
+    70400999,
+    70500101,
+    70500901,
+    70500997,
+    70500998,
+    70500999,
+    661660087,
+    70600101,
+    70600901,
+    70600997,
+    70600998,
+    70600999,
+    468265460
+  ],
+  "trainingSeeds": [
+    70800101
+  ],
+  "devSeedsExcluded": [
+    70700901,
+    70800997,
+    70800998,
+    70700999
+  ],
+  "freeArms": [
+    "DEFAULTS",
+    "EXPERT_SETUP",
+    "OPTUNA",
+    "LIBXSMM_OR_OPENBLAS",
+    "RANDOM_SEARCH",
+    "FREE_PORTFOLIO",
+    "OPTUNA_LEVER_PARITY"
+  ],
+  "shiyanArms": [
+    "M708_REUSE",
+    "M708_FLAT",
+    "M708_TRANSFER"
+  ],
+  "primary": {
+    "shiyanArm": "M708_REUSE",
+    "jobCount": 100,
+    "secondaryCustomerHorizonJobCount": 1000,
+    "primaryFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO"
+    ],
+    "strictFreeArms": [
+      "DEFAULTS",
+      "EXPERT_SETUP",
+      "OPTUNA",
+      "LIBXSMM_OR_OPENBLAS",
+      "RANDOM_SEARCH",
+      "FREE_PORTFOLIO",
+      "OPTUNA_LEVER_PARITY"
+    ],
+    "ablationArms": [
+      "M708_FLAT",
+      "M708_TRANSFER"
+    ],
+    "primaryCostRule": "AMORTIZED_OVER_CONSUMING_HELDOUT_WORKLOADS",
+    "secondaryCostRules": [
+      "FULLY_CHARGED_LIVE",
+      "FULLY_CHARGED_INCLUDING_HISTORICAL"
+    ]
+  },
+  "reportingHorizons": [
+    1,
+    100,
+    1000,
+    10000
+  ],
+  "budgets": {
+    "costUnit": "core_ms",
+    "searchRepeatsPerWorkload": 5,
+    "minConfirmationPairs": 4,
+    "maxConfirmationPairs": 8,
+    "aaPairs": 12,
+    "aaWarmupRuns": 2,
+    "dedicatedNonZeroTrialCore": true,
+    "maxPairReruns": 2,
+    "maxMeasuredTrialsPerSearchArm": 6,
+    "parityOptunaTrials": 6,
+    "matrixProxySliceFraction": 0.1,
+    "oneSidedSlownessDriftInvalidatePct": 25,
+    "earlyKillTimeoutMultiplier": 4,
+    "earlyKillMinTimeoutMsMatrix": 250
+  },
+  "sequentialConfirmation": {
+    "ruleName": "TWO_STAGE_PAIRED_SEARCH_REUSE_BONFERRONI_ALPHA_SPENDING_WITH_FUTILITY",
+    "reusePairedSearchAsStage1ForExpert": true,
+    "billedWarmupPairs": 0,
+    "stageCumulativePairsReuse": [
+      9
+    ],
+    "stageCumulativePairsFresh": [
+      8
+    ],
+    "stageAlphas": [
+      0.05
+    ],
+    "totalFamilywiseAlpha": 0.05,
+    "futilityCheckEnabled": true,
+    "confirmOnceOnly": true,
+    "sameBackendPairedEquivalence": true
+  },
+  "intervalIntegrity": {
+    "totalCostIntervalMethod": "JOINT_SEARCH_AND_EXECUTION_BOOTSTRAP",
+    "resamples": 2000,
+    "alpha": 0.05,
+    "appliedIdenticallyToShiyanAndFreeArms": true,
+    "zeroFixedMedianShortcut": true
+  },
+  "paybackGate": {
+    "enabled": true,
+    "peeksAtHeldOutFreeArms": false,
+    "requireLiveFallbackProbe": true,
+    "failLoudlyOnMissingProbe": true,
+    "candidateMedianExcludesExpertProbes": true,
+    "fallbackCandidateId": "expert_openblas",
+    "fallbackCandidateKind": "EXPERT_SETUP",
+    "savingDiscountFactor": 1.05,
+    "minProjectedSavingRatioOfOverhead": 0.85,
+    "estimatedExtraConfirmPairsWhenReused": 4,
+    "deployRequiresConfirmedBetterOrMinSavingPct": -3
+  },
+  "freezeGate": {
+    "mustBeatM705TotalEcon100": true,
+    "mustBeatM706AsIntendedTotalEcon100": true,
+    "maxWorstPerJobRegressionPct": 5,
+    "requireSharedBaselineIdentity": true,
+    "minDisjointN100WinsOnDev": 3,
+    "forbidNaiveFallback": true,
+    "forbidConfirmWhenSlowerThanProbeByNoiseFloor": true
+  },
+  "thresholds": {
+    "minWinPct": 3,
+    "minHeldOutWinRate": 0.7,
+    "maxAnswerCheckFailures": 0,
+    "confirmationRequired": true,
+    "disjointIntervalsRequired": true,
+    "jobCounts": [
+      1,
+      100,
+      10000
+    ]
+  },
+  "stoppingRules": {
+    "stopWhenBudgetExhausted": true,
+    "stopWhenNoApplicableEngineRemains": true,
+    "virtualSiliconMayReceiveZeroBudget": true,
+    "virtualSiliconOutputIsNeverEvidence": true,
+    "keepBestFreeIncumbentUnlessVerifierAcceptsImprovement": true,
+    "noisyTrialsMarkedInconclusive": true,
+    "doNotDropNoisyCasesSilently": true
+  },
+  "boundary": {
+    "substrate": "CPU_LIVE",
+    "gpuTpuStatus": "NOT_AVAILABLE",
+    "virtualSiliconStatus": "SIMULATION_ONLY",
+    "scp4dStatus": "STUB_ONLY",
+    "physicalChipStatus": "NOT_ESTABLISHED",
+    "acquisitionGate": "LOCKED (0 of 5)",
+    "physicalBoardStatus": "needs real board",
+    "customerSavingsStatus": "UNMEASURED_UNTIL_CUSTOMER_RUN",
+    "billingWritesEnabled": false,
+    "autoBillingAllowed": false,
+    "autoMergeAllowed": false
+  },
+  "honestyFooter": "CPU is the sole live customer execution substrate · GPU/TPU NOT_AVAILABLE · Virtual Silicon SIMULATION_ONLY · 4D-SCP STUB_ONLY · Physical chip NOT_ESTABLISHED · Acquisition gate LOCKED (0 of 5) · Physical board remains \"needs real board\".",
+  "protocolSha256": "b2e82d93a8f107f02d73adb1a718917e382826cc3c8c2c83e3748f9cf3b817ba",
+  "frozenBeforeHeldOutSeed": true,
+  "frozenAtUtc": "2027-01-01T20:16:04.650Z"
+}

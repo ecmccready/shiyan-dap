@@ -1,0 +1,8 @@
+=== M720 EXPERIENCE BUILT ===
+Fused oracle verified: true
+Total buildMs: 306.368 vs M718: 368.758 reduction: 62.39 ms (16.92%)
+  small_gemm: sy_m720_gemm_fullm_lean [O1_FAST] build=73.817ms delta=-28.18%
+  medium_gemm: sy_m720_gemm_mr6_nv23_lean [O2_LEAN] build=129.919ms delta=-19.77%
+  fused: sy_m711_lean_fused_f [O2_TRIM] build=102.632ms delta=-24.54%
+LOSO GEMM fallback: [{"regime":"small_gemm","totalSamples":8,"positiveAdvantageCount":8,"m718DeployedCount":8,"m718FalseFallbackCount":0,"m718FalseDeployCount":0,"m718MeanFullBuildNet100Ms":110.8,"m720DeployedCount":8,"m720FalseFallbackCount":0,"m720FalseDeployCount":0,"m720MeanFullBuildNet100Ms":110.8,"m720ClearNoAdvantageSkippedCount":0},{"regime":"medium_gemm","totalSamples":8,"positiveAdvantageCount":8,"m718DeployedCount":8,"m718FalseFallbackCount":0,"m718FalseDeployCount":0,"m718MeanFullBuildNet100Ms":49.4,"m720DeployedCount":8,"m720FalseFallbackCount":0,"m720FalseDeployCount":0,"m720MeanFullBuildNet100Ms":49.4,"m720ClearNoAdvantageSkippedCount":0}]
+Receipt: src/lib/optimization-intelligence-plane/receipts/m720-experience-receipt.json sha: 1c4cc9c73b623eab

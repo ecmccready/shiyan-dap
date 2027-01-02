@@ -1,0 +1,8 @@
+{
+  "milestone": "M720",
+  "stage": "replication_seed2_running",
+  "replSeed1": 72014864,
+  "replSeed1FullBuildWins": 4,
+  "output": "f2ce3b96 M720: seal confirmatory replication seed 1 (72014864; 4/4 v2.1@100 FULL-BUILD; 4/4 amortized)\nreplication seed2 72042666 drawn 2027-01-02T08:52:16Z after seed1 seal commit f2ce3b96\nPID=2092741\n",
+  "updatedAt": "2027-01-02T08:52:16.594Z"
+}

@@ -1,0 +1,31 @@
+=== M718 DEV GATE ATTEMPT 1 started 2027-01-02T05:41:26Z ===
+
+=== M718 DEV PAIR 1 seeds=71800997,71800998 ===
+  heldout-gemm-71800997-a (small_gemm 9x6x8) free=EXPERT_SETUP@13.4ms | M718=DIRECT_DEPLOY Δ=-32.97% Z100=187.7 win=true (FB=107.4/true) | M717=DIRECT_DEPLOY Z100=230.5 win=true
+  heldout-gemm-71800997-b (medium_gemm 13x20x18) free=EXPERT_SETUP@15.71ms | M718=SKIP_TO_BEST_FREE Δ=0% Z100=0.7 win=false (FB=-151.9/false) | M717=PRE_PROBE_SKIP Z100=25.4 win=false
+  heldout-fused-71800997-a (small_fused 9x9x6) free=EXPERT_SETUP@15.12ms | M718=DIRECT_DEPLOY Δ=-24.57% Z100=283.6 win=true (FB=196.5/true) | M717=DIRECT_DEPLOY Z100=341.6 win=true
+  heldout-fused-71800997-b (medium_fused 19x18x19) free=EXPERT_SETUP@18.62ms | M718=DIRECT_DEPLOY Δ=-28.04% Z100=184.2 win=true (FB=97.1/false) | M717=DIRECT_DEPLOY Z100=250.2 win=true
+  heldout-gemm-71800998-a (small_gemm 6x7x5) free=LIBXSMM_OR_OPENBLAS@10.37ms | M718=DIRECT_DEPLOY Δ=-26.5% Z100=239.2 win=true (FB=158.9/true) | M717=PRE_PROBE_SKIP Z100=8.4 win=false
+  heldout-gemm-71800998-b (medium_gemm 18x20x14) free=LIBXSMM_OR_OPENBLAS@15.66ms | M718=DIRECT_DEPLOY Δ=-30.96% Z100=212.7 win=true (FB=60.2/false) | M717=PRE_PROBE_SKIP Z100=80.9 win=false
+  heldout-fused-71800998-a (small_fused 8x9x6) free=LIBXSMM_OR_OPENBLAS@15.04ms | M718=DIRECT_DEPLOY Δ=-41.08% Z100=312.1 win=true (FB=225/true) | M717=DIRECT_DEPLOY Z100=338.8 win=true
+  heldout-fused-71800998-b (medium_fused 16x19x15) free=EXPERT_SETUP@16.84ms | M718=DIRECT_DEPLOY Δ=-15.37% Z100=257.1 win=true (FB=170/false) | M717=DIRECT_DEPLOY Z100=274.9 win=true
+
+=== M718 DEV PAIR 2 seeds=71800993,71800994 ===
+  heldout-gemm-71800993-a (small_gemm 8x6x9) free=LIBXSMM_OR_OPENBLAS@14.58ms | M718=DIRECT_DEPLOY Δ=-19.92% Z100=209.1 win=true (FB=128.8/true) | M717=DIRECT_DEPLOY Z100=258.1 win=true
+  heldout-gemm-71800993-b (medium_gemm 13x20x14) free=EXPERT_SETUP@14.9ms | M718=DIRECT_DEPLOY Δ=-34.54% Z100=198.6 win=true (FB=46.1/false) | M717=DIRECT_DEPLOY Z100=215.2 win=true
+  heldout-fused-71800993-a (small_fused 8x8x6) free=DEFAULTS@13.38ms | M718=DIRECT_DEPLOY Δ=-29.35% Z100=251.1 win=true (FB=164/true) | M717=DIRECT_DEPLOY Z100=234 win=true
+  heldout-fused-71800993-b (medium_fused 16x14x18) free=LIBXSMM_OR_OPENBLAS@15.82ms | M718=DIRECT_DEPLOY Δ=-32.06% Z100=286.3 win=true (FB=199.2/true) | M717=DIRECT_DEPLOY Z100=277 win=true
+  heldout-gemm-71800994-a (small_gemm 8x6x9) free=EXPERT_SETUP@14.96ms | M718=SKIP_TO_BEST_FREE Δ=0% Z100=-33.5 win=false (FB=-113.8/false) | M717=SKIP_TO_BEST_FREE Z100=-22.8 win=false
+  heldout-gemm-71800994-b (medium_gemm 20x20x13) free=LIBXSMM_OR_OPENBLAS@17ms | M718=DIRECT_DEPLOY Δ=-31.9% Z100=282.8 win=true (FB=130.3/true) | M717=DIRECT_DEPLOY Z100=284 win=true
+  heldout-fused-71800994-a (small_fused 5x7x7) free=EXPERT_SETUP@11.9ms | M718=DIRECT_DEPLOY Δ=-42.16% Z100=276.4 win=true (FB=189.4/true) | M717=DIRECT_DEPLOY Z100=260.1 win=true
+  heldout-fused-71800994-b (medium_fused 20x19x18) free=EXPERT_SETUP@20.24ms | M718=SKIP_TO_BEST_FREE Δ=0% Z100=-20.1 win=false (FB=-107.2/false) | M717=DIRECT_DEPLOY Z100=335.6 win=true
+
+=== M718 DEV SUMMARY (attempt 1) ===
+  M706_AS_INTENDED  | v2.1@100=1/16 (gemm=0/8, fused=1/8) | econ100=-1342.9ms | worst=5.43% | mean1x=166.7ms
+  M716              | v2.1@100=12/16 (gemm=6/8, fused=6/8) | econ100=3007.5ms | worst=1.39% | mean1x=68.5ms
+  M717              | v2.1@100=12/16 (gemm=4/8, fused=8/8) | econ100=3391.9ms | worst=0% | mean1x=21.3ms | fullBuild=8/16 (1600ms)
+  M718              | v2.1@100=13/16 (gemm=6/8, fused=7/8) | econ100=3128ms | worst=0% | mean1x=26.2ms | fullBuild=9/16 (1500ms)
+  Pair1 M718=7/8 | Pair2 M718=6/8
+  GateChecks: {"pair1Min3Wins":true,"pair2Min3Wins":true,"worstRegressionLe5Pct":true,"beatsM717PairedEcon":false,"beatsM716PairedEcon":true,"beatsM706PairedEcon":true,"zeroInconclusive":true,"allAnswerPasses":true,"identicalSharedBaseline":true,"baselineMismatchCount":0,"calibrationPassed":true}
+  FREEZE_GATE_PASSED=false | receipt=src/lib/optimization-intelligence-plane/receipts/m718-dev-comparison.json sha=aef1ca25c18011d26f720fa52b7652c9e3d52363f0d9b9239bf50b1d470fe50b
+=== M718 DEV GATE ATTEMPT 1 COMPLETE 2027-01-02T06:13:56Z ===

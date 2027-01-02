@@ -1,0 +1,6 @@
+heldout-gemm-72014864-a (small_gemm) | act=DIRECT_DEPLOY | delta=-39.77% | FULL: win=true Z=135.7 [100,182.8] g=77.4 | AMORT: win=true Z=208.8
+heldout-gemm-72014864-b (medium_gemm) | act=DIRECT_DEPLOY | delta=-36.99% | FULL: win=true Z=109.5 [86.3,159.2] g=55.6 | AMORT: win=true Z=238.1
+heldout-fused-72014864-a (small_fused) | act=DIRECT_DEPLOY | delta=-32.09% | FULL: win=true Z=144.9 [128.9,161.9] g=42.5 | AMORT: win=true Z=246.5
+heldout-fused-72014864-b (medium_fused) | act=DIRECT_DEPLOY | delta=-21.02% | FULL: win=true Z=156.7 [128.5,185.9] g=94.2 | AMORT: win=true Z=258.3
+
+SEALED: src/lib/optimization-intelligence-plane/receipts/m720-replication-seed1.json verdict: FRONTIER_WIN_3_OF_4_FULL_BUILD full=4/4 amort=4/4 sha: a2a09962a68c7e37

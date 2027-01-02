@@ -1,0 +1,203 @@
+{
+  "milestone": "M715",
+  "kind": "M715_GEMM_SPECIALIST_AND_SKIP_PRIOR_EXPERIENCE",
+  "evidenceLabel": "CPU_LIVE",
+  "measuredAtUtc": "2027-01-02T01:45:06.878Z",
+  "trainingSeeds": [
+    71500101,
+    71500102,
+    71500103,
+    71500104,
+    71500105,
+    71500106,
+    71500107,
+    71500108
+  ],
+  "kernelSourceSha256": "d6ca59a9a354b18597ee97730d6a0b07affb4802dee47fd8d7325a33fe34483e",
+  "trainCandidatesSourceSha256": "73811fc9f9964f8b694b2e9e46a6609d629c34a7a155d53f0662e56aeea205f6",
+  "harnessSourceSha256": "757a3ff38e9151fbe2dc074588a11011825c5659862ea352f08ac0985303dd94",
+  "fusedParityBitExactWithM711": true,
+  "costs": {
+    "hostProfileCoreMs": 5.401,
+    "preProbeRoutingCoreMs": 0.1,
+    "shiyanKernelCompileAndLinkCoreMs": 327.09,
+    "totalOneTimeCoreMs": 332.491,
+    "amortizedOver4WorkloadsCoreMs": 83.123
+  },
+  "admittedSpecialists": {
+    "small_gemm": "sy_m715_gemm_fullm_zmm",
+    "medium_gemm": "sy_m715_gemm_mr8_nv23",
+    "small_fused": "sy_m711_lean_fused_f",
+    "medium_fused": "sy_m711_lean_fused_f"
+  },
+  "variantEvaluations": [
+    {
+      "variantId": "sy_m715_gemm_fullm_zmm",
+      "regime": "small_gemm",
+      "leverDescription": "Full-M AVX-512 ZMM register-blocked microkernel (n<=8 + n==9 fast path, packing skip)",
+      "meanCoreMs": 9.73,
+      "meanBestFreeCoreMs": 12.12,
+      "meanGainPct": 19.72,
+      "minGainPct": 12.22,
+      "bitExactAll": true,
+      "status": "ADMITTED",
+      "reason": "Admitted lean production specialist for small_gemm (mean gain +19.72% vs best-free on 715001xx training, lean compile)"
+    },
+    {
+      "variantId": "sy_m715_gemm_fullm_k4_zmm",
+      "regime": "small_gemm",
+      "leverDescription": "Full-M AVX-512 ZMM with k-unroll 4",
+      "meanCoreMs": 9.48,
+      "meanBestFreeCoreMs": 12.12,
+      "meanGainPct": 21.78,
+      "minGainPct": 12.2,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: k-unroll 4 bloats production compile time (>1000ms) without beating lean k-unroll/MR specialist"
+    },
+    {
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "regime": "small_gemm",
+      "leverDescription": "256-bit AVX2 YMM MR=6 microkernel (avoids AVX-512 freq downclock)",
+      "meanCoreMs": 10.23,
+      "meanBestFreeCoreMs": 12.12,
+      "meanGainPct": 15.59,
+      "minGainPct": -3.35,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: 256-bit AVX2 YMM slower than 512-bit ZMM register blocking on this AVX-512 Xeon"
+    },
+    {
+      "variantId": "sy_m715_gemm_packb_mr6",
+      "regime": "small_gemm",
+      "leverDescription": "B-packing into 64B-aligned scratchpad + MR=6 AVX-512",
+      "meanCoreMs": 9.89,
+      "meanBestFreeCoreMs": 12.12,
+      "meanGainPct": 18.4,
+      "minGainPct": 9.77,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: B-packing copy overhead hurts vs packing-skip direct ZMM loads for small/medium k<=20"
+    },
+    {
+      "variantId": "sy_m711_mr42_n",
+      "regime": "small_gemm",
+      "leverDescription": "M711 baseline MR=4+1 AVX-512 microkernel",
+      "meanCoreMs": 9.62,
+      "meanBestFreeCoreMs": 12.12,
+      "meanGainPct": 20.63,
+      "minGainPct": 10.19,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: M711 MR=4+1 baseline outperformed by M715 specialist on 715001xx training"
+    },
+    {
+      "variantId": "sy_m715_gemm_mr8_nv23",
+      "regime": "medium_gemm",
+      "leverDescription": "Branchless split nv=2 (MR=8) / nv=3 (MR=6) AVX-512 with multi-row tails, packing skip",
+      "meanCoreMs": 12.4,
+      "meanBestFreeCoreMs": 15.51,
+      "meanGainPct": 20.05,
+      "minGainPct": 11.1,
+      "bitExactAll": true,
+      "status": "ADMITTED",
+      "reason": "Admitted lean production specialist for medium_gemm (mean gain +20.05% vs best-free on 715001xx training, lean compile)"
+    },
+    {
+      "variantId": "sy_m715_gemm_mr8_k4_nv23",
+      "regime": "medium_gemm",
+      "leverDescription": "Branchless split nv=2/nv=3 MR=8 AVX-512 with k-unroll 4",
+      "meanCoreMs": 12.31,
+      "meanBestFreeCoreMs": 15.51,
+      "meanGainPct": 20.63,
+      "minGainPct": 9.23,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: k-unroll 4 bloats production compile time (>1000ms) without beating lean k-unroll/MR specialist"
+    },
+    {
+      "variantId": "sy_m715_gemm_avx2_mr6",
+      "regime": "medium_gemm",
+      "leverDescription": "256-bit AVX2 YMM MR=6 microkernel",
+      "meanCoreMs": 14.49,
+      "meanBestFreeCoreMs": 15.51,
+      "meanGainPct": 6.58,
+      "minGainPct": -9,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: 256-bit AVX2 YMM slower than 512-bit ZMM register blocking on this AVX-512 Xeon"
+    },
+    {
+      "variantId": "sy_m715_gemm_packb_mr6",
+      "regime": "medium_gemm",
+      "leverDescription": "B-packing into 64B-aligned scratchpad + MR=6 AVX-512",
+      "meanCoreMs": 13.31,
+      "meanBestFreeCoreMs": 15.51,
+      "meanGainPct": 14.18,
+      "minGainPct": -5.03,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: B-packing copy overhead hurts vs packing-skip direct ZMM loads for small/medium k<=20"
+    },
+    {
+      "variantId": "sy_m711_mr4_nv_n",
+      "regime": "medium_gemm",
+      "leverDescription": "M711 baseline MR=4+1 shared nv23 loop with inner-loop nv>=3 branch",
+      "meanCoreMs": 13.12,
+      "meanBestFreeCoreMs": 15.51,
+      "meanGainPct": 15.41,
+      "minGainPct": -3.12,
+      "bitExactAll": true,
+      "status": "DISCARDED",
+      "reason": "Discarded: M711 MR=4+1 baseline outperformed by M715 specialist on 715001xx training"
+    }
+  ],
+  "preProbeSkipPriors": {
+    "small_gemm": {
+      "regime": "small_gemm",
+      "sampleCount": 8,
+      "freeInterceptMs": 7.919,
+      "freeSlopeMsPerGflop": 1058.746,
+      "shiyanInterceptMs": 6.008,
+      "shiyanSlopeMsPerGflop": 938.909,
+      "empiricalMeanGainPct": 19.52,
+      "empiricalStdGainPct": 5.5,
+      "empiricalExpectedProbeMs": 21.85
+    },
+    "medium_gemm": {
+      "regime": "medium_gemm",
+      "sampleCount": 8,
+      "freeInterceptMs": 15.172,
+      "freeSlopeMsPerGflop": 23.954,
+      "shiyanInterceptMs": 4.205,
+      "shiyanSlopeMsPerGflop": 574.308,
+      "empiricalMeanGainPct": 19.79,
+      "empiricalStdGainPct": 8.92,
+      "empiricalExpectedProbeMs": 27.91
+    },
+    "small_fused": {
+      "regime": "small_fused",
+      "sampleCount": 9,
+      "freeInterceptMs": 5.29,
+      "freeSlopeMsPerGflop": 1917.728,
+      "shiyanInterceptMs": 4.168,
+      "shiyanSlopeMsPerGflop": 1294.401,
+      "empiricalMeanGainPct": 27.76,
+      "empiricalStdGainPct": 4.91,
+      "empiricalExpectedProbeMs": 22.51
+    },
+    "medium_fused": {
+      "regime": "medium_fused",
+      "sampleCount": 9,
+      "freeInterceptMs": 8.077,
+      "freeSlopeMsPerGflop": 564.549,
+      "shiyanInterceptMs": 5.087,
+      "shiyanSlopeMsPerGflop": 563.382,
+      "empiricalMeanGainPct": 18.55,
+      "empiricalStdGainPct": 10.29,
+      "empiricalExpectedProbeMs": 29.37
+    }
+  },
+  "revalidatedBitExact": true,
+  "receiptSha256": "1c334c7ec04ea639b02fc8620f511994eaf873061321799dd4ca6554d02da333"
+}

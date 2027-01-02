@@ -1,0 +1,121 @@
+{
+  "milestone": "M714",
+  "frozenAtUtc": "2027-01-02T01:15:25.223Z",
+  "protocolV21": {
+    "version": "v2.1",
+    "primaryMethod": "EXACT_WILCOXON_HODGES_LEHMANN_Z",
+    "statistic": "Z = C_free - C_Shiyan",
+    "formula": "Z_point = N * HL(d_blocks) + median(freeSearch) - (median(shiyanSearch) + fixedShiyanOneTimeMs); Z_ciLow = N * Walsh[k_exact] + min(freeSearch) - max(shiyanSearch) - fixedShiyanOneTimeMs",
+    "pairDefinition": "16 exact 50/50 counterbalanced (AB,BA)/(BA,AB) blocks = 32 true interleaved pairs per workload, symmetric waitForQuiet=true on both halves",
+    "counterbalancedBlocks": 16,
+    "interleavedPairs": 32,
+    "minCleanBlocks": 12,
+    "alphaOneSided": 0.02,
+    "noiseFloorGuardMinPct": 3,
+    "winRule": "ciLow > 0 && ciLow > noiseFloorGuardMs && answerPassed && !inconclusive",
+    "qualification": ">=3/4 primary AND repeat on second fresh seed, 0 inconclusive, 0 answer failures",
+    "alwaysReportV1MarginalAlongside": true,
+    "aaCalibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "aaCalibrationMaxFalseWinRatePct": 5,
+    "aaCalibrationMaxShiyanArmFalseWinRatePct": 5,
+    "aaCalibrationMinChecks": 48,
+    "aaCalibrationFreshSeeds": [
+      71100901,
+      71100902,
+      71100903,
+      71100904,
+      71100905,
+      71100906
+    ]
+  },
+  "paybackConfirm": {
+    "enabled": true,
+    "directDeployMinWinProb": 0.8,
+    "lowerBoundZ": 1,
+    "confirmRequiresPaybackOverConfirmAndGuard": true,
+    "earlySkipWhenNotFasterThanNoiseFloor": true,
+    "cheapConfirmExtraPairs": 2,
+    "noPeekingAtEvalPairs": true
+  },
+  "calibrationReuse": {
+    "measurementEngineRelPath": "src/lib/optimization-intelligence-plane/m711-engine.ts",
+    "expectedMeasurementEngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationReceiptRelPath": "src/lib/optimization-intelligence-plane/receipts/m711-v21-aa-calibration.json",
+    "expectedCalibrationReceiptSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "policy": "REUSE_ONLY_IF_MEASUREMENT_ENGINE_BYTE_IDENTICAL",
+    "verified": {
+      "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+      "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+      "passed": true,
+      "falseWins": 2,
+      "totalChecks": 48,
+      "falseWinRatePct": 4.17,
+      "clopperPearsonUpper95Pct": 12.54,
+      "shiyanFalseWins": 0,
+      "shiyanChecks": 24
+    },
+    "symmetricProbeAffectsCalibratedMeasurement": false
+  },
+  "verifiedExperience": {
+    "sealedReceiptCount": 9,
+    "m712ArchiveSha256": "3efae3a8a7abebf66ca6a520efca4630554c348870d59ba8c90f53dc6ab8eb97",
+    "m712DiscardedMerges": [
+      "small_gemm:sy_m712_merge_mr42_lean_n",
+      "medium_gemm:sy_m712_merge_mr42_lean_n",
+      "small_fused:sy_m712_merge_fused_mr4_lean_f",
+      "medium_fused:sy_m712_merge_fused_mr4_lean_f"
+    ],
+    "m713HeldoutSha256": "2c69b93211612beb33a053867ea9885b03f8680e6b86437649a9a6b2107e3400",
+    "m714ExperienceSha256": "246a77b17e1c10250145732efc3ac22aeac97f053dc9e71545a348d1290ae8a4",
+    "amortizedExperienceCoreMs": 40.327,
+    "extraBilledArchiveCostMs": 0
+  },
+  "freezeGate": {
+    "minV21N100WinsPerPair": 3,
+    "workloadsPerPair": 8,
+    "totalDevWorkloads": 16,
+    "maxWorstPerJobRegressionPct": 5,
+    "mustBeatM713PairedEcon": true,
+    "mustBeatM706PairedEcon": true,
+    "requireIdenticalSharedBaseline": true,
+    "requireZeroInconclusive": true,
+    "requireAllAnswerPasses": true,
+    "requireCalibrationPassed": true
+  },
+  "passingDevReceipt": {
+    "relPath": "src/lib/optimization-intelligence-plane/receipts/m714-dev-comparison.json",
+    "receiptSha256": "dbdcbfd87eaed305a529f7039dce5a1e85bbea42babdfdc41672f4c74da80dda"
+  },
+  "devSeedPairs": [
+    [
+      71400997,
+      71400998
+    ],
+    [
+      71400993,
+      71400994
+    ]
+  ],
+  "budgets": {
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000,
+    "searchRepeats": 5,
+    "cheapConfirmExtraPairs": 2,
+    "maxPairReruns": 2
+  },
+  "excludedSeeds": [
+    468265460,
+    525662756,
+    661660087,
+    71390531,
+    71400997,
+    71400998,
+    71400993,
+    71400994,
+    71400995,
+    71400996,
+    71400991,
+    71400992
+  ],
+  "receiptSha256": "2494fbd3050bf698d5944b77878a3f0de9c23a3b65afc5c5e538d263189f2922"
+}

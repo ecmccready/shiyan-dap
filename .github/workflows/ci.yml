@@ -436,5 +436,29 @@ jobs:
       - name: M706 matrix-win compile<=281ms, paired-search confirm & lean binary protocol & receipt check
         run: npx tsx scripts/check-m706-benchmark.ts
 
+      - name: Verify M714 payback-aware confirm benchmark receipt
+        run: npx tsx scripts/check-m714-benchmark.ts
+
+      - name: Verify M715 gemm specialist benchmark receipt
+        run: npx tsx scripts/check-m715-benchmark.ts
+
+      - name: Verify M716 lean-compile gemm benchmark receipt
+        run: npx tsx scripts/check-m716-benchmark.ts
+
+      - name: Verify M717 billed prebuilt specialist benchmark receipt
+        run: npx tsx scripts/check-m717-benchmark.ts
+
+      - name: Verify M718 replication and matrix benchmark receipt
+        run: npx tsx scripts/check-m718-benchmark.ts
+
+      - name: Verify M719 confirmatory replication of frozen M718 receipts
+        run: npx tsx scripts/check-m719-benchmark.ts
+
+      - name: Verify M720 full-build-cost frontier benchmark receipts
+        run: npx tsx scripts/check-m720-benchmark.ts
+
+      - name: Verify M721 robust probe full-build frontier benchmark receipts
+        run: npx tsx scripts/check-m721-benchmark.ts
+
       - name: Production build
         run: npm run build
