@@ -1,0 +1,1897 @@
+{
+  "milestone": "M720",
+  "kind": "M720_DEV_FREEZE_GATE_COMPARISON",
+  "attempt": 1,
+  "executedAtUtc": "2027-01-02T08:33:06.632Z",
+  "honestyLabels": {
+    "cpuHost": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5": "0/5",
+    "physicalBoard": "needs real board"
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED_100",
+    "amortizationWorkloadsPerClass": 100,
+    "measureLoadVerifyLive": true,
+    "reportAmortizedAlongside": true,
+    "justification": "Primary verdict charges each workload its FULL unamortized specialist artifact build cost (plus live load/SHA-256 verify and live probe/confirm cost). Amortized billing (buildMs / 100 workloads per class) is reported in parallel for continuity with M717-M719."
+  },
+  "devSeedPairs": [
+    [
+      72000997,
+      72000998
+    ],
+    [
+      72000993,
+      72000994
+    ]
+  ],
+  "strategies": [
+    "M706_AS_INTENDED",
+    "M718",
+    "M720"
+  ],
+  "calibrationReuse": {
+    "engineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "calibrationSha256": "3ca6ed94f023bfe1fecd72a0e22807d8896bea6dd67efccab55e6c9823628812",
+    "passed": true,
+    "falseWins": 2,
+    "totalChecks": 48,
+    "falseWinRatePct": 4.17,
+    "clopperPearsonUpper95Pct": 12.54,
+    "shiyanFalseWins": 0,
+    "shiyanChecks": 24
+  },
+  "experienceReceiptSha256": "1c4cc9c73b623eab97711134bd7d0aa481758a2cc4f148661f76f78cbe9518b5",
+  "pairSummaries": [
+    {
+      "pairIndex": 0,
+      "seeds": [
+        72000997,
+        72000998
+      ],
+      "byStrategy": {
+        "M706_AS_INTENDED": {
+          "fullWins": 0,
+          "amortWins": 0,
+          "gemmFullWins": 0,
+          "fusedFullWins": 0,
+          "fullEcon": -425.7,
+          "amortEcon": -425.7,
+          "worstPct": 9.44
+        },
+        "M718": {
+          "fullWins": 4,
+          "amortWins": 5,
+          "gemmFullWins": 2,
+          "fusedFullWins": 2,
+          "fullEcon": 344.9,
+          "amortEcon": 1339.2,
+          "worstPct": 0
+        },
+        "M720": {
+          "fullWins": 6,
+          "amortWins": 7,
+          "gemmFullWins": 3,
+          "fusedFullWins": 3,
+          "fullEcon": 956.8,
+          "amortEcon": 1766.6,
+          "worstPct": 0
+        }
+      }
+    },
+    {
+      "pairIndex": 1,
+      "seeds": [
+        72000993,
+        72000994
+      ],
+      "byStrategy": {
+        "M706_AS_INTENDED": {
+          "fullWins": 0,
+          "amortWins": 0,
+          "gemmFullWins": 0,
+          "fusedFullWins": 0,
+          "fullEcon": -726.8,
+          "amortEcon": -726.8,
+          "worstPct": 14.56
+        },
+        "M718": {
+          "fullWins": 5,
+          "amortWins": 6,
+          "gemmFullWins": 2,
+          "fusedFullWins": 3,
+          "fullEcon": 455.9,
+          "amortEcon": 1450.3,
+          "worstPct": 0
+        },
+        "M720": {
+          "fullWins": 6,
+          "amortWins": 6,
+          "gemmFullWins": 2,
+          "fusedFullWins": 4,
+          "fullEcon": 889.6,
+          "amortEcon": 1699.5,
+          "worstPct": 0
+        }
+      }
+    }
+  ],
+  "gateChecks": {
+    "pair1Min3FullBuildWins": true,
+    "pair2Min3FullBuildWins": true,
+    "worstRegressionLe5Pct": true,
+    "beatsM718FullBuildPairedEcon": true,
+    "zeroInconclusive": true,
+    "allAnswerPasses": true,
+    "identicalSharedBaseline": true,
+    "baselineMismatchCount": 0,
+    "calibrationPassed": true
+  },
+  "computedFromRows": {
+    "pair1M720FullBuildWins": 6,
+    "pair2M720FullBuildWins": 6,
+    "pair1M720AmortizedWins": 7,
+    "pair2M720AmortizedWins": 6,
+    "worstPerJobDeltaPct": 0,
+    "fullBuildPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -1152.5,
+      "M718": 800.8,
+      "M720": 1846.4
+    },
+    "amortizedPairedEcon100ByStrategy": {
+      "M706_AS_INTENDED": -1152.5,
+      "M718": 2789.5,
+      "M720": 3466.1
+    }
+  },
+  "freezeGatePassed": true,
+  "workloads": [
+    {
+      "pairIndex": 0,
+      "seed": 72000997,
+      "workloadId": "dev-gemm-72000997-a",
+      "regime": "small_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 5.3,
+      "sharedBestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 14.05,
+      "sharedFree100Ms": 1419.2,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "DEFAULTS",
+          "fullBuildOneTimeMs": 82.3,
+          "amortizedOneTimeMs": 82.3,
+          "freshShiyanMs": 14.39,
+          "sharedFreeMs": 14.05,
+          "perJobDeltaPct": 2.42,
+          "free100Ms": 1419.2,
+          "fullBuildV21Z100Ms": -70.6,
+          "fullBuildV21Ci100": [
+            -114.7,
+            -50
+          ],
+          "fullBuildV21Guard100Ms": 80.2,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -91.8,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -70.6,
+          "amortizedV21Ci100": [
+            -114.7,
+            -50
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "deployedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 82.2,
+          "billedAmortizedBuildMs": 0.822,
+          "billedLoadVerifyMs": 0.674,
+          "fullBuildOneTimeMs": 103.7,
+          "amortizedOneTimeMs": 22.3,
+          "freshShiyanMs": 8.31,
+          "sharedFreeMs": 14.05,
+          "perJobDeltaPct": -40.85,
+          "free100Ms": 1419.2,
+          "fullBuildV21Z100Ms": 139.6,
+          "fullBuildV21Ci100": [
+            104.2,
+            198.1
+          ],
+          "fullBuildV21Guard100Ms": 79.1,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2202.8,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 221,
+          "amortizedV21Ci100": [
+            185.6,
+            279.5
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_fullm_lean",
+          "deployedCandidateId": "sy_m720_gemm_fullm_lean",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 73.8,
+          "billedAmortizedBuildMs": 0.738,
+          "billedLoadVerifyMs": 0.626,
+          "fullBuildOneTimeMs": 95.3,
+          "amortizedOneTimeMs": 22.2,
+          "freshShiyanMs": 10.27,
+          "sharedFreeMs": 14.05,
+          "perJobDeltaPct": -26.89,
+          "free100Ms": 1419.2,
+          "fullBuildV21Z100Ms": 133.6,
+          "fullBuildV21Ci100": [
+            101.2,
+            336.7
+          ],
+          "fullBuildV21Guard100Ms": 80.8,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2067.2,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 206.7,
+          "amortizedV21Ci100": [
+            174.3,
+            409.8
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000997,
+      "workloadId": "dev-gemm-72000997-b",
+      "regime": "medium_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 4.02,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 14.74,
+      "sharedFree100Ms": 1506.3,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullBuildOneTimeMs": 84.7,
+          "amortizedOneTimeMs": 84.7,
+          "freshShiyanMs": 15.01,
+          "sharedFreeMs": 14.74,
+          "perJobDeltaPct": 1.83,
+          "free100Ms": 1506.3,
+          "fullBuildV21Z100Ms": 37.1,
+          "fullBuildV21Ci100": [
+            -8,
+            235.2
+          ],
+          "fullBuildV21Guard100Ms": 66.9,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 838.2,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": 37.1,
+          "amortizedV21Ci100": [
+            -8,
+            235.2
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "deployedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 153.2,
+          "billedAmortizedBuildMs": 1.532,
+          "billedLoadVerifyMs": 0.798,
+          "fullBuildOneTimeMs": 177.9,
+          "amortizedOneTimeMs": 26.2,
+          "freshShiyanMs": 9.65,
+          "sharedFreeMs": 14.74,
+          "perJobDeltaPct": -34.55,
+          "free100Ms": 1506.3,
+          "fullBuildV21Z100Ms": 123.2,
+          "fullBuildV21Ci100": [
+            70.3,
+            170.5
+          ],
+          "fullBuildV21Guard100Ms": 73.7,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2538.2,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 274.8,
+          "amortizedV21Ci100": [
+            222,
+            322.1
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "deployedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 129.9,
+          "billedAmortizedBuildMs": 1.299,
+          "billedLoadVerifyMs": 0.604,
+          "fullBuildOneTimeMs": 154.6,
+          "amortizedOneTimeMs": 26,
+          "freshShiyanMs": 9.91,
+          "sharedFreeMs": 14.74,
+          "perJobDeltaPct": -32.72,
+          "free100Ms": 1506.3,
+          "fullBuildV21Z100Ms": 159.9,
+          "fullBuildV21Ci100": [
+            110.9,
+            218.9
+          ],
+          "fullBuildV21Guard100Ms": 71.7,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2695.9,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 288.5,
+          "amortizedV21Ci100": [
+            239.6,
+            347.5
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000997,
+      "workloadId": "dev-fused-72000997-a",
+      "regime": "small_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 3.03,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 13.73,
+      "sharedFree100Ms": 1386.7,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 81.4,
+          "amortizedOneTimeMs": 81.4,
+          "freshShiyanMs": 13.73,
+          "sharedFreeMs": 13.73,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1386.7,
+          "fullBuildV21Z100Ms": -68,
+          "fullBuildV21Ci100": [
+            -173.7,
+            -8.9
+          ],
+          "fullBuildV21Guard100Ms": 46.3,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -70.7,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -68,
+          "amortizedV21Ci100": [
+            -173.7,
+            -8.9
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.725,
+          "fullBuildOneTimeMs": 155.7,
+          "amortizedOneTimeMs": 23.7,
+          "freshShiyanMs": 7.98,
+          "sharedFreeMs": 13.73,
+          "perJobDeltaPct": -41.85,
+          "free100Ms": 1386.7,
+          "fullBuildV21Z100Ms": 165.1,
+          "fullBuildV21Ci100": [
+            124.6,
+            201.2
+          ],
+          "fullBuildV21Guard100Ms": 44.5,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2928.7,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 297.1,
+          "amortizedV21Ci100": [
+            256.6,
+            333.3
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.664,
+          "fullBuildOneTimeMs": 124.2,
+          "amortizedOneTimeMs": 22.6,
+          "freshShiyanMs": 9.82,
+          "sharedFreeMs": 13.73,
+          "perJobDeltaPct": -28.45,
+          "free100Ms": 1386.7,
+          "fullBuildV21Z100Ms": 144,
+          "fullBuildV21Ci100": [
+            105.3,
+            171.2
+          ],
+          "fullBuildV21Guard100Ms": 45.1,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2434.4,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 245.6,
+          "amortizedV21Ci100": [
+            206.9,
+            272.8
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000997,
+      "workloadId": "dev-fused-72000997-b",
+      "regime": "medium_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 8.5,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 17.82,
+      "sharedFree100Ms": 1799.9,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 372.1,
+          "amortizedOneTimeMs": 372.1,
+          "freshShiyanMs": 19.5,
+          "sharedFreeMs": 17.82,
+          "perJobDeltaPct": 9.44,
+          "free100Ms": 1799.9,
+          "fullBuildV21Z100Ms": -366.5,
+          "fullBuildV21Ci100": [
+            -416.2,
+            -314
+          ],
+          "fullBuildV21Guard100Ms": 171,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -476.8,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -366.5,
+          "amortizedV21Ci100": [
+            -416.2,
+            -314
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.624,
+          "fullBuildOneTimeMs": 161.5,
+          "amortizedOneTimeMs": 29.4,
+          "freshShiyanMs": 17.82,
+          "sharedFreeMs": 17.82,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1799.9,
+          "fullBuildV21Z100Ms": -115.7,
+          "fullBuildV21Ci100": [
+            -140.8,
+            -89.1
+          ],
+          "fullBuildV21Guard100Ms": 166.3,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 136,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": 16.4,
+          "amortizedV21Ci100": [
+            -8.8,
+            43
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.635,
+          "fullBuildOneTimeMs": 131.9,
+          "amortizedOneTimeMs": 30.3,
+          "freshShiyanMs": 14.48,
+          "sharedFreeMs": 17.82,
+          "perJobDeltaPct": -18.76,
+          "free100Ms": 1799.9,
+          "fullBuildV21Z100Ms": 133,
+          "fullBuildV21Ci100": [
+            103.3,
+            153.4
+          ],
+          "fullBuildV21Guard100Ms": 154.1,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2357.1,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 234.6,
+          "amortizedV21Ci100": [
+            204.9,
+            255
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000998,
+      "workloadId": "dev-gemm-72000998-a",
+      "regime": "small_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 3.88,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 12.37,
+      "sharedFree100Ms": 1264,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullBuildOneTimeMs": 321.7,
+          "amortizedOneTimeMs": 321.7,
+          "freshShiyanMs": 10.74,
+          "sharedFreeMs": 12.37,
+          "perJobDeltaPct": -13.17,
+          "free100Ms": 1264,
+          "fullBuildV21Z100Ms": -103.7,
+          "fullBuildV21Ci100": [
+            -148.8,
+            -72.8
+          ],
+          "fullBuildV21Guard100Ms": 50.5,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1611.5,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": -103.7,
+          "amortizedV21Ci100": [
+            -148.8,
+            -72.8
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "deployedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 82.2,
+          "billedAmortizedBuildMs": 0.822,
+          "billedLoadVerifyMs": 0.815,
+          "fullBuildOneTimeMs": 103.5,
+          "amortizedOneTimeMs": 22.2,
+          "freshShiyanMs": 8.39,
+          "sharedFreeMs": 12.37,
+          "perJobDeltaPct": -32.19,
+          "free100Ms": 1264,
+          "fullBuildV21Z100Ms": 175.9,
+          "fullBuildV21Ci100": [
+            148.9,
+            200.5
+          ],
+          "fullBuildV21Guard100Ms": 52.7,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2444.3,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 257.3,
+          "amortizedV21Ci100": [
+            230.3,
+            281.8
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_fullm_lean",
+          "deployedCandidateId": "sy_m720_gemm_fullm_lean",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 73.8,
+          "billedAmortizedBuildMs": 0.738,
+          "billedLoadVerifyMs": 0.604,
+          "fullBuildOneTimeMs": 94.4,
+          "amortizedOneTimeMs": 21.4,
+          "freshShiyanMs": 8.34,
+          "sharedFreeMs": 12.37,
+          "perJobDeltaPct": -32.52,
+          "free100Ms": 1264,
+          "fullBuildV21Z100Ms": 153.9,
+          "fullBuildV21Ci100": [
+            119.5,
+            193.9
+          ],
+          "fullBuildV21Guard100Ms": 51,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2142.5,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 227,
+          "amortizedV21Ci100": [
+            192.6,
+            267
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000998,
+      "workloadId": "dev-gemm-72000998-b",
+      "regime": "medium_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 4.28,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.18,
+      "sharedFree100Ms": 1634.3,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 186,
+          "amortizedOneTimeMs": 186,
+          "freshShiyanMs": 13.42,
+          "sharedFreeMs": 16.18,
+          "perJobDeltaPct": -17.05,
+          "free100Ms": 1634.3,
+          "fullBuildV21Z100Ms": 2.7,
+          "fullBuildV21Ci100": [
+            -70.6,
+            37.6
+          ],
+          "fullBuildV21Guard100Ms": 71,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1555.5,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 2.7,
+          "amortizedV21Ci100": [
+            -70.6,
+            37.6
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 153.2,
+          "billedAmortizedBuildMs": 1.532,
+          "billedLoadVerifyMs": 0.584,
+          "fullBuildOneTimeMs": 180.2,
+          "amortizedOneTimeMs": 28.6,
+          "freshShiyanMs": 16.18,
+          "sharedFreeMs": 16.18,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1634.3,
+          "fullBuildV21Z100Ms": -221.7,
+          "fullBuildV21Ci100": [
+            -299.6,
+            -181.2
+          ],
+          "fullBuildV21Guard100Ms": 72.8,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -741.3,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -70.1,
+          "amortizedV21Ci100": [
+            -148,
+            -29.6
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 129.9,
+          "billedAmortizedBuildMs": 1.299,
+          "billedLoadVerifyMs": 0.593,
+          "fullBuildOneTimeMs": 158.1,
+          "amortizedOneTimeMs": 29.5,
+          "freshShiyanMs": 16.18,
+          "sharedFreeMs": 16.18,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1634.3,
+          "fullBuildV21Z100Ms": -254.7,
+          "fullBuildV21Ci100": [
+            -282.7,
+            -221.5
+          ],
+          "fullBuildV21Guard100Ms": 71.5,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -1269.5,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -126.1,
+          "amortizedV21Ci100": [
+            -154.1,
+            -92.9
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000998,
+      "workloadId": "dev-fused-72000998-a",
+      "regime": "small_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 3.67,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.65,
+      "sharedFree100Ms": 1681.2,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "sy_m706_lean_mr4_f",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 195.2,
+          "amortizedOneTimeMs": 195.2,
+          "freshShiyanMs": 14.4,
+          "sharedFreeMs": 16.65,
+          "perJobDeltaPct": -13.47,
+          "free100Ms": 1681.2,
+          "fullBuildV21Z100Ms": 107.9,
+          "fullBuildV21Ci100": [
+            40.5,
+            145.1
+          ],
+          "fullBuildV21Guard100Ms": 70.6,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2685.8,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 107.9,
+          "amortizedV21Ci100": [
+            40.5,
+            145.1
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.616,
+          "fullBuildOneTimeMs": 159.7,
+          "amortizedOneTimeMs": 27.7,
+          "freshShiyanMs": 16.65,
+          "sharedFreeMs": 16.65,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1681.2,
+          "fullBuildV21Z100Ms": -133.9,
+          "fullBuildV21Ci100": [
+            -204.9,
+            -39.3
+          ],
+          "fullBuildV21Guard100Ms": 67,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -51.3,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -1.8,
+          "amortizedV21Ci100": [
+            -72.8,
+            92.8
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.715,
+          "fullBuildOneTimeMs": 129.4,
+          "amortizedOneTimeMs": 27.8,
+          "freshShiyanMs": 12.48,
+          "sharedFreeMs": 16.65,
+          "perJobDeltaPct": -25.03,
+          "free100Ms": 1681.2,
+          "fullBuildV21Z100Ms": 219.9,
+          "fullBuildV21Ci100": [
+            174.9,
+            287.6
+          ],
+          "fullBuildV21Guard100Ms": 67.4,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3213.7,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 321.5,
+          "amortizedV21Ci100": [
+            276.5,
+            389.2
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 0,
+      "seed": 72000998,
+      "workloadId": "dev-fused-72000998-b",
+      "regime": "medium_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 3.02,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 17.19,
+      "sharedFree100Ms": 1736.6,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "sy_m706_lean_mr4_f",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 205,
+          "amortizedOneTimeMs": 205,
+          "freshShiyanMs": 15.18,
+          "sharedFreeMs": 17.19,
+          "perJobDeltaPct": -11.74,
+          "free100Ms": 1736.6,
+          "fullBuildV21Z100Ms": 35.4,
+          "fullBuildV21Ci100": [
+            -5,
+            156.4
+          ],
+          "fullBuildV21Guard100Ms": 61.4,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2044.2,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 35.4,
+          "amortizedV21Ci100": [
+            -5,
+            156.4
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.59,
+          "fullBuildOneTimeMs": 161.1,
+          "amortizedOneTimeMs": 29,
+          "freshShiyanMs": 13.17,
+          "sharedFreeMs": 17.19,
+          "perJobDeltaPct": -23.4,
+          "free100Ms": 1736.6,
+          "fullBuildV21Z100Ms": 212.4,
+          "fullBuildV21Ci100": [
+            172,
+            256.3
+          ],
+          "fullBuildV21Guard100Ms": 62,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3419.7,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 344.5,
+          "amortizedV21Ci100": [
+            304.1,
+            388.4
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.631,
+          "fullBuildOneTimeMs": 132.2,
+          "amortizedOneTimeMs": 30.6,
+          "freshShiyanMs": 13.72,
+          "sharedFreeMs": 17.19,
+          "perJobDeltaPct": -20.22,
+          "free100Ms": 1736.6,
+          "fullBuildV21Z100Ms": 267.2,
+          "fullBuildV21Ci100": [
+            221.9,
+            312.4
+          ],
+          "fullBuildV21Guard100Ms": 62.8,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3706.9,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 368.8,
+          "amortizedV21Ci100": [
+            323.5,
+            414
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000993,
+      "workloadId": "dev-gemm-72000993-a",
+      "regime": "small_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 3.49,
+      "sharedBestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 12.86,
+      "sharedFree100Ms": 1299,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "DEFAULTS",
+          "fullBuildOneTimeMs": 81.2,
+          "amortizedOneTimeMs": 81.2,
+          "freshShiyanMs": 14.73,
+          "sharedFreeMs": 12.86,
+          "perJobDeltaPct": 14.56,
+          "free100Ms": 1299,
+          "fullBuildV21Z100Ms": -163,
+          "fullBuildV21Ci100": [
+            -208,
+            -132.6
+          ],
+          "fullBuildV21Guard100Ms": 53.1,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -1015.1,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -163,
+          "amortizedV21Ci100": [
+            -208,
+            -132.6
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "deployedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 82.2,
+          "billedAmortizedBuildMs": 0.822,
+          "billedLoadVerifyMs": 0.728,
+          "fullBuildOneTimeMs": 104.8,
+          "amortizedOneTimeMs": 23.4,
+          "freshShiyanMs": 9.38,
+          "sharedFreeMs": 12.86,
+          "perJobDeltaPct": -27.04,
+          "free100Ms": 1299,
+          "fullBuildV21Z100Ms": 94.8,
+          "fullBuildV21Ci100": [
+            70.2,
+            121.3
+          ],
+          "fullBuildV21Guard100Ms": 51.2,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1775.5,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 176.2,
+          "amortizedV21Ci100": [
+            151.6,
+            202.6
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_fullm_lean",
+          "deployedCandidateId": "sy_m720_gemm_fullm_lean",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 73.8,
+          "billedAmortizedBuildMs": 0.738,
+          "billedLoadVerifyMs": 0.619,
+          "fullBuildOneTimeMs": 94.8,
+          "amortizedOneTimeMs": 21.7,
+          "freshShiyanMs": 8.87,
+          "sharedFreeMs": 12.86,
+          "perJobDeltaPct": -31.06,
+          "free100Ms": 1299,
+          "fullBuildV21Z100Ms": 100,
+          "fullBuildV21Ci100": [
+            66.8,
+            147.7
+          ],
+          "fullBuildV21Guard100Ms": 52.5,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1737.9,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 173.1,
+          "amortizedV21Ci100": [
+            139.9,
+            220.8
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000993,
+      "workloadId": "dev-gemm-72000993-b",
+      "regime": "medium_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 16.21,
+      "sharedFree100Ms": 1637.3,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 212.4,
+          "amortizedOneTimeMs": 212.4,
+          "freshShiyanMs": 14.31,
+          "sharedFreeMs": 16.21,
+          "perJobDeltaPct": -11.72,
+          "free100Ms": 1637.3,
+          "fullBuildV21Z100Ms": -49.3,
+          "fullBuildV21Ci100": [
+            -91.7,
+            -15
+          ],
+          "fullBuildV21Guard100Ms": 49.7,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1272,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": -49.3,
+          "amortizedV21Ci100": [
+            -91.7,
+            -15
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 153.2,
+          "billedAmortizedBuildMs": 1.532,
+          "billedLoadVerifyMs": 0.588,
+          "fullBuildOneTimeMs": 177,
+          "amortizedOneTimeMs": 25.4,
+          "freshShiyanMs": 16.21,
+          "sharedFreeMs": 16.21,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1637.3,
+          "fullBuildV21Z100Ms": -173.9,
+          "fullBuildV21Ci100": [
+            -205.6,
+            -95.5
+          ],
+          "fullBuildV21Guard100Ms": 49.3,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -291.9,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -22.3,
+          "amortizedV21Ci100": [
+            -54,
+            56.1
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 129.9,
+          "billedAmortizedBuildMs": 1.299,
+          "billedLoadVerifyMs": 0.602,
+          "fullBuildOneTimeMs": 153.3,
+          "amortizedOneTimeMs": 24.7,
+          "freshShiyanMs": 16.21,
+          "sharedFreeMs": 16.21,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1637.3,
+          "fullBuildV21Z100Ms": -124.5,
+          "fullBuildV21Ci100": [
+            -196.5,
+            -83.4
+          ],
+          "fullBuildV21Guard100Ms": 46.9,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -11.4,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": 4.1,
+          "amortizedV21Ci100": [
+            -67.9,
+            45.2
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000993,
+      "workloadId": "dev-fused-72000993-a",
+      "regime": "small_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 4.63,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 13.33,
+      "sharedFree100Ms": 1346.2,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_f",
+          "deployedCandidateId": "sy_m706_lean_mr4_f",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 179.4,
+          "amortizedOneTimeMs": 179.4,
+          "freshShiyanMs": 10.01,
+          "sharedFreeMs": 13.33,
+          "perJobDeltaPct": -24.91,
+          "free100Ms": 1346.2,
+          "fullBuildV21Z100Ms": 57.7,
+          "fullBuildV21Ci100": [
+            7.4,
+            82.8
+          ],
+          "fullBuildV21Guard100Ms": 65.4,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2070.9,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 57.7,
+          "amortizedV21Ci100": [
+            7.4,
+            82.8
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.768,
+          "fullBuildOneTimeMs": 155.6,
+          "amortizedOneTimeMs": 23.5,
+          "freshShiyanMs": 13.33,
+          "sharedFreeMs": 13.33,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1346.2,
+          "fullBuildV21Z100Ms": -138.9,
+          "fullBuildV21Ci100": [
+            -165.9,
+            -113.8
+          ],
+          "fullBuildV21Guard100Ms": 69.5,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -109,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -6.8,
+          "amortizedV21Ci100": [
+            -33.8,
+            18.3
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.584,
+          "fullBuildOneTimeMs": 124.5,
+          "amortizedOneTimeMs": 22.9,
+          "freshShiyanMs": 9.49,
+          "sharedFreeMs": 13.33,
+          "perJobDeltaPct": -28.79,
+          "free100Ms": 1346.2,
+          "fullBuildV21Z100Ms": 234.5,
+          "fullBuildV21Ci100": [
+            213.2,
+            252.4
+          ],
+          "fullBuildV21Guard100Ms": 65.9,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3345.3,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 336.1,
+          "amortizedV21Ci100": [
+            314.8,
+            354
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000993,
+      "workloadId": "dev-fused-72000993-b",
+      "regime": "medium_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 3,
+      "sharedBestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "sharedFreeMs": 14.45,
+      "sharedFree100Ms": 1478.1,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullBuildOneTimeMs": 443.7,
+          "amortizedOneTimeMs": 443.7,
+          "freshShiyanMs": 16.44,
+          "sharedFreeMs": 14.45,
+          "perJobDeltaPct": 13.79,
+          "free100Ms": 1478.1,
+          "fullBuildV21Z100Ms": -391.9,
+          "fullBuildV21Ci100": [
+            -468,
+            -352.5
+          ],
+          "fullBuildV21Guard100Ms": 45.7,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -226.3,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -391.9,
+          "amortizedV21Ci100": [
+            -468,
+            -352.5
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.584,
+          "fullBuildOneTimeMs": 155.7,
+          "amortizedOneTimeMs": 23.7,
+          "freshShiyanMs": 8.73,
+          "sharedFreeMs": 14.45,
+          "perJobDeltaPct": -39.61,
+          "free100Ms": 1478.1,
+          "fullBuildV21Z100Ms": 152.9,
+          "fullBuildV21Ci100": [
+            112.7,
+            184.5
+          ],
+          "fullBuildV21Guard100Ms": 48.6,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2630.6,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 285,
+          "amortizedV21Ci100": [
+            244.8,
+            316.6
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.589,
+          "fullBuildOneTimeMs": 124.7,
+          "amortizedOneTimeMs": 23.1,
+          "freshShiyanMs": 8.58,
+          "sharedFreeMs": 14.45,
+          "perJobDeltaPct": -40.63,
+          "free100Ms": 1478.1,
+          "fullBuildV21Z100Ms": 180.8,
+          "fullBuildV21Ci100": [
+            160.3,
+            201.3
+          ],
+          "fullBuildV21Guard100Ms": 47.9,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 2630.6,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 282.5,
+          "amortizedV21Ci100": [
+            261.9,
+            302.9
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000994,
+      "workloadId": "dev-gemm-72000994-a",
+      "regime": "small_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 3.61,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 13.89,
+      "sharedFree100Ms": 1402.4,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 81.7,
+          "amortizedOneTimeMs": 81.7,
+          "freshShiyanMs": 13.89,
+          "sharedFreeMs": 13.89,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1402.4,
+          "fullBuildV21Z100Ms": -79.6,
+          "fullBuildV21Ci100": [
+            -126.5,
+            -53.5
+          ],
+          "fullBuildV21Guard100Ms": 51.7,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -185.8,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -79.6,
+          "amortizedV21Ci100": [
+            -126.5,
+            -53.5
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "deployedCandidateId": "sy_m715_gemm_fullm_zmm",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 82.2,
+          "billedAmortizedBuildMs": 0.822,
+          "billedLoadVerifyMs": 0.608,
+          "fullBuildOneTimeMs": 105.6,
+          "amortizedOneTimeMs": 24.2,
+          "freshShiyanMs": 8.96,
+          "sharedFreeMs": 13.89,
+          "perJobDeltaPct": -35.5,
+          "free100Ms": 1402.4,
+          "fullBuildV21Z100Ms": 113,
+          "fullBuildV21Ci100": [
+            94.7,
+            137.5
+          ],
+          "fullBuildV21Guard100Ms": 51.5,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1955.3,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 194.4,
+          "amortizedV21Ci100": [
+            176,
+            218.9
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_fullm_lean",
+          "deployedCandidateId": "sy_m720_gemm_fullm_lean",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 73.8,
+          "billedAmortizedBuildMs": 0.738,
+          "billedLoadVerifyMs": 0.557,
+          "fullBuildOneTimeMs": 95,
+          "amortizedOneTimeMs": 21.9,
+          "freshShiyanMs": 8.49,
+          "sharedFreeMs": 13.89,
+          "perJobDeltaPct": -38.83,
+          "free100Ms": 1402.4,
+          "fullBuildV21Z100Ms": 111.3,
+          "fullBuildV21Ci100": [
+            93.2,
+            137.3
+          ],
+          "fullBuildV21Guard100Ms": 51.3,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1843.6,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 184.4,
+          "amortizedV21Ci100": [
+            166.3,
+            210.4
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000994,
+      "workloadId": "dev-gemm-72000994-b",
+      "regime": "medium_gemm",
+      "isGemm": true,
+      "aaNoiseFloorPct": 4.54,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 13.41,
+      "sharedFree100Ms": 1354.4,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "sy_m706_lean_mr4_n",
+          "deployedCandidateId": "sy_m706_lean_mr4_n",
+          "gateDecision": "DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 172.3,
+          "amortizedOneTimeMs": 172.3,
+          "freshShiyanMs": 12.51,
+          "sharedFreeMs": 13.41,
+          "perJobDeltaPct": -6.69,
+          "free100Ms": 1354.4,
+          "fullBuildV21Z100Ms": -18.5,
+          "fullBuildV21Ci100": [
+            -76.3,
+            16.9
+          ],
+          "fullBuildV21Guard100Ms": 69.8,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1244.9,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -18.5,
+          "amortizedV21Ci100": [
+            -76.3,
+            16.9
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "deployedCandidateId": "sy_m715_gemm_mr8_nv23",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 153.2,
+          "billedAmortizedBuildMs": 1.532,
+          "billedLoadVerifyMs": 0.606,
+          "fullBuildOneTimeMs": 176.4,
+          "amortizedOneTimeMs": 24.8,
+          "freshShiyanMs": 10.11,
+          "sharedFreeMs": 13.41,
+          "perJobDeltaPct": -24.62,
+          "free100Ms": 1354.4,
+          "fullBuildV21Z100Ms": 35.1,
+          "fullBuildV21Ci100": [
+            10.9,
+            67.4
+          ],
+          "fullBuildV21Guard100Ms": 64.5,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 1818.6,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 186.8,
+          "amortizedV21Ci100": [
+            162.5,
+            219.1
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m720_gemm_mr6_nv23_lean",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "SKIP_TO_BEST_FREE",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 129.9,
+          "billedAmortizedBuildMs": 1.299,
+          "billedLoadVerifyMs": 0.59,
+          "fullBuildOneTimeMs": 154.5,
+          "amortizedOneTimeMs": 25.9,
+          "freshShiyanMs": 13.41,
+          "sharedFreeMs": 13.41,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1354.4,
+          "fullBuildV21Z100Ms": -115.5,
+          "fullBuildV21Ci100": [
+            -159.2,
+            -60.6
+          ],
+          "fullBuildV21Guard100Ms": 70.2,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 115.1,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": 13.1,
+          "amortizedV21Ci100": [
+            -30.6,
+            68
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000994,
+      "workloadId": "dev-fused-72000994-a",
+      "regime": "small_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 3.12,
+      "sharedBestFreeArm": "DEFAULTS",
+      "sharedFreeMs": 12.4,
+      "sharedFree100Ms": 1252,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "DEFAULTS",
+          "fullBuildOneTimeMs": 79.1,
+          "amortizedOneTimeMs": 79.1,
+          "freshShiyanMs": 12.62,
+          "sharedFreeMs": 12.4,
+          "perJobDeltaPct": 1.82,
+          "free100Ms": 1252,
+          "fullBuildV21Z100Ms": 9.5,
+          "fullBuildV21Ci100": [
+            -26.7,
+            82
+          ],
+          "fullBuildV21Guard100Ms": 44.6,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 695.5,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": 9.5,
+          "amortizedV21Ci100": [
+            -26.7,
+            82
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.604,
+          "fullBuildOneTimeMs": 153,
+          "amortizedOneTimeMs": 20.9,
+          "freshShiyanMs": 6.88,
+          "sharedFreeMs": 12.4,
+          "perJobDeltaPct": -44.49,
+          "free100Ms": 1252,
+          "fullBuildV21Z100Ms": 199.6,
+          "fullBuildV21Ci100": [
+            125.8,
+            222.1
+          ],
+          "fullBuildV21Guard100Ms": 43.7,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3261,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 331.6,
+          "amortizedV21Ci100": [
+            257.9,
+            354.1
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "DEFAULTS",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.716,
+          "fullBuildOneTimeMs": 121.4,
+          "amortizedOneTimeMs": 19.8,
+          "freshShiyanMs": 7.16,
+          "sharedFreeMs": 12.4,
+          "perJobDeltaPct": -42.25,
+          "free100Ms": 1252,
+          "fullBuildV21Z100Ms": 257.5,
+          "fullBuildV21Ci100": [
+            239.9,
+            292.7
+          ],
+          "fullBuildV21Guard100Ms": 42.6,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3555.7,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 359.1,
+          "amortizedV21Ci100": [
+            341.5,
+            394.3
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    },
+    {
+      "pairIndex": 1,
+      "seed": 72000994,
+      "workloadId": "dev-fused-72000994-b",
+      "regime": "medium_fused",
+      "isGemm": false,
+      "aaNoiseFloorPct": 4.94,
+      "sharedBestFreeArm": "EXPERT_SETUP",
+      "sharedFreeMs": 19.58,
+      "sharedFree100Ms": 1977.6,
+      "rows": [
+        {
+          "strategy": "M706_AS_INTENDED",
+          "searchedCandidateId": "expert_openblas",
+          "deployedCandidateId": "expert_openblas",
+          "gateDecision": "PAYBACK_SKIP",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullBuildOneTimeMs": 92.7,
+          "amortizedOneTimeMs": 92.7,
+          "freshShiyanMs": 19.58,
+          "sharedFreeMs": 19.58,
+          "perJobDeltaPct": 0,
+          "free100Ms": 1977.6,
+          "fullBuildV21Z100Ms": -91.7,
+          "fullBuildV21Ci100": [
+            -122.8,
+            -51.6
+          ],
+          "fullBuildV21Guard100Ms": 102.2,
+          "fullBuildV21Win100": false,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": -259.6,
+          "fullBuildV21Win1000": false,
+          "amortizedV21Z100Ms": -91.7,
+          "amortizedV21Ci100": [
+            -122.8,
+            -51.6
+          ],
+          "amortizedV21Win100": false,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M718",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 133.4,
+          "billedAmortizedBuildMs": 1.334,
+          "billedLoadVerifyMs": 0.579,
+          "fullBuildOneTimeMs": 163.8,
+          "amortizedOneTimeMs": 31.7,
+          "freshShiyanMs": 12.37,
+          "sharedFreeMs": 19.58,
+          "perJobDeltaPct": -36.81,
+          "free100Ms": 1977.6,
+          "fullBuildV21Z100Ms": 173.3,
+          "fullBuildV21Ci100": [
+            134.5,
+            221.5
+          ],
+          "fullBuildV21Guard100Ms": 96.4,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3031.3,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 305.4,
+          "amortizedV21Ci100": [
+            266.6,
+            353.6
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        },
+        {
+          "strategy": "M720",
+          "searchedCandidateId": "sy_m711_lean_fused_f",
+          "deployedCandidateId": "sy_m711_lean_fused_f",
+          "gateDecision": "DIRECT_DEPLOY",
+          "bestFreeArm": "EXPERT_SETUP",
+          "fullUnamortizedBuildMs": 102.6,
+          "billedAmortizedBuildMs": 1.026,
+          "billedLoadVerifyMs": 0.57,
+          "fullBuildOneTimeMs": 132.5,
+          "amortizedOneTimeMs": 30.9,
+          "freshShiyanMs": 11.92,
+          "sharedFreeMs": 19.58,
+          "perJobDeltaPct": -39.11,
+          "free100Ms": 1977.6,
+          "fullBuildV21Z100Ms": 245.5,
+          "fullBuildV21Ci100": [
+            220.2,
+            269.4
+          ],
+          "fullBuildV21Guard100Ms": 103.9,
+          "fullBuildV21Win100": true,
+          "fullBuildV21Inconclusive": false,
+          "fullBuildV21Z1000Ms": 3471,
+          "fullBuildV21Win1000": true,
+          "amortizedV21Z100Ms": 347.1,
+          "amortizedV21Ci100": [
+            321.8,
+            371
+          ],
+          "amortizedV21Win100": true,
+          "answerPassed": true
+        }
+      ]
+    }
+  ],
+  "receiptSha256": "e0c14a68da9e8785117c3831fe4a9e366661ac88a73ac0dd3416c735108ed0f2"
+}

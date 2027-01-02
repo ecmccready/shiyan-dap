@@ -1,0 +1,227 @@
+
+> shiyan-dapp@0.1.0 lint
+> eslint
+
+
+/workspace/shiyan-dap-m720/scripts/anchor-state-chain.ts
+  57:22  warning  '_lossLabel' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/build-m718-experience.ts
+   14:10  warning  'existsSync' is defined but never used              @typescript-eslint/no-unused-vars
+   14:33  warning  'readFileSync' is defined but never used            @typescript-eslint/no-unused-vars
+   18:10  warning  'HW_CACHE' is defined but never used                @typescript-eslint/no-unused-vars
+  190:9   warning  'm711ShiyanBin' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-audit.ts
+  41:11   warning  'path' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  41:17   warning  'note' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  41:112  warning  'link' is defined but never used           @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-capability-standard.ts
+  26:7  warning  'capabilityNames' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-compression-m3.ts
+  300:77  warning  '_c' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-customer-execution-v1-phase8.ts
+  361:36  warning  'r' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-m180-autonomous-optimization-proof.ts
+  129:11  warning  'parsed' is assigned a value but only used as a type  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-m531-first-vertical-integrity-audit.ts
+  28:45  warning  '_old' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-m533-vertical-separation-guard.ts
+  23:49  warning  '_old' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-m534-api-latency-and-cache-contract.ts
+  23:42  warning  '_old' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-m715-one-path.ts
+  8:8  warning  'path' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-marketplace.ts
+  699:31  warning  '_a' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  712:27  warning  '_m' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  725:28  warning  '_c' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-reconcile.ts
+  198:27  warning  '_ignored' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v011.ts
+  237:7  warning  'gzipJson' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v0110.ts
+  154:10  warning  'varintBytes' is defined but never used  @typescript-eslint/no-unused-vars
+  155:7   warning  'zz' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  598:27  warning  '_ok' is defined but never used          @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v0117-rtl.ts
+  441:9  warning  'LD' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v0123b-loop.ts
+  132:11  warning  'gold' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v015.ts
+   26:50  warning  'CodecId' is defined but never used            @typescript-eslint/no-unused-vars
+   26:64  warning  'CostAssumptions' is defined but never used    @typescript-eslint/no-unused-vars
+  216:7   warning  'eRelG9d' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  217:7   warning  'eRelB11d' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v016.ts
+   27:28  warning  'compactWinsRobust' is defined but never used  @typescript-eslint/no-unused-vars
+  155:7   warning  'dec' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  157:7   warning  'g6e' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  158:7   warning  'g9d' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  160:7   warning  'b5e' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  161:7   warning  'b11d' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  202:7   warning  'eRelB11' is assigned a value but never used   @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v017.ts
+  189:7  warning  'dec' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  191:7  warning  'g6e' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  192:7  warning  'g9d' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  194:7  warning  'b11d' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  235:7  warning  'eRelB11' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-scp-v018.ts
+   33:16  warning  'decodeQuantizedCounted' is defined but never used  @typescript-eslint/no-unused-vars
+  257:7   warning  'dec' is assigned a value but never used            @typescript-eslint/no-unused-vars
+  259:7   warning  'g6e' is assigned a value but never used            @typescript-eslint/no-unused-vars
+  260:7   warning  'g9d' is assigned a value but never used            @typescript-eslint/no-unused-vars
+  262:7   warning  'b11d' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  306:7   warning  'eRelB11' is assigned a value but never used        @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/check-virtual-chip.ts
+  6:10  warning  'createHash' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/compare-m717-dev.ts
+  35:34  warning  'verifyM716ReusedCalibration' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/hybrid-addrw12-verify.ts
+  107:5  warning  'prevHi' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/reevaluate-m717-dev-gate.ts
+  45:32  warning  '_b' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/run-m691-heldout-plane.ts
+  31:10  warning  'rememberVerifiedPrior' is defined but never used  @typescript-eslint/no-unused-vars
+  31:33  warning  'writeScrambledPriors' is defined but never used   @typescript-eslint/no-unused-vars
+  31:55  warning  'loadPriors' is defined but never used             @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v0111-rtl-vectors.ts
+  95:32  warning  '_ok' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v0112-rtl-vectors.ts
+  183:32  warning  '_ok' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v0122-traffic.ts
+  8:23  warning  'readFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v0127-baseline-held.ts
+  53:11  warning  'D' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v0129-train.ts
+  77:7  warning  'tag' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v018-integer-model.ts
+  447:10  warning  'estimateQ' is defined but never used          @typescript-eslint/no-unused-vars
+  464:10  warning  'countInInterval' is defined but never used    @typescript-eslint/no-unused-vars
+  873:9   warning  'stepBits' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v03-activity-measure.ts
+  133:5  warning  'prevHi' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/scp-v03-assemble.ts
+  98:21  warning  '_exact' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/seal-m670-fair-tuning-receipt.ts
+  10:24  warning  '_old' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/scripts/transfer-feature-selected.ts
+  20:3  warning  'SUPPLEMENT_PATH' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/components/MedicareDispositionStub.tsx
+   11:2376  warning  'filterEmphasis' is defined but never used                                                      @typescript-eslint/no-unused-vars
+  255:534   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  256:488   warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  292:3     warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+
+/workspace/shiyan-dap-m720/src/components/MedicareStatusChips.tsx
+  10:398   warning  'medicareToneFromSnapshotText' is defined but never used  @typescript-eslint/no-unused-vars
+  33:1925  warning  'DispositionStatus' is defined but never used             @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/core/compression/store.ts
+  174:24  warning  '_covered' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/autonomous-heterogeneous-compute/m675-measurement-integrity.ts
+  37:10  warning  'r6' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/bootstrap-preseed/m537-compounding-moat-dossier.ts
+  55:3  warning  'verifyM521CpuArchBenchmarkManifest' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/capability/adaptive-compute-v03.ts
+  16:10  warning  'GENERATOR' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/capability/engine/agent-runtime/demo-ar6.ts
+  296:10  warning  'median' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/capability/engine/agent-runtime/demo-ar61.ts
+   30:29  warning  'ALLOCATION_OF_DEPTH_AR61' is defined but never used  @typescript-eslint/no-unused-vars
+   97:7   warning  'median' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  450:65  warning  '_d' is defined but never used                        @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/capability/engine/evidence.ts
+  19:3  warning  'asStringOrNull' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/marketplace/origin-check.ts
+  69:3  warning  Unused eslint-disable directive (no problems were reported from 'no-control-regex')
+
+/workspace/shiyan-dap-m720/src/lib/material-z-frontiers/m611-l3-cost-conservation-and-recursion-bound.ts
+  27:73  warning  'roundTo' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/material-z-frontiers/m618-independent-external-validation-kit.ts
+  452:44  warning  '_d3' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  458:44  warning  '_d4' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  465:44  warning  '_d5' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  472:44  warning  '_d6' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  484:25  warning  '_b8' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  543:25  warning  '_bf' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  548:25  warning  '_bm' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/optimization-intelligence-plane/m712-levers.ts
+   7:15  warning  'LeverSpace' is defined but never used  @typescript-eslint/no-unused-vars
+  29:57  warning  '_host' is defined but never used       @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/optimization-intelligence-plane/m718-gate.ts
+  127:34  warning  '_ignore' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/optimization-intelligence-plane/m720-gate.ts
+  146:34  warning  '_ignore' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/successor-machine-proof/m549-recursive-m1-constructor.ts
+  46:8  warning  'FiveTermCost' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/successor-machine-proof/m553-independent-replay-verifier.ts
+  252:52  warning  '_old' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/trajectory/metrics.ts
+  153:15  warning  'key' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/lib/universal-failure-protocol/protocol.ts
+  48:8  warning  'QuarantineAction' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/shiyan-dap-m720/src/scp/not-implemented.ts
+  15:10  warning  '_input' is defined but never used          @typescript-eslint/no-unused-vars
+  15:27  warning  '_options' is defined but never used        @typescript-eslint/no-unused-vars
+  21:12  warning  '_frames' is defined but never used         @typescript-eslint/no-unused-vars
+  21:42  warning  '_options' is defined but never used        @typescript-eslint/no-unused-vars
+  27:10  warning  '_state' is defined but never used          @typescript-eslint/no-unused-vars
+  33:10  warning  '_original' is defined but never used       @typescript-eslint/no-unused-vars
+  33:42  warning  '_reconstructed' is defined but never used  @typescript-eslint/no-unused-vars
+  39:12  warning  '_state' is defined but never used          @typescript-eslint/no-unused-vars
+
+✖ 107 problems (0 errors, 107 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+

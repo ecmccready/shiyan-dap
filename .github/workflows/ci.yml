@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Lets the stacked-PR workflow below call this same validate job.
+  workflow_call:
 
 permissions:
   contents: read
@@ -23,6 +25,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Full history: the M702+ receipt checks verify that each milestone's freeze
+          # commit exists and matches its receipt. The default depth-1 checkout on a push
+          # to main has no ancestors (and the later unshallow steps only run when the
+          # merge-base with origin/main is missing, which never happens on main), so
+          # those checks failed with "bad object" on every main push since #717.
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -198,6 +207,235 @@ jobs:
       - name: Verify M230 workbench acceptance UI
         run: npx tsx scripts/check-m230-workbench-acceptance-ui.ts
 
+      - name: Verify M231 workbench cockpit UI
+        run: npx tsx scripts/check-m231-workbench-cockpit-ui.ts
+
+      - name: Verify M232 recursive self optimizer
+        run: npx tsx scripts/check-m232-recursive-self-optimizer.ts
+
+      - name: Verify M233 residual calibration
+        run: npx tsx scripts/check-m233-residual-calibration.ts
+
+      - name: Verify M234 tetrahedral topology warping
+        run: npx tsx scripts/check-m234-tetrahedral-topology-warping.ts
+
+      - name: Verify M235 pareto multiscale optimizer
+        run: npx tsx scripts/check-m235-pareto-multiscale-optimizer.ts
+
+      - name: Verify M236 recursive experiment selector
+        run: npx tsx scripts/check-m236-recursive-experiment-selector.ts
+
+      - name: Verify M237 independent workload validation
+        run: npx tsx scripts/check-m237-independent-workload-validation.ts
+
+      - name: Verify M238 residual virtual chip API
+        run: npx tsx scripts/check-m238-residual-virtual-chip-api.ts
+
+      - name: Verify M239 residual CPU live bridge
+        run: npx tsx scripts/check-m239-residual-cpu-live-bridge.ts
+
+      - name: Verify M240 residual workbench infusion
+        run: npx tsx scripts/check-m240-residual-workbench-infusion.ts
+
+      - name: Verify M241 residual virtual chip UI
+        run: npx tsx scripts/check-m241-residual-virtual-chip-ui.ts
+
+      - name: Verify M242 residual acceptance UI
+        run: npx tsx scripts/check-m242-residual-acceptance-ui.ts
+
+      - name: Verify M243 residual stack audit
+        run: npx tsx scripts/check-m243-residual-stack-audit.ts
+
+      - name: Verify M244 compute silicon commercial
+        run: npx tsx scripts/check-m244-compute-silicon-commercial.ts
+
+      - name: Verify M245 compute silicon commercial API
+        run: npx tsx scripts/check-m245-compute-silicon-commercial-api.ts
+
+      - name: Verify M246 residual drift guardrail
+        run: npx tsx scripts/check-m246-residual-drift-guardrail.ts
+
+      - name: Verify M247 residual drift guardrail API
+        run: npx tsx scripts/check-m247-residual-drift-guardrail-api.ts
+
+      - name: Verify M248 workbench cockpit commercial UI
+        run: npx tsx scripts/check-m248-workbench-cockpit-ui.ts
+
+      - name: Verify M249 workbench proof UI
+        run: npx tsx scripts/check-m249-workbench-proof-ui.ts
+
+      - name: Verify M250 acceptance conversion UI
+        run: npx tsx scripts/check-m250-acceptance-conversion-ui.ts
+
+      - name: Verify M251 loop telemetry UI
+        run: npx tsx scripts/check-m251-loop-telemetry-ui.ts
+
+      - name: Verify M252 marketplace commercial UI
+        run: npx tsx scripts/check-m252-marketplace-ui.ts
+
+      # M309 CI regression lock-in: enforce the M307 multiscale convergence gate, the M308
+      # fail-closed acceptance gate, and this lock-in verifier on every PR and main push.
+      # The M307 gate restores the origin/main baseline ref itself when the shallow checkout
+      # lacks it, so every landed-on-main and sealed-script comparison still runs.
+      - name: Verify M307 multiscale convergence gate
+        run: npx tsx scripts/check-m307-multiscale-convergence-gate.ts
+
+      # M308 (PR #327) may merge before or after this lock-in. While its script is absent the
+      # step reports it as pending; once present, the gate runs. In CI regression mode the
+      # M308 script's single-PR file-diff allowlist (FC9) would reject unrelated later diffs,
+      # so only that allowlist assertion is relaxed in the runner workspace copy; every
+      # functional, banned-term, escape-type, protected-path, honesty, and determinism check
+      # still runs fail-closed. The workspace copy is restored afterwards.
+      - name: Verify M308 fail-closed acceptance gate
+        run: |
+          if [ -f scripts/check-m308-fail-closed-acceptance-gate.ts ]; then
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+            if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+              git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+              if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+                git fetch --no-tags origin main:refs/remotes/origin/main
+              fi
+            fi
+            m308_merge_base="$(git merge-base origin/main HEAD)"
+            m308_script=scripts/check-m308-fail-closed-acceptance-gate.ts
+            m308_backup="$(mktemp)"
+            cp "$m308_script" "$m308_backup"
+            trap 'cp "$m308_backup" "$m308_script"; rm -f "$m308_backup"' EXIT
+            node -e '
+              const fs = require("fs");
+              const file = process.argv[1];
+              const mergeBase = process.argv[2];
+              let src = fs.readFileSync(file, "utf8");
+              const changedNeedle = "gitLines(\"diff --name-only origin/main\")";
+              const deletedNeedle = "gitLines(\"diff --diff-filter=D --name-only origin/main\")";
+              if (!src.includes(changedNeedle) || !src.includes(deletedNeedle)) {
+                console.error("M308 FC9 origin/main diff commands not found; refusing to guess");
+                process.exit(1);
+              }
+              src = src.replace(changedNeedle, "gitLines(\"diff --name-only " + mergeBase + "\")");
+              src = src.replace(deletedNeedle, "gitLines(\"diff --diff-filter=D --name-only " + mergeBase + "\")");
+              if (process.env.AETHEL_MILESTONE_REGRESSION === "1" && !src.includes("AETHEL_MILESTONE_REGRESSION")) {
+                const needle = "assert.ok(M308_FILES.includes(p), \"FC9: unexpected change \" + p);";
+                if (!src.includes(needle)) {
+                  console.error("M308 FC9 allowlist assertion not found and script does not honor AETHEL_MILESTONE_REGRESSION; refusing to guess");
+                  process.exit(1);
+                }
+                src = src.replace(needle, "if (process.env.AETHEL_MILESTONE_REGRESSION !== \"1\") " + needle);
+                console.log("M308 regressionMode=1 prScope=skipped (FC9 single-PR file-diff allowlist only)");
+              }
+              fs.writeFileSync(file, src);
+              console.log("M308 FC9 diffs scored against merge-base " + mergeBase);
+            ' "$m308_script" "$m308_merge_base"
+            npx tsx scripts/check-m308-fail-closed-acceptance-gate.ts
+          else
+            echo "M308 script pending merge of PR #327"
+          fi
+
+      - name: Verify M309 CI regression lock-in
+        run: npx tsx scripts/check-m309-ci-regression-lockin.ts
+
+      - name: Verify M488 accumulated-experience computable advantage
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M488 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m488-accumulated-experience-advantage.ts
+
+      - name: Verify M489 portable accumulated-experience evaluation
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M489 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m489-portable-experience-eval.ts
+
+      - name: Verify M490 standalone portable evaluator
+        run: |
+          if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+          fi
+          if ! git merge-base origin/main HEAD >/dev/null 2>&1; then
+            git fetch --no-tags --unshallow origin || git fetch --no-tags --deepen=200 origin
+            if ! git rev-parse --verify --quiet origin/main >/dev/null; then
+              git fetch --no-tags origin main:refs/remotes/origin/main
+            fi
+          fi
+          echo "M490 merge-base $(git merge-base origin/main HEAD)"
+          npx tsx scripts/check-m490-standalone-portable-evaluator.ts
+
+      - name: Verify M655 measured CPU execution protocol
+        run: npx tsx scripts/check-m655-measured-cpu-execution.ts
+
+      - name: Verify M656 unseen memory ablation
+        run: npx tsx scripts/check-m656-unseen-memory-ablation.ts
+
+      - name: Verify M657 NVIDIA GPU receipt importer
+        run: npx tsx scripts/check-m657-nvidia-gpu-receipt.ts
+
+      - name: Verify M658 measured advantage API and Studio
+        run: npx tsx scripts/check-m658-measured-advantage-api-ui.ts
+
+      - name: Verify M659 measured advantage convergence
+        run: npx tsx scripts/check-m659-measured-advantage-convergence.ts
+
+      - name: Verify M660 LLM inference protocol
+        run: npx tsx scripts/check-m660-llm-inference-protocol.ts
+
+      - name: Verify M661 LLM tuning advantage
+        run: npx tsx scripts/check-m661-llm-tuning-advantage.ts
+
+      - name: Verify M662 LLM learning curve
+        run: npx tsx scripts/check-m662-llm-learning-curve.ts
+
+      - name: Verify M663 LLM inference API and Studio
+        run: npx tsx scripts/check-m663-llm-inference-api-ui.ts
+
+      - name: Verify M664 LLM inference convergence
+        run: npx tsx scripts/check-m664-llm-inference-convergence.ts
+
+      - name: Verify M686 optimization intelligence plane
+        run: npx tsx scripts/check-m686-intelligence-plane.ts
+
+      - name: Verify M691 v2 benchmark arithmetic and controls
+        run: npx tsx scripts/check-m691-v2-benchmark.ts
+      - name: M693 selector protocol & receipt check
+        run: npx tsx scripts/check-m693-benchmark.ts
+      - name: M695 shared verified experience protocol & receipt check
+        run: npx tsx scripts/check-m695-benchmark.ts
+      - name: M697 matrix-kernel structural search protocol & receipt check
+        run: npx tsx scripts/check-m697-benchmark.ts
+      - name: M698 matrix one-time-cost reduction protocol & receipt check
+        run: npx tsx scripts/check-m698-benchmark.ts
+      - name: M699 CPU LLM inference structural search protocol & receipt check
+        run: npx tsx scripts/check-m699-benchmark.ts
+      - name: M700 cheaper-confirmation & FMA matrix protocol & receipt check
+        run: npx tsx scripts/check-m700-benchmark.ts
+      - name: M701 matrix-win experience-cost & fused-kernel protocol & receipt check
+        run: npx tsx scripts/check-m701-benchmark.ts
+      - name: M702 matrix-win honest-intervals protocol & receipt check
+        run: npx tsx scripts/check-m702-benchmark.ts
+      - name: M703 matrix-win gate-fallback & honest-intervals protocol & receipt check
+        run: npx tsx scripts/check-m703-benchmark.ts
+      - name: M705 matrix-win large-gain kernels & up-front skip protocol & receipt check
+        run: npx tsx scripts/check-m705-benchmark.ts
+      - name: M706 matrix-win compile<=281ms, paired-search confirm & lean binary protocol & receipt check
+        run: npx tsx scripts/check-m706-benchmark.ts
+
       - name: Verify M714 payback-aware confirm benchmark receipt
         run: npx tsx scripts/check-m714-benchmark.ts
 
@@ -215,3 +453,9 @@ jobs:
 
       - name: Verify M719 confirmatory replication of frozen M718 receipts
         run: npx tsx scripts/check-m719-benchmark.ts
+
+      - name: Verify M720 full-build-cost frontier benchmark receipts
+        run: npx tsx scripts/check-m720-benchmark.ts
+
+      - name: Production build
+        run: npm run build
