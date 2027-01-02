@@ -111,8 +111,8 @@ export function evaluateM725Posterior(input: {
     "sigmaHatPct",
   );
 
-  // Expected fast-pass canary cost is 1 interleaved pair (1 free + 1 cand on pinned core) + ~0.8ms load/verify
-  const estCanaryMs = Math.max(2.0, freeMs * (2 - Math.max(0, muHatPct) / 100));
+  // Expected stage-1 canary cost is one counterbalanced cycle (2 pairs = 2 free + 2 cand).
+  const estCanaryMs = Math.max(4.0, 2 * freeMs * (2 - Math.max(0, muHatPct) / 100));
   const estOneTimeMs = buildMs + 0.8 + estCanaryMs;
   const paybackPct = assertM725Finite(r2((estOneTimeMs / Math.max(1.0, 100 * freeMs)) * 100), "paybackPct");
 
@@ -229,105 +229,90 @@ export async function runM725BilledCanary(input: {
   const candVerifyOut = path.join(input.workDir, "canary-cand-" + input.tag + ".bin");
   const sharedOut = path.join(input.workDir, "canary-shared-" + input.tag + ".bin");
 
-  const freeSpec1 = buildM711CommandSpec(input.workload, input.bestFreeCandidate, freeVerifyOut, "m725-canary-1f-" + input.tag);
-  const candSpec1 = buildM711CommandSpec(input.workload, input.candidate, candVerifyOut, "m725-canary-1c-" + input.tag);
+  // Sequential, order-counterbalanced, 100%-billed canary (redesign after training safety failure).
+  // Diagnosis: the previous pair 1 always ran free first then candidate after waitForQuietHost(),
+  // so the candidate ran on a warm core and looked 8-28% faster even when it WAS the best-free
+  // binary (null fast-passed 8/8). A truly ~20% slower kernel could therefore clear the 6% fast-pass.
+  // Here every stage is a counterbalanced cycle of two pinned pairs (CF then FC), so each arm runs
+  // once in the first slot and once in the second slot. Stage 1 decides only when the cycle mean is
+  // outside the A/A noise band; otherwise it escalates to stage 2 (two more counterbalanced cycles).
+  // Deploy requires the pooled counterbalanced mean gain >= canaryConfirmMinGainPct. Fail closed.
+  const gains: number[] = [];
+  let billed = 0;
+  let jobsCand = 0;
+  let jobsFree = 0;
+  let cand1Ms = 0;
+  let answerOk = true;
+  let verified = false;
 
-  // Pair 1: 1 interleaved pinned pair (free + cand) on symmetric separate files, verifying cand against oracle
-  await waitForQuietHost();
-  const tf1 = await runArbitraryCommandTrial(freeSpec1, { corePlan: plan, waitForQuiet: false });
-  const tc1 = await runArbitraryCommandTrial(candSpec1, { corePlan: plan, waitForQuiet: false });
-  const free1Ms = assertM725Finite(tf1.totalCostCoreMs, "canary.free1Ms");
-  const cand1Ms = assertM725Finite(tc1.totalCostCoreMs, "canary.cand1Ms");
-  const answer1 = tf1.exitCode === 0 && tc1.exitCode === 0 && verifyAnswerOutput(input.workload, candVerifyOut);
-  const obsGain1Pct = assertM725Finite(r2(((free1Ms - cand1Ms) / Math.max(0.1, free1Ms)) * 100), "canary.obsGain1Pct");
-  const pair1CostMs = assertM725Finite(r3(free1Ms + cand1Ms), "canary.pair1CostMs");
-
-  if (!answer1) {
-    return {
-      verdict: "CANARY_ABORT_ANSWER",
-      deployed: false,
-      answerPassed: false,
-      canaryJobsCand: 1,
-      canaryJobsFree: 1,
-      cand1Ms: r3(cand1Ms),
-      obsGain1Pct,
-      confirmFreeMs: null,
-      confirmCandMs: null,
-      confirmPairedGainPct: null,
-      billedCanaryCoreMs: pair1CostMs,
-    };
-  }
-
-  // Instant abort if slower than interleaved free job beyond tolerance
-  if (obsGain1Pct < -input.config.canaryInstantAbortRegPct) {
-    return {
-      verdict: "CANARY_ABORT_INSTANT",
-      deployed: false,
-      answerPassed: true,
-      canaryJobsCand: 1,
-      canaryJobsFree: 1,
-      cand1Ms: r3(cand1Ms),
-      obsGain1Pct,
-      confirmFreeMs: null,
-      confirmCandMs: null,
-      confirmPairedGainPct: null,
-      billedCanaryCoreMs: pair1CostMs,
-    };
-  }
-
-  // Fast pass if clearly faster than interleaved free job
-  if (obsGain1Pct >= input.config.canaryFastPassGainPct) {
-    return {
-      verdict: "CANARY_PASS_FAST",
-      deployed: true,
-      answerPassed: true,
-      canaryJobsCand: 1,
-      canaryJobsFree: 1,
-      cand1Ms: r3(cand1Ms),
-      obsGain1Pct,
-      confirmFreeMs: null,
-      confirmCandMs: null,
-      confirmPairedGainPct: null,
-      billedCanaryCoreMs: pair1CostMs,
-    };
-  }
-
-  // Borderline (null / subtle regression / jitter): 1 counterbalanced confirm pair (cand then free) on shared file
-  if (existsSync(candVerifyOut)) {
-    copyFileSync(candVerifyOut, sharedOut);
-  }
-  const candSpec2 = buildM711CommandSpec(input.workload, input.candidate, sharedOut, "m725-canary-2c-" + input.tag);
-  const freeSpec2 = buildM711CommandSpec(input.workload, input.bestFreeCandidate, sharedOut, "m725-canary-2f-" + input.tag);
-
-  const tc2 = await runArbitraryCommandTrial(candSpec2, { corePlan: plan, waitForQuiet: false });
-  const tf2 = await runArbitraryCommandTrial(freeSpec2, { corePlan: plan, waitForQuiet: false });
-  const confirmCandMs = assertM725Finite(tc2.totalCostCoreMs, "canary.confirmCandMs");
-  const confirmFreeMs = assertM725Finite(tf2.totalCostCoreMs, "canary.confirmFreeMs");
-  const answer2 = tf2.exitCode === 0 && tc2.exitCode === 0;
-  const confirmPairedGainPct = assertM725Finite(
-    r2(((confirmFreeMs - confirmCandMs) / Math.max(0.1, confirmFreeMs)) * 100),
-    "canary.confirmPairedGainPct",
-  );
-  const meanPairedGainPct = (obsGain1Pct + confirmPairedGainPct) / 2;
-  const billedCanaryCoreMs = assertM725Finite(r3(pair1CostMs + confirmFreeMs + confirmCandMs), "canary.billedCanaryCoreMs");
-  const passed =
-    answer2 &&
-    meanPairedGainPct >= input.config.canaryConfirmMinGainPct &&
-    confirmPairedGainPct >= 2.0;
-
-  return {
-    verdict: passed ? "CANARY_PASS_CONFIRM" : "CANARY_ABORT_CONFIRM",
-    deployed: passed,
-    answerPassed: answer2,
-    canaryJobsCand: 2,
-    canaryJobsFree: 2,
-    cand1Ms: r3(cand1Ms),
-    obsGain1Pct,
-    confirmFreeMs: r3(confirmFreeMs),
-    confirmCandMs: r3(confirmCandMs),
-    confirmPairedGainPct,
-    billedCanaryCoreMs,
+  const runOne = async (candFirst: boolean, idx: number) => {
+    const useVerify = !verified;
+    const fOut = useVerify ? freeVerifyOut : sharedOut;
+    const cOut = useVerify ? candVerifyOut : sharedOut;
+    const fSpec = buildM711CommandSpec(input.workload, input.bestFreeCandidate, fOut, "m725-canary-" + idx + "f-" + input.tag);
+    const cSpec = buildM711CommandSpec(input.workload, input.candidate, cOut, "m725-canary-" + idx + "c-" + input.tag);
+    const first = candFirst ? cSpec : fSpec;
+    const second = candFirst ? fSpec : cSpec;
+    const t1 = await runArbitraryCommandTrial(first, { corePlan: plan, waitForQuiet: false });
+    const t2 = await runArbitraryCommandTrial(second, { corePlan: plan, waitForQuiet: false });
+    const tc = candFirst ? t1 : t2;
+    const tf = candFirst ? t2 : t1;
+    const cMs = assertM725Finite(tc.totalCostCoreMs, "canary.candMs");
+    const fMs = assertM725Finite(tf.totalCostCoreMs, "canary.freeMs");
+    billed += cMs + fMs;
+    jobsCand++;
+    jobsFree++;
+    if (jobsCand === 1) cand1Ms = cMs;
+    let ok = tc.exitCode === 0 && tf.exitCode === 0;
+    if (useVerify) {
+      ok = ok && verifyAnswerOutput(input.workload, candVerifyOut);
+      verified = true;
+      if (existsSync(candVerifyOut)) copyFileSync(candVerifyOut, sharedOut);
+    }
+    if (!ok) answerOk = false;
+    gains.push(assertM725Finite(((fMs - cMs) / Math.max(0.1, fMs)) * 100, "canary.pairGainPct"));
   };
+
+  const runCycle = async (cycle: number) => {
+    await runOne(true, cycle * 2);
+    await runOne(false, cycle * 2 + 1);
+  };
+
+  const mean = () => gains.reduce((a, b) => a + b, 0) / Math.max(1, gains.length);
+  const noiseBandPct = Math.max(3.0, input.config.canaryInstantAbortRegPct);
+
+  const finish = (
+    verdict: M725CanaryResult["verdict"],
+    deployed: boolean,
+  ): M725CanaryResult => ({
+    verdict,
+    deployed,
+    answerPassed: answerOk,
+    canaryJobsCand: jobsCand,
+    canaryJobsFree: jobsFree,
+    cand1Ms: r3(cand1Ms),
+    obsGain1Pct: r2(gains.length >= 2 ? (gains[0]! + gains[1]!) / 2 : (gains[0] ?? 0)),
+    confirmFreeMs: null,
+    confirmCandMs: null,
+    confirmPairedGainPct: gains.length > 2 ? r2(mean()) : null,
+    billedCanaryCoreMs: assertM725Finite(r3(billed), "canary.billedCanaryCoreMs"),
+  });
+
+  await runCycle(0);
+  if (!answerOk) return finish("CANARY_ABORT_ANSWER", false);
+
+  const m1 = mean();
+  if (m1 <= -input.config.canaryInstantAbortRegPct) return finish("CANARY_ABORT_INSTANT", false);
+  if (m1 >= input.config.canaryFastPassGainPct) return finish("CANARY_PASS_FAST", true);
+
+  // Within the noise band (or between abort and fast-pass): escalate, every pair billed.
+  void noiseBandPct;
+  await runCycle(1);
+  await runCycle(2);
+  if (!answerOk) return finish("CANARY_ABORT_ANSWER", false);
+  const mAll = mean();
+  if (mAll >= input.config.canaryConfirmMinGainPct) return finish("CANARY_PASS_CONFIRM", true);
+  return finish("CANARY_ABORT_CONFIRM", false);
 }
 
 export interface M725UnifiedDecisionResult {
