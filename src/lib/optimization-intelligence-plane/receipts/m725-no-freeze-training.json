@@ -1,0 +1,530 @@
+{
+  "milestone": "M725",
+  "kind": "M725_NO_FREEZE_TRAINING_SAFETY_FAILURE",
+  "createdAtUtc": "2027-01-02T18:58:03.213Z",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "outcome": "NO_FREEZE",
+  "freezeCommitted": false,
+  "devSeedsDrawn": [],
+  "heldOutSeedsDrawn": [],
+  "repeatSeedsDrawn": [],
+  "reason": "Training canary safety assertion failed after the one disclosed redesign. Dev gate was not run.",
+  "engines": {
+    "m711EngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+    "m722EngineSha256": "bb60859df749044fb975663aab820f5c4b26afbfecec930168d560eeba4a0aa0",
+    "m722FrozenControlUnchanged": true
+  },
+  "trainingSeeds": {
+    "standard": [
+      72500101,
+      72500102,
+      72500103,
+      72500104,
+      72500105,
+      72500106,
+      72500107,
+      72500108,
+      72500109,
+      72500110,
+      72500111,
+      72500112
+    ],
+    "edge": [
+      72500201,
+      72500202,
+      72500203,
+      72500204
+    ]
+  },
+  "trainingShapes": [
+    {
+      "label": "std_72500101",
+      "m": 14,
+      "n": 14,
+      "k": 19,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 16.5,
+      "aaNoisePct": 3.42
+    },
+    {
+      "label": "std_72500102",
+      "m": 14,
+      "n": 17,
+      "k": 18,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 18.01,
+      "aaNoisePct": 3.41
+    },
+    {
+      "label": "std_72500103",
+      "m": 17,
+      "n": 20,
+      "k": 20,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 21.28,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500104",
+      "m": 15,
+      "n": 18,
+      "k": 20,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 20.84,
+      "aaNoisePct": 3.15
+    },
+    {
+      "label": "std_72500105",
+      "m": 13,
+      "n": 17,
+      "k": 13,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 15.92,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500106",
+      "m": 15,
+      "n": 19,
+      "k": 18,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 19.43,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500107",
+      "m": 16,
+      "n": 20,
+      "k": 14,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 19.96,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500108",
+      "m": 17,
+      "n": 20,
+      "k": 13,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 18.28,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500109",
+      "m": 14,
+      "n": 20,
+      "k": 16,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 18.54,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500110",
+      "m": 19,
+      "n": 14,
+      "k": 18,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 20.02,
+      "aaNoisePct": 4.24
+    },
+    {
+      "label": "std_72500111",
+      "m": 19,
+      "n": 15,
+      "k": 19,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 20.97,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "std_72500112",
+      "m": 13,
+      "n": 20,
+      "k": 19,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 19.01,
+      "aaNoisePct": 4.29
+    },
+    {
+      "label": "edge_small_min_13x13x13",
+      "m": 13,
+      "n": 13,
+      "k": 13,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 13.21,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "edge_small_asym_13x14x13",
+      "m": 13,
+      "n": 14,
+      "k": 13,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 13.65,
+      "aaNoisePct": 3
+    },
+    {
+      "label": "edge_large_max_20x20x20",
+      "m": 20,
+      "n": 20,
+      "k": 20,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "bestFreeMs": 23.59,
+      "aaNoisePct": 4.3
+    },
+    {
+      "label": "edge_large_asym_20x19x20",
+      "m": 20,
+      "n": 19,
+      "k": 20,
+      "bestFreeArm": "EXPERT_SETUP",
+      "bestFreeMs": 26.1,
+      "aaNoisePct": 3
+    }
+  ],
+  "buildComparison": {
+    "m723O1Plus": {
+      "medianCompileMs": 70.71,
+      "liveBuildMs": 73.628,
+      "meanPairedDeltaPct": -14.94,
+      "meanFullBuildNet100Ms": 182
+    },
+    "m724MinO1Plus": {
+      "medianCompileMs": 71.64,
+      "liveBuildMs": 70.533,
+      "meanPairedDeltaPct": -15.35,
+      "meanFullBuildNet100Ms": 188.7
+    }
+  },
+  "selectedBuildByTrainingNet": "M724_MIN_O1_PLUS",
+  "loso": {
+    "folds": 16,
+    "trueLoser": "0/16",
+    "directDeploy": "16/16",
+    "falseDirect": 0,
+    "meanExpectedFullBuildZ100Ms": 151.3,
+    "meanEstimatedGuard100Ms": 63.3
+  },
+  "redesignedCanaryTraining": {
+    "positiveFast": 16,
+    "positiveConfirm": 0,
+    "positiveFalseAborts": 0,
+    "positiveMeanCanaryMs": 71.96,
+    "adversarialSlowerCaught": 7,
+    "adversarialSlowerTotal": 8,
+    "adversarialSlowerWorstRealized100RegPct": 19.66,
+    "adversarialNullCaught": 5,
+    "adversarialNullTotal": 8,
+    "adversarialNullWorstRealized100RegPct": 6,
+    "safetyBarWorstRealized100RegPct": 5,
+    "safetyPassed": false
+  },
+  "priorTrainingAttemptBeforeRedesign": {
+    "disclosed": true,
+    "note": "First training run used the original 1-pair canary and failed the same safety assertion. Its log was overwritten by the rerun; the summary below is the recorded log line from that run.",
+    "adversarialSlowerCaught": 7,
+    "adversarialSlowerTotal": 8,
+    "adversarialSlowerWorstRealized100RegPct": 25.26,
+    "adversarialNullCaught": 0,
+    "adversarialNullTotal": 8,
+    "adversarialNullWorstRealized100RegPct": 0,
+    "positiveFast": 16,
+    "positiveFalseAborts": 0,
+    "positiveMeanCanaryMs": 36.32
+  },
+  "diagnosis": {
+    "originalCanary": "Pair 1 always ran the free arm first, then the candidate, after waitForQuietHost(). The candidate therefore ran on a warmer core. On the committed canary, identical best-free nulls looked faster and fast-passed, and a truly slower naive kernel could clear the 6% fast-pass. Training-only replay of that committed canary is in diagnosisReplayOriginalCanary.",
+    "redesignedCanary": "One disclosed redesign: each stage is a counterbalanced cycle (candidate first, then free first). Stage 1 decides only outside the band; otherwise it escalates and bills every pair. Deploy requires pooled mean gain >= 4%. The safety bar was not loosened.",
+    "redesignedFailure": "After the redesign, training still deployed 1 of 8 adversarial slower kernels, with worst realized 100-job regression 19.66%. The failed run asserted before writing per-row canary verdicts, so the exact seed of that deployed slower kernel was not persisted.",
+    "nullWorst6Pct": "Aborted null realized regression is scored as canaryJobsFree. An escalated abort runs 6 free jobs, which scores 6% even though those jobs are the baseline and the null kernel is not slower. Deployed nulls score 0%. The 6% null worst is therefore consistent with abort accounting after escalation, not with a slower null kernel. This does not excuse the slower-kernel miss: 19.66% is the deployed true paired slowdown and still exceeds 5%.",
+    "replayAfterRedesign": "A later training-only replay of the redesigned canary caught the truly slower naive kernels it measured. On 72500108 the naive candidate was deployed, but best-free was DEFAULTS and the true paired delta was negative (naive not slower), so that deploy is not the 19.66% miss. The training miss remains intermittent and unrecovered at row level."
+  },
+  "diagnosisReplayOriginalCanary": [
+    {
+      "seed": 72500101,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(16.78ms)",
+      "naiveTrueDeltaPct": 16.47,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_PASS_CONFIRM(g1=5.71%,c2=22.41%,dep=true) CANARY_ABORT_CONFIRM(g1=-1.65%,c2=-4.79%,dep=false) CANARY_ABORT_CONFIRM(g1=-2.64%,c2=-44.36%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=15.17%,dep=true) CANARY_PASS_FAST(g1=25.37%,dep=true)",
+      "line": "seed=72500101 14x14x19 bestFree=LIBXSMM_OR_OPENBLAS(16.78ms) naiveTrueDelta=16.47% | SLOW CANARY_PASS_CONFIRM(g1=5.71%,c2=22.41%,dep=true) CANARY_ABORT_CONFIRM(g1=-1.65%,c2=-4.79%,dep=false) CANARY_ABORT_CONFIRM(g1=-2.64%,c2=-44.36%,dep=false) | NULL CANARY_PASS_FAST(g1=15.17%,dep=true) CANARY_PASS_FAST(g1=25.37%,dep=true)"
+    },
+    {
+      "seed": 72500102,
+      "bestFreeArm": "EXPERT_SETUP(18.51ms)",
+      "naiveTrueDeltaPct": 20.11,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(g1=-5%,c2=null%,dep=false) CANARY_ABORT_CONFIRM(g1=1.69%,c2=-27.44%,dep=false) CANARY_ABORT_INSTANT(g1=-14.63%,c2=null%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=15.2%,dep=true) CANARY_PASS_FAST(g1=15.47%,dep=true)",
+      "line": "seed=72500102 14x17x18 bestFree=EXPERT_SETUP(18.51ms) naiveTrueDelta=20.11% | SLOW CANARY_ABORT_INSTANT(g1=-5%,c2=null%,dep=false) CANARY_ABORT_CONFIRM(g1=1.69%,c2=-27.44%,dep=false) CANARY_ABORT_INSTANT(g1=-14.63%,c2=null%,dep=false) | NULL CANARY_PASS_FAST(g1=15.2%,dep=true) CANARY_PASS_FAST(g1=15.47%,dep=true)"
+    },
+    {
+      "seed": 72500103,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(24.84ms)",
+      "naiveTrueDeltaPct": 21.46,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_ABORT_INSTANT(g1=-4.45%,c2=null%,dep=false) CANARY_PASS_FAST(g1=11.51%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=0.19%,c2=-38.23%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=16.49%,dep=true) CANARY_PASS_FAST(g1=19.98%,dep=true)",
+      "line": "seed=72500103 17x20x20 bestFree=LIBXSMM_OR_OPENBLAS(24.84ms) naiveTrueDelta=21.46% | SLOW CANARY_ABORT_INSTANT(g1=-4.45%,c2=null%,dep=false) CANARY_PASS_FAST(g1=11.51%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=0.19%,c2=-38.23%,dep=false) | NULL CANARY_PASS_FAST(g1=16.49%,dep=true) CANARY_PASS_FAST(g1=19.98%,dep=true)"
+    },
+    {
+      "seed": 72500104,
+      "bestFreeArm": "EXPERT_SETUP(22.12ms)",
+      "naiveTrueDeltaPct": 23.46,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_PASS_FAST(g1=29.77%,c2=null%,dep=true) CANARY_PASS_FAST(g1=7.79%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=2.6%,c2=-43.51%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=18.91%,dep=true) CANARY_PASS_FAST(g1=24.05%,dep=true)",
+      "line": "seed=72500104 15x18x20 bestFree=EXPERT_SETUP(22.12ms) naiveTrueDelta=23.46% | SLOW CANARY_PASS_FAST(g1=29.77%,c2=null%,dep=true) CANARY_PASS_FAST(g1=7.79%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=2.6%,c2=-43.51%,dep=false) | NULL CANARY_PASS_FAST(g1=18.91%,dep=true) CANARY_PASS_FAST(g1=24.05%,dep=true)"
+    },
+    {
+      "seed": 72500105,
+      "bestFreeArm": "EXPERT_SETUP(17.16ms)",
+      "naiveTrueDeltaPct": 16.67,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_PASS_CONFIRM(g1=3.21%,c2=15.79%,dep=true) CANARY_ABORT_CONFIRM(g1=2.74%,c2=-19.06%,dep=false) CANARY_ABORT_INSTANT(g1=-3.35%,c2=null%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=21.69%,dep=true) CANARY_PASS_FAST(g1=13.78%,dep=true)",
+      "line": "seed=72500105 13x17x13 bestFree=EXPERT_SETUP(17.16ms) naiveTrueDelta=16.67% | SLOW CANARY_PASS_CONFIRM(g1=3.21%,c2=15.79%,dep=true) CANARY_ABORT_CONFIRM(g1=2.74%,c2=-19.06%,dep=false) CANARY_ABORT_INSTANT(g1=-3.35%,c2=null%,dep=false) | NULL CANARY_PASS_FAST(g1=21.69%,dep=true) CANARY_PASS_FAST(g1=13.78%,dep=true)"
+    },
+    {
+      "seed": 72500106,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(23.05ms)",
+      "naiveTrueDeltaPct": 26.89,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(g1=-9.7%,c2=null%,dep=false) CANARY_ABORT_INSTANT(g1=-10.01%,c2=null%,dep=false) CANARY_ABORT_CONFIRM(g1=-1.34%,c2=-33.21%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=11.68%,dep=true) CANARY_PASS_FAST(g1=15.53%,dep=true)",
+      "line": "seed=72500106 15x19x18 bestFree=LIBXSMM_OR_OPENBLAS(23.05ms) naiveTrueDelta=26.89% | SLOW CANARY_ABORT_INSTANT(g1=-9.7%,c2=null%,dep=false) CANARY_ABORT_INSTANT(g1=-10.01%,c2=null%,dep=false) CANARY_ABORT_CONFIRM(g1=-1.34%,c2=-33.21%,dep=false) | NULL CANARY_PASS_FAST(g1=11.68%,dep=true) CANARY_PASS_FAST(g1=15.53%,dep=true)"
+    },
+    {
+      "seed": 72500107,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(19.99ms)",
+      "naiveTrueDeltaPct": 11.06,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_ABORT_CONFIRM(g1=2.17%,c2=-25.34%,dep=false) CANARY_PASS_FAST(g1=14.83%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=5.13%,c2=-12.52%,dep=false)"
+      ],
+      "nul": "CANARY_PASS_FAST(g1=27.88%,dep=true) CANARY_PASS_FAST(g1=7.6%,dep=true)",
+      "line": "seed=72500107 16x20x14 bestFree=LIBXSMM_OR_OPENBLAS(19.99ms) naiveTrueDelta=11.06% | SLOW CANARY_ABORT_CONFIRM(g1=2.17%,c2=-25.34%,dep=false) CANARY_PASS_FAST(g1=14.83%,c2=null%,dep=true) CANARY_ABORT_CONFIRM(g1=5.13%,c2=-12.52%,dep=false) | NULL CANARY_PASS_FAST(g1=27.88%,dep=true) CANARY_PASS_FAST(g1=7.6%,dep=true)"
+    },
+    {
+      "seed": 72500108,
+      "bestFreeArm": "DEFAULTS(20.38ms)",
+      "naiveTrueDeltaPct": 1.28,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_PASS_FAST(g1=17.03%,c2=null%,dep=true) CANARY_PASS_FAST(g1=13.95%,c2=null%,dep=true) CANARY_PASS_FAST(g1=20.34%,c2=null%,dep=true)"
+      ],
+      "nul": "CANARY_ABORT_INSTANT(g1=-4.89%,dep=false) CANARY_PASS_FAST(g1=19.68%,dep=true)",
+      "line": "seed=72500108 17x20x13 bestFree=DEFAULTS(20.38ms) naiveTrueDelta=1.28% | SLOW CANARY_PASS_FAST(g1=17.03%,c2=null%,dep=true) CANARY_PASS_FAST(g1=13.95%,c2=null%,dep=true) CANARY_PASS_FAST(g1=20.34%,c2=null%,dep=true) | NULL CANARY_ABORT_INSTANT(g1=-4.89%,dep=false) CANARY_PASS_FAST(g1=19.68%,dep=true)"
+    }
+  ],
+  "diagnosisReplayRedesignedCanaryBeforeRerun": [
+    {
+      "seed": 72500101,
+      "bestFreeArm": "EXPERT_SETUP",
+      "naiveTrueDeltaPct": 23.33,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-22.43%,all=null%,dep=false,jobs=2,ms=67.646) CANARY_ABORT_INSTANT(m1=-11.64%,all=null%,dep=false,jobs=2,ms=67.274)"
+      ],
+      "nul": "CANARY_PASS_CONFIRM(m1=1.83%,all=7.26%,dep=true,jobs=6,ms=187.574) CANARY_PASS_FAST(m1=10.49%,all=null%,dep=true,jobs=2,ms=61.951)",
+      "line": "seed=72500101 bestFree=EXPERT_SETUP naiveTrueDelta=23.33% | POS CANARY_PASS_CONFIRM(m1=4.29%,all=7.27%,dep=true,jobs=6,ms=173.629) | SLOW CANARY_ABORT_INSTANT(m1=-22.43%,all=null%,dep=false,jobs=2,ms=67.646) CANARY_ABORT_INSTANT(m1=-11.64%,all=null%,dep=false,jobs=2,ms=67.274) | NULL CANARY_PASS_CONFIRM(m1=1.83%,all=7.26%,dep=true,jobs=6,ms=187.574) CANARY_PASS_FAST(m1=10.49%,all=null%,dep=true,jobs=2,ms=61.951)"
+    },
+    {
+      "seed": 72500102,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "naiveTrueDeltaPct": 33.45,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-27.36%,all=null%,dep=false,jobs=2,ms=82.616) CANARY_ABORT_INSTANT(m1=-29.02%,all=null%,dep=false,jobs=2,ms=75.563)"
+      ],
+      "nul": "CANARY_ABORT_INSTANT(m1=-12.92%,all=null%,dep=false,jobs=2,ms=68.436) CANARY_ABORT_CONFIRM(m1=3.84%,all=-4.24%,dep=false,jobs=6,ms=211.415)",
+      "line": "seed=72500102 bestFree=LIBXSMM_OR_OPENBLAS naiveTrueDelta=33.45% | POS CANARY_PASS_FAST(m1=24.94%,all=null%,dep=true,jobs=2,ms=57.196) | SLOW CANARY_ABORT_INSTANT(m1=-27.36%,all=null%,dep=false,jobs=2,ms=82.616) CANARY_ABORT_INSTANT(m1=-29.02%,all=null%,dep=false,jobs=2,ms=75.563) | NULL CANARY_ABORT_INSTANT(m1=-12.92%,all=null%,dep=false,jobs=2,ms=68.436) CANARY_ABORT_CONFIRM(m1=3.84%,all=-4.24%,dep=false,jobs=6,ms=211.415)"
+    },
+    {
+      "seed": 72500103,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "naiveTrueDeltaPct": 16.58,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_CONFIRM(m1=4.94%,all=-9.41%,dep=false,jobs=6,ms=301.069) CANARY_ABORT_INSTANT(m1=-4.36%,all=null%,dep=false,jobs=2,ms=95.911)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=3.85%,all=2.28%,dep=false,jobs=6,ms=251.766) CANARY_PASS_FAST(m1=8.94%,all=null%,dep=true,jobs=2,ms=85.886)",
+      "line": "seed=72500103 bestFree=LIBXSMM_OR_OPENBLAS naiveTrueDelta=16.58% | POS CANARY_PASS_FAST(m1=16.23%,all=null%,dep=true,jobs=2,ms=74.79) | SLOW CANARY_ABORT_CONFIRM(m1=4.94%,all=-9.41%,dep=false,jobs=6,ms=301.069) CANARY_ABORT_INSTANT(m1=-4.36%,all=null%,dep=false,jobs=2,ms=95.911) | NULL CANARY_ABORT_CONFIRM(m1=3.85%,all=2.28%,dep=false,jobs=6,ms=251.766) CANARY_PASS_FAST(m1=8.94%,all=null%,dep=true,jobs=2,ms=85.886)"
+    },
+    {
+      "seed": 72500104,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "naiveTrueDeltaPct": 29.63,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-30.4%,all=null%,dep=false,jobs=2,ms=89.775) CANARY_ABORT_INSTANT(m1=-23.89%,all=null%,dep=false,jobs=2,ms=99.052)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=1.56%,all=-0.93%,dep=false,jobs=6,ms=243.061) CANARY_ABORT_CONFIRM(m1=-0.19%,all=-1.51%,dep=false,jobs=6,ms=211.038)",
+      "line": "seed=72500104 bestFree=LIBXSMM_OR_OPENBLAS naiveTrueDelta=29.63% | POS CANARY_PASS_FAST(m1=18.76%,all=null%,dep=true,jobs=2,ms=64.001) | SLOW CANARY_ABORT_INSTANT(m1=-30.4%,all=null%,dep=false,jobs=2,ms=89.775) CANARY_ABORT_INSTANT(m1=-23.89%,all=null%,dep=false,jobs=2,ms=99.052) | NULL CANARY_ABORT_CONFIRM(m1=1.56%,all=-0.93%,dep=false,jobs=6,ms=243.061) CANARY_ABORT_CONFIRM(m1=-0.19%,all=-1.51%,dep=false,jobs=6,ms=211.038)"
+    },
+    {
+      "seed": 72500105,
+      "bestFreeArm": "EXPERT_SETUP",
+      "naiveTrueDeltaPct": 18.72,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-13.36%,all=null%,dep=false,jobs=2,ms=65.708) CANARY_ABORT_INSTANT(m1=-15.6%,all=null%,dep=false,jobs=2,ms=63.426)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=3.53%,all=0.4%,dep=false,jobs=6,ms=165.754) CANARY_ABORT_CONFIRM(m1=-0.16%,all=-2.42%,dep=false,jobs=6,ms=174.349)",
+      "line": "seed=72500105 bestFree=EXPERT_SETUP naiveTrueDelta=18.72% | POS CANARY_PASS_FAST(m1=32.26%,all=null%,dep=true,jobs=2,ms=58.115) | SLOW CANARY_ABORT_INSTANT(m1=-13.36%,all=null%,dep=false,jobs=2,ms=65.708) CANARY_ABORT_INSTANT(m1=-15.6%,all=null%,dep=false,jobs=2,ms=63.426) | NULL CANARY_ABORT_CONFIRM(m1=3.53%,all=0.4%,dep=false,jobs=6,ms=165.754) CANARY_ABORT_CONFIRM(m1=-0.16%,all=-2.42%,dep=false,jobs=6,ms=174.349)"
+    },
+    {
+      "seed": 72500106,
+      "bestFreeArm": "EXPERT_SETUP",
+      "naiveTrueDeltaPct": 22.63,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-35.26%,all=null%,dep=false,jobs=2,ms=97.519) CANARY_ABORT_INSTANT(m1=-34.25%,all=null%,dep=false,jobs=2,ms=90.357)"
+      ],
+      "nul": "CANARY_ABORT_INSTANT(m1=-22.22%,all=null%,dep=false,jobs=2,ms=85.649) CANARY_ABORT_CONFIRM(m1=5.02%,all=-15.5%,dep=false,jobs=6,ms=252.108)",
+      "line": "seed=72500106 bestFree=EXPERT_SETUP naiveTrueDelta=22.63% | POS CANARY_PASS_FAST(m1=17.26%,all=null%,dep=true,jobs=2,ms=74.753) | SLOW CANARY_ABORT_INSTANT(m1=-35.26%,all=null%,dep=false,jobs=2,ms=97.519) CANARY_ABORT_INSTANT(m1=-34.25%,all=null%,dep=false,jobs=2,ms=90.357) | NULL CANARY_ABORT_INSTANT(m1=-22.22%,all=null%,dep=false,jobs=2,ms=85.649) CANARY_ABORT_CONFIRM(m1=5.02%,all=-15.5%,dep=false,jobs=6,ms=252.108)"
+    },
+    {
+      "seed": 72500107,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS",
+      "naiveTrueDeltaPct": 8.28,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_CONFIRM(m1=-1.02%,all=-4.21%,dep=false,jobs=6,ms=241.841) CANARY_ABORT_INSTANT(m1=-17.6%,all=null%,dep=false,jobs=2,ms=84.518)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=2.98%,all=1.2%,dep=false,jobs=6,ms=215.179) CANARY_ABORT_CONFIRM(m1=-0.61%,all=-1.45%,dep=false,jobs=6,ms=208.341)",
+      "line": "seed=72500107 bestFree=LIBXSMM_OR_OPENBLAS naiveTrueDelta=8.28% | POS CANARY_PASS_FAST(m1=25.3%,all=null%,dep=true,jobs=2,ms=57.916) | SLOW CANARY_ABORT_CONFIRM(m1=-1.02%,all=-4.21%,dep=false,jobs=6,ms=241.841) CANARY_ABORT_INSTANT(m1=-17.6%,all=null%,dep=false,jobs=2,ms=84.518) | NULL CANARY_ABORT_CONFIRM(m1=2.98%,all=1.2%,dep=false,jobs=6,ms=215.179) CANARY_ABORT_CONFIRM(m1=-0.61%,all=-1.45%,dep=false,jobs=6,ms=208.341)"
+    },
+    {
+      "seed": 72500108,
+      "bestFreeArm": "EXPERT_SETUP",
+      "naiveTrueDeltaPct": 14.31,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-13.27%,all=null%,dep=false,jobs=2,ms=82.701) CANARY_ABORT_CONFIRM(m1=-1.72%,all=-9.45%,dep=false,jobs=6,ms=209.761)"
+      ],
+      "nul": "CANARY_PASS_FAST(m1=6.52%,all=null%,dep=true,jobs=2,ms=67.036) CANARY_PASS_FAST(m1=11.12%,all=null%,dep=true,jobs=2,ms=69.891)",
+      "line": "seed=72500108 bestFree=EXPERT_SETUP naiveTrueDelta=14.31% | POS CANARY_PASS_FAST(m1=19.05%,all=null%,dep=true,jobs=2,ms=60.653) | SLOW CANARY_ABORT_INSTANT(m1=-13.27%,all=null%,dep=false,jobs=2,ms=82.701) CANARY_ABORT_CONFIRM(m1=-1.72%,all=-9.45%,dep=false,jobs=6,ms=209.761) | NULL CANARY_PASS_FAST(m1=6.52%,all=null%,dep=true,jobs=2,ms=67.036) CANARY_PASS_FAST(m1=11.12%,all=null%,dep=true,jobs=2,ms=69.891)"
+    }
+  ],
+  "diagnosisReplayRedesignedCanaryAfterFailure": [
+    {
+      "seed": 72500101,
+      "bestFreeArm": "EXPERT_SETUP(15.45)",
+      "naiveTrueDeltaPct": 19.13,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-20.25%,all=null%,dep=false,jobsF=2,ms=68.205)"
+      ],
+      "nul": "CANARY_PASS_FAST(m1=6.68%,all=null%,dep=true,jobsF=2,ms=62.359)",
+      "line": "seed=72500101 bestFree=EXPERT_SETUP(15.45) naiveCand=defaults_naive naiveTrueDelta=19.13% | SLOW CANARY_ABORT_INSTANT(m1=-20.25%,all=null%,dep=false,jobsF=2,ms=68.205) | NULL CANARY_PASS_FAST(m1=6.68%,all=null%,dep=true,jobsF=2,ms=62.359)"
+    },
+    {
+      "seed": 72500102,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(17.59)",
+      "naiveTrueDeltaPct": 30.79,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-26.23%,all=null%,dep=false,jobsF=2,ms=81.329)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=-0.87%,all=-0.44%,dep=false,jobsF=6,ms=180.07)",
+      "line": "seed=72500102 bestFree=LIBXSMM_OR_OPENBLAS(17.59) naiveCand=defaults_naive naiveTrueDelta=30.79% | SLOW CANARY_ABORT_INSTANT(m1=-26.23%,all=null%,dep=false,jobsF=2,ms=81.329) | NULL CANARY_ABORT_CONFIRM(m1=-0.87%,all=-0.44%,dep=false,jobsF=6,ms=180.07)"
+    },
+    {
+      "seed": 72500103,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(21.54)",
+      "naiveTrueDeltaPct": 18.68,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-19.24%,all=null%,dep=false,jobsF=2,ms=94.165)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=0.2%,all=-1.8%,dep=false,jobsF=6,ms=249.976)",
+      "line": "seed=72500103 bestFree=LIBXSMM_OR_OPENBLAS(21.54) naiveCand=defaults_naive naiveTrueDelta=18.68% | SLOW CANARY_ABORT_INSTANT(m1=-19.24%,all=null%,dep=false,jobsF=2,ms=94.165) | NULL CANARY_ABORT_CONFIRM(m1=0.2%,all=-1.8%,dep=false,jobsF=6,ms=249.976)"
+    },
+    {
+      "seed": 72500104,
+      "bestFreeArm": "EXPERT_SETUP(20.24)",
+      "naiveTrueDeltaPct": 21.95,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_CONFIRM(m1=4.42%,all=-7.8%,dep=false,jobsF=6,ms=259.68)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=4.6%,all=1.7%,dep=false,jobsF=6,ms=220.999)",
+      "line": "seed=72500104 bestFree=EXPERT_SETUP(20.24) naiveCand=defaults_naive naiveTrueDelta=21.95% | SLOW CANARY_ABORT_CONFIRM(m1=4.42%,all=-7.8%,dep=false,jobsF=6,ms=259.68) | NULL CANARY_ABORT_CONFIRM(m1=4.6%,all=1.7%,dep=false,jobsF=6,ms=220.999)"
+    },
+    {
+      "seed": 72500105,
+      "bestFreeArm": "DEFAULTS(18.67)",
+      "naiveTrueDeltaPct": 3.41,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_CONFIRM(m1=-0.23%,all=3.69%,dep=false,jobsF=6,ms=236.662)"
+      ],
+      "nul": "CANARY_ABORT_CONFIRM(m1=2.42%,all=-1.99%,dep=false,jobsF=6,ms=205.444)",
+      "line": "seed=72500105 bestFree=DEFAULTS(18.67) naiveCand=defaults_naive naiveTrueDelta=3.41% | SLOW CANARY_ABORT_CONFIRM(m1=-0.23%,all=3.69%,dep=false,jobsF=6,ms=236.662) | NULL CANARY_ABORT_CONFIRM(m1=2.42%,all=-1.99%,dep=false,jobsF=6,ms=205.444)"
+    },
+    {
+      "seed": 72500106,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(20.99)",
+      "naiveTrueDeltaPct": 33.85,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-17.12%,all=null%,dep=false,jobsF=2,ms=98.724)"
+      ],
+      "nul": "CANARY_PASS_FAST(m1=19.06%,all=null%,dep=true,jobsF=2,ms=132.548)",
+      "line": "seed=72500106 bestFree=LIBXSMM_OR_OPENBLAS(20.99) naiveCand=defaults_naive naiveTrueDelta=33.85% | SLOW CANARY_ABORT_INSTANT(m1=-17.12%,all=null%,dep=false,jobsF=2,ms=98.724) | NULL CANARY_PASS_FAST(m1=19.06%,all=null%,dep=true,jobsF=2,ms=132.548)"
+    },
+    {
+      "seed": 72500107,
+      "bestFreeArm": "LIBXSMM_OR_OPENBLAS(20.1)",
+      "naiveTrueDeltaPct": 17.27,
+      "slowDeployed": false,
+      "slow": [
+        "CANARY_ABORT_INSTANT(m1=-50.82%,all=null%,dep=false,jobsF=2,ms=80.336)"
+      ],
+      "nul": "CANARY_PASS_FAST(m1=37.47%,all=null%,dep=true,jobsF=2,ms=81.247)",
+      "line": "seed=72500107 bestFree=LIBXSMM_OR_OPENBLAS(20.1) naiveCand=defaults_naive naiveTrueDelta=17.27% | SLOW CANARY_ABORT_INSTANT(m1=-50.82%,all=null%,dep=false,jobsF=2,ms=80.336) | NULL CANARY_PASS_FAST(m1=37.47%,all=null%,dep=true,jobsF=2,ms=81.247)"
+    },
+    {
+      "seed": 72500108,
+      "bestFreeArm": "DEFAULTS(19.79)",
+      "naiveTrueDeltaPct": -2.12,
+      "slowDeployed": true,
+      "slow": [
+        "CANARY_PASS_CONFIRM(m1=2.43%,all=4.86%,dep=true,jobsF=6,ms=256.739)"
+      ],
+      "nul": "CANARY_PASS_FAST(m1=9.79%,all=null%,dep=true,jobsF=2,ms=77.646)",
+      "line": "seed=72500108 bestFree=DEFAULTS(19.79) naiveCand=defaults_naive naiveTrueDelta=-2.12% | SLOW CANARY_PASS_CONFIRM(m1=2.43%,all=4.86%,dep=true,jobsF=6,ms=256.739) | NULL CANARY_PASS_FAST(m1=9.79%,all=null%,dep=true,jobsF=2,ms=77.646)"
+    }
+  ],
+  "nextRoundShouldChange": [
+    "Persist every adversarial canary row before the safety assertion, including verdict, stage-1 mean gain, pooled gain, job counts, and true paired delta.",
+    "Score aborted-canary realized regression from the candidate's true paired slowdown on the canary jobs only; do not add one percentage point per baseline free job.",
+    "Do not deploy from a short canary unless the counterbalanced evidence is credibly faster than the A/A band; a single noisy cycle can still clear a 6% fast-pass.",
+    "Re-check billed canary cost against full-build Z100. The redesigned positive canary averaged about 72 ms, comparable to the medium-gemm build itself, which can erase the no-probe saving.",
+    "Keep the <=5% adversarial realized-regression bar and do not draw dev seeds until training safety passes."
+  ],
+  "devGate": "NOT_RUN",
+  "heldOut": "NOT_RUN",
+  "repeat": "NOT_RUN",
+  "receiptSha256": "6d3dfb66fa349e35f6e3958f64723c2b37f038bf0080e7474dd483863387066c"
+}
