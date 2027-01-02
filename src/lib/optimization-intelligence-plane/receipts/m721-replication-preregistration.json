@@ -1,0 +1,52 @@
+{
+  "milestone": "M721",
+  "kind": "m721_confirmatory_replication_preregistration",
+  "preregisteredAtUtc": "2027-01-02T10:26:27.454Z",
+  "honestyLabels": {
+    "matrixBenchmarks": "CPU_LIVE",
+    "virtualSilicon": "SIMULATION_ONLY",
+    "ecp5Status": "0/5 (needs real board)",
+    "physicalBoardStatus": "needs real board",
+    "customerResult": false,
+    "billingWritesDisabled": true
+  },
+  "protocolV21": {
+    "version": "v2.1",
+    "interleavedBlocks": 16,
+    "interleavedPairs": 32,
+    "alphaOneSided": 0.02,
+    "exactSignK": 28,
+    "exactAlpha": 0.0193,
+    "noiseFloorMinPct": 3,
+    "primaryJobCount": 100,
+    "secondaryJobCount": 1000
+  },
+  "billing": {
+    "primaryBilling": "FULL_BUILD",
+    "secondaryBilling": "AMORTIZED",
+    "amortizationWorkloadsPerClass": 100,
+    "extraProbeBilling": "100% of every probe pair beyond the 5 base search samples added to fixedShiyanOneTimeCoreMs"
+  },
+  "freezeCommitSha": "f3c131400dd34f72af31021cc765196f73c0b352",
+  "protocolSha256": "9fcf2eb0df53818c615652530532b5ecd8a1dd9fcf55fb32e06f20f497cc93fa",
+  "experienceReceiptSha256": "6f9713cfdb50313db6d89a121f0be5ce422640691f9c8a1a0199bbb2dbc79345",
+  "frozenEngineSha256": "3c89518ec4b1b8d0d33a1bb1577c970fc2040a634f80bfa69f60b908be4b27c9",
+  "priorHeldout": {
+    "seed": 72142824,
+    "fullBuildWins100": 3,
+    "receiptSha256": "d3864e6e655a5c32c81cc84f7a11d0ff4d4c71370300a00a34bf9005f31b193b"
+  },
+  "priorRepeat": {
+    "seed": 72171675,
+    "fullBuildWins100": 4,
+    "receiptSha256": "c91c6ffef2f84d4c07f7fc95c9b0270ced6977b7599ad4424b0f6f8f84767ab1"
+  },
+  "replicationCriterion": {
+    "primaryBilling": "FULL_BUILD",
+    "requiredFreshSeeds": 2,
+    "minFullBuildV21WinsPerSeed": 3,
+    "maxWorstPerJobRegressionPct": 5,
+    "reportEitherWay": true
+  },
+  "receiptSha256": "93abe0dc0c641c28d57a2494390fb1e4e7acedd116d268033925b0d8966d8d76"
+}
