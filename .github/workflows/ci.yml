@@ -212,3 +212,6 @@ jobs:
 
       - name: Verify M718 replication and matrix benchmark receipt
         run: npx tsx scripts/check-m718-benchmark.ts
+
+      - name: Verify M719 confirmatory replication of frozen M718 receipts
+        run: npx tsx scripts/check-m719-benchmark.ts

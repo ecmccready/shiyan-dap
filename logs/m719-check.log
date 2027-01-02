@@ -1,0 +1,7 @@
+PASS [m719 pre-registration SHA-256 verified]
+PASS [frozen M718 import closure byte-identical to e098dc81: 46 files]
+PASS [src/lib/optimization-intelligence-plane/receipts/m719-m718-replication-seed1.json seed=71953494 primary=3/4 full-build=3/4]
+PASS [src/lib/optimization-intelligence-plane/receipts/m719-m718-replication-seed2.json seed=71908127 primary=3/4 full-build=2/4]
+M719 PRE-REGISTERED PRIMARY VERDICT (>=3/4 amortized on both seeds): PASS [3/4, 3/4]
+M719 SECONDARY full-build verdict (>=3/4 on both seeds): FAIL [3/4, 2/4]
+M719 BENCHMARK CHECK: ALL PASSED
